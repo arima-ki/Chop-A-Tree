@@ -1,0 +1,16 @@
+---
+title: Task — 
+tags:
+  - task
+---
+
+TASK ID:
+ROLE:
+GOAL:
+INPUT:
+CONTEXT:
+CONSTRAINTS:
+EXPECTED OUTPUT:
+DESTINATION:
+DONE WHEN:
+FORBIDDEN SCOPE:
