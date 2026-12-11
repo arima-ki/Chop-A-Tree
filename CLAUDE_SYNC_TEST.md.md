@@ -1,1 +1,0 @@
-Created in Obsidian Android to test two-way synchronization.
