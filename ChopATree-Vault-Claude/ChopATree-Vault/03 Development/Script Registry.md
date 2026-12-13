@@ -35,3 +35,16 @@ Inventory transcribed from the Phase 0 closeout report. Refresh from live Explor
 
 ## Change protocol
 Before editing, record exact Studio path, class, source fingerprint, owner/agent, status, dependencies and tests. After editing, record the new fingerprint and evidence. Re-read current Studio source; this registry is not a substitute.
+
+
+## Verified source archive
+
+The following five scripts were exported from the live Rustudio Edit DataModel and compared against Studio-computed byte count, newline count and rolling check hash. See [[Phase 0 Repaired Source/README|archive README]] and [[Phase 0 Repaired Source/MANIFEST|archive manifest]]. The archive is stored under `03 Development/Phase 0 Repaired Source/` on the review branch; it is not yet on `main`.
+
+| Studio path | Archived file | Verification |
+|---|---|---|
+| `ServerScriptService.Server.Net` | `ServerScriptService/Server/Net.luau` | PASS; 6,954 bytes; hash `2768486302` |
+| `ServerScriptService.Server.Data` | `ServerScriptService/Server/Data.luau` | PASS; 5,966 bytes; hash `1611838448` |
+| `ServerScriptService.Server.Analytics` | `ServerScriptService/Server/Analytics.luau` | PASS; 4,528 bytes; hash `1720944973` |
+| `ServerScriptService.Server.Tests.AnalyticsTests` | `ServerScriptService/Server/Tests/AnalyticsTests.luau` | PASS; 8,792 bytes; hash `3035828286` |
+| `ServerScriptService.Server.Tests.DataTests` | `ServerScriptService/Server/Tests/DataTests.luau` | PASS; 11,240 bytes; hash `4151228891`; matches pre-repair backup because unchanged |
