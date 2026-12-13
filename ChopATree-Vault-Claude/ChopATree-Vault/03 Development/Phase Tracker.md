@@ -5,17 +5,20 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Phase Tracker
 
-> [!warning] Status is UNVERIFIED
+> [!note] Update 2026-12-13 (Claude #2, evidence in [[Phase0 Closeout 2026-12-13]])
+> The 2026-12-12 warning below said Phase 0 had no evidence because Claude could not reach the repo or the live place. That is no longer true. The live place has the Phase 0 modules and a test suite, and a fresh run in Studio with Team Create connected gave **159 passed, 0 failed, 11 skipped** (MOCK and STUDIO only). The 11 skips are LIVE-ONLY checks. Phase 0 is **Studio-verified, live acceptance outstanding**; no acceptance item is fully proven.
+
+> [!warning] Status was UNVERIFIED (2026-12-12, kept as history)
 > The master doc says nothing is built. The owner asked for Phase 0 to be implemented in Studio via Rustudio, but **no evidence exists in this vault that any of it was built or tested**. Claude had no access to the repo or the live place. Replace "UNVERIFIED" with PASS / FAIL / PARTIAL / SKIP only after real evidence.
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server | Requested, UNVERIFIED |
+| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server | Implemented; Studio-verified (159/0/11, 2026-12-13); live acceptance outstanding. Was: Requested, UNVERIFIED |
 | 1 | Core vertical slice | One plot, one biome, whole extraction loop with Greedmark on PC and Infinix Smart 9 | Not started |
 | 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, both product types; economy re-run | Not started |
@@ -27,11 +30,13 @@ updated: 2026-12-12
 Scope: Loader · Config · Net · Data (ProfileStore) · Analytics · receipt handler skeleton · anti-exploit basics. **No gameplay.**
 Deliverables: modules, a test place, save round-trip tests, a test receipt product.
 Acceptance:
-- [ ] Bad remotes rejected
-- [ ] A profile saves and loads
-- [ ] A second server cannot load a held profile
-- [ ] An analytics test event logs
-- [ ] Receipt idempotency test passes
+- [ ] Bad remotes rejected: PARTIAL (2026-12-13). Simulated and validated calls pass; the real client-to-server RemoteEvent path and mobile latency are not tested.
+- [ ] A profile saves and loads: PARTIAL. Studio mock / in-memory only; the real DataStore, restarts and throttling are not tested.
+- [ ] A second server cannot load a held profile: UNVERIFIED. Needs two live servers.
+- [ ] An analytics test event logs: PARTIAL. Studio accepts the calls; Creator Hub delivery is not verified.
+- [ ] Receipt idempotency test passes: PARTIAL. Fake-environment tests pass; no real Developer Product purchase or Roblox retry observed.
+
+Phase 0 exit ("all acceptance tests pass") is **not met**: each item above still has a live-only part. Details and the 11 LIVE-ONLY skips: [[Phase0 Closeout 2026-12-13]].
 
 ## Phase 1 acceptance (for later)
 - [ ] 8-tester playtest passes the kill criteria (see [[Game Bible]])
