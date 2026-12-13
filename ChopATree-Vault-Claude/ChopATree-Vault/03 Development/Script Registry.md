@@ -39,7 +39,7 @@ Before editing, record exact Studio path, class, source fingerprint, owner/agent
 
 ## Verified source archive
 
-The following five scripts were exported from the live Rustudio Edit DataModel and compared against Studio-computed byte count, newline count and rolling check hash. See [[Phase 0 Repaired Source/README|archive README]] and [[Phase 0 Repaired Source/MANIFEST|archive manifest]]. The archive is stored under `03 Development/Phase 0 Repaired Source/` on the review branch; it is not yet on `main`.
+The following five scripts were exported from the live Rustudio Edit DataModel and compared against Studio-computed byte count, newline count and rolling check hash. See [[03 Development/Phase 0 Repaired Source/README|archive README]] and [[Phase 0 Repaired Source/MANIFEST|archive manifest]]. The archive is stored under `03 Development/Phase 0 Repaired Source/` on the review branch; it is not yet on `main`.
 
 | Studio path | Archived file | Verification |
 |---|---|---|
