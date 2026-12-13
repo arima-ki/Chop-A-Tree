@@ -47,3 +47,10 @@ The closeout report says repaired scripts exist in shared Studio but are not yet
 - Confirmed the legacy `working-agreemento.md` file is an intentional compatibility redirect to `[[Working Agreement]]`; retained it to avoid breaking older links despite the historical filename typo.
 - Confirmed the pre-repair backup manifest is present under `03 Development/Backup (Phase 0)/` and clearly labels those files as originals with known defects, not repaired source.
 - Remaining limitation: this audit covers all 12 changed paths, their outgoing links, and the key linked design/process/Phase 0 notes. The connector did not expose a recursive branch tree listing, so this is not a claim that every unchanged note in the 31-note vault was re-read.
+
+
+## Repaired source archive integration
+- Reviewed the five archived Luau files. The source contains the expected Net duplicate-name guard, Data save-confirmation predicate protection, Analytics economy argument order and progression enum/level name handling, and the fake-service Analytics test harness.
+- Copied the verified archive into this combined review branch and updated AI Start Here, Home, Phase Tracker, Script Registry and Dev Log to reference it.
+- This branch is a review candidate only. `main` and the original pre-repair backup remain unchanged; no merge, Studio edit, test run, or publish occurred.
+- Evidence: five source files match Studio-computed byte counts, newline counts and rolling check hashes; see `03 Development/Phase 0 Repaired Source/MANIFEST.md`.
