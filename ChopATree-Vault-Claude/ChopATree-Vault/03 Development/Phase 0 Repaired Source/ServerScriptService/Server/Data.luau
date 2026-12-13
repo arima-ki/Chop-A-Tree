@@ -179,7 +179,13 @@ function Data.saveConfirmed(player: Player, check: (saved: any) -> boolean, time
 	task.delay(timeoutSeconds or Config.Data.SaveConfirmTimeoutSeconds, function()
 		finish(false)
 	end)
-	profile:Save()
+	local saveOk, saveErr = pcall(function()
+		profile:Save()
+	end)
+	if not saveOk then
+		warn("[Data] profile save errored: " .. tostring(saveErr))
+		finish(false)
+	end
 	if result == nil then done.Event:Wait() end
 	afterSave:Disconnect()
 	sessionEnd:Disconnect()
