@@ -128,7 +128,7 @@ Conflicts that need owner confirmation (older notes vs PDF v0.3):
 - Rankings (S17), scripted first Greedmark encounter, and cut-order list: rejected in older notes, PROPOSED in PDF.
 - Weather values: superseded table in older notes. PDF D15 is APPROVED (x4, x7, x2, x1.5; Bloodmoon 20% per hour).
 - Owner map in the live place: the PDF's approved owner map is not in Workspace. Its location is unknown (still open at E3).
-- Vault status pages are stale: Phase Tracker says Phase 0 is "Requested, UNVERIFIED", Home says the repo and Studio were inaccessible, Dev Log has no Phase 0 entry (E3). Updates are prepared; see section 15.
+- Historical E3 observation: at the time of the closeout, the old Home and Phase Tracker were stale. The vault optimization branch now updates Home, Phase Tracker and Dev Log with the closeout evidence. Do not repeat the old stale-status warning as current.
 
 Phase 0 engineering findings. Original static review IDs F1 to F8 (12-12), with status at E3. All changes need owner approval except the five repairs already approved:
 | ID | Status at E3 |
