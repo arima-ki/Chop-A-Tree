@@ -14,14 +14,14 @@ Inventory transcribed from the Phase 0 closeout report. Refresh from live Explor
 | `ServerScriptService.Server.Main` | Script; entry point calling Loader | Present; startup observed |
 | `ServerScriptService.Server.Loader` | ModuleScript; initialization/startup | Present; read during closeout |
 | `ServerScriptService.Server.Net` | ModuleScript; remote validation/rate limits | Present; repaired source verified |
-| `ServerScriptService.Server.Data` | ModuleScript; ProfileStore lifecycle/save | Present; repaired source verified |
+| `ServerScriptService.Server.Data` | ModuleScript; ProfileStore lifecycle/save | Present; current source verified (6,117 bytes; hash `725688264`; includes N1 exception cleanup) |
 | `ServerScriptService.Server.Analytics` | ModuleScript; analytics wrapper | Present; repaired source verified |
 | `ServerScriptService.Server.ReceiptService` | ModuleScript; ProcessReceipt | Present; startup observed |
 | `ServerScriptService.Server.Trove` | ModuleScript; cleanup | Present; read during closeout |
 | `ServerScriptService.Server.Phase0Tests` | Script; Studio-only runner | Present; disabled after run |
 | `ServerScriptService.Server.Tests.CoreTests` | ModuleScript; core tests | Included in 159/0/11 run |
 | `ServerScriptService.Server.Tests.NetTests` | ModuleScript; network tests | Included in 159/0/11 run |
-| `ServerScriptService.Server.Tests.DataTests` | ModuleScript; data tests | Byte-identical to pre-repair backup per report |
+| `ServerScriptService.Server.Tests.DataTests` | ModuleScript; data tests | Current source verified (11,959 bytes; hash `178192633`); includes throwing-`Profile:Save()` regression. It matched the pre-repair backup only at the original archive capture. |
 | `ServerScriptService.Server.Tests.AnalyticsTests` | ModuleScript; analytics tests | Repaired harness verified |
 | `ServerScriptService.Server.Tests.ReceiptTests` | ModuleScript; receipt tests | Included in 159/0/11 run |
 | `ServerScriptService.Server.Tests.TestKit` | ModuleScript; test utilities | Read during closeout |
@@ -44,7 +44,7 @@ The following five scripts were exported from the live Rustudio Edit DataModel a
 | Studio path | Archived file | Verification |
 |---|---|---|
 | `ServerScriptService.Server.Net` | `ServerScriptService/Server/Net.luau` | PASS; 6,954 bytes; hash `2768486302` |
-| `ServerScriptService.Server.Data` | `ServerScriptService/Server/Data.luau` | PASS; 5,966 bytes; hash `1611838448` |
+| `ServerScriptService.Server.Data` | `ServerScriptService/Server/Data.luau` | PASS; 6,117 bytes; hash `725688264` |
 | `ServerScriptService.Server.Analytics` | `ServerScriptService/Server/Analytics.luau` | PASS; 4,528 bytes; hash `1720944973` |
 | `ServerScriptService.Server.Tests.AnalyticsTests` | `ServerScriptService/Server/Tests/AnalyticsTests.luau` | PASS; 8,792 bytes; hash `3035828286` |
-| `ServerScriptService.Server.Tests.DataTests` | `ServerScriptService/Server/Tests/DataTests.luau` | PASS; 11,240 bytes; hash `4151228891`; matches pre-repair backup because unchanged |
+| `ServerScriptService.Server.Tests.DataTests` | `ServerScriptService/Server/Tests/DataTests.luau` | PASS; 11,959 bytes; hash `178192633`; includes N1 regression test |
