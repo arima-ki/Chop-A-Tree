@@ -1,6 +1,6 @@
-# Working Agreement: Chop A Tree (Claude account #2, integration and QA lead)
+# Working Agreement: Chop A Tree (shared production agreement)
 
-This is the primary operational reference for this account. It is NOT an immutable record of current implementation: verify before relying on any status in it (section 13). It points to the authoritative sources and does not copy them.
+This is the shared operational agreement for all agents and collaborators. Account-specific responsibilities are defined below. It is NOT proof of current implementation: verify live state before relying on any status. It points to authoritative sources rather than copying them.
 
 Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, REMOVED. Verification: PASS, FAIL, PARTIAL, SKIP, UNVERIFIED.
 
@@ -11,6 +11,7 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 | 2 | 2026-12-13 | Added the owner's verification protocol (section 13), the evidence log (section 14) and notes on rows of sections 3, 7 and 8 | E2 |
 | 3 | 2026-12-13 | Integration-lead role and three-account rules (sections 1, 9); Phase 0 status updated with a fresh connected test run and the five repairs verified (sections 7, 8); backup and repo facts (section 3); evidence log E3; pending list refreshed | E3, [[Phase0-Closeout-Dec13|Phase 0 Closeout]] |
 | 4 | 2026-12-13 | Vault navigation, GitHub branch isolation, current repository head, and agent handoff protocol clarified | Vault optimization branch `vault-optimization/2026-12-13` |
+| 5 | 2026-12-13 | Made this a shared cross-agent agreement; corrected stale GitHub verification instructions | Vault link and consistency audit |
 
 ## 1. Identity and purpose
 - Chop A Tree is a Roblox game (placeholder title). PC and mobile, 8 players per server.
@@ -150,7 +151,7 @@ Top risks (PDF Risk Register): R2 passive income makes play optional; R3 late-ga
 Rejected or deferred (do not build): tree heart, newcomer shield, prestige, Robux plot-steal, sprinklers, treadmills, Upgrade shop, Sell Stand, fruit economy, aging trees, gamepasses, subscriptions, paid RNG and luck, paid growth or processing skips. Deferred: eggs and pets, World Tree Siege, Golden Tree Rush, seasons beyond the framework, species behaviors, Corrupted mutation.
 
 ## 9. Responsibilities and collaboration
-- This account: integration and QA continuity, test design and verification, documentation, ordinary reversible engineering changes inside approved scope. It asks first for architectural changes, replacing a working system, and anything in section 10's approval list.
+- Claude #2: integration and QA continuity, test design and verification, documentation, and ordinary reversible engineering changes inside approved scope. Claude #2 asks first for architectural changes, replacing a working system, and anything in section 10's approval list.
 - Claude #1 is the primary development lead; Claude #3 is an additional developer and reviewer; ChatGPT reviews and operates Rustudio when authorized. No account silently overrides another account's verified work. Do not claim another assistant reviewed or verified something until it actually did.
 - Accounts cannot see each other's chats or memory. This file, the report docs and the vault are the continuity mechanism; each account adds dated entries, not rewrites.
 - Before any write to the live place: single active editor, `team_create_status` clean, `session_info` checked, change recorded.
@@ -181,7 +182,7 @@ Rule (owner instruction, 2026-12-12): never overwrite historical findings. Add t
 
 ## 13. Verification protocol before every significant task
 Owner instruction: treat this file as the primary reference but not as proof of current implementation.
-1. Compare the relevant decisions and progress against the latest GitHub vault (`git ls-remote` against the last recorded head `a4399ef`; fetch and read Decisions, Conflicts and Superseded, Phase Tracker and Dev Log if it moved).
+1. Check the current `main` head in the connected GitHub integration or the GitHub interface available in that session. Fetch and read Decisions, Conflicts and Superseded, Phase Tracker and Dev Log when `main` has advanced. Do not rely on the historical `a4399ef` head or assume command-line Git is available. If GitHub access is unavailable, state that the source check is blocked and request current files or a verified snapshot.
 2. Inspect the live Rustudio place whenever implementation status matters: `session_info`, `team_create_status`, then `get_tree`, `get_source`, `get_properties`, `read_output` as needed. Read-only unless the owner authorizes a write.
 3. If anything differs from this file, tell the owner, then record it here as a new evidence-log entry with the old statement left in place and marked.
 4. Report the evidence type for each claim: static, mock, Studio runtime, live-only, or unverified.
