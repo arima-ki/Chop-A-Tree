@@ -22,7 +22,7 @@ Newest first. Add one entry per session. Use the Session Log template.
 - Created isolated branch `vault-optimization/2026-12-13` from the then-current `main` head `e19dccad074b5f443a4187c4e1a72b1ece6a93f1`.
 - This branch consolidates the Phase 0 tracker and Dev Log updates, repairs navigation and agent handoffs, and adds an AI entry point, script registry, and technical-debt register.
 - `main` was not modified. No branch was merged. The original pre-repair backup was not edited.
-- The repaired Luau source was not available as verified GitHub content during this documentation pass; no repaired-code files or hashes were fabricated. See [[Phase0-Closeout-Dec13|Phase 0 Closeout]] and [[AI Start Here]].
+- The repaired Luau source was not available as verified GitHub content during this documentation pass; no repaired-code files or hashes were fabricated. See [[Phase0-Closeout-Dec13|Phase 0 Closeout]] and [[AI Start Here]]. This was accurate at the time; the archive was completed in the follow-up session below.
 - Follow-up branch audit corrected the Phase Tracker closeout link, clarified the shared Working Agreement and GitHub verification procedure, and aligned this log with the Technical Debt Register. See [[Vault Optimization 2026-12-13]].
 
 ## 2026-12-12 — Vault created; GitHub access check
@@ -39,3 +39,13 @@ Newest first. Add one entry per session. Use the Session Log template.
 
 ## Open technical debt
 Tracked in [[Technical Debt Register]]. Keep finding status, severity and next steps in that register rather than duplicating the list here.
+
+
+## 2026-12-13 — Repaired Phase 0 source archived and verified
+
+- Exported `Net`, `Data`, `Analytics`, `AnalyticsTests`, and `DataTests` directly from the live Rustudio Edit DataModel. No live source was edited, tests were not run, and the place was not published.
+- Uploaded all five files plus README and manifest to `03 Development/Phase 0 Repaired Source/` on the isolated source-archive branch, then copied them into the combined vault review branch.
+- Fetched each GitHub file back and verified its UTF-8 byte count, newline count, and rolling check hash against values computed from the live Studio source. All five matched.
+- `DataTests` is unchanged and matches the pre-repair backup fingerprint. The other four are the repaired versions. The original pre-repair archive remains separate and untouched.
+- Team Create was connected at final verification with no sync failures or unsynced edits. No merge to `main` was performed.
+- Combined review branch: `vault-optimization-with-phase0-source/2026-12-13`. The source-only archive branch remains available separately.
