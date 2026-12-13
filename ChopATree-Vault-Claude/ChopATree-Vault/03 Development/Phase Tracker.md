@@ -51,7 +51,7 @@ Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, r
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
-1. Preserve the repaired Phase 0 source in GitHub from the actual shared Studio scripts; verify each file against the live source and record hashes. Do not use the pre-repair backup as repaired code.
+1. Review the verified source archive at [[Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]]; its five files match fingerprints computed from the live Studio source. Do not use the pre-repair backup as repaired code.
 2. Plan the remaining LIVE-ONLY acceptance tests in an isolated test place with a non-production store name. Obtain the owner's explicit approval before any publish, real DataStore, real purchase, or multi-server live test.
 3. Resolve the Phase 0 engineering findings in [[Technical Debt Register]] by severity and owner approval.
 4. Do not begin Phase 1 until the owner explicitly accepts the remaining Phase 0 risk or the live-only exit criteria are completed.
