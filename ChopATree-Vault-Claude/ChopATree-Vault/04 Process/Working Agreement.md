@@ -211,10 +211,11 @@ Read in full: memory export (12 files), the vault ZIP (31 notes), `nugget_concep
 - Not done: no real DataStore, purchase or second server was used; the 11 LIVE-ONLY checks remain SKIP.
 
 ## 15. Pending items (as of rev 4)
-- Owner: where the approved owner map lives; what `OriginStack_Parked` (1,119 parts, T1 to T10) is for.
-- Owner: whether to merge the vault-update branch into `main` (Phase Tracker, Dev Log, a session note); whether to delete the empty `Phase0Backup_20261213_ResumeAudit` folder; whether test modules should ship in release builds.
-- Owner approval for: F2, F3 and the other open findings; a published test place with a non-production store name, a second server, a real test product and a client remote script for the live-only checks.
-- The four blocking design decisions in section 8.
+- Preserve the five repaired Phase 0 scripts from actual shared Studio source in a separate GitHub archive. This remains blocked until exact source bytes can be exported and fingerprinted; do not reconstruct them from this report.
+- Owner approval and a safe isolated test design for live-only acceptance (non-production store name, second server, real test product, real client remote path). No publish, production DataStore use, or real purchase without approval.
+- Owner decisions: location of the approved map; purpose of `OriginStack_Parked` (1,119 parts, T1 to T10); whether test modules should be excluded from release builds; whether to remove the empty `Phase0Backup_20261213_ResumeAudit` folders after re-inspection.
+- Owner approval before modifying F2, F3, F5–F8, or N1–N3.
+- The four blocking design decisions in section 8 remain OPEN.
 
 
 ## 16. GitHub and vault change control (rev 4)
