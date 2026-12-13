@@ -10,6 +10,15 @@ created: 2026-12-12
 
 Newest first. Add one entry per session. Use the Session Log template.
 
+## 2026-12-13 — Phase 0 save-confirmation hardening (ChatGPT)
+- Re-inspected the live connected place and the verified Phase 0 source archive. The N1 defect was still present: an exception from `profile:Save()` escaped before `OnAfterSave` / `OnSessionEnd` listeners and the temporary BindableEvent were cleaned up.
+- Updated `ServerScriptService.Server.Data` to catch a thrown `Profile:Save()`, warn, call `finish(false)`, and continue through the existing cleanup path.
+- Added a MOCK regression test in `ServerScriptService.Server.Tests.DataTests` for a throwing `Profile:Save()`, followed by a recovery save check. Reset fake save mode to avoid a delayed stale-snapshot test callback contaminating the timeout test.
+- Full Studio Play run: **161 passed, 0 failed, 11 LIVE-ONLY skipped**. Data module: 38 passed, 0 failed, 4 skipped. The previous 160/1/11 run was an intermediate test-harness setup failure; corrected test setup then passed.
+- Test runner restored to `Enabled = false`. Server-only Run with runner disabled booted Net, Data, Analytics, and ReceiptService successfully. Team Create remained connected with no sync failures or unsynced edits.
+- Saved the Roblox place. No publish, real DataStore access, purchase, or live server acceptance test was performed. The DataStore remained in Rustudio's in-memory Studio mode.
+- Updated source archive fingerprints for Data and DataTests on branch `phase0-hardening-chatgpt-2026-12-13`; original pre-repair backup untouched. `main` was not modified.
+
 ## 2026-12-13 — Phase 0 closeout (Claude #2)
 - Owner assigned Claude #2 as integration and Phase 0 closeout lead across three Claude accounts. Full evidence: [[Phase0-Closeout-Dec13|Phase 0 Closeout 2026-12-13]].
 - The five Phase 0 repairs (Net duplicate names both ways, `Data.saveConfirmed` predicate guard, Analytics progression enum and level name, Analytics economy argument order, Analytics fake-service test harness) are present in the shared place and were verified in source.
