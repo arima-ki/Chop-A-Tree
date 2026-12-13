@@ -23,3 +23,10 @@ Current project evidence (actual Explorer, scripts, runtime results) outranks an
 
 ## Vault provenance
 Generated 2026-12-12 from Claude's Project sources and saved memory. Facts not stated by the owner are not included. Anything marked UNVERIFIED needs real evidence.
+
+
+## Current operational records
+- [[AI Start Here]] — mandatory agent entry point and source-reading order.
+- [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-13]] — Studio evidence and live-only acceptance gaps.
+- [[Script Registry]] — known Studio script paths and evidence status.
+- [[Technical Debt Register]] — Phase 0 findings F2–F8 and N1–N3.
