@@ -13,7 +13,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Owner operates through Rustudio on Android.
 - Phase 0 modules and five repairs are reported in shared Studio source. Claude #2 reported a fresh connected Studio run: **159 passed, 0 failed, 11 LIVE-ONLY skipped**.
 - Phase 0 is **Studio-verified; live acceptance outstanding**. The five acceptance criteria are not fully proven. Phase 1 has not started.
-- Repaired Luau source is not yet archived in GitHub according to the closeout report. Do not mistake the pre-repair backup for repaired code.
+- The five repaired Luau source files are archived and fingerprint-verified in [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]]. The separate pre-repair backup remains rollback-only; never mistake it for repaired code.
 - The original pre-repair backup and manifest are rollback-only. Never overwrite or delete them.
 - Live-only tests require an isolated, non-production test setup and explicit owner approval.
 
@@ -39,10 +39,9 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Preserve historical findings; add dated corrections instead of silently erasing history.
 
 ## Immediate priorities
-1. Preserve repaired Phase 0 scripts from actual shared Studio source in a separate verified GitHub archive.
-2. Keep original pre-repair archive unchanged.
-3. Plan remaining LIVE-ONLY acceptance work; get owner approval before any live test.
-4. Resolve approved technical debt only after current-code inspection and required approval.
-5. Do not start Phase 1 until Phase 0 exit is explicitly accepted.
+1. Preserve the verified repaired-source archive and keep the original pre-repair archive unchanged.
+2. Plan remaining LIVE-ONLY acceptance work; get owner approval before any live test.
+3. Resolve approved technical debt only after current-code inspection and required approval.
+4. Do not start Phase 1 until Phase 0 exit is explicitly accepted.
 
 Use the Task Packet and Handoff formats in [[AI Team and Handoffs]]. Every handoff must identify paths, branch/commit, environment, tests, sync state, risks, decisions needed and next action.
