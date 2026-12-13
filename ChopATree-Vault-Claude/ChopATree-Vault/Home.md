@@ -18,7 +18,7 @@ updated: 2026-12-13
 ## Current production state
 - Design authority: `nugget_concept.pdf`, master v0.3 (draft) → [[Game Bible]].
 - Current phase: **Phase 0 closeout / live-only acceptance planning**. Phase 1 has not started.
-- Five Phase 0 repairs were reported and verified in the shared Studio source by Claude #2. Their repaired source files are **not yet archived in GitHub**.
+- Five Phase 0 source files have been exported from live Studio, fingerprint-verified against Studio, and archived in [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]].
 - The original pre-repair backup is archived in [[03 Development/Backup (Phase 0)/MANIFEST (Phase0)|Backup Manifest]]. It is rollback-only and must never overwrite repaired scripts.
 - Live-only acceptance still requires authorized testing with a non-production DataStore name, two live servers, a real test product, and a real client-to-server remote path. No such testing is authorized by this note.
 - Current GitHub vault baseline: `main` at `e19dccad074b5f443a4187c4e1a72b1ece6a93f1` when this update was prepared. This branch is isolated from `main`.
@@ -48,6 +48,7 @@ updated: 2026-12-13
 - [[Script Registry]] — known Studio paths and evidence status
 - [[Technical Debt Register]] — open engineering findings
 - [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-13]]
+- [[03 Development/Phase 0 Repaired Source/README|Repaired Phase 0 source archive]]
 - [[03 Development/Backup (Phase 0)/MANIFEST (Phase0)|Pre-repair backup manifest]]
 
 **Process**
