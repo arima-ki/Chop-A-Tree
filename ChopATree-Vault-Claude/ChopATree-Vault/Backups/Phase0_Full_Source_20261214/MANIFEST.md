@@ -21,7 +21,7 @@ For each script, Studio computed UTF-8 byte length and two rolling checks over t
 - `H31 = (H31 * 31 + byte) mod 2147483647`
 - `H131 = (H131 * 131 + byte) mod 2147483629`
 
-The reconstructed source was independently checked locally against those byte counts and both hashes. SHA-256 was then computed locally. After the branch commit, every new file will be fetched back and checked again against its recorded SHA-256 and byte length.
+The reconstructed source was independently checked locally against those byte counts and both hashes. SHA-256 was then computed locally. After the branch commit, all 17 new files were re-fetched; each returned Git blob SHA matched the uploaded blob SHA and each UTF-8 byte length matched the capture. The recorded SHA-256 values are the local pre-upload digests.
 
 ## Newly archived source (17 files)
 
