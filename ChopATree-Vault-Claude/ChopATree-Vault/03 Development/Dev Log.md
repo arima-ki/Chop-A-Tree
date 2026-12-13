@@ -37,4 +37,4 @@ Newest first. Add one entry per session. Use the Session Log template.
 - Design history: concept doc → GDD v0.2 → v0.3 commercial redesign (see [[Game Bible]], [[Conflicts and Superseded]]).
 
 ## Open technical debt
-None recorded yet. Use the Tech Debt template.
+Tracked in [[Technical Debt Register]]. Keep finding status, severity and next steps in that register rather than duplicating the list here.
