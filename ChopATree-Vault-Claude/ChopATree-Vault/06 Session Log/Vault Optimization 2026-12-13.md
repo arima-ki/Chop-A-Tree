@@ -39,3 +39,11 @@ The closeout report says repaired scripts exist in shared Studio but are not yet
 2. Have owner review; do not merge without explicit approval.
 3. Separately export and verify repaired Phase 0 scripts from current shared Studio.
 4. Keep live-only Phase 0 acceptance tests blocked pending owner-approved isolated test setup.
+
+
+## Audit findings and corrections
+- Audited the optimization branch's changed documentation and the key linked source notes. Corrected one broken Obsidian link in `03 Development/Phase Tracker.md`; it now targets `Phase0-Closeout-Dec13` with a readable alias.
+- Clarified `Working Agreement.md` as the shared agreement for all agents, while retaining Claude #2's account-specific duties under that role. Updated its GitHub verification protocol to use the current session's available GitHub access rather than a stale `a4399ef` baseline or assumed command-line Git.
+- Confirmed the legacy `working-agreemento.md` file is an intentional compatibility redirect to `[[Working Agreement]]`; retained it to avoid breaking older links despite the historical filename typo.
+- Confirmed the pre-repair backup manifest is present under `03 Development/Backup (Phase 0)/` and clearly labels those files as originals with known defects, not repaired source.
+- Remaining limitation: this audit covers all 12 changed paths, their outgoing links, and the key linked design/process/Phase 0 notes. The connector did not expose a recursive branch tree listing, so this is not a claim that every unchanged note in the 31-note vault was re-read.
