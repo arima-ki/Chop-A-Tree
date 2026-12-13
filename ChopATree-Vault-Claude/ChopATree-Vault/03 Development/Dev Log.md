@@ -11,7 +11,7 @@ created: 2026-12-12
 Newest first. Add one entry per session. Use the Session Log template.
 
 ## 2026-12-13 — Phase 0 closeout (Claude #2)
-- Owner assigned Claude #2 as integration and Phase 0 closeout lead across three Claude accounts. Full evidence: [[Phase0 Closeout 2026-12-13]].
+- Owner assigned Claude #2 as integration and Phase 0 closeout lead across three Claude accounts. Full evidence: [[Phase0-Closeout-Dec13|Phase 0 Closeout 2026-12-13]].
 - The five Phase 0 repairs (Net duplicate names both ways, `Data.saveConfirmed` predicate guard, Analytics progression enum and level name, Analytics economy argument order, Analytics fake-service test harness) are present in the shared place and were verified in source.
 - Fresh Studio run with Team Create connected: **159 passed, 0 failed, 11 skipped** (Core 23/0/1, Net 54/0/2, Data 36/0/4, Analytics 28/0/2, Receipt 18/0/2). Earlier history: 141/6/11, then a 159/0/11 run taken while Team Create was disconnected.
 - `Phase0Tests` was set back to Enabled = false after the run; a server-only Run then booted cleanly.
