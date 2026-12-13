@@ -180,6 +180,22 @@ return function(ctx: { player: Player })
 		check("MOCK", "an old snapshot is reported first, the fresh one second: confirmed on the fresh one", Data.saveConfirmed(fp, function(saved: any)
 			return saved.coins == 5
 		end, 1))
+
+		-- A Profile:Save exception must return false and still execute the normal listener/event cleanup.
+		local originalSave = profile.Save
+		profile.Save = function()
+			error("save boom (expected in this test)")
+		end
+		local saveCallOk, saveResult = pcall(Data.saveConfirmed, fp, function()
+			return true
+		end, 1)
+		check("MOCK", "a throwing Profile:Save returns false without escaping", saveCallOk and saveResult == false)
+		profile.Save = originalSave
+		profile.saveMode = "ok" -- reset the previous stale-mode delayed callback before the next assertion
+		check("MOCK", "saveConfirmed still works after a throwing Profile:Save", Data.saveConfirmed(fp, function(saved: any)
+			return saved.version == 1
+		end, 1))
+
 		profile.saveMode = "never"
 		local t0 = os.clock()
 		local noReport = Data.saveConfirmed(fp, function()

@@ -92,3 +92,16 @@ Phase 1 blockers separate from Phase 0: the approved owner map is not in the pla
 
 ## H. Final recommendation
 Phase 0 is **Studio-verified, live acceptance outstanding.** The next safe step is a plan, approved by the owner, for a published test place with a non-production store name, a second server, a real test product, and a client script that fires a real remote. Do not start Phase 1 on the grounds that Phase 0 is accepted; accept the foundation for Studio work and keep the five live-only checks on the Phase 0 list.
+
+
+## I. Follow-up hardening (ChatGPT, 2026-12-13)
+
+This section records work after the original closeout audit; it does not replace or rewrite the historical results above.
+
+- **Finding addressed:** N1 was reproduced in the current live source. If `profile:Save()` threw inside `Data.saveConfirmed`, execution previously escaped before disconnecting the `OnAfterSave` and `OnSessionEnd` connections and destroying the temporary BindableEvent.
+- **Code change:** `ServerScriptService.Server.Data` now wraps `profile:Save()` in `pcall`; on error it warns and calls `finish(false)`, allowing the existing cleanup path to run. `ServerScriptService.Server.Tests.DataTests` now includes a MOCK regression test and a recovery-save check.
+- **Verification:** Full connected Studio Play run: **161 passed, 0 failed, 11 skipped** (Core 23/0/1, Net 54/0/2, Data 38/0/4, Analytics 28/0/2, Receipt 18/0/2). The 11 skipped checks remain LIVE-ONLY and are not passes.
+- **Normal boot:** With `Phase0Tests.Enabled = false`, a server-only Run successfully initialized Net, Data, Analytics, and ReceiptService. Test runner was confirmed disabled afterward.
+- **Sync / save:** Team Create remained connected, `sync_failed=false`, no unsynced edits, drafts or pending commits. The place was saved to Roblox; it was **not published**.
+- **Archive:** Updated Data and DataTests files and manifest are on the isolated GitHub review branch. Studio-computed fingerprints match the fetched branch contents. The original pre-repair backup was not changed.
+- **Not tested:** Real DataStore persistence, second-server session locking, mobile network latency, Creator Hub analytics delivery, real Developer Product receipts/retries. Phase 0 remains **Studio-verified, live acceptance outstanding**.

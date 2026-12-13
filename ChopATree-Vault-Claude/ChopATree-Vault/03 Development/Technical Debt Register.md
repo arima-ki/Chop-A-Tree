@@ -17,7 +17,7 @@ Findings transcribed from [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-1
 | F6 | Analytics economy wrapper accepts six Roblox transaction names; game event mapping and additional argument validation incomplete | Low | OPEN | Define mappings and validation when economy events are implemented |
 | F7 | Rate-limit and strike thresholds in Config replicate to clients | Low | OPEN | Review whether values should be server-only |
 | F8 | `Reconcile()` runs before `migrate()` | Low | OPEN | Inspect migration invariants and propose safe order |
-| N1 | If `profile:Save()` throws inside `saveConfirmed`, connections and BindableEvent may leak | Low | OPEN | Re-inspect; add cleanup-safe failure handling only if still present |
+| N1 | If `profile:Save()` throws inside `saveConfirmed`, connections and BindableEvent may leak | Low | RESOLVED (2026-12-13) | `Data.saveConfirmed` now catches the exception, resolves false, and reaches the normal listener/event cleanup. Regression verified in Studio MOCK tests; see the 2026-12-13 hardening session. |
 | N2 | Test modules/fakes are stored in place; inert while runner disabled and refuses outside Studio | Low | OWNER DECISION | Decide release packaging before publishing |
 | N3 | `ServerStorage.Phase0Backup_20261213_ResumeAudit` reportedly contains two empty folders (3 instances) | Housekeeping | OWNER DECISION | Re-inspect before deletion; do not remove without approval |
 
