@@ -36,7 +36,7 @@ Acceptance:
 - [ ] An analytics test event logs: PARTIAL. Studio accepts the calls; Creator Hub delivery is not verified.
 - [ ] Receipt idempotency test passes: PARTIAL. Fake-environment tests pass; no real Developer Product purchase or Roblox retry observed.
 
-Phase 0 exit ("all acceptance tests pass") is **not met**: each item above still has a live-only part. Details and the 11 LIVE-ONLY skips: [[Phase0 Closeout 2026-12-13]].
+Phase 0 exit ("all acceptance tests pass") is **not met**: each item above still has a live-only part. Details and the 11 LIVE-ONLY skips: [[Phase0-Closeout-Dec13|Phase 0 Closeout 2026-12-13]].
 
 ## Phase 1 acceptance (for later)
 - [ ] 8-tester playtest passes the kill criteria (see [[Game Bible]])
