@@ -11,7 +11,7 @@ created: 2026-12-12
 Newest first. Add one entry per session. Use the Session Log template.
 
 ## 2026-12-12 — Vault created; GitHub access check
-- Owner asked for repo access to `arima-ki/ChopATree`. Claude had no GitHub connector or `add_repo` tool; unauthenticated requests failed. See [[Session 2026-12-12]].
+- Owner asked for repo access to `arima-ki/ChopATree`. Claude had no GitHub connector or `add_repo` tool; unauthenticated requests failed. See [[Phase0 Session]].
 - Owner confirmed `CLAUDE_SYNC_TEST.md` was inserted through GitHub (likely Project knowledge sync). Contents: "Created in Obsidian Android to test two-way synchronization."
 - This vault was generated from everything Claude knew.
 

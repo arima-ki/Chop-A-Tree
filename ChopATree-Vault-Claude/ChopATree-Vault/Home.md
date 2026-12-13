@@ -9,7 +9,7 @@ created: 2026-12-12
 # Chop A Tree — Vault Home
 
 > [!important] Owner's standing rule
-> Everything made for Chop A Tree is recorded in this vault: decisions, specs, handoffs, session logs, assets, and progress. Add a note to [[Session 2026-12-12|the session log]] at the end of every working session.
+> Everything made for Chop A Tree is recorded in this vault: decisions, specs, handoffs, session logs, assets, and progress. Add a note to [[Phase0 Session|the session log]] at the end of every working session.
 
 > [!warning] Honest status
 > The design is **v0.3, a draft**. Nothing is confirmed built or playtested. Claude could not inspect the repo `arima-ki/ChopATree` or the live Rustudio place, so implementation status is **UNVERIFIED**. See [[Phase Tracker]].
@@ -41,5 +41,5 @@ created: 2026-12-12
 - [[Operating Rules]] · [[AI Team and Handoffs]] · [[Engineering Standards]] · [[Asset Pipeline]]
 
 **Sources and logs**
-- [[Source Index]] · [[Session 2026-12-12]]
+- [[Source Index]] · [[Phase0 Session]]
 - Templates folder: Session Log, Decision Record, Handoff, Task Packet, Asset Record, Tech Debt
