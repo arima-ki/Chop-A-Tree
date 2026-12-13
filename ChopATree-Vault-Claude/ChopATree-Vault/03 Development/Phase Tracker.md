@@ -11,14 +11,14 @@ updated: 2026-12-13
 # Phase Tracker
 
 > [!note] Update 2026-12-13 (Claude #2, evidence in [[Phase0-Closeout-Dec13|Phase 0 Closeout 2026-12-13]])
-> The 2026-12-12 warning below said Phase 0 had no evidence because Claude could not reach the repo or the live place. That is no longer true. The live place has the Phase 0 modules and a test suite, and a fresh run in Studio with Team Create connected gave **159 passed, 0 failed, 11 skipped** (MOCK and STUDIO only). The 11 skips are LIVE-ONLY checks. Phase 0 is **Studio-verified, live acceptance outstanding**; no acceptance item is fully proven.
+> The 2026-12-12 warning below said Phase 0 had no evidence because Claude could not reach the repo or the live place. That is no longer true. The live place has the Phase 0 modules and a test suite. The initial connected Studio run gave **159 passed, 0 failed, 11 skipped**; the 2026-12-13 save-confirmation hardening follow-up then gave **161 passed, 0 failed, 11 skipped** (MOCK and STUDIO only). The 11 skips are LIVE-ONLY checks. Phase 0 is **Studio-verified, live acceptance outstanding**; no acceptance item is fully proven.
 
 > [!warning] Status was UNVERIFIED (2026-12-12, kept as history)
 > The master doc says nothing is built. The owner asked for Phase 0 to be implemented in Studio via Rustudio, but **no evidence exists in this vault that any of it was built or tested**. Claude had no access to the repo or the live place. Replace "UNVERIFIED" with PASS / FAIL / PARTIAL / SKIP only after real evidence.
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server | Implemented; Studio-verified (159/0/11, 2026-12-13); live acceptance outstanding. Was: Requested, UNVERIFIED |
+| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server | Implemented; Studio-verified (latest 161/0/11, 2026-12-13); live acceptance outstanding. Was: Requested, UNVERIFIED |
 | 1 | Core vertical slice | One plot, one biome, whole extraction loop with Greedmark on PC and Infinix Smart 9 | Not started |
 | 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, both product types; economy re-run | Not started |
@@ -53,5 +53,5 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 ## Next action
 1. Review the verified source archive at [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]]; its five files match fingerprints computed from the live Studio source. Do not use the pre-repair backup as repaired code.
 2. Plan the remaining LIVE-ONLY acceptance tests in an isolated test place with a non-production store name. Obtain the owner's explicit approval before any publish, real DataStore, real purchase, or multi-server live test.
-3. Resolve the Phase 0 engineering findings in [[Technical Debt Register]] by severity and owner approval.
+3. N1 (`Data.saveConfirmed` cleanup on thrown `Profile:Save`) was fixed and regression-tested in Studio on 2026-12-13; see [[Technical Debt Register]] and the Dev Log. Resolve the remaining Phase 0 engineering findings by severity and current-code evidence.
 4. Do not begin Phase 1 until the owner explicitly accepts the remaining Phase 0 risk or the live-only exit criteria are completed.
