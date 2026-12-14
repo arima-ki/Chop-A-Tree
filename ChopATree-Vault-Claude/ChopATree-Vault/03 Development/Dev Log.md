@@ -58,3 +58,6 @@ Tracked in [[Technical Debt Register]]. Keep finding status, severity and next s
 - `DataTests` is unchanged and matches the pre-repair backup fingerprint. The other four are the repaired versions. The original pre-repair archive remains separate and untouched.
 - Team Create was connected at final verification with no sync failures or unsynced edits. No merge to `main` was performed.
 - Combined review branch: `vault-optimization-with-phase0-source/2026-12-13`. The source-only archive branch remains available separately.
+
+## 2026-12-14: Phase 0 Tier A and Tier B live runs in the isolated test experience (Claude #2)
+Owner ran Tier B R1 and R2 (K1, K2) and a Tier A smoke test on live servers of ChopATree_Phase0_Test. Result: one live server held and wrote a ProfileStore lock on the real DataStore (PARTIAL); no second-server handoff observed; criterion 3 stays UNVERIFIED and is deferred by D16. A real client RemoteEvent reached the validated handler on a live server (valid path only). Details and evidence: [[Phase0 Tier A-B Live Tests 2026-12-14]]. Tier A v2 harness is saved, unpublished and untested under [[03 Development/Phase 0 Live Test Harness/README|Phase 0 live test harness]].
