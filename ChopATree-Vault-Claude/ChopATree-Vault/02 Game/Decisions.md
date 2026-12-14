@@ -28,6 +28,21 @@ source: nugget_concept.pdf (Decisions & Risks tab)
 | D14 | Newcomer shield and prestige rejected; tap-chop timing approved for later |
 | D15 | Weather luck ×4, ×7, ×2, ×1.5; Bloodmoon at 20% per hour |
 
+## Approved development-process decision
+
+| # | Decision |
+|---|---|
+| D16 | **Phase 0 live-acceptance testing is deferred by owner decision into Phases 2–3.** Phase 0 remains implemented and Studio-verified, with live acceptance outstanding; the 11 LIVE-ONLY skips must remain recorded as SKIP/UNVERIFIED, never relabelled as PASS. Phase 1 may proceed with this risk explicitly accepted for development progression. Each discrete live-test batch requires the owner's explicit approval before execution. Deferral does not authorize publishing, live DataStore access, multi-server testing, or real purchases by itself. |
+
+### D16 live-test schedule
+
+| Target phase | Deferred live checks | Gate |
+|---|---|---|
+| Phase 2 — Competitive stability | Real server boot/Loader failure behavior; real client-to-server RemoteEvent validation; rate limiting under real/mobile latency; profile save/load persistence across restarts; DataStore failure/throttling behavior; session release on shutdown; cross-server profile lock; Creator Hub analytics delivery and analytics budget under real concurrency | Prepare and present a bounded test plan for each batch. Obtain explicit owner approval before enabling test actions, publishing, accessing a live test DataStore, or starting multiple live servers. Use only the isolated test experience and a non-production store/key namespace. |
+| Phase 3 — Progression and economy | Real Developer Product receipt delivery and Roblox receipt retries/idempotency | Test only against an isolated test experience and explicitly authorized test product. Obtain explicit owner approval before any purchase or receipt test. Never use production products or spend Robux without separate explicit authorization. |
+
+**Approval protocol:** Owner approval is required separately for each live-testing batch, not once for the entire schedule. Before asking, the AI must provide the exact checks, target place/universe, store and key namespace (if applicable), whether publishing or purchases are involved, expected effects, safeguards, rollback/cleanup, and stop conditions. If scope changes, stop and request approval again.
+
 Also approved: pacing targets and 8 h offline cap · bats hit only stump carriers, any stump tier · shovel destroys, no storage · mutation income multipliers separate from weather luck (principle; exact values PROPOSED) · smooth-rendering option in Settings · paid products must not bother free players · purple stand is the Robux Shop.
 
 Owner responses recorded in the doc: not technically a clone of Grow a Garden (kept as perception risk R1); passive income acceptable while sustained CCU holds (R2 on watch list).
