@@ -105,3 +105,17 @@ This section records work after the original closeout audit; it does not replace
 - **Sync / save:** Team Create remained connected, `sync_failed=false`, no unsynced edits, drafts or pending commits. The place was saved to Roblox; it was **not published**.
 - **Archive:** Updated Data and DataTests files and manifest are on the isolated GitHub review branch. Studio-computed fingerprints match the fetched branch contents. The original pre-repair backup was not changed.
 - **Not tested:** Real DataStore persistence, second-server session locking, mobile network latency, Creator Hub analytics delivery, real Developer Product receipts/retries. Phase 0 remains **Studio-verified, live acceptance outstanding**.
+
+
+## J. Owner decision — live-acceptance deferral (2026-12-14)
+
+The owner explicitly chose to defer the remaining Phase 0 LIVE-ONLY acceptance work into Phases 2–3 so Phase 1 development can proceed. This changes scheduling and the accepted development risk; it does not change the historical evidence or the original Phase 0 exit criterion.
+
+- **Phase 0 status:** implemented and Studio-verified (latest suite: 161 passed, 0 failed, 11 LIVE-ONLY skipped); live acceptance remains outstanding. The original "all acceptance tests pass" exit condition is still NOT MET.
+- **Phase 1:** may proceed under this explicit owner risk acceptance. Do not describe Phase 0 as fully live-accepted or all acceptance criteria as passed.
+- **Phase 2:** schedule real server boot/Loader behavior, real client RemoteEvent validation, rate limits under real/mobile latency, real DataStore persistence/restart/failure/throttling/shutdown behavior, cross-server profile locking, and Creator Hub analytics delivery/budget checks.
+- **Phase 3:** schedule real Developer Product receipt delivery and Roblox retry/idempotency checks before real product rollout.
+- **Approval control:** the owner requires a separate explicit approval before each live-test batch. Before requesting approval, provide exact test scope, target place/universe, store/key namespace, publish/purchase requirements, expected effects, safeguards, cleanup/rollback, and stop conditions. The general decision to defer and schedule tests is not permission to execute them.
+- **Safety boundary:** use the isolated test experience and non-production store/key namespace for live data tests. No production DataStore, production purchase, or Robux spending. Any purchase test needs its own explicit authorization and isolated test product.
+
+This section is a dated decision addendum. It does not rewrite the original test results or claim any deferred test has run.
