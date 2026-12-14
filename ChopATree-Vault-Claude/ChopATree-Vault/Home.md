@@ -17,10 +17,10 @@ updated: 2026-12-13
 
 ## Current production state
 - Design authority: `nugget_concept.pdf`, master v0.3 (draft) → [[Game Bible]].
-- Current phase: **Phase 0 closeout / live-only acceptance planning**. Phase 1 has not started.
+- Current priority: **Phase 0 live-acceptance testing preparation and execution** under D17. Phase 0 remains Studio-verified with live acceptance outstanding; the historical 11 skipped checks remain unpassed.
 - Five Phase 0 source files have been exported from live Studio, fingerprint-verified against Studio, and archived in [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]].
 - The original pre-repair backup is archived in [[03 Development/Backup (Phase 0)/MANIFEST (Phase0)|Backup Manifest]]. It is rollback-only and must never overwrite repaired scripts.
-- Live-only acceptance still requires authorized testing with a non-production DataStore name, two live servers, a real test product, and a real client-to-server remote path. No such testing is authorized by this note.
+- Owner decision D17 (2026-12-15) reinstates Phase 0 live-test preparation and acceptance as the immediate priority. The 11 LIVE-ONLY checks remain unpassed until actually tested. Each batch still requires its own explicit approval before execution; use only isolated test infrastructure and non-production store/key namespaces.
 - Current GitHub vault baseline: `main` at `e19dccad074b5f443a4187c4e1a72b1ece6a93f1` when this update was prepared. This branch is isolated from `main`.
 
 ## Start here (AI agents and collaborators)

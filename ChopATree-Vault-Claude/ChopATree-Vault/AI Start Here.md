@@ -13,9 +13,9 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - One production: Roblox place ChopAtree, place ID `99568640958553`, universe ID `10781856284`.
 - Owner operates through Rustudio on Android.
 - Phase 0 modules and five repairs are in shared Studio source. Latest connected Studio run: **161 passed, 0 failed, 11 LIVE-ONLY skipped**. MOCK and STUDIO passes do not prove live-only behavior.
-- Phase 0 is **implemented and Studio-verified; live acceptance outstanding and owner-deferred into Phases 2–3**. Its original "all acceptance tests pass" exit condition remains unmet. Do not call the 11 skipped checks passed.
-- Owner decision D16 permits Phase 1 to proceed with this explicitly recorded risk acceptance. It does **not** authorize live tests, publishing, live DataStore access, multi-server test actions, or purchases.
-- Each live-test batch requires separate explicit owner approval. Read [[Decisions#Approved development-process decision|D16]] and [[03 Development/Phase Tracker]] before planning or executing tests.
+- Phase 0 is **implemented and Studio-verified; live acceptance remains outstanding**. Its original "all acceptance tests pass" exit condition remains unmet. Preserve the historical 161 passed / 0 failed / 11 LIVE-ONLY skipped result; skipped checks are not passes.
+- Owner decision D17 (2026-12-15) supersedes D16's scheduling deferral and makes Phase 0 live-test preparation and acceptance the immediate priority. Begin with source inspection, bounded test plans, safeguards, and test-place readiness.
+- D17 does **not** itself authorize publishing, live DataStore access, multi-server execution, purchases, or Robux spending. Obtain explicit owner approval for each defined live-test batch before executing it. Read [[Decisions#Approved development-process decision|D17]] and [[03 Development/Phase Tracker]].
 - The five repaired Luau source files are archived and fingerprint-verified in [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]]. The separate pre-repair backup remains rollback-only; never mistake it for repaired code.
 - The original pre-repair backup and manifest are rollback-only. Never overwrite or delete them.
 
@@ -42,6 +42,6 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 
 ## Immediate priorities
 1. Preserve the verified repaired-source archive and keep the original pre-repair archive unchanged.
-2. Proceed with Phase 1 under D16; keep deferred Phase 0 live checks scheduled in Phases 2–3.
-3. Obtain explicit owner approval separately before each live-test batch and before any publish, live DataStore access, multi-server test action, or purchase.
-4. Resolve approved technical debt only after current-code inspection and required approval.
+2. Resume Phase 0 live-acceptance work as the immediate priority: inspect the current test harness and prepare Batch A's exact plan first.
+3. Do not execute a live batch until its bounded plan is presented and explicitly approved by the owner; D17 is not blanket execution authorization.
+4. Keep all live tests isolated from production data/products; resolve approved technical debt only after current-code inspection and required approval.
