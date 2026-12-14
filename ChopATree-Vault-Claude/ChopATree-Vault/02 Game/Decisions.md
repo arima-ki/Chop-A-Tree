@@ -28,6 +28,39 @@ source: nugget_concept.pdf (Decisions & Risks tab)
 | D14 | Newcomer shield and prestige rejected; tap-chop timing approved for later |
 | D15 | Weather luck ×4, ×7, ×2, ×1.5; Bloodmoon at 20% per hour |
 
+## Approved development-process decision
+
+| # | Decision |
+|---|---|
+| D16 | **HISTORICAL — superseded 2026-12-15.** The owner originally deferred Phase 0 live-acceptance testing into Phases 2–3. Retained below for auditability; D17 now governs scheduling. |
+
+### D16 historical schedule (superseded by D17)
+
+The following schedule records the 2026-12-14 deferral and is retained as historical context only.
+
+| Target phase | Deferred live checks | Gate |
+|---|---|---|
+| Phase 2 — Competitive stability | Real server boot/Loader failure behavior; real client-to-server RemoteEvent validation; rate limiting under real/mobile latency; profile save/load persistence across restarts; DataStore failure/throttling behavior; session release on shutdown; cross-server profile lock; Creator Hub analytics delivery and analytics budget under real concurrency | Prepare and present a bounded test plan for each batch. Obtain explicit owner approval before enabling test actions, publishing, accessing a live test DataStore, or starting multiple live servers. Use only the isolated test experience and a non-production store/key namespace. |
+| Phase 3 — Progression and economy | Real Developer Product receipt delivery and Roblox receipt retries/idempotency | Test only against an isolated test experience and explicitly authorized test product. Obtain explicit owner approval before any purchase or receipt test. Never use production products or spend Robux without separate explicit authorization. |
+
+**Approval protocol:** Owner approval is required separately for each live-testing batch, not once for the entire schedule. Before asking, the AI must provide the exact checks, target place/universe, store and key namespace (if applicable), whether publishing or purchases are involved, expected effects, safeguards, rollback/cleanup, and stop conditions. If scope changes, stop and request approval again.
+
+| D17 | **Phase 0 live-testing work is reinstated as the immediate development priority (owner decision, 2026-12-15).** D17 supersedes D16's scheduling deferral. Prepare and execute the remaining Phase 0 LIVE-ONLY acceptance work in bounded batches, starting with non-purchase checks. The original Phase 0 exit condition remains unmet until evidence proves each criterion. Every live-test batch still requires a specific test plan and the owner's explicit approval before execution. This decision does not authorize publishing, live DataStore access, multi-server actions, purchases, or Robux spending by itself. |
+
+### D17 active Phase 0 live-test plan
+
+| Batch | Checks | Constraints |
+|---|---|---|
+| A — boot/network | Real test-server boot/Loader failure; real client-to-server RemoteEvent validation; rate limits under real/mobile latency | Isolated test experience only. |
+| B — data/session | Non-production DataStore persistence across restarts; failures/throttling; shutdown session release; cross-server profile lock using two distinct live servers | Dedicated non-production store name and key prefix only. |
+| C — analytics | Creator Hub event delivery and analytics budget under controlled concurrency | Isolated test experience; define expected dashboard evidence. |
+| D — receipts | Real Developer Product receipt delivery and Roblox retry/idempotency | Separate batch, isolated test product; separate approval before any purchase or Robux spend. |
+
+**D17 execution protocol:** Begin immediately with source inspection, bounded test-plan preparation, safeguards, and test-place readiness. Before each live batch, present exact checks, target place/universe, store/key namespace, publish requirements, purchase/Robux implications, expected effects, safeguards, rollback/cleanup, and stop conditions. Wait for the owner's explicit approval of that batch before enabling actions or executing it. Reapproval is required if scope changes.
+
+**Evidence rule:** Preserve the historical 161 passed / 0 failed / 11 LIVE-ONLY skipped result. The 11 skips remain SKIP/UNVERIFIED until the corresponding live behavior is actually observed. Documentation changes are not test passes.
+
+
 Also approved: pacing targets and 8 h offline cap · bats hit only stump carriers, any stump tier · shovel destroys, no storage · mutation income multipliers separate from weather luck (principle; exact values PROPOSED) · smooth-rendering option in Settings · paid products must not bother free players · purple stand is the Robux Shop.
 
 Owner responses recorded in the doc: not technically a clone of Grow a Garden (kept as perception risk R1); passive income acceptable while sustained CCU holds (R2 on watch list).
