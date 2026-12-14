@@ -10,15 +10,15 @@ updated: 2026-12-14
 
 # Phase Tracker
 
-> [!note] Update 2026-12-14 — owner-approved live-test deferral
-> The owner decided to defer the remaining Phase 0 LIVE-ONLY acceptance checks into Phases 2–3 so Phase 1 development can proceed. This is a scheduling/risk-acceptance decision, **not a test pass** and not a claim that Phase 0 met its original exit condition. The latest connected Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**. See [[Decisions#Approved development-process decision|D16]] and [[Phase0-Closeout-Dec13|Phase 0 Closeout]].
+> [!important] Update 2026-12-15 — Phase 0 live testing reinstated
+> Owner decision D17 supersedes D16's scheduling deferral. Phase 0 live-test preparation and acceptance are now the immediate development priority. The latest verified Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**; no skipped check is a pass. Prepare bounded test batches and obtain explicit approval for each batch before execution. See [[Decisions#Approved development-process decision|D17]].
 
 > [!warning] Historical status (2026-12-12, retained)
 > The master doc said nothing was built. The owner asked for Phase 0 to be implemented in Studio via Rustudio, but no evidence existed in this vault at that time. That historical UNVERIFIED status is superseded by the evidence below.
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server | Implemented; Studio-verified (161/0/11, 2026-12-13); live acceptance deferred by owner into Phases 2–3 |
+| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server, with all live-only acceptance checks proven | Implemented; Studio-verified (161/0/11, 2026-12-13); live acceptance outstanding; active priority under D17 |
 | 1 | Core vertical slice | One plot, one biome, whole extraction loop with Greedmark on PC and Infinix Smart 9 | Not started; may proceed under D16 risk acceptance |
 | 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started; includes scheduled Phase 0 live-test batches per D16 |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, both product types; economy re-run | Not started; includes real receipt/retry acceptance before real product rollout |
@@ -35,13 +35,15 @@ Acceptance:
 
 **Original Phase 0 exit condition ("all acceptance tests pass") remains NOT MET.** Owner-approved decision D16 defers the live-only portions; it does not convert PARTIAL/UNVERIFIED checks into PASS. The Phase 0 implementation is accepted for continued development progression, not certified as having completed all original acceptance criteria.
 
-## Deferred live-test schedule (D16)
-| Target phase | Checks to complete | Restrictions |
+## Active Phase 0 live-test plan (D17)
+| Batch | Checks to complete | Restrictions |
 |---|---|---|
-| Phase 2 | Real server boot/Loader failure; real client RemoteEvent; rate limits under real/mobile latency; real DataStore save/load across restarts; DataStore failures/throttling; session release on shutdown; cross-server profile lock; Creator Hub analytics delivery and budget under real concurrency | Isolated test experience and non-production store/key namespace only. Obtain explicit owner approval for each test batch before enabling actions, publishing, accessing live test DataStores, or launching multiple servers. |
-| Phase 3 | Real Developer Product receipt delivery and Roblox retry/idempotency | Isolated test experience/product only; explicit owner approval before purchase or receipt testing. No production product or Robux spend without separate explicit authorization. |
+| A — boot/network | Real test-server boot/Loader failure; real client RemoteEvent validation; rate limits under real/mobile latency | Isolated test experience only; publish only after the exact batch plan is presented and approved. |
+| B — data/session | Non-production DataStore persistence across restarts; failures/throttling; shutdown session release; cross-server profile lock using two distinct live servers | Dedicated non-production store name and key prefix only; never production namespaces. |
+| C — analytics | Creator Hub event delivery and analytics budget under controlled concurrency | Isolated test experience; define expected event/dashboard evidence. |
+| D — receipts | Real Developer Product receipt delivery and Roblox retry/idempotency | Separate batch; isolated test product; explicit approval before any purchase or Robux spend. |
 
-**Per-batch approval rule:** Before each batch, provide exact scope, place/universe, store/key namespace, publishing/purchase requirements, expected effects, safeguards, cleanup/rollback and stop conditions. Wait for the owner's explicit approval. Re-approval is required if scope changes.
+**Per-batch approval rule:** Work may begin now on inspection, planning, safeguards and test-place readiness. Before executing each batch, present exact scope, place/universe, store/key namespace, publishing/purchase requirements, expected effects, safeguards, cleanup/rollback and stop conditions. Wait for explicit owner approval. Reapproval is required if scope changes. Start with non-purchase tests; receipt testing remains separately gated.
 
 ## Phase 1 acceptance (for later)
 - [ ] 8-tester playtest passes the kill criteria (see [[Game Bible]])
@@ -56,7 +58,7 @@ Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, r
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
-1. Proceed with Phase 1 Core Vertical Slice planning/implementation under the owner's D16 risk acceptance; do not represent Phase 0 live acceptance as passed.
-2. Keep all 11 LIVE-ONLY checks visible as deferred work and schedule them in the Phase 2/3 matrix above.
-3. Before each live-test batch, present its bounded test plan and wait for explicit owner approval; the standing deferral is not execution authorization.
+1. Resume Phase 0 live-acceptance work immediately. Inspect the current test harness and prepare Batch A's bounded test plan.
+2. Preserve all 11 historical LIVE-ONLY skips as SKIP/UNVERIFIED until actually tested.
+3. Obtain explicit owner approval for each live-test batch before execution; D17 changes priority, not execution authorization.
 4. Re-inspect current code and resolve technical debt by severity and evidence; see [[Technical Debt Register]].
