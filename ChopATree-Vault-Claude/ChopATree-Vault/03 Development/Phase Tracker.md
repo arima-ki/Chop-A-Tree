@@ -5,26 +5,23 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Phase Tracker
 
-> [!note] Update 2026-12-13 (Claude #2, evidence in [[Phase0-Closeout-Dec13|Phase 0 Closeout 2026-12-13]])
-> The 2026-12-12 warning below said Phase 0 had no evidence because Claude could not reach the repo or the live place. That is no longer true. The live place has the Phase 0 modules and a test suite. The initial connected Studio run gave **159 passed, 0 failed, 11 skipped**; the 2026-12-13 save-confirmation hardening follow-up then gave **161 passed, 0 failed, 11 skipped** (MOCK and STUDIO only). The 11 skips are LIVE-ONLY checks. Phase 0 is **Studio-verified, live acceptance outstanding**; no acceptance item is fully proven.
+> [!note] Update 2026-12-14 — owner-approved live-test deferral
+> The owner decided to defer the remaining Phase 0 LIVE-ONLY acceptance checks into Phases 2–3 so Phase 1 development can proceed. This is a scheduling/risk-acceptance decision, **not a test pass** and not a claim that Phase 0 met its original exit condition. The latest connected Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**. See [[Decisions#Approved development-process decision|D16]] and [[Phase0-Closeout-Dec13|Phase 0 Closeout]].
 
-> [!warning] Status was UNVERIFIED (2026-12-12, kept as history)
-> The master doc says nothing is built. The owner asked for Phase 0 to be implemented in Studio via Rustudio, but **no evidence exists in this vault that any of it was built or tested**. Claude had no access to the repo or the live place. Replace "UNVERIFIED" with PASS / FAIL / PARTIAL / SKIP only after real evidence.
+> [!warning] Historical status (2026-12-12, retained)
+> The master doc said nothing was built. The owner asked for Phase 0 to be implemented in Studio via Rustudio, but no evidence existed in this vault at that time. That historical UNVERIFIED status is superseded by the evidence below.
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server | Implemented; Studio-verified (latest 161/0/11, 2026-12-13); live acceptance outstanding. Was: Requested, UNVERIFIED |
-| 1 | Core vertical slice | One plot, one biome, whole extraction loop with Greedmark on PC and Infinix Smart 9 | Not started |
-| 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started |
-| 3 | Progression and economy | Axes, training, Run Multiplier, plots, both product types; economy re-run | Not started |
-| 4 | Signature spectacle | Rare trees, one Colossal Tree Event, mutation showcase on baseline phone | Not started |
-| 5 | Collection and social | Encyclopedia, showcase, rankings, challenges | Not started |
-| 6 | Expansion and live ops | More species, World Tree Siege, Golden Tree Rush, seasons | Not started |
+| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server | Implemented; Studio-verified (161/0/11, 2026-12-13); live acceptance deferred by owner into Phases 2–3 |
+| 1 | Core vertical slice | One plot, one biome, whole extraction loop with Greedmark on PC and Infinix Smart 9 | Not started; may proceed under D16 risk acceptance |
+| 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started; includes scheduled Phase 0 live-test batches per D16 |
+| 3 | Progression and economy | Axes, training, Run Multiplier, plots, both product types; economy re-run | Not started; includes real receipt/retry acceptance before real product rollout |
 
 ## Phase 0 checklist
 Scope: Loader · Config · Net · Data (ProfileStore) · Analytics · receipt handler skeleton · anti-exploit basics. **No gameplay.**
@@ -36,7 +33,15 @@ Acceptance:
 - [ ] An analytics test event logs: PARTIAL. Studio accepts the calls; Creator Hub delivery is not verified.
 - [ ] Receipt idempotency test passes: PARTIAL. Fake-environment tests pass; no real Developer Product purchase or Roblox retry observed.
 
-Phase 0 exit ("all acceptance tests pass") is **not met**: each item above still has a live-only part. Details and the 11 LIVE-ONLY skips: [[Phase0-Closeout-Dec13|Phase 0 Closeout 2026-12-13]].
+**Original Phase 0 exit condition ("all acceptance tests pass") remains NOT MET.** Owner-approved decision D16 defers the live-only portions; it does not convert PARTIAL/UNVERIFIED checks into PASS. The Phase 0 implementation is accepted for continued development progression, not certified as having completed all original acceptance criteria.
+
+## Deferred live-test schedule (D16)
+| Target phase | Checks to complete | Restrictions |
+|---|---|---|
+| Phase 2 | Real server boot/Loader failure; real client RemoteEvent; rate limits under real/mobile latency; real DataStore save/load across restarts; DataStore failures/throttling; session release on shutdown; cross-server profile lock; Creator Hub analytics delivery and budget under real concurrency | Isolated test experience and non-production store/key namespace only. Obtain explicit owner approval for each test batch before enabling actions, publishing, accessing live test DataStores, or launching multiple servers. |
+| Phase 3 | Real Developer Product receipt delivery and Roblox retry/idempotency | Isolated test experience/product only; explicit owner approval before purchase or receipt testing. No production product or Robux spend without separate explicit authorization. |
+
+**Per-batch approval rule:** Before each batch, provide exact scope, place/universe, store/key namespace, publishing/purchase requirements, expected effects, safeguards, cleanup/rollback and stop conditions. Wait for the owner's explicit approval. Re-approval is required if scope changes.
 
 ## Phase 1 acceptance (for later)
 - [ ] 8-tester playtest passes the kill criteria (see [[Game Bible]])
@@ -51,7 +56,7 @@ Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, r
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
-1. Review the verified source archive at [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]]; its five files match fingerprints computed from the live Studio source. Do not use the pre-repair backup as repaired code.
-2. Plan the remaining LIVE-ONLY acceptance tests in an isolated test place with a non-production store name. Obtain the owner's explicit approval before any publish, real DataStore, real purchase, or multi-server live test.
-3. N1 (`Data.saveConfirmed` cleanup on thrown `Profile:Save`) was fixed and regression-tested in Studio on 2026-12-13; see [[Technical Debt Register]] and the Dev Log. Resolve the remaining Phase 0 engineering findings by severity and current-code evidence.
-4. Do not begin Phase 1 until the owner explicitly accepts the remaining Phase 0 risk or the live-only exit criteria are completed.
+1. Proceed with Phase 1 Core Vertical Slice planning/implementation under the owner's D16 risk acceptance; do not represent Phase 0 live acceptance as passed.
+2. Keep all 11 LIVE-ONLY checks visible as deferred work and schedule them in the Phase 2/3 matrix above.
+3. Before each live-test batch, present its bounded test plan and wait for explicit owner approval; the standing deferral is not execution authorization.
+4. Re-inspect current code and resolve technical debt by severity and evidence; see [[Technical Debt Register]].

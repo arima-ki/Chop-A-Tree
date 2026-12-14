@@ -2,20 +2,22 @@
 title: AI Start Here
 tags: [process, ai, handoff]
 created: 2026-12-13
+updated: 2026-12-14
 ---
 
 # AI Start Here — Chop A Tree
 
 Mandatory entry point for every AI account. This is navigation, not a replacement for source documents.
 
-## Current state (evidence dated 2026-12-13)
+## Current state (evidence dated 2026-12-13; owner decision recorded 2026-12-14)
 - One production: Roblox place ChopAtree, place ID `99568640958553`, universe ID `10781856284`.
 - Owner operates through Rustudio on Android.
-- Phase 0 modules and five repairs are reported in shared Studio source. Claude #2 reported a fresh connected Studio run: **159 passed, 0 failed, 11 LIVE-ONLY skipped**.
-- Phase 0 is **Studio-verified; live acceptance outstanding**. The five acceptance criteria are not fully proven. Phase 1 has not started.
+- Phase 0 modules and five repairs are in shared Studio source. Latest connected Studio run: **161 passed, 0 failed, 11 LIVE-ONLY skipped**. MOCK and STUDIO passes do not prove live-only behavior.
+- Phase 0 is **implemented and Studio-verified; live acceptance outstanding and owner-deferred into Phases 2–3**. Its original "all acceptance tests pass" exit condition remains unmet. Do not call the 11 skipped checks passed.
+- Owner decision D16 permits Phase 1 to proceed with this explicitly recorded risk acceptance. It does **not** authorize live tests, publishing, live DataStore access, multi-server test actions, or purchases.
+- Each live-test batch requires separate explicit owner approval. Read [[Decisions#Approved development-process decision|D16]] and [[03 Development/Phase Tracker]] before planning or executing tests.
 - The five repaired Luau source files are archived and fingerprint-verified in [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]]. The separate pre-repair backup remains rollback-only; never mistake it for repaired code.
 - The original pre-repair backup and manifest are rollback-only. Never overwrite or delete them.
-- Live-only tests require an isolated, non-production test setup and explicit owner approval.
 
 ## Read order
 1. [[Working Agreement]] — roles, authority, environment, evidence and change control.
@@ -40,8 +42,6 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 
 ## Immediate priorities
 1. Preserve the verified repaired-source archive and keep the original pre-repair archive unchanged.
-2. Plan remaining LIVE-ONLY acceptance work; get owner approval before any live test.
-3. Resolve approved technical debt only after current-code inspection and required approval.
-4. Do not start Phase 1 until Phase 0 exit is explicitly accepted.
-
-Use the Task Packet and Handoff formats in [[AI Team and Handoffs]]. Every handoff must identify paths, branch/commit, environment, tests, sync state, risks, decisions needed and next action.
+2. Proceed with Phase 1 under D16; keep deferred Phase 0 live checks scheduled in Phases 2–3.
+3. Obtain explicit owner approval separately before each live-test batch and before any publish, live DataStore access, multi-server test action, or purchase.
+4. Resolve approved technical debt only after current-code inspection and required approval.
