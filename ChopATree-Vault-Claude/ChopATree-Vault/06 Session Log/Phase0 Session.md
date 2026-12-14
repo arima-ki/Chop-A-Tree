@@ -13,7 +13,7 @@ Verify private repo access (`arima-ki/ChopATree`), then create this Obsidian vau
 
 ## What happened
 1. Owner asked Claude to verify GitHub access and read the repo. **FAIL:** no GitHub connector in the session; unauthenticated API request returned 403, repo web URL 404; no credentials in the sandbox.
-2. Owner asked to read `CLAUDE_SYNC_TEST.md`. Read as an attached Project file, not from GitHub. The attached name was `CLAUDE_SYNC_TEST.md.md`. Owner confirmed it came from `arima-ki/ChopATree`.
+2. Owner asked to read `CLAUDE_SYNC_TEST.8md`. Read as an attached Project file, not from GitHub. The attached name was `CLAUDE_SYNC_TEST.md.md`. Owner confirmed it came from `arima-ki/ChopATree`.
 3. Owner asked for an `add_repo` or equivalent tool. **None available.** Supported alternatives: Project GitHub sync (snapshots), Claude Code, paste/upload.
 4. Owner asked for a vault covering the owner, the game, and the development flow. This vault was created.
 
