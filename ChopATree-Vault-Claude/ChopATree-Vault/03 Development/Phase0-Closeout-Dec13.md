@@ -119,3 +119,17 @@ The owner explicitly chose to defer the remaining Phase 0 LIVE-ONLY acceptance w
 - **Safety boundary:** use the isolated test experience and non-production store/key namespace for live data tests. No production DataStore, production purchase, or Robux spending. Any purchase test needs its own explicit authorization and isolated test product.
 
 This section is a dated decision addendum. It does not rewrite the original test results or claim any deferred test has run.
+
+
+## K. Owner decision — live testing reinstated (2026-12-15)
+
+The owner reversed the 2026-12-14 scheduling deferral and directed that Phase 0 live-acceptance testing resume as the immediate development priority. This decision supersedes D16's Phase 2–3 scheduling, but does not alter historical test results.
+
+- **Current priority:** inspect the current test harness and prepare bounded live-test batches, beginning with non-purchase boot/network checks.
+- **Evidence remains unchanged:** the latest Studio suite is 161 passed, 0 failed, 11 LIVE-ONLY skipped. The 11 checks remain SKIP/UNVERIFIED until actually run and observed. The original Phase 0 exit condition remains NOT MET until acceptance evidence supports it.
+- **Execution gate:** each batch requires a specific plan and the owner's explicit approval before execution. This general instruction to resume testing is not blanket authorization to publish, access a live DataStore, launch multiple live servers, or make purchases.
+- **Isolation:** use only the dedicated Phase 0 test experience and non-production DataStore name/key prefix. Never use production DataStores, production products, or production player data.
+- **Receipts:** real receipt/retry testing is a separate batch using an isolated test product; obtain separate explicit approval before any purchase or Robux spend.
+- **Required plan before each batch:** exact checks, place/universe, store/key namespace, publish/purchase requirements, expected effects, safeguards, rollback/cleanup, and stop conditions. Reapproval is required if scope changes.
+
+This addendum supersedes the scheduling portion of section J only. Section J remains an accurate historical record of the 2026-12-14 decision; neither section changes original test evidence.
