@@ -13,19 +13,19 @@ created: 2026-12-12
 > Claude's stored notes from earlier conversations disagree with the final `nugget_concept.pdf` v0.3 in several places. The master instruction says the PDF governs, so **the PDF wins until the owner says otherwise**. These items need the owner's confirmation.
 
 ## Earlier feedback that differs from the PDF
-| Topic | Earlier note (owner feedback on a draft) | PDF v0.3 says |
-|---|---|---|
-| Bats | Can hit any player in any biome | Only carriers of a stump, any tier (APPROVED) |
-| Purple stand | Becomes the Egg shop; Robux shop as a HUD/GUI | Purple stand = Robux Shop; no Egg shop |
-| Encyclopedia | Renamed "Index"; hidden until owned | Called Tree Encyclopedia (S16, PROPOSED) |
-| Terminology | "species" and "specimen" renamed to "tree" | Still uses species/specimen |
-| Sizes | Small, Big, Huge, Titanic, Colossal; income only | Small, Medium, Large, Gigantic |
-| Celestial | Renamed Colossal | Celestial |
-| Rankings/goals (S17) | Rejected | PROPOSED, in scope as "basic rankings" |
-| Scripted first Greedmark encounter | Rejected | PROPOSED in first-session flow |
-| Cut-order proposal | Rejected | Still listed as PROPOSED |
-| Walk speed cap | Should scale (like Steal a Brainrot), not stay at 46–48 | Cap 48 |
-| Pedestal showcase | Kept, own trees, on the map only | S9 PROPOSED |
+| Topic                              | Earlier note (owner feedback on a draft)                | PDF v0.3 says                                 |
+| ---------------------------------- | ------------------------------------------------------- | --------------------------------------------- |
+| Bats                               | Can hit any player in any biome                         | Only carriers of a stump, any tier (APPROVED) |
+| Purple stand                       | Becomes the Egg shop; Robux shop as a HUD/GUI           | Purple stand = Robux Shop; no Egg shop        |
+| Encyclopedia                       | Renamed "Index"; hidden until owned                     | Called Tree Encyclopedia (S16, PROPOSED)      |
+| Terminology                        | "species" and "specimen" renamed to "tree"              | Still uses species/specimen                   |
+| Sizes                              | Small, Big, Huge, Titanic, Colossal; income only        | Small, Medium, Large, Gigantic                |
+| Celestial                          | Renamed Colossal                                        | Celestial                                     |
+| Rankings/goals (S17)               | Rejected                                                | PROPOSED, in scope as "basic rankings"        |
+| Scripted first Greedmark encounter | Rejected                                                | PROPOSED in first-session flow                |
+| Cut-order proposal                 | Rejected                                                | Still listed as PROPOSED                      |
+| Walk speed cap                     | Should scale (like Steal a Brainrot), not stay at 46–48 | Cap 48                                        |
+| Pedestal showcase                  | Kept, own trees, on the map only                        | S9 PROPOSED                                   |
 
 ## Superseded by v0.3 (do not build)
 Fruit and fruit selling · Sell Stand · Robux-paid eggs and the Bloodveil Egg · coin-egg economy · sprinklers · treadmills · old weather table (Thunderstorm 10%/25 min "Shocked", Bloodmoon 15%/25 min x2.5, Midas Rain 20%/20 min, Galewind 35%/10 min) · "Amber after 24 h of perfect play" · v0.2 axe prices · v0.2 rule that any player can be hit with a bat · signature trees only in Tiers 4–6.
