@@ -27,7 +27,7 @@ updated: 2026-12-15
 Scope: Loader · Config · Net · Data (ProfileStore) · Analytics · receipt handler skeleton · anti-exploit basics. **No gameplay.**
 Deliverables: modules, a test place, save round-trip tests, a test receipt product.
 Acceptance:
-- [ ] Bad remotes rejected: PARTIAL (2026-12-13). Simulated and validated calls pass; the real client-to-server RemoteEvent path and mobile latency are not tested.
+- [ ] Bad remotes rejected: PARTIAL overall. Batch A live T2 payload validation PASS (1 valid handled, 4 invalid rejected); T3a cadence PASS (15/15, zero strikes); T3b burst outcome PASS (3 handled, 7 rejected) but procedure PARTIAL due reported misclick. Network type was not recorded and numeric RTT is not measured. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]].
 - [ ] A profile saves and loads: PARTIAL. Tier B now proves a synthetic live ProfileStore save/readback across two server JobIds; actual restart/rejoin lifecycle, DataStore failures/throttling, shutdown release, and full player-profile integration remain untested.
 - [x] A second server cannot take over a held synthetic profile: PASS (LIVE, 2026-12-15). A released after 18 writes; a distinct server then acquired, wrote 3 records, released, and a later readback session released. See [[Phase0-Tier-B-Live-Evidence-2026-12-15]].
 - [ ] An analytics test event logs: PARTIAL. Studio accepts the calls; Creator Hub delivery is not verified.
@@ -39,10 +39,14 @@ Acceptance:
 
 The synthetic cross-server ProfileStore handoff passed in the isolated test experience. The read-only inspection showed 25 saved records: 18 A_WRITE, 1 A_RELEASE, 1 B_ACQUIRED, 3 B_WRITE, 1 B_RELEASE, and 1 READBACK_RELEASE; two distinct server JobIds; and activeSession=none. A final external save was separately confirmed by OnAfterSave. Inspection did not change records. This closes the cross-server session-lock handoff check only; it does not close the remaining Batch B persistence/restart, failure/throttling, shutdown, or player-profile integration checks. Full details: [[Phase0-Tier-B-Live-Evidence-2026-12-15]].
 
+## Phase 0 Batch A live evidence (2026-12-15)
+
+**Batch A: PASS WITH EVIDENCE LIMITATIONS.** In the isolated test place, live T2 validation, T3a cadence, T3b burst outcome, Loader require/init failure handling, restoration, and final boot were observed. T3b procedure is PARTIAL due a reported misclick; network type and numeric RTT remain UNVERIFIED; final A1/A5 live smoke was owner-reported without a screenshot, with Studio Play corroboration. Restored test place is PlaceVersion 33, with original Main restored and temporary fixtures removed. Full evidence: [[Phase0-Batch-A-Live-Evidence-2026-12-15]].
+
 ## Active Phase 0 live-test plan (D17)
 | Batch | Checks to complete | Restrictions |
 |---|---|---|
-| A — boot/network | Real test-server boot/Loader failure; real client RemoteEvent validation; rate limits under real/mobile latency | Isolated test experience only; publish only after the exact batch plan is presented and approved. |
+| A — boot/network | **PASS WITH EVIDENCE LIMITATIONS (2026-12-15).** T2, T3a, T3b outcome, require/init failure, restoration, and final boot outcome observed. T3b procedure PARTIAL; network type/RTT UNVERIFIED. | Completed in isolated test place only; restored stable version 33. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. |
 | B — data/session | **Cross-server synthetic ProfileStore lock handoff: PASS (2026-12-15).** Remaining: non-production DataStore persistence across actual restarts/rejoin; failures/throttling; shutdown session release; full player-profile integration. | Dedicated non-production store name and key prefix only; never production namespaces. |
 | C — analytics | Creator Hub event delivery and analytics budget under controlled concurrency | Isolated test experience; define expected event/dashboard evidence. |
 | D — receipts | Real Developer Product receipt delivery and Roblox retry/idempotency | Separate batch; isolated test product; explicit approval before any purchase or Robux spend. |
@@ -62,7 +66,7 @@ Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, r
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
-1. Batch A bounded live-test plan prepared: [[Phase0-Batch-A-Boot-Network-Test-Plan-2026-12-15]]. Execution remains blocked pending explicit owner approval and resolution of the Rustudio unsaved-change state recorded in the plan.
+1. Batch A is executed and restored: [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. Next: proceed to Batch B planning/inspection only; keep production namespaces excluded.
 2. Preserve all 11 historical LIVE-ONLY skips as SKIP/UNVERIFIED until actually tested.
 3. Obtain explicit owner approval for each live-test batch before execution; D17 changes priority, not execution authorization.
 4. Re-inspect current code and resolve technical debt by severity and evidence; see [[Technical Debt Register]].

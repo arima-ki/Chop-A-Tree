@@ -6,7 +6,7 @@ tags:
   - batch-a
   - test-plan
 created: 2026-12-15
-status: DRAFT — OWNER APPROVAL REQUIRED
+status: EXECUTED — RESTORED; EVIDENCE QUALIFIED
 ---
 
 # Phase 0 Batch A — Boot and Network Live Test Plan
@@ -17,7 +17,7 @@ Target experience: `ChopATree_Phase0_Test`
 Target place ID: `122381743902063`
 Target universe ID: `10787052135`
 Test category: LIVE, non-purchase, isolated test experience
-Approval status: **NOT APPROVED FOR EXECUTION**
+Approval status: **OWNER AUTHORIZED EXECUTION (2026-12-15)**
 
 ## 1. Objective and boundaries
 
@@ -109,7 +109,7 @@ Each test calls RESET first, which clears that player's strikes and token bucket
 
 The current probe counts accepted/rejected requests but does not measure precise round-trip latency. T3a can establish whether a legitimate cadence survives the actual mobile network path without being rate-limited; it must not be described as an RTT benchmark.
 
-## 3. Exact execution sequence — pending approval
+## 3. Exact execution sequence — executed
 
 ### A0 — preflight and build freeze
 
@@ -220,7 +220,7 @@ The exact number of publishes may be reduced only if a safe isolated failure har
 
 No purchase or Robux spend is involved. No production DataStore access is involved. The existing Tier B code is present in the test place, so the operator must not press its controls during this batch.
 
-**This document is a plan, not authorization. No Batch A execution or publication has occurred.**
+**Execution completed in the isolated test experience only.** See the execution record and evidence-qualified results in the closeout note.
 
 ## 6. Acceptance matrix
 
@@ -241,3 +241,8 @@ The current Tier A harness verifies acceptance counts under real client-to-serve
 ## 8. Decision gate
 
 The owner must approve this exact Batch A plan before any test action, source edit for failure fixtures, save, or publish. If the owner changes the scope, place, build, or expected effects, stop and present the revised plan for approval.
+
+
+## 9. Final execution status
+
+Batch A was executed under owner authorization and restored in the isolated test experience. Verdict: **PASS WITH EVIDENCE LIMITATIONS**. T2, T3a, T3b outcome, require-failure, init-failure, restoration, and final boot outcome were observed. T3b procedure is PARTIAL because the owner reported a misclick; network type and numeric RTT are UNVERIFIED; final live smoke is owner-reported without screenshot evidence. The restored place is PlaceVersion 33 with original Main source and no temporary fixture. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]].
