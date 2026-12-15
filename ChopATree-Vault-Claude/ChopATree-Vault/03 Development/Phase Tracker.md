@@ -10,8 +10,8 @@ updated: 2026-12-14
 
 # Phase Tracker
 
-> [!important] Update 2026-12-15 — Phase 0 live testing reinstated
-> Owner decision D17 supersedes D16's scheduling deferral. Phase 0 live-test preparation and acceptance are now the immediate development priority. The latest verified Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**; no skipped check is a pass. Prepare bounded test batches and obtain explicit approval for each batch before execution. See [[Decisions#Approved development-process decision|D17]].
+> [!important] Update 2026-12-15 — live playtesting paused (D18)
+> The owner paused live playtesting on 2026-12-15. D18 supersedes D17's "immediate priority" wording; the Phase 0 live batches stay scheduled (A, B, C before Phase 2 exits; D, receipts, before Phase 3 exits). The latest verified Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**; no skipped check is a pass. Phase 0 is **Accepted for progression** (Studio-verified) and **not Fully accepted** (live evidence outstanding). The full finishing process, closure rule (D31) and evidence table are in [[Nugget Concept Master Guide#11.2 Phase 0 finishing process|Master Guide 11.2]]. Phase 1 begins on the owner's instruction. See [[Decisions]].
 
 > [!warning] Historical status (2026-12-12, retained)
 > The master doc said nothing was built. The owner asked for Phase 0 to be implemented in Studio via Rustudio, but no evidence existed in this vault at that time. That historical UNVERIFIED status is superseded by the evidence below.
@@ -35,7 +35,7 @@ Acceptance:
 
 **Original Phase 0 exit condition ("all acceptance tests pass") remains NOT MET.** Owner-approved decision D16 defers the live-only portions; it does not convert PARTIAL/UNVERIFIED checks into PASS. The Phase 0 implementation is accepted for continued development progression, not certified as having completed all original acceptance criteria.
 
-## Active Phase 0 live-test plan (D17)
+## Phase 0 live-test plan (batches kept from D17; paused by D18)
 | Batch | Checks to complete | Restrictions |
 |---|---|---|
 | A — boot/network | Real test-server boot/Loader failure; real client RemoteEvent validation; rate limits under real/mobile latency | Isolated test experience only; publish only after the exact batch plan is presented and approved. |

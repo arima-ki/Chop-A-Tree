@@ -10,6 +10,12 @@ created: 2026-12-12
 
 Newest first. Add one entry per session. Use the Session Log template.
 
+## 2026-12-15 — Master Guide v1.0 and Phase 0 finishing process (Claude #2)
+- Owner paused live playtesting and granted full authority to close every undecided design question. Wrote [[Nugget Concept Master Guide]] v1.0 (replaces the v0.3 PDF as design authority; PDF kept as a snapshot). It contains no pending-decision tags. Decisions D18 to D31 are recorded in [[Decisions]]: Luck Developer Product with required odds disclosure (D19), totem luck removed (D20), eggs deferred earn-only (D21), speed rules (D22), coin pack rule (D23), mutation multipliers (D24), Colossal de-emphasised (D25), Bloodmoon, plot size, coin cap, season length, launch-value rule, Phase 0 closure rule.
+- Roblox paid-random-items policy was read (create.roblox.com paid random items page): luck boosts count as probability modifiers needing numeric disclosure, live odds and gating by `ArePaidRandomItemsRestricted`. Re-check before Phase 3 (risk R15).
+- Phase 0 evidence recorded honestly: Studio Play of the real Net module passed T2 (valid=1, rate=0, strikes=4 via script), T3a (rate=15, strikes=0) and T3b (rate=3, strikes=7). These are STUDIO results, not live. Tier A build TA2-20261214-2 is saved as test-place version 18 and a publish to version 19 was logged at 16:42 (attribution unknown); the live build was not confirmed on a live server. The T2 button on the owner's phone showed no output; not reproduced in Studio, cause unknown. Tier B R1 (60 writes) and R2 (24 writes) each held the key on a single server; the cross-server lock stays UNVERIFIED. Tier B actions are disabled.
+- Not done: no code or Roblox place change in this session beyond the test place (no production edits, no DataStore access, no purchases). A Studio Play session started by Claude in the test place could not be stopped remotely because Rustudio disconnected; stop it in the app.
+
 ## 2026-12-13 — Phase 0 save-confirmation hardening (ChatGPT)
 - Re-inspected the live connected place and the verified Phase 0 source archive. The N1 defect was still present: an exception from `profile:Save()` escaped before `OnAfterSave` / `OnSessionEnd` listeners and the temporary BindableEvent were cleaned up.
 - Updated `ServerScriptService.Server.Data` to catch a thrown `Profile:Save()`, warn, call `finish(false)`, and continue through the existing cleanup path.

@@ -16,7 +16,7 @@ updated: 2026-12-13
 > **Phase 0 — Foundation: implemented and Studio-verified; live acceptance outstanding.** The connected Studio run recorded 159 passed, 0 failed, and 11 LIVE-ONLY checks skipped. This is not a full Phase 0 acceptance. See [[Phase Tracker]] and [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-13]].
 
 ## Current production state
-- Design authority: `nugget_concept.pdf`, master v0.3 (draft) → [[Game Bible]].
+- Design authority: [[Nugget Concept Master Guide]] v1.0 (2026-12-15) replaces `nugget_concept.pdf` v0.3, which stays as a historical snapshot. Vault tabs such as [[Game Bible]] describe v0.3 until updated; where they differ, the Master Guide wins.
 - Current priority: **Phase 0 live-acceptance testing preparation and execution** under D17. Phase 0 remains Studio-verified with live acceptance outstanding; the historical 11 skipped checks remain unpassed.
 - Five Phase 0 source files have been exported from live Studio, fingerprint-verified against Studio, and archived in [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]].
 - The original pre-repair backup is archived in [[03 Development/Backup (Phase 0)/MANIFEST (Phase0)|Backup Manifest]]. It is rollback-only and must never overwrite repaired scripts.
@@ -26,14 +26,15 @@ updated: 2026-12-13
 ## Start here (AI agents and collaborators)
 1. Read [[AI Start Here]].
 2. Read [[Working Agreement]] and [[Operating Rules]].
-3. For design work, read [[Game Bible]], [[Decisions]], and [[Conflicts and Superseded]].
+3. For design work, read [[Nugget Concept Master Guide]] first, then [[Decisions]] and [[Conflicts and Superseded]]; treat [[Game Bible]] as v0.3 history.
 4. For implementation status, read [[Phase Tracker]], [[Dev Log]], and [[Phase0-Closeout-Dec13|Phase 0 Closeout]].
 5. Inspect the live Studio place whenever the task depends on current implementation. Vault notes are not proof of live state.
 
 ## Map
 
 **Project and design**
-- [[Game Bible]] — pitch, pillars, world, scope
+- [[Nugget Concept Master Guide]] — v1.0 design authority: concept, systems, economy, monetization, phases, Phase 0 finishing process
+- [[Game Bible]] — v0.3 pitch, pillars, world, scope (history)
 - [[Systems]] — S1–S20 contracts
 - [[Data and Remotes]] — saves, remotes, receipts, exploits, analytics
 - [[Economy]] — formulas and prices

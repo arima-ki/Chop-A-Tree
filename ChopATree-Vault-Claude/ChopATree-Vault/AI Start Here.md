@@ -9,6 +9,9 @@ updated: 2026-12-14
 
 Mandatory entry point for every AI account. This is navigation, not a replacement for source documents.
 
+> [!important] Design authority since 2026-12-15
+> Read [[Nugget Concept Master Guide]] v1.0 first. It replaces the v0.3 PDF as the design reference, decides every former owner question (D18 to D31), and holds the Phase 0 finishing process. Live playtesting is paused by the owner (D18).
+
 ## Current state (evidence dated 2026-12-13; owner decision recorded 2026-12-14)
 - One production: Roblox place ChopAtree, place ID `99568640958553`, universe ID `10781856284`.
 - Owner operates through Rustudio on Android.
