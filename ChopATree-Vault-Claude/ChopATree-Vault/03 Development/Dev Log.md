@@ -34,12 +34,12 @@ created: 2026-12-12
 
 # Dev Log
 
-## 2026-12-16 — Batch B implementation-readiness re-audit (ChatGPT / Rustudio + GitHub)
+## 2026-12-16 (Philippines time, UTC+8; 2026-12-15 UTC) — Batch B implementation-readiness re-audit (ChatGPT / Rustudio + GitHub)
 
 - Confirmed PR #11 is merged into `main` at merge commit `4f1317969b7337d1cba6208771c66a67d8709f8e`. No review submission or inline review thread was present when checked; the Codex review status comment still reported `running` at that time.
 - Re-read the live Rustudio `Server.Data`, `Main`, `Config`, `Trove`, and `Loader` sources. `Data._test` exposes the expected injection/load/release seams; `Data.init` still hooks real player lifecycle events; `Main` still excludes Data and ReceiptService; `Config.Data.UseLiveStoreInStudio` remains false.
 - Verified the fake-player compatibility assumption against the current `loadProfile`: before profile completion it accesses only `Parent`, `UserId`, `Name`, and `Kick`; the release test seam accepts the fake table identity directly. Trove's table cleanup supports fake signal connections implementing `Disconnect`.
-- **New implementation blocker confirmed:** current `loadProfile` begins by checking the module's Trove map, then creates a Trove and calls `StartSessionAsync`; there is no owner UserId allowlist. H0 is therefore not currently runnable/passing. The mandatory owner check must be added before both operations. The exact owner UserId remains unverified and must not be inferred from avatar-loading logs.
+- **New implementation blocker confirmed:** current `loadProfile` begins by checking the module's Trove map, then creates a Trove and calls `StartSessionAsync`; there is no owner UserId allowlist. H0 can be executed now as a negative acceptance test, but it cannot pass: the unauthorized fake player would reach `StartSessionAsync` and violate the zero-store-call assertion. Add the mandatory owner check before both operations. The exact owner UserId remains unverified and must not be inferred from avatar-loading logs.
 - Rustudio remains Edit mode on place `122381743902063`, universe `10787052135`, published baseline version `33`, with `unsaved_changes=true`. File Sync reports no attached project. No save, discard, reload, source edit, Play, Run, or publish was performed. The dirty state remains unexplained.
 - The Studio fake-store harness remains DESIGN ONLY. No tests were run. No live DataStore access, test-key creation, or Batch B publication occurred. D17's explicit live-batch approval remains required.
 
