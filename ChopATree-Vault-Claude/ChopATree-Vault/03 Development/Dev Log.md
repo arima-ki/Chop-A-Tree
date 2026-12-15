@@ -34,6 +34,15 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-16 — Rustudio publication reconciliation (ChatGPT / owner-confirmed Creator Dashboard + Rustudio readback)
+
+- Owner confirmed that Creator Dashboard lists version 34 as published for `ChopATree_Phase0_Test`.
+- Rustudio read-only session readback reports place `122381743902063`, universe `10787052135`, version `34`, Edit mode, 193 instances, and `unsaved_changes=false`.
+- Read back `ServerScriptService.Server.Main` from the current version-34 editor DataModel. It matches the restored 11-line Tier A + Tier B acceptance boot; Player Data and ReceiptService are not started.
+- The current Data source still has no owner UserId allowlist. Batch B remains inactive; no live DataStore access, key creation, or Batch B test was performed.
+- The earlier Rustudio message `revision 34 did not confirm isPublished=false` is treated as a post-publish verification error, not evidence that publication failed. Root cause of the verification message remains unconfirmed.
+- Verdict: **PASS — publication existence and restored Main source verified**. This does not establish Batch B readiness or Phase 0 completion.
+
 ## 2026-12-16 (Philippines time, UTC+8; 2026-12-15 UTC) — Batch B implementation-readiness re-audit (ChatGPT / Rustudio + GitHub)
 
 - Confirmed PR #11 is merged into `main` at merge commit `4f1317969b7337d1cba6208771c66a67d8709f8e`. No review submission or inline review thread was present when checked; the Codex review status comment still reported `running` at that time.
