@@ -34,6 +34,19 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-15 — Phase 0 Batch B source audit and test plan (ChatGPT / Rustudio)
+
+- Read current D17 decision, Phase Tracker, Data and Remotes contract, Technical Debt Register, Phase 0 save-hardening record, Tier B evidence, and archived DataTests.
+- Rustudio read-only inspection: Android session on `ChopATree_Phase0_Test`, place `122381743902063`, universe `10787052135`, published baseline PlaceVersion `33`, Edit mode, 193 instances, `unsaved_changes=true`. No save, discard, reload, source edit, Play, or publish was performed during this audit.
+- Current `Main` still starts Net, Analytics, Tier A, and Tier B; Data and ReceiptService remain excluded. `Server.Tests` exists but is empty.
+- Current Config still uses `StoreName = "PlayerData"`, `KeyPrefix = "Player_"`, and `UseLiveStoreInStudio = false`. Data module is implemented but not active in Main. It uses ProfileStore session loading, UserId association, Reconcile, migration, OnSessionEnd, PlayerRemoving release, and OnAfterSave-based save confirmation.
+- ProfileStore source inspection confirms a BindToClose path in live DataStore Access state: active profiles are saved with reason "Shutdown" and the shutdown handler waits for active load/save jobs. This is source evidence only, not live shutdown acceptance.
+- Read-only DataStore API scan found live entry points only in Data, Phase0TierBProbe, and the ProfileStore package. Tier B uses separate synthetic store/key identifiers and is not the player Data store.
+- Archived DataTests references TestKit and Fakes modules absent from the current repository tree. Do not restore DataTests alone and claim it is runnable.
+- Prepared [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]] on branch `phase0-batch-b-data-session-plan-2026-12-15`. Proposed live namespace: `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_`. Plan covers owner-only server probe, save confirmation, fresh-server rejoin, controlled shutdown, Studio fake-store failures, exact-key cleanup, and source restoration.
+- No Batch B source changes, live DataStore key creation, real player profile access, publish, purchase, or Robux spend occurred. The plan remains DRAFT; D17 requires explicit owner approval of the specific live batch before execution.
+
+
 Newest first. Add one entry per session. Use the Session Log template.
 
 ## 2026-12-15 — Phase 0 Batch A live execution and restoration (ChatGPT / owner-operated Roblox client)
