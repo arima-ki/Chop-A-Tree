@@ -62,7 +62,7 @@ Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, r
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
-1. Continue Phase 0 live-acceptance work. Tier B cross-server synthetic handoff is now PASS; inspect the current test harness and prepare Batch A's bounded test plan first.
+1. Batch A bounded live-test plan prepared: [[Phase0-Batch-A-Boot-Network-Test-Plan-2026-12-15]]. Execution remains blocked pending explicit owner approval and resolution of the Rustudio unsaved-change state recorded in the plan.
 2. Preserve all 11 historical LIVE-ONLY skips as SKIP/UNVERIFIED until actually tested.
 3. Obtain explicit owner approval for each live-test batch before execution; D17 changes priority, not execution authorization.
 4. Re-inspect current code and resolve technical debt by severity and evidence; see [[Technical Debt Register]].
