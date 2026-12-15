@@ -63,6 +63,7 @@ The expected warning logs for H3–H5 and H11–H12 were produced by deliberate 
 - It did not call `Data.init`, `ProfileStore.New`, real DataStore APIs, or client remotes. It injected a fake store through `Data._test.setStore` and called `Data._test.load` directly.
 - H0 verified the unauthorized identity caused zero fake `StartSessionAsync` calls, no Data profile, and no retained Trove.
 - The runner's returned summary confirmed `storeRestored=true`; it restored the original Data test-store reference even after all cases.
+- After archiving the exact runner source, the temporary ModuleScript was deleted from Studio. Rustudio readback confirmed `Server.Tests` is empty again and the place is back to 193 instances.
 - Main's boot Output confirmed: `Player Data and ReceiptService were not started.`
 - No Batch B live DataStore key was created, read, or written. No publish, production change, purchase, or Robux transaction occurred.
 
