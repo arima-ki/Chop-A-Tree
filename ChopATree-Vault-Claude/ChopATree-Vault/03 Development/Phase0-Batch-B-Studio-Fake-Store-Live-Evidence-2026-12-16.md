@@ -13,13 +13,13 @@ status: STUDIO MOCK PASS — LIVE DATASTORE TESTS NOT RUN
 
 Date: 2026-12-16 (Asia/Manila)  
 Place: `ChopATree_Phase0_Test` — place `122381743902063`, universe `10787052135`  
-Rustudio: Android, Edit → Run (server shown), editor PlaceVersion `36`
+Rustudio: Android; fake-store Run executed in the recovered editor session; real-Player Play check executed in editor version `37`
 
 ## Verdict
 
-**PASS — 15/15 fake-store acceptance cases, 0 failures.**
+**PASS — 15/15 fake-store acceptance cases, 0 failures; separate real-Player Studio lifecycle check also PASS.**
 
-The runner executed twice. The final run occurred after the dedicated Batch B store namespace and namespace guard were added. Both runs returned `passed=15`, `failed=0`, `total=15`, `storeRestored=true`, and `liveStoreInStudio=false`.
+The runner executed twice. The final run occurred after the dedicated Batch B store namespace and namespace guard were added. Both runs returned `passed=15`, `failed=0`, `total=15`, `storeRestored=true`, and `liveStoreInStudio=false`. A separate Studio Play check then verified the actual owner Player lifecycle through `Data.init`, `ProfileStore.Mock`, `Data.saveConfirmed`, and `PlayerRemoving` cleanup.
 
 ## Source changes prepared in the isolated test place
 
@@ -35,7 +35,9 @@ The runner executed twice. The final run occurred after the dedicated Batch B st
 
 The owner ID was independently corroborated by the Rustudio session Output: `Avatar of user 1692466097`, on the signed-in Roblox session `arima (@Roarlings123)`.
 
-Exact current test-place working-source snapshots were archived before further editor changes: [[Phase0-Batch-B-Test-Place-Data-Working-Source-2026-12-16]] and [[Phase0-Batch-B-Test-Place-Config-Working-Source-2026-12-16]]. These are test-place working copies, not production source or a published build.\n\n## Case results
+Exact current test-place working-source snapshots were archived before further editor changes: [[Phase0-Batch-B-Test-Place-Data-Working-Source-2026-12-16]] and [[Phase0-Batch-B-Test-Place-Config-Working-Source-2026-12-16]]. These are test-place working copies, not production source or a published build.
+
+## Fake-store case results
 
 | ID | Case | Result |
 |---|---|---|
@@ -56,6 +58,20 @@ Exact current test-place working-source snapshots were archived before further e
 | H14 | Missing OnAfterSave reaches bounded timeout and cleans listeners | PASS |
 
 The expected warning logs for H3–H5 and H11–H12 were produced by deliberate failure fixtures; each associated test passed because the Data module contained the failure as expected.
+
+## Real Player lifecycle integration (Studio Mock)
+
+**PASS — one actual Studio Player loaded, saved, and released through the real Data module.**
+
+- Started a Studio Play session with one local player. The server-side command asserted `RunService:IsStudio()`, the exact test place/universe, `UseLiveStoreInStudio=false`, and the owner's actual Roblox UserId.
+- Called `Data.init()` manually in the Play server; `Main` remained unchanged and does not start Data.
+- Asserted `Data._test.storeIsMock() == true`. The Data module selected `ProfileStore.Mock`; this was not a live DataStore profile session.
+- The real owner Player's profile became available through the actual `Players:GetPlayers()` path inside `Data.init`.
+- Wrote marker `P0B-STUDIO-MOCK-20261216-R1` under `stats.phase0BatchBStudioMock` and called `Data.saveConfirmed`. The exact marker and JobId predicate was confirmed by `OnAfterSave`; returned `saveConfirmed=true`.
+- Armed a `Players.PlayerRemoving` observer, then stopped the Play session. Output confirmed: `[P0-B-STUDIO-PLAYER] PASS PlayerRemoving released profile and cleaned Trove.` The observer checked that both `Data.get(player)` and `Data.trove(player)` were nil after the Data module's removal handling.
+- Output also confirmed the server returned to Edit mode after the 14.9-second Play session, with no Studio Play errors.
+
+The ProfileStore package printed its general “Roblox API services available” diagnostic, but the Data module's test seam explicitly reported `storeIsMock=true`; the test used the in-memory Mock object. No real Batch B key was accessed.
 
 ## Isolation and cleanup evidence
 
