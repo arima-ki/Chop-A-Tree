@@ -72,10 +72,11 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 ## Next action
 1. Reconcile Rustudio's unexplained `unsaved_changes=true` state without discarding recovered work. Re-read the Data/Config diffs; the temporary harness has been removed and `Server.Tests` verified empty.
 2. Complete and review the server-only Batch B probe and exact-source safeguards. The owner gate and dedicated namespace are prepared; fake-store H0–H14 passed in Studio. Obtain D17's explicit batch-specific owner approval before any live DataStore access or publishing.
-3. Batch A evidence: [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. Batch B plan: [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]]. Batch B mock evidence: [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]].
 3. Preserve all 11 historical LIVE-ONLY skips as SKIP/UNVERIFIED until actually tested.
 4. Obtain explicit owner approval for each live-test batch before execution; D17 changes priority, not execution authorization.
 5. Re-inspect current code and resolve technical debt by severity and evidence; see [[Technical Debt Register]].
+
+Evidence links: Batch A [[Phase0-Batch-A-Live-Evidence-2026-12-15]] · Batch B plan [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]] · Batch B Studio mock evidence [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]].
 
 
 ## Phase 0 Batch B Studio fake-store evidence (2026-12-16)
