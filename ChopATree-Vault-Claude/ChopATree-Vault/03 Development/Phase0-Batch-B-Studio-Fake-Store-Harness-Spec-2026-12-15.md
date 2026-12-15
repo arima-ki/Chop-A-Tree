@@ -45,13 +45,15 @@ Do not call `Data.init`, `ProfileStore.New`, real DataStore APIs, or any client-
 
 | ID | Scenario | Fake behavior | Required assertion |
 |---|---|---|---|
+| H0 | Non-owner allowlist rejection | Call the real `Data._test.load` with a fake player identity whose UserId is not on the temporary test-place allowlist | Store `StartSessionAsync` call count remains zero; no profile is exposed; unauthorized player is rejected; no Trove is retained. This validates the early guard independently of the later owner probe. The allowlisted owner ID must be verified from the owner account, never guessed. |
+|---|---|---|---|
 | H1 | Successful load | Return a valid active fake profile | Data becomes available; AddUserId and Reconcile called once; no Kick. |
 | H2 | Nil session | Return nil | No profile exposed; player receives load-failure Kick; Trove entry is cleaned. |
 | H3 | Thrown session load | Throw from StartSessionAsync | pcall boundary contains error; no profile exposed; player receives load-failure Kick; no leaked Trove. |
 | H4 | Future profile version | Return profile version above Config.Data.ProfileVersion | Migration fails closed; profile EndSession called; no profile exposed; player receives migration-failure Kick. |
 | H5 | Missing migration | Return a lower version with no migration registered | Migration fails closed; EndSession called; no profile exposed. |
 | H6 | Leave during load | Hold StartSessionAsync; set fake player's Parent away from Players before returning profile | Returned profile is immediately ended; no profile exposed; Trove cleaned; no Kick attempt is required for a departed player. |
-| H7 | Session loss | Load successfully, then fire OnSessionEnd | Data.get becomes nil; active player receives session-ended Kick; connections cleaned on release path. |
+| H7 | Session loss | Load successfully, then fire OnSessionEnd | Data.get becomes nil; active player receives session-ended Kick. Then call `Data._test.release` to simulate the PlayerRemoving cleanup path and assert the Trove connection is disconnected. |
 | H8 | Explicit release | Load successfully, then call Data._test.release | EndSession called once; Data.get becomes nil; Trove cleaned. |
 | H9 | Save confirmation success | Fake Save fires OnAfterSave with matching snapshot | Data.saveConfirmed returns true. |
 | H10 | Save predicate mismatch | Fire OnAfterSave with nonmatching snapshot until timeout | Returns false; listeners disconnected. |
