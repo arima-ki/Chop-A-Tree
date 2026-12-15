@@ -1,3 +1,18 @@
+## 2026-12-16 — Batch B owner gate and Studio fake-store execution (ChatGPT / Rustudio)
+
+- Owner Roblox UserId `1692466097` was corroborated from Rustudio's signed-in account Output (`arima (@Roarlings123)` and avatar user ID). This resolves the previous audit's unverified-ID blocker.
+- Implemented a temporary Batch B guard at the beginning of `Server.Data.loadProfile`: exact place/universe check, exact dedicated store/prefix check, Studio live-store prohibition, then owner UserId check. All checks occur before Trove creation and before `StartSessionAsync`.
+- Updated isolated test-place Config to store `P0_PlayerProfiles_BatchB_20261215`, prefix `P0B_Player_`, owner `1692466097`, place `122381743902063`, universe `10787052135`; `UseLiveStoreInStudio=false` remains unchanged.
+- Main was not modified. It still starts Net, Analytics, Tier A and Tier B only; Data and ReceiptService were not started.
+- Implemented temporary server-only `Server.Tests.BatchBFakeStoreHarness`, kept outside Main, and manually ran it twice in Studio Run. The final run returned **15/15 PASS, 0 FAIL**, `storeRestored=true`, and `liveStoreInStudio=false`.
+- H0 proved that a non-owner is rejected before any fake `StartSessionAsync` call and before Trove creation. H1–H14 passed: successful load, nil and thrown load, future and missing migrations, leave during load, session loss, explicit release, save confirmation success, predicate mismatch/throw, save throw, session end during save, and bounded timeout.
+- Archived exact runner source at [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]] and evidence at [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]. Updated the harness spec and Batch B plan. Documentation branch: `phase0-batch-b-studio-fake-results-2026-12-16`.
+- **Important limitation:** Rustudio editor remained `unsaved_changes=true` after Auto-Recovery. The tests ran against the active recovered Edit DataModel, not a cleanly reloaded or published baseline. No save, publish, discard, or live DataStore access occurred. No Batch B persistent key was created/read/written.
+- The mock tests do not prove real player-profile persistence, live cross-server locking, fresh-server rejoin, live throttling, or shutdown release. Batch B remains incomplete; D17's per-batch explicit approval is still required before any live DataStore execution or publish.
+- Temporary harness module is to be removed from the live Studio tree after source archival. Keep the owner gate and dedicated namespace as unactivated test-place preparation; do not add Data to Main before the remaining probe review and D17 approval.
+
+---
+
 ## 2026-12-15 — Phase 0 Batch A preparation (ChatGPT / read-only inspection)
 
 - Read current D17 in Decisions, Phase Tracker, Phase 0 Closeout, Script Registry, and the verified repaired-source manifest.
