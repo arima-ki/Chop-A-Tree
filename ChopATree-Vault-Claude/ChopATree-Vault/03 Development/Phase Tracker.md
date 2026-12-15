@@ -28,18 +28,22 @@ Scope: Loader · Config · Net · Data (ProfileStore) · Analytics · receipt ha
 Deliverables: modules, a test place, save round-trip tests, a test receipt product.
 Acceptance:
 - [ ] Bad remotes rejected: PARTIAL (2026-12-13). Simulated and validated calls pass; the real client-to-server RemoteEvent path and mobile latency are not tested.
-- [ ] A profile saves and loads: PARTIAL. Studio mock / in-memory only; the real DataStore, restarts and throttling are not tested.
-- [ ] A second server cannot load a held profile: UNVERIFIED. Needs two live servers.
+- [ ] A profile saves and loads: PARTIAL. Tier B now proves a synthetic live ProfileStore save/readback across two server JobIds; actual restart/rejoin lifecycle, DataStore failures/throttling, shutdown release, and full player-profile integration remain untested.
+- [x] A second server cannot take over a held synthetic profile: PASS (LIVE, 2026-12-15). A released after 18 writes; a distinct server then acquired, wrote 3 records, released, and a later readback session released. See [[Phase0-Tier-B-Live-Evidence-2026-12-15]].
 - [ ] An analytics test event logs: PARTIAL. Studio accepts the calls; Creator Hub delivery is not verified.
 - [ ] Receipt idempotency test passes: PARTIAL. Fake-environment tests pass; no real Developer Product purchase or Roblox retry observed.
 
 **Original Phase 0 exit condition ("all acceptance tests pass") remains NOT MET.** Owner-approved decision D16 defers the live-only portions; it does not convert PARTIAL/UNVERIFIED checks into PASS. The Phase 0 implementation is accepted for continued development progression, not certified as having completed all original acceptance criteria.
 
+## Tier B live evidence (2026-12-15)
+
+The synthetic cross-server ProfileStore handoff passed in the isolated test experience. The read-only inspection showed 25 saved records: 18 A_WRITE, 1 A_RELEASE, 1 B_ACQUIRED, 3 B_WRITE, 1 B_RELEASE, and 1 READBACK_RELEASE; two distinct server JobIds; and activeSession=none. A final external save was separately confirmed by OnAfterSave. Inspection did not change records. This closes the cross-server session-lock handoff check only; it does not close the remaining Batch B persistence/restart, failure/throttling, shutdown, or player-profile integration checks. Full details: [[Phase0-Tier-B-Live-Evidence-2026-12-15]].
+
 ## Active Phase 0 live-test plan (D17)
 | Batch | Checks to complete | Restrictions |
 |---|---|---|
 | A — boot/network | Real test-server boot/Loader failure; real client RemoteEvent validation; rate limits under real/mobile latency | Isolated test experience only; publish only after the exact batch plan is presented and approved. |
-| B — data/session | Non-production DataStore persistence across restarts; failures/throttling; shutdown session release; cross-server profile lock using two distinct live servers | Dedicated non-production store name and key prefix only; never production namespaces. |
+| B — data/session | **Cross-server synthetic ProfileStore lock handoff: PASS (2026-12-15).** Remaining: non-production DataStore persistence across actual restarts/rejoin; failures/throttling; shutdown session release; full player-profile integration. | Dedicated non-production store name and key prefix only; never production namespaces. |
 | C — analytics | Creator Hub event delivery and analytics budget under controlled concurrency | Isolated test experience; define expected event/dashboard evidence. |
 | D — receipts | Real Developer Product receipt delivery and Roblox retry/idempotency | Separate batch; isolated test product; explicit approval before any purchase or Robux spend. |
 
@@ -58,7 +62,7 @@ Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, r
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
-1. Resume Phase 0 live-acceptance work immediately. Inspect the current test harness and prepare Batch A's bounded test plan.
+1. Continue Phase 0 live-acceptance work. Tier B cross-server synthetic handoff is now PASS; inspect the current test harness and prepare Batch A's bounded test plan first.
 2. Preserve all 11 historical LIVE-ONLY skips as SKIP/UNVERIFIED until actually tested.
 3. Obtain explicit owner approval for each live-test batch before execution; D17 changes priority, not execution authorization.
 4. Re-inspect current code and resolve technical debt by severity and evidence; see [[Technical Debt Register]].
