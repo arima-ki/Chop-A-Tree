@@ -5,7 +5,7 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Phase Tracker
@@ -18,9 +18,9 @@ updated: 2026-12-14
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server, with all live-only acceptance checks proven | Implemented; Studio-verified (161/0/11, 2026-12-13); live acceptance outstanding; active priority under D17 |
+| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server, with all live-only acceptance checks proven | Implemented; Studio-verified (161/0/11, 2026-12-13); Tier B synthetic cross-server handoff PASS (2026-12-15); other live acceptance outstanding; active priority under D17 |
 | 1 | Core vertical slice | One plot, one biome, whole extraction loop with Greedmark on PC and Infinix Smart 9 | Not started; may proceed under D16 risk acceptance |
-| 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started; includes scheduled Phase 0 live-test batches per D16 |
+| 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started; Phase 0 live-acceptance work is currently prioritized under D17 |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, both product types; economy re-run | Not started; includes real receipt/retry acceptance before real product rollout |
 
 ## Phase 0 checklist
@@ -33,7 +33,7 @@ Acceptance:
 - [ ] An analytics test event logs: PARTIAL. Studio accepts the calls; Creator Hub delivery is not verified.
 - [ ] Receipt idempotency test passes: PARTIAL. Fake-environment tests pass; no real Developer Product purchase or Roblox retry observed.
 
-**Original Phase 0 exit condition ("all acceptance tests pass") remains NOT MET.** Owner-approved decision D16 defers the live-only portions; it does not convert PARTIAL/UNVERIFIED checks into PASS. The Phase 0 implementation is accepted for continued development progression, not certified as having completed all original acceptance criteria.
+**Original Phase 0 exit condition ("all acceptance tests pass") remains NOT MET.** D17 supersedes D16's scheduling deferral and reinstates Phase 0 live acceptance as the immediate priority. The Tier B PASS closes only the synthetic cross-server session-handoff check; remaining PARTIAL/UNVERIFIED checks are not passes. The Phase 0 implementation is not certified as having completed all original acceptance criteria.
 
 ## Tier B live evidence (2026-12-15)
 
