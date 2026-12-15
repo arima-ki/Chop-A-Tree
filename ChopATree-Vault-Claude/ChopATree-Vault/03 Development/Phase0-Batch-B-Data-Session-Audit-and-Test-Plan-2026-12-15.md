@@ -142,7 +142,9 @@ The isolated test-place Edit DataModel was updated as follows:
 - `Data.loadProfile` now checks the exact place/universe, exact DataStore name/prefix, and disabled Studio live-store setting, then rejects every non-owner before Trove creation and before `StartSessionAsync`. The checks are at the beginning of the function.
 - `Main` remains the original Tier A + Tier B boot and does not start Data or ReceiptService.
 
-Exact source snapshots of the isolated test-place working Data and Config modules are archived at [[Phase0-Batch-B-Test-Place-Data-Working-Source-2026-12-16]] and [[Phase0-Batch-B-Test-Place-Config-Working-Source-2026-12-16]]. They are not production-source replacements and were not published.\n\nA temporary server-only `Server.Tests.BatchBFakeStoreHarness` was run manually in Studio Run and returned **15/15 PASS, 0 FAIL** on the final run. H0–H14 covered owner rejection, successful load, nil/throwing loads, future/missing migrations, leave-during-load, session loss, explicit release, save success, predicate mismatch/throw, save throw, session ending during save, and timeout. The runner restored the previous injected store reference. Its exact source and full evidence are linked here:
+Exact source snapshots of the isolated test-place working Data and Config modules are archived at [[Phase0-Batch-B-Test-Place-Data-Working-Source-2026-12-16]] and [[Phase0-Batch-B-Test-Place-Config-Working-Source-2026-12-16]]. They are not production-source replacements and were not published.
+
+A temporary server-only `Server.Tests.BatchBFakeStoreHarness` was run manually in Studio Run and returned **15/15 PASS, 0 FAIL** on the final run. H0–H14 covered owner rejection, successful load, nil/throwing loads, future/missing migrations, leave-during-load, session loss, explicit release, save success, predicate mismatch/throw, save throw, session ending during save, and timeout. The runner restored the previous injected store reference. Its exact source and full evidence are linked here:
 
 - [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]]
 - [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]
