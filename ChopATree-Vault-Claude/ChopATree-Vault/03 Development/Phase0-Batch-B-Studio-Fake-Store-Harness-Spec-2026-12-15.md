@@ -6,16 +6,16 @@ tags:
   - testing
   - persistence
 created: 2026-12-15
-status: DESIGN ONLY — NOT IMPLEMENTED OR EXECUTED
+status: IMPLEMENTED AND EXECUTED IN STUDIO — 15/15 PASS; LIVE TESTS NOT RUN
 ---
 
 # Phase 0 Batch B — Studio fake-store harness specification
 
 ## 1. Purpose and boundary
 
-Specify a deterministic Studio-only harness for exercising the real `Server.Data` lifecycle through its existing `Data._test` seams, without touching live DataStores or enabling Data in the published test-place boot.
+Specify and preserve a deterministic Studio-only harness for exercising the real `Server.Data` lifecycle through its existing `Data._test` seams, without touching live DataStores or enabling Data in the published test-place boot.
 
-This is a design specification, not evidence that a harness exists or has passed. Do not add it to `Main`, do not publish it, and do not run it until the Rustudio unsaved state is reconciled and the source is reviewed.
+Implementation and execution evidence is now recorded in [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]. The 15-case runner was executed in Studio Run and returned 15/15 PASS, 0 FAIL. It was kept out of `Main`, never published, and the exact runner source was archived at [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]]. The editor's `unsaved_changes=true` state remained present throughout; therefore this verifies the active recovered Edit DataModel, not a cleanly reloaded or published baseline.
 
 ## 2. Source facts verified
 
@@ -82,6 +82,6 @@ Do not call `Data.init`, `ProfileStore.New`, real DataStore APIs, or any client-
 
 ## 7. Status
 
-**DESIGN ONLY — NOT IMPLEMENTED, NOT RUN, NOT PASSED.**
+**IMPLEMENTED AND EXECUTED — STUDIO MOCK PASS (15/15, 0 FAIL). LIVE BATCH B NOT RUN.**
 
-Next safe engineering step after Rustudio dirty-state reconciliation: implement the temporary disabled Studio-only runner, inspect the full diff, run the fake-store cases in Studio, record exact output, then remove the temporary runner and verify the source tree is restored. Live Batch B still requires D17's separate explicit approval.
+Execution details and limitations: [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]. Exact runner source: [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]]. The runner remained outside `Main`; it was manually required only in Studio Run. Its fake-store reference was restored at completion. The test place editor retained `unsaved_changes=true` from Auto-Recovery; source changes are not a clean published baseline. Remove the temporary runner from the Studio tree after evidence capture. The Data owner gate and dedicated test namespace remain unactivated by Main. Live Batch B still requires D17's separate explicit approval.
