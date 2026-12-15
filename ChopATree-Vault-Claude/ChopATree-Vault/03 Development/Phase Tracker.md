@@ -5,7 +5,7 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Phase Tracker
@@ -70,6 +70,7 @@ Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, r
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
+1. Batch B readiness re-audit confirms the fake-store seams but the owner UserId guard is still absent from `Data.loadProfile`; verify the exact owner UserId and reconcile Rustudio's unexplained dirty state before implementation. No live Batch B execution without D17 approval.
 1. Batch A is executed and restored: [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. Batch B source audit and test plan are prepared: [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]]. Obtain D17's batch-specific owner approval before any Batch B live execution.
 2. Preserve all 11 historical LIVE-ONLY skips as SKIP/UNVERIFIED until actually tested.
 3. Obtain explicit owner approval for each live-test batch before execution; D17 changes priority, not execution authorization.
