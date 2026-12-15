@@ -51,7 +51,7 @@ created: 2026-12-12
 - Updated the Batch B plan with a mandatory owner UserId allowlist check at the beginning of `Data.loadProfile`, before Trove creation or `StartSessionAsync`, covering both new and already-present players. Added B0 acceptance criteria. Exact owner UserId must be verified from the owner account, not guessed.
 - Inspected vendored ProfileStore `StartSessionAsync` implementation. It sets a force-load request on the initial session conflict, can publish an end-session message on a subsequent retry, and its retry logic can progress to session stealing after the configured wait. It is not a safe passive contender probe.
 - Replaced B6 with read-only `ProfileStore:GetAsync` observation from Server B, checking the stored active-session PlaceId/JobId while Server A holds the owner profile. The contender must not call `StartSessionAsync`, `EndSession`, `Save`, or any write path.
-- Updated the Batch B plan and Phase Tracker on the existing PR branch. PR #9 remains open; no Rustudio source was edited, no DataStore was accessed, no key was created, and no publish occurred.
+- Updated the Batch B plan and Phase Tracker. PR #9 was subsequently merged; the follow-up hardening and harness specification are now proposed in clean PR #11. No Rustudio source was edited, no DataStore was accessed, no key was created, and no publish occurred.
 - Rustudio remains on PlaceVersion 33 in Edit mode with `unsaved_changes=true`; this unexplained state is untouched.
 
 
