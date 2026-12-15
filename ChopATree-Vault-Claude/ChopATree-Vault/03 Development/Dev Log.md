@@ -1,3 +1,6 @@
+- Added a server-only Batch B player-profile probe draft to the PR archive. It covers owner profile load, one-time marker write with `Data.saveConfirmed`, repeat-join marker readback, and a non-owner second-server read-only `ProfileStore:GetAsync` observation. Rustudio Luau compiler returned `ok=true` (12 functions, 633 instructions). This draft is not in Studio, not registered in Main, and not executed.
+- Source audit reconfirmed ProfileStore's `GetAsync` path calls native `DataStore:GetAsync` when live access is available; it does not invoke `StartSessionAsync`, `EndSession`, `Save`, or `UpdateAsync` for that read-only observation. This is code-path evidence only, not a live API test.
+
 ## 2026-12-16 — Batch B owner gate and Studio fake-store execution (ChatGPT / Rustudio)
 
 - Owner Roblox UserId `1692466097` was corroborated from Rustudio's signed-in account Output (`arima (@Roarlings123)` and avatar user ID). This resolves the previous audit's unverified-ID blocker.
