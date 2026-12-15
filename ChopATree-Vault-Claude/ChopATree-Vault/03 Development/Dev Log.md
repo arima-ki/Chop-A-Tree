@@ -1,3 +1,16 @@
+## 2026-12-15 — Phase 0 Batch A preparation (ChatGPT / read-only inspection)
+
+- Read current D17 in Decisions, Phase Tracker, Phase 0 Closeout, Script Registry, and the verified repaired-source manifest.
+- Rustudio read-only inspection: Android session on `ChopATree_Phase0_Test`, place `122381743902063`, universe `10787052135`, Edit DataModel version field `28`, 193 instances, `unsaved_changes=true`, no Team Create session. Output included an Auto-Recovery message for 95 instances. No save, discard, source edit, Play, Run, or publish was performed.
+- Inspected current live source: `ServerScriptService.Server.Main`, `Loader`, `Net`, `Phase0TierAProbe`, `Phase0TierBProbe`, `Analytics`, `ReplicatedStorage.Shared.Config`, and `StarterPlayer.StarterPlayerScripts.Phase0TierAClient`.
+- Main currently starts Net, Analytics, Tier A probe, and Tier B probe. Player Data and ReceiptService are intentionally not started. Do not use Tier B controls during Batch A.
+- Tier A client controls already cover T2 (one valid + four invalid payloads), T3a (15 requests at 2-second intervals), and T3b (10-request burst). Expected reports and safety limits are documented in the new Batch A plan.
+- Loader failure injection has no dedicated current live probe. The plan proposes temporary test-only require/init failure fixtures, followed by exact restoration and a final normal-boot smoke test.
+- T3a can test legitimate cadence under the actual mobile transport but the current probe does not collect numeric round-trip latency. The plan explicitly does not claim an RTT benchmark.
+- Created [[Phase0-Batch-A-Boot-Network-Test-Plan-2026-12-15]] and linked it from Phase Tracker on branch `phase0-batch-a-plan-2026-12-15`.
+- No code was changed. No live test was executed. No publish occurred. Plan status: DRAFT — OWNER APPROVAL REQUIRED.
+- Execution blockers: reconcile Rustudio unsaved changes and confirm the exact published build before publishing or joining live servers. The branch is based on main merge commit `13f91fbfa79ba3e2d5cef89ab40bef468ec7f0fb`; main was not modified.
+
 ## 2026-12-15 — Phase 0 Tier B live cross-server session handoff (ChatGPT / owner-operated Roblox client)
 
 - Ran the isolated synthetic ProfileStore session test in `ChopATree_Phase0_Test` (place `122381743902063`, universe `10787052135`, published version `27`).
