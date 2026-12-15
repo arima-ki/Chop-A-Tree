@@ -74,4 +74,4 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 2. Batch A is executed and restored: [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. Batch B source audit and test plan are prepared: [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]]. Obtain D17's batch-specific owner approval before any Batch B live execution.
 3. Preserve all 11 historical LIVE-ONLY skips as SKIP/UNVERIFIED until actually tested.
 4. Obtain explicit owner approval for each live-test batch before execution; D17 changes priority, not execution authorization.
-4. Re-inspect current code and resolve technical debt by severity and evidence; see [[Technical Debt Register]].
+5. Re-inspect current code and resolve technical debt by severity and evidence; see [[Technical Debt Register]].
