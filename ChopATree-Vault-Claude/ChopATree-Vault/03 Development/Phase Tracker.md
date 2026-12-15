@@ -11,7 +11,7 @@ updated: 2026-12-16
 # Phase Tracker
 
 > [!important] Update 2026-12-15 — Phase 0 live testing reinstated
-> Owner decision D17 supersedes D16's scheduling deferral. Phase 0 live-test preparation and acceptance are now the immediate development priority. The latest verified Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**; no skipped check is a pass. On 2026-12-16, Batch B's separate Studio fake-store harness passed **15/15, 0 failed**; this does not close live persistence criteria. Prepare bounded test batches and obtain explicit approval for each live batch before execution. See [[Decisions#Approved development-process decision|D17]].
+> Owner decision D17 supersedes D16's scheduling deferral. Phase 0 live-test preparation and acceptance are now the immediate development priority. The latest verified Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**; no skipped check is a pass. On 2026-12-16, Batch B's Studio fake-store harness passed **15/15, 0 failed**, and a separate actual-Player Studio Mock lifecycle check passed; neither closes live persistence criteria. Prepare bounded test batches and obtain explicit approval for each live batch before execution. See [[Decisions#Approved development-process decision|D17]].
 
 > [!warning] Historical status (2026-12-12, retained)
 > The master doc said nothing was built. The owner asked for Phase 0 to be implemented in Studio via Rustudio, but no evidence existed in this vault at that time. That historical UNVERIFIED status is superseded by the evidence below.
@@ -28,7 +28,7 @@ Scope: Loader · Config · Net · Data (ProfileStore) · Analytics · receipt ha
 Deliverables: modules, a test place, save round-trip tests, a test receipt product.
 Acceptance:
 - [ ] Bad remotes rejected: PARTIAL overall. Batch A live T2 payload validation PASS (1 valid handled, 4 invalid rejected); T3a cadence PASS (15/15, zero strikes); T3b burst outcome PASS (3 handled, 7 rejected) but procedure PARTIAL due reported misclick. Network type was not recorded and numeric RTT is not measured. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]].
-- [ ] A profile saves and loads: PARTIAL. Tier B proves a synthetic live ProfileStore save/readback across two server JobIds, and Batch B's Studio fake-store harness H0–H14 passed 15/15. Actual player-profile persistence across a fresh live server, real DataStore failures/throttling, shutdown release, and full integration remain untested.
+- [ ] A profile saves and loads: PARTIAL. Tier B proves a synthetic live ProfileStore save/readback across two server JobIds, and Batch B's Studio fake-store harness H0–H14 passed 15/15; a separate real Player test in Studio Mock verified `Data.init`, save confirmation, and PlayerRemoving cleanup. Actual player-profile persistence across a fresh live server, real DataStore failures/throttling, shutdown release, and live integration remain untested.
 - [x] A second server cannot take over a held synthetic profile: PASS (LIVE, 2026-12-15). A released after 18 writes; a distinct server then acquired, wrote 3 records, released, and a later readback session released. See [[Phase0-Tier-B-Live-Evidence-2026-12-15]].
 - [ ] An analytics test event logs: PARTIAL. Studio accepts the calls; Creator Hub delivery is not verified.
 - [ ] Receipt idempotency test passes: PARTIAL. Fake-environment tests pass; no real Developer Product purchase or Roblox retry observed.
@@ -51,7 +51,7 @@ The current Rustudio source was inspected read-only. `Server.Data` is implemente
 | Batch | Checks to complete | Restrictions |
 |---|---|---|
 | A — boot/network | **PASS WITH EVIDENCE LIMITATIONS (2026-12-15).** T2, T3a, T3b outcome, require/init failure, restoration, and final boot outcome observed. T3b procedure PARTIAL; network type/RTT UNVERIFIED. | Completed in isolated test place only; restored stable version 33. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. |
-| B — data/session | **Synthetic cross-server handoff: PASS; Studio fake-store harness: 15/15 PASS (2026-12-16).** Owner gate and dedicated test namespace prepared in the isolated editor. Live player-profile integration, real restart/rejoin, read-only second-server observation, controlled shutdown, and live DataStore failure/throttling evidence remain open. | Dedicated non-production store and key prefix; editor dirty state must be reconciled, source/probe reviewed, and D17 batch-specific approval obtained before any live execution or publish. |
+| B — data/session | **Synthetic cross-server handoff: PASS; Studio fake-store harness: 15/15 PASS; actual Player Studio Mock lifecycle: PASS (2026-12-16).** Owner gate and dedicated test namespace prepared in the isolated editor. Live player-profile persistence, real restart/rejoin, read-only second-server observation, controlled shutdown, and live DataStore failure/throttling evidence remain open. | Dedicated non-production store and key prefix; editor dirty state must be reconciled, source/probe reviewed, and D17 batch-specific approval obtained before any live execution or publish. |
 | C — analytics | Creator Hub event delivery and analytics budget under controlled concurrency | Isolated test experience; define expected event/dashboard evidence. |
 | D — receipts | Real Developer Product receipt delivery and Roblox retry/idempotency | Separate batch; isolated test product; explicit approval before any purchase or Robux spend. |
 
@@ -82,6 +82,8 @@ Evidence links: Batch A [[Phase0-Batch-A-Live-Evidence-2026-12-15]] · Batch B p
 ## Phase 0 Batch B Studio fake-store evidence (2026-12-16)
 
 The Studio fake-store harness passed **15/15 cases, 0 failures**. It used `Data._test` with a fake injected store, did not call `Data.init`, and returned `storeRestored=true`; `UseLiveStoreInStudio=false` remained in effect. H0 proved non-owner rejection before any fake `StartSessionAsync` call or Trove creation. The test covered successful load, nil/throwing loads, migration rejection, leave-during-load, session loss, explicit release, and save-confirmation success/failure paths.
+
+A separate Studio Play check then used the actual signed-in owner Player: `Data.init()` selected `ProfileStore.Mock`, the profile loaded through the real Players path, `Data.saveConfirmed` confirmed a marker through `OnAfterSave`, and stopping Play triggered `PlayerRemoving` cleanup (both profile and Trove read back as nil). This was Studio-only and did not add Data to Main or access live DataStores.
 
 The owner UserId `1692466097` was corroborated from the active Rustudio Roblox session. The isolated test-place Config is now set to `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_`. `Data.loadProfile` checks the target place/universe and expected namespace, then rejects non-owner users before profile loading side effects. `Main` remains unchanged and does not start Data. See [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]] and [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]].
 
