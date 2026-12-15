@@ -4,6 +4,7 @@ tags:
   - session
   - log
 created: 2026-12-12
+updated:
 ---
 
 # Session 2026-12-12
