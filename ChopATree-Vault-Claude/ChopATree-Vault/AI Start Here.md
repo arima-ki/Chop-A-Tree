@@ -2,14 +2,14 @@
 title: AI Start Here
 tags: [process, ai, handoff]
 created: 2026-12-13
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # AI Start Here — Chop A Tree
 
 Mandatory entry point for every AI account. This is navigation, not a replacement for source documents.
 
-## Current state (evidence dated 2026-12-13; owner decision recorded 2026-12-14)
+## Current state (evidence and owner decisions updated 2026-12-15)
 - One production: Roblox place ChopAtree, place ID `99568640958553`, universe ID `10781856284`.
 - Owner operates through Rustudio on Android.
 - Phase 0 modules and five repairs are in shared Studio source. Latest connected Studio run: **161 passed, 0 failed, 11 LIVE-ONLY skipped**. MOCK and STUDIO passes do not prove live-only behavior.
