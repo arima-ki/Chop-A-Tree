@@ -36,6 +36,23 @@ created: 2026-12-12
 
 Newest first. Add one entry per session. Use the Session Log template.
 
+## 2026-12-15 — Phase 0 Batch A live execution and restoration (ChatGPT / owner-operated Roblox client)
+
+- Owner authorized Batch A and subsequently granted authority for changes within the isolated test experience. All work remained on ChopATree_Phase0_Test, place 122381743902063, universe 10787052135.
+- A0: reloaded published PlaceVersion 29 to resolve the unexplained unsaved edit state. Rustudio confirmed unsaved_changes=false; Main matched the baseline and Tests was empty.
+- A4 require-failure: published version 31. Owner screenshot showed fixture JobId 25810fe3-5ef0-4fb2-a19b-55da10728577, expected require error, and Loader could not require BatchARequireFailure. PASS.
+- A4 init-failure: published version 32. Owner screenshot showed JobId 1856a650-1f62-4ef1-83b1-12fb91624111, earlier Net/Analytics/Tier A/Tier B init success, expected fixture init error, and Loader BatchAInitFailure.init failed; no service start phase followed. PASS.
+- T2 live RemoteEvent validation: screenshot showed 1 valid handled, 4 invalid rejected, 0 rate handlers; build TA2-20261214-2, JobId prefix aea757c1, version 29. PASS.
+- T3a live cadence: screenshot showed 15 sent, 15 handled, 0 rejected/strikes; same JobId prefix aea757c1, version 29. PASS.
+- T3b burst: screenshot showed 3 handled and 7 rejected from a 10-request burst; JobId prefix 9782133c, version 29. Outcome PASS; procedure PARTIAL because owner reported a misclick.
+- Network type (Wi-Fi/mobile data) was not recorded; no numeric RTT is measured by the harness. Do not claim a latency benchmark.
+- A5: restored Main to the original 11-line source and original four-module Loader order; deleted the temporary init fixture; re-read Main and confirmed Tests empty. Saved and reopened PlaceVersion 33 with unsaved_changes=false.
+- Rustudio Studio Play on restored version 33 independently logged successful Net, Analytics, Tier A/Tier B init and start, and final boot-complete message. This is Studio corroboration, not live-server evidence.
+- Owner reported a successful final live join with no errors and final message: “Tier A and Tier B probes started. PlayerData and ReceiptService were not started.” No screenshot was available because attachment capacity was exhausted. Record A1/A5 final live smoke as PASS, owner-reported, not screenshot-verified.
+- Overall Batch A verdict: PASS WITH EVIDENCE LIMITATIONS. Full evidence: [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. Phase 0 overall remains incomplete; profile persistence, analytics delivery, receipts, and other acceptance checks remain open.
+- No production place, production profile namespace, purchase, or Robux transaction was used.
+
+
 ## 2026-12-13 — Phase 0 save-confirmation hardening (ChatGPT)
 - Re-inspected the live connected place and the verified Phase 0 source archive. The N1 defect was still present: an exception from `profile:Save()` escaped before `OnAfterSave` / `OnSessionEnd` listeners and the temporary BindableEvent were cleaned up.
 - Updated `ServerScriptService.Server.Data` to catch a thrown `Profile:Save()`, warn, call `finish(false)`, and continue through the existing cleanup path.
