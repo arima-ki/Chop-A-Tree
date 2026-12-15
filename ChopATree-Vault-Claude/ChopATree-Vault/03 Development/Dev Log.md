@@ -34,6 +34,17 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-15 — Batch B Studio fake-store harness design (ChatGPT / Rustudio source audit)
+
+- Re-inspected current `Server.Data`, `Trove`, and vendored ProfileStore source. Confirmed `Data._test` exposes store injection, load, release, and mock-state seams; `Data.init` must not be called by the isolated harness because it hooks real PlayerAdded/PlayerRemoving and schedules profile loads for all players.
+- Confirmed ProfileStore `GetAsync` uses native `DataStore:GetAsync` (not UpdateAsync) and transforms missing-profile defaults only in the returned in-memory value. This supports the non-mutating B6 session-metadata observation design.
+- Added [[Phase0-Batch-B-Studio-Fake-Store-Harness-Spec-2026-12-15]] specifying a disabled server-only Studio harness, fake player identities, fake profile/signals, deterministic event control, bounded timeouts, cleanup, and 14 acceptance cases covering load, migration, leave-during-load, session loss, release, and save-confirmation failure/success paths.
+- The harness is a design document only: no test module was added to Rustudio, no Studio test was run, and no result is claimed.
+- Updated the Batch B plan with the native GetAsync implementation evidence and linked the harness specification from Phase Tracker.
+- Rustudio remains Edit mode, PlaceVersion 33, 193 instances, `unsaved_changes=true`; no save, discard, reload, source edit, Play, or publish was performed.
+- No live DataStore access, test key creation, purchase, Robux spend, or production change occurred.
+
+
 ## 2026-12-15 — Batch B plan safety review corrections (ChatGPT / GitHub + Rustudio source audit)
 
 - Checked PR #9 review status and inline Codex feedback. Review identified that the proposed owner-only probe ran too late: `Data.init` connects `PlayerAdded` and schedules `loadProfile` for every player, so a non-owner could trigger profile access before the probe's owner check.
