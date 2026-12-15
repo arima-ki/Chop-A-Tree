@@ -144,6 +144,8 @@ The isolated test-place Edit DataModel was updated as follows:
 
 Exact source snapshots of the isolated test-place working Data and Config modules are archived at [[Phase0-Batch-B-Test-Place-Data-Working-Source-2026-12-16]] and [[Phase0-Batch-B-Test-Place-Config-Working-Source-2026-12-16]]. They are not production-source replacements and were not published.
 
+A server-only Batch B player-profile probe draft is archived at [[Phase0-Batch-B-Player-Profile-Probe-2026-12-16]]. It compiles successfully with the Rustudio Luau compiler (12 functions, 633 instructions). It is not present in the Studio place, not registered in Main, and has not been run; its owner profile write and non-owner read-only `GetAsync` paths remain unexecuted until the D17 live-test approval.
+
 A temporary server-only `Server.Tests.BatchBFakeStoreHarness` was run manually in Studio Run and returned **15/15 PASS, 0 FAIL** on the final run. H0–H14 covered owner rejection, successful load, nil/throwing loads, future/missing migrations, leave-during-load, session loss, explicit release, save success, predicate mismatch/throw, save throw, session ending during save, and timeout. The runner restored the previous injected store reference. Its exact source and full evidence are linked here:
 
 - [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]]
