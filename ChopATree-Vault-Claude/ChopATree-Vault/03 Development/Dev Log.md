@@ -9,7 +9,7 @@
 - Archived exact runner source at [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]] and evidence at [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]. Updated the harness spec and Batch B plan. Documentation branch: `phase0-batch-b-studio-fake-results-2026-12-16`.
 - **Important limitation:** Rustudio editor remained `unsaved_changes=true` after Auto-Recovery. The tests ran against the active recovered Edit DataModel, not a cleanly reloaded or published baseline. No save, publish, discard, or live DataStore access occurred. No Batch B persistent key was created/read/written.
 - The mock tests do not prove real player-profile persistence, live cross-server locking, fresh-server rejoin, live throttling, or shutdown release. Batch B remains incomplete; D17's per-batch explicit approval is still required before any live DataStore execution or publish.
-- Temporary harness module is to be removed from the live Studio tree after source archival. Keep the owner gate and dedicated namespace as unactivated test-place preparation; do not add Data to Main before the remaining probe review and D17 approval.
+- Temporary harness module source was archived and the ModuleScript deleted from the live Studio tree; `Server.Tests` is empty again. Keep the owner gate and dedicated namespace as unactivated test-place preparation; do not add Data to Main before the remaining probe review and D17 approval.
 
 ---
 
