@@ -104,7 +104,7 @@ No changes are planned to the ProfileStore library, receipt handling, production
 10. Clean up only the exact Batch B test key after the readback evidence is recorded.
 11. Restore the original Config and original 11-line Main byte-for-byte; remove the temporary probes; re-read all changed sources. Publish the restored test place only after confirming the temporary test namespace and probes are absent.
 
-Stop immediately if the place/universe guard fails, the active Config shows `PlayerData` / `Player_`, any production identifier appears, DataStore access is unexpected, a non-owner player joins, profile load is ambiguous, a save cannot be confirmed, or the current source differs from the recorded baseline.
+Stop immediately if the place/universe guard fails, the active Config shows `PlayerData` / `Player_`, any production identifier appears, DataStore access is unexpected, an unapproved player joins, profile load is ambiguous, a save cannot be confirmed, or the current source differs from the recorded baseline. The one explicitly designated second tester is permitted only as the Server B launcher for B6; the contender probe must not load or mutate that tester's profile.
 
 ## 7. Rollback and cleanup
 
