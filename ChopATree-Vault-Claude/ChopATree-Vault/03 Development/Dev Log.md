@@ -34,13 +34,24 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-15 — Batch B Studio fake-store harness design (ChatGPT / Rustudio source audit)
+
+- Re-inspected current `Server.Data`, `Trove`, and vendored ProfileStore source. Confirmed `Data._test` exposes store injection, load, release, and mock-state seams; `Data.init` must not be called by the isolated harness because it hooks real PlayerAdded/PlayerRemoving and schedules profile loads for all players.
+- Confirmed ProfileStore `GetAsync` uses native `DataStore:GetAsync` (not UpdateAsync) and transforms missing-profile defaults only in the returned in-memory value. This supports the non-mutating B6 session-metadata observation design.
+- Added [[Phase0-Batch-B-Studio-Fake-Store-Harness-Spec-2026-12-15]] specifying a disabled server-only Studio harness, fake player identities, fake profile/signals, deterministic event control, bounded timeouts, cleanup, and 14 acceptance cases covering load, migration, leave-during-load, session loss, release, and save-confirmation failure/success paths.
+- The harness is a design document only: no test module was added to Rustudio, no Studio test was run, and no result is claimed.
+- Updated the Batch B plan with the native GetAsync implementation evidence and linked the harness specification from Phase Tracker.
+- Rustudio remains Edit mode, PlaceVersion 33, 193 instances, `unsaved_changes=true`; no save, discard, reload, source edit, Play, or publish was performed.
+- No live DataStore access, test key creation, purchase, Robux spend, or production change occurred.
+
+
 ## 2026-12-15 — Batch B plan safety review corrections (ChatGPT / GitHub + Rustudio source audit)
 
 - Checked PR #9 review status and inline Codex feedback. Review identified that the proposed owner-only probe ran too late: `Data.init` connects `PlayerAdded` and schedules `loadProfile` for every player, so a non-owner could trigger profile access before the probe's owner check.
 - Updated the Batch B plan with a mandatory owner UserId allowlist check at the beginning of `Data.loadProfile`, before Trove creation or `StartSessionAsync`, covering both new and already-present players. Added B0 acceptance criteria. Exact owner UserId must be verified from the owner account, not guessed.
 - Inspected vendored ProfileStore `StartSessionAsync` implementation. It sets a force-load request on the initial session conflict, can publish an end-session message on a subsequent retry, and its retry logic can progress to session stealing after the configured wait. It is not a safe passive contender probe.
 - Replaced B6 with read-only `ProfileStore:GetAsync` observation from Server B, checking the stored active-session PlaceId/JobId while Server A holds the owner profile. The contender must not call `StartSessionAsync`, `EndSession`, `Save`, or any write path.
-- Updated the Batch B plan and Phase Tracker on the existing PR branch. PR #9 remains open; no Rustudio source was edited, no DataStore was accessed, no key was created, and no publish occurred.
+- Updated the Batch B plan and Phase Tracker. PR #9 was subsequently merged; the follow-up hardening and harness specification are now proposed in clean PR #11. No Rustudio source was edited, no DataStore was accessed, no key was created, and no publish occurred.
 - Rustudio remains on PlaceVersion 33 in Edit mode with `unsaved_changes=true`; this unexplained state is untouched.
 
 
