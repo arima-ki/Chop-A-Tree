@@ -43,11 +43,15 @@ The synthetic cross-server ProfileStore handoff passed in the isolated test expe
 
 **Batch A: PASS WITH EVIDENCE LIMITATIONS.** In the isolated test place, live T2 validation, T3a cadence, T3b burst outcome, Loader require/init failure handling, restoration, and final boot were observed. T3b procedure is PARTIAL due a reported misclick; network type and numeric RTT remain UNVERIFIED; final A1/A5 live smoke was owner-reported without a screenshot, with Studio Play corroboration. Restored test place is PlaceVersion 33, with original Main restored and temporary fixtures removed. Full evidence: [[Phase0-Batch-A-Live-Evidence-2026-12-15]].
 
+## Phase 0 Batch B source audit and test plan (2026-12-15)
+
+The current Rustudio source was inspected read-only. `Server.Data` is implemented but is not started by the current Main. Config still contains `PlayerData` / `Player_`; `UseLiveStoreInStudio=false`. ProfileStore's source contains the shutdown save/release handler, but this is not live shutdown evidence. The isolated Batch B plan proposes a dedicated store `P0_PlayerProfiles_BatchB_20261215` and prefix `P0B_Player_`, a server-only owner-guarded probe, save-confirmation, fresh-server rejoin, controlled shutdown, Studio fake-store failure checks, exact-key cleanup, and source restoration. No Batch B code was changed, no live DataStore key was created, and no publish occurred. Status: **DRAFT — OWNER APPROVAL REQUIRED BEFORE LIVE EXECUTION**. See [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]].
+
 ## Active Phase 0 live-test plan (D17)
 | Batch | Checks to complete | Restrictions |
 |---|---|---|
 | A — boot/network | **PASS WITH EVIDENCE LIMITATIONS (2026-12-15).** T2, T3a, T3b outcome, require/init failure, restoration, and final boot outcome observed. T3b procedure PARTIAL; network type/RTT UNVERIFIED. | Completed in isolated test place only; restored stable version 33. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. |
-| B — data/session | **Cross-server synthetic ProfileStore lock handoff: PASS (2026-12-15).** Remaining: non-production DataStore persistence across actual restarts/rejoin; failures/throttling; shutdown session release; full player-profile integration. | Dedicated non-production store name and key prefix only; never production namespaces. |
+| B — data/session | **Synthetic cross-server lock handoff: PASS.** Batch B source audit and test plan prepared; live player-profile integration, real restart/rejoin, controlled shutdown, and live DataStore failure/throttling evidence remain open. | Dedicated non-production store and key prefix; D17 batch-specific approval before live execution. |
 | C — analytics | Creator Hub event delivery and analytics budget under controlled concurrency | Isolated test experience; define expected event/dashboard evidence. |
 | D — receipts | Real Developer Product receipt delivery and Roblox retry/idempotency | Separate batch; isolated test product; explicit approval before any purchase or Robux spend. |
 
@@ -66,7 +70,7 @@ Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, r
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
-1. Batch A is executed and restored: [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. Next: proceed to Batch B planning/inspection only; keep production namespaces excluded.
+1. Batch A is executed and restored: [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. Batch B source audit and test plan are prepared: [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]]. Obtain D17's batch-specific owner approval before any Batch B live execution.
 2. Preserve all 11 historical LIVE-ONLY skips as SKIP/UNVERIFIED until actually tested.
 3. Obtain explicit owner approval for each live-test batch before execution; D17 changes priority, not execution authorization.
 4. Re-inspect current code and resolve technical debt by severity and evidence; see [[Technical Debt Register]].
