@@ -34,6 +34,29 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-15 — Batch B plan safety review corrections (ChatGPT / GitHub + Rustudio source audit)
+
+- Checked PR #9 review status and inline Codex feedback. Review identified that the proposed owner-only probe ran too late: `Data.init` connects `PlayerAdded` and schedules `loadProfile` for every player, so a non-owner could trigger profile access before the probe's owner check.
+- Updated the Batch B plan with a mandatory owner UserId allowlist check at the beginning of `Data.loadProfile`, before Trove creation or `StartSessionAsync`, covering both new and already-present players. Added B0 acceptance criteria. Exact owner UserId must be verified from the owner account, not guessed.
+- Inspected vendored ProfileStore `StartSessionAsync` implementation. It sets a force-load request on the initial session conflict, can publish an end-session message on a subsequent retry, and its retry logic can progress to session stealing after the configured wait. It is not a safe passive contender probe.
+- Replaced B6 with read-only `ProfileStore:GetAsync` observation from Server B, checking the stored active-session PlaceId/JobId while Server A holds the owner profile. The contender must not call `StartSessionAsync`, `EndSession`, `Save`, or any write path.
+- Updated the Batch B plan and Phase Tracker on the existing PR branch. PR #9 remains open; no Rustudio source was edited, no DataStore was accessed, no key was created, and no publish occurred.
+- Rustudio remains on PlaceVersion 33 in Edit mode with `unsaved_changes=true`; this unexplained state is untouched.
+
+
+## 2026-12-15 — Phase 0 Batch B source audit and test plan (ChatGPT / Rustudio)
+
+- Read current D17 decision, Phase Tracker, Data and Remotes contract, Technical Debt Register, Phase 0 save-hardening record, Tier B evidence, and archived DataTests.
+- Rustudio read-only inspection: Android session on `ChopATree_Phase0_Test`, place `122381743902063`, universe `10787052135`, published baseline PlaceVersion `33`, Edit mode, 193 instances, `unsaved_changes=true`. No save, discard, reload, source edit, Play, or publish was performed during this audit.
+- Current `Main` still starts Net, Analytics, Tier A, and Tier B; Data and ReceiptService remain excluded. `Server.Tests` exists but is empty.
+- Current Config still uses `StoreName = "PlayerData"`, `KeyPrefix = "Player_"`, and `UseLiveStoreInStudio = false`. Data module is implemented but not active in Main. It uses ProfileStore session loading, UserId association, Reconcile, migration, OnSessionEnd, PlayerRemoving release, and OnAfterSave-based save confirmation.
+- ProfileStore source inspection confirms a BindToClose path in live DataStore Access state: active profiles are saved with reason "Shutdown" and the shutdown handler waits for active load/save jobs. This is source evidence only, not live shutdown acceptance.
+- Read-only DataStore API scan found live entry points only in Data, Phase0TierBProbe, and the ProfileStore package. Tier B uses separate synthetic store/key identifiers and is not the player Data store.
+- Archived DataTests references TestKit and Fakes modules absent from the current repository tree. Do not restore DataTests alone and claim it is runnable.
+- Prepared [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]] on branch `phase0-batch-b-data-session-plan-2026-12-15`. Proposed live namespace: `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_`. Plan covers owner-only server probe, save confirmation, fresh-server rejoin, controlled shutdown, Studio fake-store failures, exact-key cleanup, and source restoration.
+- No Batch B source changes, live DataStore key creation, real player profile access, publish, purchase, or Robux spend occurred. The plan remains DRAFT; D17 requires explicit owner approval of the specific live batch before execution.
+
+
 Newest first. Add one entry per session. Use the Session Log template.
 
 ## 2026-12-15 — Phase 0 Batch A live execution and restoration (ChatGPT / owner-operated Roblox client)
