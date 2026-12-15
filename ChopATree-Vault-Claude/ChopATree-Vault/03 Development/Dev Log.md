@@ -1,3 +1,16 @@
+## 2026-12-15 — Phase 0 Tier B live cross-server session handoff (ChatGPT / owner-operated Roblox client)
+
+- Ran the isolated synthetic ProfileStore session test in `ChopATree_Phase0_Test` (place `122381743902063`, universe `10787052135`, published version `27`).
+- Test configuration read from Rustudio before publication: store `P0Accept_20261214`, synthetic key `P0T_LOCK_K4`, run ID `T6-20261215-R2`. These identifiers are source-verified from the pre-publish Studio readback; the in-game inspection panel did not display them.
+- Owner-provided live inspection showed 25 records for the run: 18 `A_WRITE`, 1 `A_RELEASE`, 1 `B_ACQUIRED`, 3 `B_WRITE`, 1 `B_RELEASE`, and 1 `READBACK_RELEASE`. A sequence was 1–18; B sequence was 1–3.
+- Two distinct server JobIds were observed: `43e45bc3-8109-49dd-8c29-ba58410b2abd` and `bf23d830-8ebf-41d6-8a16-e4602412d24a`. The final read-only inspection reported `activeSession=none` and `No records changed.`
+- A separate live panel message confirmed: `A final External save is confirmed by OnAfterSave.`
+- Verdict: **PASS for the synthetic cross-server ProfileStore session handoff and saved-record readback.** This does not complete all Phase 0 acceptance or all Batch B requirements. Actual restart/rejoin lifecycle, DataStore failure/throttling, shutdown release, and full player-profile integration remain outstanding.
+- No production DataStore namespace, production player profile, purchase, or Robux spend was used.
+- Updated the Phase Tracker on this isolated documentation branch and added [[Phase0-Tier-B-Live-Evidence-2026-12-15]].
+- Evidence limitation: screenshots were supplied in the conversation and described in the report, not committed as image assets. Rustudio disconnected during this documentation pass, so the exact Tier B probe/client source could not be re-exported or fingerprint-archived. Do not treat the evidence report as a substitute for a source archive.
+- Next per D17: prepare Batch A's bounded test plan first; retain the remaining Batch B checks as open work. Each live batch still requires separate explicit owner approval.
+
 ---
 title: Dev Log
 tags:
