@@ -6,7 +6,7 @@ tags:
   - persistence
   - live-test
 created: 2026-12-15
-status: DRAFT — OWNER APPROVAL REQUIRED
+status: SOURCE PREPARATION PARTIAL — LIVE EXECUTION NOT AUTHORIZED
 ---
 
 # Phase 0 Batch B — data and session audit / test plan
@@ -122,6 +122,31 @@ The cross-server observation check is deliberately separate from the earlier syn
 
 D17 requires the owner to approve each live-test batch after seeing its exact scope, place/universe, namespace, publish requirements, effects, safeguards, rollback/cleanup, and stop conditions. This document supplies those details. The owner's later general instruction to continue development authorizes preparation and reversible test-place work, but it does not silently waive D17's batch-specific live-test gate.
 
-**Review correction (2026-12-15):** The owner-only probe alone does not prevent `Data.init` from loading a non-owner's profile: `Data.init` hooks `PlayerAdded` and schedules `loadProfile` for every current player. Before Data is started in Batch B, the isolated test build must include a strict owner UserId allowlist check at the very beginning of `loadProfile`, before creating a Trove or calling `StartSessionAsync`. The guard must also cover players already present when `Data.init` runs. Unauthorized players must be rejected/kicked without any DataStore request. The exact owner UserId must be verified from the owner account; do not infer or hard-code an unverified ID. Add a dedicated acceptance check for this guard before B2. This is a required temporary test-place source change and must be reviewed in source before publish.
+**Review correction (2026-12-15):** The owner-only probe alone does not prevent `Data.init` from loading a non-owner's profile: `Data.init` hooks `PlayerAdded` and schedules `loadProfile` for every current player. Before Data is started in Batch B, the isolated test build must include a strict owner UserId allowlist check at the very beginning of `loadProfile`, before creating a Trove or calling `StartSessionAsync`. The guard must also cover players already present when `Data.init` runs. Unauthorized players must be rejected/kicked without any DataStore request. The exact owner UserId must be verified from the owner account; do not infer or hard-code an unverified ID. Add a dedicated acceptance check for this guard before B2. (This was subsequently verified and implemented in the 2026-12-16 preparation pass; see section 9.) This is a required temporary test-place source change and must be reviewed in source before publish.
 
 No Batch B source changes, publish, real player DataStore access, test key creation, purchase, or Robux spend have occurred during this audit.
+
+
+## 9. Preparation implementation and Studio fake-store result (2026-12-16)
+
+**Status: partial source preparation complete; live Batch B not executed.**
+
+Owner account identity was corroborated by Rustudio Output on the signed-in account `arima (@Roarlings123)`: avatar load reported UserId `1692466097`. This matches the UserId supplied by the owner.
+
+The isolated test-place Edit DataModel was updated as follows:
+
+- `Config.Data.StoreName = "P0_PlayerProfiles_BatchB_20261215"`.
+- `Config.Data.KeyPrefix = "P0B_Player_"`.
+- `Config.Data.UseLiveStoreInStudio = false` remains set.
+- `Config.Data.BatchBTest` identifies the exact target place `122381743902063`, universe `10787052135`, owner UserId `1692466097`, and expected store/prefix.
+- `Data.loadProfile` now checks the exact place/universe, exact DataStore name/prefix, and disabled Studio live-store setting, then rejects every non-owner before Trove creation and before `StartSessionAsync`. The checks are at the beginning of the function.
+- `Main` remains the original Tier A + Tier B boot and does not start Data or ReceiptService.
+
+A temporary server-only `Server.Tests.BatchBFakeStoreHarness` was run manually in Studio Run and returned **15/15 PASS, 0 FAIL** on the final run. H0–H14 covered owner rejection, successful load, nil/throwing loads, future/missing migrations, leave-during-load, session loss, explicit release, save success, predicate mismatch/throw, save throw, session ending during save, and timeout. The runner restored the previous injected store reference. Its exact source and full evidence are linked here:
+
+- [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]]
+- [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]
+
+**Important evidence limitation:** Rustudio's editor remained `unsaved_changes=true` after Auto-Recovery throughout this work. The test passed against the active recovered Edit DataModel, not a cleanly reloaded or published baseline. No save, publish, or discard was performed. The temporary harness module is a test artifact and must be removed from the live Studio tree after its source is archived; it is never part of Main.
+
+No Batch B live DataStore request, test-key creation/read/write, real player-profile acquisition, fresh-server rejoin, second-server observation, shutdown test, purchase, or Robux spend occurred. The namespace and owner gate are currently isolated test-place preparation only. Before live execution, still required: reconcile the editor dirty state, complete the Batch B server-only probe and exact source review, restore/verify the intended temporary test build, then obtain the explicit D17 batch-specific owner approval. Do not publish or start the live Batch B test without that approval.
