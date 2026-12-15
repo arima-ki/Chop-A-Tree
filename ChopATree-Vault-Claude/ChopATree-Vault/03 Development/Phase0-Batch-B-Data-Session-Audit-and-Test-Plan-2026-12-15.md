@@ -79,7 +79,7 @@ No changes are planned to the ProfileStore library, receipt handling, production
 
 | ID | Check | Method | Pass condition |
 |---|---|---|---|
-| B1 | Namespace guard | Read back Config and Main before publish; inspect live boot logs | Exact test store/prefix and exact place/universe guard are present; production names absent from active Data config. |
+| B0 | Owner-only Data load guard | Inspect `Data.loadProfile` and test with an unauthorized player before any DataStore path | Unauthorized UserIds are rejected before Trove creation and before `StartSessionAsync`; the guard covers both `PlayerAdded` and players already present at `Data.init`. No profile key is read or created for a non-owner. |\n| B1 | Namespace guard | Read back Config and Main before publish; inspect live boot logs | Exact test store/prefix and exact place/universe guard are present; production names absent from active Data config. |
 | B2 | First player-profile load | Fresh live join | Data profile loads; server log identifies test run and confirms the expected profile fields exist. |
 | B3 | Save confirmation | Probe writes one marker and calls `Data.saveConfirmed` | `OnAfterSave` predicate confirms the exact marker; log says SAVE_PASS. |
 | B4 | Leave/rejoin persistence | Owner leaves; empty server is allowed to close; owner rejoins | Same marker loads from the test store on a different JobId; log says REJOIN_PASS. Same JobId is PARTIAL for persistence but does not prove a fresh server. |
@@ -93,7 +93,7 @@ No changes are planned to the ProfileStore library, receipt handling, production
 ## 6. Test sequence and stop conditions
 
 1. Reconcile the unexplained Rustudio dirty flag without discarding unverified edits. Preserve PlaceVersion 33 as the rollback baseline.
-2. Apply the temporary Config/Main/probe changes in the test place only; re-read every changed source and verify the exact namespace and guard.
+2. Apply the temporary Config/Main/Data owner-allowlist/probe changes in the test place only; re-read every changed source and verify the exact namespace and guard. The Data guard must reject non-owner UserIds before any profile-loading side effect.
 3. Run Studio Play first. Confirm `UseLiveStoreInStudio=false` selects ProfileStore.Mock and no real player DataStore key is touched.
 4. Publish only the isolated test build after the Batch B live-test authorization gate is satisfied.
 5. Run B1–B5 with the owner as the only profile subject. Do not load the second tester's profile or any production player profile.
