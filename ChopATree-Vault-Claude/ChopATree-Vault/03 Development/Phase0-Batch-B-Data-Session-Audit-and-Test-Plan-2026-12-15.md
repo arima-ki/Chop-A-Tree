@@ -22,6 +22,7 @@ Complete the Phase 0 data/session acceptance gaps without touching production pl
 
 - Integrate the actual `Server.Data` player-profile module in the isolated test experience.
 - Prove a real player profile save and reload across a fresh live server.
+- Prove the same player key is session-locked against a competing acquisition from a second distinct live server.
 - Exercise leave/rejoin release and, where safely triggerable, server-shutdown release.
 - Test Data module failure paths using Studio mock/fake stores, not production DataStores.
 - Preserve the already-passed synthetic cross-server ProfileStore handoff as separate evidence.
@@ -66,10 +67,11 @@ Temporary test-place-only source changes:
 1. Change only `Config.Data.StoreName` and `Config.Data.KeyPrefix` to the proposed Batch B values. Keep all other Config fields unchanged, especially `UseLiveStoreInStudio=false`.
 2. Replace the test-place `Main` boot list with the minimum Batch B services: `Data`, then a temporary server-only `Phase0BatchBProbe`. Do not start Tier A, Tier B, Net, or ReceiptService in this build. Analytics is not required for this test and is omitted.
 3. Add an exact place/universe guard in Main and in the probe: place ID must be `122381743902063`, universe ID must be `10787052135`. Refuse to start on any other place.
-4. The probe is server-only and owner-only. It creates no client remote and accepts no client payloads.
+4. The primary probe is server-only and owner-only. It creates no client remote and accepts no client payloads. The owner profile is the only profile loaded through `Server.Data`.
 5. On the first live join, wait for `Data.waitFor(player)`, write one namespaced marker under `data.stats.phase0BatchB`, and call `Data.saveConfirmed` with a predicate matching the exact run marker.
 6. On a later join, read the same marker from the loaded player profile and compare the stored first JobId with the current JobId. A matching marker on a different JobId proves the player Data module loaded the saved profile on a fresh server.
-7. Log only the test run marker, outcome, place version, and JobId. Do not print the full UserId or profile contents.
+7. For the cross-server contention check, keep the owner profile active in Server A. Start Server B as a distinct live JobId using a second tester account only to instantiate the server. A server-only contention probe in Server B calls `ProfileStore.New` with the exact dedicated Batch B store and attempts `StartSessionAsync` on the owner's exact `P0B_Player_<UserId>` key. It must receive no profile while Server A holds the session. The probe must never call `EndSession` on Server A's profile and must never write profile data. The second tester is only a server launcher; do not load or modify that tester's profile. End the contention attempt, then have the owner leave Server A and confirm a fresh acquisition can succeed in the designated later step. If a second account/server cannot be arranged, mark this check UNVERIFIED rather than substituting the earlier synthetic Tier B test.
+8. Log only the test run marker, outcome, place version, and JobId. Do not print the full UserId or profile contents.
 
 No changes are planned to the ProfileStore library, receipt handling, production configuration, or gameplay systems.
 
@@ -82,10 +84,11 @@ No changes are planned to the ProfileStore library, receipt handling, production
 | B3 | Save confirmation | Probe writes one marker and calls `Data.saveConfirmed` | `OnAfterSave` predicate confirms the exact marker; log says SAVE_PASS. |
 | B4 | Leave/rejoin persistence | Owner leaves; empty server is allowed to close; owner rejoins | Same marker loads from the test store on a different JobId; log says REJOIN_PASS. Same JobId is PARTIAL for persistence but does not prove a fresh server. |
 | B5 | Session release on leave | Data's PlayerRemoving path plus subsequent successful profile acquisition | Rejoin acquires the same player key without a stale session lock. |
-| B6 | Server shutdown release | Keep owner connected while the isolated test server is restarted through the test experience's server-management control; then rejoin | ProfileStore shutdown save completes and the new server loads the saved marker. If a controlled restart cannot be initiated or observed, mark UNVERIFIED; do not substitute the ordinary PlayerRemoving path. |
-| B7 | DataStore failure handling | Studio-only fake-store tests against Data._test seams | Throwing/nil load, migration refusal, leave-during-load, session loss, save throw, failed save predicate and timeout all return safely; no real DataStore. |
-| B8 | Throttling behavior | Static review of ProfileStore retry/error path plus Studio fake failure simulation | Data layer fails closed and reports errors; no deliberate live request flooding. Real platform throttling remains UNVERIFIED unless naturally observed. |
-| B9 | Cleanup | After evidence capture, release profile, confirm no active session, then remove only the exact test key from the dedicated Batch B store | Exact key deletion succeeds; no other keys/stores are touched. |
+| B6 | Cross-server session lock | Owner holds profile in Server A; a second tester account starts distinct Server B, whose server-only probe attempts the exact same dedicated key | Server B cannot acquire the key while A holds it; both JobIds recorded. No writes or release calls from B. If second account/server unavailable, UNVERIFIED. |
+| B7 | Server shutdown release | Keep owner connected while the isolated test server is restarted through the test experience's server-management control; then rejoin | ProfileStore shutdown save completes and the new server loads the saved marker. If a controlled restart cannot be initiated or observed, mark UNVERIFIED; do not substitute the ordinary PlayerRemoving path. |
+| B8 | DataStore failure handling | Studio-only fake-store tests against Data._test seams | Throwing/nil load, migration refusal, leave-during-load, session loss, save throw, failed save predicate and timeout all return safely; no real DataStore. |
+| B9 | Throttling behavior | Static review of ProfileStore retry/error path plus Studio fake failure simulation | Data layer fails closed and reports errors; no deliberate live request flooding. Real platform throttling remains UNVERIFIED unless naturally observed. |
+| B10 | Cleanup | After evidence capture, release profile, confirm no active session, then remove only the exact test key from the dedicated Batch B store | Exact key deletion succeeds; no other keys/stores are touched. |
 
 ## 6. Test sequence and stop conditions
 
@@ -93,12 +96,13 @@ No changes are planned to the ProfileStore library, receipt handling, production
 2. Apply the temporary Config/Main/probe changes in the test place only; re-read every changed source and verify the exact namespace and guard.
 3. Run Studio Play first. Confirm `UseLiveStoreInStudio=false` selects ProfileStore.Mock and no real player DataStore key is touched.
 4. Publish only the isolated test build after the Batch B live-test authorization gate is satisfied.
-5. Run B1–B5 with the owner as the only tester. Do not use the friend's profile or any production player profile.
-6. Run B6 only through a controlled restart of this test experience. Do not attempt to force shutdown from arbitrary scripts.
-7. Run B7 in Studio mock mode. Do not induce real DataStore errors by flooding requests or repeatedly retrying.
-8. Capture fresh server Output or owner-provided Developer Console evidence. Record JobIds and published PlaceVersions.
-9. Clean up only the exact Batch B test key after the readback evidence is recorded.
-10. Restore the original Config and original 11-line Main byte-for-byte; remove the temporary probe; re-read all three. Publish the restored test place only after confirming the temporary test namespace and probe are absent.
+5. Run B1–B5 with the owner as the only profile subject. Do not load the second tester's profile or any production player profile.
+6. Run B6 with a second tester account solely to instantiate the competing server; both servers must use the isolated test place, dedicated namespace, and exact target key. No writes from the contender.
+7. Run B7 only through a controlled restart of this test experience. Do not attempt to force shutdown from arbitrary scripts.
+8. Run B8 in Studio mock mode. Do not induce real DataStore errors by flooding requests or repeatedly retrying.
+9. Capture fresh server Output or owner-provided Developer Console evidence. Record both JobIds and published PlaceVersions.
+10. Clean up only the exact Batch B test key after the readback evidence is recorded.
+11. Restore the original Config and original 11-line Main byte-for-byte; remove the temporary probes; re-read all changed sources. Publish the restored test place only after confirming the temporary test namespace and probes are absent.
 
 Stop immediately if the place/universe guard fails, the active Config shows `PlayerData` / `Player_`, any production identifier appears, DataStore access is unexpected, a non-owner player joins, profile load is ambiguous, a save cannot be confirmed, or the current source differs from the recorded baseline.
 
@@ -113,6 +117,8 @@ Stop immediately if the place/universe guard fails, the active Config shows `Pla
 ## 8. Approval gate and status
 
 **Status: DRAFT — SOURCE AUDIT COMPLETE; LIVE EXECUTION NOT AUTHORIZED BY THIS DOCUMENT.**
+
+The cross-server lock check is deliberately separate from the earlier synthetic Tier B handoff. It requires two distinct live JobIds and a competing acquisition of the same dedicated player key while the real Data module holds it. A second tester account is needed only to start the second server; the contention probe itself is server-side and does not use that tester's profile.
 
 D17 requires the owner to approve each live-test batch after seeing its exact scope, place/universe, namespace, publish requirements, effects, safeguards, rollback/cleanup, and stop conditions. This document supplies those details. The owner's later general instruction to continue development authorizes preparation and reversible test-place work, but it does not silently waive D17's batch-specific live-test gate.
 
