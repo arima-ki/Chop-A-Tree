@@ -35,7 +35,7 @@ The runner executed twice. The final run occurred after the dedicated Batch B st
 
 The owner ID was independently corroborated by the Rustudio session Output: `Avatar of user 1692466097`, on the signed-in Roblox session `arima (@Roarlings123)`.
 
-## Case results
+Exact current test-place working-source snapshots were archived before further editor changes: [[Phase0-Batch-B-Test-Place-Data-Working-Source-2026-12-16]] and [[Phase0-Batch-B-Test-Place-Config-Working-Source-2026-12-16]]. These are test-place working copies, not production source or a published build.\n\n## Case results
 
 | ID | Case | Result |
 |---|---|---|
