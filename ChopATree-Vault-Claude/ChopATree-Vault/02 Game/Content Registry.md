@@ -46,7 +46,13 @@ Stormbark: blue storm, lightning veins · Crimson: red sky/moon, red foliage · 
 ## Specimen card
 Rarity label → name (mutation, size, species) → income/s → "1 in N" line. Notorious adds "Stolen ×N". Wild rare trees show the card when targeted.
 
-## Index and pet UI assets (owner-approved design, 2026-12-17)\n- Tree Index: per-species UI image/rendered model; locked silhouette/obscured model; unlocked detail panel.\n- Pet Index: per-pet icon/model; locked silhouette; unlocked detail panel. Do not create pet assets/species until pet content is approved.\n- Equipped-pet HUD: compact pet icon/card with name, rarity and passive benefit; capacity OPEN.\n- UI inspiration: owner screenshot selects only Shop, Index, bottom-left currency and right-side Animals/equipped-pet area. See [[Tree Index, Pet Index and HUD Specification]].\n\n## Deferred content
+## Index and pet UI assets (owner-approved design, 2026-12-17)
+- Tree Index: per-species UI image/rendered model; locked silhouette/obscured model; unlocked detail panel.
+- Pet Index: per-pet icon/model; locked silhouette; unlocked detail panel. Do not create pet assets/species until pet content is approved.
+- Equipped-pet HUD: compact pet icon/card with name, rarity and passive benefit; capacity OPEN.
+- UI inspiration: owner screenshot selects only Shop, Index, bottom-left currency and right-side Animals/equipped-pet area. See [[Tree Index, Pet Index and HUD Specification]].
+
+## Deferred content
 Eggs: Wild (Common), Enchanted (Uncommon), Ancient (Rare), Primal (Rare), Mystic (Legendary), Eternal (Mythic). Pets not designed.
 
 ## Asset checklists
