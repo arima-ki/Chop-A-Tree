@@ -27,7 +27,7 @@ This document records the bounded Batch B live test scope explicitly approved by
 | Run marker | P0B-20261216-R2 (single-use replacement) |
 | Studio live-store flag | false; Studio must use ProfileStore.Mock |
 
-**Run marker is single-use.** It may only identify this one authorized execution. Do not reuse it after any deployment or owner join attempt, even if cleanup succeeds. Any retry must use a new marker, update the probe and this record, and must not treat a retained marker from an earlier run as evidence for the new run. The original R1 marker was burned by the version-45 deployment and is retired; it was not used for a live owner join or DataStore operation. R2 is the replacement marker for the next single authorized execution.
+**Run marker is single-use.** It may only identify this one authorized execution. Do not reuse it after the first owner join/test attempt, even if cleanup succeeds. Publishing a guarded build without an owner join does not consume the marker. Any retry after a join/test attempt must use a new marker, update the probe and this record, and must not treat a retained marker from an earlier run as evidence for the new run. R1 was conservatively retired during the probe correction; no live owner join or DataStore operation occurred. R2 is the replacement marker for the next single authorized execution.
 
 Only the isolated test place is in scope. Production places, production DataStores, other players' profiles, receipts, purchases, Robux, analytics delivery, and gameplay are excluded.
 
