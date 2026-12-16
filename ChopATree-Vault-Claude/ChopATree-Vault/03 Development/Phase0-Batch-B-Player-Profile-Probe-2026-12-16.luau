@@ -12,6 +12,9 @@ local PLACE_ID = 122381743902063
 local UNIVERSE_ID = 10787052135
 local OWNER_ID = 1692466097
 local OBSERVER_ID: number? = nil -- Set only after the second test account is verified by the owner.
+-- One-time nonce for this single authorized live test. Never reuse after any
+-- deployment/join attempt, even if B10 cleanup succeeds. Any retry needs a new
+-- RUN_ID and a newly published guarded build; a marker from the prior run then fails closed.
 local RUN_ID = "P0B-20261216-R1"
 local FIELD = "phase0BatchB"
 local STORE_NAME = "P0_PlayerProfiles_BatchB_20261215"
