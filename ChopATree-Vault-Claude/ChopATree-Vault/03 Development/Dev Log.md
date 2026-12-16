@@ -1,3 +1,5 @@
+- Final post-regression save: after rerunning H0–H14 against the 255-line typed-observer-guard Data module (15/15 PASS, 0 FAIL), the temporary harness was removed, Config was confirmed free of synthetic ObserverUserId, Main remained unchanged, and Server.Tests was empty. Rustudio Save completed; final session is version 42, Edit mode, unsaved_changes=false.
+
 - Final safe save: invoked Rustudio Save after restoring Config to its original 93-line state with no ObserverUserId, removing temporary test scripts, and verifying Main unchanged. Rustudio reports version 40, Edit mode, `unsaved_changes=false`, 193 instances, and Server.Tests empty. This is a successful save to Roblox, not a verified publish.
 
 - Prepared and compiled a guarded Batch B Main draft (1 function, 121 instructions). It refuses to start in Studio or outside the exact place/universe and dedicated namespace; on a valid live test server it starts only Data then the server-only Batch B probe. It remains archived in GitHub only; Studio Main is unchanged and the draft has not been executed.
