@@ -340,6 +340,43 @@ runCase("H14 save confirmation timeout", function()
 	Data._test.release(player)
 end)
 
+-- H15: the designated keepalive must be distinct and no-profile admission is disabled by nil.
+runCase("H15 keepalive identity validation", function()
+	local batch = {
+		OwnerUserId = OWNER_USER_ID,
+		ObserverUserId = nil,
+		KeepAliveUserId = 424242,
+	}
+	local isKeepAlive, valid = Data._test.keepAliveStatus(batch, 424242)
+	expect(valid == true and isKeepAlive == true, "designated keepalive was not recognized")
+	local other, otherValid = Data._test.keepAliveStatus(batch, 424243)
+	expect(otherValid == true and other == false, "an unlisted non-owner was misclassified")
+	local disabled, disabledValid = Data._test.keepAliveStatus({
+		OwnerUserId = OWNER_USER_ID,
+		ObserverUserId = nil,
+		KeepAliveUserId = nil,
+	}, 424242)
+	expect(disabledValid == true and disabled == false, "nil keepalive config admitted an account")
+	local ownerOverlap, ownerValid = Data._test.keepAliveStatus({
+		OwnerUserId = OWNER_USER_ID,
+		ObserverUserId = nil,
+		KeepAliveUserId = OWNER_USER_ID,
+	}, OWNER_USER_ID)
+	expect(ownerValid == false and ownerOverlap == false, "owner/keepalive overlap was accepted")
+	local observerOverlap, observerValid = Data._test.keepAliveStatus({
+		OwnerUserId = OWNER_USER_ID,
+		ObserverUserId = 424242,
+		KeepAliveUserId = 424242,
+	}, 424242)
+	expect(observerValid == false and observerOverlap == false, "observer/keepalive overlap was accepted")
+	local fractional, fractionalValid = Data._test.keepAliveStatus({
+		OwnerUserId = OWNER_USER_ID,
+		ObserverUserId = nil,
+		KeepAliveUserId = 424242.5,
+	}, 424242.5)
+	expect(fractionalValid == false and fractional == false, "fractional keepalive UserId was accepted")
+end)
+
 -- Defensive cleanup and restore the module's original store reference.
 for _, player in ipairs(trackedPlayers) do
 	pcall(Data._test.release, player)
