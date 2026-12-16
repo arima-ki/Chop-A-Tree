@@ -24,10 +24,10 @@ This document defines the smallest useful live Batch B test. It is a request for
 | DataStore | P0_PlayerProfiles_BatchB_20261215 |
 | Key prefix | P0B_Player_ |
 | Exact owner key | P0B_Player_1692466097 |
-| Run marker | P0B-20261216-R1 |
+| Run marker | P0B-20261216-R1 (single-use) |
+| Studio live-store flag | false; Studio must use ProfileStore.Mock |
 
 **Run marker is single-use.** It may only identify this one authorized execution. Do not reuse it after any deployment or owner join attempt, even if cleanup succeeds. Any retry must use a new marker, update the probe and this record, and must not treat a retained marker from an earlier run as evidence for the new run.
-| Studio live-store flag | false; Studio must use ProfileStore.Mock |
 
 Only the isolated test place is in scope. Production places, production DataStores, other players' profiles, receipts, purchases, Robux, analytics delivery, and gameplay are excluded.
 
