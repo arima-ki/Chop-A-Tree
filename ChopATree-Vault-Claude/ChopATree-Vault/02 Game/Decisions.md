@@ -96,3 +96,12 @@ Also resolved: plaza is the spawn and trail start; flag signs show the plot owne
 Income: fruit → per-second tree income. Shops: five → four. Monetization: paid random egg removed; speed and coin products added. Bats: any player → carriers only. Signature trees: Tiers 4–6 only → Spectacle Director in any biome. Mutations: separate income multipliers. Pace: "Amber after 24 h" retired. Offline: 8 h. First session: scripted rare tree and rival.
 
 Template for new decisions: see Templates folder (Decision Record).
+
+
+## 2026-12-16 — Scoped Batch B live approval
+
+The owner explicitly approved **B1–B5 + B10 only** in the isolated Phase 0 test place. The approval includes two publications to that isolated test place only: the guarded temporary Batch B build and the restored build after cleanup. It permits one owner's test profile/key only: DataStore `P0_PlayerProfiles_BatchB_20261215`, exact key `P0B_Player_1692466097`, prefix `P0B_Player_`, owner UserId `1692466097`, PlaceId `122381743902063`, UniverseId `10787052135`.
+
+B6 observer/second account, B7 controlled shutdown, B9 deliberate live request flooding, production place/data, other profiles, purchases, receipts, Robux, analytics delivery and gameplay are excluded. Batches C and D remain separately gated. See [[03 Development/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]].
+
+This is a narrow exception to D18's general pause/scheduling decision. It does not authorize other live testing. The owner reports version 45 saved and published; independent Published-version and live-server verification remains required before any DataStore operation.
