@@ -76,7 +76,7 @@ This is the change record from the v0.3 PDF. Each row is APPROVED as a v1.0 deci
 
 | ID | Change | Why |
 |---|---|---|
-| D18 | Live playtesting was paused by the owner (2026-12-15); subsequent live work remains batch-gated. The owner approved the exact isolated Batch B scope B1–B5 + B10 on 2026-12-16, including two test-place-only publications and exact-key cleanup. This scoped approval does not reopen other batches or production activity. Supersedes D17's "immediate priority" wording. | Owner instruction |
+| D18 | Live playtesting was paused by the owner (2026-12-15); subsequent live work remains batch-gated. The owner approved the exact isolated Batch B scope B1–B5 + B10 on 2026-12-16, including two test-place-only publications and exact-key cleanup. This scoped approval does not authorize other batches or production activity. Supersedes D17's "immediate priority" wording. | Owner instruction |
 | D19 | A third paid product category is allowed: one Luck Developer Product, 2x size luck, priced in Robux, with required odds disclosure. | Owner grant; section 6.3 |
 | D20 | Totems lose size luck and mutation chance. They keep income bonus, plus offline-cap extension on the top two. | Roblox counts coin-bought luck as a paid probability modifier. One compliance surface (the Luck product) is simpler than two. |
 | D21 | Eggs and pets are DEFERRED past launch. If ever built they are earn-only. The split-balance gate is dropped. | Removes the policy risk and a second ledger. |
