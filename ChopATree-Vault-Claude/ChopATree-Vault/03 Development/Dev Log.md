@@ -1,3 +1,16 @@
+## 2026-12-17 — R3 candidate compile and fake-store verification (ChatGPT / Rustudio / GitHub)
+
+- Reconciled the Batch B repository state: PR #24 had already been merged to `main` (merge commit `59a27030c518203fa7f1eac8d12b449181d46b77`), despite its title/body still saying draft. Its R3 candidate uses the separate proposed namespace `P0_PlayerProfiles_BatchB_20261216_R3`, prefix `P0B_R3_Player_`, exact owner key `P0B_R3_Player_1692466097`, and run ID `P0B-20261216-R3`. This did not update the open Studio place or authorize a live request.
+- Compiled the merged R3 Probe, Data, Config, Main, and fake-store Harness through Roblox Studio's Luau compiler: all returned `ok=true`. Compiler results: Probe 27 functions / 1,528 instructions; Data 25 / 1,095; Config 2 / 142; Main 1 / 129; Harness 51 / 2,152.
+- Found a test defect during review: H15 called `Data._test.keepAliveStatus`, but the helper was not exposed through the test seam. Added that one-line test-only export in PR #25; merged at `16ca3c17ecca0dba92a4e53a0f3a87acc67fbc41`.
+- Re-ran the complete Studio fake-store harness using the R3 candidate Config/Data in the isolated test place's Edit DataModel: **16/16 PASS, 0 FAIL** (H0–H15), `storeRestored=true`, `liveStoreInStudio=false`. Output seq35 records the summary. This is MOCK/fake-store verification, not live DataStore evidence.
+- Restored the original loaded Studio Config, Data, and Phase0BatchBProbe sources after the harness run. Readback confirms the open place remains on the R2 namespace/run ID and the original R2 boot configuration; no R3 source was left installed. A Studio Save reported success in Output seq44, but the session still reports `unsaved_changes=true`; treat the editor dirty-state reconciliation as UNVERIFIED. No Publish was performed.
+- PR #25 had no GitHub Actions workflow runs and no formal review submissions/threads at the time checked; manual compile and Studio fake-store evidence are recorded above.
+- R2 remains consumed with unknown cleanup state; its key was not read, overwritten, or deleted. No R3 live DataStore request, owner join/rejoin, key cleanup, publication, production edit, purchase, receipt, or Robux operation occurred.
+- R3 live execution remains blocked pending a renewed exact live-scope approval for the R3 namespace/key and a verified no-profile keepalive account if that path is required. B6 remains excluded; `ObserverUserId` stays nil. The next live run must capture first-server B5 evidence before any B4 rejoin, then perform B10 only after verified fresh-server rejoin and release.
+
+---
+
 ## 2026-12-16 — R3 isolated namespace correction
 
 - A follow-up preflight found that the retained R2 marker prevents an R3 run from using the original R2 key: the corrected probe intentionally refuses to overwrite a marker from another run.
