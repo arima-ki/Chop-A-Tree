@@ -1,3 +1,25 @@
+## 2026-12-16 — R3 isolated namespace correction
+
+- A follow-up preflight found that the retained R2 marker prevents an R3 run from using the original R2 key: the corrected probe intentionally refuses to overwrite a marker from another run.
+- Updated only the R3 branch snapshots so Config, Main, and the probe target the new isolated namespace `P0_PlayerProfiles_BatchB_20261216_R3`, prefix `P0B_R3_Player_`, and exact owner key `P0B_R3_Player_1692466097`. This is separate from R2's untouched `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_1692466097`.
+- Updated the approval record: the new R3 namespace/key and no-profile keepalive admission require explicit, renewed live-scope approval. R2 remains unknown-cleanup/retained; no read, overwrite, or delete was attempted.
+- These are source/documentation edits on the review branch only. No live DataStore request, publish, Studio source edit, R3 run, or key cleanup occurred.
+
+---
+
+## 2026-12-16 — Batch B R3 remediation candidate prepared (ChatGPT / GitHub + Rustudio compiler)
+
+- Created isolated branch `phase0-batch-b-r3-hardening-2026-12-16` from current `main`; `main` remains unchanged.
+- Recorded the actual R2 outcome in the Batch B approval record: B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; exact-key cleanup not confirmed. R2 is consumed and must not be reused.
+- Hardened the archived server-only probe for R3: single-use marker `P0B-20261216-R3`; B3 confirmation flag is only armed after the initial exact `Data.saveConfirmed` predicate succeeds; B4 and the release inspection reject unconfirmed markers; B2 bounded profile wait is 125 seconds; B5/B10 acceptance outcomes emit Warning-level evidence; B10 rechecks `ProfileStore.IsClosing` around yielding removal/readback and maps shutdown races to UNVERIFIED.
+- Added a separate optional `KeepAliveUserId` path to the archived test Data source. It returns before Trove creation or any ProfileStore call. The field is nil in Config and Main, and the probe requires exact identity parity. `ObserverUserId` remains nil; B6 remains excluded; no real keeper account is configured.
+- Added H15 to the existing Studio fake-store harness for keepalive identity validity, nil-disabled behavior, and owner/observer overlap rejection. H0–H14 historical result is 15/15 PASS. H15 has been compiler-checked but not executed.
+- Rustudio Luau compiler returned `ok=true` for Probe, Data, Config, Main, and Harness. These are syntax/compile checks only, not runtime or live DataStore verification.
+- Branch currently contains six modified Batch B source/approval files plus this Dev Log update. Draft PR review is pending. No edits were applied to the open Studio version 47 place; no save, publish, DataStore request, R3 live run, key cleanup, or production change occurred.
+- R3 live execution remains blocked until the actual keeper account UserId is verified/configured and a renewed exact live-test scope is approved. Keep R2's exact key untouched until its active-session status can be safely established.
+
+---
+
 ## 2026-12-16 — Final Batch B Studio regression, cleanup, and saved state
 
 - Re-ran the complete H0–H14 fake-store harness after the final typed observer-guard validation. **15/15 PASS, 0 FAIL**; tool result returned `storeRestored=true` and `liveStoreInStudio=false`. Rustudio Output sequence 375 recorded `SUMMARY 15/15 PASS, 0 FAIL`.

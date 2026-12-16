@@ -121,3 +121,56 @@ The version-45 Publish event is recorded in Rustudio Output seq56. After the shu
 ## Minimum published-version guard (2026-12-16)
 
 Both guarded Main and the server-only Batch B probe now require `game.PlaceVersion >= 46`, in addition to the exact PlaceId, UniverseId, Studio and namespace checks. This prevents the last observed version-45 publication (which carried retired R1 code) from entering the owner-profile test flow. The corrected guarded build is saved as version 47 but is not yet published. No live DataStore operation has occurred.
+
+
+## R2 execution result and R3 remediation addendum — 2026-12-16
+
+**R2 was consumed by the first owner join and must never be reused.** Published version 47 ran in the exact test place/universe. The first JobId was `d335a768-6649-46ec-879d-1ee7775988ae`. The owner observed:
+- B1 runtime identity: PASS.
+- B2 owner profile load: PASS.
+- B3 exact marker save confirmation: PASS.
+- B5: UNVERIFIED. The owner left before capturing a B5 result; server log evidence was not recovered.
+- B4 and B10: NOT TESTED.
+- Exact-key cleanup: NOT CONFIRMED. Do not rejoin using R2 or delete the key without a verified inactive-session check.
+
+### R3 remediation requirements
+
+- Use the single-use marker `P0B-20261216-R3`; never reuse R2.
+- Keep the exact same dedicated DataStore and exact owner key. No additional DataStore key or additional evidence write is planned.
+- Set `stats.phase0BatchB.b3Confirmed = true` only after the initial exact `Data.saveConfirmed` callback succeeds. B5 checks this flag in the persisted profile; B4 rejects a matching marker without it. This closes the stale/unconfirmed-marker path.
+- Extend the B2 bounded wait to 125 seconds, slightly beyond ProfileStore's 120-second session-start timeout.
+- Check `ProfileStore.IsClosing` before and after yielding B10 removal/readback operations. Shutdown during cleanup must be UNVERIFIED, never PASS.
+- Emit acceptance outcomes at Warning severity as well as ordinary Output. Roblox Creator Hub Server Management exposes server Error/Warning logs; Roblox's server-log announcement says newly emitted logs may take around three minutes to populate. Capture B5 from the first server's Logs before rejoining.
+- Correct sequence: owner joins first server; B1–B3; owner leaves; B5 completes and is captured from the first server's Logs; only then rejoin a different JobId for B4; after B4, B10 runs when the owner leaves the second server.
+
+### Optional no-profile keepalive
+
+A distinct `KeepAliveUserId` path may be prepared separately from `ObserverUserId`. It must be nil by default, require a verified positive integer distinct from the owner and observer, and return before Trove creation or any ProfileStore call. It must not read the owner's profile, trigger B6, or be treated as an observer. All other non-owner accounts remain rejected. The account must be present in whichever server needs to remain alive for B5/B10. No keepalive ID is currently verified or configured.
+
+### R3 status
+
+- Source remediation is being prepared on branch `phase0-batch-b-r3-hardening-2026-12-16`.
+- No R3 marker has been used.
+- No R3 DataStore request, publish, or live server test has occurred.
+- The R2 key remains a retained/unknown-cleanup test artifact until its session state and cleanup are safely verified. No automatic cleanup is authorized by this addendum.
+- This addendum records R2 results and the R3 remediation plan. It does not claim R3 has passed live acceptance or that a keepalive account has been configured.
+
+
+## R3 namespace isolation correction — 2026-12-16 (supersedes the initial R3 datastore/key proposal)
+
+Static review after recording R2 found that the R2 marker remains in the original exact key and cleanup was not confirmed. The R3 probe correctly refuses to overwrite a marker whose `runId` belongs to another execution. Therefore R3 cannot safely reuse the R2 DataStore/key.
+
+The R3 candidate is now isolated in a **new dedicated test namespace and key**:
+
+| Item | R2 retained record | Proposed R3 |
+|---|---|---|
+| DataStore | `P0_PlayerProfiles_BatchB_20261215` | `P0_PlayerProfiles_BatchB_20261216_R3` |
+| Key prefix | `P0B_Player_` | `P0B_R3_Player_` |
+| Exact owner key | `P0B_Player_1692466097` | `P0B_R3_Player_1692466097` |
+| Run marker | `P0B-20261216-R2` | `P0B-20261216-R3` |
+
+R2's exact key remains untouched and its active-session/cleanup state is UNKNOWN. Do not rejoin R2, overwrite its marker, or remove it without a separate verified recovery/cleanup procedure.
+
+The proposed R3 store/key are not covered by the original R2 live approval. The branch-only source uses the R3 values in Config, Main, and the server-only probe. **No live request is authorized by this source change.** Before any R3 publication or DataStore operation, the owner must explicitly approve the new exact namespace/key, the no-profile keepalive account admission (once its UserId is verified), the B1–B5 + B10 sequence, and its cleanup/retention plan. The original R2 approval remains a historical record and is not silently expanded.
+
+This separation avoids interpreting R2 data as R3 evidence and ensures the R3 probe can preserve its fail-closed conflicting-marker rule.
