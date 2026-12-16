@@ -1,3 +1,13 @@
+## 2026-12-16 — Batch B observer bypass verification
+
+- After adding the optional no-profile observer bypass to Data.loadProfile, reran the archived H0–H14 fake-store harness in Studio Play against the updated Data module: **15/15 PASS, 0 FAIL**, storeRestored=true, liveStoreInStudio=false.
+- Ran a targeted synthetic observer test with temporary Config.ObserverUserId=42. Data._test.load returned without a profile-store request, Trove, profile, or Kick: **PASS**. Restored Config to its original 93-line source; synthetic ID removed. This is a synthetic test identity, not the designated second Roblox account.
+- Data module compile: PASS (24 functions, 934 instructions). Probe compile: PASS (15 functions, 879 instructions); probe remains archive-only and not executed.
+- Stopped Play, removed the temporary harness ModuleScript, and verified Server.Tests is empty; Edit DataModel is 193 instances. Main unchanged.
+- B6 remains disabled until the real observer UserId is verified and configured. No live DataStore request, profile-key operation, or publish occurred.
+
+---
+
 ## 2026-12-16 — Observer safeguard and Studio state re-audit
 
 - Added an optional BatchBTest.ObserverUserId no-profile bypass at the start of Data.loadProfile. It only admits an observer ID distinct from the owner and returns before Trove creation and before any profile-store call. The observer ID is still unset; all other non-owner players remain rejected.
