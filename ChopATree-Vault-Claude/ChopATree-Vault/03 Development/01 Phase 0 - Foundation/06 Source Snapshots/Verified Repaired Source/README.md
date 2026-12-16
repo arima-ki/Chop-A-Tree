@@ -10,7 +10,7 @@ This folder contains a verified export of the five Phase 0 scripts from the live
 - `ServerScriptService/Server/Tests/AnalyticsTests.luau`
 - `ServerScriptService/Server/Tests/DataTests.luau`
 
-See [MANIFEST.md](MANIFEST.md) for exact Studio paths, byte counts, newline counts, fingerprints, and capture conditions.
+See [MANIFEST.md](ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/Backup%20(Phase%200)/MANIFEST.md) for exact Studio paths, byte counts, newline counts, fingerprints, and capture conditions.
 
 ## Safety
 
