@@ -16,12 +16,12 @@ source: nugget_concept.pdf (UX & Feel tab)
 Design for the phone first, then check on PC. **Baseline test phone: Infinix Smart 9.** Target: at least 30 FPS on every supported device. The Studio emulator is for layout only.
 
 ## HUD and screens
-- Always-on HUD: coins, +rate/s, carry indicator, bat button, objective arrow during a spectacle, small paid-boost indicator, Leave button during training only.
+- Always-on HUD: left-side Shop and Index buttons; bottom-left coin balance and +rate/s; carry indicator, bat button, objective arrow during a spectacle, small paid-boost indicator, Leave button during training only. The right-side panel is reserved for equipped-pet cards showing icon, name, rarity and passive benefit. Do not invent equipment capacity; keep it OPEN until decided.
 - Mobile uses one contextual action button; everything else is a ProximityPrompt or a tap in the world.
-- Windows (four shops, catalog, encyclopedia, goals, boards) open only on tap and close with one tap. They never open themselves.
+- Windows (four shops, catalog, Index with Tree Index and Pet Index navigation, goals, boards) open only on tap and close with one tap. They never open themselves.
 - One single-line toast at the top, fades in about 4 s, one at a time.
 - Large, non-overlapping touch targets. Text at least 14 px. Respect safe areas.
-- Planting is tap-to-plant with a ghost showing valid/invalid ground. Destroy asks one confirm tap.
+- Planting is tap-to-plant with a ghost showing valid/invalid ground. Destroy asks one confirm tap.\n\n## Index presentation\n- Tree Index contains every tree type currently in the game. Locked entries show a recognizable silhouette/obscured model; unlocked entries reveal the proper tree image/model. Selecting an unlocked entry shows name, description, first-unlocked date, rarity and base passive income/s. The income is a general reference rate, excluding mutation, totem, player-specific and temporary multipliers.\n- Pet Index appears below Tree Index in the overall Index UI and is selected through left-side navigation. It is grouped by rarity. Locked pets show silhouettes; unlocked entries show name, rarity, passive benefits and hatch unlock date when applicable. Pet acquisition, species, abilities, benefit values, rarity weights and equip capacity remain OPEN/DEFERRED.\n- Right-side equipped-pet HUD shows each equipped pet's icon, name, rarity and passive benefit. It is a compact equipped summary, not the collection. Server owns unlock/equip/benefit state.\n- UI screenshot inspiration is limited to left Shop, left Index, bottom-left currency, and right-side Animals panel reinterpreted as equipped-pet display. Ignore Daily Rewards, level bar, bottom-right boosts and other elements. Bright, readable Roblox-style layout; mobile-first and responsive.
 
 ## Purchase clarity
 Catalog lists every speed and coin product in plain words and what it does for this player now (e.g. "speed multiplier goes from ×1.5 to ×4"). A speed tier that would not help is disabled with the reason. No countdowns, no popups, no purchase prompt outside the shop stand and shop button. Fixed prices, same for everyone.
@@ -42,7 +42,7 @@ Catalog lists every speed and coin product in plain words and what it does for t
 | Weather strike | Indicator, sky change | Sting |
 | Spectacle announced | Marker + toast | Horn |
 | Colossal stage/collapse | Stage visuals | Stage sounds, crash |
-| Encyclopedia discovery | Banner on card | Chime |
+| Index discovery | Banner on card | Chime |
 
 ## Effects and performance
 Effect tiers: Hero (once per event), Standard (swings, hits), Ambient (leaf drift, glow). Quality High/Medium/Low; Low keeps silhouettes, beams, and sounds, drops secondary particles and screen effects. StreamingEnabled for the track, tree cap per biome, pooled and limited particles, client-only hit effects, simplified trees/pedestals beyond distance.
