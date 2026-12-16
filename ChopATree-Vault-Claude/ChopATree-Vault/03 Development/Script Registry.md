@@ -2,7 +2,7 @@
 title: Script Registry
 tags: [development, scripts, registry]
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-17
 ---
 
 # Script Registry
@@ -39,7 +39,7 @@ Before editing, record exact Studio path, class, source fingerprint, owner/agent
 
 ## Verified source archive
 
-The following five scripts were exported from the live Rustudio Edit DataModel and compared against Studio-computed byte count, newline count and rolling check hash. See [[03 Development/Phase 0 Repaired Source/README|archive README]] and [[03 Development/Phase 0 Repaired Source/MANIFEST|archive manifest]]. The archive is stored under `03 Development/Phase 0 Repaired Source/` on the review branch; it is not yet on `main`.
+The following five scripts were exported from the live Rustudio Edit DataModel and compared against Studio-computed byte count, newline count and rolling check hash. See [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Verified Repaired Source/README|archive README]] and [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Verified Repaired Source/MANIFEST|archive manifest]]. The verified archive is stored at `03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Verified Repaired Source/`. Its source contents are preserved unchanged by the folder migration.
 
 | Studio path | Archived file | Verification |
 |---|---|---|
