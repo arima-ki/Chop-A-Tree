@@ -135,5 +135,5 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 ## 2026-12-16 — Corrected R2 guarded build saved
 
 - Rustudio Save completed at Output seq95. Current isolated test-place Edit DataModel: version 46, Edit mode, 195 instances, `unsaved_changes=false`.
-- Local backup created: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v45_R2_Guarded_PrePublish_Backup.rbxl` (119,470 bytes, 195 instances). This is a local copy of the corrected R2 DataModel before version-46 save.
+- Local backup created: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v46_R2_Guarded_PrePublish_Backup.rbxl` (119,470 bytes, 195 instances). This is a local copy of the corrected R2 DataModel before version-46 save.
 - Version 45 has the observed Publish event; version 46 is saved but not yet published. No live DataStore request or owner profile operation occurred.
