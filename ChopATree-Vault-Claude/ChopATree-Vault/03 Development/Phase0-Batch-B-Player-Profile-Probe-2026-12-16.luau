@@ -21,8 +21,8 @@ local PROFILE_LOAD_TIMEOUT_SECONDS = 125 -- ProfileStore session acquisition can
 -- even if B10 cleanup succeeds. Any retry needs a new RUN_ID and guarded build.
 local RUN_ID = "P0B-20261216-R3"
 local FIELD = "phase0BatchB"
-local STORE_NAME = "P0_PlayerProfiles_BatchB_20261215"
-local KEY_PREFIX = "P0B_Player_"
+local STORE_NAME = "P0_PlayerProfiles_BatchB_20261216_R3"
+local KEY_PREFIX = "P0B_R3_Player_"
 
 local Probe = {}
 local readStore: any = nil
