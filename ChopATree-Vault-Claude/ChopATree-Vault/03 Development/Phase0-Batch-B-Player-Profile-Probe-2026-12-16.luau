@@ -13,7 +13,9 @@ local PLACE_ID = 122381743902063
 local UNIVERSE_ID = 10787052135
 local MINIMUM_PLACE_VERSION = 46
 local OWNER_ID = 1692466097
-local OBSERVER_ID: number? = nil -- Set only after the second test account is verified by the owner.
+local OBSERVER_ID: number? = nil -- B6 remains excluded.
+local KEEPALIVE_ID: number? = nil -- Must match Config exactly; no account admitted while nil.
+local PROFILE_LOAD_TIMEOUT_SECONDS = 125 -- ProfileStore session acquisition can retry for up to 120 seconds.
 -- One-time nonce for this single authorized live test. A publish with no owner
 -- join does not consume it. Never reuse after the first owner join/test attempt,
 -- even if B10 cleanup succeeds. Any retry needs a new RUN_ID and guarded build.
@@ -57,6 +59,8 @@ local function safeConfig(): boolean
 		and Config.Data.KeyPrefix == KEY_PREFIX
 		and Config.Data.UseLiveStoreInStudio == false
 		and batch.ObserverUserId == nil
+		and batch.KeepAliveUserId == KEEPALIVE_ID
+		and (KEEPALIVE_ID == nil or (KEEPALIVE_ID > 0 and KEEPALIVE_ID % 1 == 0 and KEEPALIVE_ID ~= OWNER_ID))
 end
 
 local function safeObserverConfig(): boolean
