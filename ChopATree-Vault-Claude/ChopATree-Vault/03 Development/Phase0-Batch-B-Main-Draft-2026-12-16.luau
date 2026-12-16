@@ -22,6 +22,7 @@ if RunService:IsStudio()
 	or batch.OwnerUserId ~= 1692466097
 	or batch.StoreName ~= EXPECTED_STORE
 	or batch.KeyPrefix ~= EXPECTED_PREFIX
+	or batch.ObserverUserId ~= nil -- this draft is owner-only B2-B5; B6 requires a separate reviewed build
 	or Config.Data.StoreName ~= EXPECTED_STORE
 	or Config.Data.KeyPrefix ~= EXPECTED_PREFIX
 	or Config.Data.UseLiveStoreInStudio ~= false then
