@@ -1,5 +1,7 @@
 - Final safe save: invoked Rustudio Save after restoring Config to its original 93-line state with no ObserverUserId, removing temporary test scripts, and verifying Main unchanged. Rustudio reports version 40, Edit mode, `unsaved_changes=false`, 193 instances, and Server.Tests empty. This is a successful save to Roblox, not a verified publish.
 
+- Prepared and compiled a guarded Batch B Main draft (1 function, 121 instructions). It refuses to start in Studio or outside the exact place/universe and dedicated namespace; on a valid live test server it starts only Data then the server-only Batch B probe. It remains archived in GitHub only; Studio Main is unchanged and the draft has not been executed.
+
 ## 2026-12-16 — Batch B observer bypass verification
 
 - After adding the optional no-profile observer bypass to Data.loadProfile, reran the archived H0–H14 fake-store harness in Studio Play against the updated Data module: **15/15 PASS, 0 FAIL**, storeRestored=true, liveStoreInStudio=false.
