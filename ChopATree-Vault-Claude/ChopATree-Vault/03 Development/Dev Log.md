@@ -102,6 +102,12 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-16 — Corrected R2 guarded build saved as version 46 (ChatGPT / Rustudio)
+
+- Created a local pre-publish backup of the corrected R2 guarded DataModel: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v45_R2_Guarded_PrePublish_Backup.rbxl` (119,470 bytes, 195 instances).
+- Rustudio Save completed at Output seq95. Session readback: Edit mode, place version 46, 195 instances, `unsaved_changes=false`.
+- Version 45 remains the last observed Publish event (Output seq56); version 46 is saved but not yet published. No live DataStore request, owner profile load, marker write, rejoin, release check, or key deletion occurred.
+
 ## 2026-12-16 — Batch B shutdown-race correction and run-marker rotation (ChatGPT / Rustudio)
 
 - Reconnected to the isolated test place, PlaceId `122381743902063`, UniverseId `10787052135`, Edit mode, version 45, 195 instances. The Output log contains a successful Publish event at seq56, followed by a separate Save confirmation error at seq58–59 (`revision 45 did not confirm isPublished=false`). Publish is observed; the later Save attempt failed. The editor still reports `unsaved_changes=true`.
