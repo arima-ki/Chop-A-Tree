@@ -89,6 +89,13 @@ local function loadProfile(player: Player)
 			end
 			return
 		end
+		local observerUserId = batchBTest.ObserverUserId
+		if observerUserId ~= nil
+			and observerUserId ~= batchBTest.OwnerUserId
+			and player.UserId == observerUserId then
+			-- B6 observer is admitted only to keep Server B alive; no Trove or profile-store call.
+			return
+		end
 		if player.UserId ~= batchBTest.OwnerUserId then
 			if player.Parent == Players then
 				player:Kick("This Phase 0 test server is restricted to its owner.")
