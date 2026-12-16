@@ -71,14 +71,15 @@ This test is a real DataStore operation and will create persistent test data. It
 - Do not automatically retry a failed profile acquisition or save.
 - Do not run B6/B7 or any additional live checks under this approval.
 - After B2–B5 evidence is captured, confirm the profile session is inactive and delete only the exact key P0B_Player_1692466097 from the dedicated store.
-- Restore the original Data module from [[Phase0-Batch-B-Data-Rollback-Baseline-2026-12-16]] and the original 11-line Tier A + Tier B Main. The Config rollback draft is [[Phase0-Batch-B-Config-Rollback-Draft-2026-12-16]]; it reconstructs the recorded PlayerData / Player_ identifiers from the archived Batch B Config and is explicitly not byte-for-byte verified. Before rollback publication, compare it against the actual pre-Batch-B Config baseline. If exact Config restoration cannot be established, stop and do not publish the restored build. Remove the temporary probe and verify all changed sources.
+- Restore the original Data module from [[Phase0-Batch-B-Data-Rollback-Baseline-2026-12-16]] and the original 11-line Tier A + Tier B Main. The exact original Config source is archived at [[Phase0-Batch-B-Config-Rollback-Draft-2026-12-16]]. Verification performed 2026-12-16: reversing only the BatchBTest block and restoring `StoreName = PlayerData` / `KeyPrefix = Player_` in the active saved Config produced an 85-line source that matched this rollback file byte-for-byte. The file now contains only that exact original Config source (no draft disclaimer header). The original Data rollback file is 215 lines and was independently verified byte-for-byte by removing only the temporary Batch B guard from the current 255-line Data source and comparing it to `Phase 0 Repaired Source/ServerScriptService/Server/Data.luau` on main. Before rollback publication, re-verify exact current sources against both archived baselines; if either differs, stop and do not publish. Remove the temporary probe and verify all changed sources.
 - Save and publish the restored isolated test place as the second, rollback publication included in this approval.
 - Never open or publish the production place.
 
 ## Rollback source evidence
 
-- Original Data baseline is archived from the repository's Phase 0 Repaired Source on main (215 lines).
-- Config rollback draft compiles (2 functions, 361 instructions), but its exact byte identity against the pre-Batch-B Config has not been independently verified. It must be checked before any restored-build publication.
+- Original Data baseline (215 lines) is byte-for-byte verified against the current Batch B Data source after removing only the temporary guard block.
+- Original Config baseline (85 lines) is byte-for-byte verified against the current saved Batch B Config after removing the BatchBTest block and restoring the original `PlayerData` / `Player_` identifiers. The rollback source compiles (2 functions, 139 instructions opt1 / 361 O0).
+- Original Main is the current unchanged 11-line Tier A + Tier B boot; no reconstruction is needed.
 - Original Main is the current unchanged 11-line Tier A + Tier B boot.
 
 ## Current readiness
@@ -88,8 +89,9 @@ This test is a real DataStore operation and will create persistent test data. It
 - H0–H14 fake-store suite: 15/15 PASS, including regression after the observer guard change.
 - Synthetic observer bypass: PASS; no real observer account configured.
 - Actual Player Studio Mock lifecycle: PASS for load, confirmed save callback, and PlayerRemoving cleanup.
-- Guarded Main draft: compile PASS; 1 function, 126 instructions.
-- Player-profile probe draft: compile PASS; 15 functions, 878 instructions.
+- Active Data: compile PASS; 24 functions, 908 instructions opt1 / 946 O0.
+- Guarded owner-only Main draft: compile PASS; 1 function, 118 instructions opt1 / 126 O0.
+- Player-profile probe draft: compile PASS; 15 functions, 598 instructions opt1 / 878 O0.
 - Current Studio Main remains unchanged; Data is not started by normal boot.
 - Current published place version is not independently verified.
 - No Batch B live DataStore key has been created, read, or written.
