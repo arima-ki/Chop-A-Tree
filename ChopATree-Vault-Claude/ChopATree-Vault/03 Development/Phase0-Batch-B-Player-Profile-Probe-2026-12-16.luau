@@ -2,6 +2,7 @@
 -- TEST EXPERIENCE ONLY. Server-only draft. Not registered in Main; no client remote.
 -- B6 remains disabled until a second observer UserId is verified and added to the temporary no-profile observer allowlist.
 local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Config = require(ReplicatedStorage.Shared.Config)
@@ -24,6 +25,10 @@ local Probe = {}
 local readStore: any = nil
 local ownerStarted = false
 local observerStarted = false
+local markerWritten = false
+local rejoinVerified = false
+local cleanupStarted = false
+local rawDataStore: any = nil
 
 local function log(message: string)
 	print("[P0-BATCH-B] " .. message)
@@ -132,6 +137,112 @@ local function inspectReadOnly(player: Player)
 		:format(session.PlaceId, session.JobId, game.JobId, tostring(version or "unknown")))
 end
 
+local function markerMatches(marker: any): boolean
+	return type(marker) == "table"
+		and marker.runId == RUN_ID
+		and marker.placeId == PLACE_ID
+		and marker.universeId == UNIVERSE_ID
+		and type(marker.jobId) == "string"
+		and marker.jobId ~= ""
+end
+
+local function getRawDataStore(): any
+	if rawDataStore == nil then
+		rawDataStore = DataStoreService:GetDataStore(STORE_NAME)
+	end
+	return rawDataStore
+end
+
+local function waitForSessionRelease(expectedJobId: string, allowReacquired: boolean, timeoutSeconds: number): (boolean, string)
+	local deadline = os.clock() + timeoutSeconds
+	repeat
+		local ok, record = pcall(function()
+			return getRawDataStore():GetAsync(KEY_PREFIX .. tostring(OWNER_ID))
+		end)
+		if not ok then
+			return false, "read-only raw DataStore GetAsync errored: " .. tostring(record)
+		end
+		if type(record) ~= "table" then
+			return false, "the expected test profile is missing or malformed"
+		end
+		local stats = if type(record.Data) == "table" then record.Data.stats else nil
+		local marker = if type(stats) == "table" then stats[FIELD] else nil
+		if not markerMatches(marker) then
+			return false, "the stored run marker does not match this execution"
+		end
+		local metadata = record.MetaData
+		local session = if type(metadata) == "table" then metadata.ActiveSession else nil
+		if session == nil then
+			return true, "inactive"
+		end
+		if type(session) ~= "table"
+			or session[1] ~= PLACE_ID
+			or type(session[2]) ~= "string"
+			or session[2] == "" then
+			return false, "active-session metadata is malformed or belongs to another place"
+		end
+		if session[2] ~= expectedJobId then
+			if allowReacquired then
+				return true, "reacquired on a different JobId"
+			end
+			return false, "the key is active on an unexpected JobId; deletion was refused"
+		end
+		task.wait(2)
+	until os.clock() >= deadline
+	return false, "the previous server session remained active past the bounded release check"
+end
+
+local function waitForLocalRelease(player: Player, timeoutSeconds: number): boolean
+	local deadline = os.clock() + timeoutSeconds
+	while (Data.get(player) ~= nil or Data.trove(player) ~= nil) and os.clock() < deadline do
+		task.wait(0.1)
+	end
+	return Data.get(player) == nil and Data.trove(player) == nil
+end
+
+local function cleanupAfterRejoin(player: Player)
+	if cleanupStarted then return end
+	cleanupStarted = true
+	if not waitForLocalRelease(player, 15) then
+		log("B10 FAIL: local Data profile/Trove release was not observed; key was retained.")
+		return
+	end
+	local inactive, reason = waitForSessionRelease(game.JobId, false, 30)
+	if not inactive then
+		log("B10 FAIL: " .. reason .. "; key was retained.")
+		return
+	end
+	local key = KEY_PREFIX .. tostring(OWNER_ID)
+	local removeOk, removed = pcall(function()
+		return getReadStore():RemoveAsync(key)
+	end)
+	if not removeOk or removed ~= true then
+		log("B10 FAIL: exact-key RemoveAsync was not confirmed; no retry was attempted and cleanup is unverified.")
+		return
+	end
+	local verifyOk, remaining = pcall(function()
+		return getRawDataStore():GetAsync(key)
+	end)
+	if verifyOk and remaining == nil then
+		log("B10 PASS: exact owner test key removal confirmed by raw GetAsync readback; no other key was addressed.")
+	else
+		log("B10 UNVERIFIED: RemoveAsync returned success but absence readback was not confirmed; do not retry automatically.")
+	end
+end
+
+local function inspectFirstRelease(player: Player)
+	if not waitForLocalRelease(player, 15) then
+		log("B5 FAIL: Data profile/Trove cleanup was not observed on PlayerRemoving.")
+		return
+	end
+	local released, reason = waitForSessionRelease(game.JobId, true, 30)
+	if released then
+		log("B5 PASS: PlayerRemoving cleanup observed; the first JobId no longer owns the exact profile session (" .. reason .. ").")
+	else
+		log("B5 FAIL: " .. reason)
+	end
+end
+
 local function runOwner(player: Player)
 	if ownerStarted then return end
 	ownerStarted = true
@@ -175,7 +286,8 @@ local function runOwner(player: Player)
 			log("B4 PARTIAL: marker read back, but the current JobId matches the original writer; a fresh-server rejoin is not proven.")
 			return
 		end
-		log(("B4/B5 PASS: marker read back on a fresh JobId; firstJobId=%s rejoinJobId=%s. Data session was reacquired after the previous server released it.")
+		rejoinVerified = true
+		log(("B4 PASS: exact marker read back on a fresh JobId; firstJobId=%s rejoinJobId=%s. B5 reacquisition confirmed.")
 			:format(old.jobId, game.JobId))
 		return
 	end
@@ -199,8 +311,9 @@ local function runOwner(player: Player)
 	end, Config.Data.SaveConfirmTimeoutSeconds)
 
 	if confirmed then
-		log(("B2/B3 PASS: owner profile loaded and exact marker save confirmed. jobId=%s runId=%s.")
-			:format(game.JobId, RUN_ID))
+		markerWritten = true
+		log(("B2/B3 PASS: owner profile loaded and exact marker save confirmed. placeVersion=%d jobId=%s runId=%s.")
+			:format(game.PlaceVersion, game.JobId, RUN_ID))
 	else
 		log("B3 FAIL: save confirmation missing. Stop; no automatic retry.")
 	end
@@ -224,10 +337,19 @@ function Probe.start()
 		end
 	end
 	Players.PlayerAdded:Connect(handlePlayer)
+	Players.PlayerRemoving:Connect(function(player: Player)
+		if player.UserId ~= OWNER_ID then return end
+		if rejoinVerified then
+			task.spawn(cleanupAfterRejoin, player)
+		elseif markerWritten then
+			task.spawn(inspectFirstRelease, player)
+		end
+	end)
 	for _, player in ipairs(Players:GetPlayers()) do
 		handlePlayer(player)
 	end
-	log("Started. Owner profile path is owner-only; B6 is disabled until a verified no-profile observer is configured. No client remote.")
+	log(("Started. placeVersion=%d place=%d universe=%d jobId=%s runId=%s; owner-only; no client remote.")
+		:format(game.PlaceVersion, game.PlaceId, game.GameId, game.JobId, RUN_ID))
 end
 
 return Probe
