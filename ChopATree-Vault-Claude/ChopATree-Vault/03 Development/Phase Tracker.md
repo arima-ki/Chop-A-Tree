@@ -26,7 +26,7 @@ updated: 2026-12-16
 - Studio Run guard test PASS: Output seq49 logged `[P0-BATCH-B] Main refused to start: wrong place, Studio, or unsafe namespace/config.` It returned before Loader, Data, or the Batch B probe startup. This is a Studio guard check, not a live test.
 - Save-to-Roblox completed as isolated test-place version **45** (Output seq54); Edit mode, 195 instances, `unsaved_changes=false`. At the time of this preflight note, Save was confirmed. A later Output entry (seq56) records Publish success; a subsequent Save confirmation failed (seq58–59). Independent Creator Dashboard and live-server version verification remain outstanding. An app-local backup copy was confirmed at `ChopATree_Phase0_Test_v45_BatchB_Guarded_PrePublish_Backup.rbxl` (119,338 bytes, 195 instances).
 - No Batch B live DataStore request, profile-key read/write/delete, real player profile load, fresh-server rejoin, production change, purchase, or Robux spend has occurred. A later Publish event is recorded at Output seq56. B1–B5 and B10 remain UNVERIFIED until the guarded build runs in published live servers.
-- Output seq56 records a successful Publish event for version 45, followed by a separate Save confirmation error at seq58–59. The current Published entry and actual live server PlaceVersion still require independent verification; do not infer live-server version from the editor field alone.
+- Output seq56 records a successful Publish event for version 45, followed by a separate Save confirmation error at seq58–59. The corrected R2 guarded build was saved as version 46 at Output seq95 (195 instances, `unsaved_changes=false`) and backed up locally. Version 46 is not yet published. Independently verify the current Published entry and actual live server PlaceVersion; do not infer live-server version from the editor field alone.
 
 > [!important] Update 2026-12-16 — D18 pause with scoped Batch B exception
 > D18 paused general live playtesting. The owner subsequently approved only Batch B B1–B5 + B10 in the isolated test place. The latest verified Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**; no skipped check is a pass. Batch B's fake-store rerun passed **15/15, 0 failed**; actual Player current-player and PlayerAdded lifecycle checks passed in Studio Mock; the synthetic no-profile observer guard check also passed. These do not close live persistence criteria. No other live batch is authorized. See [[Decisions]] and the exact Batch B approval scope.
@@ -101,7 +101,7 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 
 ## Next action
 1. Verify the latest **published** version of the isolated test place in Creator Dashboard Version History. The owner later reported version 45 saved and published. Independently verify the Published entry and live server metadata before any profile operation.
-2. Save and publish the corrected R2 guarded Batch B build to the isolated test place only. Confirm the actual live server's PlaceVersion, PlaceId, UniverseId, JobId, and exact configuration before any profile load.
+2. Publish the saved version-46 corrected R2 guarded Batch B build to the isolated test place only. Confirm the actual live server's PlaceVersion, PlaceId, UniverseId, JobId, and exact configuration before any profile load.
 3. Execute only the approved sequence: owner first join B2/B3; owner leaves and waits for first-server B5 PASS before rejoining; fresh-JobId marker readback B4; owner leaves the rejoin server and the probe performs exact-key B10 cleanup. Stop on any guard, save, session, shutdown, or deletion ambiguity. No automatic retry.
 4. After B10 evidence, restore the exact version-33 Data/Config baselines and original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored isolated test place. This restoration publication remains test-place-only.
 5. Keep B6/B7/B9, production data, purchases/receipts, Robux, analytics delivery, and gameplay outside this batch.
@@ -137,3 +137,10 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 - Current single-use run marker: `P0B-20261216-R2`. R1 was conservatively retired during the probe correction; no live owner join or DataStore operation occurred. Publishing without an owner join does not consume R2; the first owner join/test attempt does.
 - Probe's release verifier now checks `ProfileStore.IsClosing` both before and after the yielding uncached `GetAsync`; shutdown during the read fails closed.
 - Updated Probe compile: PASS, 25 functions, 1,233 optimized instructions / 1,424 O0. Studio Run guard: PASS. Live Batch B remains NOT RUN.
+
+
+## 2026-12-16 — Corrected R2 guarded build saved
+
+- Rustudio Save completed at Output seq95. Current isolated test-place Edit DataModel: version 46, Edit mode, 195 instances, `unsaved_changes=false`.
+- Local backup created: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v45_R2_Guarded_PrePublish_Backup.rbxl` (119,470 bytes, 195 instances). This is a local copy of the corrected R2 DataModel before version-46 save.
+- Version 45 has the observed Publish event; version 46 is saved but not yet published. No live DataStore request or owner profile operation occurred.
