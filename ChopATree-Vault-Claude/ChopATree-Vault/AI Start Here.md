@@ -35,7 +35,7 @@ Owner approval dated 2026-12-16 covers only B1–B5 + B10 in the isolated test p
 
 - Owner UserId: `1692466097`
 - Prefix: `P0B_Player_`
-- Run marker: `P0B-20261216-R2`, single-use (R1 retired after the version-45 deployment; no live owner join or DataStore operation occurred)
+- Run marker: `P0B-20261216-R2`, single-use (R1 conservatively retired during the probe correction; no live owner join or DataStore operation occurred)
 - Studio live-store flag remains false; Studio must use ProfileStore.Mock.
 
 B6 observer, B7 shutdown, B9 live request flooding, production place/data, other profiles, purchases, receipts, Robux, analytics delivery and gameplay are excluded. Batches C and D remain separately gated. See [[03 Development/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]].
