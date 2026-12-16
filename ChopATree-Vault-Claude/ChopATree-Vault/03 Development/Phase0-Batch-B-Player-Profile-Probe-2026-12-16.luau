@@ -17,7 +17,7 @@ local OBSERVER_ID: number? = nil -- Set only after the second test account is ve
 -- One-time nonce for this single authorized live test. A publish with no owner
 -- join does not consume it. Never reuse after the first owner join/test attempt,
 -- even if B10 cleanup succeeds. Any retry needs a new RUN_ID and guarded build.
-local RUN_ID = "P0B-20261216-R2"
+local RUN_ID = "P0B-20261216-R3"
 local FIELD = "phase0BatchB"
 local STORE_NAME = "P0_PlayerProfiles_BatchB_20261215"
 local KEY_PREFIX = "P0B_Player_"
@@ -35,6 +35,12 @@ local function log(message: string)
 	print("[P0-BATCH-B] " .. message)
 end
 
+-- Creator Hub Server Management persists server Warning/Error logs. Use this
+-- channel for acceptance evidence that must remain available after a server ends.
+local function logEvidence(message: string)
+	warn("[P0-BATCH-B][EVIDENCE] " .. message)
+end
+
 local function livePlace(): boolean
 	return not RunService:IsStudio() and game.PlaceId == PLACE_ID and game.GameId == UNIVERSE_ID and game.PlaceVersion >= MINIMUM_PLACE_VERSION
 end
@@ -50,6 +56,7 @@ local function safeConfig(): boolean
 		and Config.Data.StoreName == STORE_NAME
 		and Config.Data.KeyPrefix == KEY_PREFIX
 		and Config.Data.UseLiveStoreInStudio == false
+		and batch.ObserverUserId == nil
 end
 
 local function safeObserverConfig(): boolean
@@ -147,6 +154,10 @@ local function markerMatches(marker: any): boolean
 		and marker.jobId ~= ""
 end
 
+local function confirmedB3Marker(marker: any): boolean
+	return markerMatches(marker) and marker.b3Confirmed == true
+end
+
 local function getRawDataStore(): any
 	if rawDataStore == nil then
 		local options = Instance.new("DataStoreOptions")
@@ -183,6 +194,9 @@ local function waitForSessionRelease(expectedJobId: string, timeoutSeconds: numb
 		if not markerMatches(marker) then
 			return false, "the stored run marker does not match this execution"
 		end
+		if not confirmedB3Marker(marker) then
+			return false, "the stored marker lacks the post-confirmation B3 flag"
+		end
 		local metadata = record.MetaData
 		local session = if type(metadata) == "table" then metadata.ActiveSession else nil
 		if session == nil then
@@ -214,20 +228,36 @@ local function cleanupAfterRejoin(player: Player)
 	if cleanupStarted then return end
 	cleanupStarted = true
 	if not waitForLocalRelease(player, 15) then
-		log("B10 FAIL: local Data profile/Trove release was not observed; key was retained.")
+		local status = if ProfileStore.IsClosing then "UNVERIFIED" else "FAIL"
+		logEvidence("B10 " .. status .. ": local Data profile/Trove release was not observed; key was retained.")
 		return
 	end
 	local inactive, reason = waitForSessionRelease(game.JobId, 30)
 	if not inactive then
-		log("B10 FAIL: " .. reason .. "; key was retained.")
+		local status = if ProfileStore.IsClosing then "UNVERIFIED" else "FAIL"
+		logEvidence("B10 " .. status .. ": " .. reason .. "; key was retained.")
+		return
+	end
+	if ProfileStore.IsClosing then
+		logEvidence("B10 UNVERIFIED: shutdown began before exact-key deletion; key was retained.")
 		return
 	end
 	local key = KEY_PREFIX .. tostring(OWNER_ID)
 	local removeOk, removed = pcall(function()
 		return getReadStore():RemoveAsync(key)
 	end)
+	-- RemoveAsync yields. Shutdown during that call makes the result unsuitable
+	-- for a PASS, even if the API returned success.
+	if ProfileStore.IsClosing then
+		logEvidence("B10 UNVERIFIED: shutdown began during exact-key RemoveAsync; deletion state is uncertain; no retry was attempted.")
+		return
+	end
 	if not removeOk or removed ~= true then
-		log("B10 FAIL: exact-key RemoveAsync was not confirmed; no retry was attempted and cleanup is unverified.")
+		logEvidence("B10 FAIL: exact-key RemoveAsync was not confirmed; no retry was attempted and cleanup is unverified.")
+		return
+	end
+	if ProfileStore.IsClosing then
+		logEvidence("B10 UNVERIFIED: shutdown began before absence readback; no retry was attempted.")
 		return
 	end
 	local verifyOptions = Instance.new("DataStoreGetOptions")
@@ -236,10 +266,14 @@ local function cleanupAfterRejoin(player: Player)
 		return getRawDataStore():GetAsync(key, verifyOptions)
 	end)
 	verifyOptions:Destroy()
+	if ProfileStore.IsClosing then
+		logEvidence("B10 UNVERIFIED: shutdown began during absence readback; no cleanup PASS is claimed.")
+		return
+	end
 	if verifyOk and remaining == nil then
-		log("B10 PASS: exact owner test key removal confirmed by raw GetAsync readback; no other key was addressed.")
+		logEvidence("B10 PASS: exact owner test key removal confirmed by raw GetAsync readback; no other key was addressed.")
 	else
-		log("B10 UNVERIFIED: RemoveAsync returned success but absence readback was not confirmed; do not retry automatically.")
+		logEvidence("B10 UNVERIFIED: RemoveAsync returned success but absence readback was not confirmed; do not retry automatically.")
 	end
 end
 
@@ -247,14 +281,16 @@ local function inspectFirstRelease(player: Player)
 	if not markerWritten then return end
 	markerWritten = false
 	if not waitForLocalRelease(player, 15) then
-		log("B5 FAIL: Data profile/Trove cleanup was not observed on PlayerRemoving.")
+		local status = if ProfileStore.IsClosing then "UNVERIFIED" else "FAIL"
+		logEvidence("B5 " .. status .. ": Data profile/Trove cleanup was not observed on PlayerRemoving.")
 		return
 	end
 	local released, reason = waitForSessionRelease(game.JobId, 30)
 	if released then
-		log("B5 PASS: PlayerRemoving cleanup observed; the first JobId no longer owns the exact profile session (" .. reason .. ").")
+		logEvidence("B5 PASS: PlayerRemoving cleanup observed; the first JobId no longer owns the exact profile session (" .. reason .. ").")
 	else
-		log("B5 FAIL: " .. reason)
+		local status = if ProfileStore.IsClosing then "UNVERIFIED" else "FAIL"
+		logEvidence("B5 " .. status .. ": " .. reason)
 	end
 end
 
@@ -271,7 +307,7 @@ local function runOwner(player: Player)
 	end
 
 	-- Bounded wait: Data.waitFor has no timeout and is not suitable for an acceptance probe.
-	local deadline = os.clock() + 20
+	local deadline = os.clock() + 125
 	local profileData = Data.get(player)
 	while profileData == nil and player.Parent == Players and os.clock() < deadline do
 		task.wait(0.1)
@@ -294,15 +330,19 @@ local function runOwner(player: Player)
 		end
 		if old.placeId ~= PLACE_ID or old.universeId ~= UNIVERSE_ID
 			or type(old.jobId) ~= "string" or old.jobId == "" then
-			log("B4 FAIL: existing marker has invalid place/universe/JobId metadata.")
+			logEvidence("B4 FAIL: existing marker has invalid place/universe/JobId metadata.")
+			return
+		end
+		if not confirmedB3Marker(old) then
+			logEvidence("B4 BLOCKED: matching marker exists but the first server never confirmed B3; B4/B10 are not eligible.")
 			return
 		end
 		if old.jobId == game.JobId then
-			log("B4 PARTIAL: marker read back, but the current JobId matches the original writer; a fresh-server rejoin is not proven.")
+			logEvidence("B4 PARTIAL: marker read back, but the current JobId matches the original writer; a fresh-server rejoin is not proven.")
 			return
 		end
 		rejoinVerified = true
-		log(("B4 PASS: exact marker read back on a fresh JobId; firstJobId=%s rejoinJobId=%s.")
+		logEvidence(("B4 PASS: confirmed exact marker read back on a fresh JobId; firstJobId=%s rejoinJobId=%s.")
 			:format(old.jobId, game.JobId))
 		return
 	end
@@ -313,6 +353,7 @@ local function runOwner(player: Player)
 		universeId = game.GameId,
 		jobId = game.JobId,
 		writtenAt = os.time(),
+		b3Confirmed = false,
 	}
 	profileData.stats[FIELD] = marker
 	local confirmed = Data.saveConfirmed(player, function(saved: any): boolean
@@ -323,14 +364,19 @@ local function runOwner(player: Player)
 			and savedMarker.placeId == PLACE_ID
 			and savedMarker.universeId == UNIVERSE_ID
 			and savedMarker.jobId == game.JobId
+			and savedMarker.b3Confirmed == false
 	end, Config.Data.SaveConfirmTimeoutSeconds)
 
 	if confirmed then
+		-- Set only after OnAfterSave confirmed the exact initial marker. ProfileStore
+		-- persists this flag on release; B5 and B4 both require the saved flag.
+		marker.b3Confirmed = true
 		markerWritten = true
-		log(("B2/B3 PASS: owner profile loaded and exact marker save confirmed. placeVersion=%d jobId=%s runId=%s.")
+		logEvidence(("B2/B3 PASS: owner profile loaded and exact initial marker save confirmed. placeVersion=%d jobId=%s runId=%s.")
 			:format(game.PlaceVersion, game.JobId, RUN_ID))
 	else
-		log("B3 FAIL: save confirmation missing. Stop; no automatic retry.")
+		marker.b3Confirmed = false
+		logEvidence("B3 FAIL: save confirmation missing. Marker remains unconfirmed; B5/B4/B10 cannot pass. Stop; no automatic retry.")
 	end
 end
 
@@ -341,9 +387,11 @@ end
 
 function Probe.start()
 	if not livePlace() or not safeConfig() then
-		log("START BLOCKED: exact published Phase 0 test place and dedicated Batch B namespace required.")
+		logEvidence("START BLOCKED: exact published Phase 0 test place and dedicated Batch B namespace required.")
 		return
 	end
+	logEvidence(("B1 PASS: exact place, universe, version, owner, namespace, and observer-disabled configuration accepted. placeVersion=%d.")
+		:format(game.PlaceVersion))
 	local function handlePlayer(player: Player)
 		if player.UserId == OWNER_ID then
 			task.spawn(runOwner, player)
