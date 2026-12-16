@@ -26,7 +26,8 @@ Generated 2026-12-12 from Claude's Project sources and saved memory. Facts not s
 
 
 ## Current operational records
+- [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] — Phase 0 navigation, status, batch relationships and evidence map.
 - [[AI Start Here]] — mandatory agent entry point and source-reading order.
-- [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-13]] — Studio evidence and live-only acceptance gaps.
+- [[03 Development/01 Phase 0 - Foundation/10 Historical Closeout/Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-13]] — Studio evidence and live-only acceptance gaps.
 - [[Script Registry]] — known Studio script paths and evidence status.
 - [[Technical Debt Register]] — Phase 0 findings F2–F8 and N1–N3.
