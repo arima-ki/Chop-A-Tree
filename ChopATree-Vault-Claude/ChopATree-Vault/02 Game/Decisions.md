@@ -45,7 +45,7 @@ The following schedule records the 2026-12-14 deferral and is retained as histor
 
 **Approval protocol:** Owner approval is required separately for each live-testing batch, not once for the entire schedule. Before asking, the AI must provide the exact checks, target place/universe, store and key namespace (if applicable), whether publishing or purchases are involved, expected effects, safeguards, rollback/cleanup, and stop conditions. If scope changes, stop and request approval again.
 
-| D17 | **Phase 0 live-testing work is reinstated as the immediate development priority (owner decision, 2026-12-15).** D17 supersedes D16's scheduling deferral. Prepare and execute the remaining Phase 0 LIVE-ONLY acceptance work in bounded batches, starting with non-purchase checks. The original Phase 0 exit condition remains unmet until evidence proves each criterion. Every live-test batch still requires a specific test plan and the owner's explicit approval before execution. This decision does not authorize publishing, live DataStore access, multi-server actions, purchases, or Robux spending by itself. |
+| D17 | **Superseded by D18 (2026-12-15, owner paused live playtesting).** Phase 0 live-testing work was reinstated as the immediate development priority (owner decision, 2026-12-15). D17 supersedes D16's scheduling deferral. Prepare and execute the remaining Phase 0 LIVE-ONLY acceptance work in bounded batches, starting with non-purchase checks. The original Phase 0 exit condition remains unmet until evidence proves each criterion. Every live-test batch still requires a specific test plan and the owner's explicit approval before execution. This decision does not authorize publishing, live DataStore access, multi-server actions, purchases, or Robux spending by itself. |
 
 ### D17 active Phase 0 live-test plan
 
@@ -65,15 +65,28 @@ Also approved: pacing targets and 8 h offline cap · bats hit only stump carrier
 
 Owner responses recorded in the doc: not technically a clone of Grow a Garden (kept as perception risk R1); passive income acceptable while sustained CCU holds (R2 on watch list).
 
-## Open owner decisions
-> [!question] Blocking
-> 1. **Gate for eggs, pets, and totem luck/mutation:** split balance (purchased coins cannot buy them) or earn-only. Verify against Roblox paid-random-item policy.
-> 2. **Speed product rules:** duration, expiry, stacking, upgrades, death, rejoin, server hop, permanence. PROPOSED defaults: temporary and counted in active time; higher tier replaces lower and keeps remaining time; same tier extends; death changes nothing; countdown pauses while away.
-> 3. **Coin packs:** confirm the scaling rule and the value-ladder fix; decide coin display scale and pack sizes together.
-> 4. **Mutation income multipliers:** exact values PROPOSED.
+## Resolved by the Master Guide (2026-12-15)
+> [!success] All v0.3 owner questions are decided
+> The owner granted full authority on 2026-12-15. Every question previously listed here is decided in [[Nugget Concept Master Guide]] (section 2 and section 12). Nothing is waiting for an owner answer.
 
-> [!question] Not blocking
-> Bloodmoon limit rule · season length · plot starting size and expansion steps · plaza purpose · flag signs · Colossal share · storage cap · scripted rival · hero tree · map changes · team roles and timeline · whether to lower the earned Run Multiplier ceiling (×6) below the paid ceiling (×8).
+| # | Decision (details in the Master Guide) |
+|---|---|
+| D18 | Live playtesting paused by the owner (2026-12-15). Phase 0 live batches stay scheduled: A, B, C before Phase 2 exits, D (receipts) before Phase 3 exits. Supersedes D17's "immediate priority". |
+| D19 | A third paid category is allowed: one Luck Developer Product (LUCK_2X, 2x size luck, 30 active minutes, 50 Robux) with numeric odds disclosure, live odds, and hiding it for accounts where `ArePaidRandomItemsRestricted` is true. It is the only paid probability modifier. |
+| D20 | Totems lose size luck and mutation chance; they keep income bonus and the offline-cap extension on the top two. |
+| D21 | Eggs and pets deferred past launch; earn-only if ever built. The split-balance gate is dropped. |
+| D22 | Speed products: 60 active minutes per purchase, same tier extends, higher tier replaces and keeps time, stored time capped at 8 h, death/hop/rejoin change nothing. |
+| D23 | Coin packs: larger of the starting amount and 2 h (small) or 9 h (large) of current income; the large pack fixes the value ladder. |
+| D24 | Mutation income multipliers (Windborne x1.5, Gilded x2, Stormbark x3, Crimson x4, Notorious x1.25, Celestial x2.5) and the x40 ceiling approved. |
+| D25 | Colossal trees de-emphasised: Should instead of Must, one hero model (Tree of Life), 15% of spectacle successes, packaging no longer leads with them. |
+| D26 | Bloodmoon is ordinary weather at 20% per hour; not limited. |
+| D27 | Plots start with room for 4 trees, 10 expansions of 2 trees each, 24 maximum. |
+| D28 | Coin balance capped at 9 quadrillion. |
+| D29 | Season length 28 days; limited events at least 48 hours. |
+| D30 | All provisional v0.3 numbers are approved launch values under the tuning rule. |
+| D31 | Phase 0 closure rule: "Accepted for progression" (met) and "Fully accepted" (needs live PASS evidence for all five criteria; not met). |
+
+Also resolved: plaza is the spawn and trail start; flag signs show the plot owner's name; storage removed; the earned Run Multiplier ceiling stays x6 against the paid x8; specimen cards capped at 12 on screen; team roles recorded in the Master Guide; no calendar dates are committed.
 
 ## Rejected and deferred
 - **REJECTED:** tree-heart reveal, newcomer shield, prestige, Robux plot-steal, sprinklers, treadmills, Upgrade shop, Sell Stand, fruit economy, aging trees, direct movement-speed boost model, gamepasses, subscriptions, paid RNG/luck/mutation chances/growth/processing skips/event beacons/combat advantages, other Developer Products, paid display capacity.
@@ -83,3 +96,12 @@ Owner responses recorded in the doc: not technically a clone of Grow a Garden (k
 Income: fruit → per-second tree income. Shops: five → four. Monetization: paid random egg removed; speed and coin products added. Bats: any player → carriers only. Signature trees: Tiers 4–6 only → Spectacle Director in any biome. Mutations: separate income multipliers. Pace: "Amber after 24 h" retired. Offline: 8 h. First session: scripted rare tree and rival.
 
 Template for new decisions: see Templates folder (Decision Record).
+
+
+## 2026-12-16 — Scoped Batch B live approval
+
+The owner explicitly approved **B1–B5 + B10 only** in the isolated Phase 0 test place. The approval includes two publications to that isolated test place only: the guarded temporary Batch B build and the restored build after cleanup. It permits one owner's test profile/key only: DataStore `P0_PlayerProfiles_BatchB_20261215`, exact key `P0B_Player_1692466097`, prefix `P0B_Player_`, owner UserId `1692466097`, PlaceId `122381743902063`, UniverseId `10787052135`.
+
+B6 observer/second account, B7 controlled shutdown, B9 deliberate live request flooding, production place/data, other profiles, purchases, receipts, Robux, analytics delivery and gameplay are excluded. Batches C and D remain separately gated. See [[03 Development/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]].
+
+This is a narrow exception to D18's general pause/scheduling decision. It does not authorize other live testing. The owner reports version 45 saved and published; independent Published-version and live-server verification remains required before any DataStore operation.
