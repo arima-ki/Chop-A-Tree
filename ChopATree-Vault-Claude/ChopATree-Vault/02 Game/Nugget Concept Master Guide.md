@@ -20,12 +20,12 @@ The PDF stays in the vault as a historical snapshot. When this guide and the PDF
 
 **Design status tags**
 
-| Tag | Meaning |
-|---|---|
-| APPROVED | Decided by the owner, or decided under the owner's full-authority grant of 2026-12-15 (marked "v1.0 decision"). Build to it. |
-| DEFERRED | Parked for after launch. Not built, not designed further. |
-| REJECTED / REMOVED | Excluded. Do not reintroduce. |
-| SCHEDULED | Work or evidence that is owed and tied to a phase. |
+| Tag                | Meaning                                                                                                                      |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| APPROVED           | Decided by the owner, or decided under the owner's full-authority grant of 2026-12-15 (marked "v1.0 decision"). Build to it. |
+| DEFERRED           | Parked for after launch. Not built, not designed further.                                                                    |
+| REJECTED / REMOVED | Excluded. Do not reintroduce.                                                                                                |
+| SCHEDULED          | Work or evidence that is owed and tied to a phase.                                                                           |
 
 **Evidence labels** (for anything built or tested): PASS, FAIL, PARTIAL, SKIP, UNVERIFIED. A design is never evidence. A test is labelled MOCK, STUDIO or LIVE-ONLY.
 
