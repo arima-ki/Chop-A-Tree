@@ -8,6 +8,15 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-16 — Master Guide consistency and Batch B status reconciliation (ChatGPT)
+
+- Took over the pending Master Guide synchronization while Claude accounts were unavailable. Created isolated branch `chatgpt/master-guide-batch-b-sync-2026-12-16` from Master Guide branch commit `266bc3ca086c8b5bd5e4329c02cd5cc021873988`; no merge to `main`.
+- Re-read the full 680-line Master Guide v1.0 and linked vault notes. Found that the linked Phase Tracker, Dev Log, Home and AI Start Here still described the earlier D18/D17 state and did not include the newly approved Batch B B1–B5 + B10 scope.
+- Reconciled Phase 0 status against the latest main-branch tracker and Batch B approval document. Preserved the distinction between Batch A's evidence-limited PASS, Studio MOCK results, owner-reported version-45 publication, and unverified live Batch B behavior.
+- Updated the Master Guide's Phase 0 finishing section and synchronized the tracker/start pages and decision records. Older v0.3 tabs are explicitly marked historical/superseded rather than silently rewritten.
+- Static inspection of the archived Batch B source found no basis to claim live readiness or live execution. Main/Probe/Data/Config source remains archived; no Rustudio edits were made because Rustudio reported its browser tab disconnected/backgrounded.
+- No live DataStore request, profile operation, key deletion, publication, production edit, purchase, receipt, Robux spend, or gameplay implementation occurred in this session.
+
 Newest first. Add one entry per session. Use the Session Log template.
 
 ## 2026-12-15 — Master Guide v1.0 and Phase 0 finishing process (Claude #2)
