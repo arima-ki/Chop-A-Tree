@@ -367,7 +367,8 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | stumps, seeds | Counts per species |
 | specimens | Records for special items |
 | plot | Expansion level, planted specimens, totems, pedestals |
-| treeIndex | Per-tree discovery state and first-unlocked UTC timestamp; lifetime collection history |\n| petIndex | Per-pet discovery state and first-unlocked UTC timestamp where applicable; equipped state only when pet gameplay is approved |
+| treeIndex | Per-tree discovery state and first-unlocked UTC timestamp; lifetime collection history |
+| petIndex | Per-pet discovery state and first-unlocked UTC timestamp where applicable; equipped state only when pet gameplay is approved |
 | goals, season | Progress, season id and points |
 | queue | Seed machine queue |
 | onboarding, stats | Step reached, counters |
@@ -479,7 +480,10 @@ Design for the phone first, check on PC. Baseline test phone Infinix Smart 9. Ta
 - **Feedback:** every action gets two channels (visual and audio) within about 50 ms.
 - **Effects:** Hero, Standard and Ambient tiers. Quality High, Medium, Low chosen by device; Low keeps silhouettes, beams and sounds and drops secondary particles and screen effects. StreamingEnabled for the track, a tree cap per biome, pooled and limited particles, hit effects on the client only. A smooth-rendering option is in Settings (APPROVED).
 - **Performance test:** a 10-minute session on the Infinix Smart 9 with no FPS decay and flat memory. Exact memory, texture and particle budgets are set from the first baseline-phone profile and recorded in Config notes; they are not guessed here.
-- **Index entries:** locked tree and pet entries use recognizable silhouettes; unlocked entries reveal their proper image/model. Rarity must not rely on colour alone. Tree and pet cards share a consistent layout and remain readable on mobile.\n- **Equipped pets:** the right-side HUD uses compact cards/labels for each equipped pet: icon, name, rarity and passive benefit. Capacity remains OPEN.\n- **UI inspiration:** use the owner-supplied Roblox screenshot only for the left Shop button, left Index button, bottom-left currency display, and right-side Animals panel reinterpreted as equipped-pet cards. Ignore Daily Rewards, level bar, bottom-right boosts and unrelated elements. Treat it as layout inspiration, not a pixel-perfect spec.\n- **Accessibility:** colour is never the only signal; every sound has a visual twin; screen shake can be turned off.
+- **Index entries:** locked tree and pet entries use recognizable silhouettes; unlocked entries reveal their proper image/model. Rarity must not rely on colour alone. Tree and pet cards share a consistent layout and remain readable on mobile.
+- **Equipped pets:** the right-side HUD uses compact cards/labels for each equipped pet: icon, name, rarity and passive benefit. Capacity remains OPEN.
+- **UI inspiration:** use the owner-supplied Roblox screenshot only for the left Shop button, left Index button, bottom-left currency display, and right-side Animals panel reinterpreted as equipped-pet cards. Ignore Daily Rewards, level bar, bottom-right boosts and unrelated elements. Treat it as layout inspiration, not a pixel-perfect spec.
+- **Accessibility:** colour is never the only signal; every sound has a visual twin; screen shake can be turned off.
 
 ## 10. Growth and live operations
 
