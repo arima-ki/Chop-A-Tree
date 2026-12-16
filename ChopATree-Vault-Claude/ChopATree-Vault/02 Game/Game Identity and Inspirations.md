@@ -90,7 +90,7 @@ The game's identity comes from connecting these layers into one loop:
 5. **Progression and status:** specimens produce income, fill the Tree Encyclopedia, and can be showcased.
 6. **Renewed discovery:** upgrades and progression give the player reasons to pursue rarer trees and farther biomes.
 
-The stump-to-specimen journey is the bridge between the inspirations. It ties expedition, PvP contest, personal base growth, collection, and status together.
+The stump-to-specimen journey is the bridge between the inspirations. It ties expedition, PvP contest, personal base growth, collection, and status together. The collection interface is now named the Index: Tree Index for discovered tree types and Pet Index for future pet collection. The right-side HUD reference is reserved for equipped-pet summaries; see [[Tree Index, Pet Index and HUD Specification]].
 
 ## 6. Design guardrails
 
