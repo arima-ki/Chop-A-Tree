@@ -1,3 +1,14 @@
+## 2026-12-16 — Observer safeguard and Studio state re-audit
+
+- Added an optional BatchBTest.ObserverUserId no-profile bypass at the start of Data.loadProfile. It only admits an observer ID distinct from the owner and returns before Trove creation and before any profile-store call. The observer ID is still unset; all other non-owner players remain rejected.
+- Cleaned the archived Batch B probe to use one OBSERVER_ID variable. It remains nil, so B6 is fail-closed. Probe compilation: PASS, 15 functions / 879 instructions. It remains archived only, not inserted into Studio/Main and not executed.
+- Re-read Studio Data, Config, Main, Tests tree. Data includes the optional observer branch; Config still has no observer ID configured; Main is unchanged and does not start Data; Server.Tests is empty.
+- Archived the exact current Data source snapshot. The new observer branch is compile-verified but not behavior-tested with a designated observer because no second-account Roblox UserId is verified.
+- Rustudio Output seq 42 reports a successful save to Roblox; session version is 38. The editor still reports unsaved_changes=true; published version and the remaining dirty-state cause are UNVERIFIED. Do not infer publish from Save.
+- No Batch B live DataStore request, profile-key operation, publish, or production change occurred. D17's specific live-batch approval remains mandatory.
+
+---
+
 ## 2026-12-16 — Preliminary Batch B probe draft and Studio Player check (superseded/retained)
 
 - Initial server-only Batch B player-profile probe draft covered owner profile load, marker save, repeat-join readback, and a read-only second-server `ProfileStore:GetAsync` observation. Its 12-function / 640-instruction revision refused to overwrite a different existing marker; it has since been superseded by the corrected 15-function / 749-instruction draft recorded below. Neither draft was added to Studio/Main or executed.
