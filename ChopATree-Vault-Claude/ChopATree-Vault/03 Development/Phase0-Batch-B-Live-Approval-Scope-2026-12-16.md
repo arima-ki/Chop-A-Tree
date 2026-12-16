@@ -71,9 +71,15 @@ This test is a real DataStore operation and will create persistent test data. It
 - Do not automatically retry a failed profile acquisition or save.
 - Do not run B6/B7 or any additional live checks under this approval.
 - After B2–B5 evidence is captured, confirm the profile session is inactive and delete only the exact key P0B_Player_1692466097 from the dedicated store.
-- Restore the original Config and original 11-line Tier A + Tier B Main, remove the temporary probe, and verify all changed sources.
+- Restore the original Data module from [[Phase0-Batch-B-Data-Rollback-Baseline-2026-12-16]] and the original 11-line Tier A + Tier B Main. The Config rollback draft is [[Phase0-Batch-B-Config-Rollback-Draft-2026-12-16]]; it reconstructs the recorded PlayerData / Player_ identifiers from the archived Batch B Config and is explicitly not byte-for-byte verified. Before rollback publication, compare it against the actual pre-Batch-B Config baseline. If exact Config restoration cannot be established, stop and do not publish the restored build. Remove the temporary probe and verify all changed sources.
 - Save and publish the restored isolated test place as the second, rollback publication included in this approval.
 - Never open or publish the production place.
+
+## Rollback source evidence
+
+- Original Data baseline is archived from the repository's Phase 0 Repaired Source on main (215 lines).
+- Config rollback draft compiles (2 functions, 361 instructions), but its exact byte identity against the pre-Batch-B Config has not been independently verified. It must be checked before any restored-build publication.
+- Original Main is the current unchanged 11-line Tier A + Tier B boot.
 
 ## Current readiness
 
