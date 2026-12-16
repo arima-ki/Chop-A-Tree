@@ -11,7 +11,7 @@ updated: 2026-12-16
 # Phase Tracker
 
 > [!important] Owner update (2026-12-16)
-> Rustudio Output seq56 records Publish success for version 45. The corrected R2 guarded build is now saved as version 46 (Output seq95; 195 instances; `unsaved_changes=false`) but is not yet published. The current live server PlaceVersion/PlaceId/UniverseId/JobId remain unverified. No Batch B live DataStore operation has occurred.
+> Rustudio Output seq56 records Publish success for version 45. The corrected R2 guarded build with a minimum-version guard is now saved as version 47 (Output seq112; 195 instances; `unsaved_changes=false`) but is not yet published. Version 46 was the saved R2 build before the version-floor safeguard. The current live server PlaceVersion/PlaceId/UniverseId/JobId remain unverified. No Batch B live DataStore operation has occurred.
 
 
 ## 2026-12-16 — Batch B guarded preflight in Rustudio (saved version 45; live not run)
@@ -26,7 +26,7 @@ updated: 2026-12-16
 - Studio Run guard test PASS: Output seq49 logged `[P0-BATCH-B] Main refused to start: wrong place, Studio, or unsafe namespace/config.` It returned before Loader, Data, or the Batch B probe startup. This is a Studio guard check, not a live test.
 - Save-to-Roblox completed as isolated test-place version **45** (Output seq54); Edit mode, 195 instances, `unsaved_changes=false`. At the time of this preflight note, Save was confirmed. A later Output entry (seq56) records Publish success; a subsequent Save confirmation failed (seq58–59). Independent Creator Dashboard and live-server version verification remain outstanding. An app-local backup copy was confirmed at `ChopATree_Phase0_Test_v45_BatchB_Guarded_PrePublish_Backup.rbxl` (119,338 bytes, 195 instances).
 - No Batch B live DataStore request, profile-key read/write/delete, real player profile load, fresh-server rejoin, production change, purchase, or Robux spend has occurred. A later Publish event is recorded at Output seq56. B1–B5 and B10 remain UNVERIFIED until the guarded build runs in published live servers.
-- Output seq56 records a successful Publish event for version 45, followed by a separate Save confirmation error at seq58–59. The corrected R2 guarded build was saved as version 46 at Output seq95 (195 instances, `unsaved_changes=false`) and backed up locally. Version 46 is not yet published. Independently verify the current Published entry and actual live server PlaceVersion; do not infer live-server version from the editor field alone.
+- Output seq56 records a successful Publish event for version 45, followed by a separate Save confirmation error at seq58–59. The corrected R2 guarded build was saved as version 46 at Output seq95 (195 instances, `unsaved_changes=false`) and backed up locally. Version 46 was the saved R2 build before the version-floor safeguard. Version 47 is the current saved build and is not yet published. Independently verify the current Published entry and actual live server PlaceVersion; do not infer live-server version from the editor field alone.
 
 > [!important] Update 2026-12-16 — D18 pause with scoped Batch B exception
 > D18 paused general live playtesting. The owner subsequently approved only Batch B B1–B5 + B10 in the isolated test place. The latest verified Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**; no skipped check is a pass. Batch B's fake-store rerun passed **15/15, 0 failed**; actual Player current-player and PlayerAdded lifecycle checks passed in Studio Mock; the synthetic no-profile observer guard check also passed. These do not close live persistence criteria. No other live batch is authorized. See [[Decisions]] and the exact Batch B approval scope.
@@ -81,7 +81,7 @@ See [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]], [[Phase0-Bat
 | Batch | Checks to complete | Restrictions |
 |---|---|---|
 | A — boot/network | **PASS WITH EVIDENCE LIMITATIONS (2026-12-15).** T2, T3a, T3b outcome, require/init failure, restoration, and final boot outcome observed. T3b procedure PARTIAL; network type/RTT UNVERIFIED. | Completed in isolated test place only; restored stable version 33. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. |
-| B — data/session | **Approved scope: B1–B5 + B10 only.** Studio preflight PASS: guarded Main/probe installed, all relevant scripts compile, Studio Run guard refuses activation. Version 45 has a Publish event; corrected R2 build is saved as version 46 but not yet published. Live player-profile load/save/rejoin/release and exact-key cleanup remain UNVERIFIED. | Dedicated non-production store/key only. Publish version 46 to the isolated test place, then verify the actual live server metadata before any profile operation. B6, B7, B9, production data, purchases/receipts, analytics delivery, and gameplay are excluded. |
+| B — data/session | **Approved scope: B1–B5 + B10 only.** Studio preflight PASS: guarded Main/probe installed, all relevant scripts compile, Studio Run guard refuses activation. Version 45 has a Publish event; corrected R2 build is saved as version 47 but not yet published. Live player-profile load/save/rejoin/release and exact-key cleanup remain UNVERIFIED. | Dedicated non-production store/key only. Publish version 47 to the isolated test place, then verify the actual live server metadata before any profile operation. B6, B7, B9, production data, purchases/receipts, analytics delivery, and gameplay are excluded. |
 | C — analytics | Creator Hub event delivery and analytics budget under controlled concurrency | Isolated test experience; define expected event/dashboard evidence. |
 | D — receipts | Real Developer Product receipt delivery and Roblox retry/idempotency | Separate batch; isolated test product; explicit approval before any purchase or Robux spend. |
 
@@ -101,7 +101,7 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 
 ## Next action
 1. Verify the latest **published** version of the isolated test place in Creator Dashboard Version History. Version 45 has a Publish event; version 46 is the corrected saved build and is not yet published. Publish version 46 and independently verify the live server metadata before any profile operation.
-2. Publish the saved version-46 corrected R2 guarded Batch B build to the isolated test place only. Confirm the actual live server's PlaceVersion, PlaceId, UniverseId, JobId, and exact configuration before any profile load.
+2. Publish the saved version-47 corrected R2 guarded Batch B build to the isolated test place only. Confirm the actual live server's PlaceVersion, PlaceId, UniverseId, JobId, and exact configuration before any profile load.
 3. Execute only the approved sequence: owner first join B2/B3; owner leaves and waits for first-server B5 PASS before rejoining; fresh-JobId marker readback B4; owner leaves the rejoin server and the probe performs exact-key B10 cleanup. Stop on any guard, save, session, shutdown, or deletion ambiguity. No automatic retry.
 4. After B10 evidence, restore the exact version-33 Data/Config baselines and original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored isolated test place. This restoration publication remains test-place-only.
 5. Keep B6/B7/B9, production data, purchases/receipts, Robux, analytics delivery, and gameplay outside this batch.
@@ -137,3 +137,12 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 - Rustudio Save completed at Output seq95. Current isolated test-place Edit DataModel: version 46, Edit mode, 195 instances, `unsaved_changes=false`.
 - Local backup created: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v46_R2_Guarded_PrePublish_Backup.rbxl` (119,470 bytes, 195 instances). This is a local copy of the corrected R2 DataModel before version-46 save.
 - Version 45 has the observed Publish event; version 46 is saved but not yet published. No live DataStore request or owner profile operation occurred.
+
+
+## 2026-12-16 — Minimum published-version guard
+
+- Static review identified that the prior guarded Main/probe checked PlaceId, UniverseId, Studio state and namespace but did not reject the older published version-45 build carrying retired R1 code.
+- Added `MINIMUM_PLACE_VERSION = 46` to both Main and the probe. Main refuses startup when `game.PlaceVersion < 46`; the probe repeats the same floor before any owner profile flow. This permits the version-46+ corrected R2 build but blocks the old version-45 publication.
+- Updated Studio compile: Main PASS (1 function, 125 optimized instructions / 133 O0); Probe PASS (25 functions, 1,257 optimized / 1,434 O0).
+- Studio Run guard PASS at Output seq102: Main refused startup in Studio. Save succeeded at Output seq112; current place version 47, 195 instances, `unsaved_changes=false`. Correctly named local backup: `ChopATree_Phase0_Test_v47_R2_VersionGuard_PrePublish_Backup.rbxl` (119,558 bytes).
+- Version 45 remains the last observed Publish event. Version 47 is saved, not published. Rustudio MCP's Save action does not publish; its `publish` action produced no Publish event. No live DataStore operation occurred.
