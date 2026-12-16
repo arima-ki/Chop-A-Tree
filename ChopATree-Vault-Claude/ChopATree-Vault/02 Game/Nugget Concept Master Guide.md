@@ -12,9 +12,9 @@ source: nugget_concept.pdf v0.3, vault Decisions D1-D33, owner instructions thro
 
 # Chop A Tree: Master Guide v1.1
 
-This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Version 1.1 incorporates the owner's 2026-12-17 Index, Pet Index and HUD design update; see D32–D33. Every design question that v0.3 left undecided is decided here by the owner's grant of full authority on 2026-12-15. Nothing in this guide waits for an answer.
+This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Version 1.1 incorporates the owner's 2026-12-17 Index, Pet Index and HUD design update; see D32–D33. The owner's 2026-12-15 full-authority grant resolved the v0.3 launch design. Explicit OPEN/DEFERRED items remain marked as such; in particular, pet acquisition and gameplay are not approved by the Index presentation update.
 
-The PDF stays in the vault as a historical snapshot. When this guide and the PDF disagree, this guide wins. The vault tabs (Systems, Economy, Data and Remotes and the others) describe v0.3 and are updated from this guide; until they are, this guide wins there too.
+The PDF stays in the vault as a historical snapshot. When this guide and the PDF disagree, this guide wins. Supporting vault tabs are maintained as secondary references and must be reconciled with this guide. The 2026-12-17 Index and HUD update is also detailed in [[Tree Index, Pet Index and HUD Specification]].
 
 ## 0. How to read this guide
 
