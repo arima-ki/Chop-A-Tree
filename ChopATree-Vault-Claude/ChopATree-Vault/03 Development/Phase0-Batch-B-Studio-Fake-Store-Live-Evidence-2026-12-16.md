@@ -13,7 +13,7 @@ status: STUDIO MOCK PASS — LIVE DATASTORE TESTS NOT RUN
 
 Date: 2026-12-16 (Asia/Manila)  
 Place: `ChopATree_Phase0_Test` — place `122381743902063`, universe `10787052135`  
-Rustudio: Android; fake-store Run executed in the recovered editor session; real-Player Play check executed in editor version `37`
+Rustudio: Android; fake-store Run and Player lifecycle checks were executed in the recovered Edit session; cleaned test place subsequently saved successfully with session version field `40` (not a publish verification)
 
 ## Verdict
 
@@ -73,6 +73,41 @@ The expected warning logs for H3–H5 and H11–H12 were produced by deliberate 
 
 The ProfileStore package printed its general “Roblox API services available” diagnostic, but the Data module's test seam explicitly reported `storeIsMock=true`; the test used the in-memory Mock object. No real Batch B key was accessed.
 
+## PlayerAdded event integration (Studio Mock)
+
+**PASS — Data initialized before the owner joined; the actual PlayerAdded event loaded the profile.**
+
+- A temporary Script under `Server.Tests` recorded `Players:GetPlayers()` before initialization and found **0 players already present**.
+- It asserted exact Studio place/universe, `UseLiveStoreInStudio=false`, and `Data._test.storeIsMock() == true`, then called `Data.init()` before the owner joined.
+- Output sequence 69: `Data.init complete. playersAlreadyPresent=0 mockStore=true.`
+- Output sequence 73: `PASS trigger=PlayerAdded Data.get loaded and exact Mock save confirmed.`
+- The test wrote marker `P0B-STUDIO-PLAYERADDED-20261216-R2` and checked it using `Data.saveConfirmed` / `OnAfterSave`.
+- Output sequence 81: `PASS PlayerRemoving cleared profile and Trove.`
+- Output sequence 82: Studio returned to Edit mode after the 7.3-second Play session. The temporary Script was deleted; final readback showed `Server.Tests` empty.
+
+The temporary Script compiled in the Roblox Luau compiler (`ok=true`, 7 functions, 369 instructions). This test verifies the actual PlayerAdded event path plus save and leave cleanup in Studio Mock; it does not test live persistence.
+
+## Synthetic observer allowlist guard (Studio fake-player test)
+
+**PASS — synthetic observer admitted without a profile; unrelated non-owner rejected.**
+
+- Temporarily set `Config.Data.BatchBTest.ObserverUserId = 42` only for this fake-player Run check.
+- The test injected a fake store whose `StartSessionAsync` throws if invoked, then called `Data._test.load` with synthetic player identities 42 and 43.
+- Output sequence 184: synthetic observer 42 was not kicked, had no Trove, received no profile, and caused zero fake-store calls.
+- Output sequence 185: unlisted player 43 was kicked once, had no Trove/profile, and caused zero fake-store calls.
+- The temporary Script was deleted immediately after the Run. The `ObserverUserId=42` Config line was removed. Final Config readback has **no ObserverUserId configured**, `UseLiveStoreInStudio=false`; `Server.Tests` is empty.
+- This is a fake-player guard test only. It does not verify a real second account or authorize B6. B6 remains disabled until a distinct observer account's Roblox UserId is verified and configured.
+
+## Saved working state (not published)
+
+After the temporary observer test was removed and Config restored, Studio Save completed successfully twice:
+- Output sequence 190: `Saved new changes in "ChopATree_Phase0_Test" to Roblox.`
+- Output sequence 192: same successful save confirmation.
+- Final Rustudio session readback: Edit mode, session version field `40`, `unsaved_changes=false`, 193 instances; `Server.Tests` total 0.
+- `Main` remains the 11-line Tier A + Tier B boot. Data and ReceiptService were not added to Main.
+
+These are successful save-to-Roblox confirmations for the isolated test-place working state. No Publish action was run and the current published version remains **UNVERIFIED**.
+
 ## Isolation and cleanup evidence
 
 - The harness asserted Studio mode, exact place/universe, and `UseLiveStoreInStudio=false` before running.
@@ -113,4 +148,4 @@ The current Data source compiled successfully after the change (24 functions, 93
 
 The 15-case suite is a **STUDIO fake-store** result. The follow-up actual-Player check is also **STUDIO MOCK** evidence. Together they do not prove persistence across separate live servers, native live DataStore write/read behavior, cross-server locking for the actual player profile, live throttling, or server-shutdown release. Those checks remain open under D17 and the Batch B plan.
 
-The temporary test runner is a preparation artifact, not part of Main or the shipped game. Live Batch B execution and any publish still require the explicit per-batch owner approval specified by D17.
+The temporary fake-store harness and follow-up observer/PlayerAdded scripts were archived or documented, then removed from Studio. Final Explorer readback confirmed `Server.Tests` is empty; Main was not changed. Live Batch B execution and any publish still require the explicit per-batch owner approval specified by D17.
