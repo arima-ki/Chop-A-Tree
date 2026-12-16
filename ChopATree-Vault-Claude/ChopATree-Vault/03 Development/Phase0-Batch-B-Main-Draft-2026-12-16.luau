@@ -8,8 +8,8 @@ local server = script.Parent
 local TEST_PLACE_ID = 122381743902063
 local TEST_UNIVERSE_ID = 10787052135
 local MINIMUM_PLACE_VERSION = 46
-local EXPECTED_STORE = "P0_PlayerProfiles_BatchB_20261215"
-local EXPECTED_PREFIX = "P0B_Player_"
+local EXPECTED_STORE = "P0_PlayerProfiles_BatchB_20261216_R3"
+local EXPECTED_PREFIX = "P0B_R3_Player_"
 local EXPECTED_KEEPALIVE_USER_ID: number? = nil -- Must match Config exactly; nil means owner-only admission.
 
 local Config = require(ReplicatedStorage.Shared.Config)
