@@ -12,7 +12,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 ## Authority and roles
 
 - Owner is project director and final authority.
-- [[Nugget Concept Master Guide]] v1.0 is the current design authority; the v0.3 PDF and older v0.3 tabs are historical references where they conflict.
+- [[Nugget Concept Master Guide]] v1.1 is the current design authority; the v0.3 PDF and older v0.3 tabs are historical references where they conflict.
 - ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub, testing and project records.
 - Claude accounts provide separate documentation, architecture and independent QA/code-review work. Do not edit the same files or Studio place concurrently.
 - One active writer per task. Only one AI edits the live Rustudio place at a time.

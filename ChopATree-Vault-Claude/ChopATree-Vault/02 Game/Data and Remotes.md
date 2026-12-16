@@ -89,3 +89,7 @@ One wrapper. Limit 120 + 20 × CCU requests/min, so log transactions and aggrega
 
 ## Verify before implementing
 Receipt API · DataStore size/rate limits · ordered storage for boards · analytics API names/limits · ProximityPrompt on touch · StreamingEnabled behaviour · number precision for large coins · Roblox policy text for any random reward.
+
+
+> [!note] Owner-approved design update — 2026-12-17
+> The old `encyclopedia` profile concept is superseded at the design level by `treeIndex` and `petIndex` discovery records as described in [[Nugget Concept Master Guide]] v1.1 and [[Tree Index, Pet Index and HUD Specification]]. This is not an approved live schema migration. Inspect the actual profile implementation, decide whether a migration/version bump is required, and preserve legacy discovery data before changing persistence. Pet acquisition and gameplay remain deferred.

@@ -39,8 +39,9 @@ updated: 2026-12-16
 ## Map
 
 **Design**
-- [[Nugget Concept Master Guide]] — v1.0 design authority
-- [[Game Bible]], [[Systems]], [[Economy]], [[Data and Remotes]], [[Content Registry]], [[UX and Feel]], [[Live Ops and Commercial]] — historical v0.3 notes unless reconciled against the Master Guide
+- [[Nugget Concept Master Guide]] — v1.1 design authority
+- [[Game Bible]], [[Systems]], [[Economy]], [[Data and Remotes]], [[Content Registry]], [[UX and Feel]], [[Live Ops and Commercial]] — supporting notes; consult the Master Guide where differences exist
+- [[Tree Index, Pet Index and HUD Specification]] — owner-approved Index and equipped-pet presentation
 - [[Decisions]] — approved decisions and scoped approvals
 - [[Conflicts and Superseded]] — historical conflicts and supersession map
 - [[Risk Register]]
