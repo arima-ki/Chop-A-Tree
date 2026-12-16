@@ -76,7 +76,7 @@ This is the change record from the v0.3 PDF. Each row is APPROVED as a v1.0 deci
 
 | ID | Change | Why |
 |---|---|---|
-| D18 | Live playtesting is paused by the owner (2026-12-15). Phase 0 live batches become scheduled work, section 11.2. Supersedes D17's "immediate priority" wording. | Owner instruction |
+| D18 | Live playtesting was paused by the owner (2026-12-15); subsequent live work remains batch-gated. The owner approved the exact isolated Batch B scope B1–B5 + B10 on 2026-12-16, including two test-place-only publications and exact-key cleanup. This scoped approval does not reopen other batches or production activity. Supersedes D17's "immediate priority" wording. | Owner instruction |
 | D19 | A third paid product category is allowed: one Luck Developer Product, 2x size luck, priced in Robux, with required odds disclosure. | Owner grant; section 6.3 |
 | D20 | Totems lose size luck and mutation chance. They keep income bonus, plus offline-cap extension on the top two. | Roblox counts coin-bought luck as a paid probability modifier. One compliance surface (the Luck product) is simpler than two. |
 | D21 | Eggs and pets are DEFERRED past launch. If ever built they are earn-only. The split-balance gate is dropped. | Removes the policy risk and a second ledger. |
@@ -521,7 +521,7 @@ Targets for retention and revenue are set from playtest baselines, never guessed
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Config, Net, Data, Analytics and the receipt skeleton run on the server | Implemented. Studio-verified (161 passed, 0 failed, 11 LIVE-ONLY skipped). Accepted for progression. Live acceptance SCHEDULED, paused by the owner (D18) |
+| 0 | Foundation | Loader, Config, Net, Data, Analytics and the receipt skeleton run on the server | Implemented. Studio-verified (161 passed, 0 failed, 11 LIVE-ONLY skipped). Accepted for progression, not fully accepted. Batch A has evidence-limited completion; Batch B B1–B5 + B10 is approved but live execution remains UNVERIFIED. |
 | 1 | Core vertical slice | One plot, one biome, the whole extraction loop with Greedmark on PC and the Infinix Smart 9 | Not started. Begins on the owner's instruction |
 | 2 | Competitive stability | Bat rules, stump recovery and anti-grief hold in 8-player tests; saves survive | Not started |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, Speed, Coin and Luck products work; economy re-run | Not started |
@@ -546,47 +546,61 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 
 **Release checklist (every build).** Smoke test, regression list, multi-client test, low-end phone test, save and load round trip, purchase test, and an Error Report check one hour after publish. Before launch, test-only modules (Phase0Tests, Tests folder, harness scripts) are removed from the published build.
 
-**Ownership.** One owner per system. A handoff note says what changed, which files, what was tested, risks and the next action. A system that passes its phase is Stable and only its owner changes it. Roles: owner is project director and final authority; Claude #1 primary development lead; Claude #2 integration and Phase 0 QA; Claude #3 map integration and technical review; ChatGPT is a paused reviewer. Only one assistant edits the live Rustudio place at a time. No dates are committed; phases are gated by evidence, not the calendar.
+**Ownership.** One owner per system. A handoff note says what changed, which files, what was tested, risks and the next action. A system that passes its phase is Stable and only its owner changes it. Roles: owner is project director and final authority; ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub and project records; Claude accounts provide separate design/documentation, architecture and independent QA/code-review work. One active writer per task; no parallel edits to the same files or live Studio place. Only one assistant edits the live Rustudio place at a time. No dates are committed; phases are gated by evidence, not the calendar.
 
 ### 11.2 Phase 0 finishing process
 
 **Scope.** Loader, Config, Net, Data (ProfileStore), Analytics, receipt handler skeleton, anti-exploit basics. No gameplay.
 
-**Acceptance criteria and current evidence**
+**Closure status (D31).** Phase 0 is **Accepted for progression**, not **Fully accepted**. Studio and source evidence supports progression. The original Phase 0 exit condition remains unmet because live evidence is incomplete. A document update or source compile is never a live test pass.
 
-| Criterion | Evidence now | Status |
+**Five acceptance criteria — current evidence**
+
+| Criterion | Current evidence | Status |
 |---|---|---|
-| 1 Bad remotes are rejected | STUDIO: in a Play session the real Net module rejected 4 invalid calls and handled 1 valid call (valid=1, rate=0, strikes=4); burst of 10 limited to 3 handled and 7 rejected; 15 calls at 1 per 2 s all handled with 0 strikes. Live servers (2026-12-14 screenshots): a real client request reached the checked server handler. The T2 button on the owner's phone produced no visible result; cause not found and not reproduced in Studio | PARTIAL. Live invalid-payload rejection UNVERIFIED |
-| 2 A profile saves and loads | MOCK and STUDIO tests pass against the in-memory store | PARTIAL. Real DataStore persistence UNVERIFIED |
-| 3 A second server cannot load a held profile | Live test place runs R1 (60 writes) and R2 (24 writes) each held the key on one server; no second server ever contended; Tier B actions are disabled | UNVERIFIED |
-| 4 An analytics test event logs | Studio accepts the wrapper calls; unit tests check argument order and enum mapping | PARTIAL. Creator Hub delivery UNVERIFIED |
-| 5 Receipt idempotency passes | Fake-environment tests pass | PARTIAL. Real Developer Product delivery and retries UNVERIFIED |
+| 1. Bad remotes are rejected | Batch A recorded T2 validation, T3a cadence, T3b burst outcome, require/init failure handling, restoration, and final boot in the isolated test place. T3b procedure is PARTIAL; network type and numeric RTT are UNVERIFIED; final A1/A5 live smoke was owner-reported without a screenshot, with Studio Play corroboration. | PARTIAL — evidence limitations remain |
+| 2. A profile saves and loads | H0–H14 fake-store regression: 15/15 PASS, 0 FAIL. Actual Player Studio Mock load, confirmed save callback, and PlayerRemoving cleanup passed. No live Batch B profile load/save has occurred. | PARTIAL — live persistence UNVERIFIED |
+| 3. A second server cannot load a held profile | Earlier Tier B runs held the key on one server each; they did not demonstrate a second-server contention attempt. Batch B B6 observer is excluded from the current approval. | UNVERIFIED |
+| 4. An analytics test event logs | Studio wrapper and unit-test evidence exists. Creator Hub delivery and budget under real concurrency have not been verified. | PARTIAL |
+| 5. Receipt idempotency passes | Fake-environment tests exist. No real Developer Product delivery or Roblox receipt retry was tested. | PARTIAL |
 
-**The 11 LIVE-ONLY checks stay SKIP or UNVERIFIED until observed:** live Loader failure; real client RemoteEvent firing; rate limits under real latency; cross-server profile locking; persistence across real restarts; real DataStore failures and throttling; session end on real shutdown; Creator Hub analytics delivery; analytics budget under real concurrency; real Developer Product receipt delivery; Roblox receipt retries.
+**Historical LIVE-ONLY checks.** Preserve the original eleven live-only checks as SKIP/UNVERIFIED until each is actually observed: live Loader failure; real client RemoteEvent firing; rate limits under real latency; cross-server profile locking; persistence across real restarts; real DataStore failures and throttling; session end on real shutdown; Creator Hub analytics delivery; analytics budget under real concurrency; real Developer Product receipt delivery; Roblox receipt retries. Batch A and Batch B evidence closes only the exact checks it actually demonstrates.
 
-**Closure rule (D31)**
-- **Accepted for progression:** every Studio check passes, the source is archived and verified, and the live checks are scheduled below. This level is met today. It allows Phase 1 to begin on the owner's instruction. It is not a claim that the original exit condition is met.
-- **Fully accepted:** every criterion above has PASS evidence from a live server in the isolated test experience. This level is not met.
-- A document change is never a test pass.
+**Accepted for progression** means the Studio checks pass, repaired source is archived and verified, and remaining live work is scheduled. This level is met. **Fully accepted** requires PASS evidence for all five criteria from live-server behavior in the isolated test experience. This level is not met.
 
-**Finishing steps**
+**Phase 0 work record**
 
-| Step | Work | State |
+| Step | Work | Current state |
 |---|---|---|
-| P0-1 | Studio verification of all modules (MOCK and STUDIO) | Done: 161 passed, 0 failed, 11 skipped |
-| P0-2 | Archive the repaired source and test harness with hashes; keep the pre-repair backup untouched | Done |
-| P0-3 | Isolated test experience (place 122381743902063, universe 10787052135) with a non-production store `P0Accept_20261214` | Done |
-| P0-4 | Hardening code changes: rate-limit strike policy (7.3, F2); store-name rule below (F3); remove empty folder `ServerStorage.Phase0Backup_20261213_ResumeAudit` from the production place when Studio is next connected (N3); test modules stripped before release (N2) | SCHEDULED, each with a regression test, run when work resumes |
-| P0-5 | Live Batch A: boot, real client validation, rate limits on a phone. Tier A build TA2-20261214-2 is saved as place version 18 and a publish to version 19 is logged; the live build has not been confirmed on a live server; T3a and T3b passed in Studio only | SCHEDULED, paused (D18). Resume with a fresh live server, T2 first |
-| P0-6 | Live Batch B: persistence, throttling, shutdown release, two-server contention for the same key. Needs a second Roblox account | SCHEDULED, paused. Runs before Phase 2 exits |
-| P0-7 | Live Batch C: Creator Hub analytics delivery and budget | SCHEDULED, paused. Runs before Phase 2 exits |
-| P0-8 | Live Batch D: real test Developer Product receipt and retry, with a Robux spend cap set by the owner | SCHEDULED. Runs before Phase 3 exits; never on production products |
-| P0-9 | Final Phase 0 acceptance report and Dev Log entry | After P0-5 to P0-8 |
+| P0-1 | Studio verification of modules (MOCK/STUDIO) | PASS: 161 passed, 0 failed, 11 LIVE-ONLY skipped (historical aggregate) |
+| P0-2 | Repaired source and test harness archive with hashes; preserve pre-repair backup | PASS; archived source fingerprints verified |
+| P0-3 | Isolated test experience | Place 122381743902063; universe 10787052135 |
+| P0-4 | Technical debt and hardening | F2 rate-limit strike-policy change is scheduled, not implemented. Other findings remain tracked in Technical Debt Register. |
+| P0-5 | Batch A boot/network | PASS WITH EVIDENCE LIMITATIONS (2026-12-15); see Phase Tracker and Batch A evidence note |
+| P0-6 | Batch B data/session | Owner approved **B1–B5 + B10 only** on 2026-12-16. Studio preflight is complete; live execution has not occurred. |
+| P0-7 | Batch C analytics delivery/budget | Scheduled before Phase 2 exit; separately gated |
+| P0-8 | Batch D receipt delivery/retry | Scheduled before Phase 3 exit; separate approval and purchase/Robux controls required |
+| P0-9 | Final Phase 0 acceptance report | After all required live criteria have evidence |
 
-**Rules for every live batch.** Isolated test experience only; dedicated non-production store and key names; the owner approves each batch with its exact checks, place, namespace, publish and purchase implications, safeguards, cleanup and stop conditions; stop if the place being edited is not the test place. Production DataStores, production configuration, production products and Robux are never touched. The production Config keeps store `PlayerData` and prefix `Player_` for production only; the Studio live-store flag stays false; every test place uses its own `P0Accept_` store and `P0T_` keys. Evidence is recorded as PASS, FAIL, PARTIAL, SKIP or UNVERIFIED with the artifact (Output line or Creator Hub value) that supports it.
+**Batch B exact approved boundary (2026-12-16).**
 
-**Technical debt kept in step.** F5 to F8 and the rest are tracked in the Technical Debt Register and scheduled by severity; none blocks Phase 1.
+- Isolated experience only: PlaceId `122381743902063`, UniverseId `10787052135`.
+- Owner profile subject: UserId `1692466097`.
+- Dedicated DataStore: `P0_PlayerProfiles_BatchB_20261215`; prefix `P0B_Player_`; exact permitted key `P0B_Player_1692466097`.
+- Profile version 1; `UseLiveStoreInStudio=false`; Studio must use ProfileStore.Mock. No observer ID is configured.
+- Approved checks: B1 exact environment/namespace validation; B2 owner profile load; B3 one exact run-marker save with confirmed callback; B4 fresh-server rejoin and marker readback; B5 PlayerRemoving release verification; B10 removal and uncached absence readback of only the exact owner test key.
+- Single-use run marker: `P0B-20261216-R1`. Never reuse after a join/deployment attempt. Any retry requires a new marker and a newly reviewed/published guarded build.
+- Version 45 is reported by the owner as saved and published. This is OWNER-REPORTED, not independently verified here. The current published version and actual live server metadata must be verified before any profile operation.
+- Studio evidence: H0–H14 15/15 PASS, actual Player Mock lifecycle PASS, Main Studio guard PASS, and Main/Probe/Data/Config compile PASS. These are MOCK/STUDIO/source results, not LIVE persistence evidence.
+- No Batch B live DataStore request, owner profile load, marker write, fresh-server rejoin, live release, or exact-key deletion has occurred.
 
+**Stop conditions.** Stop on any wrong place/universe/namespace, unexpected or malformed marker, non-owner profile load, ambiguous session state, unconfirmed save, unexpected DataStore response, shutdown during release verification, or unconfirmed deletion. No automatic retry. If deletion cannot be verified, retain and document the exact test key; never report cleanup PASS.
+
+**Excluded from this approval.** B6 second-server observer, B7 controlled shutdown, B9 deliberate live request flooding, other player profiles, production place/data, purchases, receipts, Robux, analytics delivery, and gameplay changes. Batch C and D remain separately gated.
+
+**Publication and rollback.** The approved Batch B work includes two publications to the isolated test place only: guarded temporary build, then restored build. After successful B10 evidence, restore the exact version-33 Data and Config baselines and the original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored test place. The Data and Config rollback sources were compared against historical isolated test-place version 33 and match. Never open or publish production.
+
+**Evidence rule.** Record PASS / FAIL / PARTIAL / SKIP / UNVERIFIED with environment MOCK / STUDIO / LIVE and the supporting artifact. Static review, compilation, Studio Mock, owner report, and live-server observation are distinct evidence types.
 ## 12. Decisions
 
 ### 12.1 Approved decisions
