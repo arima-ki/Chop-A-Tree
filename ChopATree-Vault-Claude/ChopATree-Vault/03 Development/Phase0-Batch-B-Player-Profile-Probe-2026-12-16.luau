@@ -311,7 +311,7 @@ local function runOwner(player: Player)
 	end
 
 	-- Bounded wait: Data.waitFor has no timeout and is not suitable for an acceptance probe.
-	local deadline = os.clock() + 125
+	local deadline = os.clock() + PROFILE_LOAD_TIMEOUT_SECONDS
 	local profileData = Data.get(player)
 	while profileData == nil and player.Parent == Players and os.clock() < deadline do
 		task.wait(0.1)
