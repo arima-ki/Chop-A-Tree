@@ -28,17 +28,17 @@ updated: 2026-12-16
 - No Batch B live DataStore request, profile-key read/write/delete, real player profile load, fresh-server rejoin, production change, purchase, or Robux spend has occurred. A later Publish event is recorded at Output seq56. B1–B5 and B10 remain UNVERIFIED until the guarded build runs in published live servers.
 - Output seq56 records a successful Publish event for version 45, followed by a separate Save confirmation error at seq58–59. The current Published entry and actual live server PlaceVersion still require independent verification; do not infer live-server version from the editor field alone.
 
-> [!important] Update 2026-12-15 — Phase 0 live testing reinstated
-> Owner decision D17 supersedes D16's scheduling deferral. Phase 0 live-test preparation and acceptance are now the immediate development priority. The latest verified Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**; no skipped check is a pass. On 2026-12-16, Batch B's final Studio fake-store rerun passed **15/15, 0 failed**; actual Player current-player and PlayerAdded lifecycle checks passed in Studio Mock; the synthetic no-profile observer guard check also passed. These do not close live persistence criteria. Prepare bounded test batches and obtain explicit approval for each live batch before execution. See [[Decisions#Approved development-process decision|D17]].
+> [!important] Update 2026-12-16 — D18 pause with scoped Batch B exception
+> D18 paused general live playtesting. The owner subsequently approved only Batch B B1–B5 + B10 in the isolated test place. The latest verified Studio suite remains **161 passed, 0 failed, 11 LIVE-ONLY skipped**; no skipped check is a pass. Batch B's fake-store rerun passed **15/15, 0 failed**; actual Player current-player and PlayerAdded lifecycle checks passed in Studio Mock; the synthetic no-profile observer guard check also passed. These do not close live persistence criteria. No other live batch is authorized. See [[Decisions]] and the exact Batch B approval scope.
 
 > [!warning] Historical status (2026-12-12, retained)
 > The master doc said nothing was built. The owner asked for Phase 0 to be implemented in Studio via Rustudio, but no evidence existed in this vault at that time. That historical UNVERIFIED status is superseded by the evidence below.
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server, with all live-only acceptance checks proven | Implemented; Studio suite 161/0/11 (2026-12-13); Tier B synthetic handoff PASS (2026-12-15); Batch B fake-store harness 15/15 PASS (2026-12-16); live player-profile and other live acceptance remain outstanding; active priority under D17 |
+| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server, with all live-only acceptance checks proven | Implemented; Studio suite 161/0/11 (2026-12-13); Tier B synthetic handoff PASS (2026-12-15); Batch B fake-store harness 15/15 PASS (2026-12-16); live player-profile and other live acceptance remain outstanding; B1–B5 + B10 approved; live execution not run |
 | 1 | Core vertical slice | One plot, one biome, whole extraction loop with Greedmark on PC and Infinix Smart 9 | Not started; may proceed under D16 risk acceptance |
-| 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started; Phase 0 live-acceptance work is currently prioritized under D17 |
+| 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started; Phase 0 fully accepted criteria remain outstanding; Batch B B1–B5 + B10 is the only active approved live scope |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, both product types; economy re-run | Not started; includes real receipt/retry acceptance before real product rollout |
 
 ## Phase 0 checklist
@@ -51,7 +51,7 @@ Acceptance:
 - [ ] An analytics test event logs: PARTIAL. Studio accepts the calls; Creator Hub delivery is not verified.
 - [ ] Receipt idempotency test passes: PARTIAL. Fake-environment tests pass; no real Developer Product purchase or Roblox retry observed.
 
-**Original Phase 0 exit condition ("all acceptance tests pass") remains NOT MET.** D17 supersedes D16's scheduling deferral and reinstates Phase 0 live acceptance as the immediate priority. The Tier B PASS closes only the synthetic cross-server session-handoff check; remaining PARTIAL/UNVERIFIED checks are not passes. The Phase 0 implementation is not certified as having completed all original acceptance criteria.
+**Original Phase 0 exit condition ("all acceptance tests pass") remains NOT MET.** D18 paused general live playtesting; the owner later approved only Batch B B1–B5 + B10 in the isolated test place. The Tier B PASS closes only the synthetic cross-server session-handoff check; remaining PARTIAL/UNVERIFIED checks are not passes. The Phase 0 implementation is not certified as having completed all original acceptance criteria.
 
 ## Tier B live evidence (2026-12-15)
 
@@ -85,7 +85,7 @@ See [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]], [[Phase0-Bat
 | C — analytics | Creator Hub event delivery and analytics budget under controlled concurrency | Isolated test experience; define expected event/dashboard evidence. |
 | D — receipts | Real Developer Product receipt delivery and Roblox retry/idempotency | Separate batch; isolated test product; explicit approval before any purchase or Robux spend. |
 
-**Per-batch approval rule:** The owner explicitly approved Batch B's exact B1–B5 + B10 scope on 2026-12-16, including two publications to the isolated test place and removal of only the dedicated owner test key. This approval does not extend to B6, B7, B9 live request flooding, other batches, production data, purchases, receipts, Robux, analytics delivery, or gameplay. Any material scope change requires fresh approval. Batches C and D remain separately gated.
+**Per-batch approval rule:** The owner explicitly approved Batch B's exact B1–B5 + B10 scope on 2026-12-16, initially including two publications to the isolated test place and removal of only the dedicated owner test key. The owner's later full-authority instruction of 2026-12-16 authorizes additional test-place-only publications needed to correct the guarded build and restore the place. This does not extend to B6, B7, B9 live request flooding, other batches, production data, purchases, receipts, Robux, analytics delivery, or gameplay. Any material scope change requires fresh approval. Batches C and D remain separately gated.
 
 ## Phase 1 acceptance (for later)
 - [ ] 8-tester playtest passes the kill criteria (see [[Game Bible]])
@@ -101,9 +101,9 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 
 ## Next action
 1. Verify the latest **published** version of the isolated test place in Creator Dashboard Version History. The owner later reported version 45 saved and published. Independently verify the Published entry and live server metadata before any profile operation.
-2. Publish the approved guarded Batch B build to the isolated test place only, after that version reconciliation. Confirm the actual live server's PlaceVersion, PlaceId, UniverseId, JobId, and exact configuration before any profile load.
+2. Save and publish the corrected R2 guarded Batch B build to the isolated test place only. Confirm the actual live server's PlaceVersion, PlaceId, UniverseId, JobId, and exact configuration before any profile load.
 3. Execute only the approved sequence: owner first join B2/B3; owner leaves and waits for first-server B5 PASS before rejoining; fresh-JobId marker readback B4; owner leaves the rejoin server and the probe performs exact-key B10 cleanup. Stop on any guard, save, session, shutdown, or deletion ambiguity. No automatic retry.
-4. After B10 evidence, restore the exact version-33 Data/Config baselines and original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored isolated test place as the second approved publication.
+4. After B10 evidence, restore the exact version-33 Data/Config baselines and original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored isolated test place. This restoration publication remains test-place-only.
 5. Keep B6/B7/B9, production data, purchases/receipts, Robux, analytics delivery, and gameplay outside this batch.
 
 Evidence links: Batch A [[Phase0-Batch-A-Live-Evidence-2026-12-15]] · Batch B plan [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]] · Batch B Studio mock evidence [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]].
@@ -117,7 +117,7 @@ A separate Studio Play check then used the actual signed-in owner Player: `Data.
 
 The owner UserId `1692466097` was corroborated from the active Rustudio Roblox session. The isolated test-place Config is now set to `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_`. `Data.loadProfile` checks the target place/universe and expected namespace, then rejects non-owner users before profile loading side effects. `Main` remains unchanged and does not start Data. See [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]] and [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]].
 
-**Limitation:** the Rustudio editor remained `unsaved_changes=true` after Auto-Recovery. This was a Studio Run of the active recovered Edit DataModel, not a clean reloaded or published baseline. No publish, save, or discard occurred. No Batch B live DataStore key or player profile was accessed. Live Batch B remains gated by D17 owner approval.
+**Limitation:** the Rustudio editor remained `unsaved_changes=true` after Auto-Recovery. This was a Studio Run of the active recovered Edit DataModel, not a clean reloaded or published baseline. No publish, save, or discard occurred. No Batch B live DataStore key or player profile was accessed. Live Batch B is owner-approved for B1–B5 + B10 only; no live operation has occurred.
 
 
 ## 2026-12-16 — Batch B probe shutdown-race correction
@@ -128,5 +128,12 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 ## 2026-12-16 — Current Batch B preflight correction
 
 - Current single-use run marker: `P0B-20261216-R2`. R1 was burned by the version-45 deployment and retired without a live owner join or DataStore operation.
+- Probe's release verifier now checks `ProfileStore.IsClosing` both before and after the yielding uncached `GetAsync`; shutdown during the read fails closed.
+- Updated Probe compile: PASS, 25 functions, 1,233 optimized instructions / 1,424 O0. Studio Run guard: PASS. Live Batch B remains NOT RUN.
+
+
+## 2026-12-16 — Current Batch B preflight correction
+
+- Current single-use run marker: `P0B-20261216-R2`. R1 was conservatively retired during the probe correction; no live owner join or DataStore operation occurred. Publishing without an owner join does not consume R2; the first owner join/test attempt does.
 - Probe's release verifier now checks `ProfileStore.IsClosing` both before and after the yielding uncached `GetAsync`; shutdown during the read fails closed.
 - Updated Probe compile: PASS, 25 functions, 1,233 optimized instructions / 1,424 O0. Studio Run guard: PASS. Live Batch B remains NOT RUN.
