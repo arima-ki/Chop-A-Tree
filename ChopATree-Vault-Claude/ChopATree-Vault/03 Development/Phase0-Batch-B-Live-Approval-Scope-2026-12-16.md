@@ -24,10 +24,10 @@ This document records the bounded Batch B live test scope explicitly approved by
 | DataStore | P0_PlayerProfiles_BatchB_20261215 |
 | Key prefix | P0B_Player_ |
 | Exact owner key | P0B_Player_1692466097 |
-| Run marker | P0B-20261216-R1 (single-use) |
+| Run marker | P0B-20261216-R2 (single-use replacement) |
 | Studio live-store flag | false; Studio must use ProfileStore.Mock |
 
-**Run marker is single-use.** It may only identify this one authorized execution. Do not reuse it after any deployment or owner join attempt, even if cleanup succeeds. Any retry must use a new marker, update the probe and this record, and must not treat a retained marker from an earlier run as evidence for the new run.
+**Run marker is single-use.** It may only identify this one authorized execution. Do not reuse it after the first owner join/test attempt, even if cleanup succeeds. Publishing a guarded build without an owner join does not consume the marker. Any retry after a join/test attempt must use a new marker, update the probe and this record, and must not treat a retained marker from an earlier run as evidence for the new run. R1 was conservatively retired during the probe correction; no live owner join or DataStore operation occurred. R2 is the replacement marker for the next single authorized execution.
 
 Only the isolated test place is in scope. Production places, production DataStores, other players' profiles, receipts, purchases, Robux, analytics delivery, and gameplay are excluded.
 
@@ -98,4 +98,21 @@ This test is a real DataStore operation and will create persistent test data. It
 
 ## Approval record
 
-**APPROVED by the owner on 2026-12-16:** exact B1–B5 + B10 scope in this document, including two isolated-test-place publications and exact dedicated test-key cleanup. B6, B7, B9 live request flooding, production places/data, other player profiles, purchases, receipts, Robux, analytics delivery, and gameplay remain excluded. Any material scope change requires fresh approval.
+**APPROVED by the owner on 2026-12-16:** exact B1–B5 + B10 scope in this document, initially including two isolated-test-place publications and exact dedicated test-key cleanup. The owner's later full-authority instruction of 2026-12-16 authorizes additional publications only to the isolated test place as needed for the corrected guarded build and final restoration. Production remains excluded. B6, B7, B9 live request flooding, production places/data, other player profiles, purchases, receipts, Robux, analytics delivery, and gameplay remain excluded. Any material scope change requires fresh approval.
+
+
+## 2026-12-16 — Run marker rotation and shutdown-read correction
+
+The first guarded publication carried `P0B-20261216-R1`, which was conservatively retired during the probe correction. No live owner join or DataStore operation occurred. The replacement marker is `P0B-20261216-R2`; publication without an owner join does not consume it, but the first owner join/test attempt does.
+
+Static review found a shutdown race in B5/B10 session-release verification: `GetAsync` yields, so shutdown could begin after the pre-read check. The probe now re-checks `ProfileStore.IsClosing` immediately after the read returns and fails closed before interpreting `ActiveSession`. Luau compile PASS; Studio guard PASS; no live DataStore operation has occurred.
+
+
+## Run-marker and publication clarification (2026-12-16)
+
+The run marker is consumed by the first owner join/test attempt, not by a publication that occurs without an owner join. This permits publishing a corrected guarded build before the single live execution. Any owner join/test attempt consumes the marker regardless of outcome; a retry requires a new marker and new guarded build. R1 was retired conservatively during the code correction; R2 is the current marker.
+
+
+## Corrected guarded build state (2026-12-16)
+
+The version-45 Publish event is recorded in Rustudio Output seq56. After the shutdown-read fix and R2 marker rotation, the corrected guarded build was saved as version 46 (Output seq95; 195 instances; `unsaved_changes=false`). Version 46 is not yet published. Publish only this corrected build to the isolated test place, then verify the live server's exact PlaceVersion, PlaceId, UniverseId, JobId and configuration before B2/B3. No live DataStore request has occurred.

@@ -100,7 +100,7 @@ Template for new decisions: see Templates folder (Decision Record).
 
 ## 2026-12-16 — Scoped Batch B live approval
 
-The owner explicitly approved **B1–B5 + B10 only** in the isolated Phase 0 test place. The approval includes two publications to that isolated test place only: the guarded temporary Batch B build and the restored build after cleanup. It permits one owner's test profile/key only: DataStore `P0_PlayerProfiles_BatchB_20261215`, exact key `P0B_Player_1692466097`, prefix `P0B_Player_`, owner UserId `1692466097`, PlaceId `122381743902063`, UniverseId `10787052135`.
+The owner explicitly approved **B1–B5 + B10 only** in the isolated Phase 0 test place. The original approval included two publications to that isolated test place only. The owner's later full-authority instruction authorizes any additional test-place-only publication required for the corrected guarded build and restoration. It permits one owner's test profile/key only: DataStore `P0_PlayerProfiles_BatchB_20261215`, exact key `P0B_Player_1692466097`, prefix `P0B_Player_`, owner UserId `1692466097`, PlaceId `122381743902063`, UniverseId `10787052135`.
 
 B6 observer/second account, B7 controlled shutdown, B9 deliberate live request flooding, production place/data, other profiles, purchases, receipts, Robux, analytics delivery and gameplay are excluded. Batches C and D remain separately gated. See [[03 Development/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]].
 

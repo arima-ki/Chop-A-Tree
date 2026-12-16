@@ -26,7 +26,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Batch A: **PASS WITH EVIDENCE LIMITATIONS**. T3b procedure PARTIAL; network type/numeric RTT UNVERIFIED; final A1/A5 live smoke owner-reported without screenshot, with Studio corroboration.
 - Batch B Studio preflight: **PASS** (fake-store 15/15; actual Player Studio Mock lifecycle; guarded Main Studio refusal; relevant scripts compile).
 - Batch B live: **NOT RUN / UNVERIFIED**. No live profile load, marker write, fresh-server rejoin, release check or key deletion.
-- Owner reports test-place version 45 was saved and published. This is not independently verified as the current Published version or as the version running on a live server.
+- Rustudio Output seq56 records a Publish event for version 45. The corrected R2 guarded build is saved as version 46 (Output seq95) but not yet published. Verify the current Published version and actual live server metadata before any profile operation.
 - Latest Rustudio inspection returned disconnected/backgrounded; mode, dirty state and any remaining Play session are UNVERIFIED.
 
 ## Approved Batch B boundary
@@ -35,7 +35,7 @@ Owner approval dated 2026-12-16 covers only B1–B5 + B10 in the isolated test p
 
 - Owner UserId: `1692466097`
 - Prefix: `P0B_Player_`
-- Run marker: `P0B-20261216-R1`, single-use
+- Run marker: `P0B-20261216-R2`, single-use (R1 conservatively retired during the probe correction; no live owner join or DataStore operation occurred)
 - Studio live-store flag remains false; Studio must use ProfileStore.Mock.
 
 B6 observer, B7 shutdown, B9 live request flooding, production place/data, other profiles, purchases, receipts, Robux, analytics delivery and gameplay are excluded. Batches C and D remain separately gated. See [[03 Development/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]].
