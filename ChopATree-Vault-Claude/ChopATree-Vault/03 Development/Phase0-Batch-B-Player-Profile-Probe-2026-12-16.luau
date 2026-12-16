@@ -292,7 +292,7 @@ local function runOwner(player: Player)
 			return
 		end
 		rejoinVerified = true
-		log(("B4 PASS: exact marker read back on a fresh JobId; firstJobId=%s rejoinJobId=%s. B5 reacquisition confirmed.")
+		log(("B4 PASS: exact marker read back on a fresh JobId; firstJobId=%s rejoinJobId=%s.")
 			:format(old.jobId, game.JobId))
 		return
 	end
