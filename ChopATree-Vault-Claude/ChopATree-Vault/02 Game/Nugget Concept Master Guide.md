@@ -54,7 +54,7 @@ The PDF stays in the vault as a historical snapshot. When this guide and the PDF
 | EXTRACT | The tree falls and the stump drops | S3, S4 |
 | SECURE | Carry the stump through the lobby gate | S4, S6 |
 | GROW | Seed machine, plant, income per second | S7, S8, S10 |
-| DISPLAY | Pedestals, encyclopedia, boards | S9, S16, S17 |
+| DISPLAY | Pedestals, Index, boards | S9, S16, S17 |
 | UPGRADE | Axes, training, totems, expansion | S11, S13, S14 |
 | DISCOVER MORE | Mutations, species, events, seasons | S15, S18 |
 
@@ -117,13 +117,13 @@ One contract per system. "Server" means the Roblox server is the authority and t
 
 **S5 Bats and Greedmark.** Server. Every player has a bat. A hit works only on a player carrying a stealable stump, only beyond the entrance strip, never in the lobby or while training. Cooldown 3 s. A hit flings the victim 10 m (about 35 studs) with a ragdoll of at least 1 s and drops the stump. The victim is immune for 3 s and a new thief for 2 s. Input: one bat button on mobile and one key on PC, same range and cone. A veteran can still take a newcomer's Tier 1 stump (risk R7); the newcomer shield stays REJECTED.
 
-**S6 Lobby delivery and inventory.** Entering the lobby zone anywhere moves the stump into inventory. Ordinary stumps and seeds are counts per species. Special stumps (Tier 4 and higher, event, or stolen at least once) are individual records (species, tier, stolen count, event origin). Delivery triggers the encyclopedia check and an analytics event. Delivery gives no coins. Saved.
+**S6 Lobby delivery and inventory.** Entering the lobby zone anywhere moves the stump into inventory. Ordinary stumps and seeds are counts per species. Special stumps (Tier 4 and higher, event, or stolen at least once) are individual records (species, tier, stolen count, event origin). Delivery triggers the Tree Index discovery check and an analytics event. Delivery gives no coins. Saved.
 
 **S7 Seed machine.** One per base. Converts one stump into one seed of the same species in 3 s; Convert All runs in the background. A seed keeps its provenance. A stump leaves inventory when its 3 s starts; an unfinished queue resumes after rejoin. Paid processing skips are REJECTED.
 
-**S8 Plots, planting, shovel.** Eight fixed plots. Others may enter and view only. Planting is free placement on clear ground in the player's own plot, checked by the server. Size is rolled once, when a fresh seed is planted, then locked. A mutation can be applied only to fresh seeds (a struck tile, or an origin the stump carried). A planted tree never rerolls. The shovel destroys a tree and returns nothing, after one confirm tap. The encyclopedia keeps lifetime bests, so destroying never removes a discovery. There is no storage. Plot size per D27.
+**S8 Plots, planting, shovel.** Eight fixed plots. Others may enter and view only. Planting is free placement on clear ground in the player's own plot, checked by the server. Size is rolled once, when a fresh seed is planted, then locked. A mutation can be applied only to fresh seeds (a struck tile, or an origin the stump carried). A planted tree never rerolls. The shovel destroys a tree and returns nothing, after one confirm tap. The Index retains lifetime discovery history and bests, so destroying a planted specimen never removes a discovery. There is no storage. Plot size per D27.
 
-**S9 Base showcase.** Pedestals show a trophy replica of one of the player's best encyclopedia specimens as a non-producing display, with their own cap separate from tree capacity. Visitors view species, mutation, size and owner. Pedestals unlock through encyclopedia milestones and are never sold. A replica needs no item, so destroying a tree never removes a trophy. Visitors see simplified models beyond a distance.
+**S9 Base showcase.** Pedestals show a trophy replica of one of the player's best Index-recorded specimens as a non-producing display, with their own cap separate from tree capacity. Visitors view species, mutation, size and owner. Pedestals unlock through Index collection milestones and are never sold. A replica needs no item, so destroying a tree never removes a trophy. Visitors see simplified models beyond a distance.
 
 **S10 Tree income.** Server. Each planted tree pays coins per second from the moment it is planted. A plot's income is the sum of its trees. Lazy accrual: balance equals the saved balance plus total rate times the time since the last update, refreshed on any plot change, purchase or leave. Offline: on rejoin the server credits total rate times the time away, capped at 8 h plus totem extension, shown as one toast. Every planted tree and pedestal carries a card: rarity label, name, income per second, and a truthful "1 in N" line worked out from the real tables. Odds are informational and never promise a drop.
 
@@ -414,7 +414,7 @@ One receipt handler, registered exactly once with the currently supported receip
 | Rerolling size or mutation | Only fresh seeds roll |
 | Struck-area abuse | One area per strike, fresh seeds only, expires, checked against own plot |
 | Event credit farming or AFK | Only validated hits in range count |
-| Spoofed encyclopedia or board entries | Only the server writes them |
+| Spoofed Index or board entries | Only the server writes them |
 | Bat reach, auto-hit, ignoring ragdoll | Server range check, zone and stealable-stump rule |
 | Planting in another plot | Plot ownership check |
 | Paid-random restriction bypass | Policy check on the server at purchase and at grant |
@@ -462,7 +462,7 @@ Thunderstorm / Stormbark: blue storm, lightning, electric veins. Bloodmoon / Cri
 Rarity label, then the name (mutation, size, species), then income per second, then the "1 in N" line. Notorious trees add a "Stolen xN" badge. At most 12 cards draw at once.
 
 ### 8.6 Asset checklists
-Animations: swing axe, swing bat, carry (idle and walk), hauling loop, ragdoll and fling, plant, colossal stages and collapse. UI: HUD (coins, +rate, carry, bat button, objective arrow, boost indicators, Leave), toast, specimen card, four shop windows, Robux catalog with odds panel, seed machine panel, pedestal tooltip, encyclopedia, boards, goals, offline earnings toast. Audio: chop hit, tree fall, stump pickup, bat swing, bat hit, fling, lobby entry, convert tick, plant, income tick, purchase, four weather stings, spectacle horn, colossal stage sounds, discovery chime. VFX: hit sparks, fall dust, Greedmark beacon, fling trail, weather effects, struck-area indicator, totem ring, colossal pillar and tremor, mutation transformations. Models: biome kits, trees, stumps, seeds, axes, bat, shovel, stations, seed machine, shops, fence and sign, totems, pedestals, the Tree of Life and the shared colossal kit.
+Animations: swing axe, swing bat, carry (idle and walk), hauling loop, ragdoll and fling, plant, colossal stages and collapse. UI: HUD (coins, +rate, carry, bat button, objective arrow, boost indicators, Leave), toast, specimen card, four shop windows, Robux catalog with odds panel, seed machine panel, pedestal tooltip, Tree Index, Pet Index, equipped-pet HUD, boards, goals, offline earnings toast. Audio: chop hit, tree fall, stump pickup, bat swing, bat hit, fling, lobby entry, convert tick, plant, income tick, purchase, four weather stings, spectacle horn, colossal stage sounds, discovery chime. VFX: hit sparks, fall dust, Greedmark beacon, fling trail, weather effects, struck-area indicator, totem ring, colossal pillar and tremor, mutation transformations. Models: biome kits, trees, stumps, seeds, axes, bat, shovel, stations, seed machine, shops, fence and sign, totems, pedestals, the Tree of Life and the shared colossal kit.
 
 ### 8.7 Deferred content
 Egg names kept for later: Wild, Enchanted, Ancient, Primal, Mystic, Eternal. Pets are not designed.
@@ -530,7 +530,7 @@ Targets for retention and revenue are set from playtest baselines, never guessed
 | 2 | Competitive stability | Bat rules, stump recovery and anti-grief hold in 8-player tests; saves survive | Not started |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, Speed, Coin and Luck products work; economy re-run | Not started |
 | 4 | Signature spectacle | Rare trees, the mutation showcase and one Colossal Tree Event work on the baseline phone | Not started |
-| 5 | Collection and social | Encyclopedia, showcase, rankings and challenges work | Not started |
+| 5 | Collection and social | Tree Index, Pet Index presentation, showcase, rankings and challenges work | Not started |
 | 6 | Expansion and live operations | More species, World Tree Siege, Golden Tree Rush, seasons | Not started |
 
 Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every phase passes a baseline-phone check before exit. All six biomes become functional greybox kits in Phase 3 because the axe line needs six tiers.
@@ -540,11 +540,11 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 - **Phase 2:** S4 and S5 edge cases, disconnect handling, entrance strip, rejoin saves, 8-player sessions. No duplication or loss across all cases; griefing reports reviewed.
 - **Phase 3:** Six axes, stations, Run Multiplier, plot expansion, totems, six biome kits, the Robux Shop and all three product types, tested with isolated test purchases; the economy model re-run on measured data.
 - **Phase 4:** S1 Director, signature trees, chop echo, Greedmark beacon, weather and the launch mutations including Notorious; the Colossal Tree Event last (Should), with the Celestial mutation and the Tree of Life.
-- **Phase 5:** Encyclopedia, showcase, rankings, server challenges, goals, offline toast, closed playtest, release checklist.
+- **Phase 5:** Index, showcase, rankings, server challenges, goals, offline toast, closed playtest, release checklist.
 
 **Cut order if behind:** 1 Colossal Tree Event, 2 chop echo, 3 server challenges, 4 tap-chop timing, 5 totem tiers 4 to 6, 6 daily and weekly goals. Cannot cut: the extraction loop, saving, receipts, mobile controls, the first-session flow, server authority over coins, stumps and speed.
 
-**Scope.** Must: extraction loop with Greedmark rules, 8 plots with free placement, six axes, hauling training and Run Multiplier, six functional biomes, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, encyclopedia, base showcase, basic rankings, all three Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, server challenges, the scripted rival. Could: tap-chop timing, species behaviors. Won't at launch: World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, eggs and pets, biomes 7 and up, any other Robux product, prestige, newcomer shield.
+**Scope.** Must: extraction loop with Greedmark rules, 8 plots with free placement, six axes, hauling training and Run Multiplier, six functional biomes, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, base showcase, basic rankings, all three Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, server challenges, the scripted rival. Could: tap-chop timing, species behaviors. Won't at launch: World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, eggs and pets, biomes 7 and up, any other Robux product, prestige, newcomer shield.
 
 **Definition of done (every feature).** Works on PC and phone, and with 2 or more clients (up to 8) for anything that replicates. Server authority kept; every remote validated and rate limited. Saved data round-trips on leave and rejoin. Feedback on two channels; no popup that appears by itself. Ten minutes on the Infinix Smart 9 with no FPS decay and flat memory. Analytics events added; no number outside Config. No duplicate system; names follow the registry.
 
