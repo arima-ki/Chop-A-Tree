@@ -11,6 +11,8 @@ local Data = require(script.Parent.Data)
 local PLACE_ID = 122381743902063
 local UNIVERSE_ID = 10787052135
 local OWNER_ID = 1692466097
+-- Set only after the designated second test account is verified; nil disables B6.
+local OBSERVER_USER_ID: number? = nil
 local OBSERVER_ID: number? = nil -- Set only after the second test account is verified by the owner.
 local RUN_ID = "P0B-20261216-R1"
 local FIELD = "phase0BatchB"
@@ -74,8 +76,12 @@ local function ownerPresentOnThisServer(): boolean
 	return false
 end
 
-local function inspectReadOnly()
+local function inspectReadOnly(player: Player)
 	if observerStarted then return end
+	if OBSERVER_USER_ID == nil or player.UserId ~= OBSERVER_USER_ID then
+		log("B6 BLOCKED: this non-owner is not the explicitly designated observer account.")
+		return
+	end
 	observerStarted = true
 	if not livePlace() or not safeConfig() or not safeObserverConfig() then
 		log("B6 BLOCKED: exact live place, namespace, or verified observer configuration is missing.")
@@ -213,7 +219,7 @@ function Probe.start()
 		if player.UserId == OWNER_ID then
 			task.spawn(runOwner, player)
 		elseif OBSERVER_ID ~= nil and player.UserId == OBSERVER_ID then
-			task.spawn(inspectReadOnly)
+			task.spawn(inspectReadOnly, player)
 		end
 	end
 	Players.PlayerAdded:Connect(handlePlayer)
