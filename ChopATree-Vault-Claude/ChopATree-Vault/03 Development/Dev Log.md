@@ -1,3 +1,18 @@
+## 2026-12-16 — Final Batch B Studio regression, cleanup, and saved state
+
+- Re-ran the complete H0–H14 fake-store harness after the final typed observer-guard validation. **15/15 PASS, 0 FAIL**; tool result returned `storeRestored=true` and `liveStoreInStudio=false`. Rustudio Output sequence 375 recorded `SUMMARY 15/15 PASS, 0 FAIL`.
+- Actual Player Studio Mock checks: (1) owner already present when `Data.init()` ran, profile loaded via current-player enumeration, exact marker save confirmed through `OnAfterSave`, and `PlayerRemoving` cleared profile/Trove; (2) Data initialized with `playersAlreadyPresent=0`, then owner joined through the actual `PlayerAdded` event; output recorded profile load/save PASS and PlayerRemoving cleanup PASS.
+- Synthetic observer guard recheck with fake identities: positive integer ID 42 was admitted with no Kick/profile/Trove/store call; unlisted ID 43 was kicked once with no profile/Trove/store call. Output sequences 210–211 record PASS. Temporary `ObserverUserId=42` and test Script were removed. Final Config has no `ObserverUserId`.
+- Final active Data source (255 lines) compiled: PASS, 24 functions, 908 instructions at optimization level 1 (946 at O0). Observer branch requires a positive integer distinct from owner.
+- Archived live probe draft compiles: PASS, 15 functions, 598 instructions at optimization level 1 (878 at O0). Corrected `OBSERVER_ID` reference, bounded waits, refuses marker overwrite, and requires different JobId for B4/B6 PASS. Not added to Studio/Main and not executed.
+- Archived owner-only Batch B Main draft compiles: PASS, 1 function, 118 instructions at optimization level 1 (126 at O0). Refuses Studio/wrong place/wrong universe/wrong namespace and refuses any configured ObserverUserId. Archive only; no Studio Main changes.
+- Temporary harness and observer test Scripts/ModuleScripts were deleted. Final Rustudio Explorer readback confirmed `Server.Tests` is empty. Main remains the original 11-line Tier A + Tier B boot; Data and ReceiptService were not added to it.
+- Final Studio Save completed after cleanup: Output sequences 386 and 388 confirm Save to Roblox. Final session readback: Edit mode, version field `42`, `unsaved_changes=false`, 194 instances. Config has dedicated non-production test namespace, owner ID 1692466097, and no observer ID.
+- Updated exact Data and Config working-source snapshots in this branch. Consolidated final mock evidence and Batch B plan. Current published version remains UNVERIFIED; Save is not Publish.
+- **No live Batch B DataStore request, real player profile-key operation, fresh live server rejoin, B6 read-only live observation, live shutdown/throttling test, publish, production change, purchase, or Robux spend occurred.** D17 per-batch approval is still required before any live action.
+
+---
+
 - Final post-regression save: after rerunning H0–H14 against the 255-line typed-observer-guard Data module (15/15 PASS, 0 FAIL), the temporary harness was removed, Config was confirmed free of synthetic ObserverUserId, Main remained unchanged, and Server.Tests was empty. Rustudio Save completed; final session is version 42, Edit mode, unsaved_changes=false.
 
 - Final safe save: invoked Rustudio Save after restoring Config to its original 93-line state with no ObserverUserId, removing temporary test scripts, and verifying Main unchanged. Rustudio reports version 40, Edit mode, `unsaved_changes=false`, 193 instances, and Server.Tests empty. This is a successful save to Roblox, not a verified publish.
