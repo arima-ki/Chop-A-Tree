@@ -13,8 +13,8 @@ status: LIVE PASS — narrow synthetic test only
 
 ## Evidence
 
-- Detailed live evidence: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/02 Tier B - Synthetic Cross-Server Handoff/02 Evidence and Results/Phase0-Tier-B-Live-Evidence-2026-12-15]]
-- Phase 0 overview: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview]]
+- Detailed live evidence: [[03 Development/01 Phase 0 - Foundation/02 Tier B - Synthetic Cross-Server Handoff/02 Evidence and Results/Phase0-Tier-B-Live-Evidence-2026-12-15]]
+- Phase 0 overview: [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview]]
 
 ## Strict limitation
 
