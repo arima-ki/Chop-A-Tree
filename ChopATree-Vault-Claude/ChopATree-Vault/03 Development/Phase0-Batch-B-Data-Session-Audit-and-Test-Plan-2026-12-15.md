@@ -13,8 +13,8 @@ status: SOURCE PREPARATION PARTIAL — LIVE EXECUTION NOT AUTHORIZED
 
 Date: 2026-12-15 (Asia/Manila)  
 Target: `ChopATree_Phase0_Test` — place `122381743902063`, universe `10787052135`  
-Current published baseline: PlaceVersion `33`  
-Current live editor state: Edit mode; `unsaved_changes=true` remains unexplained. Do not discard or publish that state until reconciled.
+Last recorded rollback baseline: PlaceVersion `33` (historical from 2026-12-15; the current published version is not independently verified as of 2026-12-16).  
+Current Rustudio editor readback: version `37`, Edit mode, `unsaved_changes=true` after Auto-Recovery. No save, publish, discard, or reload was performed. Do not assume editor version 37 is the published version.
 
 ## 1. Objective
 
@@ -33,9 +33,9 @@ This plan does not include receipts, purchases, Robux, analytics delivery, gamep
 
 | Area | Observed source state | Assessment |
 |---|---|---|
-| `Server.Data` | Uses `Config.Data.StoreName`; loads `KeyPrefix .. player.UserId`; starts sessions, adds UserId, reconciles, migrates, registers `OnSessionEnd`, exposes `get`, `waitFor`, `saveConfirmed`, and releases on `PlayerRemoving`. | Implemented; full live player integration not yet proven. |
-| `Config.Data` | `StoreName = "PlayerData"`; `KeyPrefix = "Player_"`; `UseLiveStoreInStudio = false`. | Store identifiers are not suitable for a deliberate live test. Keep Studio mock protection false. |
-| `Server.Main` | Starts Net, Analytics, Tier A and Tier B probes. It does not start Data or ReceiptService. | Current published baseline deliberately excludes player Data. |
+| `Server.Data` | Uses `Config.Data.StoreName`; loads `KeyPrefix .. player.UserId`; starts sessions, adds UserId, reconciles, migrates, registers `OnSessionEnd`, exposes `get`, `waitFor`, `saveConfirmed`, and releases on `PlayerRemoving`. Recovered Edit source now also has the temporary BatchBTest place/namespace/owner guard before Trove creation and `StartSessionAsync`. | Implemented; fake-store H0–H14 15/15 PASS; actual Player Studio Mock `Data.init`/save/PlayerRemoving PASS; live profile integration remains unverified. |
+| `Config.Data` | Current recovered Edit source uses `StoreName = "P0_PlayerProfiles_BatchB_20261215"`, `KeyPrefix = "P0B_Player_"`, `BatchBTest` target place/universe and owner UserId `1692466097`; `UseLiveStoreInStudio = false`. | Dedicated namespace is prepared in the unsaved test-place editor only; it was not published. Keep Studio mock protection false. |
+| `Server.Main` | Current recovered Edit source starts Net, Analytics, Tier A and Tier B probes. It does not start Data or ReceiptService. | Main is unchanged; manual Studio Play integration called `Data.init` only in the test session. Do not infer the published Main from this unsaved editor state. |
 | `Server.Analytics` | Requires Data; `funnel()` reads `Data.get(player)`. | If started alongside Data, Data must appear earlier in Loader order. No analytics delivery is part of Batch B. |
 | `ProfileStore` | Live server sets DataStore access; Studio checks access and Data module selects `.Mock` while `UseLiveStoreInStudio=false`. Autosave period is 300 s. | Studio mock and live DataStore paths are distinct. |
 | Shutdown | ProfileStore registers `game:BindToClose`; in Access state it marks `IsClosing`, calls `SaveProfileAsync(profile, true, nil, "Shutdown")` for active profiles, and waits for active load/save jobs. | Source inspection PASS; live shutdown behavior still requires a controlled server restart test. |
@@ -92,7 +92,7 @@ No changes are planned to the ProfileStore library, receipt handling, production
 
 ## 6. Test sequence and stop conditions
 
-1. Reconcile the unexplained Rustudio dirty flag without discarding unverified edits. Preserve PlaceVersion 33 as the rollback baseline.
+1. Reconcile Rustudio's dirty state without discarding recovered edits. PlaceVersion 33 is only a historical rollback record; re-verify the current published version before any restore or publish. The current editor readback is version 37 with `unsaved_changes=true`.
 2. Apply the temporary Config/Main/Data owner-allowlist/probe changes in the test place only; re-read every changed source and verify the exact namespace and guard. The Data guard must reject non-owner UserIds before any profile-loading side effect.
 3. Run Studio Play first. Confirm `UseLiveStoreInStudio=false` selects ProfileStore.Mock and no real player DataStore key is touched.
 4. Publish only the isolated test build after the Batch B live-test authorization gate is satisfied.
@@ -108,7 +108,7 @@ Stop immediately if the place/universe guard fails, the active Config shows `Pla
 
 ## 7. Rollback and cleanup
 
-- Rollback baseline: published test PlaceVersion 33; original Main is the 11-line Tier A + Tier B acceptance boot; original Config values are `PlayerData` / `Player_` and `UseLiveStoreInStudio=false`.
+- Historical rollback record: test PlaceVersion 33 (2026-12-15), not confirmed as the current published version on 2026-12-16. Before any rollback or publish, verify the actual current published version. Original Main is the 11-line Tier A + Tier B acceptance boot. Original pre-Batch-B Config values were `PlayerData` / `Player_`; the current recovered Edit Config uses the dedicated Batch B namespace and is archived in the working-source snapshot. `UseLiveStoreInStudio=false` remains unchanged.
 - The rollback is source restoration in the isolated test place only. Do not open or publish the production place.
 - The Batch B profile key is temporary test data. Retain it only long enough to complete first-save, rejoin, and any required shutdown readback. Then remove only `P0B_Player_<UserId>` from `P0_PlayerProfiles_BatchB_20261215` after confirming its session is inactive.
 - Do not use broad store clearing, prefix scans with deletion, or `RemoveAsync` on any key outside this one exact test key.
