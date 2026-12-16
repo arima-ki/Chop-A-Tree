@@ -245,6 +245,9 @@ Data._test = {
 	getStore = function(): any
 		return store
 	end,
+	getProfile = function(player: Player): any?
+		return profiles[player]
+	end,
 	load = loadProfile,
 	release = release,
 	storeIsMock = function(): boolean
