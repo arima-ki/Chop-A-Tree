@@ -82,8 +82,8 @@ This test is a real DataStore operation and will create persistent test data. It
 - H0–H14 fake-store suite: 15/15 PASS, including regression after the observer guard change.
 - Synthetic observer bypass: PASS; no real observer account configured.
 - Actual Player Studio Mock lifecycle: PASS for load, confirmed save callback, and PlayerRemoving cleanup.
-- Guarded Main draft: compile PASS; 1 function, 121 instructions.
-- Player-profile probe draft: compile PASS; 15 functions, 879 instructions.
+- Guarded Main draft: compile PASS; 1 function, 126 instructions.
+- Player-profile probe draft: compile PASS; 15 functions, 878 instructions.
 - Current Studio Main remains unchanged; Data is not started by normal boot.
 - Current published place version is not independently verified.
 - No Batch B live DataStore key has been created, read, or written.
