@@ -52,6 +52,7 @@ local Config = {
 			OwnerUserId = 1692466097,
 			StoreName = "P0_PlayerProfiles_BatchB_20261215",
 			KeyPrefix = "P0B_Player_",
+			KeepAliveUserId = nil, -- Set only after the exact second-account UserId is verified; this is not the B6 ObserverUserId.
 		},
 		-- Hub Data & Remotes section 2: starting values of a new profile.
 		Start = {
