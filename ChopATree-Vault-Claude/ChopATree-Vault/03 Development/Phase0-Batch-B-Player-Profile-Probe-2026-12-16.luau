@@ -163,6 +163,7 @@ local function waitForSessionRelease(expectedJobId: string, timeoutSeconds: numb
 		local ok, record = pcall(function()
 			return getRawDataStore():GetAsync(KEY_PREFIX .. tostring(OWNER_ID), getOptions)
 		end)
+		getOptions:Destroy()
 		if not ok then
 			return false, "read-only raw DataStore GetAsync errored: " .. tostring(record)
 		end
@@ -226,6 +227,7 @@ local function cleanupAfterRejoin(player: Player)
 	local verifyOk, remaining = pcall(function()
 		return getRawDataStore():GetAsync(key, verifyOptions)
 	end)
+	verifyOptions:Destroy()
 	if verifyOk and remaining == nil then
 		log("B10 PASS: exact owner test key removal confirmed by raw GetAsync readback; no other key was addressed.")
 	else
