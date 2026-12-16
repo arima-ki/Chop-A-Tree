@@ -116,3 +116,8 @@ The run marker is consumed by the first owner join/test attempt, not by a public
 ## Corrected guarded build state (2026-12-16)
 
 The version-45 Publish event is recorded in Rustudio Output seq56. After the shutdown-read fix and R2 marker rotation, the corrected guarded build was saved as version 46 (Output seq95; 195 instances; `unsaved_changes=false`). Version 46 is not yet published. Publish only this corrected build to the isolated test place, then verify the live server's exact PlaceVersion, PlaceId, UniverseId, JobId and configuration before B2/B3. No live DataStore request has occurred.
+
+
+## Minimum published-version guard (2026-12-16)
+
+Both guarded Main and the server-only Batch B probe now require `game.PlaceVersion >= 46`, in addition to the exact PlaceId, UniverseId, Studio and namespace checks. This prevents the last observed version-45 publication (which carried retired R1 code) from entering the owner-profile test flow. The corrected guarded build is saved as version 47 but is not yet published. No live DataStore operation has occurred.
