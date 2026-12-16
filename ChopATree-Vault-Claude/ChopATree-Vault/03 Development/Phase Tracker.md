@@ -118,3 +118,8 @@ A separate Studio Play check then used the actual signed-in owner Player: `Data.
 The owner UserId `1692466097` was corroborated from the active Rustudio Roblox session. The isolated test-place Config is now set to `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_`. `Data.loadProfile` checks the target place/universe and expected namespace, then rejects non-owner users before profile loading side effects. `Main` remains unchanged and does not start Data. See [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]] and [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]].
 
 **Limitation:** the Rustudio editor remained `unsaved_changes=true` after Auto-Recovery. This was a Studio Run of the active recovered Edit DataModel, not a clean reloaded or published baseline. No publish, save, or discard occurred. No Batch B live DataStore key or player profile was accessed. Live Batch B remains gated by D17 owner approval.
+
+
+## 2026-12-16 — Batch B probe shutdown-race correction
+
+Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yielding raw `GetAsync` but not after it returned. Shutdown could begin while the read was in flight. The probe now re-checks `IsClosing` immediately after the read and fails closed before interpreting an inactive session. Updated Studio Luau compile: **PASS**, 25 functions, 1,233 optimized instructions / 1,424 O0. Studio Run guard: **PASS**, Main refused to start in Studio. No live DataStore operation occurred.
