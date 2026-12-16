@@ -11,6 +11,7 @@ local Data = require(script.Parent.Data)
 
 local PLACE_ID = 122381743902063
 local UNIVERSE_ID = 10787052135
+local MINIMUM_PLACE_VERSION = 46
 local OWNER_ID = 1692466097
 local OBSERVER_ID: number? = nil -- Set only after the second test account is verified by the owner.
 -- One-time nonce for this single authorized live test. A publish with no owner
@@ -35,7 +36,7 @@ local function log(message: string)
 end
 
 local function livePlace(): boolean
-	return not RunService:IsStudio() and game.PlaceId == PLACE_ID and game.GameId == UNIVERSE_ID
+	return not RunService:IsStudio() and game.PlaceId == PLACE_ID and game.GameId == UNIVERSE_ID and game.PlaceVersion >= MINIMUM_PLACE_VERSION
 end
 
 local function safeConfig(): boolean
