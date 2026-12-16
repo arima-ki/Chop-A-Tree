@@ -16,6 +16,24 @@ local store: any = nil
 local usingMock = false
 local changed = Instance.new("BindableEvent")
 
+-- The designated keepalive (when explicitly configured) keeps only the isolated
+-- test server alive. It never receives a profile, Trove, or ProfileStore call.
+local function keepAliveStatus(batchBTest: any, userId: number): (boolean, boolean)
+	local keepAliveUserId = batchBTest.KeepAliveUserId
+	if keepAliveUserId == nil then
+		return false, true
+	end
+	local observerUserId = batchBTest.ObserverUserId
+	if type(keepAliveUserId) ~= "number"
+		or keepAliveUserId <= 0
+		or keepAliveUserId % 1 ~= 0
+		or keepAliveUserId == batchBTest.OwnerUserId
+		or keepAliveUserId == observerUserId then
+		return false, false
+	end
+	return userId == keepAliveUserId, true
+end
+
 function Data.newTemplate(): { [string]: any }
 	local start = Config.Data.Start
 	return {
@@ -87,6 +105,19 @@ local function loadProfile(player: Player)
 			if player.Parent == Players then
 				player:Kick("This Phase 0 test server is misconfigured.")
 			end
+			return
+		end
+		local isKeepAlive, keepAliveConfigValid = keepAliveStatus(batchBTest, player.UserId)
+		if not keepAliveConfigValid then
+			warn("[Data] Batch B keepalive UserId is invalid or overlaps the owner/observer.")
+			if player.Parent == Players then
+				player:Kick("This Phase 0 test server is misconfigured.")
+			end
+			return
+		end
+		if isKeepAlive then
+			-- Explicit no-profile admission for server lifetime only. This returns
+			-- before Trove creation and before any ProfileStore method is called.
 			return
 		end
 		local observerUserId = batchBTest.ObserverUserId
@@ -239,6 +270,7 @@ end
 
 -- Test seams (not for game code): drive the real lifecycle with fake players and a fake store.
 Data._test = {
+	keepAliveStatus = keepAliveStatus,
 	setStore = function(newStore: any)
 		store = newStore
 	end,
