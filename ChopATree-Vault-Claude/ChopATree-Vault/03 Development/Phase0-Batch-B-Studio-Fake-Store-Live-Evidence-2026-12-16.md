@@ -83,8 +83,23 @@ The ProfileStore package printed its general “Roblox API services available”
 - Main's boot Output confirmed: `Player Data and ReceiptService were not started.`
 - No Batch B live DataStore key was created, read, or written. No publish, production change, purchase, or Robux transaction occurred.
 
+## Follow-up: actual Player lifecycle in Studio Play (2026-12-16)
+
+A separate server-side Studio Play check exercised the actual signed-in owner Player through the normal `Data.init()` lifecycle, without adding Data to Main:
+
+- The server asserted Studio mode, the exact place/universe, and `UseLiveStoreInStudio=false`, then called `Data.init()` manually.
+- `Data._test.storeIsMock()` returned true; the active Data store was ProfileStore.Mock, not the live DataStore.
+- Output sequence 35: `[P0-B-STUDIO-PLAYER] PASS real Player loaded through Data.init + ProfileStore.Mock.`
+- Output sequence 36: `[P0-B-STUDIO-PLAYER] PASS save marker confirmed through Data.saveConfirmed / OnAfterSave.`
+- Output sequence 37 armed the `PlayerRemoving` cleanup observer.
+- Output sequence 38: `[P0-B-STUDIO-PLAYER] PASS PlayerRemoving released profile and cleaned Trove.`
+- After Play stopped, both `Data.get(player)` and `Data.trove(player)` were nil. The edit DataModel returned to Edit mode.
+- Main remained unchanged; Data and ReceiptService were not added to the normal boot list.
+
+**Result: STUDIO MOCK PASS** for actual Player join/load, save-confirmation wiring, and PlayerRemoving cleanup. This is distinct from the 15-case fake-player harness. It still does not establish persistence between separate live servers.
+
 ## What this does not prove
 
-This is a **STUDIO fake-store** result, not LIVE persistence evidence. It does not prove Roblox DataStore availability, native ProfileStore serialization, real player join/rejoin, persistence across a fresh live server, cross-server lock behavior for the actual Data player profile, live throttling, PlayerRemoving scheduling, or server-shutdown release. Those checks remain open under D17 and the Batch B plan.
+The 15-case suite is a **STUDIO fake-store** result. The follow-up actual-Player check is also **STUDIO MOCK** evidence. Together they do not prove persistence across separate live servers, native live DataStore write/read behavior, cross-server locking for the actual player profile, live throttling, or server-shutdown release. Those checks remain open under D17 and the Batch B plan.
 
 The temporary test runner is a preparation artifact, not part of Main or the shipped game. Live Batch B execution and any publish still require the explicit per-batch owner approval specified by D17.
