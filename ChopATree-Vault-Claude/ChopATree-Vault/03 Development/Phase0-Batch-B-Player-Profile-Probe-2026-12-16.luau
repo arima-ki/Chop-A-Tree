@@ -158,6 +158,9 @@ end
 local function waitForSessionRelease(expectedJobId: string, timeoutSeconds: number): (boolean, string)
 	local deadline = os.clock() + timeoutSeconds
 	repeat
+		if ProfileStore.IsClosing then
+			return false, "ProfileStore entered shutdown; release cannot be attributed to PlayerRemoving"
+		end
 		local getOptions = Instance.new("DataStoreGetOptions")
 		getOptions.UseCache = false
 		local ok, record = pcall(function()
