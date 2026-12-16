@@ -98,7 +98,7 @@ This test is a real DataStore operation and will create persistent test data. It
 
 ## Approval record
 
-**APPROVED by the owner on 2026-12-16:** exact B1–B5 + B10 scope in this document, including two isolated-test-place publications and exact dedicated test-key cleanup. B6, B7, B9 live request flooding, production places/data, other player profiles, purchases, receipts, Robux, analytics delivery, and gameplay remain excluded. Any material scope change requires fresh approval.
+**APPROVED by the owner on 2026-12-16:** exact B1–B5 + B10 scope in this document, initially including two isolated-test-place publications and exact dedicated test-key cleanup. The owner's later full-authority instruction of 2026-12-16 authorizes additional publications only to the isolated test place as needed for the corrected guarded build and final restoration. Production remains excluded. B6, B7, B9 live request flooding, production places/data, other player profiles, purchases, receipts, Robux, analytics delivery, and gameplay remain excluded. Any material scope change requires fresh approval.
 
 
 ## 2026-12-16 — Run marker rotation and shutdown-read correction
@@ -106,3 +106,8 @@ This test is a real DataStore operation and will create persistent test data. It
 The first guarded publication used `P0B-20261216-R1`. Because the probe's single-use rule burns a marker on deployment, R1 is retired even though no live owner join or DataStore operation occurred. The replacement marker is `P0B-20261216-R2`; it must not be reused after its deployment/join attempt.
 
 Static review found a shutdown race in B5/B10 session-release verification: `GetAsync` yields, so shutdown could begin after the pre-read check. The probe now re-checks `ProfileStore.IsClosing` immediately after the read returns and fails closed before interpreting `ActiveSession`. Luau compile PASS; Studio guard PASS; no live DataStore operation has occurred.
+
+
+## Run-marker and publication clarification (2026-12-16)
+
+The run marker is consumed by the first owner join/test attempt, not by a publication that occurs without an owner join. This permits publishing a corrected guarded build before the single live execution. Any owner join/test attempt consumes the marker regardless of outcome; a retry requires a new marker and new guarded build. R1 was retired conservatively during the code correction; R2 is the current marker.
