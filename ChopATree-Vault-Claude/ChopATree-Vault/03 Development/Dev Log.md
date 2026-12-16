@@ -1,3 +1,71 @@
+## 2026-12-16 — Final Batch B Studio regression, cleanup, and saved state
+
+- Re-ran the complete H0–H14 fake-store harness after the final typed observer-guard validation. **15/15 PASS, 0 FAIL**; tool result returned `storeRestored=true` and `liveStoreInStudio=false`. Rustudio Output sequence 375 recorded `SUMMARY 15/15 PASS, 0 FAIL`.
+- Actual Player Studio Mock checks: (1) owner already present when `Data.init()` ran, profile loaded via current-player enumeration, exact marker save confirmed through `OnAfterSave`, and `PlayerRemoving` cleared profile/Trove; (2) Data initialized with `playersAlreadyPresent=0`, then owner joined through the actual `PlayerAdded` event; output recorded profile load/save PASS and PlayerRemoving cleanup PASS.
+- Synthetic observer guard recheck with fake identities: positive integer ID 42 was admitted with no Kick/profile/Trove/store call; unlisted ID 43 was kicked once with no profile/Trove/store call. Output sequences 210–211 record PASS. Temporary `ObserverUserId=42` and test Script were removed. Final Config has no `ObserverUserId`.
+- Final active Data source (255 lines) compiled: PASS, 24 functions, 908 instructions at optimization level 1 (946 at O0). Observer branch requires a positive integer distinct from owner.
+- Archived live probe draft compiles: PASS, 15 functions, 598 instructions at optimization level 1 (878 at O0). Corrected `OBSERVER_ID` reference, bounded waits, refuses marker overwrite, and requires different JobId for B4/B6 PASS. Not added to Studio/Main and not executed.
+- Archived owner-only Batch B Main draft compiles: PASS, 1 function, 118 instructions at optimization level 1 (126 at O0). Refuses Studio/wrong place/wrong universe/wrong namespace and refuses any configured ObserverUserId. Archive only; no Studio Main changes.
+- Temporary harness and observer test Scripts/ModuleScripts were deleted. Final Rustudio Explorer readback confirmed `Server.Tests` is empty. Main remains the original 11-line Tier A + Tier B boot; Data and ReceiptService were not added to it.
+- Final Studio Save completed after cleanup: Output sequences 386 and 388 confirm Save to Roblox. Final session readback: Edit mode, version field `42`, `unsaved_changes=false`, 194 instances. Config has dedicated non-production test namespace, owner ID 1692466097, and no observer ID.
+- Updated exact Data and Config working-source snapshots in this branch. Consolidated final mock evidence and Batch B plan. Current published version remains UNVERIFIED; Save is not Publish.
+- **No live Batch B DataStore request, real player profile-key operation, fresh live server rejoin, B6 read-only live observation, live shutdown/throttling test, publish, production change, purchase, or Robux spend occurred.** D17 per-batch approval is still required before any live action.
+
+---
+
+- Final post-regression save: after rerunning H0–H14 against the 255-line typed-observer-guard Data module (15/15 PASS, 0 FAIL), the temporary harness was removed, Config was confirmed free of synthetic ObserverUserId, Main remained unchanged, and Server.Tests was empty. Rustudio Save completed; final session is version 42, Edit mode, unsaved_changes=false.
+
+- Final safe save: invoked Rustudio Save after restoring Config to its original 93-line state with no ObserverUserId, removing temporary test scripts, and verifying Main unchanged. Rustudio reports version 40, Edit mode, `unsaved_changes=false`, 193 instances, and Server.Tests empty. This is a successful save to Roblox, not a verified publish.
+
+- Prepared and compiled a guarded Batch B Main draft (1 function, 126 instructions). It refuses to start in Studio or outside the exact place/universe and dedicated namespace; on a valid live test server it starts only Data then the server-only Batch B probe. It remains archived in GitHub only; Studio Main is unchanged and the draft has not been executed.
+
+## 2026-12-16 — Batch B observer bypass verification
+
+- After adding the optional no-profile observer bypass to Data.loadProfile, reran the archived H0–H14 fake-store harness in Studio Play against the updated Data module: **15/15 PASS, 0 FAIL**, storeRestored=true, liveStoreInStudio=false.
+- Ran a targeted synthetic observer test with temporary Config.ObserverUserId=42. Data._test.load returned without a profile-store request, Trove, profile, or Kick: **PASS**. Restored Config to its original 93-line source; synthetic ID removed. This is a synthetic test identity, not the designated second Roblox account.
+- Data module compile: PASS (24 functions, 946 instructions). Probe compile: PASS (15 functions, 878 instructions); probe remains archive-only and not executed.
+- Stopped Play, removed the temporary harness ModuleScript, and verified Server.Tests is empty; Edit DataModel is 193 instances. Main unchanged.
+- B6 remains disabled until the real observer UserId is verified and configured. No live DataStore request, profile-key operation, or publish occurred.
+
+---
+
+## 2026-12-16 — Observer safeguard and Studio state re-audit
+
+- Added an optional BatchBTest.ObserverUserId no-profile bypass at the start of Data.loadProfile. It only admits an observer ID distinct from the owner and returns before Trove creation and before any profile-store call. The observer ID is still unset; all other non-owner players remain rejected.
+- Cleaned the archived Batch B probe to use one OBSERVER_ID variable. It remains nil, so B6 is fail-closed. Probe compilation: PASS, 15 functions / 878 instructions. It remains archived only, not inserted into Studio/Main and not executed.
+- Re-read Studio Data, Config, Main, Tests tree. Data includes the optional observer branch; Config still has no observer ID configured; Main is unchanged and does not start Data; Server.Tests is empty.
+- Archived the exact current Data source snapshot. The new observer branch is compile-verified but not behavior-tested with a designated observer because no second-account Roblox UserId is verified.
+- Rustudio Output seq 42 reports a successful save to Roblox; session version is 38. The editor still reports unsaved_changes=true; published version and the remaining dirty-state cause are UNVERIFIED. Do not infer publish from Save.
+- No Batch B live DataStore request, profile-key operation, publish, or production change occurred. D17's specific live-batch approval remains mandatory.
+
+---
+
+## 2026-12-16 — Preliminary Batch B probe draft and Studio Player check (superseded/retained)
+
+- Initial server-only Batch B player-profile probe draft covered owner profile load, marker save, repeat-join readback, and a read-only second-server `ProfileStore:GetAsync` observation. Its 12-function / 640-instruction revision refused to overwrite a different existing marker; it has since been superseded by the corrected 15-function / 749-instruction draft recorded below. Neither draft was added to Studio/Main or executed.
+- Source audit reconfirmed ProfileStore's `GetAsync` path calls native `DataStore:GetAsync` when live access is available; it does not invoke `StartSessionAsync`, `EndSession`, `Save`, or `UpdateAsync` for that read-only observation. This is code-path evidence only, not a live API test.
+
+- Follow-up Studio Play check: actual owner Player loaded through a manual `Data.init()` call using ProfileStore.Mock (`Data._test.storeIsMock() == true`). A marker save was confirmed through `Data.saveConfirmed` / `OnAfterSave`; after arming a PlayerRemoving observer and stopping Play, both `Data.get(player)` and `Data.trove(player)` were nil. Rustudio Output sequences 35–38 show the PASS messages. This proves the real Player lifecycle wiring in Studio mock mode only, not live persistence. Main remained unchanged and Data was not added to its boot list.
+
+## 2026-12-16 — Batch B owner gate and Studio fake-store execution (ChatGPT / Rustudio)
+
+- Owner Roblox UserId `1692466097` was corroborated from Rustudio's signed-in account Output (`arima (@Roarlings123)` and avatar user ID). This resolves the previous audit's unverified-ID blocker.
+- Implemented a temporary Batch B guard at the beginning of `Server.Data.loadProfile`: exact place/universe check, exact dedicated store/prefix check, Studio live-store prohibition, then owner UserId check. All checks occur before Trove creation and before `StartSessionAsync`.
+- Updated isolated test-place Config to store `P0_PlayerProfiles_BatchB_20261215`, prefix `P0B_Player_`, owner `1692466097`, place `122381743902063`, universe `10787052135`; `UseLiveStoreInStudio=false` remains unchanged.
+- Main was not modified. It still starts Net, Analytics, Tier A and Tier B only; Data and ReceiptService were not started.
+- Implemented temporary server-only `Server.Tests.BatchBFakeStoreHarness`, kept outside Main, and manually ran it twice in Studio Run. The final run returned **15/15 PASS, 0 FAIL**, `storeRestored=true`, and `liveStoreInStudio=false`.
+- H0 proved that a non-owner is rejected before any fake `StartSessionAsync` call and before Trove creation. H1–H14 passed: successful load, nil and thrown load, future and missing migrations, leave during load, session loss, explicit release, save confirmation success, predicate mismatch/throw, save throw, session end during save, and bounded timeout.
+- Follow-up real-Player Studio Play integration: a server-side command called `Data.init()` for the signed-in owner Player after asserting exact place/universe, Studio mode, and `UseLiveStoreInStudio=false`. `Data._test.storeIsMock()` returned true; profile loaded through actual Players/current-player wiring; marker `P0B-STUDIO-MOCK-20261216-R1` was confirmed by `Data.saveConfirmed` / `OnAfterSave. After Play was stopped, Output confirmed `PlayerRemoving` cleared both `Data.get(player)` and `Data.trove(player)`. **STUDIO MOCK PASS**; no live DataStore access. Main remained unchanged.
+- Re-audited the archived server-only Batch B probe draft. Corrected its B4 logic so a marker on the same JobId is PARTIAL, not a fresh-server PASS; existing conflicting/malformed markers are not overwritten; owner profile wait is bounded; B6 now requires a read-only `GetAsync` result with active `Session.PlaceId` matching the test place and a non-empty `Session.JobId` different from the observer JobId. Removed UserId from log output. Rustudio's Luau compiler returned `ok=true` (15 functions, 749 instructions); the draft remains in the GitHub archive only, not in Studio/Main and not executed.
+- B6 requires a verified temporary ObserverUserId path. Data.loadProfile now includes a no-profile observer bypass before Trove creation and all profile-store calls; this passed a targeted Studio Play test using synthetic UserId 42 (zero store calls, no profile, no Trove, no Kick). The real observer ID remains unset, so B6 stays disabled/UNVERIFIED until that account is verified and configured in Config/probe. Updated the Batch B plan accordingly.
+- Rustudio final readback after Studio Play: Edit mode, session version 38, 193 instances, `Server.Tests` empty, Main unchanged, Config still uses the dedicated namespace and `UseLiveStoreInStudio=false`; `unsaved_changes=true` remains unresolved. Output seq 42 records a successful Save to Roblox, but publish status is unverified. No publish, discard, or reload.
+- Archived exact runner source at [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]], current test-place Data/Config working sources at [[Phase0-Batch-B-Test-Place-Data-Working-Source-2026-12-16]] and [[Phase0-Batch-B-Test-Place-Config-Working-Source-2026-12-16]], and evidence at [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]. Updated the harness spec and Batch B plan. Documentation branch: `phase0-batch-b-studio-fake-results-2026-12-16`.
+- **Important limitation:** Rustudio editor remains `unsaved_changes=true` after Auto-Recovery. Tests ran against the active recovered Edit DataModel, not a cleanly reloaded or independently verified published baseline. Output seq 42 records a successful Save to Roblox; no publish, discard, or reload occurred. No live DataStore access occurred. No Batch B persistent key was created/read/written.
+- The mock tests do not prove real player-profile persistence, live cross-server locking, fresh-server rejoin, live throttling, or shutdown release. Batch B remains incomplete; D17's per-batch explicit approval is still required before any live DataStore execution or publish.
+- Temporary harness module source was archived and the ModuleScript deleted from the live Studio tree; `Server.Tests` is empty again. Keep the owner gate and dedicated namespace as unactivated test-place preparation; do not add Data to Main before the remaining probe review and D17 approval.
+
+---
+
 ## 2026-12-15 — Phase 0 Batch A preparation (ChatGPT / read-only inspection)
 
 - Read current D17 in Decisions, Phase Tracker, Phase 0 Closeout, Script Registry, and the verified repaired-source manifest.
@@ -33,6 +101,32 @@ created: 2026-12-12
 ---
 
 # Dev Log
+
+## 2026-12-16 — Master Guide consistency and Batch B status reconciliation (ChatGPT)
+
+- Took over the pending Master Guide synchronization while Claude accounts were unavailable. Created isolated branch `chatgpt/master-guide-batch-b-sync-2026-12-16` from Master Guide branch commit `266bc3ca086c8b5bd5e4329c02cd5cc021873988`; no merge to `main`.
+- Re-read the full 680-line Master Guide v1.0 and linked vault notes. Found that the linked Phase Tracker, Dev Log, Home and AI Start Here still described the earlier D18/D17 state and did not include the newly approved Batch B B1–B5 + B10 scope.
+- Reconciled Phase 0 status against the latest main-branch tracker and Batch B approval document. Preserved the distinction between Batch A's evidence-limited PASS, Studio MOCK results, owner-reported version-45 publication, and unverified live Batch B behavior.
+- Updated the Master Guide's Phase 0 finishing section and synchronized the tracker/start pages and decision records. Older v0.3 tabs are explicitly marked historical/superseded rather than silently rewritten.
+- Static inspection of the archived Batch B source found that its `ActiveSession` metadata layout and `ProfileStore:RemoveAsync` boolean contract match the upstream ProfileStore implementation. The exact vendored package revision is not present in the vault, so this is an upstream API cross-check, not a local runtime test.
+- Rustudio reported its browser tab disconnected/backgrounded. No Studio edits or runtime tests were made.
+- No live DataStore request, profile operation, key deletion, publication, production edit, purchase, receipt, Robux spend, or gameplay implementation occurred in this session.
+
+## 2026-12-16 — Batch B guarded preflight staged and saved (ChatGPT / Rustudio / GitHub)
+
+- Recorded the owner's explicit approval for B1–B5 + B10 only in [[Phase0-Batch-B-Live-Approval-Scope-2026-12-16]]. B6, B7, B9 live request flooding, production, other player profiles, purchases/receipts, Robux, analytics delivery, and gameplay remain excluded.
+- Merged PR #15 stale-marker remediation at `7079beda9c15137d7d4068190ea44ecef7dc2e24`; merged PR #16 B5 release/B10 exact-key cleanup and approved-scope update at `2a5e80d50b738312fcdc61f0477321b8fa3e3e27`.
+- Reopened isolated test-place historical version 33. Its 85-line Config and 215-line Data sources matched their archived rollback files exactly after stripping Rustudio line-number display. Version 33 remains the exact Config/Data rollback baseline.
+- Reopened isolated test-place version 44, verified its Batch B Config and 255-line Data guard, then installed the archived guarded Batch B Main and server-only probe. Config and Data were unchanged; `Server.Tests` remained empty.
+- Final installed compilation: Main PASS (1 function, 118 optimized instructions / 126 O0); probe PASS (25 functions, 1,226 optimized / 1,417 O0); Data PASS (24 functions, 1,000 optimized / 946 O0); Config PASS (2 functions, 142 optimized / 379 O0).
+- Studio Run guard test PASS: Output seq49 logged `[P0-BATCH-B] Main refused to start: wrong place, Studio, or unsafe namespace/config.` Main returned before Loader/Data/probe startup. This did not access a live DataStore.
+- Rustudio Save completed to Roblox: Output seq54 confirms save; final session Edit mode, place version 45, 195 instances, `unsaved_changes=false`. This is a save, not Publish. Confirmed local copy: `ChopATree_Phase0_Test_v45_BatchB_Guarded_PrePublish_Backup.rbxl` (119,338 bytes, 195 instances).
+- **No live Batch B DataStore request, profile-key read/write/delete, real player-profile load, fresh-server rejoin, PlayerRemoving release test, B10 cleanup, publication, production change, purchase, or Robux spend has occurred.** B1–B5 and B10 remain UNVERIFIED until the published guarded build is tested in live servers.
+- Latest published version of the isolated test place remains UNVERIFIED. Confirm it in Creator Dashboard Version History and reconcile against saved version 45 before publishing. Do not infer publication from the saved version number.
+- PR #16 merged while its Codex review status comment still reported `running`; `list_pull_request_reviews` returned no formal review submissions and `list_pull_request_review_threads` returned no inline threads. The PR patch was manually inspected, compiled in Studio, and the Studio guard was run. Do not describe the Codex review as completed/clean.
+- Next: verify the exact published version; publish the approved guarded build only to the isolated place; run B2/B3, wait for B5 PASS before B4 rejoin, then verify B10 exact-key removal. After cleanup, restore and publish the exact rollback build.
+
+---
 
 ## 2026-12-16 — Batch B implementation-readiness re-audit (ChatGPT / Rustudio + GitHub)
 
