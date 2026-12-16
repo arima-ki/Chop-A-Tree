@@ -1,5 +1,5 @@
 ---
-title: Phase 0 Batch B Studio Fake-Store Live Evidence
+title: Phase 0 Batch B Studio Mock and Player Lifecycle Evidence
 tags:
   - development
   - phase0
