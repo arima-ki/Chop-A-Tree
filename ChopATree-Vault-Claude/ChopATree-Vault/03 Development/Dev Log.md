@@ -102,6 +102,22 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-16 — Batch B guarded preflight staged and saved (ChatGPT / Rustudio / GitHub)
+
+- Recorded the owner's explicit approval for B1–B5 + B10 only in [[Phase0-Batch-B-Live-Approval-Scope-2026-12-16]]. B6, B7, B9 live request flooding, production, other player profiles, purchases/receipts, Robux, analytics delivery, and gameplay remain excluded.
+- Merged PR #15 stale-marker remediation at `7079beda9c15137d7d4068190ea44ecef7dc2e24`; merged PR #16 B5 release/B10 exact-key cleanup and approved-scope update at `2a5e80d50b738312fcdc61f0477321b8fa3e3e27`.
+- Reopened isolated test-place historical version 33. Its 85-line Config and 215-line Data sources matched their archived rollback files exactly after stripping Rustudio line-number display. Version 33 remains the exact Config/Data rollback baseline.
+- Reopened isolated test-place version 44, verified its Batch B Config and 255-line Data guard, then installed the archived guarded Batch B Main and server-only probe. Config and Data were unchanged; `Server.Tests` remained empty.
+- Final installed compilation: Main PASS (1 function, 118 optimized instructions / 126 O0); probe PASS (25 functions, 1,226 optimized / 1,417 O0); Data PASS (24 functions, 1,000 optimized / 946 O0); Config PASS (2 functions, 142 optimized / 379 O0).
+- Studio Run guard test PASS: Output seq49 logged `[P0-BATCH-B] Main refused to start: wrong place, Studio, or unsafe namespace/config.` Main returned before Loader/Data/probe startup. This did not access a live DataStore.
+- Rustudio Save completed to Roblox: Output seq54 confirms save; final session Edit mode, place version 45, 195 instances, `unsaved_changes=false`. This is a save, not Publish. Confirmed local copy: `ChopATree_Phase0_Test_v45_BatchB_Guarded_PrePublish_Backup.rbxl` (119,338 bytes, 195 instances).
+- **No live Batch B DataStore request, profile-key read/write/delete, real player-profile load, fresh-server rejoin, PlayerRemoving release test, B10 cleanup, publication, production change, purchase, or Robux spend has occurred.** B1–B5 and B10 remain UNVERIFIED until the published guarded build is tested in live servers.
+- Latest published version of the isolated test place remains UNVERIFIED. Confirm it in Creator Dashboard Version History and reconcile against saved version 45 before publishing. Do not infer publication from the saved version number.
+- PR #16 merged while its Codex review status comment still reported `running`; `list_pull_request_reviews` returned no formal review submissions and `list_pull_request_review_threads` returned no inline threads. The PR patch was manually inspected, compiled in Studio, and the Studio guard was run. Do not describe the Codex review as completed/clean.
+- Next: verify the exact published version; publish the approved guarded build only to the isolated place; run B2/B3, wait for B5 PASS before B4 rejoin, then verify B10 exact-key removal. After cleanup, restore and publish the exact rollback build.
+
+---
+
 ## 2026-12-16 — Batch B implementation-readiness re-audit (ChatGPT / Rustudio + GitHub)
 
 - Confirmed PR #11 is merged into `main` at merge commit `4f1317969b7337d1cba6208771c66a67d8709f8e`. No review submission or inline review thread was present when checked; the Codex review status comment still reported `running` at that time.
