@@ -148,7 +148,9 @@ end
 
 local function getRawDataStore(): any
 	if rawDataStore == nil then
-		rawDataStore = DataStoreService:GetDataStore(STORE_NAME)
+		local options = Instance.new("DataStoreOptions")
+		options:SetExperimentalFeatures({v2 = true})
+		rawDataStore = DataStoreService:GetDataStore(STORE_NAME, nil, options)
 	end
 	return rawDataStore
 end
