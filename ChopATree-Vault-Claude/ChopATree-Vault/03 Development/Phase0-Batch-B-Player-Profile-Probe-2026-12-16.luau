@@ -158,8 +158,10 @@ end
 local function waitForSessionRelease(expectedJobId: string, timeoutSeconds: number): (boolean, string)
 	local deadline = os.clock() + timeoutSeconds
 	repeat
+		local getOptions = Instance.new("DataStoreGetOptions")
+		getOptions.UseCache = false
 		local ok, record = pcall(function()
-			return getRawDataStore():GetAsync(KEY_PREFIX .. tostring(OWNER_ID))
+			return getRawDataStore():GetAsync(KEY_PREFIX .. tostring(OWNER_ID), getOptions)
 		end)
 		if not ok then
 			return false, "read-only raw DataStore GetAsync errored: " .. tostring(record)
@@ -219,8 +221,10 @@ local function cleanupAfterRejoin(player: Player)
 		log("B10 FAIL: exact-key RemoveAsync was not confirmed; no retry was attempted and cleanup is unverified.")
 		return
 	end
+	local verifyOptions = Instance.new("DataStoreGetOptions")
+	verifyOptions.UseCache = false
 	local verifyOk, remaining = pcall(function()
-		return getRawDataStore():GetAsync(key)
+		return getRawDataStore():GetAsync(key, verifyOptions)
 	end)
 	if verifyOk and remaining == nil then
 		log("B10 PASS: exact owner test key removal confirmed by raw GetAsync readback; no other key was addressed.")
@@ -230,6 +234,8 @@ local function cleanupAfterRejoin(player: Player)
 end
 
 local function inspectFirstRelease(player: Player)
+	if not markerWritten then return end
+	markerWritten = false
 	if not waitForLocalRelease(player, 15) then
 		log("B5 FAIL: Data profile/Trove cleanup was not observed on PlayerRemoving.")
 		return
