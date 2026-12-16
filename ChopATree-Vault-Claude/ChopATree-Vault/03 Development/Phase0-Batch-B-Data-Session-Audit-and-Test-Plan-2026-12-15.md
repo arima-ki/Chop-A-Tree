@@ -127,54 +127,55 @@ D17 requires the owner to approve each live-test batch after seeing its exact sc
 At the time of the 2026-12-15 source audit, no Batch B source changes, publish, real player DataStore access, test-key creation, purchase, or Robux spend had occurred. The later 2026-12-16 preparation changes and Studio mock evidence are recorded in section 9.
 
 
-## 9. Preparation implementation and Studio fake-store result (2026-12-16)
+## 9. Preparation and Studio verification (2026-12-16)
 
-**Status: partial source preparation complete; live Batch B not executed.**
+**Status: Studio preparation and Mock tests PASS; live Batch B remains NOT RUN.**
 
-Owner account identity was corroborated by Rustudio Output on the signed-in account `arima (@Roarlings123)`: avatar load reported UserId `1692466097`. This matches the UserId supplied by the owner.
+### Owner and isolation configuration
 
-The isolated test-place Edit DataModel was updated as follows:
+- The owner Roblox UserId `1692466097` was corroborated by Rustudio's signed-in Roblox session: `arima (@Roarlings123)`, avatar load UserId `1692466097`.
+- Current saved test-place Config uses:
+  - Store: `P0_PlayerProfiles_BatchB_20261215`
+  - Prefix: `P0B_Player_`
+  - Place/universe: `122381743902063` / `10787052135`
+  - Owner UserId: `1692466097`
+  - `UseLiveStoreInStudio=false`
+  - No `ObserverUserId` is configured.
+- `Data.loadProfile` checks exact place/universe, exact store/prefix, and disabled Studio live-store mode before Trove creation or `StartSessionAsync`. Owner is admitted. If a separately verified, positive-integer observer ID distinct from owner is configured, it can remain connected without a profile, Trove, or store call; every other non-owner is kicked before those side effects.
+- This no-profile observer path was tested with synthetic identity 42 (not a real account): ID 42 caused no Kick, profile, Trove, or fake-store call; ID 43 was kicked once and caused no profile, Trove, or store call. Output sequences 210–211 show PASS. The temporary `ObserverUserId=42` setting and test Script were removed; current Config has no observer ID.
+- Main in Studio remains the original 11-line Tier A + Tier B boot. Data and ReceiptService are not started by Main.
 
-- `Config.Data.StoreName = "P0_PlayerProfiles_BatchB_20261215"`.
-- `Config.Data.KeyPrefix = "P0B_Player_"`.
-- `Config.Data.UseLiveStoreInStudio = false` remains set.
-- `Config.Data.BatchBTest` identifies the exact target place `122381743902063`, universe `10787052135`, owner UserId `1692466097`, and expected store/prefix.
-- `Data.loadProfile` now checks the exact place/universe, exact DataStore name/prefix, and disabled Studio live-store setting, then rejects every non-owner before Trove creation and before `StartSessionAsync`. The checks are at the beginning of the function.
-- `Main` remains the original Tier A + Tier B boot and does not start Data or ReceiptService.
+### Studio Mock evidence
 
-Exact source snapshots of the isolated test-place working Data and Config modules are archived at [[Phase0-Batch-B-Test-Place-Data-Working-Source-2026-12-16]] and [[Phase0-Batch-B-Test-Place-Config-Working-Source-2026-12-16]]. They are not production-source replacements and were not published.
+**H0–H14 final rerun: 15/15 PASS, 0 FAIL.** Output sequence 375 and the tool result confirm `passed=15`, `failed=0`, `storeRestored=true`, and `liveStoreInStudio=false`. The last run was against the final typed observer guard. Cases covered owner rejection, successful load, nil/throwing load, future/missing migrations, leave-during-load, session loss, explicit release, save success, predicate mismatch/throw, Save throw, session end during save, and bounded timeout. Expected failure-fixture warnings were contained. Exact runner source: [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]].
 
-The B6 read-only observer path is fail-closed until a second test account is explicitly verified: the archived probe has `OBSERVER_ID = nil`, and runs only when that exact verified ID matches Config.Data.BatchBTest.ObserverUserId. The Data module's no-profile bypass was tested with synthetic UserId 42; no real observer account is configured. The owner profile path remains restricted to UserId `1692466097`.
+Two separate actual-Player Studio Play checks also passed using ProfileStore.Mock:
+1. Owner was already present when `Data.init()` ran; profile loaded through current-player enumeration, `Data.saveConfirmed` received the matching `OnAfterSave` marker, and `PlayerRemoving` cleared profile and Trove.
+2. A separate test initialized Data with `playersAlreadyPresent=0`; the owner then joined through the actual `PlayerAdded` event. Output confirmed `PASS trigger=PlayerAdded Data.get loaded and exact Mock save confirmed`, followed by `PASS PlayerRemoving cleared profile and Trove`.
 
-A guarded Batch B Main draft is archived at [[Phase0-Batch-B-Main-Draft-2026-12-16]]. It compiles successfully with the Rustudio Luau compiler (1 function, 126 instructions). It refuses to start in Studio or outside the exact test place/universe and namespace, and starts only Data followed by the server-only Batch B probe. The guarded Main draft also refuses to start if any ObserverUserId is configured, keeping this approval strictly owner-only B2–B5. It is not inserted into Studio/Main and has not been executed.
+These are Studio Mock/fake-store results only. They do not prove live DataStore persistence or live cross-server behavior.
 
-A server-only Batch B player-profile probe draft is archived at [[Phase0-Batch-B-Player-Profile-Probe-2026-12-16]]. It compiles successfully with the Rustudio Luau compiler (15 functions, 878 instructions). It is not present in the Studio place, not registered in Main, and has not been run; its owner profile write and non-owner read-only `GetAsync` paths remain unexecuted until the D17 live-test approval.
+### Source review and compiler checks
 
-A temporary server-only `Server.Tests.BatchBFakeStoreHarness` was run manually in Studio Run and returned **15/15 PASS, 0 FAIL** on the final run. H0–H14 covered owner rejection, successful load, nil/throwing loads, future/missing migrations, leave-during-load, session loss, explicit release, save success, predicate mismatch/throw, save throw, session ending during save, and timeout. The runner restored the previous injected store reference. Its exact source and full evidence are linked here:
+- Active `Server.Data`: Luau compile PASS, 24 functions, 908 instructions at optimization level 1 (946 at O0).
+- Archived server-only player-profile probe: compile PASS, 15 functions, 598 instructions at optimization level 1 (878 at O0). It uses bounded waits, does not overwrite conflicting markers, requires a different JobId for B4 fresh-server PASS, and requires valid active-session PlaceId/JobId metadata plus a different observer JobId for B6. `OBSERVER_ID` remains nil. It is not in Studio/Main and has not been executed.
+- Archived guarded Batch B Main draft: compile PASS, 1 function, 118 instructions at optimization level 1 (126 at O0). It is owner-only B2–B5, blocks Studio/wrong place/wrong universe/wrong namespace, and refuses to start if `ObserverUserId` is configured. It is not in Studio/Main and has not been executed. B6 requires a separate reviewed Main/probe draft after a real observer account is verified.
+- Source archives: [[Phase0-Batch-B-Test-Place-Data-Working-Source-2026-12-16]], [[Phase0-Batch-B-Test-Place-Config-Working-Source-2026-12-16]], [[Phase0-Batch-B-Player-Profile-Probe-2026-12-16]], and [[Phase0-Batch-B-Main-Draft-2026-12-16]].
 
-- [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]]
-- [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]
+### Final editor state and cleanup
 
-A follow-up Studio Play integration check also passed using one actual owner Player. A server-side command asserted Studio mode, the exact place/universe, and `UseLiveStoreInStudio=false`, then called `Data.init()` manually. `Data._test.storeIsMock()` returned true; the owner's profile loaded through the real Players/current-player path. A namespaced in-memory marker was confirmed by `Data.saveConfirmed` / `OnAfterSave`. After arming a `PlayerRemoving` observer and stopping Play, Output confirmed both `Data.get(player)` and `Data.trove(player)` were cleared. Main remained unchanged; Data was not added to the boot list. This is **STUDIO MOCK** evidence for actual Player lifecycle wiring, not live persistence.
+- All temporary runner Scripts/ModuleScripts were deleted; Rustudio confirmed `Server.Tests` has zero children.
+- Final Config has no `ObserverUserId`; `UseLiveStoreInStudio=false`.
+- Main remains unchanged; 194 instances are present, but no `BatchB`-named objects were found and the Tests folder is empty.
+- Rustudio Save completed after cleanup. Output sequences 386 and 388 confirm `Saved new changes in "ChopATree_Phase0_Test" to Roblox.` Final session readback: Edit mode, version field `42`, `unsaved_changes=false`, 194 instances.
+- This is a saved test-place working state, **not proof of publish**. No Publish action occurred; current published version remains UNVERIFIED.
 
-The archived server-only player-profile probe draft was also re-audited and hardened: B2 now uses a bounded profile wait; existing reserved markers are not overwritten; B4 only passes when the stored marker's first JobId differs from the rejoin JobId; B6 only passes when read-only `GetAsync` returns active `Session.PlaceId` for the target place and a non-empty `Session.JobId` different from Server B's JobId. Rustudio's Luau compiler accepted this draft (`ok=true`, 15 functions, 598 instructions at optimization level 1; 878 at O0). It is not in the Studio tree or Main and has not been executed.
+## 10. Remaining blockers and live execution gates
 
-B6 has an additional account prerequisite: the current Data guard kicks every non-owner, which could empty and close Server B before its read-only observation completes. A separately verified `ObserverUserId` must be added to the temporary Batch B configuration and Data gate as a no-profile observer: it may remain connected to keep Server B alive, but must return before Trove creation and all profile-store calls. The probe runs B6 only for that exact observer. The no-profile observer code path was tested with synthetic ID 42, but the real observer identity/path has not been verified. Until the owner supplies a distinct second account UserId and that exact configured identity is checked, B6 remains disabled/UNVERIFIED.
+- No real Batch B DataStore call was made. No live profile key was created, read, written, or deleted. No real owner profile acquisition, fresh-live-server rejoin, B6 second-server observation, live throttling test, or live shutdown/release test occurred.
+- B6 remains disabled until the owner supplies a distinct second test account's verified Roblox UserId and that exact ID is configured consistently in Config and the probe. The observer must have no profile and no store calls.
+- B2–B5 can be staged without B6, using the owner-only Main draft. The draft is not active in Studio and must not be published until D17 approval.
+- Before live execution: verify the current published test-place version; review exact final source/diff; obtain D17's explicit approval for the exact Batch B live scope; then publish only the isolated test experience if the approved plan requires it. Stop on any wrong place/namespace, unexpected player, ambiguous profile load, unconfirmed save, or unexpected DataStore effect.
+- No production place/data change, purchase, or Robux spend occurred.
 
-A second, distinct actual-Player integration test specifically verified the `PlayerAdded` event path. The temporary Script measured `Players:GetPlayers()` before `Data.init()` and logged `playersAlreadyPresent=0 mockStore=true`; the owner joined afterward. Output confirmed `PASS trigger=PlayerAdded Data.get loaded and exact Mock save confirmed`, followed by `PASS PlayerRemoving cleared profile and Trove`. The temporary script compiled (7 functions, 369 instructions), was removed, and `Server.Tests` was verified empty.
-
-The no-profile observer exception was then tested separately with fake player tables, not actual accounts. With temporary `ObserverUserId=42`, fake observer 42 was not kicked and received no Trove/profile; the fake store call count remained zero. Fake non-owner 43 was kicked once, also with zero store calls/Trove/profile. Output sequences 184–185 record both PASS results. The temporary Config value and Script were removed; final Config has no observer ID. This verifies the synthetic guard branch only, not a real B6 observer account.
-
-**Evidence limitation:** tests ran against the recovered Edit DataModel, with Studio Mock/fake stores, not a published/live build. After all temporary scripts and the synthetic observer ID were removed, Studio Save completed successfully (Output seq 190 and 192); final readback was version field 40, `unsaved_changes=false`, 193 instances, and `Server.Tests` empty. No Publish action occurred; the current published version remains UNVERIFIED. The temporary harness and one-off test scripts were archived or documented, then removed; Main was never changed.
-
-No Batch B live DataStore request, test-key creation/read/write, real player-profile acquisition, fresh-server rejoin, second-server observation, shutdown test, purchase, or Robux spend occurred. The namespace and owner gate are currently isolated test-place preparation only. Before live execution, still required: reconcile the editor dirty state, complete the Batch B server-only probe and exact source review, restore/verify the intended temporary test build, then obtain the explicit D17 batch-specific owner approval. Do not publish or start the live Batch B test without that approval.
-
-
-## 2026-12-16 follow-up — observer isolation and editor-state reconciliation
-
-- Added a no-profile observer bypass to Data.loadProfile: only a configured BatchBTest.ObserverUserId distinct from the owner is allowed to remain connected, and it returns before Trove creation and before StartSessionAsync. The real observer ID remains unset; all other non-owner accounts are still rejected. The bypass passed a targeted Studio Play test using synthetic UserId 42: zero store calls, no profile, no Trove, no Kick.
-- Removed a duplicate observer-ID variable from the archived probe. The single OBSERVER_ID remains nil, and B6 stays disabled until the same verified ID is added to Config and the probe.
-- Recompiled the corrected archived probe with Rustudio Luau compiler: ok=true, 15 functions, 598 instructions at optimization level 1 (878 at O0). The `OBSERVER_ID` name is now consistent. The probe remains an archive-only draft; it is not in Studio/Main and has not been executed.
-- Re-read current Studio source: Main is unchanged; Server.Tests remains empty. Data source is now 253 lines and includes the optional no-profile observer branch. Updated the archived Data working-source snapshot.
-- Rustudio saved the cleaned test-place source to Roblox; Output sequences 190 and 192 confirm save completion. Latest session readback is version 40, Edit mode, `unsaved_changes=false`; `Server.Tests` is empty and Config has no ObserverUserId. Save is not proof of publish. Current published version remains UNVERIFIED.
-- No Batch B live DataStore operation, profile key creation/read/write, publish, or production change occurred. D17 live-test approval remains required.
+**D17 remains binding:** the owner's general instruction to continue development does not replace explicit approval for this live-test batch. This document is the exact plan/safeguard package to present before any live DataStore access or publication.
