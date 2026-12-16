@@ -37,8 +37,10 @@ local function log(message: string)
 	print("[P0-BATCH-B] " .. message)
 end
 
--- Creator Hub Server Management persists server Warning/Error logs. Use this
--- channel for acceptance evidence that must remain available after a server ends.
+-- Creator Hub Server Management exposes server Warning/Error logs. Roblox notes
+-- that newly emitted server logs may take around three minutes to appear. Confirm
+-- the completed server's logs are retrievable before treating this as acceptance
+-- evidence; this call alone does not establish a retention guarantee.
 local function logEvidence(message: string)
 	warn("[P0-BATCH-B][EVIDENCE] " .. message)
 end

@@ -140,7 +140,7 @@ Both guarded Main and the server-only Batch B probe now require `game.PlaceVersi
 - Set `stats.phase0BatchB.b3Confirmed = true` only after the initial exact `Data.saveConfirmed` callback succeeds. B5 checks this flag in the persisted profile; B4 rejects a matching marker without it. This closes the stale/unconfirmed-marker path.
 - Extend the B2 bounded wait to 125 seconds, slightly beyond ProfileStore's 120-second session-start timeout.
 - Check `ProfileStore.IsClosing` before and after yielding B10 removal/readback operations. Shutdown during cleanup must be UNVERIFIED, never PASS.
-- Emit acceptance outcomes at Warning severity as well as ordinary Output. Roblox Creator Hub Server Management exposes server Error/Warning logs; Roblox's server-log announcement says newly emitted logs may take around three minutes to populate. Capture B5 from the first server's Logs before rejoining.
+- Emit acceptance outcomes at Warning severity as well as ordinary Output. Roblox documents per-server Warning/Error logs in Creator Hub Server Management and notes that newly emitted logs may take around three minutes to populate. The documentation does not guarantee a retention period after server termination. Before relying on this evidence path, verify that logs for the completed first server are actually retrievable in this experience. Capture B5 before rejoining.
 - Correct sequence: owner joins first server; B1–B3; owner leaves; B5 completes and is captured from the first server's Logs; only then rejoin a different JobId for B4; after B4, B10 runs when the owner leaves the second server.
 
 ### Optional no-profile keepalive
