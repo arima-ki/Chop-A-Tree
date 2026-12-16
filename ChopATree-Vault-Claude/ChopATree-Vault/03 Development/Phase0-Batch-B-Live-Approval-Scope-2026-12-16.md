@@ -50,6 +50,15 @@ B6 (second-server observer) and B7 (controlled shutdown) are explicitly excluded
 - UseLiveStoreInStudio remains false. No Studio test may access live DataStores.
 - No client remotes, client payloads, or client-supplied keys are involved.
 
+## Publication scope
+
+The approved batch includes two publications, both to the isolated test place only:
+
+1. Publish the guarded temporary Batch B build after verifying the current published version and all exact source/config guards.
+2. After B1–B5 and exact-key cleanup, restore original Config and Main, remove the temporary probe, verify the rollback, and publish the restored isolated test place. This second publication is part of the rollback and prevents the temporary Batch B boot from remaining the published test-place build.
+
+Neither publication touches the production place.
+
 ## Effects and limits
 
 The approved live operation would create or update only the exact dedicated owner key above. It will persist one test marker in that profile. The owner will join and leave the isolated test experience and rejoin on a fresh server. No other profile is to be loaded or modified.
@@ -63,7 +72,7 @@ This test is a real DataStore operation and will create persistent test data. It
 - Do not run B6/B7 or any additional live checks under this approval.
 - After B2–B5 evidence is captured, confirm the profile session is inactive and delete only the exact key P0B_Player_1692466097 from the dedicated store.
 - Restore the original Config and original 11-line Tier A + Tier B Main, remove the temporary probe, and verify all changed sources.
-- Save and verify the restored isolated test place. Publish the restored build only if separately included in the approval; otherwise leave publication state unchanged.
+- Save and publish the restored isolated test place as the second, rollback publication included in this approval.
 - Never open or publish the production place.
 
 ## Current readiness
