@@ -10,9 +10,9 @@ created: 2026-12-12
 # Conflicts and Superseded
 
 > [!warning] Read before building
-> Claude's stored notes from earlier conversations disagree with the final `nugget_concept.pdf` v0.3 in several places. The master instruction says the PDF governs, so **the PDF wins until the owner says otherwise**. These items need the owner's confirmation.
+> The v0.3 PDF and the older tabs below are historical. [[Nugget Concept Master Guide]] v1.0 is now the design authority. Where an older note conflicts with v1.0, the Master Guide wins. The historical rows below are retained for auditability and are not pending owner questions.
 
-## Earlier feedback that differs from the PDF
+## Historical feedback and v0.3 conflicts (superseded by Master Guide v1.0)
 | Topic                              | Earlier note (owner feedback on a draft)                | PDF v0.3 says                                 |
 | ---------------------------------- | ------------------------------------------------------- | --------------------------------------------- |
 | Bats                               | Can hit any player in any biome                         | Only carriers of a stump, any tier (APPROVED) |
@@ -36,5 +36,5 @@ Fruit and fruit selling · Sell Stand · Robux-paid eggs and the Bloodveil Egg �
 - The "Passive Tree Income rebuild with currency in millions and billions" was returned as a proposal and not applied to the doc.
 - Dev-log notes mention "Phase 0 first" and Studio work, but no evidence exists that anything was built. See [[Phase Tracker]].
 
-## How to resolve
-Owner confirms each row. Then record the result as a decision (Decision Record template) and update [[Game Bible]], [[Systems]], and [[Decisions]].
+## How to use this register
+Do not reopen the historical questions above. D18–D31 and the resolved v1.0 decisions are recorded in [[Decisions]] and [[Nugget Concept Master Guide]]. If new evidence reveals a real contradiction, record it as a new dated issue; do not silently revive a superseded v0.3 proposal.
