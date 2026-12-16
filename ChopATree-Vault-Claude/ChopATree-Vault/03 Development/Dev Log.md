@@ -1,3 +1,12 @@
+## 2026-12-16 — R3 isolated namespace correction
+
+- A follow-up preflight found that the retained R2 marker prevents an R3 run from using the original R2 key: the corrected probe intentionally refuses to overwrite a marker from another run.
+- Updated only the R3 branch snapshots so Config, Main, and the probe target the new isolated namespace `P0_PlayerProfiles_BatchB_20261216_R3`, prefix `P0B_R3_Player_`, and exact owner key `P0B_R3_Player_1692466097`. This is separate from R2's untouched `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_1692466097`.
+- Updated the approval record: the new R3 namespace/key and no-profile keepalive admission require explicit, renewed live-scope approval. R2 remains unknown-cleanup/retained; no read, overwrite, or delete was attempted.
+- These are source/documentation edits on the review branch only. No live DataStore request, publish, Studio source edit, R3 run, or key cleanup occurred.
+
+---
+
 ## 2026-12-16 — Batch B R3 remediation candidate prepared (ChatGPT / GitHub + Rustudio compiler)
 
 - Created isolated branch `phase0-batch-b-r3-hardening-2026-12-16` from current `main`; `main` remains unchanged.
