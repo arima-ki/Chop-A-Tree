@@ -1,6 +1,6 @@
 --!strict
--- TEST EXPERIENCE ONLY. Server-only draft. Not registered in Main; no client remote.
--- B6 remains disabled until a second observer UserId is verified and added to the temporary no-profile observer allowlist.
+-- TEST EXPERIENCE ONLY. Server-only module, registered only by the guarded Batch B Main in the isolated test place; no client remote.
+-- B6 remains excluded from the approved B1-B5 + B10 run.
 local Players = game:GetService("Players")
 local DataStoreService = game:GetService("DataStoreService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
