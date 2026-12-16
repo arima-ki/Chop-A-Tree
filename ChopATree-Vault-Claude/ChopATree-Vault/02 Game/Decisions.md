@@ -90,7 +90,7 @@ Also resolved: plaza is the spawn and trail start; flag signs show the plot owne
 
 ## Rejected and deferred
 - **REJECTED:** tree-heart reveal, newcomer shield, prestige, Robux plot-steal, sprinklers, treadmills, Upgrade shop, Sell Stand, fruit economy, aging trees, direct movement-speed boost model, gamepasses, subscriptions, paid RNG/luck/mutation chances/growth/processing skips/event beacons/combat advantages, other Developer Products, paid display capacity.
-- **DEFERRED:** eggs and pets, World Tree Siege, Golden Tree Rush, seasons beyond framework, species behaviors (Rootbound, Heat-building), Corrupted mutation, paid Premium Hauler, axe cosmetics.
+- **DEFERRED:** pet/egg gameplay, acquisition, hatching, species/ability design and implementation; World Tree Siege, Golden Tree Rush, seasons beyond framework, species behaviors (Rootbound, Heat-building), Corrupted mutation, paid Premium Hauler, axe cosmetics.
 
 ## Change log v0.2 → v0.3 (summary)
 Income: fruit → per-second tree income. Shops: five → four. Monetization: paid random egg removed; speed and coin products added. Bats: any player → carriers only. Signature trees: Tiers 4–6 only → Spectacle Director in any biome. Mutations: separate income multipliers. Pace: "Amber after 24 h" retired. Offline: 8 h. First session: scripted rare tree and rival.
@@ -105,3 +105,13 @@ The owner explicitly approved **B1–B5 + B10 only** in the isolated Phase 0 tes
 B6 observer/second account, B7 controlled shutdown, B9 deliberate live request flooding, production place/data, other profiles, purchases, receipts, Robux, analytics delivery and gameplay are excluded. Batches C and D remain separately gated. See [[03 Development/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]].
 
 This is a narrow exception to D18's general pause/scheduling decision. It does not authorize other live testing. The owner reports version 45 saved and published; independent Published-version and live-server verification remains required before any DataStore operation.
+
+
+## Owner-approved design updates — 2026-12-17
+
+| # | Decision |
+|---|---|
+| D32 | Replace the user-facing Encyclopedia with the **Index**, containing a Tree Index and Pet Index. Tree entries show silhouettes while locked and reveal the proper tree image/model when unlocked. Selecting an unlocked tree shows name, description, first-unlocked date, rarity and general base passive income per second. The displayed rate excludes mutations, totems, player-specific bonuses and temporary multipliers. Tree discovery history persists independently of current inventory and planted specimens. |
+| D33 | Approve the Pet Index presentation and equipped-pet HUD design only. The Pet Index sits below the Tree Index in the overall Index interface, is navigated from the left side, groups pets by rarity, uses locked silhouettes, and reveals name, rarity, passive benefits and hatch unlock date when unlocked. The right-side HUD panel shows equipped pet icon, name, rarity and passive benefit. Pet acquisition, hatching, egg systems, species, abilities, benefit values, rarity weights, equip capacity and pet gameplay implementation remain DEFERRED/OPEN under D21. |
+
+D32–D33 supersede only the former Encyclopedia naming/presentation and the absence of a defined Index/HUD presentation. They do **not** change the launch deferral of pet/egg gameplay or authorize an egg shop, hatching economy, new passive-income formulas, or implementation. See [[Tree Index, Pet Index and HUD Specification]] and [[Nugget Concept Master Guide]] v1.1.
