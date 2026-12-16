@@ -98,8 +98,12 @@ local function runOwner(player: Player)
 		return
 	end
 	local old = stats[FIELD]
-	if type(old) == "table" and old.runId == RUN_ID then
-		log("B4 READBACK PASS: existing marker found; no duplicate write.")
+	if old ~= nil then
+		if type(old) == "table" and old.runId == RUN_ID then
+			log("B4 READBACK PASS: existing marker found; no duplicate write.")
+		else
+			log("B2 BLOCKED: a different Batch B marker already exists; preserving it without overwrite.")
+		end
 		return
 	end
 	local marker = {
