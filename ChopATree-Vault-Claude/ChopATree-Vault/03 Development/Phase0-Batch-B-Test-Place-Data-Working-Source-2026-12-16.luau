@@ -282,6 +282,7 @@ Data._test = {
 	storeIsMock = function(): boolean
 		return usingMock
 	end,
+	keepAliveStatus = keepAliveStatus,
 }
 
 return Data
