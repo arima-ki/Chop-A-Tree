@@ -56,7 +56,7 @@ H0–H14 cover the established fake-store profile lifecycle, migration, failure,
 
 ## Related records
 
-- [[../00 Batch B Overview]]
-- [[../../00 Phase 0 Overview]]
+- [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/00 Batch B Overview]]
+- [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview]]
 - [[Dev Log]] — chronological source of the recorded compile, harness, restoration and saved-state observations.
-- [[../../06 Source Snapshots/README]] — location of the R3 candidate source snapshots.
+- [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/06 Source Snapshots/README]] — location of the R3 candidate source snapshots.

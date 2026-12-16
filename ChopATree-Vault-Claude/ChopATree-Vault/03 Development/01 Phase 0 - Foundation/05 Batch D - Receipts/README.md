@@ -21,4 +21,4 @@ Verify real Developer Product receipt delivery and Roblox retry/idempotency in a
 - Define rollback and duplicate-delivery handling.
 - Obtain separate, explicit owner approval before any purchase, receipt test or Robux spend.
 
-Batch D is not covered by the Batch B R2 approval. See [[../00 Phase 0 Overview]], [[Decisions]] and [[Phase Tracker]].
+Batch D is not covered by the Batch B R2 approval. See [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview]], [[Decisions]] and [[Phase Tracker]].

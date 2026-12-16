@@ -49,16 +49,16 @@ The verified repaired archive and the original pre-repair backup are separate ar
 
 | Area | Entry point |
 |---|---|
-| Batch A | [[01 Batch A - Boot and Network/00 Batch A Overview]] |
-| Tier B synthetic handoff | [[02 Tier B - Synthetic Cross-Server Handoff/00 Tier B Overview]] |
-| Batch B player data/session | [[03 Batch B - Player Data and Sessions/00 Batch B Overview]] |
-| Batch C analytics | [[04 Batch C - Analytics/README]] |
-| Batch D receipts | [[05 Batch D - Receipts/README]] |
-| Source snapshots | [[06 Source Snapshots/README]] |
-| Test harnesses | [[07 Test Harnesses/README]] |
-| Evidence index | [[08 Evidence and Results/Phase 0 Evidence Index]] |
-| Rollback/recovery | [[09 Rollback and Recovery/README]] |
-| Historical closeout | [[10 Historical Closeout/Phase0-Closeout-Dec13]] |
+| Batch A | [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/01 Batch A - Boot and Network/00 Batch A Overview]] |
+| Tier B synthetic handoff | [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/02 Tier B - Synthetic Cross-Server Handoff/00 Tier B Overview]] |
+| Batch B player data/session | [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/00 Batch B Overview]] |
+| Batch C analytics | [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/04 Batch C - Analytics/README]] |
+| Batch D receipts | [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/05 Batch D - Receipts/README]] |
+| Source snapshots | [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/06 Source Snapshots/README]] |
+| Test harnesses | [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/07 Test Harnesses/README]] |
+| Evidence index | [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/08 Evidence and Results/Phase 0 Evidence Index]] |
+| Rollback/recovery | [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/09 Rollback and Recovery/README]] |
+| Historical closeout | [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/10 Historical Closeout/Phase0-Closeout-Dec13]] |
 
 ## Authority and current status
 

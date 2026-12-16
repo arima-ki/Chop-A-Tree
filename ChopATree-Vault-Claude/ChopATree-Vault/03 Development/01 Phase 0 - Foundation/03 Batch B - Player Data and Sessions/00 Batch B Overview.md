@@ -19,13 +19,13 @@ Batch B is **not complete**. Keep historical R2 live evidence separate from the 
 
 ## Navigation
 
-- Plan: [[01 Plans and Approvals/Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]]
-- R2 live approval and historical run boundary: [[02 R2 - Historical Live Run/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]]
-- Historical Studio Mock evidence: [[03 Studio Mock Evidence/Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]
-- R3 candidate verification: [[04 R3 Candidate Verification (MOCK)/R3 Candidate Verification 2026-12-17]]
-- Harness specification and runner: [[../07 Test Harnesses/Batch B/Phase0-Batch-B-Studio-Fake-Store-Harness-Spec-2026-12-15]] and [[../07 Test Harnesses/Batch B/Phase0-B-Studio-Fake-Store-Harness-2026-12-16]]
-- Candidate and working source files: [[../06 Source Snapshots/README]]
-- Rollback source candidates: [[../09 Rollback and Recovery/README]]
+- Plan: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/01 Plans and Approvals/Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]]
+- R2 live approval and historical run boundary: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/02 R2 - Historical Live Run/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]]
+- Historical Studio Mock evidence: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/03 Studio Mock Evidence/Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]
+- R3 candidate verification: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/04 R3 Candidate Verification (MOCK)/R3 Candidate Verification 2026-12-17]]
+- Harness specification and runner: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/07 Test Harnesses/Batch B/Phase0-Batch-B-Studio-Fake-Store-Harness-Spec-2026-12-15]] and [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/07 Test Harnesses/Batch B/Phase0-B-Studio-Fake-Store-Harness-2026-12-16]]
+- Candidate and working source files: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/06 Source Snapshots/README]]
+- Rollback source candidates: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/09 Rollback and Recovery/README]]
 
 ## Approval boundary
 

@@ -21,4 +21,4 @@ Verify actual Creator Hub analytics event delivery and analytics budget behavior
 - Verify the isolated test place and exact build/configuration.
 - Obtain explicit owner approval for this batch before publication or live event delivery.
 
-See [[../00 Phase 0 Overview]], [[Decisions]] and [[Phase Tracker]]. No analytics live-test approval is implied by the R2 Batch B approval.
+See [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview]], [[Decisions]] and [[Phase Tracker]]. No analytics live-test approval is implied by the R2 Batch B approval.

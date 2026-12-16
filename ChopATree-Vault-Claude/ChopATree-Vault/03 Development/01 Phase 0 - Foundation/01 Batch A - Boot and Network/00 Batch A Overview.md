@@ -13,10 +13,10 @@ status: PASS WITH EVIDENCE LIMITATIONS
 
 ## Records
 
-- Test plan: [[01 Plans and Approvals/Phase0-Batch-A-Boot-Network-Test-Plan-2026-12-15]]
-- Live evidence: [[02 Evidence and Results/Phase0-Batch-A-Live-Evidence-2026-12-15]]
+- Test plan: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/01 Batch A - Boot and Network/01 Plans and Approvals/Phase0-Batch-A-Boot-Network-Test-Plan-2026-12-15]]
+- Live evidence: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/01 Batch A - Boot and Network/02 Evidence and Results/Phase0-Batch-A-Live-Evidence-2026-12-15]]
 - Global status: [[Phase Tracker]]
-- Phase 0 overview: [[../00 Phase 0 Overview]]
+- Phase 0 overview: [[ChopATree-Vault-Claude/ChopATree-Vault/03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview]]
 
 ## Scope boundary
 
