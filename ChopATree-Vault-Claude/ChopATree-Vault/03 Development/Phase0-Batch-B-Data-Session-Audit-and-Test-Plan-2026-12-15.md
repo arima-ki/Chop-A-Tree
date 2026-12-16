@@ -14,7 +14,7 @@ status: SOURCE PREPARATION PARTIAL — LIVE EXECUTION NOT AUTHORIZED
 Date: 2026-12-15 (Asia/Manila)  
 Target: `ChopATree_Phase0_Test` — place `122381743902063`, universe `10787052135`  
 Last recorded rollback baseline: PlaceVersion `33` (historical from 2026-12-15; the current published version is not independently verified as of 2026-12-16).  
-Latest Rustudio session readback: version `38`, Edit mode, `unsaved_changes=true`. Output sequence 42 reports `Saved new changes in "ChopATree_Phase0_Test" to Roblox.` This establishes a successful Studio save operation, not a verified publish; publication status remains unverified. Do not discard, reload, or publish the dirty editor state until reconciled.
+Latest Rustudio session readback: version `40`, Edit mode, `unsaved_changes=false`. Rustudio Output confirms a successful Save to Roblox; the editor is now clean. This does not establish publish status, which remains unverified. Do not publish until the D17 live-batch approval and all remaining safeguards are satisfied.
 
 ## 1. Objective
 
@@ -92,7 +92,7 @@ No changes are planned to the ProfileStore library, receipt handling, production
 
 ## 6. Test sequence and stop conditions
 
-1. Reconcile Rustudio's dirty state without discarding recovered edits. PlaceVersion 33 is only a historical rollback record; re-verify the current published version before any restore or publish. Latest session readback is version 38 with `unsaved_changes=true`; Output seq 42 records a successful Save to Roblox, but does not establish publish status.
+1. Reconcile Rustudio's dirty state without discarding recovered edits. PlaceVersion 33 is only a historical rollback record; re-verify the current published version before any restore or publish. Latest session readback is version 40 with `unsaved_changes=false`; the test-place source is saved to Roblox. This does not establish publish status.
 2. Apply the temporary Config/Main/Data owner-allowlist/probe changes in the test place only; re-read every changed source and verify the exact namespace and guard. The Data guard must reject non-owner UserIds before any profile-loading side effect.
 3. Run Studio Play first. Confirm `UseLiveStoreInStudio=false` selects ProfileStore.Mock and no real player DataStore key is touched.
 4. Publish only the isolated test build after the Batch B live-test authorization gate is satisfied.
@@ -170,5 +170,5 @@ No Batch B live DataStore request, test-key creation/read/write, real player-pro
 - Removed a duplicate observer-ID variable from the archived probe. The single OBSERVER_ID remains nil, and B6 stays disabled until the same verified ID is added to Config and the probe.
 - Recompiled the archived probe with Rustudio Luau compiler: ok=true, 15 functions, 879 instructions. The probe remains an archive-only draft; it is not in Studio/Main and has not been executed.
 - Re-read current Studio source: Main is unchanged; Server.Tests remains empty. Data source is now 253 lines and includes the optional no-profile observer branch. Updated the archived Data working-source snapshot.
-- Rustudio Output sequence 42 records a successful Save to Roblox; session readback reports version 38, but unsaved_changes=true persists. Save is not proof of publish. Current published version and the cause of the remaining dirty flag are UNVERIFIED.
+- Rustudio saved the test-place source to Roblox; latest session readback is version 40, Edit mode, unsaved_changes=false. Save is not proof of publish. Current published version remains UNVERIFIED.
 - No Batch B live DataStore operation, profile key creation/read/write, publish, or production change occurred. D17 live-test approval remains required.
