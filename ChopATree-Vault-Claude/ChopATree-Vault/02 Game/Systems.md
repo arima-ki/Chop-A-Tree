@@ -7,6 +7,9 @@ created: 2026-12-12
 source: nugget_concept.pdf (Systems tab)
 ---
 
+> [!warning] Historical v0.3 reference — Master Guide v1.0 governs
+> This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[Nugget Concept Master Guide]] v1.0. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
+
 # Systems S1–S20
 
 Server is authority; the client only presents. Numbers marked DRAFT are untested. Numbers live in [[Economy]], saves and remotes in [[Data and Remotes]].
