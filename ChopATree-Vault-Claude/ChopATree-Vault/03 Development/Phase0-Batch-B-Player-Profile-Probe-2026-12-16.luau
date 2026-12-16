@@ -302,11 +302,11 @@ local function runOwner(player: Player)
 	if ownerStarted then return end
 	ownerStarted = true
 	if not livePlace() or not safeConfig() or player.UserId ~= OWNER_ID then
-		log("B2-B5 BLOCKED: wrong place, identity, or Batch B configuration.")
+		logEvidence("B2-B5 BLOCKED: wrong place, identity, or Batch B configuration.")
 		return
 	end
 	if not waitForAccess(15) then
-		log("B2 UNVERIFIED: live DataStore access not ready.")
+		logEvidence("B2 UNVERIFIED: live DataStore access not ready.")
 		return
 	end
 
@@ -318,18 +318,18 @@ local function runOwner(player: Player)
 		profileData = Data.get(player)
 	end
 	if profileData == nil then
-		log("B2 FAIL: owner profile was not available before the bounded timeout; no marker write attempted.")
+		logEvidence("B2 FAIL: owner profile was not available before the bounded timeout; no marker write attempted.")
 		return
 	end
 	if type(profileData.stats) ~= "table" then
-		log("B2 FAIL: loaded profile stats is not a table.")
+		logEvidence("B2 FAIL: loaded profile stats is not a table.")
 		return
 	end
 
 	local old = profileData.stats[FIELD]
 	if old ~= nil then
 		if type(old) ~= "table" or old.runId ~= RUN_ID then
-			log("B4 BLOCKED: the reserved test field contains a different or malformed marker; it was not overwritten.")
+			logEvidence("B4 BLOCKED: the reserved test field contains a different or malformed marker; it was not overwritten.")
 			return
 		end
 		if old.placeId ~= PLACE_ID or old.universeId ~= UNIVERSE_ID
@@ -394,7 +394,7 @@ function Probe.start()
 		logEvidence("START BLOCKED: exact published Phase 0 test place and dedicated Batch B namespace required.")
 		return
 	end
-	logEvidence(("B1 PASS: exact place, universe, version, owner, namespace, and observer-disabled configuration accepted. placeVersion=%d.")
+	logEvidence(("B1 PASS: exact place, universe, version, owner, namespace, observer-disabled and keepalive-matched configuration accepted. placeVersion=%d.")
 		:format(game.PlaceVersion))
 	local function handlePlayer(player: Player)
 		if player.UserId == OWNER_ID then
