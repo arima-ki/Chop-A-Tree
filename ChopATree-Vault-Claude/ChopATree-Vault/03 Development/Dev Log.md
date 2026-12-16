@@ -102,6 +102,14 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-16 — Minimum published-version guard saved as version 47 (ChatGPT / Rustudio)
+
+- Static audit found the guarded Main/probe did not reject the older version-45 publication, which contains retired R1 code. Added a minimum published place version of 46 to both Main and `Probe.livePlace()`; any server below version 46 now refuses to start or load a profile.
+- Main compile **PASS**: 1 function, 125 optimized instructions / 133 O0. Probe compile **PASS**: 25 functions, 1,257 optimized / 1,434 O0.
+- Studio Run guard **PASS** at Output seq102: Main refused startup in Studio. No DataStore request occurred.
+- Save succeeded at Output seq112. Rustudio session: version 47, Edit mode, 195 instances, `unsaved_changes=false`. Local backup: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v47_R2_VersionGuard_PrePublish_Backup.rbxl` (119,558 bytes, 195 instances).
+- Version 45 is the last observed Publish event. Version 47 is saved but not published. Rustudio MCP's `save` is save-only; `publish` produced no Publish event, and `publish_to_roblox` is not an available action. Publishing remains a manual Studio operation. No live DataStore request, owner profile load, marker write, rejoin, release check or key deletion occurred.
+
 ## 2026-12-16 — Corrected R2 guarded build saved as version 46 (ChatGPT / Rustudio)
 
 - Created two local pre-publish backups of the corrected R2 guarded DataModel (both 119,470 bytes, 195 instances): the first was initially given a v45 filename before Save completed, then a correctly named copy was created at `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v46_R2_Guarded_PrePublish_Backup.rbxl`.
