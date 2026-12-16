@@ -1,0 +1,101 @@
+---
+title: Phase 0 Batch B live approval scope
+tags:
+  - development
+  - phase0
+  - persistence
+  - approval
+created: 2026-12-16
+status: APPROVED — B1–B5 + B10 only (owner approval recorded 2026-12-16)
+---
+
+# Phase 0 Batch B — approved live scope
+
+This document records the bounded Batch B live test scope explicitly approved by the owner in ChatGPT on 2026-12-16. The approval covers only B1–B5 and B10 in the isolated Phase 0 test place.
+
+## Target and exact identifiers
+
+| Item | Exact value |
+|---|---|
+| Experience | ChopATree_Phase0_Test |
+| Place ID | 122381743902063 |
+| Universe ID | 10787052135 |
+| Owner profile subject | Roblox UserId 1692466097 |
+| DataStore | P0_PlayerProfiles_BatchB_20261215 |
+| Key prefix | P0B_Player_ |
+| Exact owner key | P0B_Player_1692466097 |
+| Run marker | P0B-20261216-R1 (single-use) |
+| Studio live-store flag | false; Studio must use ProfileStore.Mock |
+
+**Run marker is single-use.** It may only identify this one authorized execution. Do not reuse it after any deployment or owner join attempt, even if cleanup succeeds. Any retry must use a new marker, update the probe and this record, and must not treat a retained marker from an earlier run as evidence for the new run.
+
+Only the isolated test place is in scope. Production places, production DataStores, other players' profiles, receipts, purchases, Robux, analytics delivery, and gameplay are excluded.
+
+## Exact live checks included
+
+- B1 — Verify exact place, universe, DataStore name, key prefix, owner ID, and live-only configuration before activation.
+- B2 — On the owner's first live join, load only UserId 1692466097's profile through Server.Data.
+- B3 — Write one marker to stats.phase0BatchB and require Data.saveConfirmed to confirm the exact runId, placeId, universeId, and first JobId.
+- B4 — Owner leaves only after the first server has reported B5 PASS (raw `MetaData.ActiveSession == nil`). Then the owner rejoins; the same marker must load on a different JobId. Do not rejoin before B5 PASS, because that could turn the observation into a session takeover rather than a clean release.
+- B5 — On the first server, confirm `PlayerRemoving` cleanup and observe the exact key's `ActiveSession == nil` before any rejoin. A different active JobId is a FAIL for clean release, not a PASS. The subsequent B4 load on a fresh JobId confirms reacquisition.
+- B10 — After evidence capture and confirmation that the session is inactive, remove only P0B_Player_1692466097 from P0_PlayerProfiles_BatchB_20261215. If deletion cannot be confirmed, retain and document the one test key; never claim cleanup PASS.
+
+B6 (second-server observer) and B7 (controlled shutdown) are explicitly excluded from this proposed batch. B6 remains disabled until a second Roblox account's exact UserId is verified and configured. B7 requires a separate controlled-restart plan and approval. B8 Studio fake-store testing is already complete; B9 is static review only, with no deliberate live request flooding.
+
+## Required temporary test build
+
+- Replace Main only in the isolated test place with the archived guarded Main draft.
+- Add the archived server-only Batch B probe.
+- Main must refuse to start in Studio or on any place/universe/namespace mismatch.
+- Main starts only Data and the Batch B probe; it does not start Tier A, Tier B, Net, Analytics, or ReceiptService for this batch.
+- Data.loadProfile enforces the exact place/universe and namespace, rejects every non-owner before Trove creation and profile-store calls, and preserves the optional no-profile observer bypass only when a verified distinct ObserverUserId is configured. For this batch no observer ID is configured; all non-owner accounts remain rejected.
+- UseLiveStoreInStudio remains false. No Studio test may access live DataStores.
+- No client remotes, client payloads, or client-supplied keys are involved.
+
+## Publication scope
+
+The approved batch includes two publications, both to the isolated test place only:
+
+1. Publish the guarded temporary Batch B build after verifying the current published version and all exact source/config guards.
+2. After B1–B5 and exact-key cleanup, restore original Config and Main, remove the temporary probe, verify the rollback, and publish the restored isolated test place. This second publication is part of the rollback and prevents the temporary Batch B boot from remaining the published test-place build.
+
+Neither publication touches the production place.
+
+## Effects and limits
+
+The approved live operation would create or update only the exact dedicated owner key above. It will persist one test marker in that profile. The owner will join and leave the isolated test experience and rejoin on a fresh server. No other profile is to be loaded or modified.
+
+This test is a real DataStore operation and will create persistent test data. It is not a production profile test. No Robux or purchase is involved.
+
+## Rollback and cleanup
+
+- Stop immediately on wrong place/universe, wrong namespace, unexpected existing marker, non-owner profile load, missing/ambiguous profile, unconfirmed save, or unexpected DataStore response.
+- Do not automatically retry a failed profile acquisition or save.
+- Do not run B6/B7 or any additional live checks under this approval.
+- The server-only probe observes the first PlayerRemoving release using raw, read-only DataStore GetAsync with `DataStoreGetOptions.UseCache = false` on the exact profile record and checks stored ActiveSession metadata. The owner must wait for the B5 PASS log before rejoining; a changed active JobId is not treated as release. If ProfileStore enters shutdown during the observation, the check fails closed and does not attribute shutdown release to PlayerRemoving. The B10 deletion readback also bypasses local caching and is refused during shutdown. After successful fresh-server rejoin, its PlayerRemoving path confirms local Data/Trove cleanup, confirms ActiveSession is nil for the exact run marker, calls ProfileStore:RemoveAsync only for P0B_Player_1692466097, and verifies absence with raw GetAsync. Any mismatch, active session, read error, or unconfirmed removal stops cleanup; no automatic retry.
+- Restore the original Data module from [[Phase0-Batch-B-Data-Rollback-Baseline-2026-12-16]], original Config from [[Phase0-Batch-B-Config-Rollback-Draft-2026-12-16]], and original 11-line Tier A + Tier B Main. The archived Config and Data sources were independently compared against historical isolated test-place version 33 and match exactly. Remove the temporary probe and verify all changed sources before the approved restored-build publication.
+- Save and publish the restored isolated test place as the second, rollback publication included in this approval.
+- Never open or publish the production place.
+
+## Rollback source evidence
+
+- Original Data baseline is archived from the repository's Phase 0 Repaired Source on main (215 lines).
+- Config rollback draft compiles (2 functions, 361 instructions), but its exact byte identity against the pre-Batch-B Config has not been independently verified. It must be checked before any restored-build publication.
+- Original Main is the current unchanged 11-line Tier A + Tier B boot.
+
+## Current readiness
+
+- Owner UserId verified: 1692466097.
+- Owner guard and dedicated namespace prepared and saved to test place version 42.
+- H0–H14 fake-store suite: 15/15 PASS, including regression after the observer guard change.
+- Synthetic observer bypass: PASS; no real observer account configured.
+- Actual Player Studio Mock lifecycle: PASS for load, confirmed save callback, and PlayerRemoving cleanup.
+- Guarded Main draft: compile PASS; 1 function, 126 instructions.
+- Player-profile probe draft: compile PASS; 15 functions, 878 instructions.
+- Current Studio Main remains unchanged; Data is not started by normal boot.
+- Current published place version is not independently verified.
+- No Batch B live DataStore key has been created, read, or written.
+
+## Approval record
+
+**APPROVED by the owner on 2026-12-16:** exact B1–B5 + B10 scope in this document, including two isolated-test-place publications and exact dedicated test-key cleanup. B6, B7, B9 live request flooding, production places/data, other player profiles, purchases, receipts, Robux, analytics delivery, and gameplay remain excluded. Any material scope change requires fresh approval.

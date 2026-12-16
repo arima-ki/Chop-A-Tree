@@ -21,7 +21,7 @@ source: nugget_concept.pdf (Decisions & Risks tab)
 | D7 | Hauling training with five stations and an 8-level Run Multiplier |
 | D8 | Six biomes with approved names; totems named after them |
 | D9 | Trees pay coins per second; fruit, collecting, Sell Stand removed |
-| D10 | Two paid categories only; no gamepasses, subscriptions, paid RNG, other products |
+| D10 | Two paid categories only; no gamepasses, subscriptions, paid RNG, other products. Amended by D19 (one disclosed Luck product as a third category) |
 | D11 | Speed tiers/prices, coin pack sizes, first two pack prices |
 | D12 | Four shops; the owner's map is the official look |
 | D13 | Baseline phone Infinix Smart 9; text beats images |
@@ -45,7 +45,7 @@ The following schedule records the 2026-12-14 deferral and is retained as histor
 
 **Approval protocol:** Owner approval is required separately for each live-testing batch, not once for the entire schedule. Before asking, the AI must provide the exact checks, target place/universe, store and key namespace (if applicable), whether publishing or purchases are involved, expected effects, safeguards, rollback/cleanup, and stop conditions. If scope changes, stop and request approval again.
 
-| D17 | **Superseded by D18 (2026-12-15, owner paused live playtesting).** Phase 0 live-testing work was reinstated as the immediate development priority (owner decision, 2026-12-15). D17 supersedes D16's scheduling deferral. Prepare and execute the remaining Phase 0 LIVE-ONLY acceptance work in bounded batches, starting with non-purchase checks. The original Phase 0 exit condition remains unmet until evidence proves each criterion. Every live-test batch still requires a specific test plan and the owner's explicit approval before execution. This decision does not authorize publishing, live DataStore access, multi-server actions, purchases, or Robux spending by itself. |
+| D17 | **Phase 0 live-testing work is reinstated as the immediate development priority (owner decision, 2026-12-15).** D17 supersedes D16's scheduling deferral. Prepare and execute the remaining Phase 0 LIVE-ONLY acceptance work in bounded batches, starting with non-purchase checks. The original Phase 0 exit condition remains unmet until evidence proves each criterion. Every live-test batch still requires a specific test plan and the owner's explicit approval before execution. This decision does not authorize publishing, live DataStore access, multi-server actions, purchases, or Robux spending by itself. |
 
 ### D17 active Phase 0 live-test plan
 
@@ -71,7 +71,7 @@ Owner responses recorded in the doc: not technically a clone of Grow a Garden (k
 
 | # | Decision (details in the Master Guide) |
 |---|---|
-| D18 | Live playtesting paused by the owner (2026-12-15). Phase 0 live batches stay scheduled: A, B, C before Phase 2 exits, D (receipts) before Phase 3 exits. Supersedes D17's "immediate priority". |
+| D18 | Live testing runs one batch at a time under per-batch owner approval; D17 stays in force. The owner's 2026-12-15 pause instruction was overtaken for Batch B by the owner's 2026-12-16 approval of exactly B1 to B5 and B10 (see [[Phase0-Batch-B-Live-Approval-Scope-2026-12-16]]); it remains the default for every other batch. |
 | D19 | A third paid category is allowed: one Luck Developer Product (LUCK_2X, 2x size luck, 30 active minutes, 50 Robux) with numeric odds disclosure, live odds, and hiding it for accounts where `ArePaidRandomItemsRestricted` is true. It is the only paid probability modifier. |
 | D20 | Totems lose size luck and mutation chance; they keep income bonus and the offline-cap extension on the top two. |
 | D21 | Eggs and pets deferred past launch; earn-only if ever built. The split-balance gate is dropped. |
@@ -87,6 +87,22 @@ Owner responses recorded in the doc: not technically a clone of Grow a Garden (k
 | D31 | Phase 0 closure rule: "Accepted for progression" (met) and "Fully accepted" (needs live PASS evidence for all five criteria; not met). |
 
 Also resolved: plaza is the spawn and trail start; flag signs show the plot owner's name; storage removed; the earned Run Multiplier ceiling stays x6 against the paid x8; specimen cards capped at 12 on screen; team roles recorded in the Master Guide; no calendar dates are committed.
+
+### Approval basis of D18 to D31
+
+The owner's grant of 2026-12-15 named two topics (the Robux price of a 2x luck purchase; de-emphasising Colossal tree content) and added "etc.". "Evidenced" means the owner's own words or the approval note show it. Everything else was set by the Master Guide's author under the general grant and is not separately confirmed.
+
+| Decision | Basis | Owner confirmation |
+|---|---|---|
+| D18 | Owner instructions 2026-12-15 (pause) and 2026-12-16 (Batch B approval) | Evidenced |
+| D19 | Owner named the 2x luck purchase; the 50 Robux price, 30-minute duration and policy safeguards were set by the author | Topic evidenced; details not confirmed |
+| D20 | Author; reverses totem attributes the owner kept in v0.3 | Not evidenced; confirmation recommended |
+| D21 | Author; eggs and pets were already deferred | Not evidenced |
+| D22 | Author (new duration, cap, stacking rules); Model 1 was owner-approved earlier | Not evidenced for the new rules |
+| D23 | Author (hours rule, 9-hour large pack); pack amounts and prices were owner-approved earlier | Not evidenced for the hours rule |
+| D24 | Author approval of values listed as provisional in v0.3; the separate-multiplier principle was owner-approved | Values not confirmed |
+| D25 | Owner named the topic; Must-to-Should, 15% share and packaging change set by the author | Topic evidenced; details not confirmed |
+| D26 to D31 | Author (Bloodmoon, plot size, coin cap, season length, launch-value rule, closure rule) | Not evidenced |
 
 ## Rejected and deferred
 - **REJECTED:** tree-heart reveal, newcomer shield, prestige, Robux plot-steal, sprinklers, treadmills, Upgrade shop, Sell Stand, fruit economy, aging trees, direct movement-speed boost model, gamepasses, subscriptions, paid RNG/luck/mutation chances/growth/processing skips/event beacons/combat advantages, other Developer Products, paid display capacity.
