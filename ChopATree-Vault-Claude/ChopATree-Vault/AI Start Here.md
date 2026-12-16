@@ -2,49 +2,70 @@
 title: AI Start Here
 tags: [process, ai, handoff]
 created: 2026-12-13
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # AI Start Here — Chop A Tree
 
 Mandatory entry point for every AI account. This is navigation, not a replacement for source documents.
 
-> [!important] Design authority since 2026-12-15
-> Read [[Nugget Concept Master Guide]] v1.0 first. It replaces the v0.3 PDF as the design reference, decides every former owner question (D18 to D31), and holds the Phase 0 finishing process. Live playtesting is paused by the owner (D18).
+## Authority and roles
 
-## Current state (evidence dated 2026-12-13; owner decision recorded 2026-12-14)
-- One production: Roblox place ChopAtree, place ID `99568640958553`, universe ID `10781856284`.
+- Owner is project director and final authority.
+- [[Nugget Concept Master Guide]] v1.0 is the current design authority; the v0.3 PDF and older v0.3 tabs are historical references where they conflict.
+- ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub, testing and project records.
+- Claude accounts provide separate documentation, architecture and independent QA/code-review work. Do not edit the same files or Studio place concurrently.
+- One active writer per task. Only one AI edits the live Rustudio place at a time.
+
+## Current implementation status (2026-12-16)
+
+- Production place: ChopATree, PlaceId `99568640958553`, UniverseId `10781856284`. Do not open or publish it without a specific approved task.
+- Isolated Phase 0 test place: PlaceId `122381743902063`, UniverseId `10787052135`.
 - Owner operates through Rustudio on Android.
-- Phase 0 modules and five repairs are in shared Studio source. Latest connected Studio run: **161 passed, 0 failed, 11 LIVE-ONLY skipped**. MOCK and STUDIO passes do not prove live-only behavior.
-- Phase 0 is **implemented and Studio-verified; live acceptance remains outstanding**. Its original "all acceptance tests pass" exit condition remains unmet. Preserve the historical 161 passed / 0 failed / 11 LIVE-ONLY skipped result; skipped checks are not passes.
-- Owner decision D17 (2026-12-15) supersedes D16's scheduling deferral and makes Phase 0 live-test preparation and acceptance the immediate priority. Begin with source inspection, bounded test plans, safeguards, and test-place readiness.
-- D17 does **not** itself authorize publishing, live DataStore access, multi-server execution, purchases, or Robux spending. Obtain explicit owner approval for each defined live-test batch before executing it. Read [[Decisions#Approved development-process decision|D17]] and [[03 Development/Phase Tracker]].
-- The five repaired Luau source files are archived and fingerprint-verified in [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]]. The separate pre-repair backup remains rollback-only; never mistake it for repaired code.
-- The original pre-repair backup and manifest are rollback-only. Never overwrite or delete them.
+- Historical Phase 0 Studio regression: **161 passed, 0 failed, 11 LIVE-ONLY skipped**.
+- Batch A: **PASS WITH EVIDENCE LIMITATIONS**. T3b procedure PARTIAL; network type/numeric RTT UNVERIFIED; final A1/A5 live smoke owner-reported without screenshot, with Studio corroboration.
+- Batch B Studio preflight: **PASS** (fake-store 15/15; actual Player Studio Mock lifecycle; guarded Main Studio refusal; relevant scripts compile).
+- Batch B live: **NOT RUN / UNVERIFIED**. No live profile load, marker write, fresh-server rejoin, release check or key deletion.
+- Owner reports test-place version 45 was saved and published. This is not independently verified as the current Published version or as the version running on a live server.
+- Latest Rustudio inspection returned disconnected/backgrounded; mode, dirty state and any remaining Play session are UNVERIFIED.
 
-## Read order
-1. [[Working Agreement]] — roles, authority, environment, evidence and change control.
-2. [[Operating Rules]] and [[Engineering Standards]] — engineering constraints.
-3. [[Game Bible]] — design intent.
-4. [[Decisions]] and [[Conflicts and Superseded]] — approved decisions and rejected/superseded ideas.
-5. [[Phase Tracker]], [[Dev Log]], and [[Phase0-Closeout-Dec13|Phase 0 Closeout]] — current progress and evidence.
-6. Relevant system notes and [[Script Registry]] before code changes.
-7. [[Technical Debt Register]] before touching known findings.
+## Approved Batch B boundary
+
+Owner approval dated 2026-12-16 covers only B1–B5 + B10 in the isolated test place, with two publications to that place only and cleanup of only `P0B_Player_1692466097` in `P0_PlayerProfiles_BatchB_20261215`.
+
+- Owner UserId: `1692466097`
+- Prefix: `P0B_Player_`
+- Run marker: `P0B-20261216-R1`, single-use
+- Studio live-store flag remains false; Studio must use ProfileStore.Mock.
+
+B6 observer, B7 shutdown, B9 live request flooding, production place/data, other profiles, purchases, receipts, Robux, analytics delivery and gameplay are excluded. Batches C and D remain separately gated. See [[03 Development/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]].
+
+## Mandatory read order
+
+1. [[Working Agreement]]
+2. [[Operating Rules]] and [[Engineering Standards]]
+3. [[Nugget Concept Master Guide]]
+4. [[Decisions]] and [[Conflicts and Superseded]]
+5. [[Phase Tracker]] and [[Dev Log]]
+6. Relevant system notes and [[Script Registry]]
+7. [[Technical Debt Register]]
 
 ## Non-negotiable rules
-- Owner has final authority.
-- Inspect current source/runtime before implementation; documentation alone does not prove live state.
-- One active writer per task; one active AI editor in shared Studio.
-- Stop writes immediately if Team Create disconnects.
-- Keep gameplay, economy, inventory, receipts and persistence server-authoritative.
-- No production DataStore, real purchase, publish, destructive change, or merge without explicit owner approval.
-- `main` is the Obsidian sync branch. AI documentation changes go to separate branches; never merge without owner approval.
-- Never fabricate code, hashes, test results, file paths, or authorship.
-- Distinguish MOCK, STUDIO and LIVE evidence. Report PASS / FAIL / PARTIAL / SKIP / UNVERIFIED.
-- Preserve historical findings; add dated corrections instead of silently erasing history.
 
-## Immediate priorities
-1. Preserve the verified repaired-source archive and keep the original pre-repair archive unchanged.
-2. Resume Phase 0 live-acceptance work as the immediate priority: inspect the current test harness and prepare Batch A's exact plan first.
-3. Do not execute a live batch until its bounded plan is presented and explicitly approved by the owner; D17 is not blanket execution authorization.
-4. Keep all live tests isolated from production data/products; resolve approved technical debt only after current-code inspection and required approval.
+- Inspect current code and runtime before changing them.
+- Documentation is not proof of implementation; compilation is not runtime proof; MOCK/STUDIO is not LIVE.
+- Report PASS / FAIL / PARTIAL / SKIP / UNVERIFIED and label MOCK / STUDIO / LIVE.
+- Keep gameplay, economy, inventory, receipts and persistence server-authoritative.
+- Validate every client request; prioritize mobile performance.
+- Never access production DataStores or production player profiles for testing.
+- Never expand the approved Batch B boundary or spend Robux / test purchases under this approval.
+- Stop writes immediately if Rustudio/Team Create disconnects or synchronization is ambiguous.
+- Preserve historical findings and rollback archives; never fabricate hashes, logs, paths or test results.
+
+## Immediate work
+
+1. Reconnect Rustudio and inspect session state before any Studio action.
+2. Independently verify the currently published isolated test-place version and live server PlaceVersion, PlaceId, UniverseId, JobId and exact configuration.
+3. If all guards match, execute only the approved Batch B sequence and stop on any ambiguity.
+4. After verified B10, restore exact version-33 Data/Config and original Main, remove the temporary probe, verify rollback and publish the restored isolated test place as the second approved publication.
+5. Keep all excluded tests and production work out of this batch.
