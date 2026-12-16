@@ -2,20 +2,20 @@
 title: AI Start Here
 tags: [process, ai, handoff]
 created: 2026-12-13
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # AI Start Here — Chop A Tree
 
 Mandatory entry point for every AI account. This is navigation, not a replacement for source documents.
 
-## Current state (evidence and owner decisions updated 2026-12-15)
+## Current state (evidence and owner decisions updated 2026-12-16)
 - One production: Roblox place ChopAtree, place ID `99568640958553`, universe ID `10781856284`.
 - Owner operates through Rustudio on Android.
 - Phase 0 modules and five repairs are in shared Studio source. Latest connected Studio run: **161 passed, 0 failed, 11 LIVE-ONLY skipped**. MOCK and STUDIO passes do not prove live-only behavior.
 - Phase 0 is **implemented and Studio-verified; live acceptance remains outstanding**. Tier B synthetic cross-server ProfileStore handoff passed LIVE on 2026-12-15 (18 A writes, A release, distinct-server B acquisition, 3 B writes, B release, readback release; 2 JobIds; no active session). Remaining Batch B restart/rejoin, failure/throttling, shutdown and player-profile integration checks are still open. The original "all acceptance tests pass" exit condition remains unmet. Preserve the historical 161 passed / 0 failed / 11 LIVE-ONLY skipped result; skipped checks are not passes. See [[03 Development/Phase0-Tier-B-Live-Evidence-2026-12-15]].
-- Owner decision D17 (2026-12-15) supersedes D16's scheduling deferral and makes Phase 0 live-test preparation and acceptance the immediate priority. Begin with source inspection, bounded test plans, safeguards, and test-place readiness.
-- D17 does **not** itself authorize publishing, live DataStore access, multi-server execution, purchases, or Robux spending. Obtain explicit owner approval for each defined live-test batch before executing it. Read [[Decisions#Approved development-process decision|D17]] and [[03 Development/Phase Tracker]].
+- Owner decision D17 (2026-12-15) makes Phase 0 live-acceptance work the immediate priority. The exact Batch B scope B1–B5 + B10 was explicitly approved by the owner on 2026-12-16; B6, B7, B9 live request flooding, production data, purchases/receipts, Robux, analytics delivery, and gameplay remain excluded. Other live-test batches still require their own explicit approval. Read [[Decisions#Approved development-process decision|D17]], [[03 Development/Phase Tracker]], and [[03 Development/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]].
+- Isolated test place `122381743902063` / universe `10787052135`: guarded Batch B Main and probe are staged and saved as version 45, not published. Studio compilation and the Studio Run guard test passed. No live Batch B DataStore request or profile-key operation has occurred. The latest published version remains UNVERIFIED and must be checked before the approved temporary publication.
 - The five repaired Luau source files are archived and fingerprint-verified in [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]]. The separate pre-repair backup remains rollback-only; never mistake it for repaired code.
 - The original pre-repair backup and manifest are rollback-only. Never overwrite or delete them.
 
@@ -41,7 +41,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Preserve historical findings; add dated corrections instead of silently erasing history.
 
 ## Immediate priorities
-1. Preserve the verified repaired-source archive and keep the original pre-repair archive unchanged.
-2. Resume Phase 0 live-acceptance work as the immediate priority: inspect the current test harness and prepare Batch A's exact plan first.
-3. Do not execute a live batch until its bounded plan is presented and explicitly approved by the owner; D17 is not blanket execution authorization.
-4. Keep all live tests isolated from production data/products; resolve approved technical debt only after current-code inspection and required approval.
+1. Preserve the verified repaired-source archive and the saved version-45 isolated Batch B preflight backup; keep the original pre-repair archive unchanged.
+2. Verify the latest published version of the isolated Batch B test place in Version History; reconcile it against saved version 45 before publishing.
+3. Execute only the already-approved B1–B5 + B10 live sequence after baseline verification, then restore and publish the exact version-33 rollback sources.
+4. Keep B6/B7/B9, production data, purchases/receipts, Robux, analytics delivery, and gameplay outside this batch.
