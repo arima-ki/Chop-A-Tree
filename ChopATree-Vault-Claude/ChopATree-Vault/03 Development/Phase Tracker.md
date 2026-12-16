@@ -11,7 +11,7 @@ updated: 2026-12-16
 # Phase Tracker
 
 > [!important] Owner update (2026-12-16)
-> The owner now reports that isolated test-place version 45 was both saved and published. This supersedes the earlier owner-independent status note that only Save was known. It remains OWNER-REPORTED: the current Published version and actual live server PlaceVersion/PlaceId/UniverseId/JobId have not been independently verified. No Batch B live DataStore operation has occurred.
+> Rustudio Output seq56 records Publish success for version 45. The corrected R2 guarded build is now saved as version 46 (Output seq95; 195 instances; `unsaved_changes=false`) but is not yet published. The current live server PlaceVersion/PlaceId/UniverseId/JobId remain unverified. No Batch B live DataStore operation has occurred.
 
 
 ## 2026-12-16 — Batch B guarded preflight in Rustudio (saved version 45; live not run)
@@ -81,7 +81,7 @@ See [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]], [[Phase0-Bat
 | Batch | Checks to complete | Restrictions |
 |---|---|---|
 | A — boot/network | **PASS WITH EVIDENCE LIMITATIONS (2026-12-15).** T2, T3a, T3b outcome, require/init failure, restoration, and final boot outcome observed. T3b procedure PARTIAL; network type/RTT UNVERIFIED. | Completed in isolated test place only; restored stable version 33. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. |
-| B — data/session | **Approved scope: B1–B5 + B10 only.** Studio preflight PASS: guarded Main/probe installed, all four relevant scripts compile, Studio Run guard refuses activation, and test place saved as version 45. Live player-profile load/save/rejoin/release and exact-key cleanup remain UNVERIFIED; no live DataStore operation has occurred. | Dedicated non-production store/key only. The owner reports version 45 saved and published, and Rustudio Output seq56 records Publish success. Independently verify the Published version and live server metadata before any profile operation. B6, B7, B9, production data, purchases/receipts, analytics delivery, and gameplay are excluded. |
+| B — data/session | **Approved scope: B1–B5 + B10 only.** Studio preflight PASS: guarded Main/probe installed, all relevant scripts compile, Studio Run guard refuses activation. Version 45 has a Publish event; corrected R2 build is saved as version 46 but not yet published. Live player-profile load/save/rejoin/release and exact-key cleanup remain UNVERIFIED. | Dedicated non-production store/key only. Publish version 46 to the isolated test place, then verify the actual live server metadata before any profile operation. B6, B7, B9, production data, purchases/receipts, analytics delivery, and gameplay are excluded. |
 | C — analytics | Creator Hub event delivery and analytics budget under controlled concurrency | Isolated test experience; define expected event/dashboard evidence. |
 | D — receipts | Real Developer Product receipt delivery and Roblox retry/idempotency | Separate batch; isolated test product; explicit approval before any purchase or Robux spend. |
 
@@ -100,7 +100,7 @@ Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, r
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
-1. Verify the latest **published** version of the isolated test place in Creator Dashboard Version History. The owner later reported version 45 saved and published. Independently verify the Published entry and live server metadata before any profile operation.
+1. Verify the latest **published** version of the isolated test place in Creator Dashboard Version History. Version 45 has a Publish event; version 46 is the corrected saved build and is not yet published. Publish version 46 and independently verify the live server metadata before any profile operation.
 2. Publish the saved version-46 corrected R2 guarded Batch B build to the isolated test place only. Confirm the actual live server's PlaceVersion, PlaceId, UniverseId, JobId, and exact configuration before any profile load.
 3. Execute only the approved sequence: owner first join B2/B3; owner leaves and waits for first-server B5 PASS before rejoining; fresh-JobId marker readback B4; owner leaves the rejoin server and the probe performs exact-key B10 cleanup. Stop on any guard, save, session, shutdown, or deletion ambiguity. No automatic retry.
 4. After B10 evidence, restore the exact version-33 Data/Config baselines and original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored isolated test place. This restoration publication remains test-place-only.
@@ -123,13 +123,6 @@ The owner UserId `1692466097` was corroborated from the active Rustudio Roblox s
 ## 2026-12-16 — Batch B probe shutdown-race correction
 
 Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yielding raw `GetAsync` but not after it returned. Shutdown could begin while the read was in flight. The probe now re-checks `IsClosing` immediately after the read and fails closed before interpreting an inactive session. Updated Studio Luau compile: **PASS**, 25 functions, 1,233 optimized instructions / 1,424 O0. Studio Run guard: **PASS**, Main refused to start in Studio. No live DataStore operation occurred.
-
-
-## 2026-12-16 — Current Batch B preflight correction
-
-- Current single-use run marker: `P0B-20261216-R2`. R1 was burned by the version-45 deployment and retired without a live owner join or DataStore operation.
-- Probe's release verifier now checks `ProfileStore.IsClosing` both before and after the yielding uncached `GetAsync`; shutdown during the read fails closed.
-- Updated Probe compile: PASS, 25 functions, 1,233 optimized instructions / 1,424 O0. Studio Run guard: PASS. Live Batch B remains NOT RUN.
 
 
 ## 2026-12-16 — Current Batch B preflight correction
