@@ -24,10 +24,10 @@ This document records the bounded Batch B live test scope explicitly approved by
 | DataStore | P0_PlayerProfiles_BatchB_20261215 |
 | Key prefix | P0B_Player_ |
 | Exact owner key | P0B_Player_1692466097 |
-| Run marker | P0B-20261216-R1 (single-use) |
+| Run marker | P0B-20261216-R2 (single-use replacement) |
 | Studio live-store flag | false; Studio must use ProfileStore.Mock |
 
-**Run marker is single-use.** It may only identify this one authorized execution. Do not reuse it after any deployment or owner join attempt, even if cleanup succeeds. Any retry must use a new marker, update the probe and this record, and must not treat a retained marker from an earlier run as evidence for the new run.
+**Run marker is single-use.** It may only identify this one authorized execution. Do not reuse it after any deployment or owner join attempt, even if cleanup succeeds. Any retry must use a new marker, update the probe and this record, and must not treat a retained marker from an earlier run as evidence for the new run. The original R1 marker was burned by the version-45 deployment and is retired; it was not used for a live owner join or DataStore operation. R2 is the replacement marker for the next single authorized execution.
 
 Only the isolated test place is in scope. Production places, production DataStores, other players' profiles, receipts, purchases, Robux, analytics delivery, and gameplay are excluded.
 
@@ -99,3 +99,10 @@ This test is a real DataStore operation and will create persistent test data. It
 ## Approval record
 
 **APPROVED by the owner on 2026-12-16:** exact B1–B5 + B10 scope in this document, including two isolated-test-place publications and exact dedicated test-key cleanup. B6, B7, B9 live request flooding, production places/data, other player profiles, purchases, receipts, Robux, analytics delivery, and gameplay remain excluded. Any material scope change requires fresh approval.
+
+
+## 2026-12-16 — Run marker rotation and shutdown-read correction
+
+The first guarded publication used `P0B-20261216-R1`. Because the probe's single-use rule burns a marker on deployment, R1 is retired even though no live owner join or DataStore operation occurred. The replacement marker is `P0B-20261216-R2`; it must not be reused after its deployment/join attempt.
+
+Static review found a shutdown race in B5/B10 session-release verification: `GetAsync` yields, so shutdown could begin after the pre-read check. The probe now re-checks `ProfileStore.IsClosing` immediately after the read returns and fails closed before interpreting `ActiveSession`. Luau compile PASS; Studio guard PASS; no live DataStore operation has occurred.
