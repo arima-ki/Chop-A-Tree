@@ -111,3 +111,8 @@ Static review found a shutdown race in B5/B10 session-release verification: `Get
 ## Run-marker and publication clarification (2026-12-16)
 
 The run marker is consumed by the first owner join/test attempt, not by a publication that occurs without an owner join. This permits publishing a corrected guarded build before the single live execution. Any owner join/test attempt consumes the marker regardless of outcome; a retry requires a new marker and new guarded build. R1 was retired conservatively during the code correction; R2 is the current marker.
+
+
+## Corrected guarded build state (2026-12-16)
+
+The version-45 Publish event is recorded in Rustudio Output seq56. After the shutdown-read fix and R2 marker rotation, the corrected guarded build was saved as version 46 (Output seq95; 195 instances; `unsaved_changes=false`). Version 46 is not yet published. Publish only this corrected build to the isolated test place, then verify the live server's exact PlaceVersion, PlaceId, UniverseId, JobId and configuration before B2/B3. No live DataStore request has occurred.
