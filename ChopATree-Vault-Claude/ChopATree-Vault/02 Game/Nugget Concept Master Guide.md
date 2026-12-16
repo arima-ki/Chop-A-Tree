@@ -4,15 +4,15 @@ tags:
   - game
   - master-guide
   - design
-version: 1.0
+version: 1.1
 created: 2026-12-15
 supersedes: nugget_concept.pdf (master document v0.3)
-source: nugget_concept.pdf v0.3, vault Decisions D1-D17, owner instructions of 2026-12-15
+source: nugget_concept.pdf v0.3, vault Decisions D1-D33, owner instructions through 2026-12-17
 ---
 
-# Chop A Tree: Master Guide v1.0
+# Chop A Tree: Master Guide v1.1
 
-This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Every design question that v0.3 left undecided is decided here by the owner's grant of full authority on 2026-12-15. Nothing in this guide waits for an answer.
+This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Version 1.1 incorporates the owner's 2026-12-17 Index, Pet Index and HUD design update; see D32–D33. Every design question that v0.3 left undecided is decided here by the owner's grant of full authority on 2026-12-15. Nothing in this guide waits for an answer.
 
 The PDF stays in the vault as a historical snapshot. When this guide and the PDF disagree, this guide wins. The vault tabs (Systems, Economy, Data and Remotes and the others) describe v0.3 and are updated from this guide; until they are, this guide wins there too.
 
@@ -48,7 +48,7 @@ The PDF stays in the vault as a historical snapshot. When this guide and the PDF
 | Step | Player moment | System |
 |---|---|---|
 | SEE | Rare tree beam and one toast | S1 |
-| WANT | Glowing stump, an encyclopedia gap, a rival's rank | S16, S17 |
+| WANT | Glowing stump, an Index gap, a rival's rank | S16, S17 |
 | RACE | Run the track; speed matters | S11 |
 | COMPETE | Damage race, then bat fights over the stump | S3, S5 |
 | EXTRACT | The tree falls and the stump drops | S3, S4 |
@@ -58,7 +58,7 @@ The PDF stays in the vault as a historical snapshot. When this guide and the PDF
 | UPGRADE | Axes, training, totems, expansion | S11, S13, S14 |
 | DISCOVER MORE | Mutations, species, events, seasons | S15, S18 |
 
-**Loop lengths.** Core loop: chop, fight, carry, deliver, convert, plant, then the tree pays every second; about 45 to 130 s per tree for an average player (model estimate). Session loop: hunt rare trees, train, buy the next axe, answer a weather strike. Meta loop: fill the encyclopedia, build a showcase, climb boards (days to weeks). Return loop: offline earnings (cap 8 h), daily goals, seasons.
+**Loop lengths.** Core loop: chop, fight, carry, deliver, convert, plant, then the tree pays every second; about 45 to 130 s per tree for an average player (model estimate). Session loop: hunt rare trees, train, buy the next axe, answer a weather strike. Meta loop: fill the Index, build a showcase, climb boards (days to weeks). Return loop: offline earnings (cap 8 h), daily goals, seasons.
 
 **Pillars**
 1. See it, want it, race for it.
@@ -137,7 +137,7 @@ One contract per system. "Server" means the Roblox server is the authority and t
 
 **S15 Mutations and weather.** A tree carries one mutation. Each weather rolls on its own timer. When one triggers, each online player has a 25% chance of being struck: "Your land has been struck!" and a small area appears at a random clear spot on their own plot, never on a tree. A plot with no clear ground is skipped. The area disappears after about 5 minutes if unplanted. Only fresh seeds can use it. Weather luck is free and shifts only the size roll; the income multiplier of a mutation is separate (section 5.7). Bloodmoon: ordinary weather per D26.
 
-**S16 Encyclopedia.** Per species: discovered, first date, best size class, mutations seen, best specimen, event discoveries. A species is discovered on first delivery and grown on first planting. A mutation is discovered when a mutated specimen is first delivered or planted. Nothing is ever removed. Milestones at 25, 50, 75 and 100% reward status, pedestal slots and board points, never a new currency. Plain list screen.
+**S16 Index.** The former Encyclopedia is renamed and redesigned as the Index, with two sections: Tree Index and Pet Index. The Tree Index contains every tree type currently in the game. Locked entries show a recognizable silhouette or blank/obscured model shape; unlocked entries show the proper tree UI image/model and are selectable. The selected tree panel shows name, description, first-unlocked date, rarity and general base passive income per second. That income is a catalogue reference only: exclude mutation multipliers, totem bonuses, player-specific bonuses and temporary effects. First-unlock history is permanent and is not erased if a planted specimen is destroyed. Tree discovery is distinct from inventory and planted specimens. The Pet Index appears below the Tree Index in the overall Index UI and is reached by a left-side navigation control. It contains all pet types currently defined in the game, grouped by rarity. Locked entries show silhouettes; unlocked entries show pet name, rarity, passive benefits and date unlocked when obtained through hatching. Pet species, abilities, benefit values, rarity weights, hatching/acquisition rules and equipment capacity remain OPEN/DEFERRED; do not invent them. The Index's UI presentation is owner-approved, but this does not bring pets or eggs into launch implementation. Tree and pet discovery history is server-owned. Milestones at 25, 50, 75 and 100% reward status, pedestal slots and board points, never a new currency. See [[Tree Index, Pet Index and HUD Specification]].
 
 | Mutation | Source and player action | Status |
 |---|---|---|
@@ -160,7 +160,7 @@ One contract per system. "Server" means the Roblox server is the authority and t
 | Seasonal framework | APPROVED, Phase 6 | Season-keyed data pack; entries return in a later season |
 | Species behaviors (Rootbound, Heat-building) | DEFERRED | Not launch requirements |
 
-**S19 Eggs and pets.** DEFERRED past launch (D21). Names are kept in section 8.7 for later. If ever built: earn-only, never bought with coins or Robux, odds disclosed.
+**S19 Eggs and pets.** Pet and egg gameplay/acquisition remain DEFERRED past launch under D21. The owner has separately approved the Pet Index presentation and equipped-pet HUD specification (D33); this does not approve pet implementation, hatching, egg shops, pet abilities, benefit values, rarity weights or equipment capacity. If ever built: earn-only, never bought with coins or Robux, odds disclosed.
 
 **S20 Tap-chop timing.** A single-tap timing mark per swing gives bonus damage. Built only after the core is stable, with server lag tolerance and an anti-autoclick check.
 
@@ -367,7 +367,7 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | stumps, seeds | Counts per species |
 | specimens | Records for special items |
 | plot | Expansion level, planted specimens, totems, pedestals |
-| encyclopedia | Per species data |
+| treeIndex | Per-tree discovery state and first-unlocked UTC timestamp; lifetime collection history |\n| petIndex | Per-pet discovery state and first-unlocked UTC timestamp where applicable; equipped state only when pet gameplay is approved |
 | goals, season | Progress, season id and points |
 | queue | Seed machine queue |
 | onboarding, stats | Step reached, counters |
@@ -425,7 +425,7 @@ One server-side wrapper. The platform limit is 120 + 20 x CCU requests per minut
 - **Onboarding funnel:** 1 joined, 2 first swing, 3 first tree felled, 4 stump picked up, 5 reached the lobby, 6 first seed converted, 7 first tree planted, 8 bought the Stone axe, 9 first training session, 10 took part in a spectacle, 11 first stump stolen or lost.
 - **Economy:** sources TreeIncome (aggregated), OfflineEarnings, GoalReward, CoinProduct; sinks AxeShop, Station, RunMultiplier, Totem, Expansion.
 - **Progression:** path AxeTier, levels 1 to 6.
-- **Custom (at most 100 names):** TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, EncyclopediaDiscovery, ShopOpened, ProductPrompted, ProductGranted, BoostActivated, BoostExpired, GoalClaimed.
+- **Custom (at most 100 names):** TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, IndexTreeDiscovery, IndexPetDiscovery, ShopOpened, ProductPrompted, ProductGranted, BoostActivated, BoostExpired, GoalClaimed.
 - **Health:** a sampled server memory event, and the Error Report checked one hour after every publish.
 
 ## 8. Content
@@ -470,8 +470,8 @@ Egg names kept for later: Wild, Enchanted, Ancient, Primal, Mystic, Eternal. Pet
 
 Design for the phone first, check on PC. Baseline test phone Infinix Smart 9. Target at least 30 FPS on every supported device.
 
-- **HUD:** coins, +rate, carry indicator, bat button, objective arrow while a spectacle is active, small indicators for active speed and luck boosts, Leave during training only. Mobile uses one contextual action button; everything else is a ProximityPrompt or a tap in the world.
-- **Windows** (four shops, catalog, encyclopedia, goals, boards) appear only when the player taps something and close with one tap. They never appear by themselves.
+- **HUD:** left-side Shop and Index entry points; bottom-left coin balance and income-rate display; carry indicator, bat button, objective arrow while a spectacle is active, small indicators for active speed and luck boosts, Leave during training only. The right-side panel is reserved for equipped-pet cards showing pet icon, name, rarity and passive benefit. It is a compact equipped summary, not the full Pet Index. Do not assume an equipment capacity; it remains OPEN. Pet state and benefits are server-authoritative. If pets are not implemented, this panel remains an approved future UI specification and must not display fabricated pets. Mobile uses one contextual action button; everything else is a ProximityPrompt or a tap in the world.
+- **Windows** (four shops, catalog, Index with Tree Index and Pet Index navigation, goals, boards) appear only when the player taps something and close with one tap. They never appear by themselves.
 - **Notifications:** one single-line toast at the top, about 4 s, one at a time.
 - **Touch targets** are large and never overlap. Text at least 14 px. Respect safe areas.
 - **Planting** is tap-to-plant with a ghost showing valid or invalid ground. The shovel asks one confirm tap.
@@ -479,7 +479,7 @@ Design for the phone first, check on PC. Baseline test phone Infinix Smart 9. Ta
 - **Feedback:** every action gets two channels (visual and audio) within about 50 ms.
 - **Effects:** Hero, Standard and Ambient tiers. Quality High, Medium, Low chosen by device; Low keeps silhouettes, beams and sounds and drops secondary particles and screen effects. StreamingEnabled for the track, a tree cap per biome, pooled and limited particles, hit effects on the client only. A smooth-rendering option is in Settings (APPROVED).
 - **Performance test:** a 10-minute session on the Infinix Smart 9 with no FPS decay and flat memory. Exact memory, texture and particle budgets are set from the first baseline-phone profile and recorded in Config notes; they are not guessed here.
-- **Accessibility:** colour is never the only signal; every sound has a visual twin; screen shake can be turned off.
+- **Index entries:** locked tree and pet entries use recognizable silhouettes; unlocked entries reveal their proper image/model. Rarity must not rely on colour alone. Tree and pet cards share a consistent layout and remain readable on mobile.\n- **Equipped pets:** the right-side HUD uses compact cards/labels for each equipped pet: icon, name, rarity and passive benefit. Capacity remains OPEN.\n- **UI inspiration:** use the owner-supplied Roblox screenshot only for the left Shop button, left Index button, bottom-left currency display, and right-side Animals panel reinterpreted as equipped-pet cards. Ignore Daily Rewards, level bar, bottom-right boosts and unrelated elements. Treat it as layout inspiration, not a pixel-perfect spec.\n- **Accessibility:** colour is never the only signal; every sound has a visual twin; screen shake can be turned off.
 
 ## 10. Growth and live operations
 
