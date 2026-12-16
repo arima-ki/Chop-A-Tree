@@ -155,7 +155,7 @@ local function getRawDataStore(): any
 	return rawDataStore
 end
 
-local function waitForSessionRelease(expectedJobId: string, allowReacquired: boolean, timeoutSeconds: number): (boolean, string)
+local function waitForSessionRelease(expectedJobId: string, timeoutSeconds: number): (boolean, string)
 	local deadline = os.clock() + timeoutSeconds
 	repeat
 		local ok, record = pcall(function()
@@ -184,10 +184,7 @@ local function waitForSessionRelease(expectedJobId: string, allowReacquired: boo
 			return false, "active-session metadata is malformed or belongs to another place"
 		end
 		if session[2] ~= expectedJobId then
-			if allowReacquired then
-				return true, "reacquired on a different JobId"
-			end
-			return false, "the key is active on an unexpected JobId; deletion was refused"
+			return false, "the key moved to another JobId before release was observed; takeover is not a clean PlayerRemoving release"
 		end
 		task.wait(2)
 	until os.clock() >= deadline
@@ -209,7 +206,7 @@ local function cleanupAfterRejoin(player: Player)
 		log("B10 FAIL: local Data profile/Trove release was not observed; key was retained.")
 		return
 	end
-	local inactive, reason = waitForSessionRelease(game.JobId, false, 30)
+	local inactive, reason = waitForSessionRelease(game.JobId, 30)
 	if not inactive then
 		log("B10 FAIL: " .. reason .. "; key was retained.")
 		return
@@ -237,7 +234,7 @@ local function inspectFirstRelease(player: Player)
 		log("B5 FAIL: Data profile/Trove cleanup was not observed on PlayerRemoving.")
 		return
 	end
-	local released, reason = waitForSessionRelease(game.JobId, true, 30)
+	local released, reason = waitForSessionRelease(game.JobId, 30)
 	if released then
 		log("B5 PASS: PlayerRemoving cleanup observed; the first JobId no longer owns the exact profile session (" .. reason .. ").")
 	else
