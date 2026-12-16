@@ -1,5 +1,3 @@
--- Reconstructed rollback draft from the archived Batch B Config snapshot and the recorded original PlayerData / Player_ identifiers.
--- Not byte-for-byte verified against the pre-Batch-B live Config; verify against a saved baseline before rollback publication.
 --!strict
 -- Every tunable number lives here (Gameplan Hub: Data & Remotes section 1).
 -- Values are copied from the Hub (master v0.3). DRAFT numbers are untested: change them here, never inline.
