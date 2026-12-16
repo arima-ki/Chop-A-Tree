@@ -1,3 +1,38 @@
+## 2026-12-17 — R3 candidate compile and fake-store verification (ChatGPT / Rustudio / GitHub)
+
+- Reconciled the Batch B repository state: PR #24 had already been merged to `main` (merge commit `59a27030c518203fa7f1eac8d12b449181d46b77`), despite its title/body still saying draft. Its R3 candidate uses the separate proposed namespace `P0_PlayerProfiles_BatchB_20261216_R3`, prefix `P0B_R3_Player_`, exact owner key `P0B_R3_Player_1692466097`, and run ID `P0B-20261216-R3`. This did not update the open Studio place or authorize a live request.
+- Compiled the merged R3 Probe, Data, Config, Main, and fake-store Harness through Roblox Studio's Luau compiler: all returned `ok=true`. Compiler results: Probe 27 functions / 1,528 instructions; Data 25 / 1,095; Config 2 / 142; Main 1 / 129; Harness 51 / 2,152.
+- Found a test defect during review: H15 called `Data._test.keepAliveStatus`, but the helper was not exposed through the test seam. Added that one-line test-only export in PR #25; merged at `16ca3c17ecca0dba92a4e53a0f3a87acc67fbc41`.
+- Re-ran the complete Studio fake-store harness using the R3 candidate Config/Data in the isolated test place's Edit DataModel: **16/16 PASS, 0 FAIL** (H0–H15), `storeRestored=true`, `liveStoreInStudio=false`. Output seq35 records the summary. This is MOCK/fake-store verification, not live DataStore evidence.
+- Restored the original loaded Studio Config, Data, and Phase0BatchBProbe sources after the harness run. Readback confirms the open place remains on the R2 namespace/run ID and the original R2 boot configuration; no R3 source was left installed. Studio Save reported success in Output seq44; the final session readback is Edit mode, saved place version 48, `unsaved_changes=false`. No Publish was performed.
+- PR #25 had no GitHub Actions workflow runs and no formal review submissions/threads at the time checked; manual compile and Studio fake-store evidence are recorded above.
+- R2 remains consumed with unknown cleanup state; its key was not read, overwritten, or deleted. No R3 live DataStore request, owner join/rejoin, key cleanup, publication, production edit, purchase, receipt, or Robux operation occurred.
+- R3 live execution remains blocked pending a renewed exact live-scope approval for the R3 namespace/key and a verified no-profile keepalive account if that path is required. B6 remains excluded; `ObserverUserId` stays nil. The next live run must capture first-server B5 evidence before any B4 rejoin, then perform B10 only after verified fresh-server rejoin and release.
+
+---
+
+## 2026-12-16 — R3 isolated namespace correction
+
+- A follow-up preflight found that the retained R2 marker prevents an R3 run from using the original R2 key: the corrected probe intentionally refuses to overwrite a marker from another run.
+- Updated only the R3 branch snapshots so Config, Main, and the probe target the new isolated namespace `P0_PlayerProfiles_BatchB_20261216_R3`, prefix `P0B_R3_Player_`, and exact owner key `P0B_R3_Player_1692466097`. This is separate from R2's untouched `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_1692466097`.
+- Updated the approval record: the new R3 namespace/key and no-profile keepalive admission require explicit, renewed live-scope approval. R2 remains unknown-cleanup/retained; no read, overwrite, or delete was attempted.
+- These are source/documentation edits on the review branch only. No live DataStore request, publish, Studio source edit, R3 run, or key cleanup occurred.
+
+---
+
+## 2026-12-16 — Batch B R3 remediation candidate prepared (ChatGPT / GitHub + Rustudio compiler)
+
+- Created isolated branch `phase0-batch-b-r3-hardening-2026-12-16` from current `main`; `main` remains unchanged.
+- Recorded the actual R2 outcome in the Batch B approval record: B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; exact-key cleanup not confirmed. R2 is consumed and must not be reused.
+- Hardened the archived server-only probe for R3: single-use marker `P0B-20261216-R3`; B3 confirmation flag is only armed after the initial exact `Data.saveConfirmed` predicate succeeds; B4 and the release inspection reject unconfirmed markers; B2 bounded profile wait is 125 seconds; B5/B10 acceptance outcomes emit Warning-level evidence; B10 rechecks `ProfileStore.IsClosing` around yielding removal/readback and maps shutdown races to UNVERIFIED.
+- Added a separate optional `KeepAliveUserId` path to the archived test Data source. It returns before Trove creation or any ProfileStore call. The field is nil in Config and Main, and the probe requires exact identity parity. `ObserverUserId` remains nil; B6 remains excluded; no real keeper account is configured.
+- Added H15 to the existing Studio fake-store harness for keepalive identity validity, nil-disabled behavior, and owner/observer overlap rejection. H0–H14 historical result is 15/15 PASS. H15 has been compiler-checked but not executed.
+- Rustudio Luau compiler returned `ok=true` for Probe, Data, Config, Main, and Harness. These are syntax/compile checks only, not runtime or live DataStore verification.
+- Branch currently contains six modified Batch B source/approval files plus this Dev Log update. Draft PR review is pending. No edits were applied to the open Studio version 47 place; no save, publish, DataStore request, R3 live run, key cleanup, or production change occurred.
+- R3 live execution remains blocked until the actual keeper account UserId is verified/configured and a renewed exact live-test scope is approved. Keep R2's exact key untouched until its active-session status can be safely established.
+
+---
+
 ## 2026-12-16 — Final Batch B Studio regression, cleanup, and saved state
 
 - Re-ran the complete H0–H14 fake-store harness after the final typed observer-guard validation. **15/15 PASS, 0 FAIL**; tool result returned `storeRestored=true` and `liveStoreInStudio=false`. Rustudio Output sequence 375 recorded `SUMMARY 15/15 PASS, 0 FAIL`.
@@ -101,6 +136,29 @@ created: 2026-12-12
 ---
 
 # Dev Log
+
+## 2026-12-16 — Minimum published-version guard saved as version 47 (ChatGPT / Rustudio)
+
+- Static audit found the guarded Main/probe did not reject the older version-45 publication, which contains retired R1 code. Added a minimum published place version of 46 to both Main and `Probe.livePlace()`; any server below version 46 now refuses to start or load a profile.
+- Main compile **PASS**: 1 function, 125 optimized instructions / 133 O0. Probe compile **PASS**: 25 functions, 1,257 optimized / 1,434 O0.
+- Studio Run guard **PASS** at Output seq102: Main refused startup in Studio. No DataStore request occurred.
+- Save succeeded at Output seq112. Rustudio session: version 47, Edit mode, 195 instances, `unsaved_changes=false`. Local backup: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v47_R2_VersionGuard_PrePublish_Backup.rbxl` (119,558 bytes, 195 instances).
+- Version 45 is the last observed Publish event. Version 47 is saved but not published. Rustudio MCP's `save` is save-only; `publish` produced no Publish event, and `publish_to_roblox` is not an available action. Publishing remains a manual Studio operation. No live DataStore request, owner profile load, marker write, rejoin, release check or key deletion occurred.
+
+## 2026-12-16 — Corrected R2 guarded build saved as version 46 (ChatGPT / Rustudio)
+
+- Created two local pre-publish backups of the corrected R2 guarded DataModel (both 119,470 bytes, 195 instances): the first was initially given a v45 filename before Save completed, then a correctly named copy was created at `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v46_R2_Guarded_PrePublish_Backup.rbxl`.
+- Rustudio Save completed at Output seq95. Session readback: Edit mode, place version 46, 195 instances, `unsaved_changes=false`.
+- Version 45 remains the last observed Publish event (Output seq56); version 46 is saved but not yet published. No live DataStore request, owner profile load, marker write, rejoin, release check, or key deletion occurred.
+
+## 2026-12-16 — Batch B shutdown-race correction and run-marker rotation (ChatGPT / Rustudio)
+
+- Reconnected to the isolated test place, PlaceId `122381743902063`, UniverseId `10787052135`, Edit mode, version 45, 195 instances. The Output log contains a successful Publish event at seq56, followed by a separate Save confirmation error at seq58–59 (`revision 45 did not confirm isPublished=false`). Publish is observed; the later Save attempt failed. The editor still reports `unsaved_changes=true`.
+- Confirmed Main, Data, Config and the original Batch B probe exactly matched their archived working-source snapshots before the correction.
+- Static review found a shutdown race: B5/B10 checked `ProfileStore.IsClosing` before a yielding raw `GetAsync` but not after it returned. Added a post-read shutdown check so a shutdown that begins during the read fails closed and cannot be misattributed to PlayerRemoving.
+- Rotated the single-use run marker from R1 to R2. R1 was conservatively retired during the probe correction; no live owner join or DataStore operation occurred. A publication without an owner join does not consume R2. New marker: `P0B-20261216-R2`.
+- Updated Probe compiled in Studio: **PASS**, 25 functions, 1,233 optimized instructions / 1,424 O0. Studio Run guard **PASS** at Output seq90; Main refused to start in Studio. No DataStore request was made.
+- Updated archived source and approval/status records on branch `phase0-batch-b-r2-shutdown-race-2026-12-16`. No live DataStore operation, key mutation/deletion, production change, or additional publication occurred.
 
 ## 2026-12-16 — Master Guide consistency and Batch B status reconciliation (ChatGPT)
 

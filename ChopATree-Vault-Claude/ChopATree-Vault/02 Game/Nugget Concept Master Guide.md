@@ -4,17 +4,17 @@ tags:
   - game
   - master-guide
   - design
-version: 1.0
+version: 1.1
 created: 2026-12-15
 supersedes: nugget_concept.pdf (master document v0.3)
-source: nugget_concept.pdf v0.3, vault Decisions D1-D17, owner instructions of 2026-12-15
+source: nugget_concept.pdf v0.3, vault Decisions D1-D33, owner instructions through 2026-12-17
 ---
 
-# Chop A Tree: Master Guide v1.0
+# Chop A Tree: Master Guide v1.1
 
-This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Every design question that v0.3 left undecided is decided here by the owner's grant of full authority on 2026-12-15. Nothing in this guide waits for an answer.
+This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Version 1.1 incorporates the owner's 2026-12-17 Index, Pet Index and HUD design update; see D32–D33. The owner's 2026-12-15 full-authority grant resolved the v0.3 launch design. Explicit OPEN/DEFERRED items remain marked as such; in particular, pet acquisition and gameplay are not approved by the Index presentation update.
 
-The PDF stays in the vault as a historical snapshot. When this guide and the PDF disagree, this guide wins. The vault tabs (Systems, Economy, Data and Remotes and the others) describe v0.3 and are updated from this guide; until they are, this guide wins there too.
+The PDF stays in the vault as a historical snapshot. When this guide and the PDF disagree, this guide wins. Supporting vault tabs are maintained as secondary references and must be reconciled with this guide. The 2026-12-17 Index and HUD update is also detailed in [[Tree Index, Pet Index and HUD Specification]].
 
 ## 0. How to read this guide
 
@@ -48,17 +48,17 @@ The PDF stays in the vault as a historical snapshot. When this guide and the PDF
 | Step | Player moment | System |
 |---|---|---|
 | SEE | Rare tree beam and one toast | S1 |
-| WANT | Glowing stump, an encyclopedia gap, a rival's rank | S16, S17 |
+| WANT | Glowing stump, an Index gap, a rival's rank | S16, S17 |
 | RACE | Run the track; speed matters | S11 |
 | COMPETE | Damage race, then bat fights over the stump | S3, S5 |
 | EXTRACT | The tree falls and the stump drops | S3, S4 |
 | SECURE | Carry the stump through the lobby gate | S4, S6 |
 | GROW | Seed machine, plant, income per second | S7, S8, S10 |
-| DISPLAY | Pedestals, encyclopedia, boards | S9, S16, S17 |
+| DISPLAY | Pedestals, Index, boards | S9, S16, S17 |
 | UPGRADE | Axes, training, totems, expansion | S11, S13, S14 |
 | DISCOVER MORE | Mutations, species, events, seasons | S15, S18 |
 
-**Loop lengths.** Core loop: chop, fight, carry, deliver, convert, plant, then the tree pays every second; about 45 to 130 s per tree for an average player (model estimate). Session loop: hunt rare trees, train, buy the next axe, answer a weather strike. Meta loop: fill the encyclopedia, build a showcase, climb boards (days to weeks). Return loop: offline earnings (cap 8 h), daily goals, seasons.
+**Loop lengths.** Core loop: chop, fight, carry, deliver, convert, plant, then the tree pays every second; about 45 to 130 s per tree for an average player (model estimate). Session loop: hunt rare trees, train, buy the next axe, answer a weather strike. Meta loop: fill the Index, build a showcase, climb boards (days to weeks). Return loop: offline earnings (cap 8 h), daily goals, seasons.
 
 **Pillars**
 1. See it, want it, race for it.
@@ -117,13 +117,13 @@ One contract per system. "Server" means the Roblox server is the authority and t
 
 **S5 Bats and Greedmark.** Server. Every player has a bat. A hit works only on a player carrying a stealable stump, only beyond the entrance strip, never in the lobby or while training. Cooldown 3 s. A hit flings the victim 10 m (about 35 studs) with a ragdoll of at least 1 s and drops the stump. The victim is immune for 3 s and a new thief for 2 s. Input: one bat button on mobile and one key on PC, same range and cone. A veteran can still take a newcomer's Tier 1 stump (risk R7); the newcomer shield stays REJECTED.
 
-**S6 Lobby delivery and inventory.** Entering the lobby zone anywhere moves the stump into inventory. Ordinary stumps and seeds are counts per species. Special stumps (Tier 4 and higher, event, or stolen at least once) are individual records (species, tier, stolen count, event origin). Delivery triggers the encyclopedia check and an analytics event. Delivery gives no coins. Saved.
+**S6 Lobby delivery and inventory.** Entering the lobby zone anywhere moves the stump into inventory. Ordinary stumps and seeds are counts per species. Special stumps (Tier 4 and higher, event, or stolen at least once) are individual records (species, tier, stolen count, event origin). Delivery triggers the Tree Index discovery check and an analytics event. Delivery gives no coins. Saved.
 
 **S7 Seed machine.** One per base. Converts one stump into one seed of the same species in 3 s; Convert All runs in the background. A seed keeps its provenance. A stump leaves inventory when its 3 s starts; an unfinished queue resumes after rejoin. Paid processing skips are REJECTED.
 
-**S8 Plots, planting, shovel.** Eight fixed plots. Others may enter and view only. Planting is free placement on clear ground in the player's own plot, checked by the server. Size is rolled once, when a fresh seed is planted, then locked. A mutation can be applied only to fresh seeds (a struck tile, or an origin the stump carried). A planted tree never rerolls. The shovel destroys a tree and returns nothing, after one confirm tap. The encyclopedia keeps lifetime bests, so destroying never removes a discovery. There is no storage. Plot size per D27.
+**S8 Plots, planting, shovel.** Eight fixed plots. Others may enter and view only. Planting is free placement on clear ground in the player's own plot, checked by the server. Size is rolled once, when a fresh seed is planted, then locked. A mutation can be applied only to fresh seeds (a struck tile, or an origin the stump carried). A planted tree never rerolls. The shovel destroys a tree and returns nothing, after one confirm tap. The Index retains lifetime discovery history and bests, so destroying a planted specimen never removes a discovery. There is no storage. Plot size per D27.
 
-**S9 Base showcase.** Pedestals show a trophy replica of one of the player's best encyclopedia specimens as a non-producing display, with their own cap separate from tree capacity. Visitors view species, mutation, size and owner. Pedestals unlock through encyclopedia milestones and are never sold. A replica needs no item, so destroying a tree never removes a trophy. Visitors see simplified models beyond a distance.
+**S9 Base showcase.** Pedestals show a trophy replica of one of the player's best Index-recorded specimens as a non-producing display, with their own cap separate from tree capacity. Visitors view species, mutation, size and owner. Pedestals unlock through Index collection milestones and are never sold. A replica needs no item, so destroying a tree never removes a trophy. Visitors see simplified models beyond a distance.
 
 **S10 Tree income.** Server. Each planted tree pays coins per second from the moment it is planted. A plot's income is the sum of its trees. Lazy accrual: balance equals the saved balance plus total rate times the time since the last update, refreshed on any plot change, purchase or leave. Offline: on rejoin the server credits total rate times the time away, capped at 8 h plus totem extension, shown as one toast. Every planted tree and pedestal carries a card: rarity label, name, income per second, and a truthful "1 in N" line worked out from the real tables. Odds are informational and never promise a drop.
 
@@ -137,7 +137,7 @@ One contract per system. "Server" means the Roblox server is the authority and t
 
 **S15 Mutations and weather.** A tree carries one mutation. Each weather rolls on its own timer. When one triggers, each online player has a 25% chance of being struck: "Your land has been struck!" and a small area appears at a random clear spot on their own plot, never on a tree. A plot with no clear ground is skipped. The area disappears after about 5 minutes if unplanted. Only fresh seeds can use it. Weather luck is free and shifts only the size roll; the income multiplier of a mutation is separate (section 5.7). Bloodmoon: ordinary weather per D26.
 
-**S16 Encyclopedia.** Per species: discovered, first date, best size class, mutations seen, best specimen, event discoveries. A species is discovered on first delivery and grown on first planting. A mutation is discovered when a mutated specimen is first delivered or planted. Nothing is ever removed. Milestones at 25, 50, 75 and 100% reward status, pedestal slots and board points, never a new currency. Plain list screen.
+**S16 Index.** The former Encyclopedia is renamed and redesigned as the Index, with two sections: Tree Index and Pet Index. The Tree Index contains every tree type currently in the game. Locked entries show a recognizable silhouette or blank/obscured model shape; unlocked entries show the proper tree UI image/model and are selectable. The selected tree panel shows name, description, first-unlocked date, rarity and general base passive income per second. That income is a catalogue reference only: exclude mutation multipliers, totem bonuses, player-specific bonuses and temporary effects. First-unlock history is permanent and is not erased if a planted specimen is destroyed. Tree discovery is distinct from inventory and planted specimens. The Pet Index appears below the Tree Index in the overall Index UI and is reached by a left-side navigation control. It contains all pet types currently defined in the game, grouped by rarity. Locked entries show silhouettes; unlocked entries show pet name, rarity, passive benefits and date unlocked when obtained through hatching. Pet species, abilities, benefit values, rarity weights, hatching/acquisition rules and equipment capacity remain OPEN/DEFERRED; do not invent them. The Index's UI presentation is owner-approved, but this does not bring pets or eggs into launch implementation. Tree and pet discovery history is server-owned. Milestones at 25, 50, 75 and 100% reward status, pedestal slots and board points, never a new currency. See [[Tree Index, Pet Index and HUD Specification]].
 
 | Mutation | Source and player action | Status |
 |---|---|---|
@@ -160,7 +160,7 @@ One contract per system. "Server" means the Roblox server is the authority and t
 | Seasonal framework | APPROVED, Phase 6 | Season-keyed data pack; entries return in a later season |
 | Species behaviors (Rootbound, Heat-building) | DEFERRED | Not launch requirements |
 
-**S19 Eggs and pets.** DEFERRED past launch (D21). Names are kept in section 8.7 for later. If ever built: earn-only, never bought with coins or Robux, odds disclosed.
+**S19 Eggs and pets.** Pet and egg gameplay/acquisition remain DEFERRED past launch under D21. The owner has separately approved the Pet Index presentation and equipped-pet HUD specification (D33); this does not approve pet implementation, hatching, egg shops, pet abilities, benefit values, rarity weights or equipment capacity. If ever built: earn-only, never bought with coins or Robux, odds disclosed.
 
 **S20 Tap-chop timing.** A single-tap timing mark per swing gives bonus damage. Built only after the core is stable, with server lag tolerance and an anti-autoclick check.
 
@@ -367,7 +367,8 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | stumps, seeds | Counts per species |
 | specimens | Records for special items |
 | plot | Expansion level, planted specimens, totems, pedestals |
-| encyclopedia | Per species data |
+| treeIndex | Per-tree discovery state and first-unlocked UTC timestamp; lifetime collection history |
+| petIndex | Per-pet discovery state and first-unlocked UTC timestamp where applicable; equipped state only when pet gameplay is approved |
 | goals, season | Progress, season id and points |
 | queue | Seed machine queue |
 | onboarding, stats | Step reached, counters |
@@ -413,7 +414,7 @@ One receipt handler, registered exactly once with the currently supported receip
 | Rerolling size or mutation | Only fresh seeds roll |
 | Struck-area abuse | One area per strike, fresh seeds only, expires, checked against own plot |
 | Event credit farming or AFK | Only validated hits in range count |
-| Spoofed encyclopedia or board entries | Only the server writes them |
+| Spoofed Index or board entries | Only the server writes them |
 | Bat reach, auto-hit, ignoring ragdoll | Server range check, zone and stealable-stump rule |
 | Planting in another plot | Plot ownership check |
 | Paid-random restriction bypass | Policy check on the server at purchase and at grant |
@@ -425,7 +426,7 @@ One server-side wrapper. The platform limit is 120 + 20 x CCU requests per minut
 - **Onboarding funnel:** 1 joined, 2 first swing, 3 first tree felled, 4 stump picked up, 5 reached the lobby, 6 first seed converted, 7 first tree planted, 8 bought the Stone axe, 9 first training session, 10 took part in a spectacle, 11 first stump stolen or lost.
 - **Economy:** sources TreeIncome (aggregated), OfflineEarnings, GoalReward, CoinProduct; sinks AxeShop, Station, RunMultiplier, Totem, Expansion.
 - **Progression:** path AxeTier, levels 1 to 6.
-- **Custom (at most 100 names):** TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, EncyclopediaDiscovery, ShopOpened, ProductPrompted, ProductGranted, BoostActivated, BoostExpired, GoalClaimed.
+- **Custom (at most 100 names):** TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, IndexTreeDiscovery, IndexPetDiscovery, ShopOpened, ProductPrompted, ProductGranted, BoostActivated, BoostExpired, GoalClaimed.
 - **Health:** a sampled server memory event, and the Error Report checked one hour after every publish.
 
 ## 8. Content
@@ -461,7 +462,7 @@ Thunderstorm / Stormbark: blue storm, lightning, electric veins. Bloodmoon / Cri
 Rarity label, then the name (mutation, size, species), then income per second, then the "1 in N" line. Notorious trees add a "Stolen xN" badge. At most 12 cards draw at once.
 
 ### 8.6 Asset checklists
-Animations: swing axe, swing bat, carry (idle and walk), hauling loop, ragdoll and fling, plant, colossal stages and collapse. UI: HUD (coins, +rate, carry, bat button, objective arrow, boost indicators, Leave), toast, specimen card, four shop windows, Robux catalog with odds panel, seed machine panel, pedestal tooltip, encyclopedia, boards, goals, offline earnings toast. Audio: chop hit, tree fall, stump pickup, bat swing, bat hit, fling, lobby entry, convert tick, plant, income tick, purchase, four weather stings, spectacle horn, colossal stage sounds, discovery chime. VFX: hit sparks, fall dust, Greedmark beacon, fling trail, weather effects, struck-area indicator, totem ring, colossal pillar and tremor, mutation transformations. Models: biome kits, trees, stumps, seeds, axes, bat, shovel, stations, seed machine, shops, fence and sign, totems, pedestals, the Tree of Life and the shared colossal kit.
+Animations: swing axe, swing bat, carry (idle and walk), hauling loop, ragdoll and fling, plant, colossal stages and collapse. UI: HUD (coins, +rate, carry, bat button, objective arrow, boost indicators, Leave), toast, specimen card, four shop windows, Robux catalog with odds panel, seed machine panel, pedestal tooltip, Tree Index, Pet Index, equipped-pet HUD, boards, goals, offline earnings toast. Audio: chop hit, tree fall, stump pickup, bat swing, bat hit, fling, lobby entry, convert tick, plant, income tick, purchase, four weather stings, spectacle horn, colossal stage sounds, discovery chime. VFX: hit sparks, fall dust, Greedmark beacon, fling trail, weather effects, struck-area indicator, totem ring, colossal pillar and tremor, mutation transformations. Models: biome kits, trees, stumps, seeds, axes, bat, shovel, stations, seed machine, shops, fence and sign, totems, pedestals, the Tree of Life and the shared colossal kit.
 
 ### 8.7 Deferred content
 Egg names kept for later: Wild, Enchanted, Ancient, Primal, Mystic, Eternal. Pets are not designed.
@@ -470,8 +471,8 @@ Egg names kept for later: Wild, Enchanted, Ancient, Primal, Mystic, Eternal. Pet
 
 Design for the phone first, check on PC. Baseline test phone Infinix Smart 9. Target at least 30 FPS on every supported device.
 
-- **HUD:** coins, +rate, carry indicator, bat button, objective arrow while a spectacle is active, small indicators for active speed and luck boosts, Leave during training only. Mobile uses one contextual action button; everything else is a ProximityPrompt or a tap in the world.
-- **Windows** (four shops, catalog, encyclopedia, goals, boards) appear only when the player taps something and close with one tap. They never appear by themselves.
+- **HUD:** left-side Shop and Index entry points; bottom-left coin balance and income-rate display; carry indicator, bat button, objective arrow while a spectacle is active, small indicators for active speed and luck boosts, Leave during training only. The right-side panel is reserved for equipped-pet cards showing pet icon, name, rarity and passive benefit. It is a compact equipped summary, not the full Pet Index. Do not assume an equipment capacity; it remains OPEN. Pet state and benefits are server-authoritative. If pets are not implemented, this panel remains an approved future UI specification and must not display fabricated pets. Mobile uses one contextual action button; everything else is a ProximityPrompt or a tap in the world.
+- **Windows** (four shops, catalog, Index with Tree Index and Pet Index navigation, goals, boards) appear only when the player taps something and close with one tap. They never appear by themselves.
 - **Notifications:** one single-line toast at the top, about 4 s, one at a time.
 - **Touch targets** are large and never overlap. Text at least 14 px. Respect safe areas.
 - **Planting** is tap-to-plant with a ghost showing valid or invalid ground. The shovel asks one confirm tap.
@@ -479,6 +480,9 @@ Design for the phone first, check on PC. Baseline test phone Infinix Smart 9. Ta
 - **Feedback:** every action gets two channels (visual and audio) within about 50 ms.
 - **Effects:** Hero, Standard and Ambient tiers. Quality High, Medium, Low chosen by device; Low keeps silhouettes, beams and sounds and drops secondary particles and screen effects. StreamingEnabled for the track, a tree cap per biome, pooled and limited particles, hit effects on the client only. A smooth-rendering option is in Settings (APPROVED).
 - **Performance test:** a 10-minute session on the Infinix Smart 9 with no FPS decay and flat memory. Exact memory, texture and particle budgets are set from the first baseline-phone profile and recorded in Config notes; they are not guessed here.
+- **Index entries:** locked tree and pet entries use recognizable silhouettes; unlocked entries reveal their proper image/model. Rarity must not rely on colour alone. Tree and pet cards share a consistent layout and remain readable on mobile.
+- **Equipped pets:** the right-side HUD uses compact cards/labels for each equipped pet: icon, name, rarity and passive benefit. Capacity remains OPEN.
+- **UI inspiration:** use the owner-supplied Roblox screenshot only for the left Shop button, left Index button, bottom-left currency display, and right-side Animals panel reinterpreted as equipped-pet cards. Ignore Daily Rewards, level bar, bottom-right boosts and unrelated elements. Treat it as layout inspiration, not a pixel-perfect spec.
 - **Accessibility:** colour is never the only signal; every sound has a visual twin; screen shake can be turned off.
 
 ## 10. Growth and live operations
@@ -526,7 +530,7 @@ Targets for retention and revenue are set from playtest baselines, never guessed
 | 2 | Competitive stability | Bat rules, stump recovery and anti-grief hold in 8-player tests; saves survive | Not started |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, Speed, Coin and Luck products work; economy re-run | Not started |
 | 4 | Signature spectacle | Rare trees, the mutation showcase and one Colossal Tree Event work on the baseline phone | Not started |
-| 5 | Collection and social | Encyclopedia, showcase, rankings and challenges work | Not started |
+| 5 | Collection and social | Tree Index, Pet Index presentation, showcase, rankings and challenges work | Not started |
 | 6 | Expansion and live operations | More species, World Tree Siege, Golden Tree Rush, seasons | Not started |
 
 Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every phase passes a baseline-phone check before exit. All six biomes become functional greybox kits in Phase 3 because the axe line needs six tiers.
@@ -536,11 +540,11 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 - **Phase 2:** S4 and S5 edge cases, disconnect handling, entrance strip, rejoin saves, 8-player sessions. No duplication or loss across all cases; griefing reports reviewed.
 - **Phase 3:** Six axes, stations, Run Multiplier, plot expansion, totems, six biome kits, the Robux Shop and all three product types, tested with isolated test purchases; the economy model re-run on measured data.
 - **Phase 4:** S1 Director, signature trees, chop echo, Greedmark beacon, weather and the launch mutations including Notorious; the Colossal Tree Event last (Should), with the Celestial mutation and the Tree of Life.
-- **Phase 5:** Encyclopedia, showcase, rankings, server challenges, goals, offline toast, closed playtest, release checklist.
+- **Phase 5:** Index, showcase, rankings, server challenges, goals, offline toast, closed playtest, release checklist.
 
 **Cut order if behind:** 1 Colossal Tree Event, 2 chop echo, 3 server challenges, 4 tap-chop timing, 5 totem tiers 4 to 6, 6 daily and weekly goals. Cannot cut: the extraction loop, saving, receipts, mobile controls, the first-session flow, server authority over coins, stumps and speed.
 
-**Scope.** Must: extraction loop with Greedmark rules, 8 plots with free placement, six axes, hauling training and Run Multiplier, six functional biomes, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, encyclopedia, base showcase, basic rankings, all three Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, server challenges, the scripted rival. Could: tap-chop timing, species behaviors. Won't at launch: World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, eggs and pets, biomes 7 and up, any other Robux product, prestige, newcomer shield.
+**Scope.** Must: extraction loop with Greedmark rules, 8 plots with free placement, six axes, hauling training and Run Multiplier, six functional biomes, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, base showcase, basic rankings, all three Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, server challenges, the scripted rival. Could: tap-chop timing, species behaviors. Won't at launch: World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, eggs and pets, biomes 7 and up, any other Robux product, prestige, newcomer shield.
 
 **Definition of done (every feature).** Works on PC and phone, and with 2 or more clients (up to 8) for anything that replicates. Server authority kept; every remote validated and rate limited. Saved data round-trips on leave and rejoin. Feedback on two channels; no popup that appears by itself. Ten minutes on the Infinix Smart 9 with no FPS decay and flat memory. Analytics events added; no number outside Config. No duplicate system; names follow the registry.
 
@@ -589,16 +593,16 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 - Dedicated DataStore: `P0_PlayerProfiles_BatchB_20261215`; prefix `P0B_Player_`; exact permitted key `P0B_Player_1692466097`.
 - Profile version 1; `UseLiveStoreInStudio=false`; Studio must use ProfileStore.Mock. No observer ID is configured.
 - Approved checks: B1 exact environment/namespace validation; B2 owner profile load; B3 one exact run-marker save with confirmed callback; B4 fresh-server rejoin and marker readback; B5 PlayerRemoving release verification; B10 removal and uncached absence readback of only the exact owner test key.
-- Single-use run marker: `P0B-20261216-R1`. Never reuse after a join/deployment attempt. Any retry requires a new marker and a newly reviewed/published guarded build.
-- Version 45 is reported by the owner as saved and published. This is OWNER-REPORTED, not independently verified here. The current published version and actual live server metadata must be verified before any profile operation.
-- Studio evidence: H0–H14 15/15 PASS, actual Player Mock lifecycle PASS, Main Studio guard PASS, and Main/Probe/Data/Config compile PASS. These are MOCK/STUDIO/source results, not LIVE persistence evidence.
+- Single-use run marker: `P0B-20261216-R2`. The previous R1 marker was conservatively retired during the probe correction; no live join or DataStore operation occurred. Publishing without an owner join does not consume R2; never reuse it after the first owner join/test attempt. Any retry requires a new marker and a newly reviewed/published guarded build.
+- Rustudio Output seq56 records Publish success for version 45, followed by a separate Save confirmation error at seq58–59. The corrected R2 guarded build was subsequently saved as version 46 (Output seq95; 195 instances; `unsaved_changes=false`) and backed up locally. Version 46 is saved but not yet published. Independently verify the current Published version and actual live server metadata before any profile operation.
+- Studio evidence: H0–H14 15/15 PASS, actual Player Mock lifecycle PASS, Main Studio guard PASS, and Main/Probe/Data/Config compile PASS. The probe's post-GetAsync shutdown re-check was added after static race review; updated Probe compile PASS (25 functions, 1,233 optimized instructions / 1,424 O0). These are MOCK/STUDIO/source results, not LIVE persistence evidence.
 - No Batch B live DataStore request, owner profile load, marker write, fresh-server rejoin, live release, or exact-key deletion has occurred.
 
 **Stop conditions.** Stop on any wrong place/universe/namespace, unexpected or malformed marker, non-owner profile load, ambiguous session state, unconfirmed save, unexpected DataStore response, shutdown during release verification, or unconfirmed deletion. No automatic retry. If deletion cannot be verified, retain and document the exact test key; never report cleanup PASS.
 
 **Excluded from this approval.** B6 second-server observer, B7 controlled shutdown, B9 deliberate live request flooding, other player profiles, production place/data, purchases, receipts, Robux, analytics delivery, and gameplay changes. Batch C and D remain separately gated.
 
-**Publication and rollback.** The approved Batch B work includes two publications to the isolated test place only: guarded temporary build, then restored build. After successful B10 evidence, restore the exact version-33 Data and Config baselines and the original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored test place. The Data and Config rollback sources were compared against historical isolated test-place version 33 and match. Never access or publish the production place.
+**Publication and rollback.** The approved Batch B work uses publications to the isolated test place only: the corrected guarded build and the restored build. The owner's later full-authority instruction authorizes additional test-place-only publications needed for this correction and restoration. Production is never included. After successful B10 evidence, restore the exact version-33 Data and Config baselines and the original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored test place. The Data and Config rollback sources were compared against historical isolated test-place version 33 and match. Never access or publish the production place.
 
 **Evidence rule.** Record PASS / FAIL / PARTIAL / SKIP / UNVERIFIED with environment MOCK / STUDIO / LIVE and the supporting artifact. Static review, compilation, Studio Mock, owner report, and live-server observation are distinct evidence types.
 ## 12. Decisions
@@ -691,3 +695,8 @@ Also approved: bats hit only stump carriers of any tier; shovel destroys, no sto
 - The vault tabs (Game Bible, Systems, Economy, Data and Remotes, Content Registry, UX and Feel, Live Ops and Commercial, Decisions, Risk Register, Phase Tracker) are updated from this guide; the Phase Tracker and Decisions notes carry D18 to D31.
 - Implementation claims come from the live Roblox place and its tests, not from this guide.
 - Every assistant reads this guide, the Decisions note, the Phase Tracker and the Dev Log before development work, and records handoffs in the Dev Log.
+
+
+## Phase 0 Batch B guard correction — 2026-12-16
+
+The isolated test-place Batch B guarded Main and server-only probe now require `game.PlaceVersion >= 46`, in addition to exact PlaceId, UniverseId, Studio and dedicated namespace checks. This blocks the older version-45 publication carrying retired R1 code. The corrected R2 build is saved as version 47 but remains unpublished; live Batch B is still unrun. No production place or data is in scope.
