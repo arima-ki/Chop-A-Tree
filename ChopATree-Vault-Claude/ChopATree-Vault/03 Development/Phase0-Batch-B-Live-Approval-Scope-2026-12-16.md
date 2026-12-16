@@ -154,3 +154,23 @@ A distinct `KeepAliveUserId` path may be prepared separately from `ObserverUserI
 - No R3 DataStore request, publish, or live server test has occurred.
 - The R2 key remains a retained/unknown-cleanup test artifact until its session state and cleanup are safely verified. No automatic cleanup is authorized by this addendum.
 - This addendum records R2 results and the R3 remediation plan. It does not claim R3 has passed live acceptance or that a keepalive account has been configured.
+
+
+## R3 namespace isolation correction — 2026-12-16 (supersedes the initial R3 datastore/key proposal)
+
+Static review after recording R2 found that the R2 marker remains in the original exact key and cleanup was not confirmed. The R3 probe correctly refuses to overwrite a marker whose `runId` belongs to another execution. Therefore R3 cannot safely reuse the R2 DataStore/key.
+
+The R3 candidate is now isolated in a **new dedicated test namespace and key**:
+
+| Item | R2 retained record | Proposed R3 |
+|---|---|---|
+| DataStore | `P0_PlayerProfiles_BatchB_20261215` | `P0_PlayerProfiles_BatchB_20261216_R3` |
+| Key prefix | `P0B_Player_` | `P0B_R3_Player_` |
+| Exact owner key | `P0B_Player_1692466097` | `P0B_R3_Player_1692466097` |
+| Run marker | `P0B-20261216-R2` | `P0B-20261216-R3` |
+
+R2's exact key remains untouched and its active-session/cleanup state is UNKNOWN. Do not rejoin R2, overwrite its marker, or remove it without a separate verified recovery/cleanup procedure.
+
+The proposed R3 store/key are not covered by the original R2 live approval. The branch-only source uses the R3 values in Config, Main, and the server-only probe. **No live request is authorized by this source change.** Before any R3 publication or DataStore operation, the owner must explicitly approve the new exact namespace/key, the no-profile keepalive account admission (once its UserId is verified), the B1–B5 + B10 sequence, and its cleanup/retention plan. The original R2 approval remains a historical record and is not silently expanded.
+
+This separation avoids interpreting R2 data as R3 evidence and ensures the R3 probe can preserve its fail-closed conflicting-marker rule.
