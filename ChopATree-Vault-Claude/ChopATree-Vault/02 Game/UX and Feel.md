@@ -8,6 +8,9 @@ created: 2026-12-12
 source: nugget_concept.pdf (UX & Feel tab)
 ---
 
+> [!warning] Historical v0.3 reference — Master Guide v1.0 governs
+> This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[Nugget Concept Master Guide]] v1.0. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
+
 # UX and Feel
 
 Design for the phone first, then check on PC. **Baseline test phone: Infinix Smart 9.** Target: at least 30 FPS on every supported device. The Studio emulator is for layout only.
