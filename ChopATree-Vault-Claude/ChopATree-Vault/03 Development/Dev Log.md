@@ -2,13 +2,13 @@
 
 - Final safe save: invoked Rustudio Save after restoring Config to its original 93-line state with no ObserverUserId, removing temporary test scripts, and verifying Main unchanged. Rustudio reports version 40, Edit mode, `unsaved_changes=false`, 193 instances, and Server.Tests empty. This is a successful save to Roblox, not a verified publish.
 
-- Prepared and compiled a guarded Batch B Main draft (1 function, 121 instructions). It refuses to start in Studio or outside the exact place/universe and dedicated namespace; on a valid live test server it starts only Data then the server-only Batch B probe. It remains archived in GitHub only; Studio Main is unchanged and the draft has not been executed.
+- Prepared and compiled a guarded Batch B Main draft (1 function, 126 instructions). It refuses to start in Studio or outside the exact place/universe and dedicated namespace; on a valid live test server it starts only Data then the server-only Batch B probe. It remains archived in GitHub only; Studio Main is unchanged and the draft has not been executed.
 
 ## 2026-12-16 — Batch B observer bypass verification
 
 - After adding the optional no-profile observer bypass to Data.loadProfile, reran the archived H0–H14 fake-store harness in Studio Play against the updated Data module: **15/15 PASS, 0 FAIL**, storeRestored=true, liveStoreInStudio=false.
 - Ran a targeted synthetic observer test with temporary Config.ObserverUserId=42. Data._test.load returned without a profile-store request, Trove, profile, or Kick: **PASS**. Restored Config to its original 93-line source; synthetic ID removed. This is a synthetic test identity, not the designated second Roblox account.
-- Data module compile: PASS (24 functions, 934 instructions). Probe compile: PASS (15 functions, 879 instructions); probe remains archive-only and not executed.
+- Data module compile: PASS (24 functions, 946 instructions). Probe compile: PASS (15 functions, 878 instructions); probe remains archive-only and not executed.
 - Stopped Play, removed the temporary harness ModuleScript, and verified Server.Tests is empty; Edit DataModel is 193 instances. Main unchanged.
 - B6 remains disabled until the real observer UserId is verified and configured. No live DataStore request, profile-key operation, or publish occurred.
 
@@ -17,7 +17,7 @@
 ## 2026-12-16 — Observer safeguard and Studio state re-audit
 
 - Added an optional BatchBTest.ObserverUserId no-profile bypass at the start of Data.loadProfile. It only admits an observer ID distinct from the owner and returns before Trove creation and before any profile-store call. The observer ID is still unset; all other non-owner players remain rejected.
-- Cleaned the archived Batch B probe to use one OBSERVER_ID variable. It remains nil, so B6 is fail-closed. Probe compilation: PASS, 15 functions / 879 instructions. It remains archived only, not inserted into Studio/Main and not executed.
+- Cleaned the archived Batch B probe to use one OBSERVER_ID variable. It remains nil, so B6 is fail-closed. Probe compilation: PASS, 15 functions / 878 instructions. It remains archived only, not inserted into Studio/Main and not executed.
 - Re-read Studio Data, Config, Main, Tests tree. Data includes the optional observer branch; Config still has no observer ID configured; Main is unchanged and does not start Data; Server.Tests is empty.
 - Archived the exact current Data source snapshot. The new observer branch is compile-verified but not behavior-tested with a designated observer because no second-account Roblox UserId is verified.
 - Rustudio Output seq 42 reports a successful save to Roblox; session version is 38. The editor still reports unsaved_changes=true; published version and the remaining dirty-state cause are UNVERIFIED. Do not infer publish from Save.
