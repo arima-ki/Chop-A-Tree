@@ -12,9 +12,7 @@ source: nugget_concept.pdf v0.3, vault Decisions D1-D17, owner instructions of 2
 
 # Chop A Tree: Master Guide v1.0
 
-This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Every design question that v0.3 left undecided is decided here under the owner's grant of full authority on 2026-12-15. Nothing in this guide waits for an answer. Section 12.4 records, for each new decision, whether the owner named it or the guide's author set its details under that grant.
-
-**Evidence date.** Development state in this guide is as of 2026-12-16. Design intent lives here; implementation state and test results live in the [[Phase Tracker]], the [[Dev Log]] and the dated evidence notes. If they disagree about what was built or tested, the Phase Tracker and evidence notes win.
+This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Every design question that v0.3 left undecided is decided here by the owner's grant of full authority on 2026-12-15. Nothing in this guide waits for an answer.
 
 The PDF stays in the vault as a historical snapshot. When this guide and the PDF disagree, this guide wins. The vault tabs (Systems, Economy, Data and Remotes and the others) describe v0.3 and are updated from this guide; until they are, this guide wins there too.
 
@@ -78,7 +76,7 @@ This is the change record from the v0.3 PDF. Each row is APPROVED as a v1.0 deci
 
 | ID | Change | Why |
 |---|---|---|
-| D18 | Live testing runs one batch at a time under per-batch owner approval (D17 stays in force). The owner's 2026-12-15 pause instruction was overtaken for Batch B by the owner's 2026-12-16 approval of exactly B1 to B5 and B10; it still describes the default for every other batch. | Owner instruction, then owner approval |
+| D18 | Live playtesting was paused by the owner (2026-12-15); subsequent live work remains batch-gated. The owner approved the exact isolated Batch B scope B1–B5 + B10 on 2026-12-16, including two test-place-only publications and exact-key cleanup. This scoped approval does not authorize other batches or production activity. Supersedes D17's "immediate priority" wording. | Owner instruction |
 | D19 | A third paid product category is allowed: one Luck Developer Product, 2x size luck, priced in Robux, with required odds disclosure. | Owner grant; section 6.3 |
 | D20 | Totems lose size luck and mutation chance. They keep income bonus, plus offline-cap extension on the top two. | Roblox counts coin-bought luck as a paid probability modifier. One compliance surface (the Luck product) is simpler than two. |
 | D21 | Eggs and pets are DEFERRED past launch. If ever built they are earn-only. The split-balance gate is dropped. | Removes the policy risk and a second ledger. |
@@ -91,7 +89,7 @@ This is the change record from the v0.3 PDF. Each row is APPROVED as a v1.0 deci
 | D28 | Coin balance is capped at 9 quadrillion. | Number precision |
 | D29 | Season length 28 days. Limited events run at least 48 hours. | Was undecided |
 | D30 | Every v0.3 number that was provisional becomes an APPROVED launch value under the tuning rule above. | No holes |
-| D31 | Phase 0 closure rule: two levels, "Accepted for progression" and "Fully accepted" (section 11.2). | Evidence honesty. Set by the guide's author |
+| D31 | Phase 0 closure rule: two levels, "Accepted for progression" and "Fully accepted" (section 11.2). | Evidence honesty |
 
 D1 to D17 remain as recorded in the vault Decisions note.
 
@@ -322,12 +320,12 @@ Three paid categories only (D19): Speed, Coin and Luck Developer Products. All p
 | COINS_100K | Coin | Larger of 100,000 and 9 hours of current income | 200 Robux |
 | LUCK_2X | Luck | 2x size luck for 30 active minutes | 50 Robux |
 
-Production product IDs are created when Phase 3 starts. Phase 0 receipt testing (Batch D) uses only an isolated test product in the test universe. The 1,000,000 coin pack is REMOVED.
+Roblox product IDs are created when Phase 3 starts, in the isolated test universe first. The 1,000,000 coin pack is REMOVED.
 
 ### 6.2 Speed product rules (D22)
 Model 1 (APPROVED): a paid tier raises the effective training multiplier only. The walk-speed formula, the 48 cap, carry slow-down and bat rules never change, so paying never changes movement directly. Effective multiplier = the larger of earned and paid; nothing compounds and x8 is the ceiling. Rules:
 - Duration: 60 minutes of active time per purchase (time the player is in a server). The countdown pauses while the player is away.
-- Buying the same tier as the active paid tier extends its time. Buying a higher tier replaces the active one and keeps the remaining time.
+- The same tier as the active paid tier extends its time. A higher tier replaces the active one and keeps the remaining time. A lower tier bought while a higher one is active is stored and runs after.
 - Stored time is capped at 8 hours.
 - Death, server hop and rejoin change nothing; state lives in the profile.
 - The shop disables a tier that does not exceed the earned multiplier, or that is below the active paid tier, and says why. The active paid tier itself stays buyable to extend it. If a purchase completes after its tier stopped helping, the server still grants it as stored time (the player paid).
@@ -394,7 +392,7 @@ Every remote goes through Net: check sender, types, ranges, then rate limit. The
 
 Server to client remotes carry display data only.
 
-**Rate-limit policy (technical debt F2 resolved by decision).** A call over the rate limit is dropped and logged. It adds a strike only when the player exceeds three times the allowed rate inside the window; an ordinary lag burst never kicks. Invalid payloads add a strike each. Kick on strike threshold. The change and its tests are scheduled in the Phase 0 finishing process; it is a guide decision set by the author and is not yet implemented.
+**Rate-limit policy (technical debt F2 resolved by decision).** A call over the rate limit is dropped and logged. It adds a strike only when the player exceeds three times the allowed rate inside the window; an ordinary lag burst never kicks. Invalid payloads add a strike each. Kick on strike threshold. The change and its tests are scheduled in the Phase 0 finishing process.
 
 ### 7.4 Purchases and receipts
 One receipt handler, registered exactly once with the currently supported receipt API (verify at implementation). It maps the product key to a grant. Idempotent and saved first: store the PurchaseId in the profile in the same update as the grant, and report granted only after the profile save is confirmed. If the player is not in the server, the profile is not loaded or the save fails, report not processed yet so Roblox retries. Never grant from the client; a client purchase-finished signal is for interface and analytics only.
@@ -523,7 +521,7 @@ Targets for retention and revenue are set from playtest baselines, never guessed
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Config, Net, Data, Analytics and the receipt skeleton run on the server, with every live-only acceptance check proven | Implemented. Studio suite 161 passed, 0 failed, 11 LIVE-ONLY skipped. Live: Batch A PASS with evidence limitations; Tier B synthetic cross-server handoff PASS. Live Batch B (real player profile) approved for B1 to B5 and B10, not yet demonstrated. Analytics delivery and receipts not run. Accepted for progression; not fully accepted |
+| 0 | Foundation | Loader, Config, Net, Data, Analytics and the receipt skeleton run on the server | Implemented. Studio-verified (161 passed, 0 failed, 11 LIVE-ONLY skipped). Accepted for progression, not fully accepted. Batch A has evidence-limited completion; Batch B B1–B5 + B10 is approved but live execution remains UNVERIFIED. |
 | 1 | Core vertical slice | One plot, one biome, the whole extraction loop with Greedmark on PC and the Infinix Smart 9 | Not started. Begins on the owner's instruction |
 | 2 | Competitive stability | Bat rules, stump recovery and anti-grief hold in 8-player tests; saves survive | Not started |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, Speed, Coin and Luck products work; economy re-run | Not started |
@@ -548,54 +546,62 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 
 **Release checklist (every build).** Smoke test, regression list, multi-client test, low-end phone test, save and load round trip, purchase test, and an Error Report check one hour after publish. Before launch, test-only modules (Phase0Tests, Tests folder, harness scripts) are removed from the published build.
 
-**Ownership.** One owner per system. A handoff note says what changed, which files, what was tested, risks and the next action. A system that passes its phase is Stable and only its owner changes it. Roles: owner is project director and final authority; Claude #1 primary development lead; Claude #2 integration and Phase 0 QA; Claude #3 map integration and technical review; ChatGPT is a paused reviewer. Only one assistant edits the live Rustudio place at a time. No dates are committed; phases are gated by evidence, not the calendar.
+**Ownership.** One owner per system. A handoff note says what changed, which files, what was tested, risks and the next action. A system that passes its phase is Stable and only its owner changes it. Roles: owner is project director and final authority; ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub and project records; Claude accounts provide separate design/documentation, architecture and independent QA/code-review work. One active writer per task; no parallel edits to the same files or live Studio place. Only one assistant edits the live Rustudio place at a time. No dates are committed; phases are gated by evidence, not the calendar.
 
 ### 11.2 Phase 0 finishing process
 
 **Scope.** Loader, Config, Net, Data (ProfileStore), Analytics, receipt handler skeleton, anti-exploit basics. No gameplay.
 
-**Three layers, kept apart.** Design intent: this guide. Implemented code: the Roblox places and the code archives in the vault. Verified behaviour: the evidence notes. Nothing below is a pass because it was written, merged or compiled.
+**Closure status (D31).** Phase 0 is **Accepted for progression**, not **Fully accepted**. Studio and source evidence supports progression. The original Phase 0 exit condition remains unmet because live evidence is incomplete. A document update or source compile is never a live test pass.
 
-**Acceptance criteria and current evidence (as of 2026-12-16)**
+**Five acceptance criteria — current evidence**
 
-| Criterion | Evidence | Status |
+| Criterion | Current evidence | Status |
 |---|---|---|
-| 1 Bad remotes are rejected | LIVE (test place, Batch A): T2 payload validation 1 valid handled and 4 invalid rejected; T3a cadence 15 of 15 handled, 0 strikes; T3b burst 3 handled and 7 rejected, with a reported misclick, so the procedure is PARTIAL. Network type and numeric latency were not recorded. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]] | PARTIAL overall. Batch A: PASS WITH EVIDENCE LIMITATIONS |
-| 2 A profile saves and loads | MOCK and STUDIO: 161/0/11 suite, Batch B fake-store harness 15 of 15, actual-Player Studio Mock load, confirmed save and PlayerRemoving cleanup. LIVE: only the synthetic Tier B key. No real player profile has been loaded from a live DataStore | PARTIAL. Real persistence across a fresh live server UNVERIFIED |
-| 3 A second server cannot load a held profile | LIVE (2026-12-15, synthetic key `P0T_LOCK_K4`, run `T6-20261215-R2`, test place version 27): server A wrote 18 records and released; a distinct server acquired, wrote 3 records and released; a later readback session released; 2 JobIds; no active session. See [[Phase0-Tier-B-Live-Evidence-2026-12-15]] | PASS (LIVE) for the synthetic ProfileStore handoff. It does not cover real player-profile integration |
-| 4 An analytics test event logs | Studio accepts the wrapper calls; unit tests check argument order and enum mapping | PARTIAL. Creator Hub delivery UNVERIFIED |
-| 5 Receipt idempotency passes | Fake-environment tests pass | PARTIAL. Real Developer Product delivery and retries UNVERIFIED |
+| 1. Bad remotes are rejected | Batch A recorded T2 validation, T3a cadence, T3b burst outcome, require/init failure handling, restoration, and final boot in the isolated test place. T3b procedure is PARTIAL; network type and numeric RTT are UNVERIFIED; final A1/A5 live smoke was owner-reported without a screenshot, with Studio Play corroboration. | PARTIAL — evidence limitations remain |
+| 2. A profile saves and loads | H0–H14 fake-store regression: 15/15 PASS, 0 FAIL. Actual Player Studio Mock load, confirmed save callback, and PlayerRemoving cleanup passed. No live Batch B profile load/save has occurred. | PARTIAL — live persistence UNVERIFIED |
+| 3. A second server cannot load a held profile | LIVE (2026-12-15, synthetic key, Tier B): server A wrote 18 records and released; a distinct server (second JobId) then acquired, wrote 3 records and released; a later readback session released. This proves the session handoff on a synthetic key only. It does not use a real player profile, and the Tier B note does not record B being refused while A still held the key. The earlier R1/R2 attempts held the key on one server each and are not evidence. Batch B B6 (observer) is excluded from the current approval. | PASS (LIVE) for the synthetic handoff; real-profile contention UNVERIFIED |
+| 4. An analytics test event logs | Studio wrapper and unit-test evidence exists. Creator Hub delivery and budget under real concurrency have not been verified. | PARTIAL |
+| 5. Receipt idempotency passes | Fake-environment tests exist. No real Developer Product delivery or Roblox receipt retry was tested. | PARTIAL |
 
-**The original exit condition ("all acceptance tests pass") is NOT MET.** The 11 LIVE-ONLY checks stay SKIP or UNVERIFIED until observed, except where an evidence note above records the live observation (Loader failure, real client RemoteEvent firing, rate limits on a real client, cross-server locking for the synthetic key).
+**Historical LIVE-ONLY checks.** Preserve the original eleven live-only checks as SKIP/UNVERIFIED until each is actually observed: live Loader failure; real client RemoteEvent firing; rate limits under real latency; cross-server profile locking; persistence across real restarts; real DataStore failures and throttling; session end on real shutdown; Creator Hub analytics delivery; analytics budget under real concurrency; real Developer Product receipt delivery; Roblox receipt retries. Batch A and Batch B evidence closes only the exact checks it actually demonstrates.
 
-**Closure rule (D31)**
-- **Accepted for progression:** every Studio check passes, the source is archived and verified, and the remaining live checks are scheduled below. Met today. It allows Phase 1 to begin on the owner's instruction. It is not a claim that the exit condition is met.
-- **Fully accepted:** every criterion has PASS evidence from a live server in the isolated test experience, covering the real Data service and not only a synthetic probe. Not met.
-- A document change, a merge or a compile result is never a test pass.
+**Accepted for progression** means the Studio checks pass, repaired source is archived and verified, and remaining live work is scheduled. This level is met. **Fully accepted** requires PASS evidence for all five criteria from live-server behavior in the isolated test experience. This level is not met.
 
-**Finishing steps**
+**Phase 0 work record**
 
-| Step | Work | State |
+| Step | Work | Current state |
 |---|---|---|
-| P0-1 | Studio verification of all modules (MOCK and STUDIO) | Done: 161 passed, 0 failed, 11 skipped |
-| P0-2 | Archive repaired source and test harness with hashes; keep the pre-repair backup untouched | Done |
-| P0-3 | Isolated test experience: place 122381743902063, universe 10787052135 | Done |
-| P0-4 | Live Batch A: boot, Loader failure branches, real client validation, rate limits | Done: PASS WITH EVIDENCE LIMITATIONS. Test place restored to version 33 |
-| P0-5 | Tier B: synthetic cross-server session handoff | Done: PASS (LIVE) |
-| P0-6 | Live Batch B, approved scope B1 to B5 and B10: owner first-join profile load and marker write; fresh-server rejoin and marker recovery; PlayerRemoving release then reacquisition; exact-key removal and absence check. Guarded Main and server-only `Phase0BatchBProbe` are built in the test place (version 45, Studio guard test and compile PASS). Code merged in the code repository: PR 15 (stale-marker remediation, merge `7079beda`), PR 16 (release and exact-key cleanup probe, merge `2a5e80d5`), PR 17 (documentation, merge `b882eb21`) | Implemented and Studio-preflighted. B1 to B5 and B10: UNVERIFIED, not yet demonstrated live. The owner reports version 45 as saved and published; the Phase Tracker still lists the published version as UNVERIFIED |
-| P0-7 | Batch B rollback: restore the version-33 Data and Config baselines and the original 11-line Main, remove the probe, publish the restored test place | SCHEDULED, part of the approved scope; follows P0-6 |
-| P0-8 | Live Batch B items outside the approved scope: second-server observer (B6), controlled shutdown (B7), deliberate request flooding (B9), DataStore failure and throttling | SCHEDULED. Each needs its own approval and plan; B6 needs a verified second account |
-| P0-9 | Live Batch C: Creator Hub analytics delivery and budget | SCHEDULED. Needs its own approval |
-| P0-10 | Live Batch D: real test Developer Product receipt and retry, with a Robux cap set by the owner | SCHEDULED. Separate approval before any purchase; never production products |
-| P0-11 | Hardening code: rate-limit strike policy (7.3, F2), test-modules packaging before release (N2), removal of the empty `ServerStorage.Phase0Backup_20261213_ResumeAudit` folder from the production place (N3) | SCHEDULED, each with a regression test |
-| P0-12 | Final Phase 0 acceptance report and Dev Log entry | After P0-6 to P0-10 |
+| P0-1 | Studio verification of modules (MOCK/STUDIO) | PASS: 161 passed, 0 failed, 11 LIVE-ONLY skipped (historical aggregate) |
+| P0-2 | Repaired source and test harness archive with hashes; preserve pre-repair backup | PASS; archived source fingerprints verified |
+| P0-3 | Isolated test experience | Place 122381743902063; universe 10787052135 |
+| P0-4 | Technical debt and hardening | F2 rate-limit strike-policy change is scheduled, not implemented. Other findings remain tracked in Technical Debt Register. |
+| P0-5a | Tier B synthetic cross-server session handoff | PASS (LIVE, 2026-12-15); see Phase Tracker and the Tier B evidence note |
+| P0-5 | Batch A boot/network | PASS WITH EVIDENCE LIMITATIONS (2026-12-15); see Phase Tracker and Batch A evidence note |
+| P0-6 | Batch B data/session | Owner approved **B1–B5 + B10 only** on 2026-12-16. Studio preflight is complete; live execution has not occurred. |
+| P0-7 | Batch C analytics delivery/budget | Scheduled before Phase 2 exit; separately gated |
+| P0-8 | Batch D receipt delivery/retry | Scheduled before Phase 3 exit; separate approval and purchase/Robux controls required |
+| P0-9 | Final Phase 0 acceptance report | After all required live criteria have evidence |
 
-**Batch B test namespace (technical debt F3 resolved by rule).** Every test place uses its own dedicated store and prefix. Batch B uses store `P0_PlayerProfiles_BatchB_20261215` and prefix `P0B_Player_` (owner key `P0B_Player_1692466097`, run marker `P0B-20261216-R1`, single use); Tier A and B used `P0Accept_`. The production Config keeps store `PlayerData` and prefix `Player_` for production only. `UseLiveStoreInStudio` stays false. The Batch B Main refuses to start in Studio, on the wrong place or universe, or on an unsafe namespace, and starts only Data and the probe. The owner allowlist is checked before profile-session creation and store access; no observer account is configured.
+**Batch B exact approved boundary (2026-12-16).**
 
-**Rules for every live batch.** Isolated test experience only; dedicated non-production store and key names; the owner approves each batch with its exact checks, place, namespace, publish and purchase implications, safeguards, cleanup and stop conditions; any material scope change needs fresh approval; stop if the place being edited is not the test place. Production DataStores, production configuration, production products and Robux are never touched. Evidence is recorded as PASS, FAIL, PARTIAL, SKIP or UNVERIFIED with the artifact (Output line, screenshot or Creator Hub value) that supports it. Owner-reported results without a screenshot are labelled owner-reported.
+- Isolated experience only: PlaceId `122381743902063`, UniverseId `10787052135`.
+- Owner profile subject: UserId `1692466097`.
+- Dedicated DataStore: `P0_PlayerProfiles_BatchB_20261215`; prefix `P0B_Player_`; exact permitted key `P0B_Player_1692466097`.
+- Profile version 1; `UseLiveStoreInStudio=false`; Studio must use ProfileStore.Mock. No observer ID is configured.
+- Approved checks: B1 exact environment/namespace validation; B2 owner profile load; B3 one exact run-marker save with confirmed callback; B4 fresh-server rejoin and marker readback; B5 PlayerRemoving release verification; B10 removal and uncached absence readback of only the exact owner test key.
+- Single-use run marker: `P0B-20261216-R2`. The previous R1 marker was conservatively retired during the probe correction; no live join or DataStore operation occurred. Publishing without an owner join does not consume R2; never reuse it after the first owner join/test attempt. Any retry requires a new marker and a newly reviewed/published guarded build.
+- Rustudio Output seq56 records Publish success for version 45, followed by a separate Save confirmation error at seq58–59. The corrected R2 guarded build was subsequently saved as version 46 (Output seq95; 195 instances; `unsaved_changes=false`) and backed up locally. Version 46 is saved but not yet published. Independently verify the current Published version and actual live server metadata before any profile operation.
+- Studio evidence: H0–H14 15/15 PASS, actual Player Mock lifecycle PASS, Main Studio guard PASS, and Main/Probe/Data/Config compile PASS. The probe's post-GetAsync shutdown re-check was added after static race review; updated Probe compile PASS (25 functions, 1,233 optimized instructions / 1,424 O0). These are MOCK/STUDIO/source results, not LIVE persistence evidence.
+- No Batch B live DataStore request, owner profile load, marker write, fresh-server rejoin, live release, or exact-key deletion has occurred.
 
-**Technical debt kept in step.** F5 to F8 and the rest are tracked in the [[Technical Debt Register]] and scheduled by severity; none blocks Phase 1.
+**Stop conditions.** Stop on any wrong place/universe/namespace, unexpected or malformed marker, non-owner profile load, ambiguous session state, unconfirmed save, unexpected DataStore response, shutdown during release verification, or unconfirmed deletion. No automatic retry. If deletion cannot be verified, retain and document the exact test key; never report cleanup PASS.
 
+**Excluded from this approval.** B6 second-server observer, B7 controlled shutdown, B9 deliberate live request flooding, other player profiles, production place/data, purchases, receipts, Robux, analytics delivery, and gameplay changes. Batch C and D remain separately gated.
+
+**Publication and rollback.** The approved Batch B work uses publications to the isolated test place only: the corrected guarded build and the restored build. The owner's later full-authority instruction authorizes additional test-place-only publications needed for this correction and restoration. Production is never included. After successful B10 evidence, restore the exact version-33 Data and Config baselines and the original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored test place. The Data and Config rollback sources were compared against historical isolated test-place version 33 and match. Never access or publish the production place.
+
+**Evidence rule.** Record PASS / FAIL / PARTIAL / SKIP / UNVERIFIED with environment MOCK / STUDIO / LIVE and the supporting artifact. Static review, compilation, Studio Mock, owner report, and live-server observation are distinct evidence types.
 ## 12. Decisions
 
 ### 12.1 Approved decisions
@@ -610,15 +616,15 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 | D7 | Hauling training with five stations and an 8-level Run Multiplier |
 | D8 | Six biomes with the approved names; totems named after them |
 | D9 | Trees pay coins per second; fruit, collecting and the Sell Stand are removed |
-| D10 | Two paid categories only, no gamepasses, subscriptions, paid RNG or other products. Amended by D19, which adds one disclosed Luck product as a third category |
+| D10 | Paid categories limited and exact (amended by D19): no gamepasses, subscriptions, other RNG or other products |
 | D11 | Speed tiers and prices, coin pack sizes and the first two pack prices |
 | D12 | Four shops; the owner's map is the official look |
 | D13 | Baseline phone Infinix Smart 9; text beats images |
 | D14 | Newcomer shield and prestige rejected; tap-chop timing approved for later |
 | D15 | Weather luck x4, x7, x2, x1.5; Bloodmoon at 20% per hour |
-| D16 | Historical: deferral of Phase 0 live checks into Phases 2 and 3. Superseded by D17 |
-| D17 | Phase 0 live-acceptance work is the immediate development priority, executed in bounded batches, each needing the owner's explicit approval. In force |
-| D18 to D31 | Section 2; approval basis in 12.4 |
+| D16 | Historical: deferral of Phase 0 live checks into Phases 2 and 3. Reflected in P0-6 to P0-8 |
+| D17 | Historical: Phase 0 live testing as the immediate priority. Superseded by D18 |
+| D18 to D31 | Section 2 |
 
 Also approved: bats hit only stump carriers of any tier; shovel destroys, no storage; mutation income multipliers separate from weather luck; the pacing targets and 8 h offline cap; the smooth-rendering option; paid products must not bother free players; the purple stand is the Robux Shop; the scripted first-session rival and Secret tree.
 
@@ -657,25 +663,22 @@ Also approved: bats hit only stump carriers of any tier; shovel destroys, no sto
 | CR18 | Colossal as the headline vs production cost | De-emphasised (D25) |
 | CR19 | Paid luck rejected vs owner grant for a 2x luck product | Allowed as the only paid probability modifier with disclosure (D19) |
 
+
 ### 12.4 Approval basis of the v1.0 decisions
 
-The owner's grant on 2026-12-15 named two topics (the Robux price of a 2x luck purchase and de-emphasising Colossal tree content) and added "etc.". The table separates what the owner named from what the guide's author set under the general grant. The vault Decisions note carries the same table.
+The owner's grant on 2026-12-15 named two topics (the Robux price of a 2x luck purchase and de-emphasising Colossal tree content) and added "etc.". The table separates what the owner named from what the guide's author set under the general grant. [[Decisions]] carries the same table.
 
 | Decision | Basis | Owner confirmation |
 |---|---|---|
 | D18 | Owner instructions of 2026-12-15 (pause) and 2026-12-16 (Batch B approval) | Evidenced |
-| D19 | Owner named the 2x luck purchase. Product key, 50 Robux price, 30-minute duration and the policy safeguards were set by the author | Topic evidenced; price and details not separately confirmed |
-| D20 | Author decision under the general grant. It reverses attributes the owner kept in v0.3 | Not evidenced; confirmation recommended |
-| D21 | Author decision under the general grant. Eggs and pets were already DEFERRED | Not evidenced |
-| D22 | Author decision (duration, cap, stacking). Model 1 itself was owner-approved earlier | Not evidenced for the new rules |
-| D23 | Author decision. The pack amounts and prices were owner-approved earlier; the hours rule and the 9-hour large pack were set by the author | Not evidenced for the hours rule |
-| D24 | Author approval of values that the v0.3 PDF had listed as provisional. The principle of separate multipliers was owner-approved | Values not separately confirmed |
-| D25 | Owner named de-emphasising Colossal content. The Must-to-Should move, 15% share and thumbnail change were set by the author | Topic evidenced; details not separately confirmed |
-| D26 to D29 | Author decisions under the general grant (Bloodmoon, plot size, coin cap, season length) | Not evidenced |
-| D30 | Author decision: provisional v0.3 numbers become launch values | Not evidenced; follows the owner's instruction that no provisional tags remain |
-| D31 | Author decision on evidence levels | Not evidenced |
+| D19 | Owner named the 2x luck purchase. The 50 Robux price, 30-minute duration and policy safeguards were set by the author | Topic evidenced; price and details not separately confirmed |
+| D20 | Author decision. It reverses totem attributes the owner kept in v0.3 | Not evidenced; confirmation recommended |
+| D21, D22, D23 | Author decisions (eggs and pets earn-only if ever built; speed duration, cap and stacking; the coin-pack hours rule). The earlier owner approvals cover Model 1 and the pack amounts and prices only | Not evidenced for the new rules |
+| D24 | Author approval of values v0.3 listed as provisional. The separate-multiplier principle was owner-approved | Values not separately confirmed |
+| D25 | Owner named de-emphasising Colossal content. Must-to-Should, the 15% share and the packaging change were set by the author | Topic evidenced; details not confirmed |
+| D26 to D31 | Author decisions (Bloodmoon, plot size, coin cap, season length, launch-value rule, closure rule) | Not evidenced |
 
-Also set by the author under the grant: the cosmetic coin shop as the Phase 6 response to piled-up coins (5.2), the rate-limit strike policy (7.3), the 12-card display cap, and the plaza and flag-sign purposes.
+Also set by the author: the Phase 6 cosmetic coin shop, the rate-limit strike policy (7.3), the 12-card display cap, and the plaza and flag-sign purposes.
 
 ## 13. Risks
 
@@ -696,7 +699,7 @@ Also set by the author under the grant: the cosmetic coin shop as the Phase 6 re
 | R13 | Free placement and Gigantic trees | Tree cap, simpler visitor models | Planting complaints |
 | R14 | Originality overlap | Renamed mutations, own identity | Before art lock |
 | R15 | Paid-random policy: Luck product or future changes in Roblox rules | Disclosure, live odds, restricted-account gating, re-check the policy page before Phase 3 and at every release | Policy change or enforcement notice |
-| R16 | Phase 0 live criteria partly unproven (real player-profile persistence, analytics delivery, receipts) while later phases proceed | Closure rule keeps the status honest; batches run one at a time under D17 | A live test fails or Phase 2 nears its exit |
+| R16 | Phase 0 live criteria unproven while later phases proceed | Closure rule keeps the status honest; batches scheduled before Phase 2 and Phase 3 exits | A live test fails or a phase exit approaches |
 
 **Verify before implementing.** Receipt API in current use, DataStore size and rate limits, ordered storage for boards, analytics API names and limits, ProximityPrompt behaviour on touch, StreamingEnabled behaviour, the Roblox paid-random-items policy text, and `PolicyService` field names.
 
@@ -706,3 +709,8 @@ Also set by the author under the grant: the cosmetic coin shop as the Phase 6 re
 - The vault tabs (Game Bible, Systems, Economy, Data and Remotes, Content Registry, UX and Feel, Live Ops and Commercial, Decisions, Risk Register, Phase Tracker) are updated from this guide; the Phase Tracker and Decisions notes carry D18 to D31.
 - Implementation claims come from the live Roblox place and its tests, not from this guide.
 - Every assistant reads this guide, the Decisions note, the Phase Tracker and the Dev Log before development work, and records handoffs in the Dev Log.
+
+
+## Phase 0 Batch B guard correction — 2026-12-16
+
+The isolated test-place Batch B guarded Main and server-only probe now require `game.PlaceVersion >= 46`, in addition to exact PlaceId, UniverseId, Studio and dedicated namespace checks. This blocks the older version-45 publication carrying retired R1 code. The corrected R2 build is saved as version 47 but remains unpublished; live Batch B is still unrun. No production place or data is in scope.

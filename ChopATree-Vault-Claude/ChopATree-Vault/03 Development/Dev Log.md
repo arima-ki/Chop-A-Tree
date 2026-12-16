@@ -1,4 +1,5 @@
 ## 2026-12-16 — Master Guide v1.0 consistency pass against Batch A, Tier B and Batch B evidence (Claude #2)
+- Update after merging the later `main` (`36ccfb8`): the owner's synced copy of the guide was already on `main` (`2e8814e`) with Batch B versions 46 and 47, run marker R2 and the minimum-version guard. That text is kept. Corrections re-applied on top: criterion 3 now records the Tier B synthetic handoff PASS (LIVE) and states its limits (sequential handoff on a synthetic key; B was not recorded as refused while A held it; real-profile contention UNVERIFIED), the speed-product extension rule, the Phase 4 exit wording, a Tier B step in the Phase 0 work record, and the approval-basis tables (guide 12.4, [[Decisions]]). Open ambiguity: `main` marks D17 as superseded by D18, while D18 keeps per-batch approval. Version 47 is saved, not confirmed published; live Batch B still not run.
 - Merged `main` into the guide branch and read PRs 15 (merge `7079beda`), 16 (`2a5e80d5`) and 17 (`b882eb21`) through the GitHub REST API, plus the Batch A, Tier B and Batch B approval notes. Documentation only: no Roblox code, Studio, production, publish or merge into `main`.
 - Corrected [[Nugget Concept Master Guide]] section 11.2 and the phase table. Batch A is PASS WITH EVIDENCE LIMITATIONS (live T2, T3a, T3b outcome, Loader failure branches). The synthetic cross-server handoff is PASS (LIVE, key `P0T_LOCK_K4`). The guide's first text called the second-server check UNVERIFIED and the T2 phone button unresolved; that came from the 2026-12-15 R1/R2 attempts and is superseded. Phase 0 remains accepted for progression, not fully accepted.
 - Batch B: approved scope is B1 to B5 and B10 only. Guarded Main and `Phase0BatchBProbe` are built in test place version 45 (Studio guard test PASS, compiles PASS, fake-store 15/15, Studio Mock lifecycle PASS). Publication of version 45 is owner-reported and not independently verified. No live Batch B result exists: B1 to B5 and B10 stay UNVERIFIED.
@@ -111,6 +112,39 @@ created: 2026-12-12
 ---
 
 # Dev Log
+
+## 2026-12-16 — Minimum published-version guard saved as version 47 (ChatGPT / Rustudio)
+
+- Static audit found the guarded Main/probe did not reject the older version-45 publication, which contains retired R1 code. Added a minimum published place version of 46 to both Main and `Probe.livePlace()`; any server below version 46 now refuses to start or load a profile.
+- Main compile **PASS**: 1 function, 125 optimized instructions / 133 O0. Probe compile **PASS**: 25 functions, 1,257 optimized / 1,434 O0.
+- Studio Run guard **PASS** at Output seq102: Main refused startup in Studio. No DataStore request occurred.
+- Save succeeded at Output seq112. Rustudio session: version 47, Edit mode, 195 instances, `unsaved_changes=false`. Local backup: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v47_R2_VersionGuard_PrePublish_Backup.rbxl` (119,558 bytes, 195 instances).
+- Version 45 is the last observed Publish event. Version 47 is saved but not published. Rustudio MCP's `save` is save-only; `publish` produced no Publish event, and `publish_to_roblox` is not an available action. Publishing remains a manual Studio operation. No live DataStore request, owner profile load, marker write, rejoin, release check or key deletion occurred.
+
+## 2026-12-16 — Corrected R2 guarded build saved as version 46 (ChatGPT / Rustudio)
+
+- Created two local pre-publish backups of the corrected R2 guarded DataModel (both 119,470 bytes, 195 instances): the first was initially given a v45 filename before Save completed, then a correctly named copy was created at `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v46_R2_Guarded_PrePublish_Backup.rbxl`.
+- Rustudio Save completed at Output seq95. Session readback: Edit mode, place version 46, 195 instances, `unsaved_changes=false`.
+- Version 45 remains the last observed Publish event (Output seq56); version 46 is saved but not yet published. No live DataStore request, owner profile load, marker write, rejoin, release check, or key deletion occurred.
+
+## 2026-12-16 — Batch B shutdown-race correction and run-marker rotation (ChatGPT / Rustudio)
+
+- Reconnected to the isolated test place, PlaceId `122381743902063`, UniverseId `10787052135`, Edit mode, version 45, 195 instances. The Output log contains a successful Publish event at seq56, followed by a separate Save confirmation error at seq58–59 (`revision 45 did not confirm isPublished=false`). Publish is observed; the later Save attempt failed. The editor still reports `unsaved_changes=true`.
+- Confirmed Main, Data, Config and the original Batch B probe exactly matched their archived working-source snapshots before the correction.
+- Static review found a shutdown race: B5/B10 checked `ProfileStore.IsClosing` before a yielding raw `GetAsync` but not after it returned. Added a post-read shutdown check so a shutdown that begins during the read fails closed and cannot be misattributed to PlayerRemoving.
+- Rotated the single-use run marker from R1 to R2. R1 was conservatively retired during the probe correction; no live owner join or DataStore operation occurred. A publication without an owner join does not consume R2. New marker: `P0B-20261216-R2`.
+- Updated Probe compiled in Studio: **PASS**, 25 functions, 1,233 optimized instructions / 1,424 O0. Studio Run guard **PASS** at Output seq90; Main refused to start in Studio. No DataStore request was made.
+- Updated archived source and approval/status records on branch `phase0-batch-b-r2-shutdown-race-2026-12-16`. No live DataStore operation, key mutation/deletion, production change, or additional publication occurred.
+
+## 2026-12-16 — Master Guide consistency and Batch B status reconciliation (ChatGPT)
+
+- Took over the pending Master Guide synchronization while Claude accounts were unavailable. Created isolated branch `chatgpt/master-guide-batch-b-sync-2026-12-16` from Master Guide branch commit `266bc3ca086c8b5bd5e4329c02cd5cc021873988`; no merge to `main`.
+- Re-read the full 680-line Master Guide v1.0 and linked vault notes. Found that the linked Phase Tracker, Dev Log, Home and AI Start Here still described the earlier D18/D17 state and did not include the newly approved Batch B B1–B5 + B10 scope.
+- Reconciled Phase 0 status against the latest main-branch tracker and Batch B approval document. Preserved the distinction between Batch A's evidence-limited PASS, Studio MOCK results, owner-reported version-45 publication, and unverified live Batch B behavior.
+- Updated the Master Guide's Phase 0 finishing section and synchronized the tracker/start pages and decision records. Older v0.3 tabs are explicitly marked historical/superseded rather than silently rewritten.
+- Static inspection of the archived Batch B source found that its `ActiveSession` metadata layout and `ProfileStore:RemoveAsync` boolean contract match the upstream ProfileStore implementation. The exact vendored package revision is not present in the vault, so this is an upstream API cross-check, not a local runtime test.
+- Rustudio reported its browser tab disconnected/backgrounded. No Studio edits or runtime tests were made.
+- No live DataStore request, profile operation, key deletion, publication, production edit, purchase, receipt, Robux spend, or gameplay implementation occurred in this session.
 
 ## 2026-12-16 — Batch B guarded preflight staged and saved (ChatGPT / Rustudio / GitHub)
 

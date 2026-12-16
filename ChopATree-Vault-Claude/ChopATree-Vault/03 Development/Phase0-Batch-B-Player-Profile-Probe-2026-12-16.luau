@@ -11,12 +11,13 @@ local Data = require(script.Parent.Data)
 
 local PLACE_ID = 122381743902063
 local UNIVERSE_ID = 10787052135
+local MINIMUM_PLACE_VERSION = 46
 local OWNER_ID = 1692466097
 local OBSERVER_ID: number? = nil -- Set only after the second test account is verified by the owner.
--- One-time nonce for this single authorized live test. Never reuse after any
--- deployment/join attempt, even if B10 cleanup succeeds. Any retry needs a new
--- RUN_ID and a newly published guarded build; a marker from the prior run then fails closed.
-local RUN_ID = "P0B-20261216-R1"
+-- One-time nonce for this single authorized live test. A publish with no owner
+-- join does not consume it. Never reuse after the first owner join/test attempt,
+-- even if B10 cleanup succeeds. Any retry needs a new RUN_ID and guarded build.
+local RUN_ID = "P0B-20261216-R2"
 local FIELD = "phase0BatchB"
 local STORE_NAME = "P0_PlayerProfiles_BatchB_20261215"
 local KEY_PREFIX = "P0B_Player_"
@@ -35,7 +36,7 @@ local function log(message: string)
 end
 
 local function livePlace(): boolean
-	return not RunService:IsStudio() and game.PlaceId == PLACE_ID and game.GameId == UNIVERSE_ID
+	return not RunService:IsStudio() and game.PlaceId == PLACE_ID and game.GameId == UNIVERSE_ID and game.PlaceVersion >= MINIMUM_PLACE_VERSION
 end
 
 local function safeConfig(): boolean
@@ -167,6 +168,10 @@ local function waitForSessionRelease(expectedJobId: string, timeoutSeconds: numb
 			return getRawDataStore():GetAsync(KEY_PREFIX .. tostring(OWNER_ID), getOptions)
 		end)
 		getOptions:Destroy()
+		-- GetAsync yields. Shutdown may begin while it is in flight, so re-check before treating nil ActiveSession as a PlayerRemoving release.
+		if ProfileStore.IsClosing then
+			return false, "ProfileStore entered shutdown during the release read; release cannot be attributed to PlayerRemoving"
+		end
 		if not ok then
 			return false, "read-only raw DataStore GetAsync errored: " .. tostring(record)
 		end
