@@ -26,7 +26,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Batch A: **PASS WITH EVIDENCE LIMITATIONS**. T3b procedure PARTIAL; network type/numeric RTT UNVERIFIED; final A1/A5 live smoke owner-reported without screenshot, with Studio corroboration.
 - Batch B Studio preflight: **PASS** (fake-store 15/15; actual Player Studio Mock lifecycle; guarded Main Studio refusal; relevant scripts compile).
 - Batch B live: **NOT RUN / UNVERIFIED**. No live profile load, marker write, fresh-server rejoin, release check or key deletion.
-- Rustudio Output seq56 records a Publish event for version 45. The corrected R2 guarded build is saved as version 46 (Output seq95) but not yet published. Verify the current Published version and actual live server metadata before any profile operation.
+- Rustudio Output seq56 records a Publish event for version 45. The corrected R2 guarded build with a minimum version guard is saved as version 47 (Output seq112) but not yet published. Verify the current Published version and actual live server metadata before any profile operation.
 - Latest Rustudio inspection returned disconnected/backgrounded; mode, dirty state and any remaining Play session are UNVERIFIED.
 
 ## Approved Batch B boundary
@@ -69,3 +69,9 @@ B6 observer, B7 shutdown, B9 live request flooding, production place/data, other
 3. If all guards match, execute only the approved Batch B sequence and stop on any ambiguity.
 4. After verified B10, restore exact version-33 Data/Config and original Main, remove the temporary probe, verify rollback and publish the restored isolated test place as the second approved publication.
 5. Keep all excluded tests and production work out of this batch.
+
+## Latest Batch B preflight update (2026-12-16)
+
+- Main and probe both enforce minimum `game.PlaceVersion >= 46`, preventing the old version-45 publication with retired R1 code from starting the owner profile flow.
+- Current corrected R2 guarded build: saved version 47, 195 instances, `unsaved_changes=false`; local backup confirmed. Version 45 remains the last observed Publish event; version 47 is not published.
+- Main/Probe compile PASS; Studio Run guard PASS. Live Batch B remains NOT RUN / UNVERIFIED. No DataStore request or profile operation has occurred.
