@@ -76,7 +76,7 @@ end
 
 local function inspectReadOnly(player: Player)
 	if observerStarted then return end
-	if OBSERVER_USER_ID == nil or player.UserId ~= OBSERVER_USER_ID then
+	if OBSERVER_ID == nil or player.UserId ~= OBSERVER_ID then
 		log("B6 BLOCKED: this non-owner is not the explicitly designated observer account.")
 		return
 	end
