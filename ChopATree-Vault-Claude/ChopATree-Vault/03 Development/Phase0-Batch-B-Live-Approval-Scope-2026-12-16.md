@@ -103,7 +103,7 @@ This test is a real DataStore operation and will create persistent test data. It
 
 ## 2026-12-16 — Run marker rotation and shutdown-read correction
 
-The first guarded publication used `P0B-20261216-R1`. Because the probe's single-use rule burns a marker on deployment, R1 is retired even though no live owner join or DataStore operation occurred. The replacement marker is `P0B-20261216-R2`; it must not be reused after its deployment/join attempt.
+The first guarded publication carried `P0B-20261216-R1`, which was conservatively retired during the probe correction. No live owner join or DataStore operation occurred. The replacement marker is `P0B-20261216-R2`; publication without an owner join does not consume it, but the first owner join/test attempt does.
 
 Static review found a shutdown race in B5/B10 session-release verification: `GetAsync` yields, so shutdown could begin after the pre-read check. The probe now re-checks `ProfileStore.IsClosing` immediately after the read returns and fails closed before interpreting `ActiveSession`. Luau compile PASS; Studio guard PASS; no live DataStore operation has occurred.
 
