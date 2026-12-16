@@ -6,12 +6,12 @@ tags:
   - persistence
   - approval
 created: 2026-12-16
-status: PREPARED — NOT AUTHORIZED
+status: APPROVED — B1–B5 + B10 only (owner approval recorded 2026-12-16)
 ---
 
-# Phase 0 Batch B — proposed live scope for owner approval
+# Phase 0 Batch B — approved live scope
 
-This document defines the smallest useful live Batch B test. It is a request for explicit D17 authorization, not authorization by itself.
+This document records the bounded Batch B live test scope explicitly approved by the owner in ChatGPT on 2026-12-16. The approval covers only B1–B5 and B10 in the isolated Phase 0 test place.
 
 ## Target and exact identifiers
 
@@ -72,8 +72,8 @@ This test is a real DataStore operation and will create persistent test data. It
 - Stop immediately on wrong place/universe, wrong namespace, unexpected existing marker, non-owner profile load, missing/ambiguous profile, unconfirmed save, or unexpected DataStore response.
 - Do not automatically retry a failed profile acquisition or save.
 - Do not run B6/B7 or any additional live checks under this approval.
-- After B2–B5 evidence is captured, confirm the profile session is inactive and delete only the exact key P0B_Player_1692466097 from the dedicated store.
-- Restore the original Data module from [[Phase0-Batch-B-Data-Rollback-Baseline-2026-12-16]] and the original 11-line Tier A + Tier B Main. The Config rollback draft is [[Phase0-Batch-B-Config-Rollback-Draft-2026-12-16]]; it reconstructs the recorded PlayerData / Player_ identifiers from the archived Batch B Config and is explicitly not byte-for-byte verified. Before rollback publication, compare it against the actual pre-Batch-B Config baseline. If exact Config restoration cannot be established, stop and do not publish the restored build. Remove the temporary probe and verify all changed sources.
+- The server-only probe observes the first PlayerRemoving release using raw, read-only DataStore GetAsync on the exact profile record and checks stored ActiveSession metadata. After successful fresh-server rejoin, its PlayerRemoving path confirms local Data/Trove cleanup, confirms ActiveSession is nil for the exact run marker, calls ProfileStore:RemoveAsync only for P0B_Player_1692466097, and verifies absence with raw GetAsync. Any mismatch, active session, read error, or unconfirmed removal stops cleanup; no automatic retry.
+- Restore the original Data module from [[Phase0-Batch-B-Data-Rollback-Baseline-2026-12-16]], original Config from [[Phase0-Batch-B-Config-Rollback-Draft-2026-12-16]], and original 11-line Tier A + Tier B Main. The archived Config and Data sources were independently compared against historical isolated test-place version 33 and match exactly. Remove the temporary probe and verify all changed sources before the approved restored-build publication.
 - Save and publish the restored isolated test place as the second, rollback publication included in this approval.
 - Never open or publish the production place.
 
@@ -96,8 +96,6 @@ This test is a real DataStore operation and will create persistent test data. It
 - Current published place version is not independently verified.
 - No Batch B live DataStore key has been created, read, or written.
 
-## Approval required
+## Approval record
 
-D17 requires explicit approval after review of this exact scope, target, namespace, publish requirement, effects, safeguards, rollback, cleanup, and stop conditions.
-
-**Status: NOT AUTHORIZED. Do not activate Main, publish, join live for Batch B, or access the live DataStore until the owner explicitly approves this exact B1–B5 + B10 scope.**
+**APPROVED by the owner on 2026-12-16:** exact B1–B5 + B10 scope in this document, including two isolated-test-place publications and exact dedicated test-key cleanup. B6, B7, B9 live request flooding, production places/data, other player profiles, purchases, receipts, Robux, analytics delivery, and gameplay remain excluded. Any material scope change requires fresh approval.
