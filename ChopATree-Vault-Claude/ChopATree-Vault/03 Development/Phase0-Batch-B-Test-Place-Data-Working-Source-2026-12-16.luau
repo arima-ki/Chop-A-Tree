@@ -90,7 +90,9 @@ local function loadProfile(player: Player)
 			return
 		end
 		local observerUserId = batchBTest.ObserverUserId
-		if observerUserId ~= nil
+		if type(observerUserId) == "number"
+			and observerUserId > 0
+			and observerUserId % 1 == 0
 			and observerUserId ~= batchBTest.OwnerUserId
 			and player.UserId == observerUserId then
 			-- B6 observer is admitted only to keep Server B alive; no Trove or profile-store call.
