@@ -102,6 +102,21 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-16 — Corrected R2 guarded build saved as version 46 (ChatGPT / Rustudio)
+
+- Created a local pre-publish backup of the corrected R2 guarded DataModel: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v45_R2_Guarded_PrePublish_Backup.rbxl` (119,470 bytes, 195 instances).
+- Rustudio Save completed at Output seq95. Session readback: Edit mode, place version 46, 195 instances, `unsaved_changes=false`.
+- Version 45 remains the last observed Publish event (Output seq56); version 46 is saved but not yet published. No live DataStore request, owner profile load, marker write, rejoin, release check, or key deletion occurred.
+
+## 2026-12-16 — Batch B shutdown-race correction and run-marker rotation (ChatGPT / Rustudio)
+
+- Reconnected to the isolated test place, PlaceId `122381743902063`, UniverseId `10787052135`, Edit mode, version 45, 195 instances. The Output log contains a successful Publish event at seq56, followed by a separate Save confirmation error at seq58–59 (`revision 45 did not confirm isPublished=false`). Publish is observed; the later Save attempt failed. The editor still reports `unsaved_changes=true`.
+- Confirmed Main, Data, Config and the original Batch B probe exactly matched their archived working-source snapshots before the correction.
+- Static review found a shutdown race: B5/B10 checked `ProfileStore.IsClosing` before a yielding raw `GetAsync` but not after it returned. Added a post-read shutdown check so a shutdown that begins during the read fails closed and cannot be misattributed to PlayerRemoving.
+- Rotated the single-use run marker from R1 to R2. R1 was conservatively retired during the probe correction; no live owner join or DataStore operation occurred. A publication without an owner join does not consume R2. New marker: `P0B-20261216-R2`.
+- Updated Probe compiled in Studio: **PASS**, 25 functions, 1,233 optimized instructions / 1,424 O0. Studio Run guard **PASS** at Output seq90; Main refused to start in Studio. No DataStore request was made.
+- Updated archived source and approval/status records on branch `phase0-batch-b-r2-shutdown-race-2026-12-16`. No live DataStore operation, key mutation/deletion, production change, or additional publication occurred.
+
 ## 2026-12-16 — Master Guide consistency and Batch B status reconciliation (ChatGPT)
 
 - Took over the pending Master Guide synchronization while Claude accounts were unavailable. Created isolated branch `chatgpt/master-guide-batch-b-sync-2026-12-16` from Master Guide branch commit `266bc3ca086c8b5bd5e4329c02cd5cc021873988`; no merge to `main`.
