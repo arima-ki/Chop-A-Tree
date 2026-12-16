@@ -78,7 +78,7 @@ This test is a real DataStore operation and will create persistent test data. It
 ## Current readiness
 
 - Owner UserId verified: 1692466097.
-- Owner guard and dedicated namespace prepared and saved to test place version 40.
+- Owner guard and dedicated namespace prepared and saved to test place version 42.
 - H0–H14 fake-store suite: 15/15 PASS, including regression after the observer guard change.
 - Synthetic observer bypass: PASS; no real observer account configured.
 - Actual Player Studio Mock lifecycle: PASS for load, confirmed save callback, and PlayerRemoving cleanup.
