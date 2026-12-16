@@ -104,7 +104,7 @@ created: 2026-12-12
 
 ## 2026-12-16 — Corrected R2 guarded build saved as version 46 (ChatGPT / Rustudio)
 
-- Created a local pre-publish backup of the corrected R2 guarded DataModel: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v45_R2_Guarded_PrePublish_Backup.rbxl` (119,470 bytes, 195 instances).
+- Created two local pre-publish backups of the corrected R2 guarded DataModel (both 119,470 bytes, 195 instances): the first was initially given a v45 filename before Save completed, then a correctly named copy was created at `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v46_R2_Guarded_PrePublish_Backup.rbxl`.
 - Rustudio Save completed at Output seq95. Session readback: Edit mode, place version 46, 195 instances, `unsaved_changes=false`.
 - Version 45 remains the last observed Publish event (Output seq56); version 46 is saved but not yet published. No live DataStore request, owner profile load, marker write, rejoin, release check, or key deletion occurred.
 
