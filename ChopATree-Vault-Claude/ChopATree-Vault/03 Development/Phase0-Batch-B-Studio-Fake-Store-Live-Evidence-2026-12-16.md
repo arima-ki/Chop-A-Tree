@@ -98,6 +98,17 @@ A separate server-side Studio Play check exercised the actual signed-in owner Pl
 
 **Result: STUDIO MOCK PASS** for actual Player join/load, save-confirmation wiring, and PlayerRemoving cleanup. This is distinct from the 15-case fake-player harness. It still does not establish persistence between separate live servers.
 
+## Follow-up regression and observer isolation checks (2026-12-16)
+
+After adding the optional no-profile observer bypass to Data.loadProfile, the archived H0–H14 harness was restored temporarily under Server.Tests and rerun in Studio Play against the current Data source:
+
+- **15/15 PASS, 0 FAIL**; storeRestored=true; liveStoreInStudio=false.
+- Main was unchanged. The harness was removed after the run; Rustudio confirmed Server.Tests empty and the Edit DataModel returned to 193 instances.
+
+A separate targeted observer test temporarily set a synthetic observer ID (42) in Config, started Studio Play, and called Data._test.load with a fake player identity. Assertions passed: **zero StartSessionAsync calls, no profile, no Trove, and no Kick**. Studio Play was stopped and the synthetic Config value was removed; Config was restored to its original 93-line source. This verifies the no-profile bypass logic using a synthetic identity only. It does not identify or authorize a real second test account.
+
+The current Data source compiled successfully after the change (24 functions, 934 instructions). The archived probe compiles (15 functions, 879 instructions) but remains archive-only and unexecuted. B6 is still disabled because no real observer UserId is configured.
+
 ## What this does not prove
 
 The 15-case suite is a **STUDIO fake-store** result. The follow-up actual-Player check is also **STUDIO MOCK** evidence. Together they do not prove persistence across separate live servers, native live DataStore write/read behavior, cross-server locking for the actual player profile, live throttling, or server-shutdown release. Those checks remain open under D17 and the Batch B plan.
