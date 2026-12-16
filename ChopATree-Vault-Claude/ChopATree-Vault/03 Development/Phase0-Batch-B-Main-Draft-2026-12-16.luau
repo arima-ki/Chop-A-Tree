@@ -1,5 +1,5 @@
 --!strict
--- TEST EXPERIENCE ONLY. Do not activate or publish without the explicit D17 Batch B approval.
+-- TEST EXPERIENCE ONLY. Approved for B1-B5 + B10 only in the isolated test place; never use in production.
 -- Batch B owner-profile test boot. This replaces Tier A/Tier B only in the isolated test place.
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
