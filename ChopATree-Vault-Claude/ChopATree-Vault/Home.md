@@ -4,7 +4,7 @@ tags:
   - home
   - moc
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-16
 ---
 
 # Chop A Tree — Vault Home
@@ -13,53 +13,55 @@ updated: 2026-12-13
 > Record project decisions, specifications, handoffs, session logs, assets, and verified progress in this vault. Add a dated session note at the end of every working session.
 
 > [!success] Current evidence-backed status
-> **Phase 0 — Foundation: implemented and Studio-verified; live acceptance outstanding.** The connected Studio run recorded 159 passed, 0 failed, and 11 LIVE-ONLY checks skipped. This is not a full Phase 0 acceptance. See [[Phase Tracker]] and [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-13]].
+> **Phase 0 — Accepted for progression; not Fully accepted.** Historical Studio regression: 161 passed, 0 failed, 11 LIVE-ONLY skipped. Batch A is PASS WITH EVIDENCE LIMITATIONS. Batch B Studio preflight passed, but its approved live B1–B5 + B10 sequence has NOT RUN. See [[Phase Tracker]] and [[Nugget Concept Master Guide#11.2 Phase 0 finishing process]].
 
 ## Current production state
-- Design authority: `nugget_concept.pdf`, master v0.3 (draft) → [[Game Bible]].
-- Current priority: **Phase 0 live-acceptance testing preparation and execution** under D17. Phase 0 remains Studio-verified with live acceptance outstanding; the historical 11 skipped checks remain unpassed.
-- Five Phase 0 source files have been exported from live Studio, fingerprint-verified against Studio, and archived in [[03 Development/Phase 0 Repaired Source/README|Phase 0 Repaired Source Archive]].
-- The original pre-repair backup is archived in [[03 Development/Backup (Phase 0)/MANIFEST (Phase0)|Backup Manifest]]. It is rollback-only and must never overwrite repaired scripts.
-- Owner decision D17 (2026-12-15) reinstates Phase 0 live-test preparation and acceptance as the immediate priority. The 11 LIVE-ONLY checks remain unpassed until actually tested. Each batch still requires its own explicit approval before execution; use only isolated test infrastructure and non-production store/key namespaces.
-- Current GitHub vault baseline: `main` at `e19dccad074b5f443a4187c4e1a72b1ece6a93f1` when this update was prepared. This branch is isolated from `main`.
 
-## Start here (AI agents and collaborators)
-1. Read [[AI Start Here]].
-2. Read [[Working Agreement]] and [[Operating Rules]].
-3. For design work, read [[Game Bible]], [[Decisions]], and [[Conflicts and Superseded]].
-4. For implementation status, read [[Phase Tracker]], [[Dev Log]], and [[Phase0-Closeout-Dec13|Phase 0 Closeout]].
-5. Inspect the live Studio place whenever the task depends on current implementation. Vault notes are not proof of live state.
+- **Design authority:** [[Nugget Concept Master Guide]] v1.0 replaces the v0.3 PDF as the design reference. The PDF remains a historical snapshot. Older v0.3 tabs are explicitly historical; where they differ, the Master Guide wins.
+- **Current development operator:** ChatGPT is handling hands-on implementation, Rustudio operation, GitHub integration, testing and evidence verification. Claude accounts are used for separate documentation, architecture and independent review tasks. Only one writer per task and one active Studio editor.
+- **Phase 0:** accepted for progression, not fully accepted. Five acceptance criteria are not all supported by live evidence.
+- **Batch A:** PASS WITH EVIDENCE LIMITATIONS. See the Phase Tracker and Batch A evidence note.
+- **Batch B:** owner approved B1–B5 + B10 only in the isolated test place, including two test-place-only publications and cleanup of the exact dedicated owner test key. Studio preflight is complete; live execution remains UNVERIFIED.
+- **Version 45:** owner reports the isolated test place was saved and published as version 45. This is OWNER-REPORTED until the Published version and live server metadata are independently checked.
+- **Source archives:** repaired Phase 0 source fingerprints were verified; the original pre-repair backup remains rollback-only and must never overwrite repaired scripts.
+- **Current vault review branch:** `chatgpt/master-guide-batch-b-sync-2026-12-16`. It is isolated from `main`; no merge has been performed.
+
+## Start here
+
+1. [[AI Start Here]]
+2. [[Working Agreement]], [[Operating Rules]] and [[Engineering Standards]]
+3. [[Nugget Concept Master Guide]] — design authority
+4. [[Decisions]] and [[Conflicts and Superseded]]
+5. [[Phase Tracker]] and [[Dev Log]] — implementation status and evidence
+6. Relevant system notes and [[Script Registry]] before code changes
+7. [[Technical Debt Register]] before touching known findings
 
 ## Map
 
-**Project and design**
-- [[Game Bible]] — pitch, pillars, world, scope
-- [[Systems]] — S1–S20 contracts
-- [[Data and Remotes]] — saves, remotes, receipts, exploits, analytics
-- [[Economy]] — formulas and prices
-- [[Content Registry]] — species and asset records
-- [[UX and Feel]] · [[Live Ops and Commercial]]
-- [[Decisions]] — approved, open, rejected
-- [[Conflicts and Superseded]] — **read before building**
+**Design**
+- [[Nugget Concept Master Guide]] — v1.0 design authority
+- [[Game Bible]], [[Systems]], [[Economy]], [[Data and Remotes]], [[Content Registry]], [[UX and Feel]], [[Live Ops and Commercial]] — historical v0.3 notes unless reconciled against the Master Guide
+- [[Decisions]] — approved decisions and scoped approvals
+- [[Conflicts and Superseded]] — historical conflicts and supersession map
 - [[Risk Register]]
 
 **Development**
 - [[Phase Tracker]] · [[Dev Log]] · [[Environment and Tooling]]
-- [[Script Registry]] — known Studio paths and evidence status
-- [[Technical Debt Register]] — open engineering findings
-- [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-13]]
+- [[Script Registry]] · [[Technical Debt Register]]
+- [[Phase0-Closeout-Dec13|Phase 0 Closeout]]
 - [[03 Development/Phase 0 Repaired Source/README|Repaired Phase 0 source archive]]
 - [[03 Development/Backup (Phase 0)/MANIFEST (Phase0)|Pre-repair backup manifest]]
 
 **Process**
 - [[Working Agreement]] · [[AI Team and Handoffs]]
 - [[Operating Rules]] · [[Engineering Standards]] · [[Asset Pipeline]]
-- [[AI Start Here]] — short mandatory agent entry point
+- [[AI Start Here]]
 
 **Sources and records**
 - [[Source Index]]
 - Session notes: `06 Session Log/`
-- Templates: `07 Templates/`
+- Templates: `Templates/`
 
-## Change-control rule
-This vault's `main` branch is the Obsidian sync branch. AI-authored changes must be made on a separate branch, reviewed, and merged only with the owner's explicit approval. Never alter or delete the original Phase 0 backup as part of documentation cleanup.
+## Change control
+
+AI-authored documentation changes remain on a separate branch for review. Do not merge into `main` without the owner's explicit review. Never alter or delete the original Phase 0 backup. Never describe documentation or compilation as runtime acceptance evidence.

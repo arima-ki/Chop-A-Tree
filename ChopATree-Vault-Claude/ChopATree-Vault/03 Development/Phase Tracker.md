@@ -10,6 +10,10 @@ updated: 2026-12-16
 
 # Phase Tracker
 
+> [!important] Owner update (2026-12-16)
+> The owner now reports that isolated test-place version 45 was both saved and published. This supersedes the earlier owner-independent status note that only Save was known. It remains OWNER-REPORTED: the current Published version and actual live server PlaceVersion/PlaceId/UniverseId/JobId have not been independently verified. No Batch B live DataStore operation has occurred.
+
+
 ## 2026-12-16 — Batch B guarded preflight in Rustudio (saved version 45; live not run)
 
 **Status: STUDIO PREFLIGHT PASS — LIVE BATCH B NOT RUN.**
@@ -69,15 +73,15 @@ Current saved Edit source: owner UserId `1692466097`, dedicated store `P0_Player
 
 Active Data compile: PASS (24 functions, 908 instructions opt1 / 946 O0). Archived probe compile: PASS (15 functions, 598 opt1 / 878 O0); B4/B6 require a different JobId and valid active-session metadata. Archived guarded owner-only Main draft: PASS (1 function, 118 opt1 / 126 O0); refuses Studio, wrong place/universe/namespace, and configured observer IDs. Both drafts are archive-only, absent from Studio/Main, and unexecuted. B6 remains disabled until a real observer account UserId is verified and a separately reviewed B6 build is prepared.
 
-Final Rustudio state after cleanup: Save succeeded (Output seq386 and 388); Edit mode, version field 42, `unsaved_changes=false`, 194 instances, `Server.Tests` empty. This is Save-to-Roblox evidence, not Publish; current published version remains UNVERIFIED. No live Batch B DataStore request/key/profile operation, live rejoin, live second-server observation, live throttling or shutdown test, publish, production change, purchase, or Robux spend occurred. Status: **STUDIO PREPARATION PASS — LIVE BATCH B NOT RUN; D17 APPROVAL REQUIRED**.
+Final Rustudio state after cleanup: Save succeeded (Output seq386 and 388); Edit mode, version field 42, `unsaved_changes=false`, 194 instances, `Server.Tests` empty. This is Save-to-Roblox evidence, not Publish; current published version remains UNVERIFIED. No live Batch B DataStore request/key/profile operation, live rejoin, live second-server observation, live throttling or shutdown test, publish, production change, purchase, or Robux spend occurred. Status: **STUDIO PREPARATION PASS — LIVE BATCH B NOT RUN; B1–B5 + B10 OWNER-APPROVED**.
 
 See [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]], [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]], [[Phase0-Batch-B-Player-Profile-Probe-2026-12-16]], and [[Phase0-Batch-B-Main-Draft-2026-12-16]].
 
-## Active Phase 0 live-test plan (D17)
+## Active Phase 0 live-test plan (scoped Batch B approval)
 | Batch | Checks to complete | Restrictions |
 |---|---|---|
 | A — boot/network | **PASS WITH EVIDENCE LIMITATIONS (2026-12-15).** T2, T3a, T3b outcome, require/init failure, restoration, and final boot outcome observed. T3b procedure PARTIAL; network type/RTT UNVERIFIED. | Completed in isolated test place only; restored stable version 33. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. |
-| B — data/session | **Approved scope: B1–B5 + B10 only.** Studio preflight PASS: guarded Main/probe installed, all four relevant scripts compile, Studio Run guard refuses activation, and test place saved as version 45. Live player-profile load/save/rejoin/release and exact-key cleanup remain UNVERIFIED; no live DataStore operation has occurred. | Dedicated non-production store/key only. Version 45 is saved but not published. Verify the latest published version before the approved temporary publication. B6, B7, B9, production data, purchases/receipts, analytics delivery, and gameplay are excluded. |
+| B — data/session | **Approved scope: B1–B5 + B10 only.** Studio preflight PASS: guarded Main/probe installed, all four relevant scripts compile, Studio Run guard refuses activation, and test place saved as version 45. Live player-profile load/save/rejoin/release and exact-key cleanup remain UNVERIFIED; no live DataStore operation has occurred. | Dedicated non-production store/key only. The owner later reported version 45 saved and published; independently verify the Published version and live server metadata before any profile operation. B6, B7, B9, production data, purchases/receipts, analytics delivery, and gameplay are excluded. |
 | C — analytics | Creator Hub event delivery and analytics budget under controlled concurrency | Isolated test experience; define expected event/dashboard evidence. |
 | D — receipts | Real Developer Product receipt delivery and Roblox retry/idempotency | Separate batch; isolated test product; explicit approval before any purchase or Robux spend. |
 
@@ -96,7 +100,7 @@ Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, r
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
-1. Verify the latest **published** version of the isolated test place in Creator Dashboard Version History. Version 45 is confirmed saved, not published. Reconcile the latest Published entry against the version-45 backup before publishing.
+1. Verify the latest **published** version of the isolated test place in Creator Dashboard Version History. The owner later reported version 45 saved and published. Independently verify the Published entry and live server metadata before any profile operation.
 2. Publish the approved guarded Batch B build to the isolated test place only, after that version reconciliation. Confirm the actual live server's PlaceVersion, PlaceId, UniverseId, JobId, and exact configuration before any profile load.
 3. Execute only the approved sequence: owner first join B2/B3; owner leaves and waits for first-server B5 PASS before rejoining; fresh-JobId marker readback B4; owner leaves the rejoin server and the probe performs exact-key B10 cleanup. Stop on any guard, save, session, shutdown, or deletion ambiguity. No automatic retry.
 4. After B10 evidence, restore the exact version-33 Data/Config baselines and original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored isolated test place as the second approved publication.
