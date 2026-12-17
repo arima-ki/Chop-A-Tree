@@ -183,6 +183,13 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 | StarterGui | Empty | No HUD exists |
 | ServerStorage | `OriginStack_Parked` contains **1,119 MeshParts** | Asset source collection is parked; preserve it and inspect a reversible sample before moving/assembling anything |
 
+### Parked Tier 1 and lobby source-asset inventory
+
+- Name search found **184 Tier 1 MeshParts** and **51 `SRC_` MeshParts** in the parked collection.
+- Candidate names include `T1_MossOak`, `T1_Dewbirch`, `T1_FernbarkOak`, `SRC_TreeA`, `SRC_TreeB`, `SRC_SeedMachine` and `SRC_HaulingStation`.
+- One sampled Tier 1 MeshPart (`T1_MossOak_S_T1_Moss`) reports Size **41.15 × 26.25 × 42.65 studs**, Anchored=true and CanCollide=true. This scale needs comparison against the approved player/map scale before assembly.
+- The same sample reports `rbxtemp://rustudio/import/1/gltf_2126.mesh` and `rbxtemp://rustudio/import/1/gltf_img_43.tex` for MeshId/TextureID. These are temporary Rustudio import references, **not verified Roblox asset IDs**. Do not assume these references will resolve in a published experience. Each selected source asset must be uploaded or otherwise resolved to a valid Roblox content ID and then re-opened/tested before use.
+
 ### Existing production configuration and compatibility risks
 
 - Production Config still uses `PlayerData` and `Player_` for profiles. Do not copy the isolated test place's R3 namespace or owner/keepalive gates into production.
@@ -191,7 +198,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 - Product IDs in production Config remain placeholders (0); no paid product rollout is ready.
 - No Phase 1 gameplay scripts, remotes, client UI, or map assembly were found in the inspected locations.
 
-**Preflight verdict: PASS for read-only inventory; Phase 1 implementation is not yet ready to write.** The major next dependency is the map/asset integration plan: identify the correct Tier 1 tree, lobby, hauling station, seed machine, and plot assets inside the parked collection; inspect scale/pivots/collision on a small sample; then assemble only the first playable geometry slice. Do not mass-move the 1,119 MeshParts.
+**Preflight verdict: PASS for read-only inventory; asset readiness is PARTIAL.** The major next dependency is asset validation: select one approved Tier 1 tree and the lobby, hauling station, seed machine, and plot components; correct scale against player dimensions; replace temporary `rbxtemp://` references with verified Roblox asset IDs; then test a reversible sample. Do not mass-move the 1,119 MeshParts.
 
 No live production server, production DataStore, profile record, purchase, receipt, Robux transaction or publish was accessed.
 
