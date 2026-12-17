@@ -2,7 +2,7 @@
 title: Technical Debt Register
 tags: [development, technical-debt]
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-17
 ---
 
 # Technical Debt Register
@@ -22,3 +22,14 @@ Findings transcribed from [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-1
 | N3 | `ServerStorage.Phase0Backup_20261213_ResumeAudit` reportedly contains two empty folders (3 instances) | Housekeeping | OWNER DECISION | Re-inspect before deletion; do not remove without approval |
 
 Severity is not permission to edit. Assign owner and target phase when prioritized. Reproduce findings against current source before marking them current. Record fixes, tests and regressions in Dev Log.
+
+
+## Phase 1 readiness findings (2026-12-17)
+
+| ID | Finding | Severity | Status | Next step |
+|---|---|---|---|---|
+| P1-A1 | Parked imported meshes/textures contain `rbxtemp://rustudio/import/...` references; Rustudio Output reports they cannot load as local/cloud asset IDs and shows placeholders. | Blocker for visual integration | OPEN — observed in main-place v44 | Reimport/upload source meshes and textures to persistent Roblox asset IDs; verify every asset reference and visual load before use. Preserve the parked originals until a verified manifest/rollback exists. |
+| P1-A2 | Main published PlaceVersion 44 has no integrated map in Workspace; the official 3D map integration is assigned to Claude #3. | Blocker for Phase 1 world integration | OPEN — observed in main-place v44 | Obtain the approved map integration and verify player-scale paths, Mossroot Glade boundaries, plot anchors and safe lobby/track zones before wiring gameplay systems. |
+| P1-A3 | Main published PlaceVersion 44 has no Phase 1 gameplay services or client HUD/input scripts in the inspected Server/StarterGui/StarterPlayer containers. | High | OPEN — audit baseline | Implement Phase 1 against the approved S2–S8/S10 contracts in an isolated local candidate; do not attach gameplay to the production boot until regression and map-anchor checks pass. |
+
+These are readiness findings, not approval to change the live map or production place.
