@@ -11,7 +11,7 @@ Findings transcribed from [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-1
 
 | ID | Finding | Severity | Status | Next step |
 |---|---|---|---|---|
-| F2 | Rate-limited calls count as strikes; test estimated about 13 lag stalls in 60 seconds could kick a SwingAxe user | Medium | OPEN | Review abuse protection versus mobile latency; propose measured policy |
+| F2 | Rate-limited calls count as strikes; test estimated about 13 lag stalls in 60 seconds could kick a SwingAxe user | Medium | RESOLVED IN ISOLATED v52 CANDIDATE; MAIN PLACE NOT YET ADOPTED | Full §7.3 policy implemented and Studio-verified in the isolated v52 local candidate (P1-A4). Main published PlaceVersion 44 remains untouched; adopt and reverify before Phase 1 remotes are added. |
 | F3 | Store name `PlayerData` and key prefix `Player_` are production names; Studio flag is current protection | Medium | OPEN / owner approval | Design isolated non-production store naming before live testing |
 | F5 | Grant atomicity ("validate first, mutate last") is documented but not enforced | Low now | OPEN | Review before Phase 3 economy grants |
 | F6 | Analytics economy wrapper accepts six Roblox transaction names; game event mapping and additional argument validation incomplete | Low | OPEN | Define mappings and validation when economy events are implemented |
