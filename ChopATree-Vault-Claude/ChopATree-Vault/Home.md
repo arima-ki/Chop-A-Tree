@@ -13,7 +13,7 @@ updated: 2026-12-17
 > Record project decisions, specifications, handoffs, session logs, assets, and verified progress in this vault. Add a dated session note at the end of every working session.
 
 > [!success] Current evidence-backed status
-> **Phase 0 — Accepted for progression; not Fully accepted.** Batch A is PASS WITH EVIDENCE LIMITATIONS. Tier B's synthetic cross-server handoff passed its narrow test. Batch B R2 achieved B1/B2/B3 PASS, while B5 remains UNVERIFIED and B4/B10 were not tested; cleanup is unconfirmed. R3's H0–H15 fake-store harness passed 16/16 in MOCK/STUDIO only; no R3 live test occurred. See [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[Phase Tracker]] and [[Dev Log]].
+> **Phase 0 — Accepted for progression; not fully accepted.** Original acceptance criteria remain incomplete. Batch A is PASS WITH EVIDENCE LIMITATIONS; Tier B passed only its synthetic handoff; Batch B R2 has B1/B2/B3 PASS, B5 UNVERIFIED, B4/B10 NOT TESTED and cleanup unconfirmed; R3 H0–H15 passed 16/16 in MOCK/STUDIO only; Batch C analytics mock passed 13/13; Batch D receipt-ledger mock passed 15/15. Creator Hub delivery, complete player persistence, and real receipt/retry behavior remain unverified. See [[03 Development/Phase Tracker]], [[03 Development/Dev Log]] and the [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]].
 
 ## Current production state
 
@@ -23,9 +23,10 @@ updated: 2026-12-17
 - **Batch A:** PASS WITH EVIDENCE LIMITATIONS. See the Phase Tracker and Batch A evidence note.
 - **Batch B R2:** B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; exact-key cleanup not confirmed. R2 is consumed.
 - **Batch B R3:** H0–H15 fake-store suite 16/16 PASS in MOCK/STUDIO. The R3 candidate was not left installed in Studio and has not been live-tested; renewed exact approval is required before any R3 live action.
-- **Studio state (2026-12-17):** R2 Config/Data/probe restored and saved as isolated test-place version 48; no Publish was performed. Published/live version remains a separate verification question.
+- **Studio state (2026-12-17):** `ChopATree_Phase0_Test` is open in Edit mode at PlaceVersion 50 with no unsaved changes. A separate local halt snapshot was saved as `ChopATree_Phase0_Test_v50_HaltSnapshot.rbxl`. No Publish was performed in this session. This supersedes the older version-48 editor snapshot as the latest observed state; it does not prove what is currently published/live.
 - **Source archives:** repaired Phase 0 source fingerprints were verified; the original pre-repair backup remains rollback-only and must never overwrite repaired scripts.
-- **Vault organization:** Phase 0 already has a structured evidence hierarchy. Game Knowledge is being separated into domain folders on a dedicated review branch; `main` remains unchanged pending owner review.
+- **Production status:** Production work is paused at the owner's request. No Phase 1 gameplay implementation is authorized by this pause; Phase 1 remains NOT STARTED. Preparation is documentation/planning only until production resumes.
+- **Vault organization:** Phase 0 has a structured evidence hierarchy. Documentation changes for this halt and partial closeout are isolated on `docs/phase0-partial-closeout-phase1-prep-2026-12-17`; `main` remains unchanged pending owner review.
 
 ## Start here
 
