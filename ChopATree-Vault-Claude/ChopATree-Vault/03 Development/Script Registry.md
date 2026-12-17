@@ -92,7 +92,7 @@ The exact source and test snapshots are stored in [[03 Development/01 Phase 0 - 
 
 ## 2026-12-17 Phase 1 local development candidate — P1-A4 + P1-A5
 
-Candidate file: `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL2_20261217.rbxl` (local Rustudio file only). It was derived from a local copy of main PlaceVersion 44 with a preserved pre-change backup. The candidate is not published; main v44 remains unchanged.
+Candidate file: `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl` (local Rustudio file only). It was derived from a local copy of main PlaceVersion 44 with a preserved pre-change backup. The candidate is not published; main v44 remains unchanged.
 
 | Studio path | Candidate source snapshot | Bytes / Git blob | Verification |
 |---|---|---|---|
@@ -100,7 +100,7 @@ Candidate file: `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL2_20261
 | `ServerScriptService.Server.Net` | `Net.luau` | 8,025 / `7a09c42a11e23cbb8eac18cfb5f3cdb315f253f8` | P1-A4; 18/18 policy tests |
 | `ServerScriptService.Server.Data` | `Data.luau` | 7,467 / `daaa975227d8aa986d3548b2cd2fff644f685126` | v1→v2 migration; migration before Reconcile; legacy field preserved |
 | `ServerScriptService.Server.Tests.Fakes` | `Fakes.luau` | 3,955 / `fbfee0a477c41e4e6f1360e4fa607296fba73b01` | Legacy v1 and missing-version fixtures |
-| `ServerScriptService.Server.Tests.DataTests` | `DataTests.luau` | 16,152 / `75a3063e80982768edb53f489606fa6dc0d172c3` | 47/47 Data assertions; migration, preservation, idempotency and fail-closed cases |
+| `ServerScriptService.Server.Tests.DataTests` | `DataTests.luau` | 16,274 / `34616a77e776be2ef8d001e0d3db4c217a8e458d` | 47/47 Data assertions; migration, preservation through Reconcile, idempotency and fail-closed cases |
 | `ServerScriptService.Server.Tests.CoreTests` | `CoreTests.luau` | 7,293 / `5d9e602ced2d3974dfb99c94df8858328dbd46a4` | Config v2 assertions |
 | `ServerScriptService.Server.Tests.NetTests` | `NetTests.luau` | 13,426 / `33402ff2d3826daaeca586f4111d89369d860d89` | Updated cleanup and lag-burst expectations |
 | `ServerScriptService.Server.Phase0Tests` | `Phase0Tests.server.luau` | 1,391 / `8d440b7026e9795de0b61b9874bd4bfb979fe064` | Disabled in saved candidate; full suite run manually |
