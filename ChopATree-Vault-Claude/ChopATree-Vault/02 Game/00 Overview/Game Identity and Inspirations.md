@@ -7,7 +7,7 @@ tags:
   - inspirations
 created: 2026-12-17
 status: owner-confirmed-design-context
-authority: owner-confirmed inspiration mapping; Master Guide v1.0 remains the gameplay-design authority
+authority: owner-confirmed inspiration mapping; Master Guide v1.1 remains the gameplay-design authority
 ---
 
 # Game Identity and Inspirations
@@ -57,7 +57,7 @@ The owner supplied a 3D overview screenshot of the current intended map layout i
 - At the far end, a **TO THE WOODS** gateway leads toward a separate, raised woodland route.
 - The woodland route is visually distinct from the base courtyard and communicates the transition from safe home space to expedition space.
 
-This is a visual description of the supplied reference, not a new specification for exact dimensions, collision, player scale, or final implementation. The Master Guide v1.0 remains the authority for the detailed world layout and map-integration requirements.
+This is a visual description of the supplied reference, not a new specification for exact dimensions, collision, player scale, or final implementation. The Master Guide v1.1 remains the authority for the detailed world layout and map-integration requirements.
 
 **Asset note:** This branch records the supplied screenshot's design meaning in text. The original PNG itself is not included as a repository asset in this change.
 
