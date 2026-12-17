@@ -85,6 +85,9 @@ Owner responses recorded in the doc: not technically a clone of Grow a Garden (k
 | D29 | Season length 28 days; limited events at least 48 hours. |
 | D30 | All provisional v0.3 numbers are approved launch values under the tuning rule. |
 | D31 | Phase 0 closure rule: "Accepted for progression" (met) and "Fully accepted" (needs live PASS evidence for all five criteria; not met). |
+| D32 | The Encyclopedia is renamed the Index (Tree Index and Pet Index). Locked entries show a silhouette; unlocked tree entries open a panel with name, description, first-unlock date, rarity and base passive income (no mutation, totem or other multiplier). |
+| D33 | The Pet Index and the equipped-pets HUD display are specified. Pets stay DEFERRED (D21); acquisition, hatching, benefits, rarity tiers, odds and the equip limit are OPEN or DEFERRED. No Egg Shop is approved. |
+| D34 | Main HUD: Shop and Index buttons on the left, currency bottom-left, equipped-pet cards on the right. |
 
 Also resolved: plaza is the spawn and trail start; flag signs show the plot owner's name; storage removed; the earned Run Multiplier ceiling stays x6 against the paid x8; specimen cards capped at 12 on screen; team roles recorded in the Master Guide; no calendar dates are committed.
 
@@ -109,3 +112,6 @@ This is a narrow exception to D18's general pause/scheduling decision. It does n
 ## Approval basis of D18 to D31 (added 2026-12-16)
 
 The owner's 2026-12-15 grant named the 2x luck purchase price and de-emphasising Colossal trees. D18 rests on the owner's 2026-12-15 and 2026-12-16 instructions. D19 and D25 are topic-evidenced only: the price, duration, Must-to-Should and 15% details were set by the guide's author. D20 reverses totem attributes the owner kept in v0.3 and is not owner-confirmed. D21 to D24 and D26 to D31 were set by the author under the general grant and are not separately confirmed. Full table: [[Nugget Concept Master Guide]] section 12.4.
+
+> [!info] D32 to D34 (2026-12-17)
+> Owner instruction of 2026-12-17. Evidenced for the owner's rules (rename, entry states, tree panel fields, base-income rule, pet reveal fields, HUD arrangement). The reference income table, the rarity grouping, the image preference and the pet benefit guardrails were set by the guide's author. Open pet items P-1 to P-10 are in [[Nugget Concept Master Guide]] section 12.5.

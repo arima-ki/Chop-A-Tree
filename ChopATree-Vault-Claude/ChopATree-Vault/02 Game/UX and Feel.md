@@ -51,3 +51,6 @@ Run a 10-minute session on the Infinix Smart 9: no FPS decay, flat memory. Exact
 
 ## Accessibility
 Colour is never the only signal. Every sound has a visual twin. Screen shake can be turned off. A smooth-rendering option in Settings (approved).
+
+> [!info] Index revision (2026-12-17)
+> The Encyclopedia is now the **Index** (Tree Index and Pet Index): [[Nugget Concept Master Guide]] S16, section 7.2a and section 9 (D32 to D34). This v0.3 note keeps the old wording as history; do not build from it.

@@ -57,3 +57,6 @@ Eggs: Wild (Common), Enchanted (Uncommon), Ancient (Rare), Primal (Rare), Mystic
 - **Models:** biome kits, trees, stumps, seeds, axes, bat, shovel, stations, seed machine, shops, fence and sign, totems, pedestals, Colossal hero models
 
 See [[Asset Pipeline]].
+
+> [!info] Index revision (2026-12-17)
+> The Encyclopedia is now the **Index** (Tree Index and Pet Index): [[Nugget Concept Master Guide]] S16, section 7.2a and section 9 (D32 to D34). This v0.3 note keeps the old wording as history; do not build from it.

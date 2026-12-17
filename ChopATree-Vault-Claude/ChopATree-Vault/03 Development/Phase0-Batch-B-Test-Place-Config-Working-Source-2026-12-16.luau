@@ -38,8 +38,8 @@ local Config = {
 	},
 
 	Data = {
-		StoreName = "P0_PlayerProfiles_BatchB_20261215",
-		KeyPrefix = "P0B_Player_",
+		StoreName = "P0_PlayerProfiles_BatchB_20261216_R3",
+		KeyPrefix = "P0B_R3_Player_",
 		ProfileVersion = 1,
 		MaxPurchaseHistory = 200, -- recent PurchaseIds kept in the profile
 		SaveConfirmTimeoutSeconds = 20,
@@ -50,8 +50,9 @@ local Config = {
 			PlaceId = 122381743902063,
 			UniverseId = 10787052135,
 			OwnerUserId = 1692466097,
-			StoreName = "P0_PlayerProfiles_BatchB_20261215",
-			KeyPrefix = "P0B_Player_",
+			StoreName = "P0_PlayerProfiles_BatchB_20261216_R3",
+			KeyPrefix = "P0B_R3_Player_",
+			KeepAliveUserId = nil, -- Set only after the exact second-account UserId is verified; this is not the B6 ObserverUserId.
 		},
 		-- Hub Data & Remotes section 2: starting values of a new profile.
 		Start = {

@@ -13,6 +13,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 
 - Owner is project director and final authority.
 - [[Nugget Concept Master Guide]] v1.0 is the current design authority; the v0.3 PDF and older v0.3 tabs are historical references where they conflict.
+- The old Encyclopedia is now the **Index** (Tree Index and Pet Index, D32 to D34, 2026-12-17). Pets stay DEFERRED; undecided pet items are OPEN in the Master Guide, section 12.5.
 - ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub, testing and project records.
 - Claude accounts provide separate documentation, architecture and independent QA/code-review work. Do not edit the same files or Studio place concurrently.
 - One active writer per task. Only one AI edits the live Rustudio place at a time.

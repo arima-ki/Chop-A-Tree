@@ -90,3 +90,6 @@ Owner kept them. No Egg shop among the first four; placement OPEN; pets not desi
 
 ## S20 Tap-chop timing
 Approved for after the core is stable. Server-side lag tolerance and anti-autoclick check.
+
+> [!info] Index revision (2026-12-17)
+> The Encyclopedia is now the **Index** (Tree Index and Pet Index): [[Nugget Concept Master Guide]] S16, section 7.2a and section 9 (D32 to D34). This v0.3 note keeps the old wording as history; do not build from it.

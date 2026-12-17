@@ -82,3 +82,6 @@ Borrowed conventions: carry-and-steal bases, garden plots. Our differentiators: 
 One home per fact · purchased coins must not fund random outcomes · text beats images · no claims of progress · nothing built before blocking decisions are approved.
 
 Related: [[Systems]] · [[Economy]] · [[Decisions]] · [[Conflicts and Superseded]]
+
+> [!info] Index revision (2026-12-17)
+> The Encyclopedia is now the **Index** (Tree Index and Pet Index): [[Nugget Concept Master Guide]] S16, section 7.2a and section 9 (D32 to D34). This v0.3 note keeps the old wording as history; do not build from it.

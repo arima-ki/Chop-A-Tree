@@ -18,6 +18,7 @@ created: 2026-12-12
 | Bats                               | Can hit any player in any biome                         | Only carriers of a stump, any tier (APPROVED) |
 | Purple stand                       | Becomes the Egg shop; Robux shop as a HUD/GUI           | Purple stand = Robux Shop; no Egg shop        |
 | Encyclopedia                       | Renamed "Index"; hidden until owned                     | Called Tree Encyclopedia (S16, PROPOSED)      |
+| Pets and the Index (2026-12-17) | Eggs and pets DEFERRED (D21); owner specifies a Pet Index and an equipped-pets HUD | Master Guide D33: presentation specified, gameplay still DEFERRED, undecided pet items OPEN (section 12.5) |
 | Terminology                        | "species" and "specimen" renamed to "tree"              | Still uses species/specimen                   |
 | Sizes                              | Small, Big, Huge, Titanic, Colossal; income only        | Small, Medium, Large, Gigantic                |
 | Celestial                          | Renamed Colossal                                        | Celestial                                     |

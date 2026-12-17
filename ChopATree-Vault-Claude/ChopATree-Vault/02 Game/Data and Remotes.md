@@ -89,3 +89,6 @@ One wrapper. Limit 120 + 20 × CCU requests/min, so log transactions and aggrega
 
 ## Verify before implementing
 Receipt API · DataStore size/rate limits · ordered storage for boards · analytics API names/limits · ProximityPrompt on touch · StreamingEnabled behaviour · number precision for large coins · Roblox policy text for any random reward.
+
+> [!info] Index revision (2026-12-17)
+> The Encyclopedia is now the **Index** (Tree Index and Pet Index): [[Nugget Concept Master Guide]] S16, section 7.2a and section 9 (D32 to D34). This v0.3 note keeps the old wording as history; do not build from it.

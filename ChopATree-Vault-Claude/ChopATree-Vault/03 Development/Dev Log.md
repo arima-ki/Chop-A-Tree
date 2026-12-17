@@ -1,3 +1,11 @@
+## 2026-12-17 — Master Guide: Encyclopedia replaced by the Tree Index and Pet Index (Claude #2)
+- Design-document revision only. No Roblox code, Studio, production, publish or merge into `main`.
+- [[Nugget Concept Master Guide]]: renamed the Encyclopedia to the Index (D32); rewrote S16 with entry states, the Tree Index panel, the base-income rule and a reference income table; specified the Pet Index (D33); added the HUD arrangement and equipped-pets display with the owner's screenshot as Figure 9.1 (D34); added the data contract (7.2a), a Tree Index row in the asset checklist and phase text, contradictions CR20 to CR22, risk R17 and section 12.5 (open pet items P-1 to P-10).
+- Owner-set: the rename, silhouette rule, panel fields, base-income rule, pet reveal fields, HUD arrangement. Author-set: the reference income table, rarity grouping, the image preference and pet benefit guardrails.
+- Pets stay DEFERRED (D21). Nothing about pet acquisition, odds, benefits, rarity tiers or the equip limit was invented.
+- Code note: the `Data` profile template still has an empty `encyclopedia = {}` field. Renaming it is an implementation decision, not made here.
+- Nothing about the Index or pets is implemented or tested.
+
 ## 2026-12-16 — Master Guide v1.0 consistency pass against Batch A, Tier B and Batch B evidence (Claude #2)
 - Update after merging the later `main` (`36ccfb8`): the owner's synced copy of the guide was already on `main` (`2e8814e`) with Batch B versions 46 and 47, run marker R2 and the minimum-version guard. That text is kept. Corrections re-applied on top: criterion 3 now records the Tier B synthetic handoff PASS (LIVE) and states its limits (sequential handoff on a synthetic key; B was not recorded as refused while A held it; real-profile contention UNVERIFIED), the speed-product extension rule, the Phase 4 exit wording, a Tier B step in the Phase 0 work record, and the approval-basis tables (guide 12.4, [[Decisions]]). Open ambiguity: `main` marks D17 as superseded by D18, while D18 keeps per-batch approval. Version 47 is saved, not confirmed published; live Batch B still not run.
 - Merged `main` into the guide branch and read PRs 15 (merge `7079beda`), 16 (`2a5e80d5`) and 17 (`b882eb21`) through the GitHub REST API, plus the Batch A, Tier B and Batch B approval notes. Documentation only: no Roblox code, Studio, production, publish or merge into `main`.
@@ -8,6 +16,40 @@
 ## 2026-12-15 — Master Guide v1.0 and design decisions (Claude #2)
 - Wrote [[Nugget Concept Master Guide]] v1.0 (replaces the v0.3 PDF as design authority, no pending-decision tags) and recorded D18 to D31 in [[Decisions]]. The Phase 0 status text in that first version was out of date; see the 2026-12-16 entry.
 - Roblox paid-random-items policy read (create.roblox.com): luck boosts are paid probability modifiers needing numeric disclosure before purchase, live odds while active, and gating by `ArePaidRandomItemsRestricted`. Re-check before Phase 3.
+## 2026-12-17 — R3 candidate compile and fake-store verification (ChatGPT / Rustudio / GitHub)
+
+- Reconciled the Batch B repository state: PR #24 had already been merged to `main` (merge commit `59a27030c518203fa7f1eac8d12b449181d46b77`), despite its title/body still saying draft. Its R3 candidate uses the separate proposed namespace `P0_PlayerProfiles_BatchB_20261216_R3`, prefix `P0B_R3_Player_`, exact owner key `P0B_R3_Player_1692466097`, and run ID `P0B-20261216-R3`. This did not update the open Studio place or authorize a live request.
+- Compiled the merged R3 Probe, Data, Config, Main, and fake-store Harness through Roblox Studio's Luau compiler: all returned `ok=true`. Compiler results: Probe 27 functions / 1,528 instructions; Data 25 / 1,095; Config 2 / 142; Main 1 / 129; Harness 51 / 2,152.
+- Found a test defect during review: H15 called `Data._test.keepAliveStatus`, but the helper was not exposed through the test seam. Added that one-line test-only export in PR #25; merged at `16ca3c17ecca0dba92a4e53a0f3a87acc67fbc41`.
+- Re-ran the complete Studio fake-store harness using the R3 candidate Config/Data in the isolated test place's Edit DataModel: **16/16 PASS, 0 FAIL** (H0–H15), `storeRestored=true`, `liveStoreInStudio=false`. Output seq35 records the summary. This is MOCK/fake-store verification, not live DataStore evidence.
+- Restored the original loaded Studio Config, Data, and Phase0BatchBProbe sources after the harness run. Readback confirms the open place remains on the R2 namespace/run ID and the original R2 boot configuration; no R3 source was left installed. Studio Save reported success in Output seq44; the final session readback is Edit mode, saved place version 48, `unsaved_changes=false`. No Publish was performed.
+- PR #25 had no GitHub Actions workflow runs and no formal review submissions/threads at the time checked; manual compile and Studio fake-store evidence are recorded above.
+- R2 remains consumed with unknown cleanup state; its key was not read, overwritten, or deleted. No R3 live DataStore request, owner join/rejoin, key cleanup, publication, production edit, purchase, receipt, or Robux operation occurred.
+- R3 live execution remains blocked pending a renewed exact live-scope approval for the R3 namespace/key and a verified no-profile keepalive account if that path is required. B6 remains excluded; `ObserverUserId` stays nil. The next live run must capture first-server B5 evidence before any B4 rejoin, then perform B10 only after verified fresh-server rejoin and release.
+
+---
+
+## 2026-12-16 — R3 isolated namespace correction
+
+- A follow-up preflight found that the retained R2 marker prevents an R3 run from using the original R2 key: the corrected probe intentionally refuses to overwrite a marker from another run.
+- Updated only the R3 branch snapshots so Config, Main, and the probe target the new isolated namespace `P0_PlayerProfiles_BatchB_20261216_R3`, prefix `P0B_R3_Player_`, and exact owner key `P0B_R3_Player_1692466097`. This is separate from R2's untouched `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_1692466097`.
+- Updated the approval record: the new R3 namespace/key and no-profile keepalive admission require explicit, renewed live-scope approval. R2 remains unknown-cleanup/retained; no read, overwrite, or delete was attempted.
+- These are source/documentation edits on the review branch only. No live DataStore request, publish, Studio source edit, R3 run, or key cleanup occurred.
+
+---
+
+## 2026-12-16 — Batch B R3 remediation candidate prepared (ChatGPT / GitHub + Rustudio compiler)
+
+- Created isolated branch `phase0-batch-b-r3-hardening-2026-12-16` from current `main`; `main` remains unchanged.
+- Recorded the actual R2 outcome in the Batch B approval record: B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; exact-key cleanup not confirmed. R2 is consumed and must not be reused.
+- Hardened the archived server-only probe for R3: single-use marker `P0B-20261216-R3`; B3 confirmation flag is only armed after the initial exact `Data.saveConfirmed` predicate succeeds; B4 and the release inspection reject unconfirmed markers; B2 bounded profile wait is 125 seconds; B5/B10 acceptance outcomes emit Warning-level evidence; B10 rechecks `ProfileStore.IsClosing` around yielding removal/readback and maps shutdown races to UNVERIFIED.
+- Added a separate optional `KeepAliveUserId` path to the archived test Data source. It returns before Trove creation or any ProfileStore call. The field is nil in Config and Main, and the probe requires exact identity parity. `ObserverUserId` remains nil; B6 remains excluded; no real keeper account is configured.
+- Added H15 to the existing Studio fake-store harness for keepalive identity validity, nil-disabled behavior, and owner/observer overlap rejection. H0–H14 historical result is 15/15 PASS. H15 has been compiler-checked but not executed.
+- Rustudio Luau compiler returned `ok=true` for Probe, Data, Config, Main, and Harness. These are syntax/compile checks only, not runtime or live DataStore verification.
+- Branch currently contains six modified Batch B source/approval files plus this Dev Log update. Draft PR review is pending. No edits were applied to the open Studio version 47 place; no save, publish, DataStore request, R3 live run, key cleanup, or production change occurred.
+- R3 live execution remains blocked until the actual keeper account UserId is verified/configured and a renewed exact live-test scope is approved. Keep R2's exact key untouched until its active-session status can be safely established.
+
+---
 
 ## 2026-12-16 — Final Batch B Studio regression, cleanup, and saved state
 

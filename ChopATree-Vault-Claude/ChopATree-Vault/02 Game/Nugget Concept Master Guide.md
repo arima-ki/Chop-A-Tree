@@ -12,7 +12,7 @@ source: nugget_concept.pdf v0.3, vault Decisions D1-D17, owner instructions of 2
 
 # Chop A Tree: Master Guide v1.0
 
-This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Every design question that v0.3 left undecided is decided here by the owner's grant of full authority on 2026-12-15. Nothing in this guide waits for an answer.
+This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Every design question that v0.3 left undecided is decided here by the owner's grant of full authority on 2026-12-15. Nothing in this guide waits for an answer, with one exception: the owner's instruction of 2026-12-17 requires the undecided pet items to stay marked OPEN or DEFERRED, and they are listed in section 12.5.
 
 The PDF stays in the vault as a historical snapshot. When this guide and the PDF disagree, this guide wins. The vault tabs (Systems, Economy, Data and Remotes and the others) describe v0.3 and are updated from this guide; until they are, this guide wins there too.
 
@@ -23,6 +23,7 @@ The PDF stays in the vault as a historical snapshot. When this guide and the PDF
 | Tag | Meaning |
 |---|---|
 | APPROVED | Decided by the owner, or decided under the owner's full-authority grant of 2026-12-15 (marked "v1.0 decision"). Build to it. |
+| OPEN | Owner decision still needed. Used only for the pet items in section 12.5 and one Index display question, as the owner's 2026-12-17 instruction requires. Not buildable until decided. |
 | DEFERRED | Parked for after launch. Not built, not designed further. |
 | REJECTED / REMOVED | Excluded. Do not reintroduce. |
 | SCHEDULED | Work or evidence that is owed and tied to a phase. |
@@ -48,19 +49,20 @@ The PDF stays in the vault as a historical snapshot. When this guide and the PDF
 | Step | Player moment | System |
 |---|---|---|
 | SEE | Rare tree beam and one toast | S1 |
-| WANT | Glowing stump, an encyclopedia gap, a rival's rank | S16, S17 |
+| WANT | Glowing stump, a locked silhouette in the Tree Index, a rival's rank | S16, S17 |
 | RACE | Run the track; speed matters | S11 |
 | COMPETE | Damage race, then bat fights over the stump | S3, S5 |
 | EXTRACT | The tree falls and the stump drops | S3, S4 |
 | SECURE | Carry the stump through the lobby gate | S4, S6 |
 | GROW | Seed machine, plant, income per second | S7, S8, S10 |
-| DISPLAY | Pedestals, encyclopedia, boards | S9, S16, S17 |
+| DISPLAY | Pedestals, the Index, boards | S9, S16, S17 |
 | UPGRADE | Axes, training, totems, expansion | S11, S13, S14 |
 | DISCOVER MORE | Mutations, species, events, seasons | S15, S18 |
 
-**Loop lengths.** Core loop: chop, fight, carry, deliver, convert, plant, then the tree pays every second; about 45 to 130 s per tree for an average player (model estimate). Session loop: hunt rare trees, train, buy the next axe, answer a weather strike. Meta loop: fill the encyclopedia, build a showcase, climb boards (days to weeks). Return loop: offline earnings (cap 8 h), daily goals, seasons.
+**Loop lengths.** Core loop: chop, fight, carry, deliver, convert, plant, then the tree pays every second; about 45 to 130 s per tree for an average player (model estimate). Session loop: hunt rare trees, train, buy the next axe, answer a weather strike. Meta loop: fill the Tree Index, build a showcase, climb boards (days to weeks). Return loop: offline earnings (cap 8 h), daily goals, seasons.
 
 **Pillars**
+
 1. See it, want it, race for it.
 2. The stump fight: competitive, readable, fair, never harassment.
 3. Secure, grow, show off. A stump is worth only what you bring home.
@@ -90,6 +92,9 @@ This is the change record from the v0.3 PDF. Each row is APPROVED as a v1.0 deci
 | D29 | Season length 28 days. Limited events run at least 48 hours. | Was undecided |
 | D30 | Every v0.3 number that was provisional becomes an APPROVED launch value under the tuning rule above. | No holes |
 | D31 | Phase 0 closure rule: two levels, "Accepted for progression" and "Fully accepted" (section 11.2). | Evidence honesty |
+| D32 | The Encyclopedia is renamed the Index. The Index has two parts: the Tree Index (every tree type that exists) and the Pet Index (every pet type that exists). S16 is rewritten as the Index system, with locked silhouettes, a tree information panel and a base-rate income display. | Owner instruction 2026-12-17 |
+| D33 | The Pet Index and the equipped-pets HUD display are specified as a design contract. Pets remain DEFERRED (D21): acquisition, hatching, benefits, rarity tiers, odds and the equip limit are OPEN or DEFERRED (section 12.5). No Egg Shop is approved. | Owner instruction 2026-12-17 |
+| D34 | Main HUD arrangement: Shop button and Index button on the left, currency display at the bottom-left, equipped-pet cards on the right. | Owner instruction 2026-12-17 |
 
 D1 to D17 remain as recorded in the vault Decisions note.
 
@@ -117,13 +122,13 @@ One contract per system. "Server" means the Roblox server is the authority and t
 
 **S5 Bats and Greedmark.** Server. Every player has a bat. A hit works only on a player carrying a stealable stump, only beyond the entrance strip, never in the lobby or while training. Cooldown 3 s. A hit flings the victim 10 m (about 35 studs) with a ragdoll of at least 1 s and drops the stump. The victim is immune for 3 s and a new thief for 2 s. Input: one bat button on mobile and one key on PC, same range and cone. A veteran can still take a newcomer's Tier 1 stump (risk R7); the newcomer shield stays REJECTED.
 
-**S6 Lobby delivery and inventory.** Entering the lobby zone anywhere moves the stump into inventory. Ordinary stumps and seeds are counts per species. Special stumps (Tier 4 and higher, event, or stolen at least once) are individual records (species, tier, stolen count, event origin). Delivery triggers the encyclopedia check and an analytics event. Delivery gives no coins. Saved.
+**S6 Lobby delivery and inventory.** Entering the lobby zone anywhere moves the stump into inventory. Ordinary stumps and seeds are counts per species. Special stumps (Tier 4 and higher, event, or stolen at least once) are individual records (species, tier, stolen count, event origin). Delivery triggers the Tree Index unlock check and an analytics event. Delivery gives no coins. Saved.
 
 **S7 Seed machine.** One per base. Converts one stump into one seed of the same species in 3 s; Convert All runs in the background. A seed keeps its provenance. A stump leaves inventory when its 3 s starts; an unfinished queue resumes after rejoin. Paid processing skips are REJECTED.
 
-**S8 Plots, planting, shovel.** Eight fixed plots. Others may enter and view only. Planting is free placement on clear ground in the player's own plot, checked by the server. Size is rolled once, when a fresh seed is planted, then locked. A mutation can be applied only to fresh seeds (a struck tile, or an origin the stump carried). A planted tree never rerolls. The shovel destroys a tree and returns nothing, after one confirm tap. The encyclopedia keeps lifetime bests, so destroying never removes a discovery. There is no storage. Plot size per D27.
+**S8 Plots, planting, shovel.** Eight fixed plots. Others may enter and view only. Planting is free placement on clear ground in the player's own plot, checked by the server. Size is rolled once, when a fresh seed is planted, then locked. A mutation can be applied only to fresh seeds (a struck tile, or an origin the stump carried). A planted tree never rerolls. The shovel destroys a tree and returns nothing, after one confirm tap. The Tree Index keeps its unlock history and lifetime bests, so destroying never removes a discovery. There is no storage. Plot size per D27.
 
-**S9 Base showcase.** Pedestals show a trophy replica of one of the player's best encyclopedia specimens as a non-producing display, with their own cap separate from tree capacity. Visitors view species, mutation, size and owner. Pedestals unlock through encyclopedia milestones and are never sold. A replica needs no item, so destroying a tree never removes a trophy. Visitors see simplified models beyond a distance.
+**S9 Base showcase.** Pedestals show a trophy replica of one of the player's best specimens recorded in the Tree Index as a non-producing display, with their own cap separate from tree capacity. Visitors view species, mutation, size and owner. Pedestals unlock through Tree Index milestones and are never sold. A replica needs no item, so destroying a tree never removes a trophy. Visitors see simplified models beyond a distance.
 
 **S10 Tree income.** Server. Each planted tree pays coins per second from the moment it is planted. A plot's income is the sum of its trees. Lazy accrual: balance equals the saved balance plus total rate times the time since the last update, refreshed on any plot change, purchase or leave. Offline: on rejoin the server credits total rate times the time away, capped at 8 h plus totem extension, shown as one toast. Every planted tree and pedestal carries a card: rarity label, name, income per second, and a truthful "1 in N" line worked out from the real tables. Odds are informational and never promise a drop.
 
@@ -137,7 +142,52 @@ One contract per system. "Server" means the Roblox server is the authority and t
 
 **S15 Mutations and weather.** A tree carries one mutation. Each weather rolls on its own timer. When one triggers, each online player has a 25% chance of being struck: "Your land has been struck!" and a small area appears at a random clear spot on their own plot, never on a tree. A plot with no clear ground is skipped. The area disappears after about 5 minutes if unplanted. Only fresh seeds can use it. Weather luck is free and shifts only the size roll; the income multiplier of a mutation is separate (section 5.7). Bloodmoon: ordinary weather per D26.
 
-**S16 Encyclopedia.** Per species: discovered, first date, best size class, mutations seen, best specimen, event discoveries. A species is discovered on first delivery and grown on first planting. A mutation is discovered when a mutated specimen is first delivered or planted. Nothing is ever removed. Milestones at 25, 50, 75 and 100% reward status, pedestal slots and board points, never a new currency. Plain list screen.
+**S16 Index (Tree Index and Pet Index).** Replaces the old Encyclopedia (D32). The server owns the data; the client only shows it. The Index button on the left of the HUD opens one window with two parts. A navigation control on the left side of the window switches between the **Tree Index** (shown first) and the **Pet Index** (listed below it). Both parts use the same entry card, so they read as one interface. Entries are grouped by rarity.
+
+*Entry states (both parts).*
+
+| State | What the player sees | Interaction |
+|---|---|---|
+| Locked | The entry's silhouette, or a fully blank or obscured model that keeps the recognizable overall shape. No name, description, date, income or benefit is shown. The entry stays visible so the player sees that it exists and is undiscovered. | None |
+| Unlocked | The proper tree or pet image or model in place of the silhouette | Selectable; opens the information panel |
+
+One treatment (silhouette or obscured model) is used for every entry in both parts; picking it is an art decision recorded in the asset record. Entries use pre-rendered UI images where possible, because a grid of live 3D models costs too much on the Infinix Smart 9 baseline; live models are allowed only if they fit the phone budget.
+
+*Tree Index.* One entry per tree type (species) that exists: 24 at launch (6 tiers x 4 rarities, section 8.1). Within a rarity, entries run in tier order. A tree is **unlocked on its first delivery** to the lobby (the existing discovery rule, S6); planting is not required. Selecting an unlocked tree opens its panel:
+
+| Field | Rule |
+|---|---|
+| Tree Name | From the content registry |
+| Tree Description | From the content registry (written content; the 24 descriptions are a scheduled content task, section 8.6) |
+| Date Unlocked | The date of the player's first unlock. It is written once and never replaced when the same tree is obtained again |
+| Rarity | Common, Uncommon, Rare or Secret |
+| Passive Income Per Second | The tree's **general base rate**, defined below |
+
+**Base income rule.** The Index shows a fixed reference rate: tier rate R(t) x type multiplier (sections 5.3 and 5.6), for a Small tree with no mutation and no totem. It never includes a mutation multiplier, a totem bonus, a size roll, any other multiplier input, a player-specific bonus or a temporary effect. It is the same for every player and is not a live calculation. What a planted tree actually pays is shown on that tree's own card (S10) and can be higher. The reference values follow from the approved formulas; no economy number is changed.
+
+| Tier | Common | Uncommon | Rare | Secret |
+|---|---|---|---|---|
+| 1 | 1 | 1.25 | 1.75 | 3 |
+| 2 | 125 | 156.25 | 218.75 | 375 |
+| 3 | 15.62K | 19.53K | 27.34K | 46.88K |
+| 4 | 1.95M | 2.44M | 3.42M | 5.86M |
+| 5 | 244.14M | 305.18M | 427.25M | 732.42M |
+| 6 | 30.52B | 38.15B | 53.41B | 91.55B |
+
+*Four records stay apart.* The Tree Index records unlock history and lifetime bests (best size class, mutations seen, best specimen, event discoveries). Those bests feed pedestals (S9) and boards (S17) and are not shown in the panel above. The plot holds the current planted trees (S8). Destroying a planted tree removes it from the plot only; the Index entry, its unlock date and its bests stay. Pet unlock history and equipped pets are separate again (S19). Whether the panel should also show best size and mutations seen is OPEN (12.5, P-10); until the owner decides, the panel shows only the five fields above.
+
+*Milestones.* Unlocked trees as a share of all trees: 25, 50, 75 and 100% reward status, pedestal slots and board points, never a new currency. A mutation is discovered when a mutated specimen is first delivered or planted and is recorded in the bests. Nothing is ever removed.
+
+*Pet Index.* One entry per pet type that exists, grouped by rarity like trees. Pets are DEFERRED (D21), so no pet exists yet and this part stays empty until the pet system is built. An unlocked entry reveals:
+
+| Field | Rule |
+|---|---|
+| Pet Name | From the content registry |
+| Rarity | Pet rarity tiers are OPEN (P-4) |
+| Passive Benefits | What the pet gives while equipped; benefit types and values are OPEN (P-5) |
+| Date Unlocked | Shown only if the pet was obtained through hatching. How pets are obtained is OPEN (P-2) |
+
+The Pet Index is a collection view, not a pet inventory. Owning, equipping and managing pets belongs to a separate pet interface that is not designed yet (P-7). Pet Index milestones are OPEN (P-8).
 
 | Mutation | Source and player action | Status |
 |---|---|---|
@@ -160,7 +210,7 @@ One contract per system. "Server" means the Roblox server is the authority and t
 | Seasonal framework | APPROVED, Phase 6 | Season-keyed data pack; entries return in a later season |
 | Species behaviors (Rootbound, Heat-building) | DEFERRED | Not launch requirements |
 
-**S19 Eggs and pets.** DEFERRED past launch (D21). Names are kept in section 8.7 for later. If ever built: earn-only, never bought with coins or Robux, odds disclosed.
+**S19 Eggs and pets.** DEFERRED past launch (D21). The owner's 2026-12-17 instruction specifies how pets are presented (the Pet Index in S16 and the equipped-pets display in section 9); it does not approve how they are obtained or what they do. Names are kept in section 8.7 for later. Open items are in section 12.5. No Egg Shop is approved. If ever built: earn-only, never bought with coins or Robux, odds disclosed (D21). Guardrails for any pet benefit: the server applies it; it may not touch bats, chases, stump ownership, carrying or any combat rule, so the extraction loop stays the product; it may not change the approved tree formulas without an owner decision and a measured-data record; and it may not become a paid probability modifier beyond LUCK_2X (D19).
 
 **S20 Tap-chop timing.** A single-tap timing mark per swing gives bonus damage. Built only after the core is stable, with server lag tolerance and an anti-autoclick check.
 
@@ -175,6 +225,7 @@ Trees are the engine; income comes only from planted trees. One currency; coins 
 Sources: tree income (online and offline), goal rewards, small event pools, coin products. Sinks: axes, stations, Run Multiplier levels, totems, plot expansion. Once the last axe, station and level are bought, only totems and expansion remain and both are cheap next to late income. This sink gap is accepted at launch and watched as risk R3. The response, if coins pile up, is a cosmetic coin shop in Phase 6 (no gameplay effect, priced from measured income); nothing that touches random outcomes.
 
 ### 5.3 Formulas (t = tier 1 to 6)
+
 - Tier rate R(t) = 125^(t-1) coins per second.
 - Tree income = R(t) x type x size x (1 + (mutation - 1) + totem income bonus), with type x size x bucket never above the x40 ceiling.
 - Tree HP = 50 x 3^(t-1). Axe damage = 10 x 3^(axe-1), swing cooldown 0.6 s.
@@ -324,6 +375,7 @@ Roblox product IDs are created when Phase 3 starts, in the isolated test univers
 
 ### 6.2 Speed product rules (D22)
 Model 1 (APPROVED): a paid tier raises the effective training multiplier only. The walk-speed formula, the 48 cap, carry slow-down and bat rules never change, so paying never changes movement directly. Effective multiplier = the larger of earned and paid; nothing compounds and x8 is the ceiling. Rules:
+
 - Duration: 60 minutes of active time per purchase (time the player is in a server). The countdown pauses while the player is away.
 - The same tier as the active paid tier extends its time. A higher tier replaces the active one and keeps the remaining time. A lower tier bought while a higher one is active is stored and runs after.
 - Stored time is capped at 8 hours.
@@ -333,6 +385,7 @@ Model 1 (APPROVED): a paid tier raises the effective training multiplier only. T
 
 ### 6.3 Luck product and Roblox policy (D19)
 Roblox counts luck boosts as paid probability modifiers. Rules the product must meet:
+
 1. **Numeric disclosure before purchase.** The Robux Shop card shows the size odds without and with the boost (x1: 80 / 15 / 4.5 / 0.5%; x2: 66.7 / 25 / 7.5 / 0.8%), with the rounding line from 5.6.
 2. **Live odds.** While the boost is active the HUD shows "Luck x2 active" and the planting card shows the current odds, updated dynamically.
 3. **Restricted accounts.** The server checks `PolicyService:GetPolicyInfoForPlayerAsync()`. If `ArePaidRandomItemsRestricted` is true, the Luck product is hidden from the shop and any purchase request is refused with a message. Speed and coin products are unaffected.
@@ -367,10 +420,29 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | stumps, seeds | Counts per species |
 | specimens | Records for special items |
 | plot | Expansion level, planted specimens, totems, pedestals |
-| encyclopedia | Per species data |
+| index | Tree Index: per tree type, the first unlock time and the lifetime bests (7.2a) |
+| pets | Pet Index and equipped pets (7.2a). DEFERRED with pets; not in profile version 1 |
 | goals, season | Progress, season id and points |
 | queue | Seed machine queue |
 | onboarding, stats | Step reached, counters |
+
+#### 7.2a Index data contract (design level; this guide makes no schema change)
+
+| Data | Where it lives | Notes |
+|---|---|---|
+| Tree id, name, description, rarity, tier | Content registry in Config; not saved per player | Shared by every player |
+| Tree base reference income | Derived from R(t) and the type multiplier (S16); not stored | Never includes mutation, totem or size |
+| Tree unlock state and `firstUnlockedAt` (server UTC) | `index` in the profile | Written once, on the first delivery; never overwritten |
+| Tree lifetime bests (size, mutations seen, best specimen, event discoveries) | `index` in the profile | Feeds pedestals and boards |
+| Planted trees | `plot` in the profile | Separate from the Index; the Index never copies them |
+| Pet id, name, rarity, passive-benefit definition | Content registry in Config; not saved per player | DEFERRED |
+| Pet unlock state, `firstUnlockedAt` and how it was obtained | `pets` in the profile | DEFERRED. The date is shown only for hatched pets |
+| Equipped pets | `pets` in the profile | DEFERRED. The equip limit is OPEN (P-6) |
+| Owned pets (the inventory) | Not designed | OPEN (P-7) |
+
+The four records stay separate: tree unlock history, planted tree inventory, pet unlock history, equipped pets. The server is authoritative for unlocks, equipped pets, benefits and every economy calculation. The client shows data and sends validated requests.
+
+**Schema impact (an implementation decision, not made here).** The profile template in `Data` already holds an empty `encyclopedia = {}` field. Renaming it to `index` changes a saved field name; it needs an implementation decision and, if any profile already holds data, a version bump and migration. The `pets` field is new and needs a version bump and migration when pets are built. No code is changed by this guide.
 
 ### 7.3 Remotes
 Every remote goes through Net: check sender, types, ranges, then rate limit. The server re-checks everything.
@@ -390,7 +462,7 @@ Every remote goes through Net: check sender, types, ranges, then rate limit. The
 | PromptProduct | key exists, tier still helps, policy check for Luck | 1 per 2 s |
 | ClaimGoal | goal complete, not claimed | 1 per s |
 
-Server to client remotes carry display data only.
+Server to client remotes carry display data only. The Index needs no write remote: the server sends the player's Index snapshot on join and an update event on each unlock, and the client never sends an unlock. Pet remotes (equip, unequip) are DEFERRED with pets; when built, the server checks that the player owns the pet, the equip limit (OPEN) and the rate, then applies the benefit.
 
 **Rate-limit policy (technical debt F2 resolved by decision).** A call over the rate limit is dropped and logged. It adds a strike only when the player exceeds three times the allowed rate inside the window; an ordinary lag burst never kicks. Invalid payloads add a strike each. Kick on strike threshold. The change and its tests are scheduled in the Phase 0 finishing process.
 
@@ -413,7 +485,8 @@ One receipt handler, registered exactly once with the currently supported receip
 | Rerolling size or mutation | Only fresh seeds roll |
 | Struck-area abuse | One area per strike, fresh seeds only, expires, checked against own plot |
 | Event credit farming or AFK | Only validated hits in range count |
-| Spoofed encyclopedia or board entries | Only the server writes them |
+| Spoofed Index or board entries | Only the server writes them |
+| Spoofed pet equip or benefit | The server owns the equipped set and applies benefits (DEFERRED with pets) |
 | Bat reach, auto-hit, ignoring ragdoll | Server range check, zone and stealable-stump rule |
 | Planting in another plot | Plot ownership check |
 | Paid-random restriction bypass | Policy check on the server at purchase and at grant |
@@ -422,10 +495,11 @@ No system stops every exploiter. The goal is to detect, correct and make cheatin
 
 ### 7.6 Analytics
 One server-side wrapper. The platform limit is 120 + 20 x CCU requests per minute, so log transactions and aggregates, never per-second ticks.
+
 - **Onboarding funnel:** 1 joined, 2 first swing, 3 first tree felled, 4 stump picked up, 5 reached the lobby, 6 first seed converted, 7 first tree planted, 8 bought the Stone axe, 9 first training session, 10 took part in a spectacle, 11 first stump stolen or lost.
 - **Economy:** sources TreeIncome (aggregated), OfflineEarnings, GoalReward, CoinProduct; sinks AxeShop, Station, RunMultiplier, Totem, Expansion.
 - **Progression:** path AxeTier, levels 1 to 6.
-- **Custom (at most 100 names):** TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, EncyclopediaDiscovery, ShopOpened, ProductPrompted, ProductGranted, BoostActivated, BoostExpired, GoalClaimed.
+- **Custom (at most 100 names):** TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, IndexDiscovery, ShopOpened, ProductPrompted, ProductGranted, BoostActivated, BoostExpired, GoalClaimed.
 - **Health:** a sampled server memory event, and the Error Report checked one hour after every publish.
 
 ## 8. Content
@@ -461,17 +535,24 @@ Thunderstorm / Stormbark: blue storm, lightning, electric veins. Bloodmoon / Cri
 Rarity label, then the name (mutation, size, species), then income per second, then the "1 in N" line. Notorious trees add a "Stolen xN" badge. At most 12 cards draw at once.
 
 ### 8.6 Asset checklists
-Animations: swing axe, swing bat, carry (idle and walk), hauling loop, ragdoll and fling, plant, colossal stages and collapse. UI: HUD (coins, +rate, carry, bat button, objective arrow, boost indicators, Leave), toast, specimen card, four shop windows, Robux catalog with odds panel, seed machine panel, pedestal tooltip, encyclopedia, boards, goals, offline earnings toast. Audio: chop hit, tree fall, stump pickup, bat swing, bat hit, fling, lobby entry, convert tick, plant, income tick, purchase, four weather stings, spectacle horn, colossal stage sounds, discovery chime. VFX: hit sparks, fall dust, Greedmark beacon, fling trail, weather effects, struck-area indicator, totem ring, colossal pillar and tremor, mutation transformations. Models: biome kits, trees, stumps, seeds, axes, bat, shovel, stations, seed machine, shops, fence and sign, totems, pedestals, the Tree of Life and the shared colossal kit.
+Animations: swing axe, swing bat, carry (idle and walk), hauling loop, ragdoll and fling, plant, colossal stages and collapse. UI: HUD (coins, +rate, carry, bat button, objective arrow, boost indicators, Leave), toast, specimen card, four shop windows, Robux catalog with odds panel, seed machine panel, pedestal tooltip, Index window (Tree Index and Pet Index, left navigation control, entry card, tree information panel, pet information panel), boards, goals, offline earnings toast. Deferred with pets: the equipped-pet card for the HUD. Audio: chop hit, tree fall, stump pickup, bat swing, bat hit, fling, lobby entry, convert tick, plant, income tick, purchase, four weather stings, spectacle horn, colossal stage sounds, discovery chime. VFX: hit sparks, fall dust, Greedmark beacon, fling trail, weather effects, struck-area indicator, totem ring, colossal pillar and tremor, mutation transformations. Models: biome kits, trees, stumps, seeds, axes, bat, shovel, stations, seed machine, shops, fence and sign, totems, pedestals, the Tree of Life and the shared colossal kit; for the Tree Index, 24 tree UI images with 24 matching silhouettes or obscured models, and 24 tree descriptions (written content). Pet images and silhouettes are DEFERRED with pets.
 
 ### 8.7 Deferred content
-Egg names kept for later: Wild, Enchanted, Ancient, Primal, Mystic, Eternal. Pets are not designed.
+Egg names kept for later: Wild, Enchanted, Ancient, Primal, Mystic, Eternal. Pets are not designed: no pet types, rarity tiers, benefits or odds exist. The Pet Index and the equipped-pets display are specified in S16 and section 9 and are built when pets are.
 
 ## 9. UX and performance
 
 Design for the phone first, check on PC. Baseline test phone Infinix Smart 9. Target at least 30 FPS on every supported device.
 
-- **HUD:** coins, +rate, carry indicator, bat button, objective arrow while a spectacle is active, small indicators for active speed and luck boosts, Leave during training only. Mobile uses one contextual action button; everything else is a ProximityPrompt or a tap in the world.
-- **Windows** (four shops, catalog, encyclopedia, goals, boards) appear only when the player taps something and close with one tap. They never appear by themselves.
+- **HUD (D34):** left edge: the Shop button and the Index button. Bottom-left: the currency (coin balance and +rate). Right edge: the equipped-pets display. Also on screen: carry indicator, bat button, objective arrow while a spectacle is active, small indicators for active speed and luck boosts, Leave during training only. Mobile uses one contextual action button; everything else is a ProximityPrompt or a tap in the world.
+- **Equipped-pets display (D33, DEFERRED with pets).** The right-side panel shows the pets the player has equipped, one label card each: image or icon, name, rarity and passive benefit. It is a summary only. Choosing or managing pets happens in a separate pet interface (P-7), never on the HUD. The number of cards depends on the equip limit, which is OPEN (P-6); the layout must not assume a number. While pets are DEFERRED the panel is not shown.
+- **Visual direction.** Bright, readable, colorful Roblox-style interface; clear rarity colors; recognizable silhouettes for locked entries; the same entry card in the Tree Index and the Pet Index; readable on a phone and scalable to PC and console; no crowding of the main HUD.
+
+![HUD reference: Shop and Index buttons on the left, currency at the bottom-left, Animals panel on the right](05%20Sources/Reference%20Images/HUD-Reference-2026-12-17.png)
+
+*Figure 9.1. UI inspiration reference supplied by the owner on 2026-12-17. Only four parts are relevant: the Shop button and the Index button on the left, the currency display at the bottom-left, and the Animals panel on the right, which becomes the equipped-pets display. The Daily Rewards window, level bar, bottom-right boosters, the Rewards button and every other element are not part of this design. The exact colors and sizes are not requirements.*
+
+- **Windows** (four shops, catalog, Index, goals, boards) appear only when the player taps something and close with one tap. They never appear by themselves.
 - **Notifications:** one single-line toast at the top, about 4 s, one at a time.
 - **Touch targets** are large and never overlap. Text at least 14 px. Respect safe areas.
 - **Planting** is tap-to-plant with a ghost showing valid or invalid ground. The shovel asks one confirm tap.
@@ -526,21 +607,22 @@ Targets for retention and revenue are set from playtest baselines, never guessed
 | 2 | Competitive stability | Bat rules, stump recovery and anti-grief hold in 8-player tests; saves survive | Not started |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, Speed, Coin and Luck products work; economy re-run | Not started |
 | 4 | Signature spectacle | Rare trees and the mutation showcase work on the baseline phone; the Colossal Tree Event, if built, passes the same check | Not started |
-| 5 | Collection and social | Encyclopedia, showcase, rankings and challenges work | Not started |
+| 5 | Collection and social | Tree Index, showcase, rankings and challenges work | Not started |
 | 6 | Expansion and live operations | More species, World Tree Siege, Golden Tree Rush, seasons | Not started |
 
 Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every phase passes a baseline-phone check before exit. All six biomes become functional greybox kits in Phase 3 because the axe line needs six tiers.
 
 **Phases 1 to 5 in one line each.**
+
 - **Phase 1:** S2 to S8, S10, scripted Secret tree and rival, first-session flow, mobile HUD, Mossroot Glade. Kill criteria (APPROVED): at the 8-tester playtest, stop and fix if the median tester has not completed one chop-to-plant loop in 5 minutes, fewer than half ask to keep playing after 10 minutes, fewer than half of valuable-stump carriers call the fight fair, or the Infinix Smart 9 stays under 30 FPS after one optimisation pass. Also no duplicated stumps.
 - **Phase 2:** S4 and S5 edge cases, disconnect handling, entrance strip, rejoin saves, 8-player sessions. No duplication or loss across all cases; griefing reports reviewed.
 - **Phase 3:** Six axes, stations, Run Multiplier, plot expansion, totems, six biome kits, the Robux Shop and all three product types, tested with isolated test purchases; the economy model re-run on measured data.
 - **Phase 4:** S1 Director, signature trees, chop echo, Greedmark beacon, weather and the launch mutations including Notorious; the Colossal Tree Event last (Should), with the Celestial mutation and the Tree of Life.
-- **Phase 5:** Encyclopedia, showcase, rankings, server challenges, goals, offline toast, closed playtest, release checklist.
+- **Phase 5:** Tree Index, showcase, rankings, server challenges, goals, offline toast, closed playtest, release checklist.
 
 **Cut order if behind:** 1 Colossal Tree Event, 2 chop echo, 3 server challenges, 4 tap-chop timing, 5 totem tiers 4 to 6, 6 daily and weekly goals. Cannot cut: the extraction loop, saving, receipts, mobile controls, the first-session flow, server authority over coins, stumps and speed.
 
-**Scope.** Must: extraction loop with Greedmark rules, 8 plots with free placement, six axes, hauling training and Run Multiplier, six functional biomes, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, encyclopedia, base showcase, basic rankings, all three Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, server challenges, the scripted rival. Could: tap-chop timing, species behaviors. Won't at launch: World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, eggs and pets, biomes 7 and up, any other Robux product, prestige, newcomer shield.
+**Scope.** Must: extraction loop with Greedmark rules, 8 plots with free placement, six axes, hauling training and Run Multiplier, six functional biomes, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, the Tree Index, base showcase, basic rankings, all three Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, server challenges, the scripted rival. Could: tap-chop timing, species behaviors. Won't at launch: World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, eggs and pets (and with them the Pet Index and the equipped-pets display), biomes 7 and up, any other Robux product, prestige, newcomer shield.
 
 **Definition of done (every feature).** Works on PC and phone, and with 2 or more clients (up to 8) for anything that replicates. Server authority kept; every remote validated and rate limited. Saved data round-trips on leave and rejoin. Feedback on two channels; no popup that appears by itself. Ten minutes on the Infinix Smart 9 with no FPS decay and flat memory. Analytics events added; no number outside Config. No duplicate system; names follow the registry.
 
@@ -631,7 +713,7 @@ Also approved: bats hit only stump carriers of any tier; shovel destroys, no sto
 ### 12.2 Deferred and rejected
 | Item | Status | Reason |
 |---|---|---|
-| Eggs and pets | DEFERRED | Random rewards; earn-only if ever built |
+| Eggs and pets | DEFERRED | Random rewards; earn-only if ever built. Their Index and HUD presentation is specified (D33); acquisition, benefits and the equip limit are OPEN (12.5) |
 | World Tree Siege, Golden Tree Rush, seasons beyond the framework | DEFERRED | Production cost |
 | Species behaviors, Corrupted mutation | DEFERRED | Not launch requirements |
 | Paid Premium Hauler, axe cosmetics | DEFERRED | Outside the three product types |
@@ -664,6 +746,10 @@ Also approved: bats hit only stump carriers of any tier; shovel destroys, no sto
 | CR19 | Paid luck rejected vs owner grant for a 2x luck product | Allowed as the only paid probability modifier with disclosure (D19) |
 
 
+| CR20 | Eggs and pets DEFERRED (D21) vs the owner's Pet Index and equipped-pets HUD specification | Presentation specified (D33); gameplay stays DEFERRED; undecided pet items are OPEN in 12.5 |
+| CR21 | "No OPEN in this guide" (owner, 2026-12-15) vs "mark undecided pet items OPEN" (owner, 2026-12-17) | The later instruction applies to the pet items only; everything else stays decided |
+| CR22 | An Index entry shows a tree's income vs a planted tree's income | The Index shows the fixed base reference rate; the planted tree's card shows its real rate (S16, S10) |
+
 ### 12.4 Approval basis of the v1.0 decisions
 
 The owner's grant on 2026-12-15 named two topics (the Robux price of a 2x luck purchase and de-emphasising Colossal tree content) and added "etc.". The table separates what the owner named from what the guide's author set under the general grant. [[Decisions]] carries the same table.
@@ -677,8 +763,26 @@ The owner's grant on 2026-12-15 named two topics (the Robux price of a 2x luck p
 | D24 | Author approval of values v0.3 listed as provisional. The separate-multiplier principle was owner-approved | Values not separately confirmed |
 | D25 | Owner named de-emphasising Colossal content. Must-to-Should, the 15% share and the packaging change were set by the author | Topic evidenced; details not confirmed |
 | D26 to D31 | Author decisions (Bloodmoon, plot size, coin cap, season length, launch-value rule, closure rule) | Not evidenced |
+| D32, D33, D34 | Owner instruction of 2026-12-17: the Index rename, the Tree Index and Pet Index fields, the silhouette rule, the base-income rule and the HUD arrangement. The reference income table, grouping by rarity and tier order, the pre-rendered image preference and the pet benefit guardrails were set by the author to fit those instructions | Owner rules evidenced; author details not separately confirmed |
 
 Also set by the author: the Phase 6 cosmetic coin shop, the rate-limit strike policy (7.3), the 12-card display cap, and the plaza and flag-sign purposes.
+
+### 12.5 OPEN and DEFERRED items (pets and the Index)
+
+Required by the owner's instruction of 2026-12-17. Nothing here is approved or built. No numbers or names are invented.
+
+| ID | Item | Status |
+|---|---|---|
+| P-1 | Whether pets ship at launch, and in which phase | OPEN. D21 (DEFERRED past launch) stands until the owner changes it |
+| P-2 | How pets are obtained: eggs, hatching, any other route; whether an Egg Shop exists; hatching odds and rarity weights | OPEN. No Egg Shop is approved |
+| P-3 | Pet types and names | OPEN. The names in 8.7 are egg names only |
+| P-4 | Pet rarity tier names and count | OPEN |
+| P-5 | Passive benefit types and values (guardrails in S19) | OPEN |
+| P-6 | Equip limit: how many pets can be equipped | OPEN |
+| P-7 | The pet interface: owned-pet storage, equip and unequip, duplicates, removal | OPEN |
+| P-8 | Pet Index milestones and rewards | OPEN |
+| P-9 | Pet save fields, profile version bump and migration | DEFERRED until pets are built |
+| P-10 | Whether the Tree Index panel also shows best size and mutations seen | OPEN. The data is recorded either way |
 
 ## 13. Risks
 
@@ -700,6 +804,7 @@ Also set by the author: the Phase 6 cosmetic coin shop, the rate-limit strike po
 | R14 | Originality overlap | Renamed mutations, own identity | Before art lock |
 | R15 | Paid-random policy: Luck product or future changes in Roblox rules | Disclosure, live odds, restricted-account gating, re-check the policy page before Phase 3 and at every release | Policy change or enforcement notice |
 | R16 | Phase 0 live criteria unproven while later phases proceed | Closure rule keeps the status honest; batches scheduled before Phase 2 and Phase 3 exits | A live test fails or a phase exit approaches |
+| R17 | Pet benefits or pet acquisition weaken the stump-extraction loop or add a second paid probability surface | Guardrails in S19; pets DEFERRED; P-2 and P-5 need an owner decision first | Before any pet design work |
 
 **Verify before implementing.** Receipt API in current use, DataStore size and rate limits, ordered storage for boards, analytics API names and limits, ProximityPrompt behaviour on touch, StreamingEnabled behaviour, the Roblox paid-random-items policy text, and `PolicyService` field names.
 
