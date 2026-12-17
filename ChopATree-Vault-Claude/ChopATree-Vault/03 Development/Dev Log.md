@@ -200,7 +200,7 @@ created: 2026-12-12
 
 - Re-inspected current `Server.Data`, `Trove`, and vendored ProfileStore source. Confirmed `Data._test` exposes store injection, load, release, and mock-state seams; `Data.init` must not be called by the isolated harness because it hooks real PlayerAdded/PlayerRemoving and schedules profile loads for all players.
 - Confirmed ProfileStore `GetAsync` uses native `DataStore:GetAsync` (not UpdateAsync) and transforms missing-profile defaults only in the returned in-memory value. This supports the non-mutating B6 session-metadata observation design.
-- Added [[Phase0-Batch-B-Studio-Fake-Store-Harness-Spec-2026-12-15]] specifying a disabled server-only Studio harness, fake player identities, fake profile/signals, deterministic event control, bounded timeouts, cleanup, and 14 acceptance cases covering load, migration, leave-during-load, session loss, release, and save-confirmation failure/success paths.
+- Added [[Phase0 BatchB FakeStore Harness]] specifying a disabled server-only Studio harness, fake player identities, fake profile/signals, deterministic event control, bounded timeouts, cleanup, and 14 acceptance cases covering load, migration, leave-during-load, session loss, release, and save-confirmation failure/success paths.
 - The harness is a design document only: no test module was added to Rustudio, no Studio test was run, and no result is claimed.
 - Updated the Batch B plan with the native GetAsync implementation evidence and linked the harness specification from Phase Tracker.
 - Rustudio remains Edit mode, PlaceVersion 33, 193 instances, `unsaved_changes=true`; no save, discard, reload, source edit, Play, or publish was performed.
