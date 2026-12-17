@@ -5,17 +5,17 @@ tags:
   - phase1
   - planning
 created: 2026-12-17
-updated: 2026-12-17
-status: Read-only preflight complete — implementation not started
+updated: 2026-12-18
+status: PARTIAL — local six-plot allocator implemented; repaired GLB import and physical map are pending
 ---
 
 # Phase 1 — Core Vertical Slice Implementation Plan
 
 ## 1. Authority and entry conditions
 
-**Phase 1 is authorized to be planned.** The owner explicitly directed continuation on 2026-12-17. Phase 0 is **Accepted for progression, not Fully accepted** under D31. Its remaining live-only checks stay open and must not be silently relabelled as passes.
+**Phase 1 is authorized.** The owner explicitly directed implementation on 2026-12-18. Phase 0 is **Accepted for progression, not Fully accepted** under D31. Its remaining live-only checks stay open and must not be silently relabelled as passes.
 
-This document is a task plan, not evidence that Phase 1 has started or that any gameplay exists.
+**Owner's current first work batch:** implement the repaired map's lobby, all six biome groups and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. This plan records real partial implementation; it does not claim the repaired map has already been imported.
 
 ### Place targeting
 
@@ -46,7 +46,7 @@ Phase 1 does not include the full six-biome rollout, paid products, receipt inte
 
 | Workstream | Required behavior | Authority |
 |---|---|---|
-| Plot/lobby slice | One deterministic test plot; spawn, seed machine, hauling station, gate and safe lobby boundary | Server owns plot assignment and gate checks |
+| World foundation | Repaired-map lobby, all six biome groups, exactly six plot groups; one player assigned to each plot | Server owns session plot assignment and ownership; physical boundaries must be verified from the imported map |
 | S2 TreeService | Mossroot ordinary tree pool, cap/timer, Common/Uncommon/Rare; no client-triggered spawn | Server |
 | S3 ChopService | Validate axe, cooldown, range, alive state; accumulate contribution and select stump owner | Server |
 | S4 StumpService | Explicit Standing/Dropped/Held/Stored lifecycle; one stump per player; pickup/drop/carry and valid-ground recovery | Server |
@@ -76,12 +76,13 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ### Gate 1 — Small playable geometry slice
 
-1. Integrate only the approved lobby entry, one plot, one seed machine, one hauling station, the bat-free entrance strip and the Mossroot Glade lane.
-2. Use a reversible sample; preserve source assets and parked collections.
-3. Verify Roblox-player scale, pivots, anchoring, collisions, streaming and mobile draw/physics cost.
-4. Verify the full walk route from spawn through the biome and back through the gate.
+1. Use only `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` for the current map batch. Preserve the original GLB unchanged as an archive.
+2. Import the lobby, exactly six plot groups and all six biome groups. Do not add seed machines, hauling stations or shops in this batch.
+3. Use a reversible local sample; keep parked assets parked and do not activate temporary `rbxtemp://` meshes.
+4. After import, confirm player scale, plot spacing, lobby spawn, track entrance, collisions, safe-zone boundary, pivots and walk routes.
+5. Measure phone performance before expanding the imported asset set; do not infer FPS from GLB triangle counts.
 
-**Exit:** geometry is navigable on touch and keyboard; collision and boundary behavior are correct; no mass asset movement/deletion.
+**Exit:** the imported lobby, six plots and six biome groups are present; a player can walk the intended routes; collisions and safe-zone boundaries behave correctly; temporary asset references are absent from the imported world; phone performance is measured. No mass asset movement/deletion.
 
 ### Gate 2 — Extraction loop, server first
 
@@ -125,11 +126,11 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 - Record exact place version, device, player count, test steps, output/log evidence and PASS/FAIL/PARTIAL/SKIP/UNVERIFIED.
 - No test against production player profiles or destructive production DataStore keys.
 
-**Phase 1 exit criteria:** one plot, one biome and the complete extraction loop with Greedmark work on PC and Infinix Smart 9; 8-tester playtest passes the kill criteria; baseline phone maintains 30 FPS; no duplicated stumps in tests. If kill criteria fail, revise the loop rather than expanding scope.
+**Phase 1 exit criteria:** the world foundation (lobby, six plots and six biome groups) is accepted first. Then the first playable extraction slice (one active plot and Mossroot Glade gameplay) must complete the chop-to-plant loop with Greedmark rules; playtest with up to six concurrent players; baseline phone maintains 30 FPS; no duplicated stumps in tests. If kill criteria fail, revise the loop rather than expanding scope.
 
 ## 5. Required design references
 
-- Master Guide v1.1 is the current game-design authority; the v0.3 PDF is historical where they differ.
+- Master Guide v1.2 is the current game-design authority; the v0.3 PDF is historical where they differ.
 - Systems S2–S8 and S10 define gameplay contracts.
 - Sections 3–5 define lobby, track, economy and tuning constraints.
 - Section 9 defines mobile/PC feel and first-session experience.
