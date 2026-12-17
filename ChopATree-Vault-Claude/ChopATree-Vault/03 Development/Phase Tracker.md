@@ -5,10 +5,36 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Phase Tracker
+
+> [!important] 2026-12-18 — Owner-approved six-plot world foundation (ChatGPT / Rustudio)
+> **Current batch:** repaired-map lobby, all six biome groups, and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. Use only `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` for current map findings/integration; preserve the original GLB as an archive.
+>
+> **Local implementation completed (PARTIAL):**
+> - `ReplicatedStorage.Shared.Config.World` now defines six exact plot IDs (`Plot_01`–`Plot_06`), six approved biome names and a target server size of six.
+> - Added `ServerScriptService.Server.PlotService` and started it from `Server.Main`. It assigns one unique session plot to each player, releases the plot on leave, provides server ownership checks, and updates plot-model owner attributes once the matching model exists.
+> - Added isolated `PlotServiceTests`: **7/7 MOCK PASS, 0 FAIL, 0 SKIP**. Checks cover six unique assignments, repeat assignment, seventh-player refusal, plot reuse after leave and protection against claiming another player's plot.
+> - A Rustudio Play run started `PlotService.init` successfully and the test player received the `PlotId = Plot_01` attribute. This was a one-player Studio check, not a six-player test.
+> - Existing Phase 0 regression suite rerun after wiring PlotService: **170 PASS / 0 FAIL / 11 LIVE-ONLY SKIP** in Studio. `Phase0Tests.Disabled` was restored to true; Roblox API services were unavailable, so no live DataStore was used. Config, PlotService, PlotServiceTests and Main all compiled successfully.
+>
+> **Current blockers / honest limits:**
+> - The open local candidate is not attached to a Roblox place (`roblox_place = null`). `Players.MaxPlayers` read as **60** in the Studio session. The actual six-player cap is a place setting and has not been applied. The script's six-slot fallback does not change that setting.
+> - The local candidate has no lobby, biome geometry or plot models in `Workspace`; only the default base part and spawn remain. The parked asset folder has temporary `rbxtemp://` references and was not moved into the world.
+> - The repaired GLB binary is in GitHub, but its bytes were not available at a Rustudio-local path in this session. No GLB import, upload, placement, scale/collision test, six-client test or phone performance measurement was performed.
+> - `PlotService` does not yet implement planting, plot boundary checks, plot growth or saving; those depend on the verified physical plot models and later gameplay work.
+> - Studio reported Roblox API services unavailable; no live DataStore access or player-profile test was performed.
+>
+> **Saved local files:**
+> - Pre-edit backup: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_PRE_SixPlot_20261218.rbxl` (231,446 bytes, 1,331 instances).
+> - Updated candidate copy: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_SixPlots_LobbySixBiomes_Candidate_20261218.rbxl` (234,549 bytes, 1,333 instances).
+>
+> Implementation evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Six Plot World Foundation Implementation 2026-12-18]].
+>
+> No production place, production data, publishing, purchases, Robux or permanent asset uploads were touched.
+>
 
 > [!important] 2026-12-17 — Daily engineering retrospective
 > The owner requested a full retrospective from 06:00 PHT. The final Rustudio inspection occurred at approximately 22:24 PHT. The report consolidates today's PRs, Phase 0/Phase 1 evidence, map findings, unresolved blockers, AI-agent lessons, and the post-restart Rustudio checkpoint. Important correction: FINAL3 was imported as a Local Plugin, not verified open as a place. A separate v52 test-place backup was created; Open Place was then safely refused because unsaved changes were present. No discard, production edit, or publication occurred. See [[Daily Engineering Retrospective 2026-12-17]].
@@ -49,8 +75,8 @@ updated: 2026-12-17
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
 | 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server, with all live-only acceptance checks proven | Implemented; accepted for progression, not fully accepted. Historical Studio suite 161/0/11; Batch A evidence-limited PASS; Tier B synthetic handoff LIVE PASS for its narrow check; Batch B R2 B1/B2/B3 PASS, B5 UNVERIFIED, B4/B10 not tested; R3 candidate published in test-place v50. Receipt MOCK 15/15 and Analytics MOCK 13/13 PASS; Batch D isolated real DataStore synthetic ledger cases and fresh-session cleanup PASS. An isolated ProfileStore save/load round-trip also passed against live Roblox DataStores in Rustudio Studio Play, using a dedicated synthetic store/key; fresh-session read-back and exact-key cleanup passed. This does not certify the Batch B R3 path or live-server restart, PlayerRemoving, failure/throttling, or shutdown behavior. Actual MarketplaceService delivery, Creator Hub delivery and other live acceptance remain incomplete. |
-| 1 | Core vertical slice | One plot, one biome, whole extraction loop with Greedmark on PC and Infinix Smart 9 | Kickoff started on owner instruction (2026-12-17); baseline audit complete. Gameplay implementation not started; map integration, persistent asset IDs and remote/data contract reconciliation are prerequisites. |
-| 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started; Phase 0 fully accepted criteria remain outstanding; R3 live activity requires a separate renewed approval |
+| 1 | Core vertical slice | Six-plot lobby and six-biome map foundation first; then one playable plot/biome extraction loop | Local six-plot allocator implemented and tested (2026-12-18); repaired GLB import and physical world are pending. |
+| 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in six-player tests; saves survive | Not started; Phase 0 fully accepted criteria remain outstanding; R3 live activity requires a separate renewed approval |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, both product types; economy re-run | Not started; includes real receipt/retry acceptance before real product rollout |
 
 ## Phase 0 checklist
@@ -102,22 +128,24 @@ See [[Phase0 BatchB Data Session Audit and Test Plan]], [[Phase0 BatchB FakeStor
 The R2 approval is historical and single-use. It does not authorize a new R3 run. See [[Decisions]], [[Phase0 BatchB Approval Scope]], [[Dev Log]] and [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]].
 
 ## Phase 1 acceptance and active blockers
+- [ ] **World foundation first:** import and verify the repaired-map lobby, exactly six physical plots and all six biome groups. This is not complete yet.
+- [ ] Connect the six physical plot Models to PlotService; test one unique owner per plot, visitor view-only behavior and server-side plot boundaries.
 - [ ] One plot and Mossroot Glade complete the S2–S8/S10 extraction loop, including Greedmark rules, on PC and Infinix Smart 9.
-- [ ] Eight-tester playtest passes approved kill criteria: median chop-to-plant loop within 5 minutes; at least half want to continue after 10 minutes; at least half of valuable-stump carriers rate the fight fair; Infinix Smart 9 holds at least 30 FPS after one optimisation pass; no duplicated stumps.
+- [ ] Six-player playtest passes approved kill criteria: median chop-to-plant loop within 5 minutes; at least half want to continue after 10 minutes; at least half of valuable-stump carriers rate the fight fair; Infinix Smart 9 holds at least 30 FPS after one optimisation pass; no duplicated stumps.
 - [ ] First-session flow and mobile HUD are complete, including the scripted Elder Mossroot and rival sequence.
-- [ ] Replicated systems pass 2+ clients (up to 8), leave/rejoin save round-trip, server authority and remote validation/rate-limit tests.
+- [ ] Replicated systems pass 2+ clients (up to 6), leave/rejoin save round-trip, server authority and remote validation/rate-limit tests.
 
-**Readiness blockers:** main published place is v44 and has no Phase 1 gameplay services/client HUD; Workspace is still a default baseplate; official map integration is assigned to Claude #3; parked imported meshes include unresolved `rbxtemp://` mesh/texture references. The current Net code's rate-limit behavior and profile schema also need reconciliation with the Game Bible before Phase 1 remotes and persistence are built. See [[02 Phase 1 - Core Vertical Slice/Phase 1 Kickoff Audit]].
+**Current blockers:** the local candidate is not linked to a Roblox place and its Workspace remains a default baseplate with no lobby, physical plots or biome geometry. The repaired GLB binary is not yet available at a Rustudio-accessible local path. Parked imported meshes include unresolved `rbxtemp://` references and remain parked. The actual Roblox server maximum still reads 60; the six-player setting must be applied in the target place's settings. Plot boundaries, planting validation, map scale/collision, six-client testing and mobile performance remain unverified. Seed machines, hauling stations and shops are intentionally deferred. See [[02 Phase 1 - Core Vertical Slice/Phase 1 Map GLB Integration Handoff 2026-12-17]] and the 2026-12-18 implementation report.
 
 ## Every feature: definition of done
-Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, remotes validated and rate-limited · saves round-trip on leave and rejoin · feedback on two channels, no self-opening popup · ten minutes on Infinix with no FPS decay and flat memory · analytics added, no number outside Config · no duplicate system, names follow the registry.
+Works on PC and phone, and with 2+ clients (up to 6) · server authority kept, remotes validated and rate-limited · saves round-trip on leave and rejoin · feedback on two channels, no self-opening popup · ten minutes on Infinix with no FPS decay and flat memory · analytics added, no number outside Config · no duplicate system, names follow the registry.
 
 ## Release checklist (every build)
 Smoke test · regression list · multi-client test · low-end phone test · save/load round trip · purchase test · Error Report check one hour after publish.
 
 ## Next action
 
-Do not run R3 live DataStore tests until renewed exact-scope approval is recorded and the configured no-profile keepalive account is verified. Phase 1 is now the active development target: obtain the official map integration, resolve persistent asset IDs, and reconcile remote/data contracts before gameplay implementation. Do not edit or publish the main experience until an isolated Phase 1 candidate passes its reviewed regression gate. Use this tracker, the Phase 1 Kickoff Audit and the latest Dev Log as navigation/status entry points.
+Do not run R3 live DataStore tests until renewed exact-scope approval is recorded and the configured no-profile keepalive account is verified. Phase 1 is now active: first make the repaired-map lobby, six plots and six biome groups importable and verifiable; then bind plot models and build gameplay. Do not substitute temporary parked meshes or invent scale from GLB-unit coordinates. Do not edit or publish the main experience until an isolated Phase 1 candidate passes its reviewed regression gate. Use this tracker, the Phase 1 Kickoff Audit and the latest Dev Log as navigation/status entry points.
 
 Evidence links: Batch A [[Phase 0 Batch A Live Evidence]] · Batch B plan [[Phase0 BatchB Data Session Audit and Test Plan]] · Batch B Studio mock evidence [[Phase0 BatchB FakeStore Live Evidence]].
 

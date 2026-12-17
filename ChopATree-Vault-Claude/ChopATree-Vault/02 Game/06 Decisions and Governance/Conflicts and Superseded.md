@@ -10,9 +10,9 @@ created: 2026-12-12
 # Conflicts and Superseded
 
 > [!warning] Read before building
-> The v0.3 PDF and the older tabs below are historical. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] is now the design authority. Where an older note conflicts with v1.1, the Master Guide wins. The historical rows below are retained for auditability and are not pending owner questions.
+> The v0.3 PDF and the older tabs below are historical. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.2]] is now the design authority. Where an older note conflicts with v1.2, the Master Guide wins. The historical rows below are retained for auditability and are not pending owner questions.
 
-## Historical feedback and v0.3 conflicts (superseded by Master Guide v1.1)
+## Historical feedback and v0.3 conflicts (superseded by Master Guide v1.2)
 | Topic                              | Earlier note (owner feedback on a draft)                | PDF v0.3 says                                 |
 | ---------------------------------- | ------------------------------------------------------- | --------------------------------------------- |
 | Bats                               | Can hit any player in any biome                         | Only carriers of a stump, any tier (APPROVED) |
@@ -37,4 +37,16 @@ Fruit and fruit selling · Sell Stand · Robux-paid eggs and the Bloodveil Egg �
 - Dev-log notes mention "Phase 0 first" and Studio work, but no evidence exists that anything was built. See [[Phase Tracker]].
 
 ## How to use this register
-Do not reopen the historical questions above. D18–D31 are consolidated in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] and [[Decisions]]. D32–D33 record the later owner-confirmed Index and equipped-pet HUD presentation updates. If new evidence reveals a real contradiction, record it as a new dated issue; do not silently revive a superseded v0.3 proposal.
+Do not reopen the historical questions above. D18–D31 are consolidated in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.2]] and [[Decisions]]. D32–D33 record the owner-confirmed Index and equipped-pet HUD presentation updates. D34–D37 record the 2026-12-18 plot-count, server-capacity target, map-scope and repaired-GLB source overrides. If new evidence reveals a real contradiction, record it as a new dated issue; do not silently revive a superseded proposal.
+
+
+## Owner-approved overrides — 2026-12-18
+
+| Topic | Earlier or superseded state | Current authority |
+|---|---|---|
+| Plot count | D1 specified eight fixed plots. | D34 replaces this with exactly six repaired-map plot groups, `Plot_01`–`Plot_06`, one owner per plot. |
+| Server capacity | Earlier planning and tests referred to eight-player servers. | D35 sets the target to six concurrent players, one per plot. The actual Roblox cap is a place setting; local scripts cannot set `Players.MaxPlayers`. |
+| Current map batch | Older plans included seed machines, hauling stations and shops alongside the lobby. | D36 limits this batch to the lobby, six biome groups and six plots. Machines, stations and shops are deferred, not cancelled. |
+| Map source | Older notes mentioned both original and repaired GLBs. | D37 makes the repaired six-biome GLB the sole source for this implementation. Keep the original unchanged as an archive. |
+
+These current decisions supersede conflicting older instructions. Do not revive the eight-plot layout or silently add deferred lobby content.

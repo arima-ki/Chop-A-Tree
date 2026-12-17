@@ -7,10 +7,12 @@ created: 2026-12-12
 source: nugget_concept.pdf (Systems tab)
 ---
 
-> [!warning] Historical v0.3 reference — Master Guide v1.1 governs
-> This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
+> [!warning] Historical v0.3 reference — Master Guide v1.2 governs
+> This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.2]]. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
 
 # Systems S1–S20
+
+> **Current world batch (owner-approved 2026-12-18):** lobby, six repaired-map biome groups and six plots only. Seed machines, hauling stations and shops are deferred. The design notes below preserve the wider game plan; they are not proof that deferred systems exist in Studio.
 
 Server is authority; the client only presents. Numbers marked DRAFT are untested. Numbers live in [[Economy]], saves and remotes in [[Data and Remotes]].
 
@@ -39,11 +41,11 @@ Hit works **only on a player carrying a stealable stump**, only in biome zones b
 ## S6 Lobby delivery and specimens
 Entering the lobby zone anywhere moves the stump into inventory. Ordinary stumps are counts (no limit). Special stumps (Tier 4+, event, or stolen ≥ 1) are individual records. Delivery triggers a Tree Index discovery check and analytics event.
 
-## S7 Seed machine (KEEP)
-One per base. 3 s per stump → seed of the same species. Convert All runs in the background. Seed keeps provenance. Queue saved with timestamps and resumes after rejoin. Paid skips REJECTED.
+## S7 Seed machine (KEEP; DEFERRED FROM CURRENT WORLD BATCH)
+Future design: one per base. 3 s per stump → seed of the same species. Convert All runs in the background. Seed keeps provenance. Queue saved with timestamps and resumes after rejoin. Paid skips REJECTED. Do not place or integrate seed machines in the current lobby/map batch.
 
-## S8 Plots, planting, shovel (MODIFY)
-8 fixed plots; others view only. Free placement on clear ground in own plot, server-checked. Size rolled once at first planting, then locked. Mutation only on fresh seeds. Shovel destroys a tree and returns nothing, after a confirm tap. **Storage REMOVED.** Expand Plot signboard (steps/start size OPEN).
+## S8 Plots, planting, shovel (MODIFY — SIX FIXED PLOTS)
+Six fixed plots named `Plot_01` through `Plot_06`; one owner per plot. Others view only. Free placement on clear ground in own plot, server-checked. Size rolled once at first planting, then locked. Mutation only on fresh seeds. Shovel destroys a tree and returns nothing, after a confirm tap. **Storage REMOVED.** Expand Plot signboard (steps/start size OPEN). Implementation note (2026-12-18): the local candidate now has server-side session plot assignment; physical plot models are not yet imported and planting validation is not implemented.
 
 ## S9 Base showcase (PROPOSED)
 Pedestal shows a trophy replica of a best recorded specimen. Non-producing, own cap, unlocked by Tree Index milestones, never sold.
@@ -57,8 +59,8 @@ One station per player (own only). SP/s = station rate × effective multiplier. 
 ## S12 Speed products (model APPROVED)
 Four Developer Products: 2×, 4×, 6×, 8×. Model 1: paid tier raises the training multiplier only; WalkSpeed formula, 48 cap, carry slow-down, bat rules unchanged. No compounding. Duration/expiry/stacking OPEN (PROPOSED defaults in [[Decisions]]).
 
-## S13 Shops
-Four shops: Axe, Run Multiplier, Equipment (totems + shovel), Robux Shop. Prices from server config. Check, deduct, grant without yielding. Coins buy deterministic items only. Robux Shop shows the full catalog at fixed, identical prices; highlights by progression but never hides products.
+## S13 Shops (DEFERRED FROM CURRENT WORLD BATCH)
+Future design: four shops — Axe, Run Multiplier, Equipment (totems + shovel), Robux Shop. Prices from server config. Check, deduct, grant without yielding. Coins buy deterministic items only. Robux Shop shows the full catalog at fixed, identical prices; highlights by progression but never hides products. Do not place or integrate shops in the current lobby/map batch. Hauling stations are also deferred.
 
 ## S14 Totems
 One per tier per plot, affects only its own tier within radius. Attributes: income bonus, size luck, mutation chance (top), offline-cap extension (top two). Luck attributes need the OPEN gate.
