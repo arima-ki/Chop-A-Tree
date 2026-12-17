@@ -1,0 +1,214 @@
+---
+title: Phase 1 — Core Vertical Slice Implementation Plan
+tags:
+  - development
+  - phase1
+  - planning
+created: 2026-12-17
+updated: 2026-12-17
+status: Read-only preflight complete — implementation not started
+---
+
+# Phase 1 — Core Vertical Slice Implementation Plan
+
+## 1. Authority and entry conditions
+
+**Phase 1 is authorized to be planned.** The owner explicitly directed continuation on 2026-12-17. Phase 0 is **Accepted for progression, not Fully accepted** under D31. Its remaining live-only checks stay open and must not be silently relabelled as passes.
+
+This document is a task plan, not evidence that Phase 1 has started or that any gameplay exists.
+
+### Place targeting
+
+- Production experience: `ChopATree`
+- Production PlaceId: `99568640958553`
+- Production UniverseId: `10781856284`
+- Isolated Phase 0 test experience: `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`
+
+**Do not implement Phase 1 in the Phase 0 test place.** It is a baseplate-only test experience with Phase 0-specific owner/store guards. The production place was opened only as a local copy for read-only inspection; no production write or publish was made. Do not publish production or run live DataStore tests as part of this plan.
+
+## 2. Phase 1 definition of done
+
+Deliver one complete, playable vertical slice:
+
+- One owned plot in the lobby.
+- One functional biome: Mossroot Glade (Tier 1).
+- Ordinary tree spawn and server-authoritative chopping.
+- Tree fall, stump ownership, pickup, carry, bat contest, and delivery through the lobby gate.
+- Stump conversion at the player's seed machine.
+- Planting in the player's plot and server-authoritative per-second income.
+- The first-session flow, including the scripted Elder Mossroot Secret tree and scripted rival encounter.
+- A mobile-first HUD and controls that remain usable on PC and mobile.
+- Greedmark behavior implemented to the approved rule set; no extra biomes or systems are pulled forward.
+
+Phase 1 does not include the full six-biome rollout, paid products, receipt integration, events beyond the scripted first-session Secret tree, encyclopedia, pets, or Phase 2 competitive-hardening scope.
+
+## 3. System scope and ownership boundaries
+
+| Workstream | Required behavior | Authority |
+|---|---|---|
+| Plot/lobby slice | One deterministic test plot; spawn, seed machine, hauling station, gate and safe lobby boundary | Server owns plot assignment and gate checks |
+| S2 TreeService | Mossroot ordinary tree pool, cap/timer, Common/Uncommon/Rare; no client-triggered spawn | Server |
+| S3 ChopService | Validate axe, cooldown, range, alive state; accumulate contribution and select stump owner | Server |
+| S4 StumpService | Explicit Standing/Dropped/Held/Stored lifecycle; one stump per player; pickup/drop/carry and valid-ground recovery | Server |
+| S5 BatService | Only valid carrier targets on the track; cooldown, range, zone and state validation; no lobby attacks | Server |
+| S6 Delivery/Gate | Server verifies carrier and crossing into the safe lobby before storing/converting | Server |
+| S7 SeedMachine | Convert owned delivered stumps into seed/specimen inventory using approved rules | Server |
+| S8 PlotService | Plant only owned seeds inside owned plot; validate reach, ground and placement; uproot per approved rules | Server |
+| S10 IncomeService | Per-second income from planted trees; server time, caps and persistence-safe accrual | Server |
+| First-session Director | Guided 0–15 minute flow, scripted Elder Mossroot and rival; one scripted instance per player/session as specified | Server owns state; client presents |
+| HUD/controllers | Coins, income rate, carry state, objective, bat action, shop/upgrade prompts, leave; touch-first layout | Client presentation/input |
+
+Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect actual production-place modules and call sites before adding or changing any system. Do not create a parallel service architecture if an existing module already owns the responsibility.
+
+## 4. Implementation sequence
+
+### Gate 0 — Production-place preflight (no writes)
+
+1. Open the exact production PlaceId and verify UniverseId and place name.
+2. Record current published PlaceVersion, current edit state, unsaved changes and backup path.
+3. Inspect Workspace hierarchy, ServerScriptService, ReplicatedStorage, StarterPlayer, StarterGui, ServerStorage and existing asset folders.
+4. Inventory all scripts, remotes, packages, Config values, profile schema and boot order.
+5. Locate the approved owner map/source assets and establish whether they are already present. Preserve source/parked collections.
+6. Compare the actual place against the Master Guide, Script Registry and asset records.
+7. Produce a read-only gap report and rollback plan before implementation.
+
+**Exit:** target identity confirmed; no unexplained source conflicts; backups and source ownership recorded; no production writes during preflight.
+
+### Gate 1 — Small playable geometry slice
+
+1. Integrate only the approved lobby entry, one plot, one seed machine, one hauling station, the bat-free entrance strip and the Mossroot Glade lane.
+2. Use a reversible sample; preserve source assets and parked collections.
+3. Verify Roblox-player scale, pivots, anchoring, collisions, streaming and mobile draw/physics cost.
+4. Verify the full walk route from spawn through the biome and back through the gate.
+
+**Exit:** geometry is navigable on touch and keyboard; collision and boundary behavior are correct; no mass asset movement/deletion.
+
+### Gate 2 — Extraction loop, server first
+
+1. Implement tree spawn/despawn and deterministic test fixtures.
+2. Implement swing request validation and damage contribution tracking.
+3. Implement fall, ownership selection, stump spawn and state transitions.
+4. Implement pickup, carry constraints, drop on hit/death/leave/out-of-bounds and recovery.
+5. Implement bat target restrictions, cooldown, immunity and theft counting.
+6. Implement server-validated lobby delivery and conversion.
+
+**Exit:** deterministic tests cover duplicate requests, invalid payloads, range/cooldown bypass, simultaneous pickup, simultaneous bat hits, disconnect, death, respawn, out-of-bounds and duplicate stump prevention.
+
+### Gate 3 — Planting and income
+
+1. Implement seed inventory and conversion transaction.
+2. Implement plot ownership and placement validation.
+3. Implement plant, uproot and specimen identity rules.
+4. Implement server-side income accrual, persistence-safe timestamps and caps.
+5. Verify reconnect/rejoin and save failure behavior using isolated test data, not production player profiles.
+
+**Exit:** no duplicate/lost stump or seed across tested transitions; income is server-derived and cannot be client-set; save/rejoin evidence is recorded.
+
+### Gate 4 — First-session flow and UI
+
+1. Add the 0–5 minute first extraction loop.
+2. Add the 5–8 minute Elder Mossroot scripted Secret tree.
+3. Add the 8–12 minute scripted rival encounter that teaches bat/dodge without creating a general NPC combat framework.
+4. Add the 12–15 minute Stone axe/training introduction only where supported by the approved Master Guide.
+5. Implement touch-first HUD, responsive PC layout, safe-area handling, clear carry/bat state and non-overlapping notifications.
+6. Add analytics only through the existing wrapper; aggregate events, never per-second ticks.
+
+**Exit:** first-time tester can complete the loop without verbal coaching; no HUD overlap or inaccessible touch targets on the baseline phone.
+
+### Gate 5 — Validation and phase acceptance
+
+- Unit/mock checks for state machines, ownership, economy mutations and malformed requests.
+- Studio integration with one server/client and repeat join/leave/respawn cycles.
+- Multiplayer tests with up to 8 testers for extraction contention and Greedmark fairness.
+- Baseline phone target: Infinix Smart 9, minimum 30 FPS during representative gameplay.
+- PC keyboard/mouse and mobile touch checks.
+- Record exact place version, device, player count, test steps, output/log evidence and PASS/FAIL/PARTIAL/SKIP/UNVERIFIED.
+- No test against production player profiles or destructive production DataStore keys.
+
+**Phase 1 exit criteria:** one plot, one biome and the complete extraction loop with Greedmark work on PC and Infinix Smart 9; 8-tester playtest passes the kill criteria; baseline phone maintains 30 FPS; no duplicated stumps in tests. If kill criteria fail, revise the loop rather than expanding scope.
+
+## 5. Required design references
+
+- Master Guide v1.1 is the current game-design authority; the v0.3 PDF is historical where they differ.
+- Systems S2–S8 and S10 define gameplay contracts.
+- Sections 3–5 define lobby, track, economy and tuning constraints.
+- Section 9 defines mobile/PC feel and first-session experience.
+- Phase Tracker defines phase status; Decisions defines approved changes.
+- Script Registry and Asset Index define existing ownership and asset state.
+
+## 6. Security and engineering constraints
+
+- Client sends intent only; server validates type, finite values, bounds, ownership, legal state, range and cooldown.
+- Never accept client-supplied currency, damage, stump ownership, income or inventory totals.
+- Every economy mutation records a reason and uses the existing persistence owner.
+- Do not yield between a purchase check and its balance mutation.
+- Use explicit state transitions and unique IDs to prevent duplication.
+- Respect DataStore budgets; no save-per-tick or per-hit writes.
+- Clean up connections, tasks and instances on player departure and respawn.
+- Prefer strict Luau and typed public interfaces where compatible with existing code.
+- Baseline-phone performance is a phase gate, not post-launch polish.
+
+## 7. Risks and unresolved preflight questions
+
+| Risk | Required treatment |
+|---|---|
+| Production place differs from isolated test place | Read-only inspection and source inventory before any write |
+| Existing map/source assets are not integrated | Locate source, verify import/scale/collision, reversible sample |
+| Current Main/Config are Phase 0 test-specific | Do not copy test-place guards or namespaces into production |
+| Existing profile schema differs from Master Guide | Migration plan and compatibility review before Data writes |
+| Concurrent stump state transitions | Server state machine plus contention tests |
+| Mobile performance | Profile representative scenes on the baseline phone at every geometry/system gate |
+| Unresolved tuning conflict | Do not inline-adjust; reconcile against Master Guide and Decisions |
+
+## 8. Read-only production-place preflight — 2026-12-17
+
+**PASS — identity and inspection.** The connected Rustudio window opened the production experience as a **local copy**, not a live editing session:
+
+- Place: `ChopAtree`
+- PlaceId: `99568640958553`
+- UniverseId: `10781856284`
+- Loaded published version: **44**
+- Local-copy state: Edit mode, 1,327 instances, `unsaved_changes=false`
+- A separate local backup of the Phase 0 test place v50 was created before switching windows.
+
+### Observed production-place structure
+
+| Area | Observed state | Finding |
+|---|---|---|
+| Workspace | Camera, Terrain, one Part, one SpawnLocation | No lobby, plot, track or playable biome is currently assembled in Workspace |
+| ServerScriptService | 24 entries including Server folder, Loader, Net, Data, Analytics, ReceiptService, Main, Phase0Tests and test modules | Foundation exists; no gameplay service modules are present |
+| Main boot | Starts Net, Data, Analytics and ReceiptService in that order through Loader | Keep the existing service boot; do not replace it with test-place Main |
+| ReplicatedStorage | Shared.Config and an empty Remotes folder | No client/server gameplay remotes currently exist |
+| StarterPlayer | StarterPlayerScripts and StarterCharacterScripts are empty | No client controllers exist |
+| StarterGui | Empty | No HUD exists |
+| ServerStorage | `OriginStack_Parked` contains **1,119 MeshParts** | Asset source collection is parked; preserve it and inspect a reversible sample before moving/assembling anything |
+
+### Parked Tier 1 and lobby source-asset inventory
+
+- Name search found **184 Tier 1 MeshParts** and **51 `SRC_` MeshParts** in the parked collection.
+- Candidate names include `T1_MossOak`, `T1_Dewbirch`, `T1_FernbarkOak`, `SRC_TreeA`, `SRC_TreeB`, `SRC_SeedMachine` and `SRC_HaulingStation`.
+- One sampled Tier 1 MeshPart (`T1_MossOak_S_T1_Moss`) reports Size **41.15 × 26.25 × 42.65 studs**, Anchored=true and CanCollide=true. This scale needs comparison against the approved player/map scale before assembly.
+- The same sample reports `rbxtemp://rustudio/import/1/gltf_2126.mesh` and `rbxtemp://rustudio/import/1/gltf_img_43.tex` for MeshId/TextureID. These are temporary Rustudio import references, **not verified Roblox asset IDs**. Do not assume these references will resolve in a published experience. Each selected source asset must be uploaded or otherwise resolved to a valid Roblox content ID and then re-opened/tested before use.
+
+### Existing production configuration and compatibility risks
+
+- Production Config still uses `PlayerData` and `Player_` for profiles. Do not copy the isolated test place's R3 namespace or owner/keepalive gates into production.
+- Production Data schema is version 1 and contains the current profile fields, but it does not yet match all Master Guide v1.1 fields (for example, the guide specifies `treeIndex` and `petIndex`). Any future schema work needs a migration and compatibility plan.
+- Production ReceiptService is the older bounded-history implementation using `purchases` with a 200-ID cap. The new per-PurchaseId ledger from Phase 0 Batch C/D is not installed in this production copy and must not be assumed to be deployed.
+- Product IDs in production Config remain placeholders (0); no paid product rollout is ready.
+- No Phase 1 gameplay scripts, remotes, client UI, or map assembly were found in the inspected locations.
+
+**Preflight verdict: PASS for read-only inventory; asset readiness is PARTIAL.** The major next dependency is asset validation: select one approved Tier 1 tree and the lobby, hauling station, seed machine, and plot components; correct scale against player dimensions; replace temporary `rbxtemp://` references with verified Roblox asset IDs; then test a reversible sample. Do not mass-move the 1,119 MeshParts.
+
+No live production server, production DataStore, profile record, purchase, receipt, Robux transaction or publish was accessed.
+
+## 9. Current status
+
+- Plan: prepared for owner review.
+- Production-place read-only inspection: PASS; production local copy v44 inspected, no writes.
+- Gameplay implementation: NOT STARTED.
+- Studio integration tests: NOT STARTED.
+- Multiplayer playtest: NOT STARTED.
+- Phase 1 acceptance: NOT STARTED.
+
+Production place was opened only as a local copy for read-only inspection; it was not modified or published. No live DataStore, purchase, receipt or Robux operation was performed.

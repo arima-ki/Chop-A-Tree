@@ -1,3 +1,22 @@
+## 2026-12-17 — Post-merge publication verification and Phase 1 kickoff (ChatGPT / Rustudio + GitHub)
+
+- Verified PR #36 is merged to `main` at merge commit `f8b5a8ae02b7e8fb92fe00e9b6eb0dafc3b5f350`.
+- Reopened the isolated `ChopATree_Phase0_Test` place from Roblox and observed published PlaceVersion **50** (PlaceId `122381743902063`, UniverseId `10787052135`). This corrects the earlier Phase 0 note that described v50 as unpublished.
+- Compared Config, Data, ReceiptService, ReceiptLedgerTests and AnalyticsMockTests against the merged archive: all five match byte-for-byte. Nine selected test-place scripts compiled `ok=true`.
+- Re-ran the fake-only suites in the v50-matched Edit DataModel: Receipt Ledger **15/15 PASS, 0 FAIL**; Analytics **13/13 PASS, 0 FAIL**. Expected warnings were deliberate fake fault-injection cases.
+- No live R3 DataStore request, player profile operation, Roblox receipt delivery/retry, Developer Product purchase, Robux spend, Creator Hub delivery or production DataStore operation was performed.
+- **R3 live gate remains blocked:** Main/Config specify `KeepAliveUserId = 10755960263`, while the approval record says no keepalive UserId is verified and renewed exact-scope approval is required.
+- Main experience `ChopAtree` was inspected as a local copy: PlaceId `99568640958553`, UniverseId `10781856284`, published PlaceVersion **44**. A local backup was confirmed at `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopAtree_MainPlace_v44_PreRegression_Backup.rbxl`.
+- Main-place audit: 16 selected server scripts compiled. Main starts Net, Data, Analytics and ReceiptService; no Phase 1 gameplay services were found. Workspace has only Camera, Terrain, the default Part and SpawnLocation; StarterGui and StarterPlayer scripts are empty.
+- `ServerStorage.OriginStack_Parked` contains 1,119 imported components. Several use `rbxtemp://rustudio/import/...` mesh/texture references that Output reports cannot load as persistent local/cloud asset IDs. A temporary Moss Oak preview was removed after viewport screenshots could not verify it; parked originals were not altered.
+- **New code-contract findings:** Game Bible v1.1 §7.3 specifies rate-limit overages should be dropped/logged, with strikes only above 3× allowed rate; current `Net.process` calls `reject` (and adds a strike) for every token-bucket overage. Game Bible §7.2 specifies `treeIndex`; current Data.newTemplate uses `encyclopedia` and ProfileVersion 1. These require a reviewed Net policy correction and safe profile migration before Phase 1 persistence; no code was changed here.
+- Owner instruction starts Phase 1. This session completed readiness audit and documentation only; no gameplay script, map asset or main-place instance was changed, saved or published.
+- Official map integration belongs to Claude #3. Phase 1 implementation must wait for approved map anchors and persistent Roblox asset IDs; further gates are in [[02 Phase 1 - Core Vertical Slice/Phase 1 Kickoff Audit]].
+- Main-place runtime regression remains **UNVERIFIED**: bounded Studio harness did not reach test modules. Compile success is not runtime evidence.
+- Rustudio later switched to generic `Place1` Baseplate (185 instances) and its session tools timed out; no edits were made to that unrelated place.
+
+---
+
 ## 2026-12-17 — R3 candidate compile and fake-store verification (ChatGPT / Rustudio / GitHub)
 
 - Reconciled the Batch B repository state: PR #24 had already been merged to `main` (merge commit `59a27030c518203fa7f1eac8d12b449181d46b77`), despite its title/body still saying draft. Its R3 candidate uses the separate proposed namespace `P0_PlayerProfiles_BatchB_20261216_R3`, prefix `P0B_R3_Player_`, exact owner key `P0B_R3_Player_1692466097`, and run ID `P0B-20261216-R3`. This did not update the open Studio place or authorize a live request.
@@ -231,6 +250,20 @@ created: 2026-12-12
 
 
 Newest first. Add one entry per session. Use the Session Log template.
+
+## 2026-12-17 — Batch D isolated real receipt DataStore verification (ChatGPT / Rustudio)
+
+- Owner approved the bounded no-purchase test in `ChopATree_Phase0_Test` (PlaceId `122381743902063`, UniverseId `10787052135`). Rustudio Output confirmed `DataStores: live`; the dedicated namespace was `P0_ReceiptLedger_Integration_20261217`. The Main experience and its DataStores were not used.
+- Three generated synthetic receipt/claim keys were written using real Roblox `UpdateAsync` calls. All tests used synthetic receipt metadata and fake in-memory player/profile tables; the server had zero real Players.
+- Normal receipt: first processing and duplicate replay both returned `PurchaseGranted`; ledger state was `granted`; synthetic grant count remained exactly 1.
+- Ambiguous response: a wrapper deliberately raised a transport error after the real `UpdateAsync` committed. First processing returned `NotProcessedYet`; retry reclaimed the pending record, saved the synthetic grant once, completed the ledger, and duplicate replay returned `PurchaseGranted`. Ledger attempts=2; grant count=1.
+- Contention: two independent `ReceiptService` module instances claimed the same real DataStore key concurrently in one server. Exactly one returned `CLAIMED`, one `BUSY`; claim release succeeded. This is same-server contention, not a two-server test.
+- Stopped and restarted the Rustudio Play session. Both successful receipt records read back as `granted` from persistent DataStore. Removed the exact three generated keys with `RemoveAsync`; follow-up `GetAsync` checks confirmed all three absent.
+- Existing Studio MOCK suite rerun: **15/15 PASS**. `ReceiptService` and `ReceiptLedgerTests` Luau compilation: PASS.
+- The first combined harness attempt stopped after the normal case due an invalid test-only product key registration; no ambiguous-case write occurred in that attempt. The ambiguous scenario was rerun successfully with an isolated cloned `ReceiptService` and the configured `TEST` key. The correction and final outcomes are documented in [[01 Phase 0 - Foundation/05 Batch D - Receipts/Batch D Receipts Overview]].
+- **Not tested:** actual `MarketplaceService.ProcessReceipt` platform delivery, an actual Developer Product purchase, real ProfileStore/player-profile integration, or simultaneous requests from two separate Roblox server JobIds. Do not mark these as PASS.
+- No Robux was spent; no production profile was read or changed; no Main-place code, place version, or publication changed. Temporary service clones existed only in the Play DataModel. Rustudio was stopped and the published test-place version 50 reopened in Edit mode, 199 instances, `unsaved_changes=false`.
+- Verdict: **PASS — scoped real DataStore ledger integration; PARTIAL — full Phase 0 receipt acceptance**. Phase 0 remains not fully accepted.
 
 ## 2026-12-15 — Phase 0 Batch A live execution and restoration (ChatGPT / owner-operated Roblox client)
 
