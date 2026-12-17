@@ -88,3 +88,26 @@ Rustudio reopened the isolated `ChopATree_Phase0_Test` at published version 52, 
 | `ServerScriptService.Server.Tests.NetRateStrikePolicyTests` | ModuleScript; Studio-only regression suite | 18/18 PASS; not loaded by Main; 5,867 bytes; Git blob `d6c8be566c3670b9160e6e7f26f52264130b05cd` |
 
 The exact source and test snapshots are stored in [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Review Candidates/2026-12-17 P1-A4 Net Rate Strike Policy Implementation/README]]. The candidate is a local file, not a Roblox-published version. Main experience PlaceVersion 44 and published isolated version 52 remain unchanged. The R3 keepalive gate was not entered. The pre-change local backup is preserved separately.
+
+
+## 2026-12-17 Phase 1 local development candidate — P1-A4 + P1-A5
+
+Candidate file: `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL2_20261217.rbxl` (local Rustudio file only). It was derived from a local copy of main PlaceVersion 44 with a preserved pre-change backup. The candidate is not published; main v44 remains unchanged.
+
+| Studio path | Candidate source snapshot | Bytes / Git blob | Verification |
+|---|---|---|---|
+| `ReplicatedStorage.Shared.Config` | `Config.luau` | 3,015 / `72b51a3066ed1b5da39cd6c7a1b7473afd8e1531` | ProfileVersion 2; RateStrikeMultiplier 3; mock DataStore flag false |
+| `ServerScriptService.Server.Net` | `Net.luau` | 8,025 / `7a09c42a11e23cbb8eac18cfb5f3cdb315f253f8` | P1-A4; 18/18 policy tests |
+| `ServerScriptService.Server.Data` | `Data.luau` | 7,467 / `daaa975227d8aa986d3548b2cd2fff644f685126` | v1→v2 migration; migration before Reconcile; legacy field preserved |
+| `ServerScriptService.Server.Tests.Fakes` | `Fakes.luau` | 3,955 / `fbfee0a477c41e4e6f1360e4fa607296fba73b01` | Legacy v1 and missing-version fixtures |
+| `ServerScriptService.Server.Tests.DataTests` | `DataTests.luau` | 16,152 / `75a3063e80982768edb53f489606fa6dc0d172c3` | 47/47 Data assertions; migration, preservation, idempotency and fail-closed cases |
+| `ServerScriptService.Server.Tests.CoreTests` | `CoreTests.luau` | 7,293 / `5d9e602ced2d3974dfb99c94df8858328dbd46a4` | Config v2 assertions |
+| `ServerScriptService.Server.Tests.NetTests` | `NetTests.luau` | 13,426 / `33402ff2d3826daaeca586f4111d89369d860d89` | Updated cleanup and lag-burst expectations |
+| `ServerScriptService.Server.Phase0Tests` | `Phase0Tests.server.luau` | 1,391 / `8d440b7026e9795de0b61b9874bd4bfb979fe064` | Disabled in saved candidate; full suite run manually |
+| `ServerScriptService.Server.Tests.NetRateStrikePolicyTests` | `NetRateStrikePolicyTests.luau` | 5,867 / `d6c8be566c3670b9160e6e7f26f52264130b05cd` | 18/18 PASS |
+
+All nine candidate source files were fetched from GitHub and compared byte-for-byte with the reopened Rustudio candidate; all matched exactly. Full Phase 0 suite: 170 PASS / 0 FAIL / 11 SKIP. Selected source compilation: 23/23 PASS. Actual client/server transport: 2 accepted / 8 dropped / 0 rate-limit strikes for an ordinary burst; malformed payload rejected and struck, subsequent valid request accepted.
+
+The legacy `encyclopedia` field is retained unchanged when present, but its exact saved shape is not verified. No conversion to Tree Index is claimed. All persistence tests used ProfileStore's in-memory mock. No production DataStore, real player profile, cloud save or publish was used.
+
+Full source/evidence package: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-17 P1-A5 Profile Schema v2 Migration/README]].
