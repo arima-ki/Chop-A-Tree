@@ -1,3 +1,21 @@
+## 2026-12-17 — Post-merge publication verification and Phase 1 kickoff (ChatGPT / Rustudio + GitHub)
+
+- Verified PR #36 is merged to `main` at merge commit `f8b5a8ae02b7e8fb92fe00e9b6eb0dafc3b5f350`.
+- Reopened the isolated `ChopATree_Phase0_Test` place from Roblox and observed published PlaceVersion **50** (PlaceId `122381743902063`, UniverseId `10787052135`). This corrects the prior v50 note that said the version remained unpublished.
+- Re-read and compared the five Phase 0 Batch C/D source files against the merged archive: Config, Data, ReceiptService, ReceiptLedgerTests and AnalyticsMockTests all matched byte-for-byte.
+- Luau compilation in the published v50 test-place DataModel: Config, Main, Loader, Data, Analytics, ReceiptService, Phase0BatchBProbe, ReceiptLedgerTests and AnalyticsMockTests all returned `ok=true`.
+- Re-ran the fake-only suites in the v50 test-place Edit DataModel: Receipt Ledger **15/15 PASS, 0 FAIL**; Analytics **13/13 PASS, 0 FAIL**. The expected warnings came from deliberate fake outages, a deliberate grant exception, unregistered/unknown products and an unconfigured Analytics event.
+- No live R3 DataStore request, live player profile operation, Roblox receipt delivery/retry, Developer Product purchase, Robux spend, Creator Hub delivery or production DataStore operation was performed.
+- **R3 live gate remains blocked:** published R3 Main/Config specify `KeepAliveUserId = 10755960263`, while the approval record explicitly says no keepalive UserId is verified/configured and requires renewed exact-scope approval. No live server was joined for R3.
+- Reopened the main `ChopAtree` experience as a local copy: PlaceId `99568640958553`, UniverseId `10781856284`, published PlaceVersion **44**, Edit mode, `unsaved_changes=false`. A pre-inspection local backup exists at `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopAtree_MainPlace_v44_PreRegression_Backup.rbxl`.
+- Main-place source audit: all 16 selected server scripts compiled. The main boot starts Net, Data, Analytics and ReceiptService; no Phase 1 gameplay service modules were found. Workspace contains only Camera, Terrain, the default Part and SpawnLocation; StarterGui, StarterPlayerScripts and StarterCharacterScripts are empty in the inspected place.
+- `ServerStorage.OriginStack_Parked` contains 1,119 imported components. Rustudio Output explicitly reports multiple mesh and texture `rbxtemp://rustudio/import/...` references cannot load as local/cloud asset IDs and appear as placeholders. A temporary six-part Moss Oak preview clone was removed after the viewport could not verify it; parked originals were not edited.
+- Owner instruction on 2026-12-17 starts Phase 1. This session completed readiness/audit and planning only; no gameplay scripts, map assets or main-place instances were changed, saved or published.
+- Phase 1 prerequisites: official map integration belongs to Claude #3 per the Game Bible; persistent Roblox asset IDs are required before any imported tree meshes are used. Build order and acceptance gates are recorded in [[02 Phase 1 - Core Vertical Slice/Phase 1 Kickoff Audit]].
+- Main-place runtime regression remains **UNVERIFIED**: the bounded Studio harness attempt did not reach its test modules; successful compilation is not a runtime test.
+
+---
+
 ## 2026-12-17 — R3 candidate compile and fake-store verification (ChatGPT / Rustudio / GitHub)
 
 - Reconciled the Batch B repository state: PR #24 had already been merged to `main` (merge commit `59a27030c518203fa7f1eac8d12b449181d46b77`), despite its title/body still saying draft. Its R3 candidate uses the separate proposed namespace `P0_PlayerProfiles_BatchB_20261216_R3`, prefix `P0B_R3_Player_`, exact owner key `P0B_R3_Player_1692466097`, and run ID `P0B-20261216-R3`. This did not update the open Studio place or authorize a live request.
