@@ -85,3 +85,19 @@ Verify Developer Product receipt idempotency: one unique `PurchaseId` must produ
 ## Exit condition
 
 Batch D remains **NOT VERIFIED** until the isolated real-DataStore integration test is completed and its records/cleanup are checked. Actual MarketplaceService delivery remains a separate platform-level proof. No production place, production profile, or Main experience may be used for these tests.
+
+
+## 2026-12-17 — Real DataStore access preflight (BLOCKED; read-only)
+
+**Environment:** Rustudio Android, isolated test experience PlaceId `122381743902063`, UniverseId `10787052135`, PlaceVersion 50, Studio Run server.
+
+- A read-only `GetAsync` probe was run against the approved dedicated namespace `P0_ReceiptLedger_Integration_20261217`, key `READ_ONLY_ACCESS_PROBE`.
+- Probe output: `RunService:IsStudio() = true`, expected PlaceId/UniverseId matched, `GetAsync` returned successfully with `nil`, and `DataStoreService.Sandboxed = false`.
+- **Critical runtime warning:** Rustudio Output explicitly stated: `DataStores, MemoryStores and Messaging stay in memory for this Play session only`, and identified the Rustudio `Use live DataStores` setting or Experience Settings `Enable Studio Access to API Services` as the route to real data.
+- Therefore the successful nil read is only from Rustudio's in-memory Play store. It does not establish a Roblox backend read, persistence, or a real DataStore request.
+- No `UpdateAsync`, `SetAsync`, `RemoveAsync`, ledger record, or probe key was written. No real DataStore write or cleanup was performed.
+- Run was stopped; Rustudio returned to Edit mode. PlaceVersion 50 and the existing scripts were not changed or published.
+
+**Preflight verdict: BLOCKED / LIVE DATASTORE TEST SKIPPED.** The connected Rustudio MCP controls do not expose the Experience Settings / Rustudio live-DataStore toggle. Do not attempt writes until the test experience's Studio API access is enabled and the Rustudio session confirms live DataStore mode rather than in-memory mode.
+
+Roblox's current documentation says Studio access is disabled by default and must be enabled for a separate test experience. It warns that Studio uses the experience's live DataStores, so this must never be enabled for the Main experience. See https://create.roblox.com/docs/cloud-services/data-stores.
