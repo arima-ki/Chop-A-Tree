@@ -13,7 +13,7 @@ status: PASS WITH EVIDENCE LIMITATIONS
 
 ## Records
 
-- Test plan: [[03 Development/01 Phase 0 - Foundation/01 Batch A - Boot and Network/01 Plans and Approvals/Phase0-Batch-A-Boot-Network-Test-Plan-2026-12-15]]
+- Test plan: [[Phase0 BatchA Boot Network Test Plan]]
 - Live evidence: [[03 Development/01 Phase 0 - Foundation/01 Batch A - Boot and Network/02 Evidence and Results/Phase0-Batch-A-Live-Evidence-2026-12-15]]
 - Global status: [[Phase Tracker]]
 - Phase 0 overview: [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview]]

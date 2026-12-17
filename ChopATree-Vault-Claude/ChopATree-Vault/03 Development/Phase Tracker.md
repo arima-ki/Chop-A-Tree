@@ -75,7 +75,7 @@ Active Data compile: PASS (24 functions, 908 instructions opt1 / 946 O0). Archiv
 
 Final Rustudio state after cleanup: Save succeeded (Output seq386 and 388); Edit mode, version field 42, `unsaved_changes=false`, 194 instances, `Server.Tests` empty. This is Save-to-Roblox evidence, not Publish; current published version remains UNVERIFIED. No live Batch B DataStore request/key/profile operation, live rejoin, live second-server observation, live throttling or shutdown test, publish, production change, purchase, or Robux spend occurred. Status: **STUDIO PREPARATION PASS — LIVE BATCH B NOT RUN; B1–B5 + B10 OWNER-APPROVED**.
 
-See [[Phase0 BatchB DataSession Audit and TestPlan]], [[Phase0 BatchB FakeStore Live Evidence]], [[Phase0-Batch-B-Player-Profile-Probe-2026-12-16]], and [[Phase0-Batch-B-Main-Draft-2026-12-16]].
+See [[Phase0 BatchB Data Session Audit and Test Plan]], [[Phase0 BatchB FakeStore Live Evidence]], [[Phase0-Batch-B-Player-Profile-Probe-2026-12-16]], and [[Phase0-Batch-B-Main-Draft-2026-12-16]].
 
 ## Current Phase 0 acceptance work
 
@@ -105,7 +105,7 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 
 Do not publish or execute any live DataStore operation under the consumed R2 approval. Any R3 live test requires a separately reviewed, exact scope approval and fresh preflight. Continue using the Phase 0 overview and latest Dev Log as the navigation/status entry points.
 
-Evidence links: Batch A [[Phase0-Batch-A-Live-Evidence-2026-12-15]] · Batch B plan [[Phase0 BatchB DataSession Audit and TestPlan]] · Batch B Studio mock evidence [[Phase0 BatchB FakeStore Live Evidence]].
+Evidence links: Batch A [[Phase0-Batch-A-Live-Evidence-2026-12-15]] · Batch B plan [[Phase0 BatchB Data Session Audit and Test Plan]] · Batch B Studio mock evidence [[Phase0 BatchB FakeStore Live Evidence]].
 
 
 ## Phase 0 Batch B Studio fake-store evidence (2026-12-16)

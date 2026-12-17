@@ -19,7 +19,7 @@ Batch B is **not complete**. Keep historical R2 live evidence separate from the 
 
 ## Navigation
 
-- Plan: [[Phase0 BatchB DataSession Audit and TestPlan]]
+- Plan: [[Phase0 BatchB Data Session Audit and Test Plan]]
 - R2 live approval and historical run boundary: [[Phase0 BatchB Approval Scope]]
 - Historical Studio Mock evidence: [[Phase0 BatchB FakeStore Live Evidence]]
 - R3 candidate verification: [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/04 R3 Candidate Verification (MOCK)/R3 Candidate Verification 2026-12-17]]
