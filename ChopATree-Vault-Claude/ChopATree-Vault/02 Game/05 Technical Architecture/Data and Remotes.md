@@ -8,8 +8,8 @@ created: 2026-12-12
 source: nugget_concept.pdf (Data & Remotes tab)
 ---
 
-> [!warning] Historical v0.3 reference — Master Guide v1.0 governs
-> This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[Nugget Concept Master Guide]] v1.0. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
+> [!warning] Historical v0.3 reference — Master Guide v1.1 governs
+> This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
 
 # Data and Remotes
 
@@ -92,4 +92,4 @@ Receipt API · DataStore size/rate limits · ordered storage for boards · analy
 
 
 > [!note] Owner-approved design update — 2026-12-17
-> The old `encyclopedia` profile concept is superseded at the design level by `treeIndex` and `petIndex` discovery records as described in [[Nugget Concept Master Guide]] v1.1 and [[Tree Index, Pet Index and HUD Specification]]. This is not an approved live schema migration. Inspect the actual profile implementation, decide whether a migration/version bump is required, and preserve legacy discovery data before changing persistence. Pet acquisition and gameplay remain deferred.
+> The old `encyclopedia` profile concept is superseded at the design level by `treeIndex` and `petIndex` discovery records as described in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1 and [[Tree Index, Pet Index and HUD Specification]]. This is not an approved live schema migration. Inspect the actual profile implementation, decide whether a migration/version bump is required, and preserve legacy discovery data before changing persistence. Pet acquisition and gameplay remain deferred.

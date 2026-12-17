@@ -7,7 +7,7 @@ tags: [game, category, moc]
 
 Defines the game's identity, complete design authority and inspiration context.
 
-- [[Nugget Concept Master Guide]] — current design authority, v1.1.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] — current design authority.
 - [[Game Bible]] — historical v0.3 concept reference.
 - [[Game Identity and Inspirations]] — owner-confirmed map, bases and Greedmark inspiration mapping.
 

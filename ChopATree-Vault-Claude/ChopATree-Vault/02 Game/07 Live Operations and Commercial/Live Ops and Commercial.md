@@ -8,8 +8,11 @@ created: 2026-12-12
 source: nugget_concept.pdf (Commercial Growth & Live Ops tab)
 ---
 
-> [!warning] Historical v0.3 reference — Master Guide v1.0 governs
-> This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[Nugget Concept Master Guide]] v1.0. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
+> [!warning] Historical v0.3 source note — not an active live-operations specification
+> This note preserves the original v0.3 Commercial Growth & Live Ops tab. Its packaging, first-session, event, season and monetization content may be superseded and must not be implemented or treated as current approval. The current authority is [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]], together with [[02 Game/06 Decisions and Governance/Decisions|Decisions]]. Where this note differs, v1.1 and approved Decisions win. Nothing here proves implementation or testing.
+
+> [!important] Current-authority route
+> Use [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] for current packaging, monetization and event rules. D19 defines the three approved product categories; D25 governs Colossal positioning; D26 and D29 govern Bloodmoon and seasons. This historical note is retained for provenance only.
 
 # Live Ops and Commercial
 

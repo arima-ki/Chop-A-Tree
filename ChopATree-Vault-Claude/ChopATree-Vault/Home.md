@@ -17,7 +17,7 @@ updated: 2026-12-17
 
 ## Current production state
 
-- **Design authority:** [[Nugget Concept Master Guide]] v1.1 replaces the v0.3 PDF as the design reference. The PDF remains a historical snapshot. Older v0.3 tabs are explicitly historical; where they differ, the Master Guide wins.
+- **Design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1 replaces the v0.3 PDF as the design reference. The PDF remains a historical snapshot. Older v0.3 tabs are explicitly historical; where they differ, the Master Guide wins.
 - **Current development operator:** ChatGPT is handling hands-on implementation, Rustudio operation, GitHub integration, testing and evidence verification. Claude accounts are used for separate documentation, architecture and independent review tasks. Only one writer per task and one active Studio editor.
 - **Phase 0:** accepted for progression, not fully accepted. Five acceptance criteria are not all supported by live evidence.
 - **Batch A:** PASS WITH EVIDENCE LIMITATIONS. See the Phase Tracker and Batch A evidence note.
@@ -31,7 +31,7 @@ updated: 2026-12-17
 
 1. [[AI Start Here]]
 2. [[Working Agreement]], [[Owner Engineering Preferences]], [[Operating Rules]] and [[Engineering Standards]]
-3. [[Nugget Concept Master Guide]] — design authority
+3. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] — design authority
 4. [[Decisions]] and [[Conflicts and Superseded]]
 5. [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[Phase Tracker]] and [[Dev Log]] — Phase 0 relationships, implementation status and evidence
 6. Relevant system notes and [[Script Registry]] before code changes
@@ -41,7 +41,7 @@ updated: 2026-12-17
 
 **Game Knowledge**
 - [[08 Game Knowledge Map|08 Game Knowledge Map]] — central map of game domains and their relationships.
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide]] — current design authority.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] — current design authority.
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] · [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] · [[02 Game/06 Decisions and Governance/Risk Register|Risk Register]]
 
 **Design**
