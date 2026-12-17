@@ -81,3 +81,4 @@ See [[Phase0 BatchB Approval Scope]] and [[Dev Log]] for the source-backed R2/R3
 - R3: source candidate compile PASS; Studio fake-store harness H0–H15 **16/16 PASS**; MOCK/STUDIO only.
 - Studio final state: R2 Config/Data/probe restored and saved at version 48; no Publish.
 - No R3 live DataStore operation, owner join/rejoin, key cleanup, or publication occurred.
+[[Home]]
