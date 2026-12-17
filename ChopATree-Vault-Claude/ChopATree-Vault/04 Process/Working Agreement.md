@@ -37,7 +37,7 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 ## 3. Sources and where they live
 | Source | Location | Authority |
 |---|---|---|
-| Current game design | Vault note [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide]] v1.1 | Current consolidated design authority |
+| Current game design | Vault note [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] | Current consolidated design authority |
 | Historical concept source, master v0.3 (61 pp) | Project doc `nugget_concept.pdf` | Historical provenance; superseded by Master Guide v1.1 |
 | Documentation vault | Repo `arima-ki/Chop-A-Tree` (resolves to `chop-a-tree`), branch `main`, path `ChopATree-Vault-Claude/ChopATree-Vault/` | Specs, decisions, logs. Not proof of implementation |
 | Attached vault ZIP | Session attachment (12-12) | Identical to the repo copy on 12-12 except `01 About Me/Son.md`, which is absent from the repo |
