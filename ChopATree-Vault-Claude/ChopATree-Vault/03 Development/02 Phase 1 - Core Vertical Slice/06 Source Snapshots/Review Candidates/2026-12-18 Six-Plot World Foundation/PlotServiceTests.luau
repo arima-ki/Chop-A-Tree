@@ -26,7 +26,7 @@ return function(TestKit: any)
 	TestKit.module("Plot")
 
 	local expectedIds = { "Plot_01", "Plot_02", "Plot_03", "Plot_04", "Plot_05", "Plot_06" }
-	local idsValid = #Config.World.PlotIds == 6
+	local idsValid = #Config.World.PlotIds == 6 and Config.World.TargetMaxPlayersPerServer == 6
 	local seenIds = {}
 	for index, plotId in ipairs(Config.World.PlotIds) do
 		if plotId ~= expectedIds[index] or seenIds[plotId] then
@@ -34,7 +34,7 @@ return function(TestKit: any)
 		end
 		seenIds[plotId] = true
 	end
-	TestKit.check("MOCK", "world config has six unique plot IDs in the approved order", idsValid)
+	TestKit.check("MOCK", "world config has six unique plot IDs and a six-player target", idsValid)
 
 	TestKit.check(
 		"MOCK",
