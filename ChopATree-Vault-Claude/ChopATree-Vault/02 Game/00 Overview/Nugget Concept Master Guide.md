@@ -4,15 +4,15 @@ tags:
   - game
   - master-guide
   - design
-version: 1.1
+version: 1.2
 created: 2026-12-15
 supersedes: nugget_concept.pdf (master document v0.3)
-source: nugget_concept.pdf v0.3, vault Decisions D1-D33, owner instructions through 2026-12-17
+source: nugget_concept.pdf v0.3, vault Decisions D1-D37, owner instructions through 2026-12-18
 ---
 
-# Chop A Tree: Master Guide v1.1
+# Chop A Tree: Master Guide v1.2
 
-This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Version 1.1 incorporates the owner's 2026-12-17 Index, Pet Index and HUD design update; see D32–D33. The owner's 2026-12-15 full-authority grant resolved the v0.3 launch design. Explicit OPEN/DEFERRED items remain marked as such; in particular, pet acquisition and gameplay are not approved by the Index presentation update.
+This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Version 1.2 retains the 2026-12-17 Index, Pet Index and HUD decisions (D32–D33) and records the owner's 2026-12-18 six-plot, six-player and map-scope overrides (D34–D37). The owner's later explicit decisions supersede conflicting older plot-count and world-work-order text. Explicit OPEN/DEFERRED items remain marked as such; in particular, pet acquisition and gameplay are not approved by the Index presentation update.
 
 The PDF stays in the vault as a historical snapshot. When this guide and the PDF disagree, this guide wins. Supporting vault tabs are maintained as secondary references and must be reconciled with this guide. The 2026-12-17 Index and HUD update is also detailed in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -95,11 +95,11 @@ D1 to D17 remain as recorded in the vault Decisions note.
 
 ## 3. The world
 
-**Lobby.** A bat-free safe zone on a checkered-grass island with a fence. Eight fixed plots (4 left, 4 right), each with a hauling station and a seed machine in front of the base and a flag sign showing the plot owner's name. Four shops: red Axe, blue Run Multiplier, orange Equipment (totems and shovel), purple Robux Shop. The CHOP A TREE spawn sign stands on a stone plaza at the bottom centre. The plaza is the spawn point and where the first-session trail begins. The round planter at the centre is decoration. The Sell Stand, Upgrade shop and Egg shop do not exist. Players respawn at the front of the lobby.
+**Lobby.** A bat-free safe zone on a checkered-grass island with a fence. The current world foundation uses exactly six fixed plot groups, `Plot_01` through `Plot_06`, with one player assigned to each plot. Retain the approved plot-owner display requirement where its source model exists. The CHOP A TREE spawn sign stands on a stone plaza at the bottom centre. The plaza is the spawn point and where the first-session trail begins. The round planter at the centre is decoration. The Sell Stand, Upgrade shop and Egg shop do not exist. Seed machines, hauling stations and the four shops are deferred from the current map batch and must not be placed during this work. Players respawn at the front of the lobby.
 
 **Track.** A wooden arch (TO THE WOODS) at the top of the lobby, with a pale bat-free strip in front. A central walkway with white crossing lines and tree fields on both sides runs through six biomes in order: Mossroot Glade (green forest), Emberleaf Woods (orange autumn), Sunscar Dunes (sand), Glimmervault (blue-violet crystal with a cyan water lane), Moonwhisper Grove (dark teal with violet flowers), Seraph Haven (white castle). Bats work only on the track beyond the entrance strip.
 
-**Map ownership.** The owner's 3D map is the official look. Map integration belongs to Claude #3. The only recorded map change is the removal of the Sell stand. Widths of walkways and fields are set during integration against Roblox player scale.
+**Map ownership.** For the current world implementation, the repaired file `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` is the sole map source (D37). Keep the original GLB unchanged as an archive; do not mix geometry or anchors from it into current findings. Do not replace the repaired visual map with a native placeholder layout. Its coordinates are GLB units, not confirmed Roblox studs; verify scale, player clearance and collision in Studio before using any coordinates as gameplay bounds.
 
 **Why six biomes.** Six tiers carry the axe line, tree value and progression length. Biomes launch as functional kits and are polished over time.
 
@@ -121,7 +121,7 @@ One contract per system. "Server" means the Roblox server is the authority and t
 
 **S7 Seed machine.** One per base. Converts one stump into one seed of the same species in 3 s; Convert All runs in the background. A seed keeps its provenance. A stump leaves inventory when its 3 s starts; an unfinished queue resumes after rejoin. Paid processing skips are REJECTED.
 
-**S8 Plots, planting, shovel.** Eight fixed plots. Others may enter and view only. Planting is free placement on clear ground in the player's own plot, checked by the server. Size is rolled once, when a fresh seed is planted, then locked. A mutation can be applied only to fresh seeds (a struck tile, or an origin the stump carried). A planted tree never rerolls. The shovel destroys a tree and returns nothing, after one confirm tap. The Index retains lifetime discovery history and bests, so destroying a planted specimen never removes a discovery. There is no storage. Plot size per D27.
+**S8 Plots, planting, shovel.** Six fixed plots (`Plot_01` through `Plot_06`), one owner per plot (D34). Others may enter and view only. Planting is free placement on clear ground in the player's own plot, checked by the server. Size is rolled once, when a fresh seed is planted, then locked. A mutation can be applied only to fresh seeds (a struck tile, or an origin the stump carried). A planted tree never rerolls. The shovel destroys a tree and returns nothing, after one confirm tap. The Index retains lifetime discovery history and bests, so destroying a planted specimen never removes a discovery. There is no storage. Plot size per D27.
 
 **S9 Base showcase.** Pedestals show a trophy replica of one of the player's best Index-recorded specimens as a non-producing display, with their own cap separate from tree capacity. Visitors view species, mutation, size and owner. Pedestals unlock through Index collection milestones and are never sold. A replica needs no item, so destroying a tree never removes a trophy. Visitors see simplified models beyond a distance.
 
@@ -455,7 +455,7 @@ Hero effects play once per event and may be rich. Ambient effects run all the ti
 **Production priority (D25):** 1 falls and stump drops; 2 the six Secret trees including the Tree of Life; 3 the six mutation transformations; 4 the six Rare trees; 5 biome environment kits; 6 Uncommon variants; 7 the Common kits; 8 the shared colossal kit.
 
 ### 8.3 Items and progression
-Axes (Basic, Stone, Arcane, Obsidian, Supreme, Amber), stations (Wooden, Iron, Amethyst, Diamond, Celestial), Run Multiplier levels 1 to 8 on one stand, six totems, starter bat and shovel (free), plot (fence, planting ground, Expand Plot signboard, pedestals), lobby (four shops, 8 plots, one seed machine and one station per base, spawn sign).
+Axes (Basic, Stone, Arcane, Obsidian, Supreme, Amber), stations (Wooden, Iron, Amethyst, Diamond, Celestial), Run Multiplier levels 1 to 8 on one stand, six totems, starter bat and shovel (free), plot (fence, planting ground, Expand Plot signboard, pedestals), lobby (six fixed plots and spawn sign). The seed machines, hauling stations and four shops remain planned game content but are deferred from the current map batch.
 
 ### 8.4 Mutation looks
 Thunderstorm / Stormbark: blue storm, lightning, electric veins. Bloodmoon / Crimson: red sky and moon, red foliage. Midas Rain / Gilded: golden rain, metallic leaves. Galewind / Windborne: swirling wind, drifting leaves. Stolen twice or more / Notorious: chain wraps and scarred bark. Colossal stump / Celestial: stars and a luminous canopy.
@@ -525,30 +525,32 @@ Targets for retention and revenue are set from playtest baselines, never guessed
 
 ### 11.1 Phase overview
 
+> **Owner work-order override (2026-12-18):** Build the repaired map's lobby, all six biome groups and exactly six plots first. Seed machines, hauling stations and shops are deferred to a later batch. Map import and visual acceptance are separate from gameplay-system completion.
+
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
 | 0 | Foundation | Loader, Config, Net, Data, Analytics and the receipt skeleton run on the server | Implemented. Studio-verified (161 passed, 0 failed, 11 LIVE-ONLY skipped). Accepted for progression, not fully accepted. Batch A has evidence-limited completion; Batch B B1–B5 + B10 is approved but live execution remains UNVERIFIED. |
-| 1 | Core vertical slice | One plot, one biome, the whole extraction loop with Greedmark on PC and the Infinix Smart 9 | Not started. Begins on the owner's instruction |
-| 2 | Competitive stability | Bat rules, stump recovery and anti-grief hold in 8-player tests; saves survive | Not started |
+| 1 | Core vertical slice | Lobby, six fixed plots and six-biome map foundation, followed by the complete extraction loop | World foundation started 2026-12-18; local six-plot allocator implemented; repaired GLB import and physical map remain unverified |
+| 2 | Competitive stability | Stump recovery and anti-grief hold in six-player tests; saves survive | Not started |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, Speed, Coin and Luck products work; economy re-run | Not started |
 | 4 | Signature spectacle | Rare trees, the mutation showcase and one Colossal Tree Event work on the baseline phone | Not started |
 | 5 | Collection and social | Tree Index, Pet Index presentation, showcase, rankings and challenges work | Not started |
 | 6 | Expansion and live operations | More species, World Tree Siege, Golden Tree Rush, seasons | Not started |
 
-Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every phase passes a baseline-phone check before exit. All six biomes become functional greybox kits in Phase 3 because the axe line needs six tiers.
+Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every phase passes a baseline-phone check before exit. The repaired launch map's six visual biome groups are included in the owner-prioritized world foundation. Full gameplay behavior and polish in every biome remain separate work and are not proven by map integration.
 
 **Phases 1 to 5 in one line each.**
-- **Phase 1:** S2 to S8, S10, scripted Secret tree and rival, first-session flow, mobile HUD, Mossroot Glade. Kill criteria (APPROVED): at the 8-tester playtest, stop and fix if the median tester has not completed one chop-to-plant loop in 5 minutes, fewer than half ask to keep playing after 10 minutes, fewer than half of valuable-stump carriers call the fight fair, or the Infinix Smart 9 stays under 30 FPS after one optimisation pass. Also no duplicated stumps.
-- **Phase 2:** S4 and S5 edge cases, disconnect handling, entrance strip, rejoin saves, 8-player sessions. No duplication or loss across all cases; griefing reports reviewed.
-- **Phase 3:** Six axes, stations, Run Multiplier, plot expansion, totems, six biome kits, the Robux Shop and all three product types, tested with isolated test purchases; the economy model re-run on measured data.
+- **Phase 1:** S2 to S8, S10, scripted Secret tree and rival, first-session flow, mobile HUD, with Mossroot Glade as the first playable biome. The map foundation must still contain all six repaired-map biome groups and six plots. Kill criteria (APPROVED): at the six-player-per-server playtest, stop and fix if the median tester has not completed one chop-to-plant loop in 5 minutes, fewer than half ask to keep playing after 10 minutes, fewer than half of valuable-stump carriers call the fight fair, or the Infinix Smart 9 stays under 30 FPS after one optimisation pass. Also no duplicated stumps.
+- **Phase 2:** S4 and S5 edge cases, disconnect handling, entrance strip, rejoin saves, up to six concurrent players. No duplication or loss across all cases; griefing reports reviewed.
+- **Phase 3:** Six axes, stations, Run Multiplier, plot expansion, totems, full biome gameplay kits, the Robux Shop and all three product types, tested with isolated test purchases; the economy model re-run on measured data.
 - **Phase 4:** S1 Director, signature trees, chop echo, Greedmark beacon, weather and the launch mutations including Notorious; the Colossal Tree Event last (Should), with the Celestial mutation and the Tree of Life.
 - **Phase 5:** Index, showcase, rankings, server challenges, goals, offline toast, closed playtest, release checklist.
 
 **Cut order if behind:** 1 Colossal Tree Event, 2 chop echo, 3 server challenges, 4 tap-chop timing, 5 totem tiers 4 to 6, 6 daily and weekly goals. Cannot cut: the extraction loop, saving, receipts, mobile controls, the first-session flow, server authority over coins, stumps and speed.
 
-**Scope.** Must: extraction loop with Greedmark rules, 8 plots with free placement, six axes, hauling training and Run Multiplier, six functional biomes, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, base showcase, basic rankings, all three Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, server challenges, the scripted rival. Could: tap-chop timing, species behaviors. Won't at launch: World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, eggs and pets, biomes 7 and up, any other Robux product, prestige, newcomer shield.
+**Scope.** Must: extraction loop with Greedmark rules, six fixed plots with free placement, six axes, hauling training and Run Multiplier, six-biome map foundation, six functional biome kits, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, base showcase, basic rankings, all three Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow. The current map batch places only the lobby, six plots and six biome groups; seed machines, hauling stations and shops are excluded until a later owner-approved batch. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, server challenges, the scripted rival. Could: tap-chop timing, species behaviors. Won't at launch: World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, eggs and pets, biomes 7 and up, any other Robux product, prestige, newcomer shield.
 
-**Definition of done (every feature).** Works on PC and phone, and with 2 or more clients (up to 8) for anything that replicates. Server authority kept; every remote validated and rate limited. Saved data round-trips on leave and rejoin. Feedback on two channels; no popup that appears by itself. Ten minutes on the Infinix Smart 9 with no FPS decay and flat memory. Analytics events added; no number outside Config. No duplicate system; names follow the registry.
+**Definition of done (every feature).** Works on PC and phone, and with 2 or more clients (up to 6) for anything that replicates. Server authority kept; every remote validated and rate limited. Saved data round-trips on leave and rejoin. Feedback on two channels; no popup that appears by itself. Ten minutes on the Infinix Smart 9 with no FPS decay and flat memory. Analytics events added; no number outside Config. No duplicate system; names follow the registry.
 
 **Release checklist (every build).** Smoke test, regression list, multi-client test, low-end phone test, save and load round trip, purchase test, and an Error Report check one hour after publish. Before launch, test-only modules (Phase0Tests, Tests folder, harness scripts) are removed from the published build.
 
@@ -612,7 +614,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 ### 12.1 Approved decisions
 | # | Decision |
 |---|---|
-| D1 | Eight fixed plots, four left and four right |
+| D1 | HISTORICAL — eight fixed plots; superseded by D34 on 2026-12-18 |
 | D2 | Free-placement planting on the player's own plot |
 | D3 | The lobby is the finish line for stumps |
 | D4 | Seed machine in front of every base, 3 s per stump, in the background |
@@ -630,6 +632,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 | D16 | Historical: deferral of Phase 0 live checks into Phases 2 and 3. Reflected in P0-6 to P0-8 |
 | D17 | Historical: Phase 0 live testing as the immediate priority. Superseded by D18 |
 | D18 to D31 | Section 2 |
+| D34 to D37 | Owner-approved 2026-12-18 overrides: six plots, six players per server target, current map scope and repaired GLB source |
 
 Also approved: bats hit only stump carriers of any tier; shovel destroys, no storage; mutation income multipliers separate from weather luck; the pacing targets and 8 h offline cap; the smooth-rendering option; paid products must not bother free players; the purple stand is the Robux Shop; the scripted first-session rival and Secret tree.
 
