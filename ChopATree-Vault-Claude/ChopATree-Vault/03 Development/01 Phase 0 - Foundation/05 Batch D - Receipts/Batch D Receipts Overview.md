@@ -13,16 +13,22 @@ Verify Developer Product receipt idempotency: one unique `PurchaseId` must produ
 
 ## Current status
 
-**MOCK PASS; LIVE INTEGRATION NOT VERIFIED.** The receipt ledger mock suite passed again in Rustudio on 2026-12-17. This proves the tested logic against its injected fake store and fake profile environment. It does not prove Roblox DataStore behavior, cross-server behavior against Roblox services, or actual MarketplaceService receipt delivery.
+**MOCK PASS; SCOPED REAL DATASTORE INTEGRATION PASS; FULL RECEIPT ACCEPTANCE PARTIAL.** The 15-case receipt mock suite passed again, and the bounded Batch D integration used the confirmed live Roblox DataStore backend in the isolated test experience. Synthetic receipt processing, duplicate replay, ambiguous-response recovery, same-server contention between independent service instances, fresh-Play-session readback, and exact-key cleanup passed. This does not prove actual MarketplaceService receipt delivery, real ProfileStore/player-profile integration, or cross-server contention between distinct Roblox server JobIds.
 
-## Required before live integration
+## Completed integration scope and remaining gates
 
-- Keep the test isolated to `ChopATree_Phase0_Test` (PlaceId `122381743902063`, UniverseId `10787052135`). Never use Main experience player profiles or its DataStore namespace.
-- Prepare a dedicated receipt-integration runner and a separate, uniquely named test ledger namespace. Do not reuse the production-intended `ChopATree_ReceiptLedger_v1` namespace for test writes.
-- Use synthetic receipt metadata and a fake in-memory player/profile environment to exercise `ReceiptService.process()` against the isolated test DataStore. This can test real `UpdateAsync` behavior without buying a product or changing a real player's profile.
-- Define unique test keys, expected records, request-budget/latency observations, and cleanup/retention. Remove only the exact test keys created by that run after evidence is captured; verify cleanup.
-- Obtain explicit, scoped approval for the exact test place, DataStore namespace, key strategy, test runner, and cleanup before making any real DataStore request.
-- Keep actual MarketplaceService purchase delivery separate. It cannot be proven by a synthetic receipt passed directly to `process()`. No Robux purchase is needed for the DataStore ledger test, and no purchase is authorized by this plan.
+**Completed:**
+- Isolated to `ChopATree_Phase0_Test` (PlaceId `122381743902063`, UniverseId `10787052135`) and dedicated ledger `P0_ReceiptLedger_Integration_20261217`; Main place and player-profile namespace were not used.
+- Confirmed Rustudio Output reported `DataStores: live` before writing.
+- Used synthetic receipt metadata and fake in-memory player/profile tables with direct `ReceiptService.process()` calls; no real Player joined.
+- Verified normal grant + duplicate replay; ambiguous response after a real committed `UpdateAsync` + recovery; same-server contention between two independent service instances; readback after Play session restart; and exact-key cleanup.
+- Removed only the three unique synthetic test keys created by this test and confirmed each was absent afterward.
+
+**Still required for broader acceptance:**
+- Two-server contention using distinct Roblox server JobIds remains UNVERIFIED; the completed contention test used two service instances in one server.
+- Real ProfileStore/player-profile integration and controlled server shutdown/restart recovery remain UNVERIFIED.
+- Actual `MarketplaceService.ProcessReceipt` platform delivery remains UNVERIFIED. Direct calls to `ReceiptService.process()` do not simulate Roblox delivering a purchase receipt. No purchase or Robux spend was performed or authorized by this test.
+- Keep any future receipt test isolated to the same test experience and a dedicated test namespace. Never use Main experience profiles or the production-intended `ChopATree_ReceiptLedger_v1` namespace for synthetic test writes.
 
 ## 2026-12-17 — Receipt ledger implementation and original mock verification
 
@@ -64,9 +70,9 @@ Verify Developer Product receipt idempotency: one unique `PurchaseId` must produ
 |---|---|---|
 | Mock duplicate/idempotency behavior | PASS — MOCK | Fresh 15/15 Rustudio run |
 | Luau compilation | PASS | Current Rustudio bytecode compile |
-| Real Roblox DataStore UpdateAsync | NOT VERIFIED | Scoped test against dedicated test namespace |
-| Real cross-server DataStore contention | NOT VERIFIED | Two live test servers using the same isolated receipt key |
-| Ambiguous UpdateAsync outcome | NOT COVERED BY CURRENT SUITE | Test store commits then simulates lost response; live test observes safe recovery |
+| Real Roblox DataStore UpdateAsync | PASS — scoped isolated synthetic receipt cases | Fresh-session persistence readback and exact-key cleanup |
+| Real cross-server DataStore contention | NOT VERIFIED | Two distinct Roblox server JobIds; current PASS is two service instances in one server |
+| Ambiguous UpdateAsync outcome | PASS — injected lost response after real commit | Real DataStore record recovered on retry; grant count remained one |
 | Real ProfileStore + receipt ledger integration | NOT VERIFIED | Isolated owner profile round-trip and restart/rejoin evidence |
 | MarketplaceService.ProcessReceipt callback delivery | NOT VERIFIED | Callback evidence from an actual Roblox Developer Product transaction |
 | Server shutdown/crash recovery | NOT VERIFIED | Controlled interruption test in isolated test environment |
@@ -84,10 +90,10 @@ Verify Developer Product receipt idempotency: one unique `PurchaseId` must produ
 
 ## Exit condition
 
-Batch D remains **NOT VERIFIED** until the isolated real-DataStore integration test is completed and its records/cleanup are checked. Actual MarketplaceService delivery remains a separate platform-level proof. No production place, production profile, or Main experience may be used for these tests.
+The scoped real DataStore ledger integration is verified. Batch D remains **PARTIAL** until real ProfileStore integration, two-server contention, controlled shutdown/restart recovery, and the separate MarketplaceService platform-delivery evidence are addressed. The actual platform purchase path is not proven by synthetic receipt inputs. No production place, production profile, or Main experience may be used for these tests.
 
 
-## 2026-12-17 — Real DataStore access preflight (BLOCKED; read-only)
+## 2026-12-17 — Initial real DataStore access preflight (BLOCKED; read-only)
 
 **Environment:** Rustudio Android, isolated test experience PlaceId `122381743902063`, UniverseId `10787052135`, PlaceVersion 50, Studio Run server.
 
