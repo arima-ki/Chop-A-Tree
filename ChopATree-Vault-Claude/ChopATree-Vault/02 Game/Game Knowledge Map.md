@@ -10,23 +10,23 @@ updated: 2026-12-17
 This is the navigation hub for **what the game is and how its player-facing and technical systems relate**. It is separate from production tracking, phase execution, test evidence, and operational process.
 
 > [!important] Design authority
-> [[00 Overview/Nugget Concept Master Guide]] v1.1 is the current design authority. Supporting notes provide focused detail; when they conflict, the Master Guide and approved entries in [[06 Decisions and Governance/Decisions]] govern. Historical notes are not proof of implementation.
+> [[02 Game/00 Overview/Nugget Concept Master Guide]] v1.1 is the current design authority. Supporting notes provide focused detail; when they conflict, the Master Guide and approved entries in [[02 Game/06 Decisions and Governance/Decisions]] govern. Historical notes are not proof of implementation.
 
 ## Game identity and vision
-- [[00 Overview/Nugget Concept Master Guide]] — complete current design authority.
-- [[00 Overview/Game Bible]] — historical concept reference; consult its supersession warning.
-- [[00 Overview/Game Identity and Inspirations]] — owner-confirmed inspiration mapping: map from Steal an Egg, bases from Grow a Garden, Greedmark bat-hitting from Steal a Brainrot.
+- [[02 Game/00 Overview/Nugget Concept Master Guide]] — complete current design authority.
+- [[02 Game/00 Overview/Game Bible]] — historical concept reference; consult its supersession warning.
+- [[02 Game/00 Overview/Game Identity and Inspirations]] — owner-confirmed inspiration mapping: map from Steal an Egg, bases from Grow a Garden, Greedmark bat-hitting from Steal a Brainrot.
 
 ## Game domains
 | Domain | What belongs here | Entry |
 |---|---|---|
-| World and content | Map, biomes, tree roster, asset/content definitions | [[01 World and Content/Content Registry]] |
-| Gameplay systems | Core loop, chopping, stump, carrying, Greedmark, planting and other system contracts | [[02 Gameplay Systems/Systems]] |
-| Economy and progression | Income, currencies, prices, upgrades, progression balance | [[03 Economy and Progression/Economy]] |
-| Collection and player UI | Tree Index, Pet Index presentation, HUD, interaction and UX | [[04 Collection and Player UI/Tree Index, Pet Index and HUD Specification]] · [[04 Collection and Player UI/UX and Feel]] |
-| Technical architecture | Server authority, profile data, remotes, validation and persistence contracts | [[05 Technical Architecture/Data and Remotes]] |
-| Decisions and governance | Approved decisions, superseded conflicts and design risks | [[06 Decisions and Governance/Decisions]] · [[06 Decisions and Governance/Conflicts and Superseded]] · [[06 Decisions and Governance/Risk Register]] |
-| Live operations and commercial | Events, operations, monetization constraints and commercial design | [[07 Live Operations and Commercial/Live Ops and Commercial]] |
+| World and content | Map, biomes, tree roster, asset/content definitions | [[02 Game/01 World and Content/Content Registry]] |
+| Gameplay systems | Core loop, chopping, stump, carrying, Greedmark, planting and other system contracts | [[02 Game/02 Gameplay Systems/Systems]] |
+| Economy and progression | Income, currencies, prices, upgrades, progression balance | [[02 Game/03 Economy and Progression/Economy]] |
+| Collection and player UI | Tree Index, Pet Index presentation, HUD, interaction and UX | [[02 Game/04 Collection and Player UI/Tree Index, Pet Index and HUD Specification]] · [[02 Game/04 Collection and Player UI/UX and Feel]] |
+| Technical architecture | Server authority, profile data, remotes, validation and persistence contracts | [[02 Game/05 Technical Architecture/Data and Remotes]] |
+| Decisions and governance | Approved decisions, superseded conflicts and design risks | [[02 Game/06 Decisions and Governance/Decisions]] · [[02 Game/06 Decisions and Governance/Conflicts and Superseded]] · [[02 Game/06 Decisions and Governance/Risk Register]] |
+| Live operations and commercial | Events, operations, monetization constraints and commercial design | [[02 Game/07 Live Operations and Commercial/Live Ops and Commercial]] |
 
 ## How the game systems connect
 
@@ -40,11 +40,11 @@ This is the navigation hub for **what the game is and how its player-facing and 
 
 ## Keep separate from Game Knowledge
 
-- [[../03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] — foundation acceptance and evidence.
-- [[../03 Development/Phase Tracker|Phase Tracker]] — implementation phase status.
-- [[../03 Development/Dev Log|Dev Log]] — chronological engineering record.
-- [[../04 Process/Operating Rules|Operating Rules]] and [[../04 Process/Engineering Standards|Engineering Standards]] — how development work is conducted.
+- [[02 Game/03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] — foundation acceptance and evidence.
+- [[02 Game/03 Development/Phase Tracker|Phase Tracker]] — implementation phase status.
+- [[02 Game/03 Development/Dev Log|Dev Log]] — chronological engineering record.
+- [[02 Game/04 Process/Operating Rules|Operating Rules]] and [[02 Game/04 Process/Engineering Standards|Engineering Standards]] — how development work is conducted.
 
 ## Navigation rule
 
-A design specification belongs in this section even when it is not implemented. Implementation plans, source snapshots, test results, approvals for live testing and rollback records belong in [[../03 Development/Phase Tracker]] or the relevant development phase. Do not duplicate full specifications across both areas; link to the authoritative note.
+A design specification belongs in this section even when it is not implemented. Implementation plans, source snapshots, test results, approvals for live testing and rollback records belong in [[02 Game/03 Development/Phase Tracker]] or the relevant development phase. Do not duplicate full specifications across both areas; link to the authoritative note.

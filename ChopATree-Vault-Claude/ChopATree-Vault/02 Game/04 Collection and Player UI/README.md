@@ -12,4 +12,4 @@ Contains collection/discovery presentation and player-facing interaction design.
 
 The Index presentation is approved design. Pet acquisition, hatching, pet abilities and equipment capacity remain OPEN/DEFERRED as recorded in the design authority.
 
-Start at [[../Game Knowledge Map]].
+Start at [[02 Game/Game Knowledge Map]].

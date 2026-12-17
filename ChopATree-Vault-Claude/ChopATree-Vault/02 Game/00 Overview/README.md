@@ -11,4 +11,4 @@ Defines the game's identity, complete design authority and inspiration context.
 - [[Game Bible]] — historical v0.3 concept reference.
 - [[Game Identity and Inspirations]] — owner-confirmed map, bases and Greedmark inspiration mapping.
 
-Start at [[../Game Knowledge Map]].
+Start at [[02 Game/Game Knowledge Map]].

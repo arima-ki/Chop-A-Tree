@@ -9,6 +9,6 @@ Contains live-operations concepts, events, monetization and commercial constrain
 
 - [[Live Ops and Commercial]] — event and commercial design reference.
 
-Related: [[../03 Economy and Progression/Economy]], [[../06 Decisions and Governance/Decisions]] and [[../00 Overview/Nugget Concept Master Guide]].
+Related: [[02 Game/03 Economy and Progression/Economy]], [[02 Game/06 Decisions and Governance/Decisions]] and [[02 Game/00 Overview/Nugget Concept Master Guide]].
 
-Start at [[../Game Knowledge Map]].
+Start at [[02 Game/Game Knowledge Map]].

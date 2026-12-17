@@ -9,7 +9,7 @@ Contains the world-facing content catalogue: biomes, tree roster, rarity present
 
 - [[Content Registry]] — content and asset registry.
 
-Design authority: [[../00 Overview/Nugget Concept Master Guide]].
-Related domains: [[../02 Gameplay Systems/Systems]] and [[../04 Collection and Player UI/Tree Index, Pet Index and HUD Specification]].
+Design authority: [[02 Game/00 Overview/Nugget Concept Master Guide]].
+Related domains: [[02 Game/02 Gameplay Systems/Systems]] and [[02 Game/04 Collection and Player UI/Tree Index, Pet Index and HUD Specification]].
 
-Start at [[../Game Knowledge Map]].
+Start at [[02 Game/Game Knowledge Map]].

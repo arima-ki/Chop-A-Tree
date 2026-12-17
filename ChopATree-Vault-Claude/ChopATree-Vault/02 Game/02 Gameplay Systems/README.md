@@ -9,6 +9,6 @@ Contains player-facing gameplay rules and system contracts.
 
 - [[Systems]] — system catalogue and interactions.
 
-Read alongside [[../00 Overview/Nugget Concept Master Guide]]. For economy see [[../03 Economy and Progression/Economy]]; for persistence and remote validation see [[../05 Technical Architecture/Data and Remotes]].
+Read alongside [[02 Game/00 Overview/Nugget Concept Master Guide]]. For economy see [[02 Game/03 Economy and Progression/Economy]]; for persistence and remote validation see [[02 Game/05 Technical Architecture/Data and Remotes]].
 
-Start at [[../Game Knowledge Map]].
+Start at [[02 Game/Game Knowledge Map]].
