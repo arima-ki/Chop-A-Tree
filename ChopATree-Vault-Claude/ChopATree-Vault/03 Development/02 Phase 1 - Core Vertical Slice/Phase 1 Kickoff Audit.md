@@ -107,7 +107,11 @@ Feature definition of done also requires PC and phone compatibility, 2+ clients 
 
 ### P1-A4 — Net rate-limit behavior
 
-Game Bible v1.1 §7.3 specifies: rate-limited calls are dropped/logged; strikes are added only above 3× the allowed rate within the strike window, avoiding kicks for ordinary mobile lag bursts. Current main-place `Net.process` sends every `bucket.tokens < 1` condition to `reject`; `reject` always calls `addStrike`. This is a source/design mismatch. Existing NetTests require review because they may encode the legacy immediate-strike behavior. Do not add Phase 1 remotes until Net, Config and tests agree with the current approved policy.
+The original implementation sent every token-bucket overage to `reject`, adding a strike for ordinary mobile lag bursts. A complete correction is now implemented in the isolated Phase 0 test-place v52 local candidate and Studio-verified on 2026-12-17. It validates payloads before rate limiting, drops/logs ordinary overages without strikes, and adds rate-limit strikes only after valid attempts exceed 3× the configured per-remote allowance inside the strike window. Invalid payloads still add strikes.
+
+Evidence: `NetRateStrikePolicyTests` 17/17 PASS; Receipt Ledger MOCK 15/15 PASS; Analytics MOCK 13/13 PASS; 15/15 selected scripts compile; actual client/server RemoteEvent burst accepted 2/10 SwingAxe calls, logged 8 drops and added 0 strikes. See [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Review Candidates/2026-12-17 P1-A4 Net Rate Strike Policy Implementation/README]] and its Studio verification report.
+
+**Scope limit:** this is an isolated local candidate, not a change to the main published experience (PlaceVersion 44) and not a published test-place update. Adopt and reverify the candidate source in the Phase 1 local development place before registering Phase 1 remotes.
 
 ### P1-A5 — profile schema migration
 
