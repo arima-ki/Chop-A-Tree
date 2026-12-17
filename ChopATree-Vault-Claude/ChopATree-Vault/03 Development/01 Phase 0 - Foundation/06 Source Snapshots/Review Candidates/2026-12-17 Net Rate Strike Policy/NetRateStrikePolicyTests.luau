@@ -36,6 +36,17 @@ local function run()
 	check("10-call burst is limited to 3 accepted and 7 dropped", burstAccepted == 3 and burstDropped == 7)
 	check("ordinary burst adds zero strikes", Net._test.state(player).strikes == 0)
 
+	-- Payload validation must happen before rate limiting. An invalid request is
+	-- rejected and struck even after the valid-call token bucket has been emptied.
+	Net._test.cleanup(player)
+	now = 150
+	for _ = 1, 3 do Net.simulate(remoteName, player, "valid") end
+	local invalidWhileLimited = Net.simulate(remoteName, player, 123)
+	check("malformed payload is rejected after tokens are exhausted", invalidWhileLimited == false)
+	check("malformed payload still adds a strike before rate limiting", Net._test.state(player).strikes == 1)
+	local validWhileLimited = Net.simulate(remoteName, player, "valid")
+	check("valid over-limit request is dropped without an extra strike", validWhileLimited == false and Net._test.state(player).strikes == 1)
+
 	-- With 3/5 s and a 60 s window, 36 calls are allowed and 108 is the 3x threshold.
 	Net._test.cleanup(player)
 	now = 200
