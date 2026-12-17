@@ -170,6 +170,10 @@ created: 2026-12-12
 
 ### Verification
 
+- Focused plot suite: **7 PASS / 0 FAIL / 0 SKIP (MOCK)**.
+- Existing Phase 0 regression suite rerun after the Main startup change: **170 PASS / 0 FAIL / 11 SKIP** in Rustudio Studio. All 11 skipped checks are LIVE-ONLY; `Phase0Tests.Disabled` was restored to `true`. ProfileStore reported Roblox API services unavailable, so no live DataStore was used.
+- Config, PlotService, PlotServiceTests and Main all compiled successfully in Rustudio.
+
 | Check | Result | Evidence / limit |
 |---|---|---|
 | Six ordered, unique plot IDs and six biome names | PASS | 7/7 focused MOCK checks |
