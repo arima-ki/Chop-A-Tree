@@ -12,6 +12,7 @@ updated: 2026-12-18
 
 > [!important] 2026-12-18 — Owner-approved six-plot world foundation (ChatGPT / Rustudio)
 > **Current batch:** repaired-map lobby, all six biome groups, and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. Use only `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` for current map findings/integration; preserve the original GLB as an archive.
+> **Asset ownership (D38):** the owner and appointed modelers create, import and place all visual assets, including map/building models, shops, hauling stations, seed machines, animations and VFX. ChatGPT does not create or implement visual assets. ChatGPT builds code, defines technical interfaces and tests the supplied models after they are placed. Align code work to the owner's asset delivery schedule.
 >
 > **Local implementation completed (PARTIAL):**
 > - `ReplicatedStorage.Shared.Config.World` now defines six exact plot IDs (`Plot_01`–`Plot_06`), six approved biome names and a target server size of six.
