@@ -10,6 +10,9 @@ updated: 2026-12-17
 
 # Phase Tracker
 
+> [!important] 2026-12-17 — Daily engineering retrospective
+> The owner requested a full retrospective from 06:00 PHT. The final Rustudio inspection occurred at approximately 22:24 PHT. The report consolidates today's PRs, Phase 0/Phase 1 evidence, map findings, unresolved blockers, AI-agent lessons, and the post-restart Rustudio checkpoint. Important correction: FINAL3 was imported as a Local Plugin, not verified open as a place. A separate v52 test-place backup was created; Open Place was then safely refused because unsaved changes were present. No discard, production edit, or publication occurred. See [[Daily Engineering Retrospective 2026-12-17]].
+
 > [!important] 2026-12-17 — GLB-first map integration correction
 > The owner confirms the existing visual map source is `ChopATreeTest_Map.glb`; Claude #3 also referenced a repaired variant, `ChopATreeTest_Map_REPAIRED_launch_6biomes.glb`. The 44-part native builder is only a reported in-memory placeholder layout, not the actual visual map and not a substitute for the GLB. Claude #3 reports 9 anchors, a manifest of 860 meshes + 153 textures with no permanent asset IDs, and a test-place-only `rbxtemp://` scan; the main-place scan remains UNKNOWN. Its `.rbxmx` was not loaded in Studio, and no map playtest occurred. Package files and GLB binaries have not been independently inspected in this session. Phase 1 map direction is GLB-first: preserve the original, compare original/repaired files, derive anchors from actual geometry, and demonstrate an Android/Rustudio-compatible import before integration. See [[02 Phase 1 - Core Vertical Slice/Phase 1 Map GLB Integration Handoff 2026-12-17]].
 
