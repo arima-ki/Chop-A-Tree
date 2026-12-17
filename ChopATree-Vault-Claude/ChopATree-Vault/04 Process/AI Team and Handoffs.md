@@ -108,3 +108,16 @@ Do not accept or reject another agent's recommendation based on identity. Compar
 | AI coding agent | Implementation, investigation, review, documentation |
 
 If a tool is unavailable, continue independent work where possible, record the handoff, and mark blocked work accurately. Never claim an unavailable tool succeeded.
+
+
+## 2026-12-17 — Phase 1 map integration follow-up assignments
+
+The current map handoff and exact scope are recorded in [[03 Development/02 Phase 1 - Core Vertical Slice/Phase 1 Map GLB Integration Handoff 2026-12-17]]. Use that note as the task packet; do not create competing versions of the map or edit Claude #3's package.
+
+| Agent | Follow-up | Allowed work | Forbidden / coordination |
+|---|---|---|---|
+| Claude #3 | Own the GLB-first integration package. Preserve `ChopATreeTest_Map.glb`, compare the repaired variant, derive geometry-backed anchors, and document the Android/Rustudio import path and permanent asset-ID gaps. | Package preparation and source analysis; no Roblox place write unless separately authorized. | Do not treat the 44-part native builder as the visual map; do not edit/publish main experience. |
+| Claude #1 | Independent technical review of Android/Rustudio GLB import feasibility, asset upload constraints, manifest uniqueness/deduplication and traceability. | Read-only technical review; return evidence and PASS / FAIL / PARTIAL / UNVERIFIED findings. | Do not modify Claude #3 files, Studio, or GitHub package. |
+| Claude #2 | Independent design/geometry QA of the 9 reported anchors against Master Guide v1.1, approved Decisions and available map references. | Read-only anchor review; identify unsupported assumptions and missing placements with source paths. | Do not redesign the map or modify Claude #3 files or Studio. |
+
+One active writer per task remains mandatory. ChatGPT coordinates integration/verification and repository records. Independent reviewers return findings to the owner; Claude #3 reconciles them against source evidence. No review is considered complete until its report is actually received and checked.

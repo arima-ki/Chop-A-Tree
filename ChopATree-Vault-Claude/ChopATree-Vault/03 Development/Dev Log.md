@@ -340,3 +340,41 @@ Tracked in [[Technical Debt Register]]. Keep finding status, severity and next s
 - Current Config, Data, ReceiptService and test modules were Luau-compiled successfully. The Batch B Data owner/place/universe/namespace/keepalive guard was restored from the guarded working-source snapshot and retained.
 - The Edit DataModel was saved to the isolated test place as version 50 after a local backup; it remains unpublished. No real DataStore request, real receipt, purchase, Robux spend, or Creator Hub delivery occurred.
 - Batch C/D live checks remain separately gated; do not mark Phase 0 fully accepted.
+
+
+## 2026-12-17 — Isolated ProfileStore live-DataStore save/load round-trip
+
+**Scope:** isolated ChopATree_Phase0_Test Edit DataModel only; published place version 50 / PlaceId 122381743902063 / UniverseId 10787052135. Used a dedicated synthetic ProfileStore namespace P0_ProfileRoundTrip_Test_20261217 and prefix P0_PROFILE_TEST_; no production profile store or production key was accessed.
+
+- Rustudio Output confirmed DataStores: live before both Play runs. The ProfileStore module reached DataStoreState = Access and logged that Roblox API services were available.
+- The first Play run used the real local Player through Data.init(). Data.saveConfirmed confirmed that the synthetic profile's sentinel coins = 7654321 was saved through ProfileStore OnAfterSave. The profile session was explicitly ended through Data._test.release.
+- After stopping that Play run, a separate fresh Play run loaded the same synthetic profile key and read back coins = 7654321. The runner reported PASS and explicitly released the profile session.
+- The release seam invokes the same internal release path used by PlayerRemoving, but the test did not simulate the actual PlayerRemoving event, a published live-server restart/rejoin, shutdown, throttling, or failure recovery.
+- Cleanup ran in a separate server-only Run. ProfileStore:RemoveAsync returned success for the one exact synthetic key; a subsequent GetAsync returned nil. No other keys were enumerated or deleted.
+- The temporary runner was removed. ReplicatedStorage.Shared.Config was restored byte-for-byte to the repository's Batch C/D source snapshot (UseLiveStoreInStudio = false, Batch B R3 store/prefix/guard intact) and compiles. The Studio Server.Data module matched its source snapshot exactly and was not edited.
+- No Main-place edit, production DataStore operation, purchase, or Robux spend occurred. After removing the temporary runner, the published test-place v50 was reopened with discard of the remaining temporary Edit DataModel changes. Final Rustudio verification: Edit mode, 199-instance baseline, unsaved_changes = false, and no TEMP instances. No new place save or publish occurred.
+
+**Result:** PASS for the narrow Phase 0 acceptance criterion “a profile saves and loads” using a synthetic profile through the real Data module and live Roblox DataStore API in Rustudio Studio Play. The cross-server held-profile criterion remains separately covered by [[Phase 0 Tier B Live Evidence]] (two distinct live JobIds). This test does not close Batch B R3 or all Phase 0 acceptance.
+
+See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
+
+
+## 2026-12-17 — Batch C Creator Hub analytics probe attempt and rollback
+
+- Published a one-shot server-side analytics probe to the isolated `ChopATree_Phase0_Test` as PlaceVersion 51. It was configured to emit only the allowlisted `AnalyticsSelfTest` event with value 42 for the designated test account, and to refuse Studio or any other place/universe.
+- Temporarily disabled `ServerScriptService.Server.Main` during the probe window to avoid starting the separate Batch B profile/DataStore path. The owner joined the isolated test experience and then left.
+- Creator Hub Analytics → Explore → View events was empty on the first inspection. Rustudio did not expose a hosted server log, so probe execution, Analytics.custom acceptance, and Creator Hub delivery remain **UNVERIFIED**. An empty first inspection is not a conclusive failure; controlled-concurrency budget behavior was not tested.
+- Rolled back the isolated test place: removed the temporary probe, restored `Server.Main.Disabled=false`, and published clean PlaceVersion 52. Rustudio readback confirmed Edit mode, 199 instances, no TEMP objects, and `unsaved_changes=false`.
+- The main experience was not opened, edited, saved or published. No DataStore calls, receipt processing, purchases, or Robux spend occurred.
+- Verdict: probe publication and rollback PASS; hosted execution/submission UNVERIFIED; Creator Hub delivery UNVERIFIED; Batch C NOT ACCEPTED. See [[Batch C Creator Hub Delivery Attempt 2026-12-17]].
+
+
+## 2026-12-17 — Phase 1 map package review and GLB-first correction
+
+- Owner confirms the existing map model is `ChopATreeTest_Map.glb`. Claude #3 also named `ChopATreeTest_Map_REPAIRED_launch_6biomes.glb` as the repaired source used for its package. ChatGPT did not receive either GLB binary or the ZIP and has not independently inspected their geometry or file differences.
+- Claude #3's owner-pasted README/report says its `build_native_map.luau` created 44 anchored parts in an unparented Studio folder in memory; it reports 8 zones, 8 plots, no duplicate names, and second-build refusal. This is a reported in-memory test only, not a place import, save, publish or playtest.
+- Claude #3 reports the companion `.rbxmx` is valid XML but was never loaded by Studio (UNVERIFIED); `world_anchors.json` contains 9 anchors; `source_asset_manifest.csv` lists 860 meshes and 153 textures with no permanent asset IDs; the `rbxtemp://` scan covered only the test place, while the main experience remains UNKNOWN.
+- Reported anchor gaps include assumed entrance strip, moved end wall (+960), bounds-only Mossroot spawn region, proposed lobby-as-delivery zone, and missing placed hauling-station / seed-machine copies. These remain PARTIAL / PROPOSED / MISSING pending inspection of actual source geometry and approved design.
+- Corrected direction: the existing GLB is the visual source of truth. The 44-part builder is optional placeholder/anchor/collision material only if a demonstrated need exists; it must not replace or be integrated over the actual map by default. Preserve the original GLB and compare it explicitly with the repaired variant.
+- Added [[02 Phase 1 - Core Vertical Slice/Phase 1 Map GLB Integration Handoff 2026-12-17]] with evidence boundaries, deliverables and independent follow-ups for Claude #1 (mobile import/asset pipeline feasibility) and Claude #2 (design/anchor QA). Claude #3 remains package owner. One active writer per task; other Claudes must not edit its package or Studio place.
+- No Roblox place was opened, edited, imported into, saved or published during this documentation update. Main experience remains protected. Asset upload, permanent IDs, main-place `rbxtemp://` scan, actual GLB import, scale, playtest and mobile performance remain UNVERIFIED / UNKNOWN.
