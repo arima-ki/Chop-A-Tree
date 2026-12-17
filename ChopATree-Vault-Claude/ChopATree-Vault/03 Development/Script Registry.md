@@ -35,6 +35,10 @@ Inventory transcribed from the Phase 0 closeout report. Refresh from live Explor
 - `ReplicatedStorage.Remotes` is created at runtime by Net. Zero children during a server-only Run was reported as expected because no remote is registered yet.
 - No gameplay remotes were registered in the Phase 0 state described by the closeout report.
 
+## Production responsibility boundary — D38
+
+The owner and appointed modelers own all visual asset creation and in-Studio placement: models, map/environment geometry, visual designs, animations and VFX. ChatGPT owns code, technical interfaces, read-only compatibility inspection and gameplay tests against supplied assets. ChatGPT must not create, import, move, position or modify visual assets. See [[Production Responsibilities and Asset Handoff Agreement]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]].
+
 ## Change protocol
 Before editing, record exact Studio path, class, source fingerprint, owner/agent, status, dependencies and tests. After editing, record the new fingerprint and evidence. Re-read current Studio source; this registry is not a substitute.
 
