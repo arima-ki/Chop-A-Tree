@@ -14,7 +14,7 @@ local function run()
 	Net._test.cleanup(player)
 	local remoteName = "Phase0NetRateStrikePolicyTest"
 	Net.register(remoteName, {
-		args = { Net.t.string(8) },
+		args = { Net.t.string(12) },
 		rate = { count = 3, per = 5 },
 		handler = function() end,
 	})
