@@ -4,15 +4,15 @@ tags:
   - game
   - master-guide
   - design
-version: 1.2
+version: 1.3
 created: 2026-12-15
 supersedes: nugget_concept.pdf (master document v0.3)
-source: nugget_concept.pdf v0.3, vault Decisions D1-D37, owner instructions through 2026-12-18
+source: nugget_concept.pdf v0.3, vault Decisions D1-D38, owner instructions through 2026-12-18
 ---
 
-# Chop A Tree: Master Guide v1.2
+# Chop A Tree: Master Guide v1.3
 
-This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Version 1.2 retains the 2026-12-17 Index, Pet Index and HUD decisions (D32–D33) and records the owner's 2026-12-18 six-plot, six-player and map-scope overrides (D34–D37). The owner's later explicit decisions supersede conflicting older plot-count and world-work-order text. Explicit OPEN/DEFERRED items remain marked as such; in particular, pet acquisition and gameplay are not approved by the Index presentation update.
+This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Version 1.3 retains the 2026-12-17 Index, Pet Index and HUD decisions (D32–D33), records the 2026-12-18 six-plot, six-player and map-scope overrides (D34–D37), and defines the owner/modeler versus engineering responsibilities for visual assets (D38). The owner's later explicit decisions supersede conflicting older plot-count and world-work-order text. Explicit OPEN/DEFERRED items remain marked as such; in particular, pet acquisition and gameplay are not approved by the Index presentation update.
 
 The PDF stays in the vault as a historical snapshot. When this guide and the PDF disagree, this guide wins. Supporting vault tabs are maintained as secondary references and must be reconciled with this guide. The 2026-12-17 Index and HUD update is also detailed in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -31,13 +31,15 @@ The PDF stays in the vault as a historical snapshot. When this guide and the PDF
 
 **Three things stay separate:** design intent (this guide), implementation state (the Roblox place and the code), verification state (test results).
 
+**Production responsibility boundary (D38).** The owner and appointed modelers own creation and in-Studio implementation/placement of all visual assets: 3D models, environment/map geometry, building and shop models, hauling stations, seed machines, visual designs, animations and VFX. ChatGPT does not create, redesign, animate, author VFX, import, move or position those assets. ChatGPT owns gameplay and server/client programming, data/remotes, security, technical requirements, and tests. It may inspect owner-provided assets for technical compatibility and connect code to their agreed names, attributes and structure after the owner/modelers have placed them. All code work must align with the owner's asset schedule and supplied designs.
+
 **Tuning rule.** Every number in this guide is a launch value and is APPROVED. Numbers are changed only in `Config`, only after measured playtest data, and only with a recorded decision (Decision Record template). A change to a rule, not just a number, needs the owner. Simulation output in this guide is model output, never playtest data.
 
 **Where facts live.** Rules in section 4, numbers in section 5, purchases in section 6, saves and remotes in section 7, assets in section 8, feel in section 9, growth in section 10, phases in section 11, decisions in section 12, risks in section 13.
 
 ## 1. The game
 
-**Placeholder title:** Chop A Tree. Roblox, PC and mobile, 8 players per server.
+**Placeholder title:** Chop A Tree. Roblox, PC and mobile, 6 players per server (D35).
 
 **The hook.** Race the server to rare trees, fight other players for the stump with bats, carry it home to grow it, and show off the rarest trees on the map. Colossal trees are a bonus spectacle, not the headline (decision D25).
 
