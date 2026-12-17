@@ -115,15 +115,15 @@ return function(ctx: { player: Player })
 	check("MOCK", "ProfileStore migration fixture session starts", reconcileProfile ~= nil)
 	if reconcileProfile then
 		reconcileProfile.Data.version = 1
-		reconcileProfile.Data.treeIndex = nil
-		reconcileProfile.Data.petIndex = nil
+		reconcileProfile.Data.treeIndex = { Mossroot = { discovered = true, firstUnlockedAt = 123 } }
+		reconcileProfile.Data.petIndex = { LegacyPet = { discovered = true } }
 		reconcileProfile.Data.encyclopedia = Fakes.deepCopy(legacyFixture)
 		local migratedBeforeReconcile = pcall(Data.migrate, reconcileProfile.Data)
 		reconcileProfile:Reconcile()
-		check("MOCK", "migration-before-Reconcile keeps v1 discovery data and v2 Index fields",
+		check("MOCK", "migration-before-Reconcile preserves legacy data and existing Index records",
 			migratedBeforeReconcile and reconcileProfile.Data.version == 2
-				and type(reconcileProfile.Data.treeIndex) == "table"
-				and type(reconcileProfile.Data.petIndex) == "table"
+				and reconcileProfile.Data.treeIndex.Mossroot.firstUnlockedAt == 123
+				and reconcileProfile.Data.petIndex.LegacyPet.discovered == true
 				and reconcileProfile.Data.encyclopedia.LegacySentinel.nested.count == 17)
 		reconcileProfile:EndSession()
 	end
