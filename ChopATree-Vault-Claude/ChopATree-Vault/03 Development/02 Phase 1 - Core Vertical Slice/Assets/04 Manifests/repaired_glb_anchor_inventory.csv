@@ -1,0 +1,42 @@
+kind,node_name,parent_or_group,coordinate_space,x,y,z,bounds_min_x,bounds_min_y,bounds_min_z,bounds_max_x,bounds_max_y,bounds_max_z,mesh_or_note
+spawn_point,SpawnPoint,Lobby_SpawnEntrance,scene_world_GLTF_units,178,1,282,,,,,,,non-mesh marker
+track_gate_marker,Marker_TrackGate,Lobby_SpawnEntrance,scene_world_GLTF_units,178,0.5,22,,,,,,,non-mesh marker
+entrance_strip_geometry,EntranceStrip_BatFree,Lobby_SpawnEntrance,scene_world_GLTF_units,,,,48,-48,0,308,0,24,EntranceStrip_BatFree mesh bounds
+lobby_ground_geometry,Lobby_Ground,Lobby_GroundAndWalls,scene_world_GLTF_units,,,,-112,-48,24,468,0,640,Lobby_Ground mesh bounds
+track_end_group,Track_EndSet_MovedToEndOfBiome06,Map_Track_Biomes01to06,scene_world_GLTF_units,0,0,960,,,,,,,Group translation applied to three end assets
+end_wall_geometry,Track_EndWall,Track_EndSet_MovedToEndOfBiome06,scene_world_GLTF_units,,,,-72,-48,-1448,428,96,-1440,SeraphHaven_EndWall mesh bounds after parent transform
+source_template,SRC_SeedMachine,STAGING_Sources_And_Species_NotPlayfield,scene_world_GLTF_units,-400,0,300,,,,,,,One 13-child source model; not placed at a plot
+source_template,SRC_HaulingStation,STAGING_Sources_And_Species_NotPlayfield,scene_world_GLTF_units,-400,0,300,,,,,,,One 11-child source model; not placed at a plot
+plot_group,Plot_01,Lobby_Plots,scene_world_GLTF_units,-34,0,130,,,,,,,8 child plot components
+plot_marker,Marker_Plot_01,Lobby_Plots,scene_world_GLTF_units,36,1.5,130,,,,,,,non-mesh marker
+plot_group,Plot_02,Lobby_Plots,scene_world_GLTF_units,-34,0,332,,,,,,,8 child plot components
+plot_marker,Marker_Plot_02,Lobby_Plots,scene_world_GLTF_units,36,1.5,332,,,,,,,non-mesh marker
+plot_group,Plot_03,Lobby_Plots,scene_world_GLTF_units,108,0,560,,,,,,,8 child plot components
+plot_marker,Marker_Plot_03,Lobby_Plots,scene_world_GLTF_units,108,1.5,490,,,,,,,non-mesh marker
+plot_group,Plot_04,Lobby_Plots,scene_world_GLTF_units,248,0,560,,,,,,,8 child plot components
+plot_marker,Marker_Plot_04,Lobby_Plots,scene_world_GLTF_units,248,1.5,490,,,,,,,non-mesh marker
+plot_group,Plot_05,Lobby_Plots,scene_world_GLTF_units,390,0,332,,,,,,,8 child plot components
+plot_marker,Marker_Plot_05,Lobby_Plots,scene_world_GLTF_units,320,1.5,332,,,,,,,non-mesh marker
+plot_group,Plot_06,Lobby_Plots,scene_world_GLTF_units,390,0,130,,,,,,,8 child plot components
+plot_marker,Marker_Plot_06,Lobby_Plots,scene_world_GLTF_units,320,1.5,130,,,,,,,non-mesh marker
+tree_spawn,T1_TreeSpawn_F1_01,Biome_01_MossrootGlade,scene_world_GLTF_units,78,0,-20,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F1_02,Biome_01_MossrootGlade,scene_world_GLTF_units,111,0,-52,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F1_03,Biome_01_MossrootGlade,scene_world_GLTF_units,145,0,-20,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F1_04,Biome_01_MossrootGlade,scene_world_GLTF_units,178,0,-52,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F1_05,Biome_01_MossrootGlade,scene_world_GLTF_units,211,0,-20,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F1_06,Biome_01_MossrootGlade,scene_world_GLTF_units,245,0,-52,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F1_07,Biome_01_MossrootGlade,scene_world_GLTF_units,278,0,-20,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F2_01,Biome_01_MossrootGlade,scene_world_GLTF_units,78,0,-100,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F2_02,Biome_01_MossrootGlade,scene_world_GLTF_units,111,0,-132,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F2_03,Biome_01_MossrootGlade,scene_world_GLTF_units,145,0,-100,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F2_04,Biome_01_MossrootGlade,scene_world_GLTF_units,178,0,-132,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F2_05,Biome_01_MossrootGlade,scene_world_GLTF_units,211,0,-100,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F2_06,Biome_01_MossrootGlade,scene_world_GLTF_units,245,0,-132,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F2_07,Biome_01_MossrootGlade,scene_world_GLTF_units,278,0,-100,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F3_01,Biome_01_MossrootGlade,scene_world_GLTF_units,78,0,-180,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F3_02,Biome_01_MossrootGlade,scene_world_GLTF_units,111,0,-212,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F3_03,Biome_01_MossrootGlade,scene_world_GLTF_units,145,0,-180,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F3_04,Biome_01_MossrootGlade,scene_world_GLTF_units,178,0,-212,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F3_05,Biome_01_MossrootGlade,scene_world_GLTF_units,211,0,-180,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F3_06,Biome_01_MossrootGlade,scene_world_GLTF_units,245,0,-212,,,,,,,Non-mesh source marker
+tree_spawn,T1_TreeSpawn_F3_07,Biome_01_MossrootGlade,scene_world_GLTF_units,278,0,-180,,,,,,,Non-mesh source marker
