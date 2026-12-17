@@ -671,6 +671,10 @@ Also approved: bats hit only stump carriers of any tier; shovel destroys, no sto
 
 ### 12.4 Approval basis of the v1.0 decisions
 
+> [!info] How to interpret this provenance table
+> The owner's general full-authority grant of 2026-12-15 authorized the guide author to resolve the remaining v0.3 design questions. In this table, "not separately confirmed" means the owner did not independently restate or specifically confirm the exact detail; it does **not** mean the resulting decision was outside the delegated authority or remained OPEN. Use [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] for current rules. This annotation clarifies the record; it does not revise the historical decisions.
+
+
 The owner's grant on 2026-12-15 named two topics (the Robux price of a 2x luck purchase and de-emphasising Colossal tree content) and added "etc.". The table separates what the owner named from what the guide's author set under the general grant. [[Decisions]] carries the same table.
 
 | Decision | Basis | Owner confirmation |
