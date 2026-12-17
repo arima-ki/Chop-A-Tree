@@ -84,8 +84,8 @@ See [[Phase0 BatchB Data Session Audit and Test Plan]], [[Phase0 BatchB FakeStor
 | A — boot/network | PASS WITH EVIDENCE LIMITATIONS. T3b procedure PARTIAL; network type and numeric RTT UNVERIFIED. | Preserve evidence; do not upgrade the verdict without new evidence. |
 | Tier B — synthetic session handoff | LIVE PASS for the synthetic ProfileStore cross-server handoff only. | Keep separate from Batch B player-profile persistence. |
 | B — player data/session | R2 B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; cleanup unknown. R3 H0–H15 16/16 MOCK/STUDIO PASS; no R3 live execution. | R2 is consumed. R3 requires a renewed exact owner-approved scope before any publication or live DataStore operation. B6/B7 remain excluded; no observer/keepalive UserId is configured. |
-| C — analytics | Creator Hub event delivery and analytics budget are not verified. | Separately gated; no current live approval recorded. |
-| D — receipts | Real receipt delivery and Roblox retry/idempotency are not verified. | Separate test plan and explicit approval before any purchase or Robux spend. |
+| C — analytics | MOCK suite 13/13 PASS; one Studio Play API call with the actual local Player was accepted. Creator Hub delivery and live concurrent-user budget remain UNVERIFIED. | Separately gated; no live delivery approval recorded. |
+| D — receipts | New per-PurchaseId ledger candidate compiles; Studio MOCK suite 15/15 PASS. Real DataStore behavior, Roblox receipt delivery/retry, and live cross-server integration remain UNVERIFIED. | Separate explicit approval before any purchase, Robux spend, or live receipt test. |
 
 The R2 approval is historical and single-use. It does not authorize a new R3 run. See [[Decisions]], [[Phase0 BatchB Approval Scope]], [[Dev Log]] and [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]].
 
@@ -145,3 +145,26 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 - Updated Studio compile: Main PASS (1 function, 125 optimized instructions / 133 O0); Probe PASS (25 functions, 1,257 optimized / 1,434 O0).
 - Studio Run guard PASS at Output seq102: Main refused startup in Studio. Save succeeded at Output seq112; current place version 47, 195 instances, `unsaved_changes=false`. Correctly named local backup: `ChopATree_Phase0_Test_v47_R2_VersionGuard_PrePublish_Backup.rbxl` (119,558 bytes).
 - Version 45 remains the last observed Publish event. Version 47 is saved, not published. Rustudio MCP's Save action does not publish; its `publish` action produced no Publish event. No live DataStore operation occurred.
+
+
+## 2026-12-17 — Receipt ledger implementation and mock verification
+
+**Scope:** isolated ChopATree_Phase0_Test Edit DataModel only. No publish, live DataStore request, Developer Product delivery, purchase, or Robux spend.
+
+- Replaced the bounded 200-entry-only receipt deduplication approach with a dedicated per-PurchaseId ledger using UpdateAsync.
+- Ledger states are pending and granted; claims use a unique token and a 120-second lease. Active claims are not taken over; expired claims can be reclaimed.
+- The player profile stores a temporary pendingPurchases[PurchaseId] marker in the same confirmed profile save as the benefit. If the profile save succeeds but ledger completion fails, a later delivery reads the marker and completes the ledger without applying the benefit again.
+- Existing purchases entries are still recognized as legacy evidence and can be backfilled into the ledger without granting again.
+- Studio-only ReceiptLedgerTests passed **15/15 MOCK checks**: duplicate delivery, 205 receipts beyond the previous history cap, profile-save failure/retry, interrupted ledger completion recovery, two independent service instances contending for one receipt, lease expiry, metadata collision, legacy receipt migration, grant exception/retry, missing player/profile, ledger outage, malformed/overlong/unknown receipts, and pending-marker cleanup.
+- Config, Data and ReceiptService compile checks PASS. ReceiptService is present in the isolated Edit DataModel but is **not started by Main**.
+- **Not verified:** Roblox DataStore ledger behavior, real cross-server profile integration, actual ProcessReceipt delivery/retry, server shutdown/crash recovery, production grants, and real purchases. The fake UpdateAsync store is not proof of DataStore guarantees.
+- **Design risks:** every successful receipt consumes ledger UpdateAsync requests plus ProfileStore saves; request-budget and latency behavior remain unmeasured. Grant callbacks must be synchronous, validate before mutation, and must not throw after mutating profile state.
+- No real product IDs or grant functions were added. Live product rollout remains blocked pending integration and separately approved live testing.
+
+
+## 2026-12-17 — Analytics mock and Studio verification
+
+- Added a reusable Studio-only AnalyticsMockTests module. It passed **13/13 MOCK checks** covering custom-event allowlisting, recent-event recording, economy argument order, progression enum mapping, service failure handling, event-budget cap/drop accounting, the 50-entry recent-event ring, and window reset.
+- A separate Studio Play call to Analytics.custom using the actual local Player returned accepted and recorded AnalyticsSelfTest in the wrapper's recent-event buffer (**STUDIO API-call acceptance**).
+- **Not verified:** Creator Hub dashboard delivery or budget behavior with real concurrent users. Studio acceptance does not prove live delivery.
+- No published server or real analytics delivery test was performed.

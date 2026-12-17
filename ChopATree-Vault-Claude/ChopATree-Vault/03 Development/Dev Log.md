@@ -297,3 +297,13 @@ Tracked in [[Technical Debt Register]]. Keep finding status, severity and next s
 - `DataTests` is unchanged and matches the pre-repair backup fingerprint. The other four are the repaired versions. The original pre-repair archive remains separate and untouched.
 - Team Create was connected at final verification with no sync failures or unsynced edits. No merge to `main` was performed.
 - Combined review branch: `vault-optimization-with-phase0-source/2026-12-13`. The source-only archive branch remains available separately.
+
+
+## 2026-12-17 — Batch C/D mock implementation in isolated test place
+
+- Added a dedicated per-PurchaseId receipt ledger candidate in the isolated test place's Rustudio Edit DataModel. The receipt handler remains outside Main and is not running at startup.
+- The new receipt ledger test module passed 15/15 MOCK checks; the test module is preserved under Server.Tests in the Edit DataModel.
+- Analytics mock test module passed 13/13; one additional Studio Play call using the actual local Player was accepted by the wrapper.
+- Current Config, Data, ReceiptService and test modules were Luau-compiled successfully. The Batch B Data owner/place/universe/namespace/keepalive guard was restored from the guarded working-source snapshot and retained.
+- The Edit DataModel remains unsaved and unpublished. No real DataStore request, real receipt, purchase, Robux spend, or Creator Hub delivery occurred.
+- Batch C/D live checks remain separately gated; do not mark Phase 0 fully accepted.
