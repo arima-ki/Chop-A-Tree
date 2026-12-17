@@ -123,6 +123,15 @@ local function process(entry: Entry, player: Player, ...: any): (boolean, string
 	local argc = select("#", ...)
 	local args = { ... }
 	local validators = entry.spec.args
+	if argc > #validators then
+		return reject(entry, player, "too many arguments")
+	end
+	for i = 1, #validators do
+		if not validators[i](args[i]) then
+			return reject(entry, player, ("argument %d invalid"):format(i))
+		end
+	end
+
 	local now = clock()
 	local exceedsAbuseThreshold = recordRateAttempt(entry, player, now)
 	local bucket = entry.buckets[player]
@@ -140,14 +149,6 @@ local function process(entry: Entry, player: Player, ...: any): (boolean, string
 		return false, "rate limited"
 	end
 	bucket.tokens -= 1
-	if argc > #validators then
-		return reject(entry, player, "too many arguments")
-	end
-	for i = 1, #validators do
-		if not validators[i](args[i]) then
-			return reject(entry, player, ("argument %d invalid"):format(i))
-		end
-	end
 	task.spawn(function()
 		local ok, err = pcall(entry.spec.handler, player, table.unpack(args, 1, #validators))
 		if not ok then
