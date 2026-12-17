@@ -244,15 +244,23 @@ Net._test = {
 	resetStrikes = function(player: Player)
 		strikes[player] = nil
 	end,
-	state = function(player: Player): { strikes: number, buckets: number }
+	state = function(player: Player): { strikes: number, buckets: number, rateWindows: number }
 		local buckets = 0
+		local rateWindows = 0
 		for _, entry in pairs(entries) do
 			if entry.buckets[player] ~= nil then
 				buckets += 1
 			end
+			if entry.rateWindows[player] ~= nil then
+				rateWindows += 1
+			end
 		end
 		local s = strikes[player]
-		return { strikes = s and s.n or 0, buckets = buckets }
+		return {
+			strikes = s and s.n or 0,
+			buckets = buckets,
+			rateWindows = rateWindows,
+		}
 	end,
 }
 
