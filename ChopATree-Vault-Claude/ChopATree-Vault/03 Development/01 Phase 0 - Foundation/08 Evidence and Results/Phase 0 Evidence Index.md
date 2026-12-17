@@ -13,6 +13,7 @@ This is the consolidated navigation page for evidence. The dated evidence report
 | Historical Phase 0 Studio regression | 161 passed, 0 failed, 11 LIVE-ONLY skipped | [[Phase Tracker]] and [[02 Game/00 Overview/Nugget Concept Master Guide#11.2 Phase 0 finishing process|Master Guide v1.1 — Phase 0 finishing process]] |
 | Batch A boot/network | PASS WITH EVIDENCE LIMITATIONS | [[Phase 0 Batch A Live Evidence]] |
 | Tier B synthetic cross-server handoff | LIVE PASS — synthetic test only | [[Phase 0 Tier B Live Evidence]] |
+| ProfileStore save/load round-trip (2026-12-17) | PASS — LIVE DataStore via Studio Play; isolated synthetic namespace and exact-key cleanup | [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]] |
 | Batch B R2 live player-data run | B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; cleanup unknown | [[Phase0 BatchB Approval Scope]] and [[Dev Log]] |
 | Batch B historical Studio Mock | H0–H14 15/15 PASS | [[Phase0 BatchB FakeStore Live Evidence]] |
 | Batch B R3 candidate fake-store | H0–H15 16/16 PASS, MOCK/STUDIO | [[R3 Candidate Verification]] |

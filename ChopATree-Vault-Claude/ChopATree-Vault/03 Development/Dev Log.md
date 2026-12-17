@@ -340,3 +340,20 @@ Tracked in [[Technical Debt Register]]. Keep finding status, severity and next s
 - Current Config, Data, ReceiptService and test modules were Luau-compiled successfully. The Batch B Data owner/place/universe/namespace/keepalive guard was restored from the guarded working-source snapshot and retained.
 - The Edit DataModel was saved to the isolated test place as version 50 after a local backup; it remains unpublished. No real DataStore request, real receipt, purchase, Robux spend, or Creator Hub delivery occurred.
 - Batch C/D live checks remain separately gated; do not mark Phase 0 fully accepted.
+
+
+## 2026-12-17 — Isolated ProfileStore live-DataStore save/load round-trip
+
+**Scope:** isolated ChopATree_Phase0_Test Edit DataModel only; published place version 50 / PlaceId 122381743902063 / UniverseId 10787052135. Used a dedicated synthetic ProfileStore namespace P0_ProfileRoundTrip_Test_20261217 and prefix P0_PROFILE_TEST_; no production profile store or production key was accessed.
+
+- Rustudio Output confirmed DataStores: live before both Play runs. The ProfileStore module reached DataStoreState = Access and logged that Roblox API services were available.
+- The first Play run used the real local Player through Data.init(). Data.saveConfirmed confirmed that the synthetic profile's sentinel coins = 7654321 was saved through ProfileStore OnAfterSave. The profile session was explicitly ended through Data._test.release.
+- After stopping that Play run, a separate fresh Play run loaded the same synthetic profile key and read back coins = 7654321. The runner reported PASS and explicitly released the profile session.
+- The release seam invokes the same internal release path used by PlayerRemoving, but the test did not simulate the actual PlayerRemoving event, a published live-server restart/rejoin, shutdown, throttling, or failure recovery.
+- Cleanup ran in a separate server-only Run. ProfileStore:RemoveAsync returned success for the one exact synthetic key; a subsequent GetAsync returned nil. No other keys were enumerated or deleted.
+- The temporary runner was removed. ReplicatedStorage.Shared.Config was restored byte-for-byte to the repository's Batch C/D source snapshot (UseLiveStoreInStudio = false, Batch B R3 store/prefix/guard intact) and compiles. The Studio Server.Data module matched its source snapshot exactly and was not edited.
+- No Main-place edit, production DataStore operation, purchase, or Robux spend occurred. After removing the temporary runner, the published test-place v50 was reopened with discard of the remaining temporary Edit DataModel changes. Final Rustudio verification: Edit mode, 199-instance baseline, unsaved_changes = false, and no TEMP instances. No new place save or publish occurred.
+
+**Result:** PASS for the narrow Phase 0 acceptance criterion “a profile saves and loads” using a synthetic profile through the real Data module and live Roblox DataStore API in Rustudio Studio Play. The cross-server held-profile criterion remains separately covered by [[Phase 0 Tier B Live Evidence]] (two distinct live JobIds). This test does not close Batch B R3 or all Phase 0 acceptance.
+
+See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
