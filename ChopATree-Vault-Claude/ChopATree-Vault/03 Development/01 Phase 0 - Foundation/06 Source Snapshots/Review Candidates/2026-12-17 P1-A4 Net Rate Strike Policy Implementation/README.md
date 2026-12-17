@@ -3,7 +3,7 @@
 Date: 2026-12-17  
 Base: `main` at `b74c66b742db6b20067d41bd8da9c2fd41f588cc`  
 Target used for Studio verification: isolated `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`, published baseline version 52.  
-Candidate file: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL2_20261217.rbxl`.
+Candidate file: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL3_20261217.rbxl`.
 
 ## Status
 
