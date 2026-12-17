@@ -8,12 +8,12 @@ created: 2026-12-12
 source: nugget_concept.pdf master v0.3
 ---
 
-> [!warning] Historical v0.3 reference — [[Nugget Concept Master Guide]] v1.1 governs
-> This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[Nugget Concept Master Guide]] v1.1. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
+> [!warning] Historical v0.3 reference — [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1 governs
+> This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
 
 # Game Bible
 
-Historical source: `nugget_concept.pdf` ("Chop a Tree: Gameplan Hub", master v0.3 commercial redesign, 61 pages). This note preserves the original source-derived structure only. Current design authority: [[Nugget Concept Master Guide]] v1.1, together with approved entries in [[Decisions]]. Roblox, PC + mobile, 8 players per server. This historical note is not evidence of implementation or testing.
+Historical source: `nugget_concept.pdf` ("Chop a Tree: Gameplan Hub", master v0.3 commercial redesign, 61 pages). This note preserves the original source-derived structure only. Current design authority: [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1, together with approved entries in [[Decisions]]. Roblox, PC + mobile, 8 players per server. This historical note is not evidence of implementation or testing.
 
 ## Tags used in the master doc
 | Tag | Meaning |

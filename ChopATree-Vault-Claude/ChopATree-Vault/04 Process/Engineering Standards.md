@@ -10,6 +10,9 @@ source: ro-engineer skill and support pack
 
 # Engineering Standards
 
+> **Design authority:** Engineering standards govern how changes are implemented. The current game rules, system contracts, numbers, launch scope and approved design are defined by [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] and [[02 Game/06 Decisions and Governance/Decisions|Decisions]]. Do not derive current requirements from historical v0.3 tabs.
+
+
 ## Roblox safeguards
 - Gameplay outcomes, economy, inventory, and grants stay **server-authoritative**.
 - Validate every untrusted request: type/shape, finite numbers (reject NaN/inf), bounds, ownership, legal state, distance, rate limit. Types are not validation.

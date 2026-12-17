@@ -13,7 +13,7 @@ Distilled from the Roblox Team Operating System documents. Details are in the Pr
 
 ## Priority order
 1. Current user request · 2. Current project files and runtime evidence (for implementation claims) · 3. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide]] v1.1 and approved entries in [[02 Game/06 Decisions and Governance/Decisions|Decisions]] · 4. Operating and engineering rules · 5. Verified project memory · 6. Current Roblox documentation · 7. Verified tutorial knowledge · 8. General AI knowledge.
-Current project behavior shows what exists, not necessarily what is intended. The Master Guide and approved decisions define current design intent unless the owner changes them. The v0.3 concept PDF is historical source material, not current authority.
+Current project behavior shows what exists, not necessarily what is intended. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] and approved decisions define current design intent unless the owner changes them. The v0.3 concept PDF, the v1.0 guide snapshot and older source tabs are historical material, not current authority.
 
 ## Default loop
 UNDERSTAND → INSPECT → PLAN/DESIGN → IMPLEMENT → TEST → DEBUG → VERIFY → RECORD

@@ -21,7 +21,7 @@ source: nugget_concept.pdf (Decisions & Risks tab)
 | D7 | Hauling training with five stations and an 8-level Run Multiplier |
 | D8 | Six biomes with approved names; totems named after them |
 | D9 | Trees pay coins per second; fruit, collecting, Sell Stand removed |
-| D10 | Two paid categories only; no gamepasses, subscriptions, paid RNG, other products |
+| D10 | Original baseline: two paid categories. Amended by D19 to permit exactly one Luck Developer Product; the current approved catalog is Speed, Coin and Luck only. No gamepasses, subscriptions or other paid products. |
 | D11 | Speed tiers/prices, coin pack sizes, first two pack prices |
 | D12 | Four shops; the owner's map is the official look |
 | D13 | Baseline phone Infinix Smart 9; text beats images |
@@ -66,8 +66,8 @@ Also approved: pacing targets and 8 h offline cap · bats hit only stump carrier
 Owner responses recorded in the doc: not technically a clone of Grow a Garden (kept as perception risk R1); passive income acceptable while sustained CCU holds (R2 on watch list).
 
 ## Resolved by the Master Guide (2026-12-15)
-> [!success] All v0.3 owner questions are decided
-> The owner granted full authority on 2026-12-15. Every question previously listed here is decided in [[Nugget Concept Master Guide]] (section 2 and section 12). Nothing is waiting for an owner answer.
+> [!success] v0.3 questions reconciled; later updates recorded separately
+> The owner granted full authority on 2026-12-15; the v0.3 questions were addressed in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] (sections 2 and 12). D32–D33 are separate owner-confirmed presentation updates dated 2026-12-17. Do not treat an OPEN/DEFERRED design item as approved for implementation.
 
 | # | Decision (details in the Master Guide) |
 |---|---|
@@ -114,4 +114,4 @@ This is a narrow exception to D18's general pause/scheduling decision. It does n
 | D32 | Replace the user-facing Encyclopedia with the **Index**, containing a Tree Index and Pet Index. Tree entries show silhouettes while locked and reveal the proper tree image/model when unlocked. Selecting an unlocked tree shows name, description, first-unlocked date, rarity and general base passive income per second. The displayed rate excludes mutations, totems, player-specific bonuses and temporary multipliers. Tree discovery history persists independently of current inventory and planted specimens. |
 | D33 | Approve the Pet Index presentation and equipped-pet HUD design only. The Pet Index sits below the Tree Index in the overall Index interface, is navigated from the left side, groups pets by rarity, uses locked silhouettes, and reveals name, rarity, passive benefits and hatch unlock date when unlocked. The right-side HUD panel shows equipped pet icon, name, rarity and passive benefit. Pet acquisition, hatching, egg systems, species, abilities, benefit values, rarity weights, equip capacity and pet gameplay implementation remain DEFERRED/OPEN under D21. |
 
-D32–D33 supersede only the former Encyclopedia naming/presentation and the absence of a defined Index/HUD presentation. They do **not** change the launch deferral of pet/egg gameplay or authorize an egg shop, hatching economy, new passive-income formulas, or implementation. See [[Tree Index, Pet Index and HUD Specification]] and [[Nugget Concept Master Guide]] v1.1.
+D32–D33 supersede only the former Encyclopedia naming/presentation and the absence of a defined Index/HUD presentation. They do **not** change the launch deferral of pet/egg gameplay or authorize an egg shop, hatching economy, new passive-income formulas, or implementation. See [[Tree Index, Pet Index and HUD Specification]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]].

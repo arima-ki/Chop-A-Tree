@@ -145,7 +145,7 @@ Server authority:
 
 ## 8. Related records
 
-- [[Nugget Concept Master Guide]] — current design authority.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] — current design authority.
 - [[Game Identity and Inspirations]] — map/base/Greedmark inspiration mapping.
 - [[Decisions]] — owner-approved design decisions and deferred scope.
 - [[UX and Feel]] — HUD and responsive UI requirements.
