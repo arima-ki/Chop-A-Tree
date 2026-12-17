@@ -67,7 +67,7 @@ Owner responses recorded in the doc: not technically a clone of Grow a Garden (k
 
 ## Resolved by the Master Guide (2026-12-15)
 > [!success] v0.3 questions reconciled; later updates recorded separately
-> The owner granted full authority on 2026-12-15; the v0.3 questions were addressed in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.2]] (sections 2 and 12). D32–D33 are separate owner-confirmed presentation updates dated 2026-12-17. D34–D37 record the later world-foundation overrides dated 2026-12-18. Do not treat an OPEN/DEFERRED design item as approved for implementation.
+> The owner granted full authority on 2026-12-15; the v0.3 questions were addressed in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] (sections 2 and 12). D32–D33 are separate owner-confirmed presentation updates dated 2026-12-17. D34–D38 record the later world-foundation and production-responsibility overrides dated 2026-12-18. Do not treat an OPEN/DEFERRED design item as approved for implementation.
 
 | # | Decision (details in the Master Guide) |
 |---|---|
@@ -125,3 +125,4 @@ D32–D33 supersede only the former Encyclopedia naming/presentation and the abs
 | D35 | Target a maximum of six concurrent players per server, one player per plot. This is a capacity target, not a measured performance improvement. Roblox's actual `Players.MaxPlayers` value must be set in the target place's settings; the local PlotService provides a six-slot fallback but cannot change that engine setting. |
 | D36 | Current world implementation batch is limited to the lobby, all six biome groups and the six plots. Seed machines, hauling stations and shops are deliberately deferred to a later batch; their future design is not cancelled. |
 | D37 | Use only `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` for the current map implementation and its findings. Preserve the original GLB unchanged as an archive; do not combine source geometry or coordinates from the original with the repaired candidate. |
+| D38 | The owner and appointed modelers own creation and in-Studio placement/implementation of all visual assets: 3D models, map/environment geometry, buildings, shops, hauling stations, seed machines, visual design, animations and VFX. ChatGPT must not create, redesign, animate, author VFX, import, move or position visual assets. ChatGPT owns programming, server/client systems, data/remotes, security, technical asset requirements, compatibility inspection and tests; it may connect scripts to the owner/modeler-supplied asset structure after those assets have been placed. Engineering work must align with the owner's asset schedule and designs. |
