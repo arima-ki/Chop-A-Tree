@@ -48,3 +48,15 @@ The following five scripts were exported from the live Rustudio Edit DataModel a
 | `ServerScriptService.Server.Analytics` | `ServerScriptService/Server/Analytics.luau` | PASS; 4,528 bytes; hash `1720944973` |
 | `ServerScriptService.Server.Tests.AnalyticsTests` | `ServerScriptService/Server/Tests/AnalyticsTests.luau` | PASS; 8,792 bytes; hash `3035828286` |
 | `ServerScriptService.Server.Tests.DataTests` | `ServerScriptService/Server/Tests/DataTests.luau` | PASS; 11,959 bytes; hash `178192633`; includes N1 regression test |
+
+
+## 2026-12-17 isolated Phase 0 Batch C/D Edit DataModel
+
+The latest Rustudio Explorer inspection of ChopATree_Phase0_Test found:
+- ReplicatedStorage.Shared.Config: current Config with the receipt-ledger settings.
+- ServerScriptService.Server.Data: current guarded Batch B Data source with the pendingPurchases profile field.
+- ServerScriptService.Server.ReceiptService: durable per-PurchaseId ledger candidate. It is not started by Main.
+- ServerScriptService.Server.Tests.ReceiptLedgerTests: Studio-only MOCK regression suite; 15/15 PASS.
+- ServerScriptService.Server.Tests.AnalyticsMockTests: Studio-only MOCK suite; 13/13 PASS.
+
+Current source snapshots are preserved in [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch C-D Mock Implementation 2026-12-17/README]]. The Edit DataModel was saved to the isolated test place as version 50 after a local backup; it remains unpublished. These tests do not establish live DataStore, Roblox receipt-delivery, or Creator Hub delivery behavior.

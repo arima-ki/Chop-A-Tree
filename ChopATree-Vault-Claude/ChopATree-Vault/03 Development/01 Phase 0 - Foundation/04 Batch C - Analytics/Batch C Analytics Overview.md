@@ -22,3 +22,10 @@ Verify actual Creator Hub analytics event delivery and analytics budget behavior
 - Obtain explicit owner approval for this batch before publication or live event delivery.
 
 See [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview]], [[Decisions]] and [[Phase Tracker]]. No analytics live-test approval is implied by the R2 Batch B approval.
+
+## 2026-12-17 — Analytics mock and Studio verification
+
+- Added a reusable Studio-only AnalyticsMockTests module. It passed **13/13 MOCK checks** covering custom-event allowlisting, recent-event recording, economy argument order, progression enum mapping, service failure handling, event-budget cap/drop accounting, the 50-entry recent-event ring, and window reset.
+- A separate Studio Play call to Analytics.custom using the actual local Player returned accepted and recorded AnalyticsSelfTest in the wrapper's recent-event buffer (**STUDIO API-call acceptance**).
+- **Not verified:** Creator Hub dashboard delivery or budget behavior with real concurrent users. Studio acceptance does not prove live delivery.
+- No published server or real analytics delivery test was performed.
