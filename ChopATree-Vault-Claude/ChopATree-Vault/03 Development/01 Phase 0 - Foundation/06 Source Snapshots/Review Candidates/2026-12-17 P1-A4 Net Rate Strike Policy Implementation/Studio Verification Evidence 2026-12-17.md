@@ -3,7 +3,7 @@
 Date: 2026-12-17  
 Operator: ChatGPT via Rustudio on Android  
 Test place: `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`, published baseline v52  
-Candidate: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL2_20261217.rbxl`  
+Candidate: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL3_20261217.rbxl`  
 Mode: Studio Edit / Studio Play (server and local client).
 
 ## Change under test
@@ -60,8 +60,8 @@ The implementation validates payloads before rate limiting; ordinary over-limit 
 ## Saved candidate and restoration
 
 - Pre-change backup: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v52_Pre_P1A4_Net_Backup_20261217.rbxl`.
-- Candidate saved to: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL2_20261217.rbxl`.
-- The saved local candidate was reopened successfully in Rustudio.
+- Candidate saved to: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL3_20261217.rbxl`.
+- The saved local candidate was reopened successfully in Rustudio; the reopened session reports 200 instances and `unsaved_changes=false`.
 - Final reopened session: Edit mode, 200 instances, `unsaved_changes=false`.
 - `Net`, `Config`, and the test module were re-read from the reopened file.
 - No Save or Publish action to Roblox occurred.
@@ -78,7 +78,7 @@ The implementation validates payloads before rate limiting; ordinary over-limit 
 
 ## Repository source parity
 
-After reopening the saved local candidate, all three source files were fetched from the GitHub implementation branch and compared byte-for-byte with Rustudio's current source. All three matched exactly:
+After reopening the FINAL3 local candidate, all three source files were fetched from the GitHub implementation branch and compared byte-for-byte with Rustudio's current source. All three matched exactly. The Net policy suite was rerun from the reopened file and passed 18/18 with 0 failures:
 
 | File | Bytes | Git blob SHA | Parity |
 |---|---:|---|---|
