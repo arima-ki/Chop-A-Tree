@@ -81,7 +81,7 @@ The separate criterion “a second server cannot take over a held synthetic prof
 - ServerScriptService.Server.Data matched the repository snapshot Batch C-D Mock Implementation 2026-12-17/Data.luau byte-for-byte; Data was not edited.
 - Main remained guarded and refused startup in Studio.
 - No Main-place edits, place save, publish, production DataStore keys, purchases, or Robux spend occurred.
-- Final Rustudio state: Edit mode, isolated test place version 50, temporary runner absent, ServerScriptService tree contains only its expected modules and scripts. Rustudio still reports unsaved_changes = true; no save or publish was attempted.
+- After all tests, the temporary runner was removed and the published test-place version 50 was reopened with discard of the remaining temporary Edit DataModel changes. Final Rustudio verification: Edit mode, PlaceVersion 50, 199 instances (the pre-test baseline), unsaved_changes = false; a whole-DataModel search found no TEMP instances. No new place save or publish was performed.
 
 ## Acceptance boundary
 
