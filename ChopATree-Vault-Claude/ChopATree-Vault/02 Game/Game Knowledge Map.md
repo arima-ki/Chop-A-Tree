@@ -40,11 +40,11 @@ This is the navigation hub for **what the game is and how its player-facing and 
 
 ## Keep separate from Game Knowledge
 
-- [[02 Game/03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] — foundation acceptance and evidence.
-- [[02 Game/03 Development/Phase Tracker|Phase Tracker]] — implementation phase status.
-- [[02 Game/03 Development/Dev Log|Dev Log]] — chronological engineering record.
-- [[02 Game/04 Process/Operating Rules|Operating Rules]] and [[02 Game/04 Process/Engineering Standards|Engineering Standards]] — how development work is conducted.
+- [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] — foundation acceptance and evidence.
+- [[03 Development/Phase Tracker|Phase Tracker]] — implementation phase status.
+- [[03 Development/Dev Log|Dev Log]] — chronological engineering record.
+- [[04 Process/Operating Rules|Operating Rules]] and [[04 Process/Engineering Standards|Engineering Standards]] — how development work is conducted.
 
 ## Navigation rule
 
-A design specification belongs in this section even when it is not implemented. Implementation plans, source snapshots, test results, approvals for live testing and rollback records belong in [[02 Game/03 Development/Phase Tracker]] or the relevant development phase. Do not duplicate full specifications across both areas; link to the authoritative note.
+A design specification belongs in this section even when it is not implemented. Implementation plans, source snapshots, test results, approvals for live testing and rollback records belong in [[03 Development/Phase Tracker]] or the relevant development phase. Do not duplicate full specifications across both areas; link to the authoritative note.
