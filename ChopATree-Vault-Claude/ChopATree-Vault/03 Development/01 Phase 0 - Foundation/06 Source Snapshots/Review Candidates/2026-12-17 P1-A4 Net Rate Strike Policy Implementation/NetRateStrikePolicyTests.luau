@@ -136,7 +136,9 @@ local function run()
 			if remote then remote:Destroy() end
 		end
 	end
-	check("player cleanup clears token-bucket state", Net._test.state(player).buckets == 0)
+	local cleanupState = Net._test.state(player)
+	check("player cleanup clears token buckets and rate windows",
+		cleanupState.buckets == 0 and cleanupState.rateWindows == 0)
 
 	local passed = 0
 	for _, item in ipairs(checks) do
