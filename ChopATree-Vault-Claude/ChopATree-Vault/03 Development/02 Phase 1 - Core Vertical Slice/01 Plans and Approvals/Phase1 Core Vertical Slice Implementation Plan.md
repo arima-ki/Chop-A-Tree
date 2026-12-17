@@ -15,7 +15,7 @@ status: PARTIAL — local six-plot allocator implemented; repaired GLB import an
 
 **Phase 1 is authorized.** The owner explicitly directed implementation on 2026-12-18. Phase 0 is **Accepted for progression, not Fully accepted** under D31. Its remaining live-only checks stay open and must not be silently relabelled as passes.
 
-**Owner's current first work batch:** implement the repaired map's lobby, all six biome groups and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. This plan records real partial implementation; it does not claim the repaired map has already been imported.
+**Owner's current first work batch:** the owner/modelers handle the repaired map's lobby, all six biome groups and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. ChatGPT handles the six-plot/gameplay code and technical checks against the supplied assets; visual asset creation and placement are not its responsibility. This plan records real partial implementation; it does not claim the repaired map has already been placed.
 
 ### Place targeting
 
@@ -76,13 +76,13 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ### Gate 1 — Small playable geometry slice
 
-1. Use only `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` for the current map batch. Preserve the original GLB unchanged as an archive.
-2. Import the lobby, exactly six plot groups and all six biome groups. Do not add seed machines, hauling stations or shops in this batch.
-3. Use a reversible local sample; keep parked assets parked and do not activate temporary `rbxtemp://` meshes.
-4. After import, confirm player scale, plot spacing, lobby spawn, track entrance, collisions, safe-zone boundary, pivots and walk routes.
-5. Measure phone performance before expanding the imported asset set; do not infer FPS from GLB triangle counts.
+1. The owner/modelers create and place the repaired-map lobby, exactly six plot groups and all six biome groups. Preserve the original GLB unchanged as an archive. ChatGPT does not import, move, position or edit visual map assets.
+2. Do not add seed machines, hauling stations or shops in this batch; those models are future owner/modeler work.
+3. Keep parked temporary assets parked; the owner/modelers handle visual asset imports and replacements.
+4. After the owner/modelers place the approved assets, ChatGPT performs a read-only technical inspection of the hierarchy, required names, scale, plot spacing, lobby spawn, track entrance, collision, safe-zone boundary, pivots and walk routes. Any visual/model corrections go back to the owner/modelers.
+5. ChatGPT then writes and tests gameplay code against the agreed asset names, attributes and interaction points. Measure phone performance in a comparable test; do not infer FPS from GLB triangle counts.
 
-**Exit:** the imported lobby, six plots and six biome groups are present; a player can walk the intended routes; collisions and safe-zone boundaries behave correctly; temporary asset references are absent from the imported world; phone performance is measured. No mass asset movement/deletion.
+**Exit:** the owner/modelers have placed the lobby, exactly six plots and all six biome groups; technical compatibility and required model interfaces have been inspected; defects are documented for the owner/modelers; server/client code is bound and tested against the supplied structure; phone performance is measured. ChatGPT does not perform visual asset corrections or placement.
 
 ### Gate 2 — Extraction loop, server first
 

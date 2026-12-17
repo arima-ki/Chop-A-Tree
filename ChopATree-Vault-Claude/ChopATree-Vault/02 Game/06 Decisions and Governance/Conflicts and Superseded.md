@@ -50,3 +50,5 @@ Do not reopen the historical questions above. D18–D31 are consolidated in [[02
 | Map source | Older notes mentioned both original and repaired GLBs. | D37 makes the repaired six-biome GLB the sole source for this implementation. Keep the original unchanged as an archive. |
 
 These current decisions supersede conflicting older instructions. Do not revive the eight-plot layout or silently add deferred lobby content.
+
+D38 also governs production roles: the owner and appointed modelers create and place all visual assets, including models, map geometry, designs, animations and VFX. ChatGPT handles programming and technical QA against supplied assets, but does not create, import, move, position or modify visual assets. See [[Production Responsibilities and Asset Handoff Agreement]].

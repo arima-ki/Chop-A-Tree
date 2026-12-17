@@ -15,6 +15,8 @@ status: PARTIAL — local allocator implemented and tested; repaired map import 
 
 ## 1. Owner-approved scope
 
+**Visual asset responsibility boundary (D38):** the owner and appointed modelers create and place all 3D models, environment/map geometry, shop/station/seed-machine models, visual designs, animations and VFX. ChatGPT does not author, import, move, position or modify these visual assets. ChatGPT handles gameplay/code, technical requirements, read-only compatibility checks and tests against the supplied asset structure. Shops, hauling stations and seed machines are modeler-owned future assets and remain deferred from this current batch.
+
 The current implementation batch contains only:
 
 1. The lobby.

@@ -33,15 +33,14 @@ A server-side session allocator now exists at `ServerScriptService.Server.PlotSe
 
 The repaired GLB exists in the repository, but its 13,973,464-byte binary was not available at a local filesystem path accessible to Rustudio during this session. Therefore no GLB import, asset upload, plot placement, collision/scale check, mobile performance test or visual acceptance is claimed. Do not fabricate geometry from GLB-unit coordinates or move the temporary parked meshes to work around the missing import.
 
-### Next map integration order
+### Next asset and engineering handoff
 
-1. Obtain the exact repaired GLB binary in a Rustudio-accessible Android location.
-2. Import only into the isolated local Phase 1 candidate, not the production place.
-3. Confirm that the resulting hierarchy contains the lobby, six correct plot groups and all six biome groups—no seventh/eighth plot and no deferred shops or stations.
-4. Verify GLB-to-stud scale, plot ground/bounds, lobby spawn, walkway clearance, gate and bat-free entrance strip before connecting gameplay.
-5. Inspect collisions, anchored state, materials/textures and temporary references.
-6. Measure FPS/memory on the target phone with comparable before/after tests.
-7. Only then connect plot ownership to physical models and begin planting/boundary behavior.
+1. The owner/modelers obtain and place the repaired map's visual assets in the Roblox project: lobby, exactly six plot groups and all six biome groups. The original GLB remains an archive.
+2. The owner/modelers own all visual asset creation and placement, including import, arrangement, model correction, materials, animation and VFX. ChatGPT does not create, import, move, position or modify visual assets.
+3. Once placed, ChatGPT performs a read-only technical inspection and reports whether the supplied hierarchy has the expected names, plot groups, interaction points, scale, pivots, collision setup and temporary-reference status. Any model corrections are returned to the owner/modelers.
+4. The owner/modelers provide or confirm stable model names, attributes, interaction points and any required tags. ChatGPT writes gameplay code against that agreed interface.
+5. Test server ownership and gameplay behavior against the supplied physical models, then measure phone performance in a comparable test.
+6. Seed machines, hauling stations and shops stay deferred until the owner/modelers deliver those assets and the owner approves that later batch.
 
 
 Record the original 2026-12-17 Phase 1 map integration review and later implementation evidence. On 2026-12-18, the owner explicitly approved local isolated implementation of the repaired map's lobby, six plots and six biome groups. This does not authorize publishing or production-place/player-data changes.
