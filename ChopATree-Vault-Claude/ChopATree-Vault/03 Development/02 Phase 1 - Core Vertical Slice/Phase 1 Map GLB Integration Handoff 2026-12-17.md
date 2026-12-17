@@ -44,9 +44,9 @@ The repaired GLB exists in the repository, but its 13,973,464-byte binary was no
 7. Only then connect plot ownership to physical models and begin planting/boundary behavior.
 
 
-Record the corrected Phase 1 map integration direction and the first package report from Claude #3. This note preserves the distinction between the owner's existing 3D source map, a repaired GLB, and a native placeholder layout. It is a handoff/evidence record, not approval to import, save, publish, or modify a Roblox place.
+Record the original 2026-12-17 Phase 1 map integration review and later implementation evidence. On 2026-12-18, the owner explicitly approved local isolated implementation of the repaired map's lobby, six plots and six biome groups. This does not authorize publishing or production-place/player-data changes.
 
-## Source-of-truth correction
+## Historical source-of-truth note — superseded for the current batch by D37
 
 The owner confirms that the existing map model is already available:
 
