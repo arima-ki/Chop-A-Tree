@@ -156,6 +156,45 @@ created: 2026-12-12
 
 # Dev Log
 
+## 2026-12-18 — Six-plot server allocator and map-scope correction (ChatGPT / Rustudio + GitHub)
+
+**Owner-approved first batch:** lobby, exactly six plots, and all six biome groups from the repaired GLB. Seed machines, hauling stations and shops are explicitly deferred. D34–D37 and Master Guide v1.2 record the superseding decisions.
+
+### Local candidate changes
+
+- Backed up the pre-edit local candidate to `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_PRE_SixPlot_20261218.rbxl` (231,446 bytes; 1,331 instances).
+- Added `Config.World` with exactly six plot IDs, the six approved biome names and a six-player server-size target.
+- Added `ServerScriptService.Server.PlotService`. It assigns one session plot per player, frees it on departure, refuses a seventh plot assignment, exposes ownership checks and can sync owner attributes to a matching plot Model after map import.
+- Added `ServerScriptService.Server.Tests.PlotServiceTests` and wired `PlotService` into `Server.Main` after Net initialization.
+- Saved updated local candidate copy to `ChopATree_Phase1_LocalDev_SixPlots_LobbySixBiomes_Candidate_20261218.rbxl` (234,507 bytes; 1,333 instances). The open working DataModel remains in Edit mode with unsaved edits relative to its originally opened file; the saved candidate copy is the explicit handoff artifact.
+
+### Verification
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Six ordered, unique plot IDs and six biome names | PASS | 7/7 focused MOCK checks |
+| Six players receive distinct slots in the allocator test | PASS | MOCK only; not six real Studio clients |
+| Duplicate assignment does not allocate a second plot | PASS | MOCK |
+| Seventh player is refused when all six slots are occupied | PASS | MOCK |
+| Leaving player releases its slot for reuse | PASS | MOCK |
+| One player per plot ownership check | PASS | MOCK |
+| Server startup | PASS | Rustudio Output shows Net, PlotService, Data, Analytics and ReceiptService init completed |
+| One-player Studio assignment | PASS | Test player received Player attribute `PlotId = Plot_01` |
+| Actual server maximum | UNVERIFIED / NOT SET | `Players.MaxPlayers` read as 60; Creator Dashboard place setting still needs to be changed to six |
+| Repaired GLB import, lobby, six physical plots and six biomes in Workspace | SKIP | GLB bytes were not available at an importable local path in this Android/Rustudio session; current Workspace still has no map |
+| Six-client Studio test | SKIP | Not performed |
+| Mobile FPS/memory/collision/scale test | SKIP | Cannot be measured before import |
+| Live DataStore or production test | SKIP | Not performed; Studio stated Roblox API services unavailable |
+
+### Important implementation boundary
+
+The allocator is a first server-side foundation, not a finished plot system. Physical plot models, plot boundaries, planting checks, growth, player-specific plot presentation and persistent assignment are not implemented yet. Ownership is allocated per server session; saved plot contents remain in the existing player profile model and were not modified here.
+
+The 1,119-child `ServerStorage.OriginStack_Parked` collection was not moved. Its MeshParts include temporary `rbxtemp://` references; treating them as ready map assets would create broken references. The repaired map is the only accepted map source for the current batch; its coordinates are GLB units, not verified Roblox studs.
+
+No map assets were uploaded, no production place was opened or changed, no game was published, no player data was touched, and no purchases or Robux were used.
+
+
 ## 2026-12-16 — Minimum published-version guard saved as version 47 (ChatGPT / Rustudio)
 
 - Static audit found the guarded Main/probe did not reject the older version-45 publication, which contains retired R1 code. Added a minimum published place version of 46 to both Main and `Probe.livePlace()`; any server below version 46 now refuses to start or load a profile.
