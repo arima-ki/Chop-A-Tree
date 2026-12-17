@@ -34,3 +34,8 @@ Run `NetRateStrikePolicyTests` in an isolated Studio Play session with a local P
 Then update Tier A client T3b verdict to expect `rate=3` and `strikes=0`. Re-run T2, T3a and T3b through actual client-to-server RemoteEvents.
 
 No Main-place modification, publish, live server test, DataStore operation, receipt test, purchase, or Robux spend is part of this candidate.
+
+
+## Studio verification
+
+The candidate now compiles in Rustudio and the deterministic regression harness passed 12/12. Actual Studio client/server T2, T3a and T3b also passed. Full results and cleanup evidence are in [[Studio Verification Evidence 2026-12-17]]. This is candidate verification only; the PR remains draft and Phase 0 overall remains NOT ACCEPTED.
