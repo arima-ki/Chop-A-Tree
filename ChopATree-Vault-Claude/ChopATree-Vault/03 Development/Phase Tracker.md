@@ -18,6 +18,7 @@ updated: 2026-12-18
 > - Added `ServerScriptService.Server.PlotService` and started it from `Server.Main`. It assigns one unique session plot to each player, releases the plot on leave, provides server ownership checks, and updates plot-model owner attributes once the matching model exists.
 > - Added isolated `PlotServiceTests`: **7/7 MOCK PASS, 0 FAIL, 0 SKIP**. Checks cover six unique assignments, repeat assignment, seventh-player refusal, plot reuse after leave and protection against claiming another player's plot.
 > - A Rustudio Play run started `PlotService.init` successfully and the test player received the `PlotId = Plot_01` attribute. This was a one-player Studio check, not a six-player test.
+> - Existing Phase 0 regression suite rerun after wiring PlotService: **170 PASS / 0 FAIL / 11 LIVE-ONLY SKIP** in Studio. `Phase0Tests.Disabled` was restored to true; Roblox API services were unavailable, so no live DataStore was used. Config, PlotService, PlotServiceTests and Main all compiled successfully.
 >
 > **Current blockers / honest limits:**
 > - The open local candidate is not attached to a Roblox place (`roblox_place = null`). `Players.MaxPlayers` read as **60** in the Studio session. The actual six-player cap is a place setting and has not been applied. The script's six-slot fallback does not change that setting.
