@@ -115,3 +115,7 @@ The candidate changes did not touch the published main place, production profile
 - The legacy Encyclopedia-to-Tree-Index conversion remains pending a verified non-production fixture.
 
 **Disposition: PARTIAL.** The isolated candidate's Phase 0 regression and Studio mock-isolation checks pass. Production adoption, Phase 1 gameplay, world assets and all live-only acceptance work remain open.
+
+## Reproducible source snapshot
+
+The focused source snapshot and patch fragment are archived at [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Phase0 Studio Mock Isolation/README]]. It contains the complete final `Phase0Tests.luau` source and the exact ProfileStore probe-guard replacement block plus required attribute.
