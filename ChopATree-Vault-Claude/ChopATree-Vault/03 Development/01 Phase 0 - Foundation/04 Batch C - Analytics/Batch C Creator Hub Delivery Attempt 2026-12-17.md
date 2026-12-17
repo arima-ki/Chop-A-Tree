@@ -19,7 +19,7 @@ status: ATTEMPTED — CREATOR HUB DELIVERY UNVERIFIED
 
 ## Execution
 
-- Published a temporary `ServerScriptService.TEMP_BatchC_AnalyticsDeliveryProbe` Script. It refused to run in Studio or outside the exact isolated place/universe, called `Analytics.init()`, submitted the allowlisted `AnalyticsSelfTest` event once for the designated account, printed a submission result, then destroyed itself.
+- Published a temporary `ServerScriptService.TEMP_BatchC_AnalyticsDeliveryProbe` Script. If executed, it would refuse Studio or any other place/universe, call `Analytics.init()`, attempt one allowlisted `AnalyticsSelfTest` submission for the designated account, print the result, then destroy itself. No hosted log confirms that this path executed.
 - Disabled `ServerScriptService.Server.Main` during this one-shot probe to avoid starting the separate Batch B profile/DataStore boot path.
 - The owner joined the isolated test place and left after the short probe window.
 - Creator Dashboard → Analytics → Explore → View events showed no event on the first inspection.
