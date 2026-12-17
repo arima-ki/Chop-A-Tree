@@ -40,12 +40,12 @@ updated: 2026-12-17
 ## Map
 
 **Game Knowledge**
-- [[02 Game/Game Knowledge Map|Game Knowledge Map]] — central map of game domains and their relationships.
+- [[08 Game Knowledge Map|08 Game Knowledge Map]] — central map of game domains and their relationships.
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide]] — current design authority.
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] · [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] · [[02 Game/06 Decisions and Governance/Risk Register|Risk Register]]
 
 **Design**
-- See [[02 Game/Game Knowledge Map|Game Knowledge Map]] for categorized design navigation and cross-system relationships.
+- See [[08 Game Knowledge Map|08 Game Knowledge Map]] for categorized design navigation and cross-system relationships.
 
 **Development**
 - [[Phase Tracker]] · [[Dev Log]] · [[Environment and Tooling]]

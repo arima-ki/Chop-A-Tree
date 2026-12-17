@@ -13,4 +13,4 @@ Contains the authority and audit trail for design decisions.
 
 Do not treat a proposal, historical note or OPEN item as an approved rule. The current Master Guide and latest applicable approved decision govern.
 
-Start at [[02 Game/Game Knowledge Map]].
+Start at [[08 Game Knowledge Map]].

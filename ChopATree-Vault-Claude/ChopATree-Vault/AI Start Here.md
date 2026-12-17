@@ -19,7 +19,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 
 ## Game knowledge navigation
 
-- Start with [[02 Game/Game Knowledge Map|Game Knowledge Map]] for the categorized game-design structure.
+- Start with [[08 Game Knowledge Map|08 Game Knowledge Map]] for the categorized game-design structure.
 - The Game Knowledge folders describe the intended game. [[03 Development/Phase Tracker|Phase Tracker]], phase folders, source snapshots and evidence describe production state.
 - Do not move test plans, approvals, source archives, test harnesses or evidence into Game Knowledge.
 - Phase 0 already has its own nested batch/evidence/source/rollback structure. Preserve it.

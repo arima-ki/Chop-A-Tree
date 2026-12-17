@@ -11,4 +11,4 @@ Contains player-facing gameplay rules and system contracts.
 
 Read alongside [[02 Game/00 Overview/Nugget Concept Master Guide]]. For economy see [[02 Game/03 Economy and Progression/Economy]]; for persistence and remote validation see [[02 Game/05 Technical Architecture/Data and Remotes]].
 
-Start at [[02 Game/Game Knowledge Map]].
+Start at [[08 Game Knowledge Map]].
