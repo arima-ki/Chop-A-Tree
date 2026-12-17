@@ -166,7 +166,7 @@ created: 2026-12-12
 - Added `Config.World` with exactly six plot IDs, the six approved biome names and a six-player server-size target.
 - Added `ServerScriptService.Server.PlotService`. It assigns one session plot per player, frees it on departure, refuses a seventh plot assignment, exposes ownership checks and can sync owner attributes to a matching plot Model after map import.
 - Added `ServerScriptService.Server.Tests.PlotServiceTests` and wired `PlotService` into `Server.Main` after Net initialization.
-- Saved updated local candidate copy to `ChopATree_Phase1_LocalDev_SixPlots_LobbySixBiomes_Candidate_20261218.rbxl` (234,507 bytes; 1,333 instances). The open working DataModel remains in Edit mode with unsaved edits relative to its originally opened file; the saved candidate copy is the explicit handoff artifact.
+- Saved updated local candidate copy to `ChopATree_Phase1_LocalDev_SixPlots_LobbySixBiomes_Candidate_20261218.rbxl` (234,549 bytes; 1,333 instances). The open working DataModel remains in Edit mode with unsaved edits relative to its originally opened file; the saved candidate copy is the explicit handoff artifact.
 
 ### Verification
 
