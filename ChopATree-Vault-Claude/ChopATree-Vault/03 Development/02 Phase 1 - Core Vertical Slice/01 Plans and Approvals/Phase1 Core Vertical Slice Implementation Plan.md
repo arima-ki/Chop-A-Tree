@@ -6,7 +6,7 @@ tags:
   - planning
 created: 2026-12-17
 updated: 2026-12-17
-status: Planning — implementation not started
+status: Read-only preflight complete — implementation not started
 ---
 
 # Phase 1 — Core Vertical Slice Implementation Plan
@@ -24,7 +24,7 @@ This document is a task plan, not evidence that Phase 1 has started or that any 
 - Production UniverseId: `10781856284`
 - Isolated Phase 0 test experience: `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`
 
-**Do not implement Phase 1 in the Phase 0 test place.** It is a baseplate-only test experience with Phase 0-specific owner/store guards. Production place inspection is a separate required preflight. Do not publish production or run live DataStore tests as part of this plan.
+**Do not implement Phase 1 in the Phase 0 test place.** It is a baseplate-only test experience with Phase 0-specific owner/store guards. The production place was opened only as a local copy for read-only inspection; no production write or publish was made. Do not publish production or run live DataStore tests as part of this plan.
 
 ## 2. Phase 1 definition of done
 
@@ -160,13 +160,48 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 | Mobile performance | Profile representative scenes on the baseline phone at every geometry/system gate |
 | Unresolved tuning conflict | Do not inline-adjust; reconcile against Master Guide and Decisions |
 
-## 8. Current status
+## 8. Read-only production-place preflight — 2026-12-17
+
+<badge>PASS — identity and inspection</badge> The connected Rustudio window opened the production experience as a **local copy**, not a live editing session:
+
+- Place: `ChopAtree`
+- PlaceId: `99568640958553`
+- UniverseId: `10781856284`
+- Loaded published version: **44**
+- Local-copy state: Edit mode, 1,327 instances, `unsaved_changes=false`
+- A separate local backup of the Phase 0 test place v50 was created before switching windows.
+
+### Observed production-place structure
+
+| Area | Observed state | Finding |
+|---|---|---|
+| Workspace | Camera, Terrain, one Part, one SpawnLocation | No lobby, plot, track or playable biome is currently assembled in Workspace |
+| ServerScriptService | 24 entries including Server folder, Loader, Net, Data, Analytics, ReceiptService, Main, Phase0Tests and test modules | Foundation exists; no gameplay service modules are present |
+| Main boot | Starts Net, Data, Analytics and ReceiptService in that order through Loader | Keep the existing service boot; do not replace it with test-place Main |
+| ReplicatedStorage | Shared.Config and an empty Remotes folder | No client/server gameplay remotes currently exist |
+| StarterPlayer | StarterPlayerScripts and StarterCharacterScripts are empty | No client controllers exist |
+| StarterGui | Empty | No HUD exists |
+| ServerStorage | `OriginStack_Parked` contains **1,119 MeshParts** | Asset source collection is parked; preserve it and inspect a reversible sample before moving/assembling anything |
+
+### Existing production configuration and compatibility risks
+
+- Production Config still uses `PlayerData` and `Player_` for profiles. Do not copy the isolated test place's R3 namespace or owner/keepalive gates into production.
+- Production Data schema is version 1 and contains the current profile fields, but it does not yet match all Master Guide v1.1 fields (for example, the guide specifies `treeIndex` and `petIndex`). Any future schema work needs a migration and compatibility plan.
+- Production ReceiptService is the older bounded-history implementation using `purchases` with a 200-ID cap. The new per-PurchaseId ledger from Phase 0 Batch C/D is not installed in this production copy and must not be assumed to be deployed.
+- Product IDs in production Config remain placeholders (0); no paid product rollout is ready.
+- No Phase 1 gameplay scripts, remotes, client UI, or map assembly were found in the inspected locations.
+
+**Preflight verdict: PASS for read-only inventory; Phase 1 implementation is not yet ready to write.** The major next dependency is the map/asset integration plan: identify the correct Tier 1 tree, lobby, hauling station, seed machine, and plot assets inside the parked collection; inspect scale/pivots/collision on a small sample; then assemble only the first playable geometry slice. Do not mass-move the 1,119 MeshParts.
+
+No live production server, production DataStore, profile record, purchase, receipt, Robux transaction or publish was accessed.
+
+## 9. Current status
 
 - Plan: prepared for owner review.
-- Production-place inspection: NOT STARTED.
+- Production-place read-only inspection: PASS; production local copy v44 inspected, no writes.
 - Gameplay implementation: NOT STARTED.
 - Studio integration tests: NOT STARTED.
 - Multiplayer playtest: NOT STARTED.
 - Phase 1 acceptance: NOT STARTED.
 
-No production place was opened, modified or published while preparing this plan. No live DataStore, purchase, receipt or Robux operation was performed.
+Production place was opened only as a local copy for read-only inspection; it was not modified or published. No live DataStore, purchase, receipt or Robux operation was performed.
