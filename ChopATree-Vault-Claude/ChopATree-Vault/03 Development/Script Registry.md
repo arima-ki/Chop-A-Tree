@@ -2,7 +2,7 @@
 title: Script Registry
 tags: [development, scripts, registry]
 created: 2026-12-13
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Script Registry
@@ -11,7 +11,7 @@ Inventory transcribed from the Phase 0 closeout report. Refresh from live Explor
 
 | Studio path | Type / role | Evidence reported |
 |---|---|---|
-| `ServerScriptService.Server.Main` | Script; entry point calling Loader | Present; startup observed |
+| `ServerScriptService.Server.Main` | Script; entry point calling Loader | Current Phase 1 local candidate starts Net, PlotService, Data, Analytics and ReceiptService in that order; Studio startup observed 2026-12-18 |
 | `ServerScriptService.Server.Loader` | ModuleScript; initialization/startup | Present; read during closeout |
 | `ServerScriptService.Server.Net` | ModuleScript; remote validation/rate limits | Historical repaired source archive retained; new P1-A4 local candidate implemented and Studio-verified 2026-12-17 (see candidate source package below) |
 | `ServerScriptService.Server.Data` | ModuleScript; ProfileStore lifecycle/save | Present; current source verified (6,117 bytes; hash `725688264`; includes N1 exception cleanup) |
@@ -26,8 +26,10 @@ Inventory transcribed from the Phase 0 closeout report. Refresh from live Explor
 | `ServerScriptService.Server.Tests.ReceiptTests` | ModuleScript; receipt tests | Included in 159/0/11 run |
 | `ServerScriptService.Server.Tests.TestKit` | ModuleScript; test utilities | Read during closeout |
 | `ServerScriptService.Server.Tests.Fakes` | ModuleScript; fake services/fixtures | Read during closeout |
-| `ReplicatedStorage.Shared.Config` | ModuleScript; frozen configuration | Present; `UseLiveStoreInStudio = false` |
+| `ReplicatedStorage.Shared.Config` | ModuleScript; frozen configuration | Local Phase 1 candidate includes six plot IDs, six biome names and six-player target; `UseLiveStoreInStudio = false` |
 | `ServerScriptService.Server.Packages.ProfileStore` | Package; persistence dependency | Present; size/hash noted, not fully reviewed |
+| `ServerScriptService.Server.PlotService` | ModuleScript; server-owned session plot allocation | Added in the local Phase 1 candidate 2026-12-18; 7/7 MOCK PASS; one-player Studio assignment observed | 
+| `ServerScriptService.Server.Tests.PlotServiceTests` | ModuleScript; isolated plot allocator tests | Added 2026-12-18; 7/7 MOCK PASS; no DataStore/player-profile use |
 
 ## Runtime-created structures
 - `ReplicatedStorage.Remotes` is created at runtime by Net. Zero children during a server-only Run was reported as expected because no remote is registered yet.
@@ -111,3 +113,22 @@ All nine candidate source files were fetched from GitHub and compared byte-for-b
 The legacy `encyclopedia` field is retained unchanged when present, but its exact saved shape is not verified. No conversion to Tree Index is claimed. All persistence tests used ProfileStore's in-memory mock. No production DataStore, real player profile, cloud save or publish was used.
 
 Full source/evidence package: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-17 P1-A5 Profile Schema v2 Migration/README]].
+
+
+## 2026-12-18 — Six-plot local candidate source snapshot
+
+The current local Phase 1 candidate is saved at:
+
+`/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl`
+
+A separate clean candidate copy is also saved as:
+
+`/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_SixPlots_LobbySixBiomes_Candidate_20261218.rbxl`
+
+Pre-edit backup:
+
+`/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_PRE_SixPlot_20261218.rbxl`
+
+Exact current sources were archived in [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Six-Plot World Foundation/README]]. The six-plot allocator is in-memory per server session; it does not save plot ownership, implement planting, or set the actual Roblox server maximum. In the Studio session, `Players.MaxPlayers` remained 60.
+
+**Current world status:** Workspace still has no imported lobby, plot models or biome geometry. The repaired GLB import is pending; the parked 1,119-child asset collection contains temporary references and remains untouched. Seed machines, hauling stations and shops are deferred from this batch. See [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Six Plot World Foundation Implementation 2026-12-18]].
