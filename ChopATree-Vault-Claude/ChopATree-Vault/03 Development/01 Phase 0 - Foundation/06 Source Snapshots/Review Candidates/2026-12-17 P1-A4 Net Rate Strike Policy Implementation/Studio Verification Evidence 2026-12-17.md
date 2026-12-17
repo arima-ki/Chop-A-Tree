@@ -27,7 +27,7 @@ The implementation validates payloads before rate limiting; ordinary over-limit 
 | Client-to-server RemoteEvent burst using Config.RateLimits.SwingAxe | STUDIO transport | **PASS** | 10 client calls produced 2 accepted handler executions, 8 logged drops, 0 rate-limit strikes |
 | Client-to-server invalid then valid payload | STUDIO transport | **PASS** | Invalid string payload was rejected and struck; subsequent valid payload reached handler, demonstrating invalid payload did not consume the valid-call token |
 
-### Deterministic Net assertions (17/17)
+### Deterministic Net assertions (18/18)
 
 1. Ten-call SwingAxe burst accepts 2 and drops 8.
 2. Ordinary burst adds no rate-limit strikes.
@@ -60,7 +60,7 @@ The implementation validates payloads before rate limiting; ordinary over-limit 
 ## Saved candidate and restoration
 
 - Pre-change backup: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v52_Pre_P1A4_Net_Backup_20261217.rbxl`.
-- Candidate saved to: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_LOCAL_20261217.rbxl`.
+- Candidate saved to: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL_20261217.rbxl`.
 - The saved local candidate was reopened successfully in Rustudio.
 - Final reopened session: Edit mode, 200 instances, `unsaved_changes=false`.
 - `Net`, `Config`, and the test module were re-read from the reopened file.
