@@ -414,3 +414,17 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Tests used ProfileStore's in-memory mock; Roblox API services were unavailable. Eleven live-only checks remain SKIP, not PASS. No real player profile, production DataStore, cloud save, publish, purchase, receipt, Robux, or Creator Hub operation occurred.
 - P1-A4 remains verified in this isolated candidate only; main published PlaceVersion 44 is unchanged.
 - P1-A5 migration remains safe and non-destructive for the known schema. The legacy `encyclopedia` field remains intact when present, but semantic conversion to Tree Index is still pending because no verified runtime writer or representative persisted shape was found in repository code. Do not invent a conversion or inspect real production profiles.
+
+---
+
+## 2026-12-17 — Daily engineering retrospective and post-restart checkpoint
+
+- Added [[Daily Engineering Retrospective 2026-12-17]] covering the owner-requested window from 06:00 PHT to approximately 22:24 PHT.
+- Consolidates today's PRs #25–#49. PR #38 was an unmerged draft superseded by #39; PR #14 remains the one open historical Batch B review.
+- Records Phase 0 evidence classes, Phase 1 kickoff, original/repaired GLB audit, Claude #1's limited original-file report, P1-A4/P1-A5 implementation and verification, and remaining blockers.
+- Adds specific process lessons for ChatGPT and Claude agents, including the Local Plugin versus Open Place mistake, unsaved-state hard stop, requirement-level testing, and clear evidence labels.
+- Post-restart Rustudio readback: open DataModel was isolated ChopATree_Phase0_Test v52, Edit mode, 200 instances, unsaved_changes=true. The FINAL3 filename had been imported as a local plugin; the plugin was running without reported plugin errors. This did not prove FINAL3 was open as a place.
+- A copy of the open test-place state was saved to /data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_pre_candidate_open_backup_20261217.rbxl (132,897 bytes; 200 instances). Rustudio confirmed the open place was unchanged.
+- Open Place for FINAL3 was refused because the current test-place session had unsaved changes. discard_changes was not used. No further Rustudio changes or cloud save/publish occurred in the final inspection.
+- The earlier P1-A5 evidence still records the FINAL3 file as saved and reopened before restart. Next session must open that exact .rbxl with Open Place and verify before any further tests.
+- No main-place edits, production DataStore/profile operations, permanent asset uploads, purchases, Robux spend, or publish occurred during this final checkpoint.
