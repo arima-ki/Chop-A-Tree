@@ -11,7 +11,7 @@ This is the consolidated navigation page for evidence. The dated evidence report
 | Evidence item | Verdict | Detailed record |
 |---|---|---|
 | Historical Phase 0 Studio regression | 161 passed, 0 failed, 11 LIVE-ONLY skipped | [[Phase Tracker]] and [[02 Game/00 Overview/Nugget Concept Master Guide#11.2 Phase 0 finishing process|Master Guide v1.1 — Phase 0 finishing process]] |
-| Batch A boot/network | PASS WITH EVIDENCE LIMITATIONS | [[03 Development/01 Phase 0 - Foundation/01 Batch A - Boot and Network/02 Evidence and Results/Phase0-Batch-A-Live-Evidence-2026-12-15]] |
+| Batch A boot/network | PASS WITH EVIDENCE LIMITATIONS | [[Phase 0 Batch A Live Evidence]] |
 | Tier B synthetic cross-server handoff | LIVE PASS — synthetic test only | [[Phase 0 Tier B Live Evidence]] |
 | Batch B R2 live player-data run | B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; cleanup unknown | [[Phase0 BatchB Approval Scope]] and [[Dev Log]] |
 | Batch B historical Studio Mock | H0–H14 15/15 PASS | [[Phase0 BatchB FakeStore Live Evidence]] |

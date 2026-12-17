@@ -45,7 +45,7 @@ updated: 2026-12-17
 Scope: Loader · Config · Net · Data (ProfileStore) · Analytics · receipt handler skeleton · anti-exploit basics. **No gameplay.**
 Deliverables: modules, a test place, save round-trip tests, a test receipt product.
 Acceptance:
-- [ ] Bad remotes rejected: PARTIAL overall. Batch A live T2 payload validation PASS (1 valid handled, 4 invalid rejected); T3a cadence PASS (15/15, zero strikes); T3b burst outcome PASS (3 handled, 7 rejected) but procedure PARTIAL due reported misclick. Network type was not recorded and numeric RTT is not measured. See [[Phase0-Batch-A-Live-Evidence-2026-12-15]].
+- [ ] Bad remotes rejected: PARTIAL overall. Batch A live T2 payload validation PASS (1 valid handled, 4 invalid rejected); T3a cadence PASS (15/15, zero strikes); T3b burst outcome PASS (3 handled, 7 rejected) but procedure PARTIAL due reported misclick. Network type was not recorded and numeric RTT is not measured. See [[Phase 0 Batch A Live Evidence]].
 - [ ] A profile saves and loads: PARTIAL. Tier B proves only the synthetic cross-server handoff. Batch B R2 B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; exact-key cleanup is not confirmed. R2 is consumed. The separate R3 candidate passed H0–H15 16/16 in Studio MOCK, but no R3 live DataStore request or player-profile operation occurred. Fresh-live-server player persistence, live failure/throttling and shutdown behavior remain unverified.
 - [x] A second server cannot take over a held synthetic profile: PASS (LIVE, 2026-12-15). A released after 18 writes; a distinct server then acquired, wrote 3 records, released, and a later readback session released. See [[Phase 0 Tier B Live Evidence]].
 - [ ] An analytics test event logs: PARTIAL. Studio accepts the calls; Creator Hub delivery is not verified.
@@ -59,7 +59,7 @@ The synthetic cross-server ProfileStore handoff passed in the isolated test expe
 
 ## Phase 0 Batch A live evidence (2026-12-15)
 
-**Batch A: PASS WITH EVIDENCE LIMITATIONS.** In the isolated test place, live T2 validation, T3a cadence, T3b burst outcome, Loader require/init failure handling, restoration, and final boot were observed. T3b procedure is PARTIAL due a reported misclick; network type and numeric RTT remain UNVERIFIED; final A1/A5 live smoke was owner-reported without a screenshot, with Studio Play corroboration. Restored test place is PlaceVersion 33, with original Main restored and temporary fixtures removed. Full evidence: [[Phase0-Batch-A-Live-Evidence-2026-12-15]].
+**Batch A: PASS WITH EVIDENCE LIMITATIONS.** In the isolated test place, live T2 validation, T3a cadence, T3b burst outcome, Loader require/init failure handling, restoration, and final boot were observed. T3b procedure is PARTIAL due a reported misclick; network type and numeric RTT remain UNVERIFIED; final A1/A5 live smoke was owner-reported without a screenshot, with Studio Play corroboration. Restored test place is PlaceVersion 33, with original Main restored and temporary fixtures removed. Full evidence: [[Phase 0 Batch A Live Evidence]].
 
 ## Phase 0 Batch B source audit and Studio preparation (2026-12-15 to 16)
 
@@ -105,7 +105,7 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 
 Do not publish or execute any live DataStore operation under the consumed R2 approval. Any R3 live test requires a separately reviewed, exact scope approval and fresh preflight. Continue using the Phase 0 overview and latest Dev Log as the navigation/status entry points.
 
-Evidence links: Batch A [[Phase0-Batch-A-Live-Evidence-2026-12-15]] · Batch B plan [[Phase0 BatchB Data Session Audit and Test Plan]] · Batch B Studio mock evidence [[Phase0 BatchB FakeStore Live Evidence]].
+Evidence links: Batch A [[Phase 0 Batch A Live Evidence]] · Batch B plan [[Phase0 BatchB Data Session Audit and Test Plan]] · Batch B Studio mock evidence [[Phase0 BatchB FakeStore Live Evidence]].
 
 
 ## Phase 0 Batch B Studio fake-store evidence (2026-12-16)

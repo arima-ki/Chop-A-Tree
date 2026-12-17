@@ -245,7 +245,7 @@ Newest first. Add one entry per session. Use the Session Log template.
 - A5: restored Main to the original 11-line source and original four-module Loader order; deleted the temporary init fixture; re-read Main and confirmed Tests empty. Saved and reopened PlaceVersion 33 with unsaved_changes=false.
 - Rustudio Studio Play on restored version 33 independently logged successful Net, Analytics, Tier A/Tier B init and start, and final boot-complete message. This is Studio corroboration, not live-server evidence.
 - Owner reported a successful final live join with no errors and final message: “Tier A and Tier B probes started. PlayerData and ReceiptService were not started.” No screenshot was available because attachment capacity was exhausted. Record A1/A5 final live smoke as PASS, owner-reported, not screenshot-verified.
-- Overall Batch A verdict: PASS WITH EVIDENCE LIMITATIONS. Full evidence: [[Phase0-Batch-A-Live-Evidence-2026-12-15]]. Phase 0 overall remains incomplete; profile persistence, analytics delivery, receipts, and other acceptance checks remain open.
+- Overall Batch A verdict: PASS WITH EVIDENCE LIMITATIONS. Full evidence: [[Phase 0 Batch A Live Evidence]]. Phase 0 overall remains incomplete; profile persistence, analytics delivery, receipts, and other acceptance checks remain open.
 - No production place, production profile namespace, purchase, or Robux transaction was used.
 
 
