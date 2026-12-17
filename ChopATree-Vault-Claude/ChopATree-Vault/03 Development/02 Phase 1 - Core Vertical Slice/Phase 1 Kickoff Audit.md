@@ -113,3 +113,12 @@ Game Bible v1.1 §7.3 specifies: rate-limited calls are dropped/logged; strikes 
 
 Current `Data.newTemplate` includes `encyclopedia = {}` but not `treeIndex`, and Config sets `ProfileVersion = 1`. Master Guide v1.1 §7.2 specifies persisted Tree Index discovery state. Before Tree Index or planting persistence is implemented, design an explicit migration that preserves any existing discovery records. Reconcile uses of `encyclopedia` in code and existing profiles; do not simply rename or discard the field. Pet gameplay remains deferred; Pet Index presentation does not authorize pet acquisition or pet-state implementation.
 
+
+
+## 2026-12-17 — GLB-first map integration update
+
+The owner confirms that the existing model `ChopATreeTest_Map.glb` is already available. Claude #3 also referenced a repaired variant, `ChopATreeTest_Map_REPAIRED_launch_6biomes.glb`. The existing 3D model remains the visual source of truth; the 44-part native builder is not a replacement and must remain separate as an optional placeholder/anchor layer only if justified.
+
+Claude #3's package report is recorded with limitations in [[Phase 1 Map GLB Integration Handoff 2026-12-17]]. In summary, it reports a 44-part in-memory builder pass, 9 anchors, 860 mesh / 153 texture manifest entries with no permanent IDs, a test-place-only temporary-reference scan, and an `.rbxmx` file not loaded by Studio. Its reported anchors include assumptions/proposals and missing station/machine placements. These are owner-pasted report claims, not independently verified package results.
+
+**Updated gate:** do not integrate the native placeholder as the visual map. First compare original and repaired GLBs, inspect the actual source geometry and embedded/external assets, resolve permanent asset IDs, establish geometry-backed anchors, and demonstrate an Android/Rustudio-compatible import in the isolated test place. Main-place temporary-reference status remains UNKNOWN until a separately scoped read-only scan is completed. No place was changed as part of this documentation update.
