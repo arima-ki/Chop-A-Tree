@@ -40,6 +40,15 @@ Roles describe current owner-assigned responsibilities. Verify the active accoun
 6. Inspect the live Studio place if the task depends on current code, properties, runtime, or sync.
 7. Confirm the assigned task does not overlap another active agent's work.
 
+## Owner-facing explanation standard
+
+All agents must communicate substantive work in two connected layers:
+
+1. **Beginner explanation for the owner:** describe the goal, player-visible effect, and step-by-step behavior in plain language. Define unfamiliar words. Assume the owner is a beginner Roblox developer.
+2. **Full technical handoff:** preserve the exact files/paths, script types, identifiers, APIs, data flow, server/client responsibilities, logic, validation, edge cases, dependencies, test evidence, trade-offs and unresolved risks. Do not simplify away engineering complexity.
+
+Before implementation, explain what is changing, why, and what it will do. After implementation, explain what changed and how it works, then list tests and exact results, what was not tested, and the next step. Keep code identifiers and technical facts exact. This instruction applies equally to ChatGPT, all Claude accounts and future agents.
+
 ## Task packet
 ```text
 TASK ID:
