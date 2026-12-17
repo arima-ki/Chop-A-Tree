@@ -46,7 +46,7 @@ The implementation validates payloads before rate limiting; ordinary over-limit 
 15. Rate-attempt window resets after more than 60 seconds.
 16. New window requires exceeding 3× again and expired strikes reset.
 17. 25 over-3× strikes reach the configured kick threshold once.
-18. Player cleanup clears token-bucket state.
+18. Player cleanup clears token-bucket and rate-window state.
 
 ## Runtime observations
 
