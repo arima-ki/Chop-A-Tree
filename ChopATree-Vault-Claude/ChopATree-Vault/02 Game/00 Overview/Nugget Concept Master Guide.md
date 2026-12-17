@@ -353,7 +353,7 @@ Paid products must not bother free players. Coins buy deterministic items only. 
 ### 7.1 Server modules (build order)
 Loader (fixed start order), Config (every tunable number), Net (remote validation and rate limits), Data (ProfileStore, versioned, session locked), Analytics (one wrapper), ReceiptService (single receipt handler), then EconomyService, TreeService, ChopService, CarryService, BatService, PlotService, SpecimenService, SpectacleDirector, WeatherService, TrainingService. Rules: `--!strict` everywhere; one Trove per player; no polling loops; EconomyService recomputes a plot's rate when the plot changes and credits by elapsed time.
 
-### 7.2 Save data (ProfileStore, version 1)
+### 7.2 Save data (ProfileStore, version 2)
 Not saved: a carried stump, a struck area, a training session. All times are server UTC.
 
 | Field | Content |
@@ -372,6 +372,8 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | goals, season | Progress, season id and points |
 | queue | Seed machine queue |
 | onboarding, stats | Step reached, counters |
+
+**Version 2 compatibility rule (2026-12-17):** v1→v2 creates missing `treeIndex` and `petIndex` tables without replacing existing Index records. If a v1 profile contains the legacy `encyclopedia` field, migration preserves it unchanged; new v2 profiles do not create that field and new systems must write to `treeIndex`. The exact legacy persisted record shape is not verified, so no conversion is attempted until a representative non-production fixture exists. `petIndex` is a schema placeholder only; pet acquisition, ownership and gameplay remain deferred. The migration runs before ProfileStore `Reconcile()` so a missing version cannot be silently replaced by the current template version.
 
 ### 7.3 Remotes
 Every remote goes through Net: check sender, types, ranges, then rate limit. The server re-checks everything.
@@ -393,7 +395,7 @@ Every remote goes through Net: check sender, types, ranges, then rate limit. The
 
 Server to client remotes carry display data only.
 
-**Rate-limit policy (technical debt F2 resolved by decision).** A call over the rate limit is dropped and logged. It adds a strike only when the player exceeds three times the allowed rate inside the window; an ordinary lag burst never kicks. Invalid payloads add a strike each. Kick on strike threshold. The change and its tests are scheduled in the Phase 0 finishing process.
+**Rate-limit policy (technical debt F2 resolved by decision).** A call over the rate limit is dropped and logged. It adds a strike only when the player exceeds three times the allowed rate inside the window; an ordinary lag burst never kicks. Invalid payloads add a strike each. Kick on strike threshold. The change and its tests were implemented and Studio-verified in the isolated Phase 0 test-place v52 local candidate on 2026-12-17; the main published experience was not modified or published.
 
 ### 7.4 Purchases and receipts
 One receipt handler, registered exactly once with the currently supported receipt API (verify at implementation). It maps the product key to a grant. Idempotent and saved first: store the PurchaseId in the profile in the same update as the grant, and report granted only after the profile save is confirmed. If the player is not in the server, the profile is not loaded or the save fails, report not processed yet so Roblox retries. Never grant from the client; a client purchase-finished signal is for interface and analytics only.
@@ -579,7 +581,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 | P0-1 | Studio verification of modules (MOCK/STUDIO) | PASS: 161 passed, 0 failed, 11 LIVE-ONLY skipped (historical aggregate) |
 | P0-2 | Repaired source and test harness archive with hashes; preserve pre-repair backup | PASS; archived source fingerprints verified |
 | P0-3 | Isolated test experience | Place 122381743902063; universe 10787052135 |
-| P0-4 | Technical debt and hardening | F2 rate-limit strike-policy change is scheduled, not implemented. Other findings remain tracked in Technical Debt Register. |
+| P0-4 | Technical debt and hardening | F2 rate-limit strike-policy change implemented and Studio-verified in isolated v52 local candidate (2026-12-17); not published or adopted in main experience. Other findings remain tracked in Technical Debt Register. |
 | P0-5 | Batch A boot/network | PASS WITH EVIDENCE LIMITATIONS (2026-12-15); see Phase Tracker and Batch A evidence note |
 | P0-6 | Batch B data/session | Owner approved **B1–B5 + B10 only** on 2026-12-16. Studio preflight is complete; live execution has not occurred. |
 | P0-7 | Batch C analytics delivery/budget | Scheduled before Phase 2 exit; separately gated |

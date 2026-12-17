@@ -55,6 +55,14 @@ See [[Phase0 BatchB Approval Scope]] and [[Dev Log]] for the source-backed R2/R3
 6. Relevant system notes and [[Script Registry]]
 7. [[Technical Debt Register]]
 
+## Mandatory owner-facing explanation standard
+
+Every AI agent must explain substantive development work for an owner who is still learning Roblox development. Use clear, everyday language and explain the behavior step by step; define unfamiliar terms instead of assuming the owner knows them. Explain what the player does, what the game/server does in response, what gets changed or saved, and what the player experiences.
+
+**Keep the full technical work.** Beginner-friendly wording must not remove architecture, logic, exact script paths/types, APIs, code, validations, edge cases, test plans, trade-offs or evidence. Present both the simple explanation and the precise implementation details. For code, always explain where it goes, what it connects to and how it works. Before implementation, explain the intended change and its effect; afterward, report exact files changed, tests and evidence, what remains unverified, risks and next steps.
+
+For substantial work, organize the response as: big picture → step-by-step behavior → exact implementation → verification/evidence → remaining work. This standard applies to ChatGPT, every Claude account and any future AI agent.
+
 ## Non-negotiable rules
 
 - Inspect current code and runtime before changing them.

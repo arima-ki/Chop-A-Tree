@@ -27,12 +27,12 @@ source: nugget_concept.pdf (Data & Remotes tab)
 | ReceiptService | The single Developer Product receipt handler | Data, Config |
 | EconomyService | Income rate, lazy accrual, offline credit, shops, boosts | Data, Config, Analytics |
 | Tree/Chop/Carry/BatService | Trees, damage, stumps, bats | Net, Config |
-| Plot/SpecimenService | Planting, shovel, species, encyclopedia, pedestals | Net, Data, Config |
+| Plot/SpecimenService | Planting, shovel, species, Tree Index, pedestals | Net, Data, Config |
 | SpectacleDirector, WeatherService | Event and weather rolls | Config, Analytics |
 | TrainingService | Stations, SP, walk speed | Data, Config |
 
-## Save data (ProfileStore profile v1)
-`version` · `coins` (double) + `lastCreditedAt` (server UTC) · `axeTier` 1–6 · `stationTier` 1–5 · `runMultiplierLevel` 0–8 · `sp` · `speedBoost` (rules OPEN) · `purchases` (recent PurchaseIds, saved with each grant) · `stumps`/`seeds` (counts per species) · `specimens` (id, species, tier, size, mutation, stolen count cap 3, origin, created) · `plot` (expansion, planted specimens with x, z, plantedAt, totems, pedestals) · `encyclopedia` · `goals`/`season` · `queue` (species, startedAt) · `onboarding`/`stats`. `storage` REMOVED.
+## Save data (ProfileStore profile v2)
+`version` · `coins` (double) + `lastCreditedAt` (server UTC) · `axeTier` 1–6 · `stationTier` 1–5 · `runMultiplierLevel` 0–8 · `sp` · `speedBoost` (rules OPEN) · `purchases` (recent PurchaseIds, saved with each grant) · `stumps`/`seeds` (counts per species) · `specimens` (id, species, tier, size, mutation, stolen count cap 3, origin, created) · `plot` (expansion, planted specimens with x, z, plantedAt, totems, pedestals) · `treeIndex` (discovery and first-unlocked UTC timestamp) · `petIndex` (discovery only where applicable; no pet acquisition) · `goals`/`season` · `queue` (species, startedAt) · `onboarding`/`stats`. `storage` REMOVED.
 
 **Not saved:** carried stump, struck area, training session. All times server UTC. Compact records (ids/enums). Watch profile size vs DataStore limits (verify).
 
@@ -84,7 +84,7 @@ Server → client (display only): toast, stump state, struck area, spectacle ann
 One wrapper. Limit 120 + 20 × CCU requests/min, so log transactions and aggregates, never per-second ticks.
 - **Funnel:** 1 joined · 2 first swing · 3 first tree felled · 4 stump picked up · 5 reached lobby · 6 first seed converted · 7 first tree planted · 8 bought Stone axe · 9 first training · 10 took part in a spectacle · 11 first stump stolen or lost
 - **Economy sources:** TreeIncome, OfflineEarnings, GoalReward, CoinProduct. **Sinks:** AxeShop, Station, RunMultiplier, Totem, Expansion, StoragePedestal
-- **Custom events** (max 100 names): TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, EncyclopediaDiscovery, ProductPrompted, ProductGranted, BoostActivated, GoalClaimed
+- **Custom events** (max 100 names): TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, EncyclopediaDiscovery (legacy analytics event name retained for event continuity), ProductPrompted, ProductGranted, BoostActivated, GoalClaimed
 - Sampled server memory event; check Error Report one hour after every publish.
 
 ## Verify before implementing
@@ -92,4 +92,4 @@ Receipt API · DataStore size/rate limits · ordered storage for boards · analy
 
 
 > [!note] Owner-approved design update — 2026-12-17
-> The old `encyclopedia` profile concept is superseded at the design level by `treeIndex` and `petIndex` discovery records as described in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1 and [[Tree Index, Pet Index and HUD Specification]]. This is not an approved live schema migration. Inspect the actual profile implementation, decide whether a migration/version bump is required, and preserve legacy discovery data before changing persistence. Pet acquisition and gameplay remain deferred.
+> The old `encyclopedia` profile concept is superseded at the design level by `treeIndex` and `petIndex` discovery records as described in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] and [[Tree Index, Pet Index and HUD Specification]]. A v1→v2 migration is now implemented and Studio-tested in the isolated Phase 1 local development candidate only. It creates missing Index tables and preserves an existing `encyclopedia` field unchanged; it does not convert legacy records because their exact saved shape is unverified. Main published PlaceVersion 44 remains on profile version 1 and has not been modified. Pet acquisition and gameplay remain deferred.

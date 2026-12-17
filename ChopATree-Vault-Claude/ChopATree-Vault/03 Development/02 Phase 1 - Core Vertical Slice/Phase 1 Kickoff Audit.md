@@ -107,11 +107,15 @@ Feature definition of done also requires PC and phone compatibility, 2+ clients 
 
 ### P1-A4 — Net rate-limit behavior
 
-Game Bible v1.1 §7.3 specifies: rate-limited calls are dropped/logged; strikes are added only above 3× the allowed rate within the strike window, avoiding kicks for ordinary mobile lag bursts. Current main-place `Net.process` sends every `bucket.tokens < 1` condition to `reject`; `reject` always calls `addStrike`. This is a source/design mismatch. Existing NetTests require review because they may encode the legacy immediate-strike behavior. Do not add Phase 1 remotes until Net, Config and tests agree with the current approved policy.
+The original implementation sent every token-bucket overage to `reject`, adding a strike for ordinary mobile lag bursts. A complete correction is now implemented in the isolated Phase 0 test-place v52 local candidate and Studio-verified on 2026-12-17. It validates payloads before rate limiting, drops/logs ordinary overages without strikes, and adds rate-limit strikes only after valid attempts exceed 3× the configured per-remote allowance inside the strike window. Invalid payloads still add strikes.
+
+Evidence: `NetRateStrikePolicyTests` 18/18 PASS; Receipt Ledger MOCK 15/15 PASS; Analytics MOCK 13/13 PASS; 15/15 selected scripts compile; actual client/server RemoteEvent burst accepted 2/10 SwingAxe calls, logged 8 drops and added 0 strikes. Final saved candidate: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL3_20261217.rbxl`; reopened successfully with 200 instances and `unsaved_changes=false`. The reopened candidate's Net suite passed 18/18 again, and Net/Config/test source matched the GitHub snapshot byte-for-byte. See [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Review Candidates/2026-12-17 P1-A4 Net Rate Strike Policy Implementation/README]] and its Studio verification report.
+
+**Scope limit:** this is an isolated local candidate, not a change to the main published experience (PlaceVersion 44) and not a published test-place update. Adopt and reverify the candidate source in the Phase 1 local development place before registering Phase 1 remotes.
 
 ### P1-A5 — profile schema migration
 
-Current `Data.newTemplate` includes `encyclopedia = {}` but not `treeIndex`, and Config sets `ProfileVersion = 1`. Master Guide v1.1 §7.2 specifies persisted Tree Index discovery state. Before Tree Index or planting persistence is implemented, design an explicit migration that preserves any existing discovery records. Reconcile uses of `encyclopedia` in code and existing profiles; do not simply rename or discard the field. Pet gameplay remains deferred; Pet Index presentation does not authorize pet acquisition or pet-state implementation.
+Main published PlaceVersion 44 still has `Data.newTemplate` with `encyclopedia = {}` but no `treeIndex`, and Config `ProfileVersion = 1`. The separate Phase 1 local development candidate now implements schema v2 and a v1→v2 migration. It creates missing `treeIndex`/`petIndex` tables, preserves an existing legacy `encyclopedia` value unchanged, validates all relevant types before mutation, and runs before `Profile:Reconcile()`. The exact persisted legacy `encyclopedia` shape is unverified, so conversion into Tree Index is deliberately pending; do not inspect production profiles or guess the record format. Pet Index is a schema placeholder only; pet acquisition/state remains deferred.
 
 
 
@@ -122,3 +126,15 @@ The owner confirms that the existing model `ChopATreeTest_Map.glb` is already av
 Claude #3's package report is recorded with limitations in [[Phase 1 Map GLB Integration Handoff 2026-12-17]]. In summary, it reports a 44-part in-memory builder pass, 9 anchors, 860 mesh / 153 texture manifest entries with no permanent IDs, a test-place-only temporary-reference scan, and an `.rbxmx` file not loaded by Studio. Its reported anchors include assumptions/proposals and missing station/machine placements. These are owner-pasted report claims, not independently verified package results.
 
 **Updated gate:** do not integrate the native placeholder as the visual map. First compare original and repaired GLBs, inspect the actual source geometry and embedded/external assets, resolve permanent asset IDs, establish geometry-backed anchors, and demonstrate an Android/Rustudio-compatible import in the isolated test place. Main-place temporary-reference status remains UNKNOWN until a separately scoped read-only scan is completed. No place was changed as part of this documentation update.
+
+
+### P1-A5 owner update — local schema v2 candidate (2026-12-17)
+
+The owner-approved next step has been implemented in a separate Phase 1 local development candidate derived from a local copy of main PlaceVersion 44. A pre-change backup is preserved. The candidate also incorporates the verified P1-A4 Net policy.
+
+- `Config.Data.ProfileVersion = 2`; `Data.newTemplate` adds independent `treeIndex` and `petIndex` tables and does not create a new `encyclopedia` field.
+- The v1→v2 migration preserves any legacy `encyclopedia` field exactly as found, never overwrites existing Index records, validates all relevant types before writing, and executes before `Profile:Reconcile()`.
+- MOCK migration tests prove legacy nested values survive, existing Index tables remain intact, migration is idempotent, malformed fields fail closed without partial writes, and missing versions are rejected before Reconcile can mask the missing version.
+- Verification on saved/reopened candidate: full Phase 0 suite 170 PASS / 0 FAIL / 11 SKIP; P1-A4 suite 18/18 PASS; 23/23 source compile; client/server transport PASS.
+- Limitation: no exact legacy Encyclopedia saved record schema was found in runtime code or verified fixtures. Its raw field is retained, but conversion/display in the new Tree Index is not claimed. A fixture-backed adapter remains pending.
+- No production DataStore/profile, live Roblox save/publish, purchase, receipt or Robux action occurred. Main PlaceVersion 44 remains untouched at profile version 1. See [[03 Development/02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-17 P1-A5 Profile Schema v2 Migration/README]].

@@ -212,3 +212,10 @@ No live production server, production DataStore, profile record, purchase, recei
 - Phase 1 acceptance: NOT STARTED.
 
 Production place was opened only as a local copy for read-only inspection; it was not modified or published. No live DataStore, purchase, receipt or Robux operation was performed.
+
+
+### 2026-12-17 — isolated Phase 1 candidate update (P1-A4 + P1-A5)
+
+A separate local candidate derived from a local copy of main PlaceVersion 44 now includes the approved P1-A4 Net rate-strike policy and a ProfileStore v1→v2 migration. This does not alter the production-place inventory above: main v44 remains version 1 and unchanged.
+
+The candidate's migration creates missing `treeIndex` and `petIndex`, preserves legacy `encyclopedia` data unchanged, validates before mutation, and runs before `Reconcile()`. The exact legacy record shape is unknown, so semantic conversion is deferred. Full Phase 0 suite 170/0/11, P1-A4 suite 18/18, compile 23/23, and client/server transport checks passed. All persistence tests used the mock store; no production DataStore or real profile was accessed. Map/asset and gameplay gates remain open.

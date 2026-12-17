@@ -378,3 +378,39 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Corrected direction: the existing GLB is the visual source of truth. The 44-part builder is optional placeholder/anchor/collision material only if a demonstrated need exists; it must not replace or be integrated over the actual map by default. Preserve the original GLB and compare it explicitly with the repaired variant.
 - Added [[02 Phase 1 - Core Vertical Slice/Phase 1 Map GLB Integration Handoff 2026-12-17]] with evidence boundaries, deliverables and independent follow-ups for Claude #1 (mobile import/asset pipeline feasibility) and Claude #2 (design/anchor QA). Claude #3 remains package owner. One active writer per task; other Claudes must not edit its package or Studio place.
 - No Roblox place was opened, edited, imported into, saved or published during this documentation update. Main experience remains protected. Asset upload, permanent IDs, main-place `rbxtemp://` scan, actual GLB import, scale, playtest and mobile performance remain UNVERIFIED / UNKNOWN.
+
+
+## 2026-12-17 — P1-A4 Net rate-strike policy implementation (ChatGPT / Rustudio / GitHub)
+
+- Audited the live Edit DataModel in the isolated `ChopATree_Phase0_Test` v52 place and compared active `Net` with the prior validation-order-only candidate. The old candidate did not implement the 3× strike threshold.
+- Created a local pre-change backup, then updated only `ServerScriptService.Server.Net` and `ReplicatedStorage.Shared.Config`; added a Studio-only `NetRateStrikePolicyTests` module under `ServerScriptService.Server.Tests`.
+- `Config.Net.RateStrikeMultiplier = 3`. Net now validates sender and payload before token-bucket handling, counts valid attempts per player/per remote inside `StrikeWindowSeconds` (the attempt window expires only after the duration is exceeded, matching `addStrike`), drops/logs ordinary overages without strikes, and strikes only on over-limit calls after the calculated 3× threshold. Invalid payloads continue to add strikes. Player cleanup clears the added state.
+- Studio deterministic suite: **18/18 PASS**. Existing Receipt Ledger MOCK: **15/15 PASS**. Existing Analytics MOCK: **13/13 PASS**. All 14 ServerScriptService LuaSourceContainers and Config compile: **15/15 PASS**.
+- Actual client/server RemoteEvent test using the real `Config.RateLimits.SwingAxe`: 10 calls produced 2 accepted handler executions, 8 logged drops and 0 rate-limit strikes. A separate client/server malformed-then-valid payload test showed the invalid payload was rejected/struck and the next valid request reached its handler.
+- Studio Play reported no runtime errors. Expected warnings came from deliberately rate-limited requests and injected fake failures in existing MOCK suites.
+- Saved and reopened the local candidate at `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL3_20261217.rbxl`; final Edit session: 200 instances, `unsaved_changes=false`. The main published place and isolated published version 52 were not saved to or published. No live DataStore/profile/purchase/receipt/Robux operations occurred.
+- Source, test and verification package recorded under [[01 Phase 0 - Foundation/06 Source Snapshots/Review Candidates/2026-12-17 P1-A4 Net Rate Strike Policy Implementation/README]]. P1-A4 is implemented and verified in the local candidate; it must be adopted/reverified in the Phase 1 local development place before Phase 1 remotes are added.
+
+
+## 2026-12-17 — Phase 1 local candidate P1-A4 + P1-A5 profile schema v2
+
+- Built a separate local development candidate from a local copy of main PlaceVersion 44; preserved a pre-change backup. No published place or production data was changed.
+- Integrated P1-A4 Net policy and implemented Config profile version 2. The v1→v2 migration creates missing `treeIndex` and `petIndex`, preserves existing Index tables, and keeps any legacy `encyclopedia` field unchanged. It validates all relevant types before mutation and runs before ProfileStore `Reconcile()`.
+- New v2 profiles do not include `encyclopedia`; the new canonical field is `treeIndex`. Legacy conversion remains pending because the actual persisted shape is not verified; no real profile was inspected. `petIndex` is only an empty schema placeholder, not pet gameplay.
+- Verification on the saved/reopened FINAL2 candidate: Phase 0 suite **170 PASS / 0 FAIL / 11 SKIP**; P1-A4 Net suite **18/18 PASS**; 23/23 source compile checks; actual client/server transport accepted 2/10 valid burst calls, dropped 8 without strikes, and rejected/struck malformed payload while accepting the next valid call.
+- All profile tests used the in-memory mock. No live DataStore, production profile, cloud save, publish, purchase, receipt, Robux or Creator Hub operation occurred. Main published PlaceVersion 44 remains unchanged and profile version 1.
+- Candidate and evidence: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-17 P1-A5 Profile Schema v2 Migration/README]].
+
+
+## 2026-12-17 — Post-merge FINAL3 retest and source parity (ChatGPT / Rustudio + GitHub)
+
+- Confirmed PR #49 merged to `main` at `9e71bfaa2e9bcd3bede3a9c8fc3eb957db451888`. The merge contains local candidate source snapshots and project documentation; it did not publish the Roblox experience or change production data.
+- Codex's code review completed with no major findings. No completed separate security-review result was returned; this is not a security certification.
+- Reopened `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl` in Rustudio Android and reran the full Phase 0 test runner: **170 PASS, 0 FAIL, 11 SKIP**.
+- Module results: Core 23 PASS / 0 FAIL / 1 SKIP; Net 54 / 0 / 2; Data 47 / 0 / 4; Analytics 28 / 0 / 2; Receipt 18 / 0 / 2.
+- Explicitly confirmed the new `migration-before-Reconcile preserves legacy data and existing Index records` regression as **PASS**.
+- Rechecked all nine Luau source files against the merged GitHub `main` snapshots: **9/9 byte-for-byte identical**.
+- Stopped Play, restored `Phase0Tests.Disabled=true`, and saved the same local candidate file. Final Rustudio session is Edit mode, `unsaved_changes=false`, with `roblox_place=null`.
+- Tests used ProfileStore's in-memory mock; Roblox API services were unavailable. Eleven live-only checks remain SKIP, not PASS. No real player profile, production DataStore, cloud save, publish, purchase, receipt, Robux, or Creator Hub operation occurred.
+- P1-A4 remains verified in this isolated candidate only; main published PlaceVersion 44 is unchanged.
+- P1-A5 migration remains safe and non-destructive for the known schema. The legacy `encyclopedia` field remains intact when present, but semantic conversion to Tree Index is still pending because no verified runtime writer or representative persisted shape was found in repository code. Do not invent a conversion or inspect real production profiles.

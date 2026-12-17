@@ -37,7 +37,7 @@ Pickup by ProximityPrompt (server rechecks distance, free stump, empty slot, not
 Hit works **only on a player carrying a stealable stump**, only in biome zones beyond the entrance strip, never in lobby, strip, or while training. Cooldown 3 s. Fling 10 m (~35 studs) with ragdoll ≥ 1 s (DRAFT) and the stump drops. Victim immune 3 s, new thief 2 s (DRAFT). One bat button on mobile, one key on PC. Known risk R7: a veteran can still take a newcomer's Tier 1 stump.
 
 ## S6 Lobby delivery and specimens
-Entering the lobby zone anywhere moves the stump into inventory. Ordinary stumps are counts (no limit). Special stumps (Tier 4+, event, or stolen ≥ 1) are individual records. Delivery triggers an encyclopedia check and analytics event.
+Entering the lobby zone anywhere moves the stump into inventory. Ordinary stumps are counts (no limit). Special stumps (Tier 4+, event, or stolen ≥ 1) are individual records. Delivery triggers a Tree Index discovery check and analytics event.
 
 ## S7 Seed machine (KEEP)
 One per base. 3 s per stump → seed of the same species. Convert All runs in the background. Seed keeps provenance. Queue saved with timestamps and resumes after rejoin. Paid skips REJECTED.
@@ -46,7 +46,7 @@ One per base. 3 s per stump → seed of the same species. Convert All runs in th
 8 fixed plots; others view only. Free placement on clear ground in own plot, server-checked. Size rolled once at first planting, then locked. Mutation only on fresh seeds. Shovel destroys a tree and returns nothing, after a confirm tap. **Storage REMOVED.** Expand Plot signboard (steps/start size OPEN).
 
 ## S9 Base showcase (PROPOSED)
-Pedestal shows a trophy replica of a best recorded specimen. Non-producing, own cap, unlocked by encyclopedia milestones, never sold.
+Pedestal shows a trophy replica of a best recorded specimen. Non-producing, own cap, unlocked by Tree Index milestones, never sold.
 
 ## S10 Tree income (replaces fruit)
 Each planted tree pays coins/s from planting. No fruit, no collecting, no Sell Stand, no growth wait. Rate from tier, type, size, mutation, totems. Lazy accrual: balance = saved + total rate × time since last update. Offline credit capped at 8 h with one toast. Delivering a stump gives no coins. Each tree/pedestal has a card: rarity, name, income/s, truthful "1 in N".
@@ -66,8 +66,8 @@ One per tier per plot, affects only its own tier within radius. Attributes: inco
 ## S15 Mutations and weather
 Each weather rolls on its own timer. When triggered, each online player has 25% chance of being struck: "Your land has been struck!", a small clear area on their own plot, never on a tree, gone after ~5 min (DRAFT). Fresh seeds only. Weather luck shifts only the size roll. Bloodmoon is the featured launch weather (limit rule OPEN).
 
-## S16 Encyclopedia (PROPOSED)
-Records discovery and lifetime bests, not possession. Species discovered on first delivery, grown on first planting. Milestones 25/50/75/100% reward status, pedestal slots, board points; never a currency.
+## S16 Tree Index (PROPOSED; supersedes Encyclopedia)
+Records discovery and lifetime collection history, not possession. Species discovered on first delivery, grown on first planting. Milestones 25/50/75/100% reward status, pedestal slots, board points; never a currency. The legacy profile field `encyclopedia` is compatibility-only and is not the canonical new save field.
 
 | Mutation | Source | Status |
 |---|---|---|
