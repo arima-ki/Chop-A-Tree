@@ -85,3 +85,8 @@ After reopening the saved local candidate, all three source files were fetched f
 | `Net.luau` | 8,025 | `7a09c42a11e23cbb8eac18cfb5f3cdb315f253f8` | PASS — identical |
 | `Config.luau` | 3,786 | `11cd7a57c4e9dbed8c344b2e9c6480a68f734614` | PASS — identical |
 | `NetRateStrikePolicyTests.luau` | 5,867 | `d6c8be566c3670b9160e6e7f26f52264130b05cd` | PASS — identical |
+
+
+## Known limitation — existing F7
+
+The new multiplier is stored in `ReplicatedStorage.Shared.Config`, so clients can read it. This is not a security boundary: all rate limiting and strike decisions remain server-side. Existing Technical Debt F7 (review whether replicated rate-limit/strike thresholds should be server-only) remains OPEN and was not changed as part of P1-A4.
