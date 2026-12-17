@@ -10,7 +10,7 @@ created: 2026-12-12
 # Conflicts and Superseded
 
 > [!warning] Read before building
-> The v0.3 PDF and the older tabs below are historical. [[Nugget Concept Master Guide]] v1.1 is now the design authority. Where an older note conflicts with v1.1, the Master Guide wins. The historical rows below are retained for auditability and are not pending owner questions.
+> The v0.3 PDF and the older tabs below are historical. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1 is now the design authority. Where an older note conflicts with v1.1, the Master Guide wins. The historical rows below are retained for auditability and are not pending owner questions.
 
 ## Historical feedback and v0.3 conflicts (superseded by Master Guide v1.1)
 | Topic                              | Earlier note (owner feedback on a draft)                | PDF v0.3 says                                 |
@@ -32,9 +32,9 @@ Fruit and fruit selling · Sell Stand · Robux-paid eggs and the Bloodveil Egg �
 
 ## Other discrepancies
 - The earlier note says "coins cannot be bought with Robux". v0.3 adds Coin Developer Products (approved).
-- The earlier note says eggs are bought with coins and Robux. v0.3 forbids paid random outcomes; eggs are deferred behind an OPEN gate.
+- The earlier note says eggs are bought with coins and Robux. D21 now definitively defers egg/pet gameplay past launch; if ever implemented, it must be earn-only. The split-balance gate was dropped. Do not treat this as an unresolved owner question.
 - The "Passive Tree Income rebuild with currency in millions and billions" was returned as a proposal and not applied to the doc.
 - Dev-log notes mention "Phase 0 first" and Studio work, but no evidence exists that anything was built. See [[Phase Tracker]].
 
 ## How to use this register
-Do not reopen the historical questions above. D18–D31 and the resolved v1.0 decisions are recorded in [[Decisions]] and [[Nugget Concept Master Guide]]. If new evidence reveals a real contradiction, record it as a new dated issue; do not silently revive a superseded v0.3 proposal.
+Do not reopen the historical questions above. D18–D31 are consolidated in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] and [[Decisions]]. D32–D33 record the later owner-confirmed Index and equipped-pet HUD presentation updates. If new evidence reveals a real contradiction, record it as a new dated issue; do not silently revive a superseded v0.3 proposal.
