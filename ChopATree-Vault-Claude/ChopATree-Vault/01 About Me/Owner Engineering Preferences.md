@@ -1,12 +1,12 @@
 ---
-title: Working Agreement
+title: Owner Engineering Preferences
 tags:
   - owner
   - process
 created: 2026-12-12
 ---
 
-# Working Agreement
+# Owner Engineering Preferences
 
 ## Owner's engineering preferences
 1. **Standards:** correctness, stability, maintainability, performance. Think through edge cases. Avoid unnecessary rewrites; preserve working systems.
