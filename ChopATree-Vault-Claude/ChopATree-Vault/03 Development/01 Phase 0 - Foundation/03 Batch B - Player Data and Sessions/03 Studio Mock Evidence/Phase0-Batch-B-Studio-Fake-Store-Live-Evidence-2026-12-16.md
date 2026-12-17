@@ -95,4 +95,4 @@ No real Batch B DataStore request was made. No live profile key was created, rea
 
 The Studio tests establish code-path behavior in Mock/fake-store conditions only. They do not establish real Roblox DataStore persistence, ProfileStore's live serialization/session lock, or server shutdown behavior.
 
-**D17 remains binding:** explicit owner approval of the exact Batch B live scope is required before any publish or live DataStore action. The exact plan and safeguards are in [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]].
+**D17 remains binding:** explicit owner approval of the exact Batch B live scope is required before any publish or live DataStore action. The exact plan and safeguards are in [[Phase0 BatchB DataSession Audit and TestPlan]].

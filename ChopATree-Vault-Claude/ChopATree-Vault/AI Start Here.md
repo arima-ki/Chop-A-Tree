@@ -43,7 +43,7 @@ The 2026-12-16 approval covered the single-use R2 run only: B1–B5 + B10 in the
 
 R3 uses a different namespace and run marker. **No R3 live-test approval is currently recorded.** Before any R3 publication or live DataStore operation, prepare and obtain renewed approval for the exact R3 scope, safeguards, rollback and stop conditions. B6 remains excluded; no real keepalive/observer UserId is configured; `ObserverUserId` remains nil.
 
-See [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/02 R2 - Historical Live Run/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]] and [[Dev Log]] for the source-backed R2/R3 record.
+See [[Phase0 BatchB Approval Scope]] and [[Dev Log]] for the source-backed R2/R3 record.
 
 ## Mandatory read order
 

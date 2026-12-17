@@ -172,7 +172,7 @@ created: 2026-12-12
 
 ## 2026-12-16 — Batch B guarded preflight staged and saved (ChatGPT / Rustudio / GitHub)
 
-- Recorded the owner's explicit approval for B1–B5 + B10 only in [[Phase0-Batch-B-Live-Approval-Scope-2026-12-16]]. B6, B7, B9 live request flooding, production, other player profiles, purchases/receipts, Robux, analytics delivery, and gameplay remain excluded.
+- Recorded the owner's explicit approval for B1–B5 + B10 only in [[Phase0 BatchB Approval Scope]]. B6, B7, B9 live request flooding, production, other player profiles, purchases/receipts, Robux, analytics delivery, and gameplay remain excluded.
 - Merged PR #15 stale-marker remediation at `7079beda9c15137d7d4068190ea44ecef7dc2e24`; merged PR #16 B5 release/B10 exact-key cleanup and approved-scope update at `2a5e80d50b738312fcdc61f0477321b8fa3e3e27`.
 - Reopened isolated test-place historical version 33. Its 85-line Config and 215-line Data sources matched their archived rollback files exactly after stripping Rustudio line-number display. Version 33 remains the exact Config/Data rollback baseline.
 - Reopened isolated test-place version 44, verified its Batch B Config and 255-line Data guard, then installed the archived guarded Batch B Main and server-only probe. Config and Data were unchanged; `Server.Tests` remained empty.
@@ -226,7 +226,7 @@ created: 2026-12-12
 - ProfileStore source inspection confirms a BindToClose path in live DataStore Access state: active profiles are saved with reason "Shutdown" and the shutdown handler waits for active load/save jobs. This is source evidence only, not live shutdown acceptance.
 - Read-only DataStore API scan found live entry points only in Data, Phase0TierBProbe, and the ProfileStore package. Tier B uses separate synthetic store/key identifiers and is not the player Data store.
 - Archived DataTests references TestKit and Fakes modules absent from the current repository tree. Do not restore DataTests alone and claim it is runnable.
-- Prepared [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]] on branch `phase0-batch-b-data-session-plan-2026-12-15`. Proposed live namespace: `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_`. Plan covers owner-only server probe, save confirmation, fresh-server rejoin, controlled shutdown, Studio fake-store failures, exact-key cleanup, and source restoration.
+- Prepared [[Phase0 BatchB DataSession Audit and TestPlan]] on branch `phase0-batch-b-data-session-plan-2026-12-15`. Proposed live namespace: `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_`. Plan covers owner-only server probe, save confirmation, fresh-server rejoin, controlled shutdown, Studio fake-store failures, exact-key cleanup, and source restoration.
 - No Batch B source changes, live DataStore key creation, real player profile access, publish, purchase, or Robux spend occurred. The plan remains DRAFT; D17 requires explicit owner approval of the specific live batch before execution.
 
 

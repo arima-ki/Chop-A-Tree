@@ -18,7 +18,7 @@ updated: 2026-12-17
 
 **Status: STUDIO PREFLIGHT PASS — LIVE BATCH B NOT RUN.**
 
-- The owner explicitly approved the exact isolated-test-place scope **B1–B5 + B10 only**. B6, B7, B9 live request flooding, production places/data, other player profiles, receipts, purchases, Robux, analytics delivery, and gameplay remain excluded. See [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/02 R2 - Historical Live Run/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]].
+- The owner explicitly approved the exact isolated-test-place scope **B1–B5 + B10 only**. B6, B7, B9 live request flooding, production places/data, other player profiles, receipts, purchases, Robux, analytics delivery, and gameplay remain excluded. See [[Phase0 BatchB Approval Scope]].
 - PR #15 stale-marker remediation merged into `main` at `7079beda9c15137d7d4068190ea44ecef7dc2e24`. PR #16 release/cleanup probe and approved-scope update merged at `2a5e80d50b738312fcdc61f0477321b8fa3e3e27`.
 - Historical isolated test-place version 33 Config (85 lines) and Data (215 lines) were each compared against their archived rollback source; both matched exactly after stripping Rustudio's line-number display. These are the exact rollback baselines.
 - Rustudio version 45 contains guarded Batch B `Main` and server-only `Phase0BatchBProbe`. Config remains on `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_`, owner UserId `1692466097`, exact test place/universe guards, no `ObserverUserId`, and `UseLiveStoreInStudio=false`. Data remains the 255-line guarded module. `Server.Tests` is empty.
@@ -75,7 +75,7 @@ Active Data compile: PASS (24 functions, 908 instructions opt1 / 946 O0). Archiv
 
 Final Rustudio state after cleanup: Save succeeded (Output seq386 and 388); Edit mode, version field 42, `unsaved_changes=false`, 194 instances, `Server.Tests` empty. This is Save-to-Roblox evidence, not Publish; current published version remains UNVERIFIED. No live Batch B DataStore request/key/profile operation, live rejoin, live second-server observation, live throttling or shutdown test, publish, production change, purchase, or Robux spend occurred. Status: **STUDIO PREPARATION PASS — LIVE BATCH B NOT RUN; B1–B5 + B10 OWNER-APPROVED**.
 
-See [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]], [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]], [[Phase0-Batch-B-Player-Profile-Probe-2026-12-16]], and [[Phase0-Batch-B-Main-Draft-2026-12-16]].
+See [[Phase0 BatchB DataSession Audit and TestPlan]], [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]], [[Phase0-Batch-B-Player-Profile-Probe-2026-12-16]], and [[Phase0-Batch-B-Main-Draft-2026-12-16]].
 
 ## Current Phase 0 acceptance work
 
@@ -87,7 +87,7 @@ See [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]], [[Phase0-Bat
 | C — analytics | Creator Hub event delivery and analytics budget are not verified. | Separately gated; no current live approval recorded. |
 | D — receipts | Real receipt delivery and Roblox retry/idempotency are not verified. | Separate test plan and explicit approval before any purchase or Robux spend. |
 
-The R2 approval is historical and single-use. It does not authorize a new R3 run. See [[Decisions]], [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/02 R2 - Historical Live Run/Phase0-Batch-B-Live-Approval-Scope-2026-12-16]], [[Dev Log]] and [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]].
+The R2 approval is historical and single-use. It does not authorize a new R3 run. See [[Decisions]], [[Phase0 BatchB Approval Scope]], [[Dev Log]] and [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]].
 
 ## Phase 1 acceptance (for later)
 - [ ] 8-tester playtest passes the kill criteria (see [[Game Bible]])
@@ -105,7 +105,7 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 
 Do not publish or execute any live DataStore operation under the consumed R2 approval. Any R3 live test requires a separately reviewed, exact scope approval and fresh preflight. Continue using the Phase 0 overview and latest Dev Log as the navigation/status entry points.
 
-Evidence links: Batch A [[Phase0-Batch-A-Live-Evidence-2026-12-15]] · Batch B plan [[Phase0-Batch-B-Data-Session-Audit-and-Test-Plan-2026-12-15]] · Batch B Studio mock evidence [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]].
+Evidence links: Batch A [[Phase0-Batch-A-Live-Evidence-2026-12-15]] · Batch B plan [[Phase0 BatchB DataSession Audit and TestPlan]] · Batch B Studio mock evidence [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]].
 
 
 ## Phase 0 Batch B Studio fake-store evidence (2026-12-16)
