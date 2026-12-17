@@ -73,3 +73,14 @@ The implementation validates payloads before rate limiting; ordinary over-limit 
 - No production DataStore, player profile, MarketplaceService receipt, purchase, Robux, or Creator Hub operation.
 - This proves the local isolated candidate behavior, not adoption in the main published experience.
 - The main experience PlaceVersion 44 and its source remain untouched.
+
+
+## Repository source parity
+
+After reopening the saved local candidate, all three source files were fetched from the GitHub implementation branch and compared byte-for-byte with Rustudio's current source. All three matched exactly:
+
+| File | Bytes | Git blob SHA | Parity |
+|---|---:|---|---|
+| `Net.luau` | 7,870 | `75a67714639c31b50fd96471bfce90dd53308478` | PASS — identical |
+| `Config.luau` | 3,786 | `11cd7a57c4e9dbed8c344b2e9c6480a68f734614` | PASS — identical |
+| `NetRateStrikePolicyTests.luau` | 5,456 | `d7f2b7ea60e5a5e9f7821f0a83b4bbb320a98341` | PASS — identical |
