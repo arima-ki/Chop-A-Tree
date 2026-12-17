@@ -3,7 +3,7 @@
 Date: 2026-12-17  
 Operator: ChatGPT via Rustudio on Android  
 Test place: `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`, published baseline v52  
-Candidate: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_LOCAL_20261217.rbxl`  
+Candidate: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL_20261217.rbxl`  
 Mode: Studio Edit / Studio Play (server and local client).
 
 ## Change under test
@@ -20,7 +20,7 @@ The implementation validates payloads before rate limiting; ordinary over-limit 
 
 | Test | Type | Result | What it establishes |
 |---|---|---|---|
-| NetRateStrikePolicyTests | STUDIO deterministic | **PASS — 17/17** | Ordinary burst, invalid payload order, invalid-token non-consumption, extra/missing arguments, exact 3× boundary, above-3× strike, window reset, kick threshold, cleanup |
+| NetRateStrikePolicyTests | STUDIO deterministic | **PASS — 18/18** | Ordinary burst, invalid payload order, invalid-token non-consumption, extra/missing arguments, exact 3× boundary, above-3× strike, window reset, kick threshold, cleanup |
 | ReceiptLedgerTests | MOCK in Studio | **PASS — 15/15** | Existing receipt-ledger fake-store regressions remain green |
 | AnalyticsMockTests | MOCK in Studio | **PASS — 13/13** | Existing analytics fake-service regressions remain green |
 | All selected server scripts + Config compile | Compile | **PASS — 15/15** | All 14 LuaSourceContainers under ServerScriptService and ReplicatedStorage.Shared.Config compiled |
@@ -42,10 +42,11 @@ The implementation validates payloads before rate limiting; ordinary over-limit 
 11. Both argument-count errors add strikes.
 12. Calls at 2× and 3× allowance are dropped without strikes.
 13. First rate-limited call above 3× allowance adds one strike.
-14. Rate-attempt window resets after 60 seconds.
-15. New window requires exceeding 3× again before a strike.
-16. 25 over-3× strikes reach the configured kick threshold once.
-17. Player cleanup clears token-bucket state.
+14. Exact 60-second boundary remains inside the strike window.
+15. Rate-attempt window resets after more than 60 seconds.
+16. New window requires exceeding 3× again and expired strikes reset.
+17. 25 over-3× strikes reach the configured kick threshold once.
+18. Player cleanup clears token-bucket state.
 
 ## Runtime observations
 
@@ -81,6 +82,6 @@ After reopening the saved local candidate, all three source files were fetched f
 
 | File | Bytes | Git blob SHA | Parity |
 |---|---:|---|---|
-| `Net.luau` | 7,870 | `75a67714639c31b50fd96471bfce90dd53308478` | PASS — identical |
+| `Net.luau` | 7,869 | `0f053a9f26dffa3819c69b90994bb7f36088dc55` | PASS — identical |
 | `Config.luau` | 3,786 | `11cd7a57c4e9dbed8c344b2e9c6480a68f734614` | PASS — identical |
-| `NetRateStrikePolicyTests.luau` | 5,456 | `d7f2b7ea60e5a5e9f7821f0a83b4bbb320a98341` | PASS — identical |
+| `NetRateStrikePolicyTests.luau` | 5,784 | `7953028729d6259f8268bcf140eadf8f141ff246` | PASS — identical |
