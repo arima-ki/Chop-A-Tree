@@ -115,7 +115,7 @@ Evidence: `NetRateStrikePolicyTests` 18/18 PASS; Receipt Ledger MOCK 15/15 PASS;
 
 ### P1-A5 — profile schema migration
 
-Current `Data.newTemplate` includes `encyclopedia = {}` but not `treeIndex`, and Config sets `ProfileVersion = 1`. Master Guide v1.1 §7.2 specifies persisted Tree Index discovery state. Before Tree Index or planting persistence is implemented, design an explicit migration that preserves any existing discovery records. Reconcile uses of `encyclopedia` in code and existing profiles; do not simply rename or discard the field. Pet gameplay remains deferred; Pet Index presentation does not authorize pet acquisition or pet-state implementation.
+Main published PlaceVersion 44 still has `Data.newTemplate` with `encyclopedia = {}` but no `treeIndex`, and Config `ProfileVersion = 1`. The separate Phase 1 local development candidate now implements schema v2 and a v1→v2 migration. It creates missing `treeIndex`/`petIndex` tables, preserves an existing legacy `encyclopedia` value unchanged, validates all relevant types before mutation, and runs before `Profile:Reconcile()`. The exact persisted legacy `encyclopedia` shape is unverified, so conversion into Tree Index is deliberately pending; do not inspect production profiles or guess the record format. Pet Index is a schema placeholder only; pet acquisition/state remains deferred.
 
 
 
@@ -126,3 +126,15 @@ The owner confirms that the existing model `ChopATreeTest_Map.glb` is already av
 Claude #3's package report is recorded with limitations in [[Phase 1 Map GLB Integration Handoff 2026-12-17]]. In summary, it reports a 44-part in-memory builder pass, 9 anchors, 860 mesh / 153 texture manifest entries with no permanent IDs, a test-place-only temporary-reference scan, and an `.rbxmx` file not loaded by Studio. Its reported anchors include assumptions/proposals and missing station/machine placements. These are owner-pasted report claims, not independently verified package results.
 
 **Updated gate:** do not integrate the native placeholder as the visual map. First compare original and repaired GLBs, inspect the actual source geometry and embedded/external assets, resolve permanent asset IDs, establish geometry-backed anchors, and demonstrate an Android/Rustudio-compatible import in the isolated test place. Main-place temporary-reference status remains UNKNOWN until a separately scoped read-only scan is completed. No place was changed as part of this documentation update.
+
+
+### P1-A5 owner update — local schema v2 candidate (2026-12-17)
+
+The owner-approved next step has been implemented in a separate Phase 1 local development candidate derived from a local copy of main PlaceVersion 44. A pre-change backup is preserved. The candidate also incorporates the verified P1-A4 Net policy.
+
+- `Config.Data.ProfileVersion = 2`; `Data.newTemplate` adds independent `treeIndex` and `petIndex` tables and does not create a new `encyclopedia` field.
+- The v1→v2 migration preserves any legacy `encyclopedia` field exactly as found, never overwrites existing Index records, validates all relevant types before writing, and executes before `Profile:Reconcile()`.
+- MOCK migration tests prove legacy nested values survive, existing Index tables remain intact, migration is idempotent, malformed fields fail closed without partial writes, and missing versions are rejected before Reconcile can mask the missing version.
+- Verification on saved/reopened candidate: full Phase 0 suite 170 PASS / 0 FAIL / 11 SKIP; P1-A4 suite 18/18 PASS; 23/23 source compile; client/server transport PASS.
+- Limitation: no exact legacy Encyclopedia saved record schema was found in runtime code or verified fixtures. Its raw field is retained, but conversion/display in the new Tree Index is not claimed. A fixture-backed adapter remains pending.
+- No production DataStore/profile, live Roblox save/publish, purchase, receipt or Robux action occurred. Main PlaceVersion 44 remains untouched at profile version 1. See [[03 Development/02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-17 P1-A5 Profile Schema v2 Migration/README]].

@@ -353,7 +353,7 @@ Paid products must not bother free players. Coins buy deterministic items only. 
 ### 7.1 Server modules (build order)
 Loader (fixed start order), Config (every tunable number), Net (remote validation and rate limits), Data (ProfileStore, versioned, session locked), Analytics (one wrapper), ReceiptService (single receipt handler), then EconomyService, TreeService, ChopService, CarryService, BatService, PlotService, SpecimenService, SpectacleDirector, WeatherService, TrainingService. Rules: `--!strict` everywhere; one Trove per player; no polling loops; EconomyService recomputes a plot's rate when the plot changes and credits by elapsed time.
 
-### 7.2 Save data (ProfileStore, version 1)
+### 7.2 Save data (ProfileStore, version 2)
 Not saved: a carried stump, a struck area, a training session. All times are server UTC.
 
 | Field | Content |
@@ -372,6 +372,8 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | goals, season | Progress, season id and points |
 | queue | Seed machine queue |
 | onboarding, stats | Step reached, counters |
+
+**Version 2 compatibility rule (2026-12-17):** v1→v2 creates missing `treeIndex` and `petIndex` tables without replacing existing Index records. If a v1 profile contains the legacy `encyclopedia` field, migration preserves it unchanged; new v2 profiles do not create that field and new systems must write to `treeIndex`. The exact legacy persisted record shape is not verified, so no conversion is attempted until a representative non-production fixture exists. `petIndex` is a schema placeholder only; pet acquisition, ownership and gameplay remain deferred. The migration runs before ProfileStore `Reconcile()` so a missing version cannot be silently replaced by the current template version.
 
 ### 7.3 Remotes
 Every remote goes through Net: check sender, types, ranges, then rate limit. The server re-checks everything.
