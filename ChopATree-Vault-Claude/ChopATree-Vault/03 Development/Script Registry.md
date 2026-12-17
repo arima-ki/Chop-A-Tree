@@ -59,4 +59,20 @@ The latest Rustudio Explorer inspection of ChopATree_Phase0_Test found:
 - ServerScriptService.Server.Tests.ReceiptLedgerTests: Studio-only MOCK regression suite; 15/15 PASS.
 - ServerScriptService.Server.Tests.AnalyticsMockTests: Studio-only MOCK suite; 13/13 PASS.
 
-Current source snapshots are preserved in [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch C-D Mock Implementation 2026-12-17/README]]. The Edit DataModel was saved to the isolated test place as version 50 after a local backup; it remains unpublished. These tests do not establish live DataStore, Roblox receipt-delivery, or Creator Hub delivery behavior.
+Current source snapshots are preserved in [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch C-D Mock Implementation 2026-12-17/README]]. The Edit DataModel was saved and subsequently published to the isolated test place as PlaceVersion 50 (observed by reopening the Roblox place on 2026-12-17). Config, Data, ReceiptService and both mock suites match the merged GitHub snapshots. Fake-only suites do not establish live DataStore, Roblox receipt-delivery or Creator Hub delivery behavior. These tests do not establish live DataStore, Roblox receipt-delivery, or Creator Hub delivery behavior.
+
+
+## 2026-12-17 — Main experience PlaceVersion 44 inventory (Rustudio read-only audit)
+
+**Target:** `ChopAtree`, PlaceId `99568640958553`, UniverseId `10781856284`, latest observed published PlaceVersion **44**. Rustudio opened it as a local copy; no main-place scripts or instances were edited, saved or published.
+
+| Area | Observed state | Evidence/status |
+|---|---|---|
+| Server bootstrap | `Main` starts Net, Data, Analytics and ReceiptService through Loader. | Source read; compile PASS. |
+| Phase 0 tests | `Phase0Tests` runner is disabled by default; existing Core, Net, Data, Analytics and Receipt test modules remain. | Explorer/source inspection. |
+| Phase 1 server systems | TreeService, ChopService, CarryService, BatService, PlotService, SpecimenService and EconomyService absent in this snapshot. | NOT PRESENT. |
+| Client gameplay | StarterGui, StarterPlayerScripts and StarterCharacterScripts empty. | No HUD or gameplay input scripts found. |
+| World | Workspace contains Camera, Terrain, default Part and SpawnLocation only. | Not an integrated map. |
+| Imported content | `ServerStorage.OriginStack_Parked` contains 1,119 components. Several mesh/texture properties reference `rbxtemp://rustudio/import/...` paths unavailable as persistent cloud/local assets. | Parked; not publish-ready. |
+
+All 16 selected server scripts compiled `ok=true`; this is compile evidence only. Main-place Studio runtime regression did not reach its test modules and is UNVERIFIED. Official map integration belongs to Claude #3.
