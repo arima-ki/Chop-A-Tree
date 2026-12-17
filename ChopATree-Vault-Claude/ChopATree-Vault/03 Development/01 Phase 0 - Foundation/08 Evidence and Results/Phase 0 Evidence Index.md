@@ -15,7 +15,7 @@ This is the consolidated navigation page for evidence. The dated evidence report
 | Tier B synthetic cross-server handoff | LIVE PASS — synthetic test only | [[03 Development/01 Phase 0 - Foundation/02 Tier B - Synthetic Cross-Server Handoff/02 Evidence and Results/Phase0-Tier-B-Live-Evidence-2026-12-15]] |
 | Batch B R2 live player-data run | B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; cleanup unknown | [[Phase0 BatchB Approval Scope]] and [[Dev Log]] |
 | Batch B historical Studio Mock | H0–H14 15/15 PASS | [[Phase0 BatchB FakeStore Live Evidence]] |
-| Batch B R3 candidate fake-store | H0–H15 16/16 PASS, MOCK/STUDIO | [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/04 R3 Candidate Verification (MOCK)/R3 Candidate Verification 2026-12-17]] |
+| Batch B R3 candidate fake-store | H0–H15 16/16 PASS, MOCK/STUDIO | [[R3 Candidate Verification]] |
 | Batch C analytics | Not verified | [[03 Development/01 Phase 0 - Foundation/04 Batch C - Analytics/Batch C Analytics Overview]] |
 | Batch D receipts | Not verified | [[03 Development/01 Phase 0 - Foundation/05 Batch D - Receipts/Batch D Receipts Overview]] |
 
