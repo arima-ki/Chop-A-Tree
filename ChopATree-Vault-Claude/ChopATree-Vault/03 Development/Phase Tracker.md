@@ -75,7 +75,7 @@ Active Data compile: PASS (24 functions, 908 instructions opt1 / 946 O0). Archiv
 
 Final Rustudio state after cleanup: Save succeeded (Output seq386 and 388); Edit mode, version field 42, `unsaved_changes=false`, 194 instances, `Server.Tests` empty. This is Save-to-Roblox evidence, not Publish; current published version remains UNVERIFIED. No live Batch B DataStore request/key/profile operation, live rejoin, live second-server observation, live throttling or shutdown test, publish, production change, purchase, or Robux spend occurred. Status: **STUDIO PREPARATION PASS — LIVE BATCH B NOT RUN; B1–B5 + B10 OWNER-APPROVED**.
 
-See [[Phase0 BatchB DataSession Audit and TestPlan]], [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]], [[Phase0-Batch-B-Player-Profile-Probe-2026-12-16]], and [[Phase0-Batch-B-Main-Draft-2026-12-16]].
+See [[Phase0 BatchB DataSession Audit and TestPlan]], [[Phase0 BatchB FakeStore Live Evidence]], [[Phase0-Batch-B-Player-Profile-Probe-2026-12-16]], and [[Phase0-Batch-B-Main-Draft-2026-12-16]].
 
 ## Current Phase 0 acceptance work
 
@@ -105,7 +105,7 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 
 Do not publish or execute any live DataStore operation under the consumed R2 approval. Any R3 live test requires a separately reviewed, exact scope approval and fresh preflight. Continue using the Phase 0 overview and latest Dev Log as the navigation/status entry points.
 
-Evidence links: Batch A [[Phase0-Batch-A-Live-Evidence-2026-12-15]] · Batch B plan [[Phase0 BatchB DataSession Audit and TestPlan]] · Batch B Studio mock evidence [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]].
+Evidence links: Batch A [[Phase0-Batch-A-Live-Evidence-2026-12-15]] · Batch B plan [[Phase0 BatchB DataSession Audit and TestPlan]] · Batch B Studio mock evidence [[Phase0 BatchB FakeStore Live Evidence]].
 
 
 ## Phase 0 Batch B Studio fake-store evidence (2026-12-16)
@@ -114,7 +114,7 @@ The Studio fake-store harness passed **15/15 cases, 0 failures**. It used `Data.
 
 A separate Studio Play check then used the actual signed-in owner Player: `Data.init()` selected `ProfileStore.Mock`, the profile loaded through the real Players path, `Data.saveConfirmed` confirmed a marker through `OnAfterSave`, and stopping Play triggered `PlayerRemoving` cleanup (both profile and Trove read back as nil). This was Studio-only and did not add Data to Main or access live DataStores.
 
-The owner UserId `1692466097` was corroborated from the active Rustudio Roblox session. The isolated test-place Config is now set to `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_`. `Data.loadProfile` checks the target place/universe and expected namespace, then rejects non-owner users before profile loading side effects. `Main` remains unchanged and does not start Data. See [[Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]] and [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]].
+The owner UserId `1692466097` was corroborated from the active Rustudio Roblox session. The isolated test-place Config is now set to `P0_PlayerProfiles_BatchB_20261215` / `P0B_Player_`. `Data.loadProfile` checks the target place/universe and expected namespace, then rejects non-owner users before profile loading side effects. `Main` remains unchanged and does not start Data. See [[Phase0 BatchB FakeStore Live Evidence]] and [[Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]].
 
 **Limitation:** the Rustudio editor remained `unsaved_changes=true` after Auto-Recovery. This was a Studio Run of the active recovered Edit DataModel, not a clean reloaded or published baseline. No publish, save, or discard occurred. No Batch B live DataStore key or player profile was accessed. Live Batch B is owner-approved for B1–B5 + B10 only; no live operation has occurred.
 
