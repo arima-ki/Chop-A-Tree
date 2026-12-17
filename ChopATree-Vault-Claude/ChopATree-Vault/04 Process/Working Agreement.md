@@ -12,16 +12,16 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 | 3 | 2026-12-13 | Integration-lead role and three-account rules (sections 1, 9); Phase 0 status updated with a fresh connected test run and the five repairs verified (sections 7, 8); backup and repo facts (section 3); evidence log E3; pending list refreshed | E3, [[Phase0-Closeout-Dec13|Phase 0 Closeout]] |
 | 4 | 2026-12-13 | Vault navigation, GitHub branch isolation, current repository head, and agent handoff protocol clarified | Vault optimization branch `vault-optimization/2026-12-13` |
 | 5 | 2026-12-13 | Made this a shared cross-agent agreement; corrected stale GitHub verification instructions | Vault link and consistency audit |
+| 6 | 2026-12-17 | Reconciled roles, canonical design authority, current status sources, monetization and historical pending-item references with Master Guide v1.1 and Decisions D1–D33 | Documentation consistency audit and owner authorization |
+
 
 ## 1. Identity and purpose
-- Chop A Tree is a Roblox game (placeholder title). PC and mobile, 8 players per server.
-- Three Claude accounts work on this one production. Rev 1 and 2 of this file were written when this account was onboarding as "account #3"; the owner has since assigned it as **Claude #2: integration lead and Phase 0 closeout**. History is kept as written. Roles now:
-  - Claude #1: primary production developer and technical lead (as reported by the owner).
-  - Claude #2 (this account): keeps documentation and context synchronized across the accounts, independent QA, Phase 0 closeout.
-  - Claude #3: additional developer and QA/review account; it ran the first expanded Phase 0 audit.
-  - ChatGPT: technical reviewer, debugger, QA partner and Rustudio operator when connected and authorized.
-- It does not start a new production and must not build a competing version.
-- The owner has final authority over design, scope, priorities, monetization, DataStore, publishing.
+- Chop A Tree is a Roblox multiplayer game for PC and mobile, designed for up to 8 players per server.
+- The owner is project director and final authority for vision, scope, priorities, monetization, live services, publishing and approvals.
+- **ChatGPT is the active implementation/operator and verification lead** for Rustudio, GitHub, testing and project records when connected and explicitly authorized for the task.
+- Claude accounts provide separate design/documentation, architecture, technical investigation and independent QA/code-review support. Their specific task assignments are established in [[04 Process/AI Team and Handoffs|AI Team and Handoffs]].
+- One active writer per task and one active Studio editor. Do not edit the same files or live Studio place concurrently.
+- This agreement governs collaboration and process. It does not override the current design authority or prove implementation.
 
 ## 2. Environment (hard constraint)
 - The owner works in Roblox Studio only through Rustudio on Android. No desktop Studio, terminal, Rojo, or Git workflow is assumed on the owner's side. Every workflow must work on a phone.
@@ -49,7 +49,7 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 | Phase 0 closeout report (12-13) | Vault note `03 Development/01 Phase 0 - Foundation/10 Historical Closeout/Phase0-Closeout-Dec13.md` | Current Phase 0 evidence and acceptance matrix |
 | Pre-repair backup | Repo `main`, commit `a4399ef`, folder `ChopATree Backup (Phase 0)/Backup-2026-12-13/` (Net, Data, Analytics, AnalyticsTests, DataTests, MANIFEST.md); a second older backup commit `be31202` is also reported | Rollback copies of the ORIGINAL files. Not the repaired code. Verified 12-13: sizes, SHA-256 and check hashes match the manifest. Never restore them over the repaired live scripts |
 
-Naming: the vault's own notes say `arima-ki/ChopATree`, which is stale. The Project's GitHub sync source is `arima-ki/Chop-A-Tree`, branch `main`, filter `/ChopATree-Vault-Claude/`. Repo head seen during vault optimization: `e19dccad074b5f443a4187c4e1a72b1ece6a93f1` on `main`. Three Obsidian sync commits followed `a4399ef`; the prior Claude #2 branch was 1 commit ahead and 3 behind this main head, so it was not merged. A fresh optimization branch was created from this main head.
+Repository identity is `arima-ki/Chop-A-Tree`, default branch `main`, with the vault under `ChopATree-Vault-Claude/ChopATree-Vault/`. Any recorded repository head or branch comparison in older evidence is historical; fetch the current `main` head before each task. Treat `main` as the owner's Obsidian synchronization branch and make AI-authored changes on a separate review branch.
 Memory note: the handoff named memory files `chop-a-tree-process.md`, `chop-a-tree-conflicts.md`, `chop-a-tree-dev-log.md` and `profile.md`. They do not exist in the memory this session can read (only `areas/chop-a-tree.md`); this agreement and the two report docs hold that content now.
 
 ## 4. Source authority and conflict rules
@@ -66,97 +66,55 @@ Rules:
 - Do not guess which account made a change. No tool exposes per-edit authorship here; attribute only what source, hashes, logs or commits show, and label the rest "reported by the owner".
 - If two authoritative sources conflict and the conflict affects implementation, state it and ask the owner. Never resolve it silently.
 
+
 ## 5. Core concept and systems
-- Hook: race the server to rare and colossal trees, fight for the stump with bats, carry it through the lobby gate, plant it, and earn coins per second. Show off in the encyclopedia and on pedestals.
-- Identity rule: the extraction and stump-theft loop is the product. A system that competes with it is cut or deferred.
-- Loop: SEE, WANT, RACE, COMPETE, EXTRACT, SECURE, GROW, DISPLAY, UPGRADE, DISCOVER MORE.
-- The historical v0.3 PDF's Systems tab is source provenance for the original S1–S20 breakdown. Current system intent is governed by [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide]] v1.1 and approved Decisions; use focused system notes for detail. The main system references are:
-  - S1 Spectacle Director (one scheduler, one spectacle at a time)
-  - S3 Chopping (stump owner = most damage among present players)
-  - S4 Stump state machine (Standing, Dropped, Held, Stored)
-  - S5 Bats (carrier-only hits, 3 s cooldown, 10 m fling)
-  - S7 Seed machine (3 s per stump)
-  - S8 Plots (8 fixed, free placement, no storage)
-  - S10 Per-second tree income (lazy accrual, 8 h offline cap)
-  - S11 Training and walk speed (cap 48)
-  - S12 Speed products, S13 four shops, S14 totems, S15 weather, S16 encyclopedia
-- Server start order is fixed (Data and Remotes tab): Loader, Config, Net, Data (ProfileStore), Analytics, ReceiptService, then EconomyService and the gameplay services. Tunables live only in Config.
+- **Current design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]]. Read it before design, specification or implementation decisions. Approved decisions are recorded in [[02 Game/06 Decisions and Governance/Decisions|Decisions]].
+- Core identity: discover and race for valuable trees, contest the stump, carry it home, plant it, grow and display the specimen, then explore farther. The physical extraction and stump-contest loop is the product; income, weather, totems and collection support it.
+- The current collection interface is the **Index**, with Tree Index and Pet Index presentation. The Pet Index and equipped-pet HUD presentation do not approve pet acquisition, hatching, abilities or launch implementation; those remain DEFERRED/OPEN under D21 and D33.
+- Current system contracts and values belong in the Master Guide and their focused supporting notes. Supporting notes are secondary references; when they conflict, follow the Master Guide and approved Decisions.
+- The historical v0.3 PDF and its derived tabs are provenance/history, not current specifications. Read their supersession banners before consulting them.
+- Never infer implementation from design documentation. Verify code, Studio state and evidence separately.
+
 
 ## 6. Approved engineering principles
-- Server-authoritative economy, grants, inventory, stumps and bats. The client sends intent only.
-- Every remote goes through Net: sender, types, finite numbers (reject NaN and inf), bounds, ownership, legal state, distance, rate limit. Typed payloads do not replace runtime checks.
-- Purchases: fixed prices, one receipt handler, grant idempotently with the PurchaseId saved first. Report granted only after the save is confirmed. Never grant from the client.
-- Only two paid categories: Speed Developer Products and Coin Developer Products. No paid random outcomes. Purchased coins must not fund eggs or luck until the OPEN gate is decided.
-- `--!strict` for new Luau. The `task` library, not legacy wait, spawn or delay. No `InvokeClient`. One Trove per player, cleaned on leave. No polling loops.
-- Test with mock or isolated data only. `UseLiveStoreInStudio` stays `false`. Never use production profiles or DataStore keys.
-- No new frameworks, ECS, pooling or abstractions without a measured need. Preserve working systems.
+- Gameplay state, economy, grants, inventory, stumps and persistence are server-authoritative. The client sends intent only.
+- Every remote validates sender, type/shape, finite numbers, bounds, ownership, legal state, distance and rate limits. Types alone are not validation.
+- Purchase grants are handled server-side by one receipt path, are idempotent and durable, and are reported as granted only after the required save confirmation.
+- The approved paid catalog has exactly three Developer Product categories: **Speed, Coin and Luck**. The Luck product is the only paid probability modifier and must follow the odds-disclosure and restricted-account safeguards in Master Guide v1.1 (D19). No other paid random outcome, product category, gamepass or subscription is authorized.
+- Coins buy deterministic benefits only. Totems do not provide luck or mutation chance (D20). Eggs and pets remain deferred past launch; if ever implemented, they are earn-only (D21).
+- `--!strict` for new Luau. Prefer `task` APIs over legacy `wait`, `spawn` or `delay`. Do not use `InvokeClient`. Clean up connections, delayed work and per-player resources.
+- Test with mocks or isolated non-production data only. Keep `UseLiveStoreInStudio=false`. Never use production profiles or DataStore keys for testing.
+- Avoid new frameworks, dependencies and abstractions without a measured need. Preserve working systems and make the smallest complete change.
+
 
 ## 7. Current phase and verified status
-Phase 0 (Foundation) is the only phase with implementation evidence. Column "Rev 1" is the 2026-12-12 audit result and is kept as history. Column "Update" adds later evidence.
+This agreement does not duplicate the live Phase 0 matrix or current technical-debt statuses. Those change as evidence is added; use the designated records:
+- [[03 Development/Phase Tracker|Phase Tracker]] — phase-level implementation and acceptance status.
+- [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] — Phase 0 acceptance criteria, evidence boundaries and batch relationships.
+- [[03 Development/Dev Log|Dev Log]] — chronological engineering events and latest session evidence.
+- [[03 Development/Technical Debt Register|Technical Debt Register]] — current findings, severity, status and next actions.
+- [[Home]] — concise project dashboard; it is a summary, not the evidence source.
 
-| Item | Rev 1 status (2026-12-12) | Update (evidence ref) |
-|---|---|---|
-| Phase 0 modules present (Loader, Net, Data, Analytics, ReceiptService, Trove, ProfileStore package, Main entry) | IMPLEMENTED (presence only). Source not reviewed beyond Main | E2: all modules read except most of ProfileStore. E3: five repairs verified in the shared source; module startup confirmed in Output (init Net, Data, Analytics, ReceiptService; start ReceiptService) |
-| Config module | IMPLEMENTED; `UseLiveStoreInStudio = false` (static check) | E2, E3: unchanged and still false; values match PDF v0.3 (static) and CoreTests |
-| Phase 0 acceptance tests | UNVERIFIED. Header says disabled by default. Output log has no `[Phase0]` lines | E2: `Enabled = false` was confirmed then. By 12-13 the runner had been enabled for the repair work. **E3: fresh full run with Team Create connected, 159 passed, 0 failed, 11 skipped (Core 23/0/1, Net 54/0/2, Data 36/0/4, Analytics 28/0/2, Receipt 18/0/2). Runner set back to Enabled = false and synced.** MOCK and STUDIO PASS only; the 11 LIVE-ONLY are SKIP |
-| Bad-remote rejection | UNVERIFIED | E3: PARTIAL (simulated through `Net.simulate`; real client `FireServer` path skipped) |
-| Profile round-trip | UNVERIFIED | E3: PARTIAL (mock and in-memory only) |
-| Second-server lock | UNVERIFIED | E3: UNVERIFIED (same-server "already loaded" on the mock only) |
-| Analytics event | UNVERIFIED | E3: PARTIAL (wrapper and real service accept calls; dashboard delivery unproven) |
-| Receipt idempotency | UNVERIFIED | E3: PARTIAL (fake environments; no real purchase) |
-| `ReplicatedStorage.Remotes` | "Empty. No registered remotes observed" | CORRECTED in E2: empty is expected (Net creates remotes at runtime; nothing registers one yet). E3: 0 children in a server-only Run |
-| Workspace game world (lobby, 8 plots, track, biomes, trees) | NOT IMPLEMENTED in live place | E3: unchanged (Terrain, Part, SpawnLocation, Camera only) |
-| Client scripts (StarterPlayerScripts) | NOT IMPLEMENTED | E2: unchanged (empty); not rechecked in E3 |
-| Phases 1 to 6 | NOT STARTED | E3: unchanged. Phase 0 exit ("all acceptance tests pass") is NOT MET |
+The last verified repository snapshot and historical E1–E3 evidence below remain historical. Do not use the old 159/0/11 run, old Phase 0 status table or old Studio process IDs as current state. The current recorded aggregate is 161 passed, 0 failed and 11 LIVE-ONLY skipped; consult the Phase Tracker and latest Dev Log for the complete current evidence and limitations.
 
-Phase 0 overall (E3): **Studio-verified, live acceptance outstanding.**
-
-Asset note: ServerStorage holds 1,119 parked MeshParts in `OriginStack_Parked`, including tiers 7 to 10. Launch scope is six tiers, and biomes 7 and up are Won't. Asset compliance also expects `_AssetStaging` and `_AssetQuarantine`, which are not present. The owner needs to confirm what this stash is for (still open at E3). ServerStorage also holds `Phase0Backup_20261213_ResumeAudit` with two empty folders (Server, Shared): not a backup (E3).
 
 ## 8. Open decisions, conflicts and risks
-Blocking decisions (owner, from PDF Decisions and Risks section 5). All still OPEN; Phase 0 closeout does not resolve them:
-1. Speed products: duration, expiry, stacking, upgrades, death, rejoin, server hop, permanence. PROPOSED defaults are in the PDF.
-2. Coin packs: scaling rule and value-ladder fix (7 h for 200 R is worse value than 2 h for 50 R).
-3. Mutation income multipliers: exact values (principle APPROVED, values PROPOSED).
-4. Gate for eggs, pets and totem luck: split balance or earn-only (OPEN). Verify against Roblox paid-random-item policy.
+- Current approved, deferred, rejected and open design states are maintained in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] and [[02 Game/06 Decisions and Governance/Decisions|Decisions]].
+- Historical conflicts and superseded proposals are catalogued in [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]]. Its historical rows are not pending owner questions unless explicitly re-opened by a dated decision.
+- Current design risks are recorded in the Master Guide's risk section. The separate v0.3-derived Risk Register is historical reference material.
+- Current engineering findings belong in [[03 Development/Technical Debt Register|Technical Debt Register]], not in this agreement.
+- Never treat a stale OPEN, PROPOSED or DRAFT label in a historical note as an active blocker. Check the current authoritative record and its date.
+- If two current authoritative sources conflict on an implementation-relevant rule, stop, report the exact conflict and ask the owner rather than silently choosing one.
 
-Non-blocking OPEN items: Bloodmoon limit rule, season length, plot starting size and expansion, plaza purpose, flag signs, Colossal share, storage cap, scripted rival, hero tree, map changes, team roles and timeline, and whether the earned Run Multiplier ceiling (x6) should drop below the paid ceiling (x8).
-
-Conflicts that need owner confirmation (older notes vs PDF v0.3):
-- Bats: older notes allow hits on any player. PDF: carriers only, any tier (APPROVED).
-- Purple stand: older notes say Egg shop. PDF: Robux Shop (confirmed). No Egg shop.
-- Walk speed cap: older notes say it should scale. PDF: 48.
-- Encyclopedia name and terms ("Index", "tree" vs "species"), size names, and Celestial vs Colossal mutation naming.
-- Rankings (S17), scripted first Greedmark encounter, and cut-order list: rejected in older notes, PROPOSED in PDF.
-- Weather values: superseded table in older notes. PDF D15 is APPROVED (x4, x7, x2, x1.5; Bloodmoon 20% per hour).
-- Owner map in the live place: the PDF's approved owner map is not in Workspace. Its location is unknown (still open at E3).
-- Historical E3 observation: at the time of the closeout, the old Home and Phase Tracker were stale. The vault optimization branch now updates Home, Phase Tracker and Dev Log with the closeout evidence. Do not repeat the old stale-status warning as current.
-
-Phase 0 engineering findings. Original static review IDs F1 to F8 (12-12), with status at E3. All changes need owner approval except the five repairs already approved:
-| ID | Status at E3 |
-|---|---|
-| F1 `Phase0Tests` had no Studio guard and zeroed a player's coins | RESOLVED in the shared source: the runner asserts Studio only and refuses if `UseLiveStoreInStudio` is true. DataTests still sets the test player's coins to 7 then 0, but only on the in-memory mock store. Runner is now disabled |
-| F2 Rate-limited calls count as strikes (about 13 lag stalls in 60 s would kick a SwingAxe user) | OPEN, unchanged (Medium) |
-| F3 Production store name `PlayerData` used even when the flag flips | OPEN (Medium) |
-| F4 Tests mock-only and untagged | RESOLVED for tagging and structure: every test is tagged MOCK, STUDIO or LIVE-ONLY and split by module; 11 LIVE-ONLY skips listed |
-| F5 Receipt grant atomicity not enforced | OPEN (Low now) |
-| F6 Analytics enum and ordering | PARTLY RESOLVED: progression enum and economy order fixed. Still open: Hub transaction names not mapped, no validation of amount, ending balance or progression path characters |
-| F7 Rate limits and thresholds visible to clients | OPEN (Low) |
-| F8 `Reconcile()` before `migrate()` | OPEN (Low) |
-| N1 `saveConfirmed` leaks connections if `profile:Save()` throws | NEW, OPEN (Low) |
-| N2 Test modules ship in the place under `ServerScriptService.Server.Tests` | NEW, OPEN (Low, owner decision) |
-| N3 Empty `Phase0Backup_20261213_ResumeAudit` folder in ServerStorage | NEW, left in place (needs owner OK to delete) |
-
-Top risks (PDF Risk Register): R2 passive income makes play optional; R3 late-game sink gap; R7 Greedmark harassment or low population; R8 spectacle too heavy for phones; R9 scope too big for four developers; R11 exploit surface; R12 receipt or data loss.
-
-Rejected or deferred (do not build): tree heart, newcomer shield, prestige, Robux plot-steal, sprinklers, treadmills, Upgrade shop, Sell Stand, fruit economy, aging trees, gamepasses, subscriptions, paid RNG and luck, paid growth or processing skips. Deferred: eggs and pets, World Tree Siege, Golden Tree Rush, seasons beyond the framework, species behaviors, Corrupted mutation.
 
 ## 9. Responsibilities and collaboration
-- Claude #2: integration and QA continuity, test design and verification, documentation, and ordinary reversible engineering changes inside approved scope. Claude #2 asks first for architectural changes, replacing a working system, and anything in section 10's approval list.
-- Claude #1 is the primary development lead; Claude #3 is an additional developer and reviewer; ChatGPT reviews and operates Rustudio when authorized. No account silently overrides another account's verified work. Do not claim another assistant reviewed or verified something until it actually did.
-- Accounts cannot see each other's chats or memory. This file, the report docs and the vault are the continuity mechanism; each account adds dated entries, not rewrites.
-- Before any write to the live place: single active editor, `team_create_status` clean, `session_info` checked, change recorded.
-- GitHub: a push-access request succeeded for this session on 2026-12-13, but the owner's Obsidian sync commits to `main` continuously. Put vault edits on a separate branch for the owner to merge. Never push to `main` over the owner's sync without the owner's go-ahead.
+- The owner is project director and final authority.
+- ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub, testing and project records, within the owner's authorization and task scope.
+- Claude accounts provide separate design/documentation, architecture, technical investigation and independent QA/code-review support. See [[04 Process/AI Team and Handoffs|AI Team and Handoffs]] for handoff expectations.
+- No account silently overrides another account's verified work. Do not claim another assistant reviewed or verified something until it actually did.
+- Keep one active writer per task. Before any live-place write, confirm one active Studio editor, healthy Team Create synchronization, current session identity and an approved scope.
+- GitHub: `main` is the owner's Obsidian synchronization branch. Create a separate branch from the current `main` head for AI-authored changes. Present a reviewable PR; do not merge, rebase onto `main`, force-push or delete branches without the owner's explicit approval.
+- Obsidian local state is not directly accessible to remote AI agents. GitHub reflects it only after a confirmed sync commit.
 
 ## 10. Workflow
 UNDERSTAND, then INSPECT, then PLAN, then APPROVE when required, then IMPLEMENT, then TEST, then VERIFY, then RECORD.
@@ -177,15 +135,15 @@ Update it when any of these change, and record the date and the evidence:
 - A phase or system status changes with evidence.
 - An owner decision moves from OPEN or PROPOSED to APPROVED or REJECTED.
 - A source changes (new repo commit, new PDF version, new vault version).
-- A conflict in section 8 is resolved.
+- A conflict in an authoritative design, process or evidence source is resolved or reopened.
 
 Rule (owner instruction, 2026-12-12): never overwrite historical findings. Add the new fact as a dated note or new row that cites an evidence-log entry, and mark the old statement as superseded or corrected rather than deleting it. Add a row to the revision history for each edit. Do not copy the Master Guide or the vault into this file. Point to them.
 
 ## 13. Verification protocol before every significant task
-Owner instruction: treat this file as the primary reference but not as proof of current implementation.
-1. Check the current `main` head in the connected GitHub integration or the GitHub interface available in that session. Fetch and read Decisions, Conflicts and Superseded, Phase Tracker and Dev Log when `main` has advanced. Do not rely on the historical `a4399ef` head or assume command-line Git is available. If GitHub access is unavailable, state that the source check is blocked and request current files or a verified snapshot.
+This file is the primary shared process agreement, not the design authority or proof of implementation.
+1. Read [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] for design rules, then [[02 Game/06 Decisions and Governance/Decisions|Decisions]] for approved decisions. Read [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] and the latest [[03 Development/Dev Log|Dev Log]] entry for implementation status and evidence. Read [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] for historical conflict context. Check the current `main` head before relying on any repo snapshot. Do not rely on the historical `a4399ef` head or assume command-line Git is available. If GitHub access is unavailable, state that the source check is blocked and request current files or a verified snapshot.
 2. Inspect the live Rustudio place whenever implementation status matters: `session_info`, `team_create_status`, then `get_tree`, `get_source`, `get_properties`, `read_output` as needed. Read-only unless the owner authorizes a write.
-3. If anything differs from this file, tell the owner, then record it here as a new evidence-log entry with the old statement left in place and marked.
+3. If this agreement conflicts with the current owner instruction or canonical design/evidence sources, follow the current authority for the relevant domain, tell the owner if the conflict affects work, and reconcile this file through a dated revision. Preserve genuinely historical evidence as history rather than presenting it as current.
 4. Report the evidence type for each claim: static, mock, Studio runtime, live-only, or unverified.
 5. Do not build on a PROPOSED, OPEN or DRAFT item as if it were APPROVED.
 Keep it proportionate: a small bug fix needs only the files it touches.
@@ -212,13 +170,15 @@ Read in full: memory export (12 files), the vault ZIP (31 notes), `nugget_concep
 - GitHub: head `a4399ef` (nine sync commits since `9872050`; vault changed only by a rename and link edits). Push-access request for the repo succeeded; no push to `main` was made.
 - Not done: no real DataStore, purchase or second server was used; the 11 LIVE-ONLY checks remain SKIP.
 
-## 15. Pending items (as of rev 4)
-- Preserve the five repaired Phase 0 scripts from actual shared Studio source in a separate GitHub archive. This remains blocked until exact source bytes can be exported and fingerprinted; do not reconstruct them from this report.
-- Owner approval and a safe isolated test design for live-only acceptance (non-production store name, second server, real test product, real client remote path). No publish, production DataStore use, or real purchase without approval.
-- Owner decisions: location of the approved map; purpose of `OriginStack_Parked` (1,119 parts, T1 to T10); whether test modules should be excluded from release builds; whether to remove the empty `Phase0Backup_20261213_ResumeAudit` folders after re-inspection.
-- Owner approval before modifying F2, F3, F5–F8, or N1–N3.
-- The four blocking design decisions in section 8 remain OPEN.
 
+## 15. Current work queues and pending items
+Do not use the historical pending list from revision 4 as a current task list. Current work and blockers are maintained in:
+- [[03 Development/Phase Tracker|Phase Tracker]] and [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] for Phase 0 acceptance and gated test work.
+- [[03 Development/Technical Debt Register|Technical Debt Register]] for engineering findings.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] for design items that remain OPEN or DEFERRED.
+- The latest [[03 Development/Dev Log|Dev Log]] entry for the most recent verified session state.
+
+R2 remains consumed with cleanup unconfirmed, R3 has only MOCK/STUDIO candidate evidence and requires separate exact owner approval before any live action, and Phase 0 is accepted for progression but not fully accepted. Verify the latest records before acting; this summary is not permission to publish or access any live DataStore.
 
 ## 16. GitHub and vault change control (rev 4)
 - `main` is the owner's Obsidian synchronization branch. Treat it as owner-managed and continuously changing.
