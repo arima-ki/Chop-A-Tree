@@ -12,8 +12,8 @@
 - Main source PlaceId: `99568640958553`.
 - Source published PlaceVersion: `44`.
 - Pre-change backup: `ChopATree_Phase1_LocalDev_Main_v44_PreP1A5_Backup_20261217.rbxl`.
-- Final local candidate: `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL2_20261217.rbxl`.
-- Path: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL2_20261217.rbxl`.
+- Final local candidate: `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl`.
+- Path: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl`.
 - Saved and reopened in Rustudio; `unsaved_changes=false`.
 - Saved candidate settings: Main enabled; Phase0Tests disabled; mock DataStore mode enforced.
 
