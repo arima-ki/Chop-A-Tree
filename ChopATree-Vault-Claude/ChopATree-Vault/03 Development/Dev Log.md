@@ -357,3 +357,13 @@ Tracked in [[Technical Debt Register]]. Keep finding status, severity and next s
 **Result:** PASS for the narrow Phase 0 acceptance criterion “a profile saves and loads” using a synthetic profile through the real Data module and live Roblox DataStore API in Rustudio Studio Play. The cross-server held-profile criterion remains separately covered by [[Phase 0 Tier B Live Evidence]] (two distinct live JobIds). This test does not close Batch B R3 or all Phase 0 acceptance.
 
 See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
+
+
+## 2026-12-17 — Batch C Creator Hub analytics probe attempt and rollback
+
+- Published a one-shot server-side analytics probe to the isolated `ChopATree_Phase0_Test` as PlaceVersion 51. It was configured to emit only the allowlisted `AnalyticsSelfTest` event with value 42 for the designated test account, and to refuse Studio or any other place/universe.
+- Temporarily disabled `ServerScriptService.Server.Main` during the probe window to avoid starting the separate Batch B profile/DataStore path. The owner joined the isolated test experience and then left.
+- Creator Hub Analytics → Explore → View events was empty on the first inspection. Rustudio did not expose a hosted server log, so probe execution, Analytics.custom acceptance, and Creator Hub delivery remain **UNVERIFIED**. An empty first inspection is not a conclusive failure; controlled-concurrency budget behavior was not tested.
+- Rolled back the isolated test place: removed the temporary probe, restored `Server.Main.Disabled=false`, and published clean PlaceVersion 52. Rustudio readback confirmed Edit mode, 199 instances, no TEMP objects, and `unsaved_changes=false`.
+- The main experience was not opened, edited, saved or published. No DataStore calls, receipt processing, purchases, or Robux spend occurred.
+- Verdict: probe publication and rollback PASS; hosted execution/submission UNVERIFIED; Creator Hub delivery UNVERIFIED; Batch C NOT ACCEPTED. See [[Batch C Creator Hub Delivery Attempt 2026-12-17]].

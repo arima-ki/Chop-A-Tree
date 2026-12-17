@@ -17,7 +17,7 @@ This is the consolidated navigation page for evidence. The dated evidence report
 | Batch B R2 live player-data run | B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; cleanup unknown | [[Phase0 BatchB Approval Scope]] and [[Dev Log]] |
 | Batch B historical Studio Mock | H0–H14 15/15 PASS | [[Phase0 BatchB FakeStore Live Evidence]] |
 | Batch B R3 candidate fake-store | H0–H15 16/16 PASS, MOCK/STUDIO | [[R3 Candidate Verification]] |
-| Batch C analytics | Not verified | [[03 Development/01 Phase 0 - Foundation/04 Batch C - Analytics/Batch C Analytics Overview]] |
+| Batch C analytics | Attempted; Creator Hub delivery UNVERIFIED; controlled concurrency NOT TESTED | [[03 Development/01 Phase 0 - Foundation/04 Batch C - Analytics/Batch C Analytics Overview]] and [[Batch C Creator Hub Delivery Attempt 2026-12-17]] |
 | Batch D receipts | Not verified | [[03 Development/01 Phase 0 - Foundation/05 Batch D - Receipts/Batch D Receipts Overview]] |
 
 ## Evidence rules
