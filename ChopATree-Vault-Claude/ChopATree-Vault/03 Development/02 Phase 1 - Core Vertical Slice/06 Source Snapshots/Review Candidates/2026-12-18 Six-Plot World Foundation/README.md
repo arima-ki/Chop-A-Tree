@@ -22,7 +22,7 @@
 
 ## Verification
 
-- MOCK: 7 PASS / 0 FAIL / 0 SKIP.
+- MOCK: 7 PASS / 0 FAIL / 0 SKIP, including an assertion that the configured server-size target is six.
 - STUDIO: Loader started Net, PlotService, Data, Analytics and ReceiptService. One test player received `PlotId = Plot_01`.
 - STUDIO compiler: Config, PlotService, PlotServiceTests and Main all returned `ok = true`.
 - Not tested: six real Studio clients, physical model binding, planting or plot boundaries, DataStore persistence, actual Roblox six-player server setting, map collision/scale, or mobile performance.
