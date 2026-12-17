@@ -196,3 +196,16 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 - Studio used ProfileStore's in-memory mock; Roblox API services were unavailable. No live DataStore, real profile, Roblox cloud save, publish, purchase, receipt, Robux or Creator Hub operation occurred. Eleven live-only tests remain skipped.
 - Main published PlaceVersion 44 remains profile version 1 and unchanged. The R3 keepalive gate remains unresolved. No Phase 1 gameplay or map integration was added; map/asset readiness remains a separate blocker.
 - Source/evidence package: [[03 Development/02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-17 P1-A5 Profile Schema v2 Migration/README]].
+
+
+## 2026-12-17 — PR #49 merge and FINAL3 verification refresh
+
+- GitHub PR #49 (`feat: add Phase 1 profile schema v2 migration candidate`) is merged into `main` at merge commit `9e71bfaa2e9bcd3bede3a9c8fc3eb957db451888`. This merges repository source snapshots and documentation only; it does **not** publish or update the Roblox experience.
+- Codex's code review completed with no major findings. A separate completed security-review result was not recorded; do not treat the code review as a security certification.
+- Reopened the local FINAL3 candidate in Rustudio Android and reran the full Phase 0 suite: **170 PASS, 0 FAIL, 11 SKIP**. Module results: Core 23/0/1, Net 54/0/2, Data 47/0/4, Analytics 28/0/2, Receipt 18/0/2. The new migration-before-Reconcile regression passed.
+- Compared all nine candidate Luau source files with the merged `main` source snapshots: **9/9 byte-for-byte matches**.
+- Restored `Phase0Tests.Disabled=true`, stopped Play, and saved the local FINAL3 file. Final Rustudio state: Edit mode, `unsaved_changes=false`, local file only (`roblox_place=null`).
+- All profile tests used ProfileStore's in-memory mock. Eleven live-only checks remain skipped. No production DataStore, real player profile, Roblox cloud save or publish was used.
+- **P1-A4:** implemented and Studio-verified in the isolated candidate; main published PlaceVersion 44 remains unchanged.
+- **P1-A5:** v1→v2 schema migration is implemented and Studio-verified in the isolated candidate. Legacy `encyclopedia` data is preserved unchanged. Semantic conversion to Tree Index remains **PARTIAL / pending** because no verified legacy writer or persisted data shape is available. Do not guess the schema or inspect production profiles; a representative non-production fixture is required.
+- Phase 1 map/asset readiness and gameplay implementation remain separate open work.
