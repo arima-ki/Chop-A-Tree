@@ -14,14 +14,12 @@ export type Spec = {
 }
 
 type Bucket = { tokens: number, last: number }
-type AbuseWindow = { attempts: number, since: number }
 type Entry = {
 	name: string,
 	spec: Spec,
 	rate: Rate,
 	remote: RemoteEvent,
 	buckets: { [Player]: Bucket },
-	abuseWindows: { [Player]: AbuseWindow },
 }
 
 local Net = {}
@@ -101,21 +99,6 @@ local function reject(entry: Entry, player: Player, reason: string): (boolean, s
 	return false, reason
 end
 
--- Count every request per player and remote inside the configured strike window.
--- Token-bucket overages are always dropped/logged, but only calls beyond 3x the
--- configured allowance add strikes. This avoids punishing normal bursts and lag.
-local function recordRateAttempt(entry: Entry, player: Player, now: number): boolean
-	local window = entry.abuseWindows[player]
-	if window == nil or now - window.since > Config.Net.StrikeWindowSeconds then
-		window = { attempts = 0, since = now }
-		entry.abuseWindows[player] = window
-	end
-	window.attempts += 1
-	local allowedInWindow = entry.rate.count * Config.Net.StrikeWindowSeconds / entry.rate.per
-	local strikeThreshold = math.ceil(allowedInWindow * 3)
-	return window.attempts > strikeThreshold
-end
-
 local function process(entry: Entry, player: Player, ...: any): (boolean, string?)
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return false, "sender is not a player"
@@ -123,6 +106,7 @@ local function process(entry: Entry, player: Player, ...: any): (boolean, string
 	local argc = select("#", ...)
 	local args = { ... }
 	local validators = entry.spec.args
+	-- The Gameplan requires sender/argument validation before rate limiting.
 	if argc > #validators then
 		return reject(entry, player, "too many arguments")
 	end
@@ -133,7 +117,6 @@ local function process(entry: Entry, player: Player, ...: any): (boolean, string
 	end
 
 	local now = clock()
-	local exceedsAbuseThreshold = recordRateAttempt(entry, player, now)
 	local bucket = entry.buckets[player]
 	if bucket == nil then
 		bucket = { tokens = entry.rate.count, last = now }
@@ -142,11 +125,7 @@ local function process(entry: Entry, player: Player, ...: any): (boolean, string
 	bucket.tokens = math.min(entry.rate.count, bucket.tokens + (now - bucket.last) * entry.rate.count / entry.rate.per)
 	bucket.last = now
 	if bucket.tokens < 1 then
-		warn(("[Net] dropped rate-limited %s call from %s"):format(entry.name, player.Name))
-		if exceedsAbuseThreshold then
-			addStrike(player)
-		end
-		return false, "rate limited"
+		return reject(entry, player, "rate limited")
 	end
 	bucket.tokens -= 1
 	task.spawn(function()
@@ -164,7 +143,6 @@ local function cleanup(player: Player)
 	strikes[player] = nil
 	for _, entry in pairs(entries) do
 		entry.buckets[player] = nil
-		entry.abuseWindows[player] = nil
 	end
 end
 
@@ -190,14 +168,7 @@ function Net.register(name: string, spec: Spec)
 	local remote = Instance.new("RemoteEvent")
 	remote.Name = name
 	remote.Parent = remotesFolder
-	local entry: Entry = {
-		name = name,
-		spec = spec,
-		rate = rate,
-		remote = remote,
-		buckets = {},
-		abuseWindows = {},
-	}
+	local entry: Entry = { name = name, spec = spec, rate = rate, remote = remote, buckets = {} }
 	entries[name] = entry
 	remote.OnServerEvent:Connect(function(player: Player, ...: any)
 		process(entry, player, ...)
