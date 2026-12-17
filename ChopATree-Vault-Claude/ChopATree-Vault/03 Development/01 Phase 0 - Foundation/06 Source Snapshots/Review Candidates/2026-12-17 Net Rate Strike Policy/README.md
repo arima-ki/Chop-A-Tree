@@ -8,7 +8,7 @@ Base: `main` at `2c9bee38c65fd8ea1abd05b0a2a6f6688762b7c9`.
 
 Master Guide v1.1 §7.2 requires sender and payload checks (types/ranges) before rate limiting. Master Guide v1.1 §7.3 separately specifies that an over-limit call is dropped/logged and adds a strike only when the player exceeds three times the allowed rate inside the window; invalid payloads add a strike each.
 
-The implementation status is not fully reconciled in the vault: Master Guide §12 still describes F2 as scheduled/not implemented, and Technical Debt Register P1-A4 remains OPEN for the current source/design mismatch.
+The implementation status is not fully reconciled in the vault: Master Guide v1.1's Phase 0 work record still describes F2 as scheduled/not implemented., and Technical Debt Register P1-A4 remains OPEN for the current source/design mismatch.
 
 ## Source change represented by this candidate
 
