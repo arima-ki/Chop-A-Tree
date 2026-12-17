@@ -122,7 +122,7 @@ local function process(entry: Entry, player: Player, ...: any): (boolean, string
 	local now = clock()
 	local windowSeconds = Config.Net.StrikeWindowSeconds
 	local rateWindow = entry.rateWindows[player]
-	if rateWindow == nil or now - rateWindow.since >= windowSeconds then
+	if rateWindow == nil or now - rateWindow.since > windowSeconds then
 		rateWindow = { count = 0, since = now }
 		entry.rateWindows[player] = rateWindow
 	end
