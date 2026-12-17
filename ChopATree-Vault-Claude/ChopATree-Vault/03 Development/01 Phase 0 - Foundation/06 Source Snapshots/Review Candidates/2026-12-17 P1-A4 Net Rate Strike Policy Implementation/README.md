@@ -38,7 +38,7 @@ The attempt window is anchored to the first valid attempt and resets only after 
 
 - `Net.luau` — candidate server implementation; 7,869 bytes; Git blob SHA `0f053a9f26dffa3819c69b90994bb7f36088dc55`.
 - `Config.luau` — exact isolated test-place Config snapshot, including the new multiplier; 3,786 bytes; Git blob SHA `11cd7a57c4e9dbed8c344b2e9c6480a68f734614`.
-- `NetRateStrikePolicyTests.luau` — Studio-only deterministic regression suite (18 assertions); 5,456 bytes; Git blob SHA `d7f2b7ea60e5a5e9f7821f0a83b4bbb320a98341`.
+- `NetRateStrikePolicyTests.luau` — Studio-only deterministic regression suite (18 assertions); 5,784 bytes; Git blob SHA `7953028729d6259f8268bcf140eadf8f141ff246`.
 
 All three archived source files were fetched back from this branch and compared byte-for-byte with the reopened Rustudio local candidate; all three comparisons were identical.
 
