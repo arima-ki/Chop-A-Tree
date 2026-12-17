@@ -98,7 +98,7 @@ Do not substitute the native placeholder builder or create approximate geometry 
 | File | Size | Instances | Purpose |
 |---|---:|---:|---|
 | `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_PRE_SixPlot_20261218.rbxl` | 231,446 bytes | 1,331 | Pre-edit rollback copy |
-| `ChopATree_Phase1_LocalDev_SixPlots_LobbySixBiomes_Candidate_20261218.rbxl` | 234,507 bytes | 1,333 | Updated local candidate |
+| `ChopATree_Phase1_LocalDev_SixPlots_LobbySixBiomes_Candidate_20261218.rbxl` | 234,549 bytes | 1,333 | Updated local candidate |
 
 Both files are in Rustudio's imports folder:
 
