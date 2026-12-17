@@ -13,6 +13,7 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 | 4 | 2026-12-13 | Vault navigation, GitHub branch isolation, current repository head, and agent handoff protocol clarified | Vault optimization branch `vault-optimization/2026-12-13` |
 | 5 | 2026-12-13 | Made this a shared cross-agent agreement; corrected stale GitHub verification instructions | Vault link and consistency audit |
 | 6 | 2026-12-17 | Reconciled roles, canonical design authority, current status sources, monetization and historical pending-item references with Master Guide v1.1 and Decisions D1–D33 | Documentation consistency audit and owner authorization |
+| 7 | 2026-12-17 | Added a mandatory beginner-friendly owner-facing explanation standard while preserving full engineering detail (section 15) | Owner instruction; shared agent communication update |
 
 
 ## 1. Identity and purpose
@@ -189,3 +190,39 @@ R2 remains consumed with cleanup unconfirmed, R3 has only MOCK/STUDIO candidate 
 - Repaired Phase 0 source is a separate artifact. Archive only source exported from the current shared Studio scripts, with exact Studio paths, byte counts, newline counts, SHA-256, and a manifest. Verify the export against live source before calling it a repaired backup.
 - If repaired source cannot be read from Studio or obtained as exact files, leave the archive marked BLOCKED / NOT AVAILABLE. Never reconstruct it from summaries or claim hashes without the bytes.
 - Obsidian local state is not directly accessible to remote AI agents. GitHub reflects it only after a confirmed sync commit.
+
+
+## 15. Owner-facing explanations and implementation reporting
+
+**Standing owner instruction (2026-12-17): explain the work as if the owner is a beginner Roblox developer, while preserving the full engineering substance. This applies to every AI agent and collaborator, not only ChatGPT.**
+
+### Audience and language
+- Assume the owner is learning Roblox development and may not know Roblox Studio, scripting, networking, saving, data storage, testing, or deployment terminology.
+- For substantive technical questions, plans, reviews, implementation tasks and status reports, default to a full, detailed explanation in plain, everyday language. Do not make the owner decode specialist terms to understand what is happening.
+- Explain the player's experience and the system's behavior step by step: what starts the action, what the player or client sends, what the server checks, what changes, what gets saved, and what the player sees next, where relevant.
+- Define unfamiliar technical words the first time they matter. Keep exact Roblox names, API names, script paths, identifiers and code symbols intact, then explain what each one means in ordinary language.
+- Use simple examples or comparisons when they genuinely clarify a concept. Do not let an analogy replace the real explanation.
+
+### Keep the engineering detail
+- **Simplify the explanation, not the engineering.** Do not remove complex logic, security requirements, edge cases, architecture, implementation steps, test design, calculations, trade-offs or technical evidence merely to make the response easier to read.
+- Preserve detailed implementation plans and technical records. Explain them in two connected layers: (1) a beginner-friendly explanation of what happens and why, and (2) the exact engineering details needed to build, inspect, test and maintain it.
+- For implementation proposals, include the exact affected Explorer paths, script types (Script, LocalScript, ModuleScript), important functions/events, server/client responsibilities, inputs and outputs, dependencies, validation rules, state changes and save behavior where relevant.
+- Explain the reason for important design choices, the risks they prevent, alternatives considered when material, and any assumptions or unresolved questions. Give decision rationale and evidence; do not substitute hidden internal deliberation for a useful explanation.
+- Never rename or paraphrase code identifiers in a way that makes implementation ambiguous. Keep code and exact technical labels accurate; explain them beside the code.
+
+### Before and after implementation
+- Before changing anything, explain in plain language: what is wrong or missing, what the change is intended to do, what the player will experience differently (or why the change is invisible to players), and the broad steps the system will follow.
+- When presenting code, state where it belongs, what existing code it works with, what each important section does, and how the full flow works. Do not provide code without enough placement and behavior context for a beginner to use it safely.
+- After implementation, report: **what changed** (exact files/paths), **how it works** (step by step), **what was tested** (exact test and result), **what the evidence proves**, **what was not tested or remains uncertain**, **risks or rollback notes**, and **the next useful step**.
+- Distinguish planned, proposed, written, compiled, tested, saved, published and live states. Never describe a planned feature as implemented or a compile/mock result as proof of live behavior.
+- When something fails, explain what happened, what it means, what is still safe, and what will be done next. Do not hide failure behind reassuring language.
+
+### Response structure
+For substantial development work, normally organize the owner-facing answer in this order:
+1. **Big picture:** what the feature or task is for, in everyday language.
+2. **Step-by-step behavior:** what happens from the player's action through the server and saved result, as applicable.
+3. **Implementation detail:** exact scripts, paths, logic, checks, dependencies and important decisions.
+4. **Verification:** PASS / FAIL / PARTIAL / SKIP / UNVERIFIED, with MOCK / STUDIO / LIVE distinctions and the actual evidence.
+5. **Remaining work:** missing pieces, risks, blockers and the next smallest useful step.
+
+This is a communication standard, not permission to change scope, skip approvals, weaken evidence rules, or omit required technical work. Match the detail to the task, but do not under-explain substantive development work.
