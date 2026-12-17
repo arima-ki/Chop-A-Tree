@@ -5,10 +5,33 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Phase Tracker
+
+> [!important] 2026-12-18 — Owner-approved six-plot world foundation (ChatGPT / Rustudio)
+> **Current batch:** repaired-map lobby, all six biome groups, and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. Use only `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` for current map findings/integration; preserve the original GLB as an archive.
+>
+> **Local implementation completed (PARTIAL):**
+> - `ReplicatedStorage.Shared.Config.World` now defines six exact plot IDs (`Plot_01`–`Plot_06`), six approved biome names and a target server size of six.
+> - Added `ServerScriptService.Server.PlotService` and started it from `Server.Main`. It assigns one unique session plot to each player, releases the plot on leave, provides server ownership checks, and updates plot-model owner attributes once the matching model exists.
+> - Added isolated `PlotServiceTests`: **7/7 MOCK PASS, 0 FAIL, 0 SKIP**. Checks cover six unique assignments, repeat assignment, seventh-player refusal, plot reuse after leave and protection against claiming another player's plot.
+> - A Rustudio Play run started `PlotService.init` successfully and the test player received the `PlotId = Plot_01` attribute. This was a one-player Studio check, not a six-player test.
+>
+> **Current blockers / honest limits:**
+> - The open local candidate is not attached to a Roblox place (`roblox_place = null`). `Players.MaxPlayers` read as **60** in the Studio session. The actual six-player cap is a place setting and has not been applied. The script's six-slot fallback does not change that setting.
+> - The local candidate has no lobby, biome geometry or plot models in `Workspace`; only the default base part and spawn remain. The parked asset folder has temporary `rbxtemp://` references and was not moved into the world.
+> - The repaired GLB binary is in GitHub, but its bytes were not available at a Rustudio-local path in this session. No GLB import, upload, placement, scale/collision test, six-client test or phone performance measurement was performed.
+> - `PlotService` does not yet implement planting, plot boundary checks, plot growth or saving; those depend on the verified physical plot models and later gameplay work.
+> - Studio reported Roblox API services unavailable; no live DataStore access or player-profile test was performed.
+>
+> **Saved local files:**
+> - Pre-edit backup: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_PRE_SixPlot_20261218.rbxl` (231,446 bytes, 1,331 instances).
+> - Updated candidate copy: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_SixPlots_LobbySixBiomes_Candidate_20261218.rbxl` (234,507 bytes, 1,333 instances).
+>
+> No production place, production data, publishing, purchases, Robux or permanent asset uploads were touched.
+>
 
 > [!important] 2026-12-17 — Daily engineering retrospective
 > The owner requested a full retrospective from 06:00 PHT. The final Rustudio inspection occurred at approximately 22:24 PHT. The report consolidates today's PRs, Phase 0/Phase 1 evidence, map findings, unresolved blockers, AI-agent lessons, and the post-restart Rustudio checkpoint. Important correction: FINAL3 was imported as a Local Plugin, not verified open as a place. A separate v52 test-place backup was created; Open Place was then safely refused because unsaved changes were present. No discard, production edit, or publication occurred. See [[Daily Engineering Retrospective 2026-12-17]].
