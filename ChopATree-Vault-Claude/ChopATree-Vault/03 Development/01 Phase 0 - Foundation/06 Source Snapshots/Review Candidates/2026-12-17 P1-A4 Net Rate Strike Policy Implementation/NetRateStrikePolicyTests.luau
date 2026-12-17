@@ -94,15 +94,22 @@ local function run()
 		thresholdResults[4] == false and Net._test.state(player).strikes == 1)
 
 	now = 560
+	local boundaryAccepted = Net.simulate(thresholdName, player, 5)
+	local boundarySecond = Net.simulate(thresholdName, player, 5)
+	check("exact 60-second boundary remains inside the strike window",
+		boundaryAccepted == true and boundarySecond == false
+			and Net._test.state(player).strikes == 2)
+
+	now = 621
 	local resetAccepted = Net.simulate(thresholdName, player, 5)
 	local resetSecond = Net.simulate(thresholdName, player, 5)
 	local resetThird = Net.simulate(thresholdName, player, 5)
-	check("rate-attempt window resets after 60 seconds",
+	check("rate-attempt window resets after more than 60 seconds",
 		resetAccepted == true and resetSecond == false and resetThird == false
-			and Net._test.state(player).strikes == 1)
+			and Net._test.state(player).strikes == 2)
 	local resetFourth = Net.simulate(thresholdName, player, 5)
-	check("new window requires exceeding 3x again before a strike",
-		resetFourth == false and Net._test.state(player).strikes == 2)
+	check("new window requires exceeding 3x again and expired strikes reset",
+		resetFourth == false and Net._test.state(player).strikes == 1)
 
 	local kickName = "P1A4_RatePolicy_Kick"
 	Net._test.cleanup(player)
