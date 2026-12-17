@@ -6,8 +6,8 @@
 
 - Source experience: main place `99568640958553`, observed published PlaceVersion `44`.
 - Pre-change backup: `ChopATree_Phase1_LocalDev_Main_v44_PreP1A5_Backup_20261217.rbxl`.
-- Final candidate: `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL2_20261217.rbxl`.
-- Final candidate path: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL2_20261217.rbxl`.
+- Final candidate: `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl`.
+- Final candidate path: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl`.
 - The candidate was saved, reopened in Rustudio Android, and confirmed with `unsaved_changes=false`.
 - `ServerScriptService.Server.Main.Disabled=false`; `Phase0Tests.Disabled=true` in the saved candidate.
 - `Config.Data.UseLiveStoreInStudio=false`. Studio tests used ProfileStore's in-memory mock; no live DataStore was used.
