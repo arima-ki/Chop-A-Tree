@@ -11,7 +11,7 @@ These are source snapshots from the Rustudio Edit DataModel of the isolated test
 - Analytics API: one Studio Play call with the actual local Player accepted by the wrapper.
 
 ## Boundaries
-- These snapshots are not proof of a saved or published place. The Edit DataModel remained unsaved.
+- These snapshots are not proof of a saved or published place. The Edit DataModel was saved to the isolated test place as version 50 after a local backup; it remains unpublished.
 - No live DataStore API call, production profile, real Developer Product receipt, purchase, Robux spend, Creator Hub event delivery, or live server was tested.
 - Batch C and Batch D remain separately gated for live verification.
 - Do not connect ReceiptService to Main or assign live product IDs until product grants are implemented and the integration risks are reviewed.
