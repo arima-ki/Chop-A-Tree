@@ -37,7 +37,8 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 ## 3. Sources and where they live
 | Source | Location | Authority |
 |---|---|---|
-| Game design, master v0.3 (61 pp) | Project doc `nugget_concept.pdf` | Primary design reference |
+| Current game design | Vault note [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide]] v1.1 | Current consolidated design authority |
+| Historical concept source, master v0.3 (61 pp) | Project doc `nugget_concept.pdf` | Historical provenance; superseded by Master Guide v1.1 |
 | Documentation vault | Repo `arima-ki/Chop-A-Tree` (resolves to `chop-a-tree`), branch `main`, path `ChopATree-Vault-Claude/ChopATree-Vault/` | Specs, decisions, logs. Not proof of implementation |
 | Attached vault ZIP | Session attachment (12-12) | Identical to the repo copy on 12-12 except `01 About Me/Son.md`, which is absent from the repo |
 | Engineering standards | Project docs `ro-engineer-SKILL.md`, `ro-engineer-support-pack.md` | Engineering references |
@@ -55,12 +56,12 @@ Memory note: the handoff named memory files `chop-a-tree-process.md`, `chop-a-tr
 Order of authority:
 1. The owner's latest explicit instruction.
 2. Live project evidence, for any implementation claim.
-3. Approved design decisions (PDF v0.3, plus the approved items in the vault's Decisions note).
+3. Current design authority: [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide]] v1.1, read together with approved items in the vault's Decisions note.
 4. Operating docs and engineering references.
 5. Recommendations, assumptions, general knowledge.
 
 Rules:
-- PDF v0.3 wins over older notes until the owner says otherwise. The vault's Conflicts and Superseded note lists the known cases.
+- Master Guide v1.1 and approved Decisions entries govern current design. The v0.3 PDF and notes derived from it are historical; consult [[Conflicts and Superseded]] for known supersessions and unresolved conflicts.
 - Memory export, handoff messages and vault status pages are history or reports. A status line proves nothing about the current build.
 - Do not guess which account made a change. No tool exposes per-edit authorship here; attribute only what source, hashes, logs or commits show, and label the rest "reported by the owner".
 - If two authoritative sources conflict and the conflict affects implementation, state it and ask the owner. Never resolve it silently.
@@ -69,7 +70,7 @@ Rules:
 - Hook: race the server to rare and colossal trees, fight for the stump with bats, carry it through the lobby gate, plant it, and earn coins per second. Show off in the encyclopedia and on pedestals.
 - Identity rule: the extraction and stump-theft loop is the product. A system that competes with it is cut or deferred.
 - Loop: SEE, WANT, RACE, COMPETE, EXTRACT, SECURE, GROW, DISPLAY, UPGRADE, DISCOVER MORE.
-- Systems S1 to S20 are defined in the PDF's Systems tab. The main ones are:
+- The historical v0.3 PDF's Systems tab is source provenance for the original S1–S20 breakdown. Current system intent is governed by [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide]] v1.1 and approved Decisions; use focused system notes for detail. The main system references are:
   - S1 Spectacle Director (one scheduler, one spectacle at a time)
   - S3 Chopping (stump owner = most damage among present players)
   - S4 Stump state machine (Standing, Dropped, Held, Stored)
@@ -178,7 +179,7 @@ Update it when any of these change, and record the date and the evidence:
 - A source changes (new repo commit, new PDF version, new vault version).
 - A conflict in section 8 is resolved.
 
-Rule (owner instruction, 2026-12-12): never overwrite historical findings. Add the new fact as a dated note or new row that cites an evidence-log entry, and mark the old statement as superseded or corrected rather than deleting it. Add a row to the revision history for each edit. Do not copy the PDF or the vault into this file. Point to them.
+Rule (owner instruction, 2026-12-12): never overwrite historical findings. Add the new fact as a dated note or new row that cites an evidence-log entry, and mark the old statement as superseded or corrected rather than deleting it. Add a row to the revision history for each edit. Do not copy the Master Guide or the vault into this file. Point to them.
 
 ## 13. Verification protocol before every significant task
 Owner instruction: treat this file as the primary reference but not as proof of current implementation.
