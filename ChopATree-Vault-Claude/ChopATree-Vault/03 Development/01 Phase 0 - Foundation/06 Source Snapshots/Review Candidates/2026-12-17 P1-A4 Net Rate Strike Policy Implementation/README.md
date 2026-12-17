@@ -3,7 +3,7 @@
 Date: 2026-12-17  
 Base: `main` at `b74c66b742db6b20067d41bd8da9c2fd41f588cc`  
 Target used for Studio verification: isolated `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`, published baseline version 52.  
-Candidate file: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_LOCAL_20261217.rbxl`.
+Candidate file: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL_20261217.rbxl`.
 
 ## Status
 
@@ -32,13 +32,13 @@ Master Guide v1.1 §7.3 requires:
 - Per-player rate-window state is removed by the existing PlayerRemoving cleanup path.
 - Existing handler dispatch, token-bucket algorithm, remote registration API and kick threshold are preserved.
 
-The attempt window is anchored to the first valid attempt and resets when the configured strike-window duration elapses. Counting is per player, per remote, matching the existing per-player/per-remote token-bucket design.
+The attempt window is anchored to the first valid attempt and resets only after more than the configured strike-window duration has elapsed. Exactly 60 seconds remains inside the window, matching the existing `addStrike` expiry rule. Counting is per player, per remote, matching the existing per-player/per-remote token-bucket design.
 
 ## Files
 
-- `Net.luau` — candidate server implementation; 7,870 bytes; Git blob SHA `75a67714639c31b50fd96471bfce90dd53308478`.
+- `Net.luau` — candidate server implementation; 7,869 bytes; Git blob SHA `0f053a9f26dffa3819c69b90994bb7f36088dc55`.
 - `Config.luau` — exact isolated test-place Config snapshot, including the new multiplier; 3,786 bytes; Git blob SHA `11cd7a57c4e9dbed8c344b2e9c6480a68f734614`.
-- `NetRateStrikePolicyTests.luau` — Studio-only deterministic regression suite (17 assertions); 5,456 bytes; Git blob SHA `d7f2b7ea60e5a5e9f7821f0a83b4bbb320a98341`.
+- `NetRateStrikePolicyTests.luau` — Studio-only deterministic regression suite (18 assertions); 5,456 bytes; Git blob SHA `d7f2b7ea60e5a5e9f7821f0a83b4bbb320a98341`.
 
 All three archived source files were fetched back from this branch and compared byte-for-byte with the reopened Rustudio local candidate; all three comparisons were identical.
 
