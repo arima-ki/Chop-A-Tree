@@ -4,7 +4,7 @@ tags:
   - process
   - handoff
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-17
 ---
 
 # AI Team and Handoffs
@@ -36,9 +36,9 @@ Roles describe current owner-assigned responsibilities. Verify the active accoun
 2. Read [[Working Agreement]] and [[Operating Rules]].
 3. Read [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] and [[02 Game/06 Decisions and Governance/Decisions|Decisions]] before design or implementation changes.
 4. Read [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] for historical conflict context.
-4. Read [[Phase Tracker]], [[Dev Log]], and the relevant closeout/session evidence before stating implementation status.
-5. Inspect the live Studio place if the task depends on current code, properties, runtime, or sync.
-6. Confirm the assigned task does not overlap another active agent's work.
+5. Read [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/Dev Log|Dev Log]], and the relevant closeout/session evidence before stating implementation status.
+6. Inspect the live Studio place if the task depends on current code, properties, runtime, or sync.
+7. Confirm the assigned task does not overlap another active agent's work.
 
 ## Task packet
 ```text
