@@ -180,7 +180,7 @@ Do not use the historical pending list from revision 4 as a current task list. C
 
 R2 remains consumed with cleanup unconfirmed, R3 has only MOCK/STUDIO candidate evidence and requires separate exact owner approval before any live action, and Phase 0 is accepted for progression but not fully accepted. Verify the latest records before acting; this summary is not permission to publish or access any live DataStore.
 
-## 16. GitHub and vault change control (rev 4)
+## 16. GitHub and vault change control (rev 6)
 - `main` is the owner's Obsidian synchronization branch. Treat it as owner-managed and continuously changing.
 - Before an AI edit, read the latest `main` head and create a separate branch from that exact commit. Do not base new work on a stale branch when `main` has advanced.
 - Keep the branch isolated. Do not merge, rebase onto main, force-push, or delete branches without the owner's explicit approval.
