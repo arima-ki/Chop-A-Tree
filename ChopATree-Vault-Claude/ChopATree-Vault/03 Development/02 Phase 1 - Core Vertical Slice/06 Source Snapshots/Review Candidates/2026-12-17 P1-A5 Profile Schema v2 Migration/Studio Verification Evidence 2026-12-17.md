@@ -49,7 +49,7 @@ All passed:
 4. Re-running migration on v2 is idempotent.
 5. Malformed table fields fail closed without partial field writes.
 6. Missing profile version fails closed.
-7. A v1 profile is migrated before ProfileStore Reconcile.
+7. A v1 profile is migrated before ProfileStore Reconcile; existing Tree/Pet Index records and the legacy Encyclopedia field survive Reconcile unchanged.
 8. The load path preserves the v1 legacy field and reaches v2 before Reconcile.
 9. A missing-version profile is rejected before Reconcile can mask the missing version.
 
