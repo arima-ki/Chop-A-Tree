@@ -1,10 +1,10 @@
 kind,node_name,parent_or_group,coordinate_space,x,y,z,bounds_min_x,bounds_min_y,bounds_min_z,bounds_max_x,bounds_max_y,bounds_max_z,mesh_or_note
-spawn_point,SpawnPoint,Lobby_SpawnEntrance,scene_world_GLTF_units,178,1,282,,,,,,non-mesh marker
-track_gate_marker,Marker_TrackGate,Lobby_SpawnEntrance,scene_world_GLTF_units,178,0.5,22,,,,,,non-mesh marker
+spawn_point,SpawnPoint,Lobby_SpawnEntrance,scene_world_GLTF_units,178,1,282,,,,,,,non-mesh marker
+track_gate_marker,Marker_TrackGate,Lobby_SpawnEntrance,scene_world_GLTF_units,178,0.5,22,,,,,,,non-mesh marker
 entrance_strip_geometry,EntranceStrip_BatFree,Lobby_SpawnEntrance,scene_world_GLTF_units,,,,48,-48,0,308,0,24,EntranceStrip_BatFree mesh bounds
-lobby_ground_geometry,Lobby_Ground,Lobby_GroundAndWalls,scene_world_GLTF_units,,,, -112,-48,24,468,0,640,Lobby_Ground mesh bounds
-track_end_group,Track_EndSet_MovedToEndOfBiome06,Map_Track_Biomes01to06,scene_world_GLTF_units,0,0,960,,,,,,Group translation applied to three end assets
-end_wall_geometry,Track_EndWall,Track_EndSet_MovedToEndOfBiome06,scene_world_GLTF_units,,,, -72,-48,-1448,428,96,-1440,SeraphHaven_EndWall mesh bounds after parent transform
+lobby_ground_geometry,Lobby_Ground,Lobby_GroundAndWalls,scene_world_GLTF_units,,,,-112,-48,24,468,0,640,Lobby_Ground mesh bounds
+track_end_group,Track_EndSet_MovedToEndOfBiome06,Map_Track_Biomes01to06,scene_world_GLTF_units,0,0,960,,,,,,,Group translation applied to three end assets
+end_wall_geometry,Track_EndWall,Track_EndSet_MovedToEndOfBiome06,scene_world_GLTF_units,,,,-72,-48,-1448,428,96,-1440,SeraphHaven_EndWall mesh bounds after parent transform
 source_template,SRC_SeedMachine,STAGING_Sources_And_Species_NotPlayfield,scene_world_GLTF_units,-400,0,300,,,,,,,One 13-child source model; not placed at a plot
 source_template,SRC_HaulingStation,STAGING_Sources_And_Species_NotPlayfield,scene_world_GLTF_units,-400,0,300,,,,,,,One 11-child source model; not placed at a plot
 plot_group,Plot_01,Lobby_Plots,scene_world_GLTF_units,-34,0,130,,,,,,,8 child plot components
