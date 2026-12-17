@@ -162,7 +162,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ## 8. Read-only production-place preflight — 2026-12-17
 
-<badge>PASS — identity and inspection</badge> The connected Rustudio window opened the production experience as a **local copy**, not a live editing session:
+**PASS — identity and inspection.** The connected Rustudio window opened the production experience as a **local copy**, not a live editing session:
 
 - Place: `ChopAtree`
 - PlaceId: `99568640958553`
