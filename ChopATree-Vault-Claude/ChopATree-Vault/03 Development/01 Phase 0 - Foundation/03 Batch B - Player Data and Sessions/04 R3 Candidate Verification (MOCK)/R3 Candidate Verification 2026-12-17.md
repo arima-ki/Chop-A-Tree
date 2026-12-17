@@ -59,4 +59,4 @@ H0–H14 cover the established fake-store profile lifecycle, migration, failure,
 - [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/00 Batch B Overview]]
 - [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview]]
 - [[Dev Log]] — chronological source of the recorded compile, harness, restoration and saved-state observations.
-- [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/README]] — location of the R3 candidate source snapshots.
+- [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Phase 0 Source Snapshots Index]] — location of the R3 candidate source snapshots.

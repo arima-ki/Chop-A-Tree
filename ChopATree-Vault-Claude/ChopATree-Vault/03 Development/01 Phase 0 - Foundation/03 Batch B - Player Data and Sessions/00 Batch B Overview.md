@@ -24,8 +24,8 @@ Batch B is **not complete**. Keep historical R2 live evidence separate from the 
 - Historical Studio Mock evidence: [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/03 Studio Mock Evidence/Phase0-Batch-B-Studio-Fake-Store-Live-Evidence-2026-12-16]]
 - R3 candidate verification: [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/04 R3 Candidate Verification (MOCK)/R3 Candidate Verification 2026-12-17]]
 - Harness specification and runner: [[03 Development/01 Phase 0 - Foundation/07 Test Harnesses/Batch B/Phase0-Batch-B-Studio-Fake-Store-Harness-Spec-2026-12-15]] and [[03 Development/01 Phase 0 - Foundation/07 Test Harnesses/Batch B/Phase0-Batch-B-Studio-Fake-Store-Harness-2026-12-16]]
-- Candidate and working source files: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/README]]
-- Rollback source candidates: [[03 Development/01 Phase 0 - Foundation/09 Rollback and Recovery/README]]
+- Candidate and working source files: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Phase 0 Source Snapshots Index]]
+- Rollback source candidates: [[03 Development/01 Phase 0 - Foundation/09 Rollback and Recovery/Phase 0 Rollback and Recovery Index]]
 
 ## Approval boundary
 
