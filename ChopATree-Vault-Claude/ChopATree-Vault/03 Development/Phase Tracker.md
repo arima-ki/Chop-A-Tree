@@ -11,7 +11,7 @@ updated: 2026-12-17
 # Phase Tracker
 
 > [!important] Current owner update (2026-12-17)
-> R2 live outcome: B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; exact-key cleanup is not confirmed. R2 is consumed and must not be reused. The separate R3 source candidate compiled and its Studio fake-store harness H0–H15 passed 16/16 (MOCK/STUDIO only). No R3 live DataStore operation, owner join/rejoin, key cleanup, or publication occurred. The R2 Config/Data/probe were restored in Studio and saved as version 48; no Publish was performed. R3 requires a renewed exact live-scope approval. See [[Dev Log]] and [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]].
+> PR #36 is merged to `main` (merge commit `f8b5a8ae02b7e8fb92fe00e9b6eb0dafc3b5f350`). On 2026-12-17, Rustudio independently reopened `ChopATree_Phase0_Test` at published PlaceVersion 50. Config, Data, ReceiptService, ReceiptLedgerTests and AnalyticsMockTests exactly match the merged source snapshots; the nine selected test-place scripts compile. The v50-matched Edit DataModel mock rerun passed Receipt Ledger 15/15 and Analytics 13/13 (fake services/stores only). No live DataStore operation, Roblox receipt delivery, purchase, Robux spend, or Creator Hub delivery was performed. R3 Main/Config include `KeepAliveUserId = 10755960263`; the approval record says no keepalive UserId is verified and requires renewed exact-scope approval. Do not enter the live R3 path. The main game remains published at PlaceVersion 44; Phase 1 kickoff has started on owner instruction, with map/asset and code-contract blockers recorded in [[Dev Log]] and [[02 Phase 1 - Core Vertical Slice/Phase 1 Kickoff Audit]].
 
 
 ## 2026-12-16 — Batch B guarded preflight in Rustudio (saved version 45; live not run)
@@ -36,8 +36,8 @@ updated: 2026-12-17
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server, with all live-only acceptance checks proven | Implemented; accepted for progression, not fully accepted. Studio suite 161/0/11; Batch A evidence-limited PASS; Tier B synthetic handoff LIVE PASS for its narrow check; Batch B R2 B1/B2/B3 PASS, B5 UNVERIFIED, B4/B10 not tested; R3 H0–H15 16/16 MOCK/STUDIO PASS; live acceptance remains incomplete |
-| 1 | Core vertical slice | One plot, one biome, whole extraction loop with Greedmark on PC and Infinix Smart 9 | Not started; Phase 0 is accepted for progression under D31, but is not fully accepted |
+| 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server, with all live-only acceptance checks proven | Implemented; accepted for progression, not fully accepted. Historical Studio suite 161/0/11; Batch A evidence-limited PASS; Tier B synthetic handoff LIVE PASS for its narrow check; Batch B R2 B1/B2/B3 PASS, B5 UNVERIFIED, B4/B10 not tested; R3 candidate published in test-place v50 and MOCK suites rerun (Receipt 15/15, Analytics 13/13); live acceptance remains incomplete. |
+| 1 | Core vertical slice | One plot, one biome, whole extraction loop with Greedmark on PC and Infinix Smart 9 | Kickoff started on owner instruction (2026-12-17); baseline audit complete. Gameplay implementation not started; map integration, persistent asset IDs and remote/data contract reconciliation are prerequisites. |
 | 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in 8-player tests; saves survive | Not started; Phase 0 fully accepted criteria remain outstanding; R3 live activity requires a separate renewed approval |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, both product types; economy re-run | Not started; includes real receipt/retry acceptance before real product rollout |
 
@@ -46,7 +46,7 @@ Scope: Loader · Config · Net · Data (ProfileStore) · Analytics · receipt ha
 Deliverables: modules, a test place, save round-trip tests, a test receipt product.
 Acceptance:
 - [ ] Bad remotes rejected: PARTIAL overall. Batch A live T2 payload validation PASS (1 valid handled, 4 invalid rejected); T3a cadence PASS (15/15, zero strikes); T3b burst outcome PASS (3 handled, 7 rejected) but procedure PARTIAL due reported misclick. Network type was not recorded and numeric RTT is not measured. See [[Phase 0 Batch A Live Evidence]].
-- [ ] A profile saves and loads: PARTIAL. Tier B proves only the synthetic cross-server handoff. Batch B R2 B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; exact-key cleanup is not confirmed. R2 is consumed. The separate R3 candidate passed H0–H15 16/16 in Studio MOCK, but no R3 live DataStore request or player-profile operation occurred. Fresh-live-server player persistence, live failure/throttling and shutdown behavior remain unverified.
+- [ ] A profile saves and loads: PARTIAL. Tier B proves only the synthetic cross-server handoff. Batch B R2 B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; exact-key cleanup is not confirmed. R2 is consumed. The R3 candidate is published as test-place v50, but only fake-store checks were run; no R3 live DataStore request or player-profile operation occurred. `KeepAliveUserId = 10755960263` in R3 Main/Config is not verified by the approval record. Fresh-live-server persistence, live failure/throttling and shutdown behavior remain unverified.
 - [x] A second server cannot take over a held synthetic profile: PASS (LIVE, 2026-12-15). A released after 18 writes; a distinct server then acquired, wrote 3 records, released, and a later readback session released. See [[Phase 0 Tier B Live Evidence]].
 - [ ] An analytics test event logs: PARTIAL. Studio accepts the calls; Creator Hub delivery is not verified.
 - [ ] Receipt idempotency test passes: PARTIAL. Fake-environment tests pass; no real Developer Product purchase or Roblox retry observed.
@@ -83,17 +83,19 @@ See [[Phase0 BatchB Data Session Audit and Test Plan]], [[Phase0 BatchB FakeStor
 |---|---|---|
 | A — boot/network | PASS WITH EVIDENCE LIMITATIONS. T3b procedure PARTIAL; network type and numeric RTT UNVERIFIED. | Preserve evidence; do not upgrade the verdict without new evidence. |
 | Tier B — synthetic session handoff | LIVE PASS for the synthetic ProfileStore cross-server handoff only. | Keep separate from Batch B player-profile persistence. |
-| B — player data/session | R2 B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; cleanup unknown. R3 H0–H15 16/16 MOCK/STUDIO PASS; no R3 live execution. | R2 is consumed. R3 requires a renewed exact owner-approved scope before any publication or live DataStore operation. B6/B7 remain excluded; no observer/keepalive UserId is configured. |
-| C — analytics | MOCK suite 13/13 PASS; one Studio Play API call with the actual local Player was accepted. Creator Hub delivery and live concurrent-user budget remain UNVERIFIED. | Separately gated; no live delivery approval recorded. |
-| D — receipts | New per-PurchaseId ledger candidate compiles; Studio MOCK suite 15/15 PASS. Real DataStore behavior, Roblox receipt delivery/retry, and live cross-server integration remain UNVERIFIED. | Separate explicit approval before any purchase, Robux spend, or live receipt test. |
+| B — player data/session | R2 B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; cleanup unknown. R3 H0–H15 16/16 MOCK/STUDIO PASS; v50 published; no R3 live execution. | R2 is consumed. R3 live execution requires renewed exact-scope approval. `KeepAliveUserId = 10755960263` is set in R3 Main/Config but is not verified by the approval record. B6/B7 remain excluded. |
+| C — analytics | MOCK suite 13/13 PASS, rerun in the v50-matched Edit DataModel. Creator Hub delivery and live concurrent-user budget remain UNVERIFIED. | Separately gated; no live delivery approval recorded. |
+| D — receipts | New per-PurchaseId ledger candidate compiles; MOCK suite 15/15 PASS, rerun in the v50-matched Edit DataModel. Real DataStore behavior, Roblox receipt delivery/retry, and live cross-server integration remain UNVERIFIED. | Separate explicit approval before any purchase, Robux spend, or live receipt test. |
 
 The R2 approval is historical and single-use. It does not authorize a new R3 run. See [[Decisions]], [[Phase0 BatchB Approval Scope]], [[Dev Log]] and [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]].
 
-## Phase 1 acceptance (for later)
-- [ ] 8-tester playtest passes the kill criteria (see [[Game Bible]])
-- [ ] 30 FPS on Infinix Smart 9
-- [ ] No duplicated stumps in tests
-Systems: S2–S8, S10, scripted Secret tree and rival, first-session flow, mobile HUD.
+## Phase 1 acceptance and active blockers
+- [ ] One plot and Mossroot Glade complete the S2–S8/S10 extraction loop, including Greedmark rules, on PC and Infinix Smart 9.
+- [ ] Eight-tester playtest passes approved kill criteria: median chop-to-plant loop within 5 minutes; at least half want to continue after 10 minutes; at least half of valuable-stump carriers rate the fight fair; Infinix Smart 9 holds at least 30 FPS after one optimisation pass; no duplicated stumps.
+- [ ] First-session flow and mobile HUD are complete, including the scripted Elder Mossroot and rival sequence.
+- [ ] Replicated systems pass 2+ clients (up to 8), leave/rejoin save round-trip, server authority and remote validation/rate-limit tests.
+
+**Readiness blockers:** main published place is v44 and has no Phase 1 gameplay services/client HUD; Workspace is still a default baseplate; official map integration is assigned to Claude #3; parked imported meshes include unresolved `rbxtemp://` mesh/texture references. The current Net code's rate-limit behavior and profile schema also need reconciliation with the Game Bible before Phase 1 remotes and persistence are built. See [[02 Phase 1 - Core Vertical Slice/Phase 1 Kickoff Audit]].
 
 ## Every feature: definition of done
 Works on PC and phone, and with 2+ clients (up to 8) · server authority kept, remotes validated and rate-limited · saves round-trip on leave and rejoin · feedback on two channels, no self-opening popup · ten minutes on Infinix with no FPS decay and flat memory · analytics added, no number outside Config · no duplicate system, names follow the registry.
@@ -103,7 +105,7 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 
 ## Next action
 
-Do not publish or execute any live DataStore operation under the consumed R2 approval. Any R3 live test requires a separately reviewed, exact scope approval and fresh preflight. Continue using the Phase 0 overview and latest Dev Log as the navigation/status entry points.
+Do not run R3 live DataStore tests until renewed exact-scope approval is recorded and the configured no-profile keepalive account is verified. Phase 1 is now the active development target: obtain the official map integration, resolve persistent asset IDs, and reconcile remote/data contracts before gameplay implementation. Do not edit or publish the main experience until an isolated Phase 1 candidate passes its reviewed regression gate. Use this tracker, the Phase 1 Kickoff Audit and the latest Dev Log as navigation/status entry points.
 
 Evidence links: Batch A [[Phase 0 Batch A Live Evidence]] · Batch B plan [[Phase0 BatchB Data Session Audit and Test Plan]] · Batch B Studio mock evidence [[Phase0 BatchB FakeStore Live Evidence]].
 
