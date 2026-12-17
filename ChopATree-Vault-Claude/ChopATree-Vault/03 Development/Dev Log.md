@@ -123,7 +123,7 @@
 - A separate live panel message confirmed: `A final External save is confirmed by OnAfterSave.`
 - Verdict: **PASS for the synthetic cross-server ProfileStore session handoff and saved-record readback.** This does not complete all Phase 0 acceptance or all Batch B requirements. Actual restart/rejoin lifecycle, DataStore failure/throttling, shutdown release, and full player-profile integration remain outstanding.
 - No production DataStore namespace, production player profile, purchase, or Robux spend was used.
-- Updated the Phase Tracker on this isolated documentation branch and added [[Phase0-Tier-B-Live-Evidence-2026-12-15]].
+- Updated the Phase Tracker on this isolated documentation branch and added [[Phase 0 Tier B Live Evidence]].
 - Evidence limitation: screenshots were supplied in the conversation and described in the report, not committed as image assets. Rustudio disconnected during this documentation pass, so the exact Tier B probe/client source could not be re-exported or fingerprint-archived. Do not treat the evidence report as a substitute for a source archive.
 - Next per D17: prepare Batch A's bounded test plan first; retain the remaining Batch B checks as open work. Each live batch still requires separate explicit owner approval.
 
