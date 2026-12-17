@@ -3,7 +3,7 @@
 Date: 2026-12-17  
 Operator: ChatGPT via Rustudio on Android  
 Test place: `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`, published baseline v52  
-Candidate: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL_20261217.rbxl`  
+Candidate: `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL2_20261217.rbxl`  
 Mode: Studio Edit / Studio Play (server and local client).
 
 ## Change under test
@@ -60,7 +60,7 @@ The implementation validates payloads before rate limiting; ordinary over-limit 
 ## Saved candidate and restoration
 
 - Pre-change backup: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v52_Pre_P1A4_Net_Backup_20261217.rbxl`.
-- Candidate saved to: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL_20261217.rbxl`.
+- Candidate saved to: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL2_20261217.rbxl`.
 - The saved local candidate was reopened successfully in Rustudio.
 - Final reopened session: Edit mode, 200 instances, `unsaved_changes=false`.
 - `Net`, `Config`, and the test module were re-read from the reopened file.
@@ -82,6 +82,6 @@ After reopening the saved local candidate, all three source files were fetched f
 
 | File | Bytes | Git blob SHA | Parity |
 |---|---:|---|---|
-| `Net.luau` | 7,869 | `0f053a9f26dffa3819c69b90994bb7f36088dc55` | PASS — identical |
+| `Net.luau` | 8,025 | `7a09c42a11e23cbb8eac18cfb5f3cdb315f253f8` | PASS — identical |
 | `Config.luau` | 3,786 | `11cd7a57c4e9dbed8c344b2e9c6480a68f734614` | PASS — identical |
-| `NetRateStrikePolicyTests.luau` | 5,784 | `7953028729d6259f8268bcf140eadf8f141ff246` | PASS — identical |
+| `NetRateStrikePolicyTests.luau` | 5,867 | `d6c8be566c3670b9160e6e7f26f52264130b05cd` | PASS — identical |
