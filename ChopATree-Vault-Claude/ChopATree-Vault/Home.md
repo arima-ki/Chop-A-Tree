@@ -51,7 +51,7 @@ updated: 2026-12-17
 - [[Phase Tracker]] · [[Dev Log]] · [[Environment and Tooling]]
 - [[Script Registry]] · [[Technical Debt Register]]
 - [[03 Development/01 Phase 0 - Foundation/10 Historical Closeout/Phase0-Closeout-Dec13|Phase 0 Closeout]]
-- [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Verified Repaired Source/README|Repaired Phase 0 source archive]]
+- [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Verified Repaired Source/Repaired Source Archive Overview|Repaired Phase 0 source archive]]
 - [[03 Development/01 Phase 0 - Foundation/09 Rollback and Recovery/Pre-repair Backup/MANIFEST (Phase0)|Pre-repair backup manifest]]
 
 **Process**
