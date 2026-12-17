@@ -83,8 +83,8 @@ Rustudio reopened the isolated `ChopATree_Phase0_Test` at published version 52, 
 
 | Studio path | Type / role | Evidence |
 |---|---|---|
-| `ServerScriptService.Server.Net` | ModuleScript; remote validation and rate limiting | Updated for validation-before-rate-limit and 3× strike policy; compile PASS; Studio Net suite 17/17 PASS; client/server transport PASS |
-| `ReplicatedStorage.Shared.Config` | ModuleScript; frozen configuration | Adds `Net.RateStrikeMultiplier = 3`; compile PASS |
-| `ServerScriptService.Server.Tests.NetRateStrikePolicyTests` | ModuleScript; Studio-only regression suite | 17/17 PASS; not loaded by Main |
+| `ServerScriptService.Server.Net` | ModuleScript; remote validation and rate limiting | Updated for validation-before-rate-limit and 3× strike policy; compile PASS; Studio Net suite 17/17 PASS; client/server transport PASS; 7,870 bytes; Git blob `75a67714639c31b50fd96471bfce90dd53308478` |
+| `ReplicatedStorage.Shared.Config` | ModuleScript; frozen configuration | Adds `Net.RateStrikeMultiplier = 3`; compile PASS; 3,786 bytes; Git blob `11cd7a57c4e9dbed8c344b2e9c6480a68f734614` |
+| `ServerScriptService.Server.Tests.NetRateStrikePolicyTests` | ModuleScript; Studio-only regression suite | 17/17 PASS; not loaded by Main; 5,456 bytes; Git blob `d7f2b7ea60e5a5e9f7821f0a83b4bbb320a98341` |
 
 The exact source and test snapshots are stored in [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Review Candidates/2026-12-17 P1-A4 Net Rate Strike Policy Implementation/README]]. The candidate is a local file, not a Roblox-published version. Main experience PlaceVersion 44 and published isolated version 52 remain unchanged. The R3 keepalive gate was not entered. The pre-change local backup is preserved separately.
