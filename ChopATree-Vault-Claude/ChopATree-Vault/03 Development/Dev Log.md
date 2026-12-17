@@ -400,3 +400,17 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Verification on the saved/reopened FINAL2 candidate: Phase 0 suite **170 PASS / 0 FAIL / 11 SKIP**; P1-A4 Net suite **18/18 PASS**; 23/23 source compile checks; actual client/server transport accepted 2/10 valid burst calls, dropped 8 without strikes, and rejected/struck malformed payload while accepting the next valid call.
 - All profile tests used the in-memory mock. No live DataStore, production profile, cloud save, publish, purchase, receipt, Robux or Creator Hub operation occurred. Main published PlaceVersion 44 remains unchanged and profile version 1.
 - Candidate and evidence: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-17 P1-A5 Profile Schema v2 Migration/README]].
+
+
+## 2026-12-17 — Post-merge FINAL3 retest and source parity (ChatGPT / Rustudio + GitHub)
+
+- Confirmed PR #49 merged to `main` at `9e71bfaa2e9bcd3bede3a9c8fc3eb957db451888`. The merge contains local candidate source snapshots and project documentation; it did not publish the Roblox experience or change production data.
+- Codex's code review completed with no major findings. No completed separate security-review result was returned; this is not a security certification.
+- Reopened `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl` in Rustudio Android and reran the full Phase 0 test runner: **170 PASS, 0 FAIL, 11 SKIP**.
+- Module results: Core 23 PASS / 0 FAIL / 1 SKIP; Net 54 / 0 / 2; Data 47 / 0 / 4; Analytics 28 / 0 / 2; Receipt 18 / 0 / 2.
+- Explicitly confirmed the new `migration-before-Reconcile preserves legacy data and existing Index records` regression as **PASS**.
+- Rechecked all nine Luau source files against the merged GitHub `main` snapshots: **9/9 byte-for-byte identical**.
+- Stopped Play, restored `Phase0Tests.Disabled=true`, and saved the same local candidate file. Final Rustudio session is Edit mode, `unsaved_changes=false`, with `roblox_place=null`.
+- Tests used ProfileStore's in-memory mock; Roblox API services were unavailable. Eleven live-only checks remain SKIP, not PASS. No real player profile, production DataStore, cloud save, publish, purchase, receipt, Robux, or Creator Hub operation occurred.
+- P1-A4 remains verified in this isolated candidate only; main published PlaceVersion 44 is unchanged.
+- P1-A5 migration remains safe and non-destructive for the known schema. The legacy `encyclopedia` field remains intact when present, but semantic conversion to Tree Index is still pending because no verified runtime writer or representative persisted shape was found in repository code. Do not invent a conversion or inspect real production profiles.
