@@ -136,3 +136,20 @@ Pre-edit backup:
 Exact current sources were archived in [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Six-Plot World Foundation/README]]. The six-plot allocator is in-memory per server session; it does not save plot ownership, implement planting, or set the actual Roblox server maximum. In the Studio session, `Players.MaxPlayers` remained 60.
 
 **Current world status:** Workspace still has no imported lobby, plot models or biome geometry. The repaired GLB import is pending; the parked 1,119-child asset collection contains temporary references and remains untouched. Seed machines, hauling stations and shops are deferred from this batch. See [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Six Plot World Foundation Implementation 2026-12-18]].
+
+## 2026-12-18 — Phase 1 candidate: Phase 0 mock isolation and integration
+
+**Final saved local candidate:**
+`/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_SixPlots_Phase0Integrated_Candidate_20261218.rbxl`
+
+**Pre-patch backup:**
+`/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_SixPlot_PreMockIsolationPatch_20261218.rbxl`
+
+Candidate-only changes:
+- `ServerScriptService.Server.Packages.ProfileStore`: Studio-only `SkipStudioDataStoreProbe` attribute guard; in guarded Studio mode the library state is `NoAccess`, so a live DataStore handle is not created. Final ModuleScript attribute: `SkipStudioDataStoreProbe=true`.
+- `ServerScriptService.Server.Phase0Tests`: fail-closed assertions require the initialized `Data` module to have selected ProfileStore.Mock and the library to be `NoAccess`; adds safety checks and the dedicated P1-A4 regression suite.
+- Existing candidate Config, P1-A4 Net policy, P1-A5 Data v2 migration, PlotService and tests retained.
+
+**Final evidence:** 190 PASS / 0 FAIL / 11 LIVE-ONLY SKIP for the one-player Studio regression runner; separate PlotService MOCK suite 7/7 PASS; all 24 ServerScriptService script containers compile. Final candidate reopened cleanly in Edit mode (1,333 instances; `unsaved_changes=false`), with Phase0Tests disabled.
+
+This is not adopted into the main experience. Main v44 remains untouched, `Players.MaxPlayers` remains 60, and map visuals are absent pending owner/modeler placement. No live profile/DataStore test or publication was performed. Source and patch fragment: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Phase0 Studio Mock Isolation/README]]. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
