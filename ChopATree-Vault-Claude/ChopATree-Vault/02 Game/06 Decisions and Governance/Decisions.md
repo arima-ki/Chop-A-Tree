@@ -67,7 +67,7 @@ Owner responses recorded in the doc: not technically a clone of Grow a Garden (k
 
 ## Resolved by the Master Guide (2026-12-15)
 > [!success] v0.3 questions reconciled; later updates recorded separately
-> The owner granted full authority on 2026-12-15; the v0.3 questions were addressed in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] (sections 2 and 12). D32–D33 are separate owner-confirmed presentation updates dated 2026-12-17. Do not treat an OPEN/DEFERRED design item as approved for implementation.
+> The owner granted full authority on 2026-12-15; the v0.3 questions were addressed in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.2]] (sections 2 and 12). D32–D33 are separate owner-confirmed presentation updates dated 2026-12-17. D34–D37 record the later world-foundation overrides dated 2026-12-18. Do not treat an OPEN/DEFERRED design item as approved for implementation.
 
 | # | Decision (details in the Master Guide) |
 |---|---|
