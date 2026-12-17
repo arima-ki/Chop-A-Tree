@@ -46,7 +46,7 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 | Account memory export | Session attachment (12-12) | Historical continuity. Older than PDF v0.3 in several places |
 | Live implementation | Rustudio place 99568640958553 | What exists now |
 | Phase 0 static review (12-12) | Project doc `claude/phase0-static-review-2026-12-12.md` | Findings F1 to F8, static only (superseded in part by the closeout report) |
-| Phase 0 closeout report (12-13) | Vault note `03 Development/01 Phase 0 - Foundation/10 Historical Closeout/Phase0-Closeout-Dec13.md` | Current Phase 0 evidence and acceptance matrix |
+| Historical Phase 0 closeout report (12-13) | Vault note `03 Development/01 Phase 0 - Foundation/10 Historical Closeout/Phase0-Closeout-Dec13.md` | Historical closeout snapshot; current acceptance status is maintained in Phase 0 Overview, Phase Tracker and Dev Log |
 | Pre-repair backup | Repo `main`, commit `a4399ef`, folder `ChopATree Backup (Phase 0)/Backup-2026-12-13/` (Net, Data, Analytics, AnalyticsTests, DataTests, MANIFEST.md); a second older backup commit `be31202` is also reported | Rollback copies of the ORIGINAL files. Not the repaired code. Verified 12-13: sizes, SHA-256 and check hashes match the manifest. Never restore them over the repaired live scripts |
 
 Repository identity is `arima-ki/Chop-A-Tree`, default branch `main`, with the vault under `ChopATree-Vault-Claude/ChopATree-Vault/`. Any recorded repository head or branch comparison in older evidence is historical; fetch the current `main` head before each task. Treat `main` as the owner's Obsidian synchronization branch and make AI-authored changes on a separate review branch.
