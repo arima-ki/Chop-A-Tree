@@ -26,7 +26,7 @@ The evidence labels in this vault are deliberately narrow: PASS, FAIL, PARTIAL, 
 | Tier B — synthetic session handoff | LIVE PASS for its narrow synthetic test | Proves the recorded synthetic ProfileStore handoff across distinct JobIds. It does not prove actual player-profile persistence. |
 | Batch B R2 — player data/session | B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED | R2 is consumed. Exact-key cleanup is not confirmed. Do not reuse the R2 marker or assume cleanup. |
 | Batch B R3 candidate | H0–H15 16/16 PASS in MOCK/STUDIO | R3 candidate compile and fake-store harness only. No R3 live DataStore request, owner join/rejoin, key cleanup or publication occurred. |
-| Batch C — analytics | Not fully tested | Creator Hub event delivery and analytics budget under controlled concurrency remain outstanding. |
+| Batch C — analytics | Attempted; Creator Hub delivery UNVERIFIED | A one-shot probe was published to isolated test-place v51; first View events inspection was empty and no hosted execution log was captured. Controlled-concurrency budget remains untested. Clean rollback published as v52. See [[Batch C Creator Hub Delivery Attempt 2026-12-17]]. |
 | Batch D — receipts | Not fully tested | Real receipt delivery and Roblox retry/idempotency remain outstanding; separate approval is required before purchase/Robux testing. |
 
 ## Critical distinctions
