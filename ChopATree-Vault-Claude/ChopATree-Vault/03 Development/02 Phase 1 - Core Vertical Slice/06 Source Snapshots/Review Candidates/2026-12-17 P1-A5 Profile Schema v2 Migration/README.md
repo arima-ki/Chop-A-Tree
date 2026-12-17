@@ -39,7 +39,7 @@ The v1 → v2 migration:
 
 1. Validates all relevant fields before writing any of them.
 2. Creates `treeIndex` and `petIndex` only when missing.
-3. Preserves existing Tree/Pet Index tables and their records without replacement.
+3. Preserves existing Tree/Pet Index tables and their records through both migration and ProfileStore `Reconcile()`, without replacement.
 4. Preserves a legacy `encyclopedia` field exactly as stored when it exists. It does not rename, clear, or transform that field.
 5. Fails closed if an existing Index or legacy Encyclopedia field is not a table, avoiding destructive coercion.
 6. Runs **before** `Profile:Reconcile()`. This prevents the new template from filling a missing version with the current version and hiding an unknown schema.
