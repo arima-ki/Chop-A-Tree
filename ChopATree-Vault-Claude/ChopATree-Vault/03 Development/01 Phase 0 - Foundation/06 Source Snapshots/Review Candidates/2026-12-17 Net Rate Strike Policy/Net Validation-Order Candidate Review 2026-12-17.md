@@ -40,7 +40,7 @@ Master Guide v1.1 §7.3 separately states:
 - kick occurs at the configured strike threshold.
 
 The repository also contains unresolved status signals:
-- Master Guide v1.1 §12.4 still describes F2's strike-policy change as scheduled/not implemented.
+- Master Guide v1.1's Phase 0 work record still describes F2's strike-policy change as scheduled/not implemented.
 - Technical Debt Register P1-A4 is OPEN and states that active `Net.process` sends every token-bucket overage through `reject`, which adds a strike.
 - The approved Decisions table (D1–D33) does not contain a separate explicit decision entry defining the 3× rate-strike rule; the numeric rule is stated in Master Guide §7.3.
 
