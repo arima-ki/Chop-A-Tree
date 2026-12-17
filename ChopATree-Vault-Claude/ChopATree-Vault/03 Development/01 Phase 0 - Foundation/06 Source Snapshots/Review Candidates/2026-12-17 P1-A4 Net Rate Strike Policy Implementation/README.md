@@ -52,3 +52,8 @@ All three archived source files were fetched back from this branch and compared 
 - The R3 keepalive gate remains unresolved and was not entered. Studio startup guard prevented the R3 live path.
 
 See `Studio Verification Evidence 2026-12-17.md` for test types, results and limitations.
+
+
+## Known configuration exposure (existing F7)
+
+`Config` lives in `ReplicatedStorage.Shared`, so `Config.Net.RateStrikeMultiplier` is readable by clients. It is not treated as a secret or as a client-side security control; only the server uses it to decide when to add strikes. The existing F7 finding about replicated rate-limit/strike thresholds remains OPEN. Moving these values into a server-only configuration module is outside the P1-A4 scope and requires a separate architecture review.
