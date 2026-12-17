@@ -68,6 +68,7 @@ This is only the server-side assignment foundation. It does not implement planti
 | A player cannot claim another owner's plot | MOCK | PASS | Ownership comparison tests |
 | Focused test total | MOCK | **7 PASS / 0 FAIL / 0 SKIP** | A fresh test harness was used; not a multi-client Studio test |
 | Server startup | STUDIO | PASS | Rustudio Output showed Net, PlotService, Data, Analytics and ReceiptService initialization completed |
+| Luau compile checks for Config, PlotService, its tests and Main | STUDIO compiler | PASS | All four scripts returned `ok = true` from the Studio compiler |
 | One live Studio player is assigned | STUDIO | PASS | Test player received `PlotId = Plot_01` |
 | Actual server capacity is six | STUDIO / place setting | **NOT SET / UNVERIFIED** | `Players.MaxPlayers` read as 60. The current file is not attached to a Roblox place; the actual cap must be set in that place's settings. |
 | Physical lobby, plots and six biomes exist in Workspace | STUDIO | SKIP | The current candidate has no map geometry or plot Models in Workspace |
@@ -87,7 +88,7 @@ It is a local file with no attached Roblox PlaceId. Workspace still contains onl
 
 The `ServerStorage.OriginStack_Parked` folder contains 1,119 children. MeshParts in that folder include temporary `rbxtemp://rustudio/import/...` mesh and texture references. The folder was left parked; it was not moved to Workspace.
 
-The repaired GLB is present in GitHub at 13,973,464 bytes, but its binary was not available at a local path accessible to Rustudio during this session. The map was not imported, uploaded or edited. No visual map result is claimed.
+The repaired GLB is present in GitHub at 13,973,464 bytes ([open the repaired GLB in the repository](https://github.com/arima-ki/Chop-A-Tree/blob/main/ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/02%20Repaired%20Map/ChopATreeTest_Map_REPAIRED_launch_6biomes%20(1).glb)), but its binary was not available at a local path accessible to Rustudio during this session. The map was not imported, uploaded or edited. No visual map result is claimed.
 
 Do not substitute the native placeholder builder or create approximate geometry from the GLB coordinates. The audited coordinates are GLB units, not yet confirmed Roblox studs.
 
