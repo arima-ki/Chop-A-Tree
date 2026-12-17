@@ -13,7 +13,7 @@ Inventory transcribed from the Phase 0 closeout report. Refresh from live Explor
 |---|---|---|
 | `ServerScriptService.Server.Main` | Script; entry point calling Loader | Present; startup observed |
 | `ServerScriptService.Server.Loader` | ModuleScript; initialization/startup | Present; read during closeout |
-| `ServerScriptService.Server.Net` | ModuleScript; remote validation/rate limits | Present; repaired source verified |
+| `ServerScriptService.Server.Net` | ModuleScript; remote validation/rate limits | Historical repaired source archive retained; new P1-A4 local candidate implemented and Studio-verified 2026-12-17 (see candidate source package below) |
 | `ServerScriptService.Server.Data` | ModuleScript; ProfileStore lifecycle/save | Present; current source verified (6,117 bytes; hash `725688264`; includes N1 exception cleanup) |
 | `ServerScriptService.Server.Analytics` | ModuleScript; analytics wrapper | Present; repaired source verified |
 | `ServerScriptService.Server.ReceiptService` | ModuleScript; ProcessReceipt | Present; startup observed |
@@ -76,3 +76,15 @@ Current source snapshots are preserved in [[03 Development/01 Phase 0 - Foundati
 | Imported content | `ServerStorage.OriginStack_Parked` contains 1,119 components. Several mesh/texture properties reference `rbxtemp://rustudio/import/...` paths unavailable as persistent cloud/local assets. | Parked; not publish-ready. |
 
 All 16 selected server scripts compiled `ok=true`; this is compile evidence only. Main-place Studio runtime regression did not reach its test modules and is UNVERIFIED. Official map integration belongs to Claude #3.
+
+## 2026-12-17 P1-A4 isolated local candidate
+
+Rustudio reopened the isolated `ChopATree_Phase0_Test` at published version 52, then created a separate local candidate. Current local candidate state:
+
+| Studio path | Type / role | Evidence |
+|---|---|---|
+| `ServerScriptService.Server.Net` | ModuleScript; remote validation and rate limiting | Updated for validation-before-rate-limit and 3× strike policy; compile PASS; Studio Net suite 18/18 PASS; client/server transport PASS; 8,025 bytes; Git blob `7a09c42a11e23cbb8eac18cfb5f3cdb315f253f8` |
+| `ReplicatedStorage.Shared.Config` | ModuleScript; frozen configuration | Adds `Net.RateStrikeMultiplier = 3`; compile PASS; 3,786 bytes; Git blob `11cd7a57c4e9dbed8c344b2e9c6480a68f734614` |
+| `ServerScriptService.Server.Tests.NetRateStrikePolicyTests` | ModuleScript; Studio-only regression suite | 18/18 PASS; not loaded by Main; 5,867 bytes; Git blob `d6c8be566c3670b9160e6e7f26f52264130b05cd` |
+
+The exact source and test snapshots are stored in [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Review Candidates/2026-12-17 P1-A4 Net Rate Strike Policy Implementation/README]]. The candidate is a local file, not a Roblox-published version. Main experience PlaceVersion 44 and published isolated version 52 remain unchanged. The R3 keepalive gate was not entered. The pre-change local backup is preserved separately.
