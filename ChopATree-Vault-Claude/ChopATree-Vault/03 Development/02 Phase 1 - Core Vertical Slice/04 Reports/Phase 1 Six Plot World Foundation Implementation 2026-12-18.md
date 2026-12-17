@@ -104,7 +104,7 @@ Both files are in Rustudio's imports folder:
 
 `/data/user/0/io.github.rippelz.rustudio/files/imports/`
 
-The updated candidate is a local save copy, not published or synchronized to a Roblox place.
+The exact current `Config`, `PlotService`, `PlotServiceTests` and `Main` source files are also preserved in the GitHub branch at [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Six-Plot World Foundation/README]]. The updated candidate is a local save copy, not published or synchronized to a Roblox place.
 
 ## 6. Remaining implementation work
 
