@@ -25,7 +25,7 @@ updated: 2026-12-17
 - **Batch B R3:** H0–H15 fake-store suite 16/16 PASS in MOCK/STUDIO. The R3 candidate was not left installed in Studio and has not been live-tested; renewed exact approval is required before any R3 live action.
 - **Studio state (2026-12-17):** R2 Config/Data/probe restored and saved as isolated test-place version 48; no Publish was performed. Published/live version remains a separate verification question.
 - **Source archives:** repaired Phase 0 source fingerprints were verified; the original pre-repair backup remains rollback-only and must never overwrite repaired scripts.
-- **Vault organization:** Phase 0 reorganization is staged on a dedicated review branch. `main` remains unchanged pending review and merge.
+- **Vault organization:** Phase 0 already has a structured evidence hierarchy. Game Knowledge is being separated into domain folders on a dedicated review branch; `main` remains unchanged pending owner review.
 
 ## Start here
 
@@ -39,13 +39,13 @@ updated: 2026-12-17
 
 ## Map
 
+**Game Knowledge**
+- [[02 Game/Game Knowledge Map|Game Knowledge Map]] — central map of game domains and their relationships.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide]] — current design authority.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] · [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] · [[02 Game/06 Decisions and Governance/Risk Register|Risk Register]]
+
 **Design**
-- [[Nugget Concept Master Guide]] — v1.1 design authority
-- [[Game Bible]], [[Systems]], [[Economy]], [[Data and Remotes]], [[Content Registry]], [[UX and Feel]], [[Live Ops and Commercial]] — supporting notes; consult the Master Guide where differences exist
-- [[Tree Index, Pet Index and HUD Specification]] — owner-approved Index and equipped-pet presentation
-- [[Decisions]] — approved decisions and scoped approvals
-- [[Conflicts and Superseded]] — historical conflicts and supersession map
-- [[Risk Register]]
+- See [[02 Game/Game Knowledge Map|Game Knowledge Map]] for categorized design navigation and cross-system relationships.
 
 **Development**
 - [[Phase Tracker]] · [[Dev Log]] · [[Environment and Tooling]]

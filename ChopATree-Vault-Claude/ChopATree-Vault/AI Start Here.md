@@ -17,6 +17,13 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Claude accounts provide separate documentation, architecture and independent QA/code-review work. Do not edit the same files or Studio place concurrently.
 - One active writer per task. Only one AI edits the live Rustudio place at a time.
 
+## Game knowledge navigation
+
+- Start with [[02 Game/Game Knowledge Map|Game Knowledge Map]] for the categorized game-design structure.
+- The Game Knowledge folders describe the intended game. [[03 Development/Phase Tracker|Phase Tracker]], phase folders, source snapshots and evidence describe production state.
+- Do not move test plans, approvals, source archives, test harnesses or evidence into Game Knowledge.
+- Phase 0 already has its own nested batch/evidence/source/rollback structure. Preserve it.
+
 ## Current implementation status (2026-12-17)
 
 - Production place: ChopATree, PlaceId `99568640958553`, UniverseId `10781856284`. Do not open or publish it without a specific approved task.
