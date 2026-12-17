@@ -251,6 +251,20 @@ created: 2026-12-12
 
 Newest first. Add one entry per session. Use the Session Log template.
 
+## 2026-12-17 — Batch D isolated real receipt DataStore verification (ChatGPT / Rustudio)
+
+- Owner approved the bounded no-purchase test in `ChopATree_Phase0_Test` (PlaceId `122381743902063`, UniverseId `10787052135`). Rustudio Output confirmed `DataStores: live`; the dedicated namespace was `P0_ReceiptLedger_Integration_20261217`. The Main experience and its DataStores were not used.
+- Three generated synthetic receipt/claim keys were written using real Roblox `UpdateAsync` calls. All tests used synthetic receipt metadata and fake in-memory player/profile tables; the server had zero real Players.
+- Normal receipt: first processing and duplicate replay both returned `PurchaseGranted`; ledger state was `granted`; synthetic grant count remained exactly 1.
+- Ambiguous response: a wrapper deliberately raised a transport error after the real `UpdateAsync` committed. First processing returned `NotProcessedYet`; retry reclaimed the pending record, saved the synthetic grant once, completed the ledger, and duplicate replay returned `PurchaseGranted`. Ledger attempts=2; grant count=1.
+- Contention: two independent `ReceiptService` module instances claimed the same real DataStore key concurrently in one server. Exactly one returned `CLAIMED`, one `BUSY`; claim release succeeded. This is same-server contention, not a two-server test.
+- Stopped and restarted the Rustudio Play session. Both successful receipt records read back as `granted` from persistent DataStore. Removed the exact three generated keys with `RemoveAsync`; follow-up `GetAsync` checks confirmed all three absent.
+- Existing Studio MOCK suite rerun: **15/15 PASS**. `ReceiptService` and `ReceiptLedgerTests` Luau compilation: PASS.
+- The first combined harness attempt stopped after the normal case due an invalid test-only product key registration; no ambiguous-case write occurred in that attempt. The ambiguous scenario was rerun successfully with an isolated cloned `ReceiptService` and the configured `TEST` key. The correction and final outcomes are documented in [[01 Phase 0 - Foundation/05 Batch D - Receipts/Batch D Receipts Overview]].
+- **Not tested:** actual `MarketplaceService.ProcessReceipt` platform delivery, an actual Developer Product purchase, real ProfileStore/player-profile integration, or simultaneous requests from two separate Roblox server JobIds. Do not mark these as PASS.
+- No Robux was spent; no production profile was read or changed; no Main-place code, place version, or publication changed. Temporary service clones existed only in the Play DataModel. Rustudio was stopped and the published test-place version 50 reopened in Edit mode, 199 instances, `unsaved_changes=false`.
+- Verdict: **PASS — scoped real DataStore ledger integration; PARTIAL — full Phase 0 receipt acceptance**. Phase 0 remains not fully accepted.
+
 ## 2026-12-15 — Phase 0 Batch A live execution and restoration (ChatGPT / owner-operated Roblox client)
 
 - Owner authorized Batch A and subsequently granted authority for changes within the isolated test experience. All work remained on ChopATree_Phase0_Test, place 122381743902063, universe 10787052135.
