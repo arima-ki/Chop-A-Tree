@@ -367,3 +367,14 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Rolled back the isolated test place: removed the temporary probe, restored `Server.Main.Disabled=false`, and published clean PlaceVersion 52. Rustudio readback confirmed Edit mode, 199 instances, no TEMP objects, and `unsaved_changes=false`.
 - The main experience was not opened, edited, saved or published. No DataStore calls, receipt processing, purchases, or Robux spend occurred.
 - Verdict: probe publication and rollback PASS; hosted execution/submission UNVERIFIED; Creator Hub delivery UNVERIFIED; Batch C NOT ACCEPTED. See [[Batch C Creator Hub Delivery Attempt 2026-12-17]].
+
+
+## 2026-12-17 — Phase 1 map package review and GLB-first correction
+
+- Owner confirms the existing map model is `ChopATreeTest_Map.glb`. Claude #3 also named `ChopATreeTest_Map_REPAIRED_launch_6biomes.glb` as the repaired source used for its package. ChatGPT did not receive either GLB binary or the ZIP and has not independently inspected their geometry or file differences.
+- Claude #3's owner-pasted README/report says its `build_native_map.luau` created 44 anchored parts in an unparented Studio folder in memory; it reports 8 zones, 8 plots, no duplicate names, and second-build refusal. This is a reported in-memory test only, not a place import, save, publish or playtest.
+- Claude #3 reports the companion `.rbxmx` is valid XML but was never loaded by Studio (UNVERIFIED); `world_anchors.json` contains 9 anchors; `source_asset_manifest.csv` lists 860 meshes and 153 textures with no permanent asset IDs; the `rbxtemp://` scan covered only the test place, while the main experience remains UNKNOWN.
+- Reported anchor gaps include assumed entrance strip, moved end wall (+960), bounds-only Mossroot spawn region, proposed lobby-as-delivery zone, and missing placed hauling-station / seed-machine copies. These remain PARTIAL / PROPOSED / MISSING pending inspection of actual source geometry and approved design.
+- Corrected direction: the existing GLB is the visual source of truth. The 44-part builder is optional placeholder/anchor/collision material only if a demonstrated need exists; it must not replace or be integrated over the actual map by default. Preserve the original GLB and compare it explicitly with the repaired variant.
+- Added [[02 Phase 1 - Core Vertical Slice/Phase 1 Map GLB Integration Handoff 2026-12-17]] with evidence boundaries, deliverables and independent follow-ups for Claude #1 (mobile import/asset pipeline feasibility) and Claude #2 (design/anchor QA). Claude #3 remains package owner. One active writer per task; other Claudes must not edit its package or Studio place.
+- No Roblox place was opened, edited, imported into, saved or published during this documentation update. Main experience remains protected. Asset upload, permanent IDs, main-place `rbxtemp://` scan, actual GLB import, scale, playtest and mobile performance remain UNVERIFIED / UNKNOWN.

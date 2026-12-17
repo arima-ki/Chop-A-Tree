@@ -1,0 +1,132 @@
+---
+title: Phase 1 Map GLB Integration Handoff
+tags:
+  - development
+  - phase1
+  - map
+  - assets
+  - handoff
+created: 2026-12-17
+updated: 2026-12-17
+status: PARTIAL — package reported by Claude #3; source files not independently inspected
+---
+
+# Phase 1 Map GLB Integration Handoff
+
+## Purpose
+
+Record the corrected Phase 1 map integration direction and the first package report from Claude #3. This note preserves the distinction between the owner's existing 3D source map, a repaired GLB, and a native placeholder layout. It is a handoff/evidence record, not approval to import, save, publish, or modify a Roblox place.
+
+## Source-of-truth correction
+
+The owner confirms that the existing map model is already available:
+
+- Original source: `ChopATreeTest_Map.glb`
+- Repaired variant reported by Claude #3: `ChopATreeTest_Map_REPAIRED_launch_6biomes.glb`
+
+**The existing 3D map is the visual source of truth. Do not reconstruct or replace its geometry with the 44-part native placeholder builder.** The original GLB must remain preserved. The repaired GLB must be compared against the original, and its changes must be explained rather than silently treated as authoritative.
+
+The owner has not supplied either GLB binary to this ChatGPT session as of this note. Therefore ChatGPT has not independently inspected the GLB geometry, node hierarchy, transforms, embedded/external textures, or repaired-file differences. Claude #3's package report below is attributed to Claude #3, not independently verified here.
+
+## Claude #3 package report (owner-pasted response, 2026-12-17)
+
+Claude #3 reported:
+
+- A native builder `build_native_map.luau` generated 44 anchored parts in an unparented/detached Studio folder in memory.
+- Reported memory-run result: 44 parts, 8 zones, 8 plots, no duplicate names, and a second build refused. The place was reportedly untouched.
+- `ChopATree_Phase1_NativeMap.rbxmx` contains the same 44 parts. It is valid XML according to Claude #3, but Studio did not load it; model import and tag/attribute encoding remain UNVERIFIED.
+- `world_anchors.json` contains 9 anchors.
+- `source_asset_manifest.csv` lists 860 meshes and 153 textures with hashes; no permanent Roblox asset IDs exist in that manifest according to the report.
+- `RBXTEMP_REPORT.md` and `scan_content_refs.luau` cover a scan performed only on the isolated test place.
+- The main experience was not opened for this scan; its current `rbxtemp://` state remains UNKNOWN.
+
+### Reported anchor findings
+
+| Anchor | Claude #3 report | Evidence status |
+|---|---|---|
+| Lobby safe zone | Derived from `Lobby_Ground` | Reported source-derived; not independently checked |
+| Entrance strip | Bat-free rule assumed from design documentation | PARTIAL |
+| Biome boundaries | Derived from source | Reported source-derived; not independently checked |
+| Plot_01 boundary | Derived from source | Reported source-derived; not independently checked |
+| Track boundary | End wall moved by +960 | PARTIAL; movement is an assumption requiring geometry review |
+| Mossroot spawn region | Bounds only; no source tree-spawn markers | PARTIAL |
+| Delivery zone | Proposed equal to lobby zone | PROPOSED; not an approved placement decision |
+| Hauling station | One template at origin; no placed copy | MISSING PLACEMENT |
+| Seed machine | One template at origin; no placed copy | MISSING PLACEMENT |
+
+The report also says that 8 seed machines, 8 hauling stations, 4 shops and a spawn sign are not placed; plots 07–08 have footprints only. These are package-report claims and require source-file inspection.
+
+### Reported verification limits
+
+- The 44-part builder was reportedly executed in memory only. This is not a place import, integration, save, publish, or gameplay test.
+- The `.rbxmx` was not loaded in Studio.
+- No visual meshes or textures have permanent uploaded asset IDs.
+- The test-place scan found zero `rbxtemp://` references, but the test place reportedly contains no map meshes. This does not establish the main experience is clean.
+- Scale, 2-stud floor steps, walking, jumping, streaming, and phone performance were not playtested.
+- Rustudio Android file transfer/import constraints remain unresolved.
+
+## Correct integration direction
+
+1. Preserve `ChopATreeTest_Map.glb` as the original source.
+2. Compare the original and repaired GLBs. Document every geometry, hierarchy, transform, material and texture change.
+3. Use the existing 3D map as the visual map. Do not substitute the 44-part native layout.
+4. Retain the 44-part builder only as an optional, separate placeholder/anchor/collision layer if a demonstrated integration need exists. It must not overlap or replace the visual map by default.
+5. Derive anchor positions from the actual map geometry wherever possible. Label source-derived, proposed, assumed, and missing anchors separately.
+6. Identify all temporary references and produce a source-to-permanent-asset-ID manifest. Never invent IDs or claim uploads succeeded without readback.
+7. Demonstrate an import workflow that is actually usable through Rustudio on Android. A desktop-only workflow is not an acceptable completion for this owner.
+8. Use the isolated test place for any future import/integration test. Keep the main experience untouched.
+
+## Next deliverables from Claude #3
+
+- Original-versus-repaired GLB comparison with exact file hashes and a clear explanation of which file is the approved visual source.
+- Inventory of nodes/meshes/materials/textures and whether assets are embedded or external.
+- Android/Rustudio-compatible import procedure, tested only in the isolated test place and reported with exact evidence. If not possible, explain the precise blocker and a practical owner-side transfer path.
+- Updated world-anchor manifest with coordinates, coordinate system, source node, confidence/status, and evidence for all required anchors.
+- Asset manifest with source node/path, asset type, current reference, permanent Roblox asset ID (blank until verified), upload status, and verification method.
+- Separate report of all `rbxtemp://` references found in the original source, repaired source, isolated test place, and main experience. Do not open or modify the main place without a separate explicit read-only inspection scope.
+- Clear PASS / FAIL / PARTIAL / UNVERIFIED statuses. No import, playtest, or publish claim without execution evidence.
+
+## Follow-up assignments for the other Claude accounts
+
+These are independent review tasks. Claude #1 and Claude #2 must not edit Claude #3's package, the Roblox place, or the same files. Return findings as separate review notes or messages; do not change the package.
+
+### Claude #1 — import and asset-pipeline feasibility review
+
+Review the proposed GLB-to-Roblox path for practical feasibility on Rustudio Android. Focus on:
+- whether the original/repaired GLB can be imported through the owner's actual mobile workflow;
+- mesh/texture upload constraints and permanent asset-ID requirements;
+- whether the 860 mesh / 153 texture manifest represents unique source assets or repeated instances;
+- how to preserve source-to-asset traceability and avoid re-uploading duplicates;
+- exact limitations, required owner actions, and a minimally risky import sequence.
+
+Do not invent capabilities, asset IDs, or success evidence. Do not modify Studio or GitHub files. Return a concise technical review with PASS / FAIL / PARTIAL / UNVERIFIED per item.
+
+### Claude #2 — design, geometry and anchor QA review
+
+Independently review the reported 9 anchors against the current Nugget Concept Master Guide v1.1, approved Decisions, and the available owner map references. Focus on:
+- whether the reported anchors satisfy the approved gameplay/world contracts;
+- which anchor placements are actually supported by source evidence;
+- whether the +960 end-wall move, lobby-as-delivery-zone, and origin station/machine templates are unsupported assumptions;
+- missing placement requirements for plots, shops, hauling stations, seed machines and spawn sign;
+- which coordinates must be confirmed from the actual GLB rather than inferred from documentation.
+
+Do not redesign or reconstruct the map. Do not edit Claude #3's files or any Roblox place. Return a review with evidence citations/paths and PASS / FAIL / PARTIAL / UNVERIFIED per anchor.
+
+### Claude #3 — package owner
+
+Continue the corrected GLB-first package work. Keep the original model intact, compare it with the repaired variant, and do not integrate the 44-part builder as the visual map. Incorporate independent review findings only after resolving disagreements against source evidence; record unresolved conflicts rather than silently choosing.
+
+## Current decision and gate
+
+**Decision:** GLB-first integration. The original map model, not the native placeholder builder, is the visual source of truth.
+
+**Not approved by this note:** changing the original GLB, uploading assets, importing into either Roblox place, editing/publishing the main experience, or treating proposed anchor coordinates as approved.
+
+**Current status:** PARTIAL. Claude #3 reports a package and an in-memory builder test, but the package files and GLB binaries have not been independently inspected in this session. The main-place temporary-reference scan, actual GLB import, persistent asset upload, world-scale verification, and playtesting remain UNVERIFIED or UNKNOWN.
+
+## Evidence and provenance
+
+- Claude #3 package description and README were pasted by the owner into ChatGPT on 2026-12-17.
+- Reported source model names: `ChopATreeTest_Map.glb` and `ChopATreeTest_Map_REPAIRED_launch_6biomes.glb`.
+- Claude #3's abbreviated original-source hash in its README was `ed4e0eb6...57c4`; this is incomplete and must not be used as a verified checksum.
+- No package ZIP, GLB, Luau builder, JSON, CSV, or XML file was available for independent binary/source inspection during this documentation update.
