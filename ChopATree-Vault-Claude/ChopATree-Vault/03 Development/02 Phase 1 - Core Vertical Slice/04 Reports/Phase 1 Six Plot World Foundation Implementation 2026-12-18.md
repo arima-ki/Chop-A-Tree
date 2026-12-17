@@ -67,6 +67,7 @@ This is only the server-side assignment foundation. It does not implement planti
 | A leaving player's slot becomes reusable | MOCK | PASS | Plot_03 assigned to the next fake player |
 | A player cannot claim another owner's plot | MOCK | PASS | Ownership comparison tests |
 | Focused test total | MOCK | **7 PASS / 0 FAIL / 0 SKIP** | A fresh test harness was used; not a multi-client Studio test |
+| Existing Phase 0 regression suite | STUDIO/MOCK | **170 PASS / 0 FAIL / 11 SKIP** | Full existing runner completed in 4.7 seconds. All 11 skips are live-only. `Phase0Tests.Disabled` was restored to `true` after the run. Studio reported API services unavailable; no live DataStore was used. |
 | Server startup | STUDIO | PASS | Rustudio Output showed Net, PlotService, Data, Analytics and ReceiptService initialization completed |
 | Luau compile checks for Config, PlotService, its tests and Main | STUDIO compiler | PASS | All four scripts returned `ok = true` from the Studio compiler |
 | One live Studio player is assigned | STUDIO | PASS | Test player received `PlotId = Plot_01` |
