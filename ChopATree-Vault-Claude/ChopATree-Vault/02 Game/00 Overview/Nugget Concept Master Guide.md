@@ -325,10 +325,10 @@ Roblox product IDs are created when Phase 3 starts, in the isolated test univers
 ### 6.2 Speed product rules (D22)
 Model 1 (APPROVED): a paid tier raises the effective training multiplier only. The walk-speed formula, the 48 cap, carry slow-down and bat rules never change, so paying never changes movement directly. Effective multiplier = the larger of earned and paid; nothing compounds and x8 is the ceiling. Rules:
 - Duration: 60 minutes of active time per purchase (time the player is in a server). The countdown pauses while the player is away.
-- Same tier extends the time. A higher tier replaces a lower active one and keeps the remaining time. A lower tier bought while a higher one is active is stored and runs after.
+- Same tier extends the time. A higher tier replaces a lower active one and keeps the remaining time. If a lower-tier purchase was already initiated before a higher tier became active and its receipt completes afterward, the server honors it as stored time to run after the higher tier ends.
 - Stored time is capped at 8 hours.
 - Death, server hop and rejoin change nothing; state lives in the profile.
-- The shop disables a tier that is not above the current effective multiplier, with the reason. If a purchase completes after the tier stopped helping, the server still grants it as stored time (the player paid).
+- The shop disables starting a new purchase for any tier that does not exceed the current effective multiplier, with the reason. If an already-initiated purchase completes after the effective tier changes and it no longer helps immediately, the server still grants it as stored time (the player paid).
 - Honest expectation: the speed ladder is a low-ticket early-game convenience because the earned multiplier reaches x2 at level 3.
 
 ### 6.3 Luck product and Roblox policy (D19)
