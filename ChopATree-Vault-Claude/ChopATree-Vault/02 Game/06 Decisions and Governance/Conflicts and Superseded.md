@@ -10,9 +10,9 @@ created: 2026-12-12
 # Conflicts and Superseded
 
 > [!warning] Read before building
-> The v0.3 PDF and the older tabs below are historical. [[Nugget Concept Master Guide]] v1.0 is now the design authority. Where an older note conflicts with v1.0, the Master Guide wins. The historical rows below are retained for auditability and are not pending owner questions.
+> The v0.3 PDF and the older tabs below are historical. [[Nugget Concept Master Guide]] v1.1 is now the design authority. Where an older note conflicts with v1.1, the Master Guide wins. The historical rows below are retained for auditability and are not pending owner questions.
 
-## Historical feedback and v0.3 conflicts (superseded by Master Guide v1.0)
+## Historical feedback and v0.3 conflicts (superseded by Master Guide v1.1)
 | Topic                              | Earlier note (owner feedback on a draft)                | PDF v0.3 says                                 |
 | ---------------------------------- | ------------------------------------------------------- | --------------------------------------------- |
 | Bats                               | Can hit any player in any biome                         | Only carriers of a stump, any tier (APPROVED) |

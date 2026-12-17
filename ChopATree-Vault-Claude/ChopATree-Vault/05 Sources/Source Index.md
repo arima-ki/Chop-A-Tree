@@ -16,7 +16,7 @@ created: 2026-12-12
 | `CLAUDE_SYNC_TEST.md`                                                      | Obsidian ↔ GitHub sync test. Text: "Created in Obsidian Android to test two-way synchronization."           | Test artifact only                                |
 | Master autonomous-development instruction                                  | Owner's instruction defining Claude's role and limits                                                       | → [[Working Agreement]]                           |
 | Owner preferences                                                          | Engineering collaboration preferences                                                                       | → [[Working Agreement]]                           |
-| Claude's saved memory                                                      | Earlier-conversation notes (concept history, feedback, dev requests)                                        | Lower than the PDF → [[Conflicts and Superseded]] |
+| Claude's saved memory                                                      | Earlier-conversation notes (concept history, feedback, dev requests)                                        | Historical continuity only → [[Conflicts and Superseded]] |
 
 ## Authority reminder
 Current project evidence (actual Explorer, scripts, runtime results) outranks any old note. This vault is a record, not proof of what is built.
