@@ -130,3 +130,50 @@ Continue the corrected GLB-first package work. Keep the original model intact, c
 - Reported source model names: `ChopATreeTest_Map.glb` and `ChopATreeTest_Map_REPAIRED_launch_6biomes.glb`.
 - Claude #3's abbreviated original-source hash in its README was `ed4e0eb6...57c4`; this is incomplete and must not be used as a verified checksum.
 - No package ZIP, GLB, Luau builder, JSON, CSV, or XML file was available for independent binary/source inspection during this documentation update.
+
+
+## Independent technical review received from Claude #2 (owner-pasted, 2026-12-17)
+
+Claude #2 reports directly parsing the owner's original `ChopATreeTest_Map.glb` attachment dated 2026-12-14 (13,977,136 bytes). It reports SHA-256 `ed4e0eb6…d357c4`, matching the abbreviated hash in Claude #3's README. This corroborates the original-file identity between the two reports, but ChatGPT has not independently parsed the binary. Claude #2 explicitly did not inspect the repaired GLB, Claude #3's manifest, anchors, RBXMX, or builder.
+
+### Reported original-GLB measurements
+
+- 1,288 unique meshes and 12,894 mesh nodes.
+- 1.02 million aggregate triangles; largest individual mesh 3,596 triangles.
+- 214 glTF texture objects and 210 embedded PNG image objects (the differing counts are not necessarily contradictory: glTF texture objects can reference image objects; manifest semantics still need checking).
+- 334 materials; 120 reportedly have no base-colour texture.
+- Scene bounds reported as 831 × 201 × 3,168 glTF units; stud conversion UNVERIFIED.
+- Claude #2 reports all 210 images embedded and no external image references.
+- Claude #2's estimated launch-six subset: 5,927 mesh nodes, ~535,000 triangles, up to 6,119 parts if multi-material meshes split by material. This is a reconstruction from the original, not a measurement of the repaired GLB.
+- The reported original has ten biome groups (T1–T10); the current launch scope is six.
+- Reported duplication: 12 identical-geometry groups, 42 redundant meshes; two identical images; 21 meshes appear across more than one prefix group.
+- Claude #2 could not reproduce Claude #3's 860 unique mesh count; its own launch-six reconstruction found 893 unique meshes (851 after merging identical geometry). The 860 / 153 manifest counts therefore remain PARTIAL until the repaired GLB and manifest are compared directly.
+
+### Technical assessment
+
+| Item | Current status | Qualification |
+|---|---|---|
+| Original GLB structure and file identity | PASS — per Claude #2 | Not independently reproduced in ChatGPT; hash is abbreviated in the pasted report |
+| Individual mesh triangle budget | PASS — per reported measurements | Roblox Creator Hub specifies a 20,000-triangle limit per individual mesh; aggregate scene triangle count is a separate performance concern |
+| Original file size against Open Cloud model upload limit | PASS — conditional | Original is ~13.98 MB; Creator Hub currently documents up to 20 MB per asset content upload. This does not prove the Rustudio upload path or Android file transfer works |
+| Texture dimensions | PASS — per reported measurements | The largest reported image is 256×256; Creator Hub's image upload limit is below 8000×8000 |
+| Rustudio upload / Android transfer | UNVERIFIED | No upload or phone transfer was tested; an upload would create a Roblox asset |
+| Permanent mesh/texture IDs | PARTIAL | A model upload returns a Model asset/package; Creator Hub docs do not establish that every internal MeshPart/texture receives a separate reusable ID |
+| Full import as-is for target mobile device | FAIL as a proposed plan; performance itself UNVERIFIED | Large instance count is a credible risk, but part count alone is not a measured 30 FPS failure |
+| 860 mesh / 153 texture manifest | PARTIAL | The reported original/launch-six reconstruction does not reproduce the mesh count; repaired source and manifest are needed |
+
+Roblox Creator Hub's current general modeling specification says individual meshes cannot exceed 20,000 triangles. Its Open Cloud asset usage guide lists `.glb` as a supported Model upload format, with one asset content upload up to 20 MB, and says custom 3D models import as a Model container containing one or more MeshParts. Sources reviewed: https://create.roblox.com/docs/art/modeling/specifications and https://create.roblox.com/docs/cloud/guides/usage-assets. This documentation supports format/size/individual-mesh checks, not Android transfer, Rustudio-specific upload behavior, import fidelity, instance performance, or reusable per-mesh asset-ID behavior.
+
+### Next technical gate
+
+Do not upload the entire model yet. First obtain the repaired GLB and actual manifest, compare source hashes/node/mesh/material/image counts, and produce a reduced, zone-based candidate that preserves the source appearance and keeps independently interactive objects separate. The candidate must be measured and reviewed before any upload. Then test one small representative zone in the isolated test place, record its returned asset ID and reload behavior, and benchmark on the target phone. No actual import, upload, or FPS test has passed yet.
+
+## Rustudio session safety observation (ChatGPT read-only check, 2026-12-17)
+
+After the owner pasted Claude #2's report, ChatGPT queried the currently open Rustudio window. It confirmed:
+- Isolated place: `ChopATree_Phase0_Test`, PlaceId `122381743902063`, published version 52.
+- Edit mode; 199 instances.
+- `unsaved_changes=true`; the most recent undo label reported by session info was `Delete`.
+- The exact change responsible was not identified. This differs from the previously verified clean state (`unsaved_changes=false`).
+
+**Safety instruction:** Do not save or publish this session. Do not blindly undo because the exact deletion/change is unknown. Keep the current session untouched until the owner/agent identifies what caused the unsaved state and compares it with the clean v52 baseline. This observation is not evidence that Claude #2 caused the change.
