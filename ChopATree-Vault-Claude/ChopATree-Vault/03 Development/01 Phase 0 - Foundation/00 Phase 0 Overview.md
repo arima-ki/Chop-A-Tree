@@ -52,12 +52,12 @@ The verified repaired archive and the original pre-repair backup are separate ar
 | Batch A | [[03 Development/01 Phase 0 - Foundation/01 Batch A - Boot and Network/00 Batch A Overview]] |
 | Tier B synthetic handoff | [[03 Development/01 Phase 0 - Foundation/02 Tier B - Synthetic Cross-Server Handoff/00 Tier B Overview]] |
 | Batch B player data/session | [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/00 Batch B Overview]] |
-| Batch C analytics | [[03 Development/01 Phase 0 - Foundation/04 Batch C - Analytics/README]] |
-| Batch D receipts | [[03 Development/01 Phase 0 - Foundation/05 Batch D - Receipts/README]] |
-| Source snapshots | [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/README]] |
-| Test harnesses | [[03 Development/01 Phase 0 - Foundation/07 Test Harnesses/README]] |
+| Batch C analytics | [[03 Development/01 Phase 0 - Foundation/04 Batch C - Analytics/Batch C Analytics Overview]] |
+| Batch D receipts | [[03 Development/01 Phase 0 - Foundation/05 Batch D - Receipts/Batch D Receipts Overview]] |
+| Source snapshots | [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Phase 0 Source Snapshots Index]] |
+| Test harnesses | [[03 Development/01 Phase 0 - Foundation/07 Test Harnesses/Phase 0 Test Harnesses Index]] |
 | Evidence index | [[03 Development/01 Phase 0 - Foundation/08 Evidence and Results/Phase 0 Evidence Index]] |
-| Rollback/recovery | [[03 Development/01 Phase 0 - Foundation/09 Rollback and Recovery/README]] |
+| Rollback/recovery | [[03 Development/01 Phase 0 - Foundation/09 Rollback and Recovery/Phase 0 Rollback and Recovery Index]] |
 | Historical closeout | [[03 Development/01 Phase 0 - Foundation/10 Historical Closeout/Phase0-Closeout-Dec13]] |
 
 ## Authority and current status

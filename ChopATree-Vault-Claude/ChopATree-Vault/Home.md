@@ -30,7 +30,7 @@ updated: 2026-12-17
 ## Start here
 
 1. [[AI Start Here]]
-2. [[Working Agreement]], [[Operating Rules]] and [[Engineering Standards]]
+2. [[Working Agreement]], [[Owner Engineering Preferences]], [[Operating Rules]] and [[Engineering Standards]]
 3. [[Nugget Concept Master Guide]] — design authority
 4. [[Decisions]] and [[Conflicts and Superseded]]
 5. [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[Phase Tracker]] and [[Dev Log]] — Phase 0 relationships, implementation status and evidence
@@ -51,7 +51,7 @@ updated: 2026-12-17
 - [[Phase Tracker]] · [[Dev Log]] · [[Environment and Tooling]]
 - [[Script Registry]] · [[Technical Debt Register]]
 - [[03 Development/01 Phase 0 - Foundation/10 Historical Closeout/Phase0-Closeout-Dec13|Phase 0 Closeout]]
-- [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Verified Repaired Source/README|Repaired Phase 0 source archive]]
+- [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Verified Repaired Source/Repaired Source Archive Overview|Repaired Phase 0 source archive]]
 - [[03 Development/01 Phase 0 - Foundation/09 Rollback and Recovery/Pre-repair Backup/MANIFEST (Phase0)|Pre-repair backup manifest]]
 
 **Process**
