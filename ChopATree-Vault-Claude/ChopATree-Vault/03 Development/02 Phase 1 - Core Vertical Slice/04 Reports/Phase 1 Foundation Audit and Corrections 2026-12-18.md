@@ -26,7 +26,7 @@ The Ro-Engineer workflow was followed: inspect current code and its callers/conf
 - Final saved copy: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl`
 - Save confirmation: **236,950 bytes; 1,333 instances**.
 - Pre-correction backup: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_FoundationAudit_PreAnalyticsCorrection_20261218.rbxl` (235,516 bytes; 1,333 instances).
-- Rustudio final state: Edit mode; `roblox_place=null`; `team_create=null`; no cloud place attached.
+- Rustudio final state after reopening and saving the final file in place: Edit mode; `unsaved_changes=false`; 1,333 instances; `roblox_place=null`; `team_create=null`; no cloud place attached. `Phase0Tests.Disabled=true`, `Players.MaxPlayers=6`, and `SkipStudioDataStoreProbe=true` were read back.
 - `ServerScriptService.Server.Phase0Tests.Disabled=true` was read back after the final test run.
 - `ServerScriptService.Server.Packages.ProfileStore` retains `SkipStudioDataStoreProbe=true`.
 
