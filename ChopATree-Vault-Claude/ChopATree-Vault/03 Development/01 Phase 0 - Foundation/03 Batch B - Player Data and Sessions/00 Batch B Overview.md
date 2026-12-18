@@ -20,6 +20,22 @@ Batch B has **partial acceptance evidence; it is not fully complete**. Keep the 
 | R3 v54 source preparation | Saved source snapshots and integrated test build; 20/20 targeted MOCK checks PASS; 11 relevant scripts/modules compile PASS. | Preparation/source evidence only. The published live server evidence is PlaceVersion 55. |
 | R3 live execution | B1–B5 and B10 PASS in isolated PlaceVersion 55. | Evidence provenance varies; B2/B3/B5 are owner-reported. See the dated R3 live closeout. |
 
+| R4 candidate preparation (2026-12-18) | **PARTIAL / PAUSED** — five current edited scripts compile; Data module output 50/0/4; new deferred-release assertion individually UNVERIFIED; all R4 LIVE checks UNVERIFIED. | Current Rustudio Edit DataModel only; published baseline v55, candidate requires v56+, `unsaved_changes=true`; no R4 live run or verified final save/publish. See [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]. |
+
+
+## R4 paused candidate — current checkpoint (2026-12-18)
+
+R4 is a preparation-only candidate, not a completed live run. The current Rustudio Edit DataModel contains the later R4 source edits. Five current scripts compile, but the exact new deferred-release assertion has not been individually confirmed in Output. Rustudio reports the isolated place at PlaceVersion 55 and `unsaved_changes=true`; R4 Main/Probe require version 56 or later.
+
+- Preparation authorization: [[01 Plans and Approvals/Batch B R4 Preparation Authorization and Scope 2026-12-18]]
+- B6/B7 design and owner procedure: [[05 R4 Candidate/Batch B R4 B6-B7 Candidate Plan 2026-12-18]]
+- Baseline R4 candidate verification: [[05 R4 Candidate/Batch B R4 Candidate Verification 2026-12-18]]
+- Live evidence template (still unrun): [[05 R4 Candidate/Batch B R4 Live Evidence and Closeout 2026-12-18]]
+- Current Rustudio source export: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Paused Candidate 2026-12-18/README|R4 paused current-source snapshot]]
+- Complete pause/resume notes: [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]
+
+**Important distinctions:** B2 profile load already passed in R3; R4 uses B1/B2/B3 as setup and then targets B4/B6/B7/B10. R3 B5 remains separate. B6 is read-only GetAsync observation only; it does not test a competing StartSessionAsync attempt. The current Data deferred-release path is a deviation from the written plan and needs review before any save/publish/live operation.
+
 ## Navigation
 
 - Plan: [[Phase0 BatchB Data Session Audit and Test Plan]]
