@@ -8,6 +8,17 @@ created: 2026-12-12
 updated: 2026-12-18
 ---
 
+> [!important] 2026-12-18 — Batch B R4 B6/B7 candidate prepared
+> **Current isolated test-place state:** ChopATree_Phase0_Test PlaceId 122381743902063, UniverseId 10787052135, published PlaceVersion **55**. R4 candidate source is installed in the active Rustudio cloud Edit DataModel, but unsaved_changes=true; it has not been saved to Roblox or published. Main experience remains untouched.
+> **R4 isolation:** Store P0_PlayerProfiles_BatchB_20261218_R4, prefix P0B_R4_Player_, owner 1692466097, no-profile observer 1673651023, run marker P0B-20261218-R4, minimum PlaceVersion 56. R4 is separate from consumed R3 and historical R2.
+> **Implementation:** B6 uses ProfileStore GetAsync only; no competing StartSessionAsync call. B7 observes OnLastSave("Shutdown") and OnAfterSave before requiring a fresh-server readback. B5 is not rerun; R3 B5 remains the evidence source. B10 is exact R4 key cleanup only.
+> **Verification:** 6/6 relevant source compile checks PASS. Targeted Data MOCK/STUDIO suite **50 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**. Studio asserted ProfileStore.Mock and DataStoreState="NoAccess"; no live DataStore call occurred. Live B6/B7/B4/B10 remain UNVERIFIED.
+> **Backup:** /data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase0_Test_R4_B6B7_Candidate_Final_20261218.rbxl (247,459 bytes; 1,334 instances). It is a local backup, not a cloud save.
+> **Next owner action:** review the R4 candidate plan/source PR, then save and publish only the isolated test place as PlaceVersion 56 or later and perform the two-server B6 plus controlled-shutdown B7 sequence. Do not publish the main experience.
+> Full records: [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/05 R4 Candidate/Batch B R4 B6-B7 Candidate Plan 2026-12-18]], [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/05 R4 Candidate/Batch B R4 Candidate Verification 2026-12-18]].
+
+
+
 # Phase Tracker
 
 > [!important] 2026-12-18 — Foundation audit correction (ChatGPT / Rustudio)
