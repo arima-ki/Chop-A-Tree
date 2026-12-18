@@ -74,3 +74,40 @@ The four expected LIVE-ONLY skips remain: cross-server held-profile contention, 
 ## Next owner action
 
 Review the candidate plan and source snapshot PR. Then, if approved, save and publish the active isolated test-place Edit DataModel as PlaceVersion 56 or later and perform the R4 two-server B6 / controlled-shutdown B7 sequence. Do not publish the main experience.
+
+
+---
+
+## 2026-12-18 follow-up — current Rustudio source delta at pause
+
+This addendum supersedes neither the baseline R4 candidate record above nor its historical test result. It records a later current-editor delta captured after the initial candidate snapshot.
+
+### Current source state
+
+The five actual Rustudio Edit DataModel scripts were exported to [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Paused Candidate 2026-12-18/README|R4 Paused Candidate source manifest]]. They contain later edits beyond the original `R4 Candidate` baseline, including the B7 deferred-release path in `Data.release` and a new MOCK assertion in DataTests. At capture, Rustudio reported Edit mode, 1,334 instances, PlaceVersion 55, and `unsaved_changes=true`. Output included a prior cloud-save line, but the final saved version and inclusion of these exact edits are not confirmed.
+
+### Follow-up checks
+
+| Check | Follow-up result |
+|---|---|
+| Current Config | Compiler `ok=true` |
+| Current Data | Compiler `ok=true` |
+| Current Main | Compiler `ok=true` |
+| Current Phase0BatchBProbe | Compiler `ok=true` |
+| Current DataTests | Compiler `ok=true` |
+| Current Data module output | 50 PASS / 0 FAIL / 4 LIVE-ONLY SKIP |
+| New R4 deferred-release assertion | **UNVERIFIED individually** — no matching assertion PASS line was found in inspected Output |
+| R4 B6/B7 live execution | NOT RUN |
+| R4 final save/publish | NOT CONFIRMED |
+
+### Plan deviation requiring review
+
+The current `Data.release` path conditionally skips `profile:EndSession()` for the configured owner when the test-only shutdown-preserve flag is armed. The original R4 plan states that it would not change the shared Data PlayerRemoving release lifecycle. This current candidate edit is therefore a deviation. Review it before any save, publish, or live execution; do not adopt it into main or production by implication.
+
+### Evidence boundary
+
+The B6 observer still uses only bounded read-only `ProfileStore:GetAsync` and does not attempt a competing `StartSessionAsync`. This follows the written R4 scope, which excludes a competing acquisition attempt because ProfileStore's force-load path could progress toward takeover. B6 can only be credited for the planned read-only active-session observation, not for proving denial of a second-server takeover attempt.
+
+The ProfileStore source review confirmed that active profiles remain in its internal AutoSaveList until ended, and its BindToClose handler attempts the shutdown save for those active profiles. This is design/source inspection, not proof of a successful live shutdown or persistence result.
+
+See the complete [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|pause and resume checkpoint]].
