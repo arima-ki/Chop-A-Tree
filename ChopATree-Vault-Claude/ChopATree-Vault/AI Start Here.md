@@ -2,17 +2,20 @@
 title: AI Start Here
 tags: [process, ai, handoff]
 created: 2026-12-13
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # AI Start Here — Chop A Tree
+
+> [!warning] Resume checkpoint — 2026-12-18 Batch B R4
+> Before any Phase 0 action, read [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]], [[03 Development/Phase Tracker|Phase Tracker]], and the R4 authorization/plan/verification/live-template records. Inspect the current Rustudio session first: the last verified state was isolated PlaceVersion 55, Edit mode, 1,334 instances, `unsaved_changes=true`; R4 requires v56+. Five current R4 scripts were exported and compile-checked, but the new deferred-release assertion remains individually UNVERIFIED. Review the Data release lifecycle deviation. Do not save, publish, or run live tests until the owner review/approval gate.
 
 Mandatory entry point for every AI account. This is navigation, not a replacement for source documents.
 
 ## Authority and roles
 
 - Owner is project director and final authority.
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1 is the current design authority; the v0.3 PDF and older v0.3 tabs are historical references where they conflict.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] v1.3 is the current design authority; the v0.3 PDF and superseded guide versions are historical references where they conflict.
 - ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub, testing and project records.
 - Claude accounts provide separate documentation, architecture and independent QA/code-review work. Do not edit the same files or Studio place concurrently.
 - One active writer per task. Only one AI edits the live Rustudio place at a time.
@@ -24,7 +27,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Do not move test plans, approvals, source archives, test harnesses or evidence into Game Knowledge.
 - Phase 0 already has its own nested batch/evidence/source/rollback structure. Preserve it.
 
-## Current implementation status (2026-12-17)
+## Current implementation status (2026-12-18)
 
 - Production place: ChopATree, PlaceId `99568640958553`, UniverseId `10781856284`. Do not open or publish it without a specific approved task.
 - Isolated Phase 0 test place: PlaceId `122381743902063`, UniverseId `10787052135`.
@@ -33,17 +36,17 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Batch A: **PASS WITH EVIDENCE LIMITATIONS**. T3b procedure PARTIAL; network type/numeric RTT UNVERIFIED; final A1/A5 live smoke was owner-reported without screenshot, with Studio corroboration.
 - Tier B: **LIVE PASS for the synthetic cross-server ProfileStore handoff only**. This does not prove actual player-profile persistence.
 - Batch B R2: **B1/B2/B3 PASS; B5 UNVERIFIED; B4 and B10 NOT TESTED; exact-key cleanup is not confirmed.** R2 is consumed and must not be reused.
-- Batch B R3 candidate: Luau compile checks and Studio fake-store harness **H0–H15: 16/16 PASS**. This is MOCK/STUDIO evidence only, not live DataStore evidence.
-- The R3 source candidate was not left installed in Studio. The R2 Config/Data/probe state was restored and saved as isolated test-place version 48; no Publish was performed.
-- No R3 live DataStore request, owner join/rejoin, key cleanup, or publication occurred. R3 requires a renewed, exact owner-approved live scope. The R2 approval does not transfer.
+- Batch B R3 candidate: Luau compile checks and Studio fake-store harness **H0–H15: 16/16 PASS**. This remains MOCK/STUDIO evidence, separate from the live run.
+- Batch B R3 live run: **B1–B5 and B10 PASS** in isolated published PlaceVersion 55. B2/B3/B5 are owner-reported; B1/B4/B10 were screenshot-inspected. The exact R3 owner key was removed and raw-readback absence verified; the R2 key remains untouched with cleanup unknown.
+- The R3 v54 source snapshots confirm keepalive UserId `1673651023`. The live sequence used different Server A/Server B JobIds and completed the B5 release before B4 rejoin. It did not test simultaneous second-server contention or server-shutdown release.
 
 ## Batch B approval and safety boundary
 
 The 2026-12-16 approval covered the single-use R2 run only: B1–B5 + B10 in the isolated test place, using the R2 store/key namespace. The observed R2 result was B1/B2/B3 PASS, B5 UNVERIFIED, and B4/B10 NOT TESTED; exact-key cleanup is not confirmed. Do not reuse R2.
 
-R3 uses a different namespace and run marker. **No R3 live-test approval is currently recorded.** Before any R3 publication or live DataStore operation, prepare and obtain renewed approval for the exact R3 scope, safeguards, rollback and stop conditions. B6 remains excluded; no real keepalive/observer UserId is configured; `ObserverUserId` remains nil.
+R3 used a separate namespace and single-use run marker under the owner's exact 2026-12-18 authorization. The approved B1–B5 + B10 sequence is complete; the marker is consumed and the exact R3 key has been cleaned. Do not repeat the run or manually touch the key. B6/B7 remain excluded; no observer was configured and `ObserverUserId` remains nil.
 
-See [[Phase0 BatchB Approval Scope]] and [[Dev Log]] for the source-backed R2/R3 record.
+See [[Phase0 BatchB Approval Scope]], [[05 R3 Live Evidence and Closeout/Batch B R3 Live Evidence and Closeout 2026-12-18]] and [[Dev Log]] for the source-backed R2/R3 record.
 
 ## Mandatory read order
 
@@ -79,14 +82,14 @@ For substantial work, organize the response as: big picture → step-by-step beh
 
 1. Read [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[Phase Tracker]] and the latest dated [[Dev Log]] entry before any Phase 0 action.
 2. Reconnect Rustudio and inspect session state before any Studio action.
-3. Do not reuse R2. Do not perform R3 live actions, publish a candidate, or touch a DataStore until a separate exact R3 approval is recorded and all live safeguards are independently checked.
+3. Do not reuse R2 or R3. The approved R3 live sequence has already completed and its single-use marker is consumed; any new live test or publication requires a separate exact owner approval and safeguards.
 4. Keep B6/B7/B9 and all excluded activity outside the earlier R2 approval. Production places/data remain out of scope.
 5. Preserve the original backup and do not treat compilation or MOCK/STUDIO tests as LIVE acceptance evidence.
 
-## Latest Batch B verification (2026-12-17)
+## Latest Batch B verification (2026-12-18)
 
-- R2: B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; cleanup unknown. R2 is single-use/consumed.
-- R3: source candidate compile PASS; Studio fake-store harness H0–H15 **16/16 PASS**; MOCK/STUDIO only.
-- Studio final state: R2 Config/Data/probe restored and saved at version 48; no Publish.
-- No R3 live DataStore operation, owner join/rejoin, key cleanup, or publication occurred.
+- R2: B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; cleanup unknown. R2 is single-use/consumed and remains untouched.
+- R3 MOCK/STUDIO: H0–H15 **16/16 PASS**; this remains a separate candidate-verification result.
+- R3 LIVE: B1–B5 and B10 PASS in isolated PlaceVersion 55. B2/B3/B5 are owner-reported; B1/B4/B10 screenshot-inspected. B5 release preceded B4 rejoin on a different JobId; B10 removed only the exact R3 owner key and verified its absence.
+- The v54 archived Config snapshot confirms keepalive UserId `1673651023`. R3 marker is consumed; no repeat or manual key operation is authorized.
 [[Home]]

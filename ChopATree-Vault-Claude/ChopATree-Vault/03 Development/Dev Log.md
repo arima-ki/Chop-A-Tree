@@ -1,3 +1,18 @@
+# 2026-12-18 — Batch B R3 keepalive build prepared and saved as version 54 (ChatGPT / Rustudio)
+
+- Owner explicitly authorized isolated R3 preparation/publication and supplied keepalive UserId `1673651023`. Owner UserId remains `1692466097`; the keepalive is a no-profile account only.
+- Reconciled the version conflict before editing: cloud version 53 was newer than version 48. Preserved version 53 and version 48 separately; did not force the stale version-48 file over version 53.
+- Integrated the R3 test boot into version 53, preserving the current Phase 1 foundation configuration and `ProfileVersion = 2`. Config uses `P0_PlayerProfiles_BatchB_20261216_R3` / `P0B_R3_Player_`; exact owner key is `P0B_R3_Player_1692466097`; single-use marker is `P0B-20261216-R3`.
+- Added a keepalive identity gate in `Server.Data.loadProfile` before Trove creation and before `StartSessionAsync`. The designated keepalive returns without a profile, Trove, or ProfileStore call. Other non-owner accounts remain rejected. Replaced Main with a guarded boot that starts only Data and the server-only Batch B probe; added the R3 probe module.
+- Confirmed `Players.MaxPlayers = 6` and `Phase0Tests.Disabled = true`.
+- Verification: **20/20 targeted MOCK assertions PASS** (including no-profile keepalive, zero `StartSessionAsync` calls, unknown-account rejection and invalid owner/keepalive overlap). **11 relevant scripts/modules compiled PASS**: Config, Data, Main, Probe, Loader, Trove, ProfileStore, Net, Analytics, PlotService and Phase0Tests. The R3 Studio guard condition was checked and blocks live startup in Studio.
+- Saved the R3 candidate locally and to Roblox. Output confirmed save; reopened the latest cloud place and verified **version 54**, 1,334 instances, `unsaved_changes=false`, and the R3 source/config values persisted. Version 54 is **saved, not published**. The available Rustudio integration has no working Publish action; manual Studio publication and published-version verification remain outstanding.
+- No R3 live DataStore request, player profile load, marker write, PlayerRemoving test, B4/B5/B10 execution or publication occurred. The R3 marker remains unused. R2 key was not read, written or deleted.
+- Backups: `ChopATree_Phase1_FoundationAudit_v53_Pre_R3_Backup_20261218.rbxl`, `ChopATree_Phase0_Test_v48_R2_Restore_Pre_R3_Backup_20261218.rbxl`, and `ChopATree_Phase0_Test_v53_R3_KeepAlive_1673651023_PrePublish_20261218.rbxl`.
+- Next: manually publish version 54 to the isolated Phase 0 place; verify the published version before joins; then execute B1–B5 + B10 with the keepalive present in Server A for B5 and Server B for B10. R2 remains untouched.
+
+---
+
 # 2026-12-18 — Phase 1 foundation audit and focused corrections (ChatGPT / Rustudio)
 
 - Re-checked the isolated Android/Rustudio candidate and current repository authority. Used Nugget Concept Master Guide **v1.3**, not the older uploaded v1.1 guide. Inspected current Config, Analytics, ReceiptService, Data, ProfileStore, Loader, Net, PlotService, test modules and the current Phase 1 plan before editing.
@@ -505,3 +520,35 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - No Roblox cloud save/publish, live profile persistence test, purchase, receipt, Robux, permanent asset upload or visual modification occurred. Main published PlaceVersion 44 remains untouched.
 - Remaining: adopt P1-A4/P1-A5 only after a representative non-production legacy profile fixture and proper review; verify actual six-player place setting when approved; owner/modeler visual assets; gameplay systems; six-client, mobile-performance and all live-only acceptance checks.
 - Full report: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
+
+
+---
+
+## 2026-12-18 — Batch A and Batch B R3 evidence reconciliation (ChatGPT / GitHub)
+
+- Reconciled Batch A against the original 11 LIVE-only checks. Batch A directly supports: (1) live Loader require/init failure behavior — PASS; (2) real client-to-server RemoteEvent validation — PASS; (3) rate limiting under actual mobile/network conditions — PARTIAL. T3a passed; T3b produced the expected 3 accepted / 7 rejected outcome, but the owner reported a misclick, so procedure fidelity remains PARTIAL. Network type was not recorded and no numeric RTT was measured. Batch A did not test checks 4–11.
+- Reconciled the separately approved R3 live run. Published isolated test-place PlaceVersion was **55**; the archived integrated source snapshots are v54. B1–B5 and B10 passed. Server A JobId `e6ff2b2d-8441-4328-a2fa-87cb81116660`; Server B JobId `099f5faa-130c-4a05-842e-8fa6d2b781b4`.
+- Evidence provenance: B1/B4/B10 were visually inspected in conversation screenshots; B2/B3 were owner-reported; B5 was owner-reported after its PASS line appeared in Creator Hub. The B5 screenshot was not retained in the repository. The report does not label all results as independently screenshot-verified.
+- B10 confirmed removal of only `P0B_R3_Player_1692466097` from `P0_PlayerProfiles_BatchB_20261216_R3`, followed by uncached raw `GetAsync` absence readback. The log reported no other key changed. R2 key `P0B_Player_1692466097` remains untouched and its historical cleanup status remains unknown.
+- The v54 Config snapshot confirms approved no-profile keepalive UserId `1673651023`; an earlier Phase Tracker value `10755960263` was stale and has been corrected in current status records.
+- The owner reported accidentally tapping Publish twice. The evidence shows PlaceVersion 55 but does not show that the live sequence executed twice.
+- Updated Batch A evidence crosswalk, R3 live closeout, approval record, Batch B overview, Phase 0 overview/evidence index, Phase Tracker, Home, AI Start Here and Master Guide v1.3 to preserve consistent, qualified status. No Roblox Studio action, save, publish, live DataStore operation, source-code edit, key manipulation or production change was performed during this documentation work.
+- R3 B5/B4 demonstrates sequential PlayerRemoving release and rejoin on a distinct JobId. It does not prove simultaneous second-server contention or server-shutdown release. Phase 0 remains accepted for progression, not fully accepted.
+
+
+---
+
+## 2026-12-18 — Batch B2 / R4 preparation pause and resume checkpoint (ChatGPT / Rustudio / GitHub)
+
+- Re-read the R4 preparation authorization, B6/B7 plan, candidate verification report and live evidence template. Clarified terminology: B2 (first profile load) was already demonstrated in R3; R4 is preparation for read-only B6 active-session observation and B7 real shutdown-save verification, with the required B1/B2/B3/B4/B10 setup/closeout. R3 B5 is not repeated.
+- Verified PR #61 is merged into `main`; it records the Batch A/R3 evidence reconciliation, not R4 execution.
+- Prepared five R4 current editor scripts: Config, Data, Main, Phase0BatchBProbe and DataTests. Main and Probe remain guarded for the exact isolated place/universe, namespace and identities, reject Studio, and require published PlaceVersion 56+. Current displayed published baseline is v55.
+- Exported the actual five current Rustudio script sources to [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Paused Candidate 2026-12-18/README|R4 paused current-source snapshot]]. The original R4 candidate baseline sources were also carried forward separately; neither archive overwrites the other.
+- Current edited-source compile sweep: **5/5 PASS**. Latest Data module output: **50 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**. The new deferred-release assertion was not located as an individual PASS line and remains UNVERIFIED.
+- Read the vendored ProfileStore lifecycle: active profiles stay in its internal AutoSaveList until ended; BindToClose snapshots that list and invokes the shutdown save path; OnLastSave("Shutdown") precedes the final write and OnAfterSave follows the save. This supports the intended design but is not live proof.
+- Review finding: the current Data module includes a B7-specific deferred PlayerRemoving release, gated by R4 Config and an owner-only Data._test seam. The written R4 plan states the shared release lifecycle will not be changed. Treat this as a plan deviation requiring review, not as an approved production change.
+- B6 remains intentionally read-only GetAsync observation. The plan explicitly prohibits a competing StartSessionAsync attempt because ProfileStore's force-load path may progress toward takeover. Do not claim B6 proves second-server acquisition denial.
+- Paused in Rustudio Edit mode with 1,334 instances and `unsaved_changes=true`; Output contains an earlier cloud-save event but the final saved version/source inclusion is unverified. No R4 live test, live R4 DataStore operation, verified final save, publication, production change or cleanup was performed.
+- Next: inspect the current editor and source, compare both source archives, resolve the Data release deviation, rerun MOCK with the individual assertion visible, update verification, and stop for owner review. Saving/publishing and live testing require a separate exact owner decision.
+- Full record: [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]. Current source archive: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Paused Candidate 2026-12-18/README|R4 paused current-source snapshot]].
+
