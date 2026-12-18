@@ -1102,3 +1102,46 @@ No runtime gameplay test, inventory save/load test, multi-client tree-fall test,
 ---
 
 **Core design statement:** A valuable Chop A Tree tree is not a dispenser for a secondary fruit. The tree itself is the prize. The player fells it, claims its stump, physically carries that stump through the competitive route, and secures it automatically by reaching the lobby. The stump then becomes the inventory item that feeds our own seed, planting, growth, collection, and economy systems.
+
+
+## 20. Verification plan and evidence boundary
+
+No Chop A Tree code was changed by this reference-study task. No MOCK, STUDIO, or LIVE gameplay tests were performed for tree spawning, felling, stump pickup, lobby storage, Axe Shop purchases, Tree Index rendering, or inventory persistence.
+
+The following checks are required when implementation is authorized:
+
+### MOCK
+
+- One final chop can resolve only one stump reward.
+- Repeated final-hit, pickup, or delivery events cannot duplicate a stump.
+- Held → Stored occurs once for a valid lobby delivery.
+- A player with no Held stump cannot receive inventory.
+- Ordinary stumps increment the correct species count.
+- Special stumps create/update exactly one individual provenance record.
+- Tree Index discovery is recorded only after the approved delivery event.
+- First-unlocked timestamps never reset after repeat deliveries.
+- Axe purchases enforce the exact next-tier order and Config price.
+- Invalid or client-supplied price/damage/tier values are rejected.
+- UI sort/filter functions operate only on the inventory/Index snapshot provided by the server.
+
+### STUDIO
+
+- Tree fall is visible and consistent for multiple clients.
+- Only one stump appears after a tree is felled.
+- Pickup attaches the correct stump visual and enforces one carried stump per player.
+- Carry slowdown and drop/recovery rules remain correct.
+- Lobby entry automatically stores the Held stump without a manual deposit action.
+- The carry visual disappears only after server-confirmed storage.
+- The inventory count/record and secured toast match.
+- Tree Index unlocks the correct species and detail fields.
+- Axe Shop displays all six approved tiers and prices.
+- Purchase sequence, insufficient funds, repeated requests, and MAX state behave correctly.
+- Inventory and Index windows are usable on mobile without covering movement/combat controls.
+- Multi-client stump contests, bat hits, and concurrent tree chopping do not duplicate or lose items.
+- Low-end phone performance meets the existing baseline target.
+
+### LIVE-ONLY
+
+Real profile persistence across server restarts, cross-server session behavior, and any live analytics delivery remain separate live-only checks. They require a separately scoped and explicitly approved isolated test plan. Do not use production player profiles or production DataStore keys. No live publication, production configuration change, purchase, or Robux spend is authorized by this design document.
+
+**Evidence rule:** A written design, successful file commit, code compile, or MOCK test does not prove the player-facing gameplay works in Studio or in live servers. Each test result must be labelled PASS, FAIL, PARTIAL, SKIP, or UNVERIFIED and identify MOCK, STUDIO, or LIVE-ONLY evidence.
