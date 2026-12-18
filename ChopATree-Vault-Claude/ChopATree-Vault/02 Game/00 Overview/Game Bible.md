@@ -54,7 +54,7 @@ Race the whole server to rare and colossal trees, fight other players for the st
 | Return | Offline earnings (cap 8 h, DRAFT), daily goals, seasons | Daily |
 
 ## World (owner map, approved look)
-- **Lobby:** bat-free safe zone. 8 fixed plots (4 left, 4 right). One hauling station and one seed machine in front of each base. Four shops: Axe (red), Run Multiplier (blue), Equipment (orange), Robux Shop (purple). CHOP A TREE spawn sign. Respawn at the lobby front.
+- **Lobby:** bat-free safe zone. 6 fixed plots (3 left, 3 right). One hauling station and one seed machine in front of each base. Four shops: Axe (red), Run Multiplier (blue), Equipment (orange), Robux Shop (purple). CHOP A TREE spawn sign. Respawn at the lobby front.
 - **Not existing:** Sell Stand, Upgrade shop, Egg shop.
 - **Track:** wooden arch gate (TO THE WOODS), then six biomes in order: Mossroot Glade, Emberleaf Woods, Sunscar Dunes, Glimmervault, Moonwhisper Grove, Seraph Haven. Bats work only on the track beyond a short bat-free entrance strip.
 - Six tiers carry the axe line, tree value, and progression length. Biomes launch as functional greybox kits, polished later.
