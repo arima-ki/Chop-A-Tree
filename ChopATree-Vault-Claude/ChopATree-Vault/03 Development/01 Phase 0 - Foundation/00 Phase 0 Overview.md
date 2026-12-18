@@ -27,6 +27,7 @@ The evidence labels in this vault are deliberately narrow: PASS, FAIL, PARTIAL, 
 | Batch B R2 — player data/session | B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED | R2 is consumed. Exact-key cleanup is not confirmed. Do not reuse the R2 marker or assume cleanup. |
 | Batch B R3 candidate fake-store | H0–H15 16/16 PASS in MOCK/STUDIO. | Compile and fake-store candidate verification only; not LIVE evidence. See [[R3 Candidate Verification]]. |
 | Batch B R3 live execution | B1–B5 and B10 PASS in isolated published PlaceVersion 55; B2/B3/B5 owner-reported, B1/B4/B10 screenshot-inspected. | The R3 run used its separately approved namespace/marker; B10 removed only the exact R3 owner key and verified absence. R3's sequential release/rejoin does not test simultaneous held-profile contention or server shutdown. See [[05 R3 Live Evidence and Closeout/Batch B R3 Live Evidence and Closeout 2026-12-18]]. |
+| Batch B R4 candidate | 6/6 compile PASS; targeted Data MOCK/STUDIO 50 PASS / 0 FAIL / 4 LIVE-ONLY SKIP. | Candidate only; current published test-place v55, active Edit DataModel unsaved. B6/B7 live evidence not run; owner save/publish and live procedure are next. See [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/05 R4 Candidate/Batch B R4 Candidate Verification 2026-12-18]]. |
 | Batch C — analytics | Attempted; Creator Hub delivery UNVERIFIED | A one-shot probe was published to isolated test-place v51; first View events inspection was empty and no hosted execution log was captured. Controlled-concurrency budget remains untested. Clean rollback published as v52. See [[Batch C Creator Hub Delivery Attempt 2026-12-17]]. |
 | Batch D — receipts | Not fully tested | Real receipt delivery and Roblox retry/idempotency remain outstanding; separate approval is required before purchase/Robux testing. |
 
@@ -62,7 +63,7 @@ The verified repaired archive and the original pre-repair backup are separate ar
 | 10 | Real Developer Product receipt delivery | NOT TESTED | No actual MarketplaceService receipt delivery. |
 | 11 | Roblox receipt retry/idempotency behavior | NOT TESTED | No real platform retry test. |
 
-Batch A directly addresses checks 1–3 only; R3 adds evidence to the profile lifecycle but does not close simultaneous lock contention or server-shutdown requirements. This crosswalk preserves the distinction between a narrowly passing subtest and full acceptance of a broader criterion.
+Batch A directly addresses checks 1–3 only; R3 adds evidence to the profile lifecycle but does not close simultaneous lock contention or server-shutdown requirements. R4 B6/B7 candidate preparation is complete at source level, but its live tests have not run and do not change the current UNVERIFIED status. This crosswalk preserves the distinction between a narrowly passing subtest and full acceptance of a broader criterion.
 
 ## Navigation
 
