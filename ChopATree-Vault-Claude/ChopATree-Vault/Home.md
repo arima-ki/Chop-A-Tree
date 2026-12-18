@@ -17,7 +17,7 @@ updated: 2026-12-18
 
 ## Current production state
 
-- **Design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] is the current design reference. The v0.3 PDF and older guide versions are historical snapshots where superseded. The PDF remains a historical snapshot. Older v0.3 tabs are explicitly historical; where they differ, the Master Guide wins.
+- **Design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] is the current design reference. The v0.3 PDF and superseded guide versions are historical; where they differ, the Master Guide wins.
 - **Current development operator:** ChatGPT is handling hands-on implementation, Rustudio operation, GitHub integration, testing and evidence verification. Claude accounts are used for separate documentation, architecture and independent review tasks. Only one writer per task and one active Studio editor.
 - **Phase 0:** accepted for progression, not fully accepted. Five acceptance criteria are not all supported by live evidence.
 - **Batch A:** PASS WITH EVIDENCE LIMITATIONS. See the Phase Tracker and Batch A evidence note.
