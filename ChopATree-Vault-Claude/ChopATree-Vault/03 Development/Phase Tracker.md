@@ -271,3 +271,7 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 - **Prior-session DataStore disclosure:** the earlier main-v44 local-copy Studio audit emitted ProfileStore's API-access diagnostic message, which the source confirms follows the `____PS` probe. That diagnostic key was not deleted or modified. The corrected candidate test run suppressed the probe and confirmed mock + NoAccess before player-profile tests.
 - No Roblox cloud save, publish, production script edit, player-profile DataStore test, purchase, receipt, Robux or visual-asset operation occurred. Main published PlaceVersion 44 remains untouched.
 - Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
+
+
+> [!success] Owner update — isolated test place published (2026-12-18)
+> Rustudio confirms `ChopATree_Phase0_Test` published at displayed PlaceVersion **57**. Latest save completed (Output seq 2316); fresh session check: Edit mode, loading=false, `unsaved_changes=false`, 1,337 instances. Safe to leave Rustudio without losing editor changes. **R4 B6/B7 live execution remains UNVERIFIED**; publication alone is not a test result. See [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18]].
