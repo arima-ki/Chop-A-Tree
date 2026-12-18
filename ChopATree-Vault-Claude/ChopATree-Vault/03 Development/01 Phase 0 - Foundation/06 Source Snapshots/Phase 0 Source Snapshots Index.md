@@ -20,6 +20,15 @@ Use this index to distinguish source snapshots by purpose and test run. A file b
 
 `Batch B/R3 Candidate/` contains the R3 guarded Main and server-only profile probe candidate. These are repository candidate snapshots. R3 was compile-checked and tested with the Studio fake-store harness, but no live R3 execution or publication occurred.
 
+
+## Batch B R4 baseline candidate
+
+`Batch B/R4 Candidate/` contains the original R4 preparation-branch baseline sources. These are the baseline candidate files, not a claim that those exact sources are installed or saved in the open place.
+
+## Batch B R4 paused current editor snapshot (2026-12-18)
+
+[[Batch B/R4 Paused Candidate 2026-12-18/README]] contains five exact source exports from the Rustudio Edit DataModel at pause, including the later shutdown-deferral edits. It is intentionally separate from the baseline `R4 Candidate` folder. At capture, Rustudio reported PlaceVersion 55 and `unsaved_changes=true`; a prior Output save event did not identify the final saved version or prove that all current edits were included. The export is a source snapshot, not a saved or published place.
+
 ## Do not confuse
 
 - The repaired Phase 0 archive is not the same as the Batch B test-place source snapshots.
