@@ -28,3 +28,15 @@ Use this index to distinguish source snapshots by purpose and test run. A file b
 - Rollback source candidates are indexed separately in [[03 Development/01 Phase 0 - Foundation/09 Rollback and Recovery/Phase 0 Rollback and Recovery Index]].
 
 Never infer runtime state from a filename or archive location. Re-read live Studio source before any code change.
+
+## Batch B R4 candidate — 2026-12-18
+
+Batch B/R4 Candidate/ contains the current R4 source snapshots:
+- Phase0-Batch-B-R4-Config.luau
+- Phase0-Batch-B-R4-Data.luau
+- Phase0-Batch-B-R4-Main.luau
+- Phase0-Batch-B-R4-Probe.luau
+- Phase0-Batch-B-R4-DataTests.luau
+
+These snapshots represent a candidate for the isolated test place, not a saved or published build. The active Rustudio cloud Edit DataModel was PlaceVersion 55 with unsaved_changes=true at capture. The candidate compiles 6/6 relevant sources and its targeted Data MOCK/STUDIO suite is 50/0/4; B6/B7 live evidence is not yet available. See [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/05 R4 Candidate/Batch B R4 Candidate Verification 2026-12-18]].
+
