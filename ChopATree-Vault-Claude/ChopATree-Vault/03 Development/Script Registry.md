@@ -157,7 +157,7 @@ This is not adopted into the main experience. Main v44 remains untouched, `Playe
 
 ## 2026-12-18 — Phase 1 foundation audit corrections (local candidate only)
 
-**Final saved local candidate:** `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,877 bytes; 1,333 instances).
+**Final saved local candidate:** `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes; 1,333 instances).
 
 | Studio path | Latest local-candidate change | Latest evidence |
 |---|---|---|
@@ -173,4 +173,4 @@ This is not adopted into the main experience. Main v44 remains untouched, `Playe
 
 **Open contract/readiness items:** Master Guide v1.3 includes `luckBoost` in the v2 profile field list, but the current template has no `luckBoost` and the guide does not fully define its exact saved shape. The candidate's actual `Players.MaxPlayers` has now been set to 6 and verified by a Studio test; no six-client test or published-place setting change was performed. Workspace has no map/plot models; gameplay and Phase 1 acceptance remain open. Real receipt cross-server idempotency and Creator Hub delivery remain unverified.
 
-**Candidate-only status:** the saved `.rbxl` is a local Android/Rustudio file with `roblox_place=null`; no cloud save or publish. Main v44 and GitHub main code are unchanged. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]].
+**Candidate-only status:** the final `.rbxl` was reopened and saved in place; Rustudio confirms Edit mode, 1,333 instances and `unsaved_changes=false`. It remains a local Android/Rustudio file with `roblox_place=null`; no cloud save or publish. Main v44 and GitHub main code are unchanged. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]].
