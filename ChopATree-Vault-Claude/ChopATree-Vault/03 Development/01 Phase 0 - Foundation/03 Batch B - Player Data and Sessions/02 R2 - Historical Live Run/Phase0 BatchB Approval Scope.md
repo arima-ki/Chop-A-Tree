@@ -213,3 +213,27 @@ The keepalive account is admitted only to keep the isolated server alive. It rec
 6. B10 may remove only the exact R3 owner key after inactive-session verification and uncached absence readback. If any stage is FAIL or UNVERIFIED, stop and retain the key; do not retry the marker or manually delete data.
 
 R2 remains consumed and untouched. Its retained key and unknown cleanup state are not part of R3. At this checkpoint, no R3 live DataStore request, owner profile load, marker write, B4/B5/B10 execution, or publication has occurred.
+
+
+---
+
+## 2026-12-18 — R3 live execution closeout (PlaceVersion 55)
+
+The owner separately authorized R3 preparation/publication and the exact isolated B1–B5 + B10 sequence on 2026-12-18. The integrated source snapshots are v54; live Creator Hub evidence shows the test server ran published PlaceVersion **55**. This does not change or reuse the historical R2 run.
+
+**R3 result: B1, B2, B3, B4, B5 and B10 PASS.** Evidence levels vary:
+- B1, B4 and B10 were visually inspected in screenshots supplied in the conversation.
+- B2 and B3 were owner-reported; screenshots were not retained in the repository.
+- B5 was owner-reported after the PASS log appeared in Creator Hub; its screenshot was not retained in the repository.
+
+Server A JobId: `e6ff2b2d-8441-4328-a2fa-87cb81116660`.  
+Server B JobId: `099f5faa-130c-4a05-842e-8fa6d2b781b4`.  
+The different JobIds establish that B4 occurred in a different live server. B5's release observation preceded the B4 rejoin.
+
+B10 removed only `P0B_R3_Player_1692466097` from `P0_PlayerProfiles_BatchB_20261216_R3`; the server log showed raw uncached `GetAsync` readback confirming absence and reported no other key changed. The R2 key `P0B_Player_1692466097` remains untouched with its earlier cleanup status unknown.
+
+The owner reported accidentally tapping Publish twice. PlaceVersion 55 is the version shown by the live evidence; there is no evidence that the test sequence itself ran twice. Do not infer a duplicate test run.
+
+The R3 single-use marker is consumed. Do not reuse it, manually delete the key, or rerun the same scope. B6/B7 and all other excluded operations remain outside this approval. This sequential PlayerRemoving-release/fresh-JobId-rejoin test does not prove simultaneous second-server contention or server-shutdown release.
+
+Detailed results and evidence qualifications: [[05 R3 Live Evidence and Closeout/Batch B R3 Live Evidence and Closeout 2026-12-18]].
