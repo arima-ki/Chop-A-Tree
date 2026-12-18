@@ -230,7 +230,7 @@ A read-only/focused audit of the current local candidate was followed by small c
 - Analytics Config now matches the exact 19 custom event names in v1.3 §7.6; wrapper defaults omitted custom-event value to 1 and refuses non-finite values.
 - ReceiptService validates receipt shape and required fields before lookup/grant; four malformed-input MOCK regressions were added.
 - Latest one-player Studio regression: **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**; separate PlotService suite **8 PASS / 0 FAIL / 0 SKIP**, including actual `Players.MaxPlayers` check; all 24 server scripts/test modules compile, Config separately compiles.
-- Final local file copy: `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes; 1,333 instances), test runner disabled. Not connected to a Roblox place, cloud-saved or published.
+- Final local file copy: `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes; 1,333 instances), reopened and saved cleanly in Edit mode with test runner disabled. Not connected to a Roblox place, cloud-saved or published.
 
 **Foundation audit remains PARTIAL.** The v1.3 profile schema lists `luckBoost`, but its exact persisted shape is not fully defined in the guide and the current template omits it. The local candidate's actual `Players.MaxPlayers` property is now 6 and is verified against the Config target by a Studio test; no six-client or published-server test has been performed. Workspace does not contain the approved lobby/plot/biome visuals; physical binding, gameplay, six-player/multiplayer testing, mobile performance, Creator Hub analytics and real receipt/DataStore acceptance remain open. The 11 skipped tests remain LIVE-ONLY SKIP, not passes.
 
