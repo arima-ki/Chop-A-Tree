@@ -60,6 +60,18 @@ Restored Main to the original 11-line source and original module order: Net, Ana
 - Failure-test screenshots are conversation evidence and were not committed as image files.
 - This batch did not test player profile persistence, analytics delivery, receipt idempotency, purchases, or full Phase 0 acceptance.
 
+## Crosswalk to the original 11 LIVE-only checks
+
+Batch A contributes evidence to checks 1–3 only:
+
+| Original check | Batch A result | Basis and limitation |
+|---|---|---|
+| 1. Live Loader failure behavior | PASS | The live require-failure and init-failure fixtures produced their expected Loader abort behavior in separate fresh JobIds. |
+| 2. Real client-to-server RemoteEvent validation | PASS | T2 used the real mobile client `RemoteEvent:FireServer()` path; one valid request was handled and four malformed requests were rejected. |
+| 3. Rate limiting under real mobile/network latency | PARTIAL | T3a accepted all 15 cadence requests. T3b produced the expected 3 accepted / 7 rejected outcome, but the owner reported a misclick, so procedure fidelity is PARTIAL. Network type and numeric RTT were not recorded or measured. |
+
+Batch A did not test checks 4–11. Their status must be taken from the separate Tier B, Batch B, Batch C and Batch D evidence; this Batch A report does not upgrade or replace those records.
+
 ## Final status
 
 **Batch A: PASS WITH EVIDENCE LIMITATIONS.**
