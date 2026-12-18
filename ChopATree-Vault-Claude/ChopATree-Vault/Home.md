@@ -15,6 +15,10 @@ updated: 2026-12-18
 > [!success] Current evidence-backed status
 > **Phase 0 — Accepted for progression; not fully accepted.** Batch A is PASS WITH EVIDENCE LIMITATIONS: Loader failure and real RemoteEvent validation passed; rate-limit procedure remains PARTIAL. Tier B's synthetic cross-server handoff passed its narrow test. R2 remains B1/B2/B3 PASS, B5 UNVERIFIED, B4/B10 NOT TESTED, with cleanup unknown. R3 B1–B5 and B10 passed in isolated PlaceVersion 55; B2/B3/B5 are owner-reported and B1/B4/B10 screenshot-inspected. The R3 exact key was cleaned and absence verified. See [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[Phase Tracker]] and [[Dev Log]].
 
+
+> [!warning] 2026-12-18 — Production/test work paused at Batch B R4 preparation
+> Current R4 candidate is not live-tested or confirmed saved/published. Rustudio reports isolated PlaceVersion 55 and `unsaved_changes=true`; the candidate requires 56+. Five current scripts compile; the new deferred-release assertion is still individually UNVERIFIED. Resume from [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]; review the Data release plan deviation before any save/publish/live step.
+
 ## Current production state
 
 - **Design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] is the current design reference. The v0.3 PDF and superseded guide versions are historical; where they differ, the Master Guide wins.

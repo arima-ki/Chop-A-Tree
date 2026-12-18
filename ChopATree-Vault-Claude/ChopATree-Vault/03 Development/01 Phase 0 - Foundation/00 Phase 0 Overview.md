@@ -11,6 +11,10 @@ status: Accepted for progression — not fully accepted
 > [!important] Current verdict
 > **Accepted for progression; not Fully accepted.** The original Phase 0 exit condition requires all five acceptance criteria to pass. The live evidence remains incomplete. A mock pass, source compile, saved place, or documentation update does not substitute for a live acceptance result.
 
+
+> [!warning] 2026-12-18 — Batch B R4 preparation paused
+> R4 has not run live. The current Rustudio editor is at the isolated test place, PlaceVersion 55, with `unsaved_changes=true`; the R4 candidate requires PlaceVersion 56+. Five current scripts compile, but the new deferred-release assertion remains individually UNVERIFIED. Review the Data release lifecycle deviation before continuing. See [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/05 R4 Candidate/Batch B R4 B6-B7 Candidate Plan 2026-12-18]], [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]] and [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Paused Candidate 2026-12-18/README|R4 paused current-source snapshot]].
+
 ## Purpose and scope
 
 Phase 0 establishes the server foundation: Loader, Config, Net, Data/ProfileStore, Analytics, receipt-handler skeleton, anti-exploit foundations, and a dedicated test experience. Phase 0 has no gameplay scope.
