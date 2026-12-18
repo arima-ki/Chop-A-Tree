@@ -96,3 +96,10 @@ The exact version-54 source snapshots are stored in `06 Source Snapshots/Batch B
 ### Remaining work
 
 Manual publication of version 54 to the isolated test place is still required. After verifying the published version, execute the approved B1–B5 + B10 sequence exactly as recorded in [[Phase0 BatchB Approval Scope]]. The keepalive must remain in Server A until B5 PASS, then join Server B and remain there until B10 PASS. Do not reuse R2 or R3 markers after an owner join/test attempt, and do not touch the R2 key.
+
+
+## Subsequent live execution update — 2026-12-18
+
+This file remains the historical **MOCK/STUDIO candidate verification** record. Its earlier “Remaining work” section accurately described the state when this candidate report was written; it is not the current R3 live status.
+
+The integrated R3 source snapshot was saved as v54 and then published/tested in isolated test-place **PlaceVersion 55**. The separately recorded live run completed B1–B5 and B10. See [[05 R3 Live Evidence and Closeout/Batch B R3 Live Evidence and Closeout 2026-12-18]] for the live outcomes, evidence provenance, JobIds, and limitations. The 16/16 H0–H15 fake-store result remains MOCK/STUDIO evidence and is not being reclassified as LIVE evidence.
