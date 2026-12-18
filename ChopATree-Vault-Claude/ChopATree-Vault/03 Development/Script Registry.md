@@ -157,7 +157,7 @@ This is not adopted into the main experience. Main v44 remains untouched, `Playe
 
 ## 2026-12-18 — Phase 1 foundation audit corrections (local candidate only)
 
-**Final saved local candidate:** `ChopATree_Phase1_FoundationAudit_AnalyticsReceiptFixes_Candidate_20261218.rbxl` (236,877 bytes; 1,333 instances).
+**Final saved local candidate:** `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,877 bytes; 1,333 instances).
 
 | Studio path | Latest local-candidate change | Latest evidence |
 |---|---|---|
@@ -168,8 +168,8 @@ This is not adopted into the main experience. Main v44 remains untouched, `Playe
 | `ServerScriptService.Server.ReceiptService` | Validates receipt table and required fields plus profile purchase-history type before processing. | Luau compile PASS; Receipt module 22 PASS / 0 FAIL / 2 LIVE-ONLY SKIP. |
 | `ServerScriptService.Server.Tests.ReceiptTests` | Four malformed receipt-input cases. | Luau compile PASS; all four new tests PASS. |
 
-**Latest verification:** full Studio Phase 0/safety/P1-A4 runner **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**; separate PlotService MOCK suite **7/7 PASS**; 24/24 server scripts/test modules compile; Config separately compiles. Test runner restored disabled, ProfileStore Studio probe guard still enabled.
+**Latest verification:** full Studio Phase 0/safety/P1-A4 runner **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**; PlotService suite **8 PASS / 0 FAIL / 0 SKIP**, including Studio `Players.MaxPlayers == 6`; 24/24 server scripts/test modules compile; Config separately compiles. Test runner restored disabled, ProfileStore Studio probe guard still enabled.
 
-**Open contract/readiness items:** Master Guide v1.3 includes `luckBoost` in the v2 profile field list, but the current template has no `luckBoost` and the guide does not fully define its exact saved shape. The candidate's actual `Players.MaxPlayers` is 60 although Config target is 6. Workspace has no map/plot models; gameplay and Phase 1 acceptance remain open. Real receipt cross-server idempotency and Creator Hub delivery remain unverified.
+**Open contract/readiness items:** Master Guide v1.3 includes `luckBoost` in the v2 profile field list, but the current template has no `luckBoost` and the guide does not fully define its exact saved shape. The candidate's actual `Players.MaxPlayers` has now been set to 6 and verified by a Studio test; no six-client test or published-place setting change was performed. Workspace has no map/plot models; gameplay and Phase 1 acceptance remain open. Real receipt cross-server idempotency and Creator Hub delivery remain unverified.
 
 **Candidate-only status:** the saved `.rbxl` is a local Android/Rustudio file with `roblox_place=null`; no cloud save or publish. Main v44 and GitHub main code are unchanged. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]].
