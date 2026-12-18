@@ -167,6 +167,7 @@ This is not adopted into the main experience. Main v44 remains untouched, `Playe
 | `ServerScriptService.Server.Tests.AnalyticsTests` | Replaced synthetic event name; refuses old names; validates default and non-finite values. | Luau compile PASS; Analytics module 32 PASS / 0 FAIL / 2 LIVE-ONLY SKIP. |
 | `ServerScriptService.Server.ReceiptService` | Validates receipt table and required fields plus profile purchase-history type before processing. | Luau compile PASS; Receipt module 22 PASS / 0 FAIL / 2 LIVE-ONLY SKIP. |
 | `ServerScriptService.Server.Tests.ReceiptTests` | Four malformed receipt-input cases. | Luau compile PASS; all four new tests PASS. |
+| `ServerScriptService.Server.Tests.PlotServiceTests` | Six-plot allocator regressions plus actual place player-cap assertion. | 8 PASS / 0 FAIL / 0 SKIP; includes Studio check `Players.MaxPlayers == Config.World.TargetMaxPlayersPerServer == 6`. |
 
 **Latest verification:** full Studio Phase 0/safety/P1-A4 runner **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**; PlotService suite **8 PASS / 0 FAIL / 0 SKIP**, including Studio `Players.MaxPlayers == 6`; 24/24 server scripts/test modules compile; Config separately compiles. Test runner restored disabled, ProfileStore Studio probe guard still enabled.
 
