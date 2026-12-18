@@ -109,3 +109,15 @@ This is restricted by the R4 Config flag and the private `Data._test` seam, and 
 6. Stop at the owner-review gate. Only after the owner separately approves save/publish/live execution may the R4 live procedure proceed.
 
 **Current decision:** no R4 save, publish, live DataStore operation, live test, or cleanup was performed during this paused session. Preserve the editor state; do not discard changes or reopen an older version until its exact state has been inspected.
+
+
+## Owner update — test place published and Rustudio safe-to-leave check (2026-12-18, 21:38)
+
+The owner reported publishing the isolated test place. Rustudio evidence was then inspected:
+
+- Output seq 2311 at 21:25:03: `Published new changes in "ChopATree_Phase0_Test" to Roblox.`
+- Output seq 2316 at 21:38:16: `Saved new changes in "ChopATree_Phase0_Test" to Roblox.`
+- Fresh `session_info`: PlaceId `122381743902063`, UniverseId `10787052135`, displayed PlaceVersion **57**, Edit mode, loading=false, `unsaved_changes=false`, 1,337 instances, no other Rustudio windows.
+- No active Play session was reported.
+
+**Status update:** the isolated test place is now published at the displayed version 57 and the editor has no pending unsaved changes. Rustudio is safe to leave without losing editor changes. This is not evidence that R4 live B6/B7 was executed or passed. The prior Data MOCK run remains 50 PASS / 0 FAIL / 4 LIVE-ONLY SKIP, and the new deferred-release assertion still lacks individually inspected PASS output. Do not treat publication as live test verification.
