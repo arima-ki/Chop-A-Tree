@@ -49,6 +49,7 @@ updated: 2026-12-18
 
 **Development**
 - [[Phase Tracker]] · [[Dev Log]] · [[Environment and Tooling]]
+- [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/05 R3 Live Evidence and Closeout/Batch B R3 Live Evidence and Closeout 2026-12-18|Batch B R3 live evidence and closeout]]
 - [[Script Registry]] · [[Technical Debt Register]]
 - [[03 Development/01 Phase 0 - Foundation/10 Historical Closeout/Phase0-Closeout-Dec13|Phase 0 Closeout]]
 - [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Verified Repaired Source/Repaired Source Archive Overview|Repaired Phase 0 source archive]]
