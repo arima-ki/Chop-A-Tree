@@ -534,3 +534,21 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - The owner reported accidentally tapping Publish twice. The evidence shows PlaceVersion 55 but does not show that the live sequence executed twice.
 - Updated Batch A evidence crosswalk, R3 live closeout, approval record, Batch B overview, Phase 0 overview/evidence index, Phase Tracker, Home, AI Start Here and Master Guide v1.3 to preserve consistent, qualified status. No Roblox Studio action, save, publish, live DataStore operation, source-code edit, key manipulation or production change was performed during this documentation work.
 - R3 B5/B4 demonstrates sequential PlayerRemoving release and rejoin on a distinct JobId. It does not prove simultaneous second-server contention or server-shutdown release. Phase 0 remains accepted for progression, not fully accepted.
+
+
+---
+
+## 2026-12-18 — Batch B2 / R4 preparation pause and resume checkpoint (ChatGPT / Rustudio / GitHub)
+
+- Re-read the R4 preparation authorization, B6/B7 plan, candidate verification report and live evidence template. Clarified terminology: B2 (first profile load) was already demonstrated in R3; R4 is preparation for read-only B6 active-session observation and B7 real shutdown-save verification, with the required B1/B2/B3/B4/B10 setup/closeout. R3 B5 is not repeated.
+- Verified PR #61 is merged into `main`; it records the Batch A/R3 evidence reconciliation, not R4 execution.
+- Prepared five R4 current editor scripts: Config, Data, Main, Phase0BatchBProbe and DataTests. Main and Probe remain guarded for the exact isolated place/universe, namespace and identities, reject Studio, and require published PlaceVersion 56+. Current displayed published baseline is v55.
+- Exported the actual five current Rustudio script sources to [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Paused Candidate 2026-12-18/README|R4 paused current-source snapshot]]. The original R4 candidate baseline sources were also carried forward separately; neither archive overwrites the other.
+- Current edited-source compile sweep: **5/5 PASS**. Latest Data module output: **50 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**. The new deferred-release assertion was not located as an individual PASS line and remains UNVERIFIED.
+- Read the vendored ProfileStore lifecycle: active profiles stay in its internal AutoSaveList until ended; BindToClose snapshots that list and invokes the shutdown save path; OnLastSave("Shutdown") precedes the final write and OnAfterSave follows the save. This supports the intended design but is not live proof.
+- Review finding: the current Data module includes a B7-specific deferred PlayerRemoving release, gated by R4 Config and an owner-only Data._test seam. The written R4 plan states the shared release lifecycle will not be changed. Treat this as a plan deviation requiring review, not as an approved production change.
+- B6 remains intentionally read-only GetAsync observation. The plan explicitly prohibits a competing StartSessionAsync attempt because ProfileStore's force-load path may progress toward takeover. Do not claim B6 proves second-server acquisition denial.
+- Paused in Rustudio Edit mode with 1,334 instances and `unsaved_changes=true`; Output contains an earlier cloud-save event but the final saved version/source inclusion is unverified. No R4 live test, live R4 DataStore operation, verified final save, publication, production change or cleanup was performed.
+- Next: inspect the current editor and source, compare both source archives, resolve the Data release deviation, rerun MOCK with the individual assertion visible, update verification, and stop for owner review. Saving/publishing and live testing require a separate exact owner decision.
+- Full record: [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]. Current source archive: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Paused Candidate 2026-12-18/README|R4 paused current-source snapshot]].
+
