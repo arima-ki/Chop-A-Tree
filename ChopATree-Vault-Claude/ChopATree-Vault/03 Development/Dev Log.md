@@ -1,3 +1,18 @@
+# 2026-12-18 — Batch B R3 keepalive build prepared and saved as version 54 (ChatGPT / Rustudio)
+
+- Owner explicitly authorized isolated R3 preparation/publication and supplied keepalive UserId `1673651023`. Owner UserId remains `1692466097`; the keepalive is a no-profile account only.
+- Reconciled the version conflict before editing: cloud version 53 was newer than version 48. Preserved version 53 and version 48 separately; did not force the stale version-48 file over version 53.
+- Integrated the R3 test boot into version 53, preserving the current Phase 1 foundation configuration and `ProfileVersion = 2`. Config uses `P0_PlayerProfiles_BatchB_20261216_R3` / `P0B_R3_Player_`; exact owner key is `P0B_R3_Player_1692466097`; single-use marker is `P0B-20261216-R3`.
+- Added a keepalive identity gate in `Server.Data.loadProfile` before Trove creation and before `StartSessionAsync`. The designated keepalive returns without a profile, Trove, or ProfileStore call. Other non-owner accounts remain rejected. Replaced Main with a guarded boot that starts only Data and the server-only Batch B probe; added the R3 probe module.
+- Confirmed `Players.MaxPlayers = 6` and `Phase0Tests.Disabled = true`.
+- Verification: **20/20 targeted MOCK assertions PASS** (including no-profile keepalive, zero `StartSessionAsync` calls, unknown-account rejection and invalid owner/keepalive overlap). **11 relevant scripts/modules compiled PASS**: Config, Data, Main, Probe, Loader, Trove, ProfileStore, Net, Analytics, PlotService and Phase0Tests. The R3 Studio guard condition was checked and blocks live startup in Studio.
+- Saved the R3 candidate locally and to Roblox. Output confirmed save; reopened the latest cloud place and verified **version 54**, 1,334 instances, `unsaved_changes=false`, and the R3 source/config values persisted. Version 54 is **saved, not published**. The available Rustudio integration has no working Publish action; manual Studio publication and published-version verification remain outstanding.
+- No R3 live DataStore request, player profile load, marker write, PlayerRemoving test, B4/B5/B10 execution or publication occurred. The R3 marker remains unused. R2 key was not read, written or deleted.
+- Backups: `ChopATree_Phase1_FoundationAudit_v53_Pre_R3_Backup_20261218.rbxl`, `ChopATree_Phase0_Test_v48_R2_Restore_Pre_R3_Backup_20261218.rbxl`, and `ChopATree_Phase0_Test_v53_R3_KeepAlive_1673651023_PrePublish_20261218.rbxl`.
+- Next: manually publish version 54 to the isolated Phase 0 place; verify the published version before joins; then execute B1–B5 + B10 with the keepalive present in Server A for B5 and Server B for B10. R2 remains untouched.
+
+---
+
 # 2026-12-18 — Phase 1 foundation audit and focused corrections (ChatGPT / Rustudio)
 
 - Re-checked the isolated Android/Rustudio candidate and current repository authority. Used Nugget Concept Master Guide **v1.3**, not the older uploaded v1.1 guide. Inspected current Config, Analytics, ReceiptService, Data, ProfileStore, Loader, Net, PlotService, test modules and the current Phase 1 plan before editing.
