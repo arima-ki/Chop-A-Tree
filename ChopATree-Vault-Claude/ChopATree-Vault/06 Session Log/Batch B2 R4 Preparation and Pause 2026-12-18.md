@@ -18,7 +18,8 @@ The owner's instruction was to proceed with Batch B work using the ro-engineer w
 ### Repository and evidence review
 
 - Confirmed the repository is `arima-ki/Chop-A-Tree`, default branch `main`.
-- Re-checked PR **#61** and verified it is closed and merged into `main` at 2026-12-18 11:49:01 UTC. It reconciles Batch A and R3 evidence. It does not perform or prove any R4 live action.
+- Re-checked PR **#61** and verified it is closed and merged into `main` at 2026-12-18 11:49:01 UTC (merge commit `f1fb291d0f7bcc1856080552f02425d1dd7de2e7`). It reconciles Batch A and R3 evidence. It does not perform or prove any R4 live action.
+- Other 2026-12-18 work is already recorded in the existing same-day Dev Log and Phase Tracker entries: Phase 1 foundation audit/corrections, six-plot world foundation, Phase 0 candidate integration and Studio mock isolation, and Batch A/R3 evidence reconciliation. This R4 note adds the later preparation/pause checkpoint rather than duplicating those earlier records.
 - Read the R4 preparation authorization, B6/B7 candidate plan, candidate verification report, and live evidence template from the R4 preparation branch.
 - Confirmed that the R4 baseline branch is a candidate/source branch, not the place's published build. It is 15 commits ahead of `main`, 0 behind at the time of inspection.
 - Loaded and applied the ro-engineer implementation/review guidance. Inspected the current Data, Config, Main, Probe, DataTests and vendored ProfileStore source in Rustudio.
@@ -91,6 +92,7 @@ This is restricted by the R4 Config flag and the private `Data._test` seam, and 
 - Do not publish or run a live test without renewed, exact owner approval covering the published build, test accounts, sequence, namespace, cleanup, rollback and stop conditions. This preparation permission is not a blanket release approval.
 - No purchases, receipt tests, Robux, analytics delivery, economy changes, production DataStores, or production profiles are part of this R4 work.
 - If the armed owner leaves but the server is not shut down, the ProfileStore session may remain active until the server closes. Follow the plan's server-management shutdown sequence; do not treat an ordinary player departure as B7 evidence.
+- Investigate the separate client Output error `DataStore can't be accessed from client` by tracing why the client startup path attempts `Data.init`. Do not call DataStore APIs from a LocalScript/client context.
 - Do not assume R3 B5 or Tier B synthetic handoff proves R4 B6/B7.
 
 ## Pause / resume checkpoint
