@@ -23,8 +23,8 @@ The Ro-Engineer workflow was followed: inspect current code and its callers/conf
 ## 2. Candidate and recovery
 
 - Working Rustudio source: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_SixPlots_Phase0Integrated_Candidate_20261218.rbxl`
-- Final saved copy: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_FoundationAudit_AnalyticsReceiptFixes_Candidate_20261218.rbxl`
-- Save confirmation: **236,877 bytes; 1,333 instances**.
+- Final saved copy: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl`
+- Save confirmation: **236,950 bytes; 1,333 instances**.
 - Pre-correction backup: `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_FoundationAudit_PreAnalyticsCorrection_20261218.rbxl` (235,516 bytes; 1,333 instances).
 - Rustudio final state: Edit mode; `roblox_place=null`; `team_create=null`; no cloud place attached.
 - `ServerScriptService.Server.Phase0Tests.Disabled=true` was read back after the final test run.
@@ -34,7 +34,7 @@ The save was a local file copy. It was not saved to a Roblox cloud place, publis
 
 ## 3. Corrective changes
 
-Six local-candidate script/config files changed:
+Seven local-candidate script/config/test files changed; the candidate Players service property was also updated:
 
 | Path | Change |
 |---|---|
@@ -44,6 +44,7 @@ Six local-candidate script/config files changed:
 | `ServerScriptService.Server.Tests.AnalyticsTests` | Uses an approved event for budget tests; verifies old names are refused, default value is 1, and non-finite values are rejected without sending. |
 | `ServerScriptService.Server.ReceiptService` | Validates receipt table shape, positive finite integer PlayerId, valid ProductId, non-empty string PurchaseId, and profile purchase-history table before processing. Invalid input fails closed with `NotProcessedYet`. |
 | `ServerScriptService.Server.Tests.ReceiptTests` | Adds four malformed-input regressions: non-table receipt, string PlayerId, missing PurchaseId, and zero placeholder ProductId. |
+| `ServerScriptService.Server.Tests.PlotServiceTests` | Checks that the actual `Players.MaxPlayers` property equals the configured six-player target. |
 
 The Analytics default follows the Roblox `AnalyticsService:LogCustomEvent` API reference. The receipt boundary checks are local candidate hardening, not proof of live MarketplaceService behavior.
 
@@ -78,7 +79,7 @@ The eleven skips are LIVE-ONLY checks, not passes. They include real cross-serve
 
 ### Six-plot allocator
 
-A separate MOCK run of `PlotServiceTests` returned **7 PASS / 0 FAIL / 0 SKIP**. It checked six unique plot assignments, the six-player target/config IDs, exact biome names, duplicate assignment, refusal of a seventh player, plot release/reuse, and ownership checks. It was run separately and is not included in the 198-test Phase 0 total.
+A separate Studio run of `PlotServiceTests` returned **8 PASS / 0 FAIL / 0 SKIP**, including a check of the actual `Players.MaxPlayers` property. It checked six unique plot assignments, the six-player target/config IDs, exact biome names, duplicate assignment, refusal of a seventh player, plot release/reuse, and ownership checks. It was run separately and is not included in the 198-test Phase 0 total.
 
 ### Output review
 
@@ -89,7 +90,7 @@ The latest suite completed with `198 passed, 0 failed, 11 skipped`. The error fi
 | Finding | Status | Evidence / next requirement |
 |---|---|---|
 | v2 profile schema omits `luckBoost` | **OPEN / PARTIAL** | Master Guide v1.3 §7.2 lists `speedBoost, luckBoost` as saved fields, while the candidate template only defines `speedBoost`. The guide says “active tier or luck and remaining time” but does not fully define the exact `luckBoost` data shape. Do not invent it; settle the contract before Luck product implementation or live adoption. |
-| Actual server maximum | **OPEN / UNVERIFIED** | Candidate `Players.MaxPlayers` read as **60**. Config has `TargetMaxPlayersPerServer=6`, but that target does not change the actual place setting. A six-player real-server cap has not been configured or verified. |
+| Actual candidate server maximum | **PASS — local candidate only** | Set `Players.MaxPlayers=6` in the isolated local candidate and read it back from the Players service. Added a Studio test that checks it equals `Config.World.TargetMaxPlayersPerServer`; the separate PlotService suite now passes 8/8. The published main place remains unchanged, and no cloud/published place setting was altered. |
 | Map and physical plot integration | **BLOCKED / UNVERIFIED** | Candidate Workspace still has no lobby, biome groups or physical plot models. PlotService's model binding and owner attributes cannot be verified until modelers deliver and place the approved models. The parked 1,119-component asset collection remains untouched. |
 | Gameplay / Phase 1 vertical slice | **NOT STARTED** | No chopping, stump lifecycle, planting, growth, economy loop, HUD or mobile gameplay implementation is claimed by this audit. These remain later Phase 1 work after the approved visual handoff and technical anchors. |
 | Live acceptance | **UNVERIFIED** | Eleven LIVE-ONLY checks remain skipped. The candidate was not published or attached to a cloud place. |
@@ -106,4 +107,4 @@ Roblox's MarketplaceService documentation states that the same receipt can be pr
 - This audit does **not** complete Phase 0's remaining LIVE-ONLY criteria and does **not** complete Phase 1.
 - No autonomous agent/subagent execution facility was available in this session. Inspections and compiler checks were run concurrently where supported; no agents are claimed to be running.
 
-**Next engineering gate:** resolve the `luckBoost` profile contract and six-player server-setting ownership, then wait for the owner/modeler visual handoff before physical plot binding. Continue foundation work only where it does not guess at those contracts. Keep Phase 1 acceptance open until the playable extraction-to-plant loop, multiplayer checks, mobile checks and acceptance evidence are complete.
+**Next engineering gate:** resolve the `luckBoost` profile contract, then wait for the owner/modeler visual handoff before physical plot binding. The candidate's six-player property is now set and verified locally; a published place setting is a separate deployment action and remains untouched. Continue foundation work only where it does not guess at those contracts. Keep Phase 1 acceptance open until the playable extraction-to-plant loop, multiplayer checks, mobile checks and acceptance evidence are complete.
