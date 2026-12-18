@@ -174,3 +174,42 @@ R2's exact key remains untouched and its active-session/cleanup state is UNKNOWN
 The proposed R3 store/key are not covered by the original R2 live approval. The branch-only source uses the R3 values in Config, Main, and the server-only probe. **No live request is authorized by this source change.** Before any R3 publication or DataStore operation, the owner must explicitly approve the new exact namespace/key, the no-profile keepalive account admission (once its UserId is verified), the B1–B5 + B10 sequence, and its cleanup/retention plan. The original R2 approval remains a historical record and is not silently expanded.
 
 This separation avoids interpreting R2 data as R3 evidence and ensures the R3 probe can preserve its fail-closed conflicting-marker rule.
+
+
+## 2026-12-18 — R3 live authorization and version-54 preparation
+
+The owner explicitly authorized isolated R3 preparation and publication in ChatGPT on 2026-12-18. This is a new authorization; it does not retroactively expand or reuse the historical R2 approval.
+
+### Authorized identities and isolated data scope
+
+- Test experience: `ChopATree_Phase0_Test`
+- PlaceId: `122381743902063`
+- UniverseId: `10787052135`
+- Owner profile account: UserId `1692466097`
+- Owner-designated no-profile keepalive account: UserId `1673651023`
+- R3 DataStore: `P0_PlayerProfiles_BatchB_20261216_R3`
+- R3 key prefix: `P0B_R3_Player_`
+- Exact owner key: `P0B_R3_Player_1692466097`
+- Single-use run marker: `P0B-20261216-R3`
+- Approved live checks: B1–B5 and B10 only. B6/B7, production, other player profiles, purchases, receipts, analytics delivery and Robux remain excluded.
+
+The keepalive account is admitted only to keep the isolated server alive. It receives no profile, no Trove, and no ProfileStore call. All other non-owner accounts remain rejected. B6 observer configuration remains nil.
+
+### Saved build state at authorization checkpoint
+
+- The cloud place was at saved version 53. Version 48 was stale; it was not forced over version 53.
+- Version 53 was preserved before R3 edits. The R3 boot was integrated into version 53 while retaining profile schema version 2 and the six-player setting.
+- Rustudio saved the prepared R3 build as version 54. Reopening the latest cloud version confirmed version 54, 1,334 instances, and `unsaved_changes=false`.
+- Local backups: `ChopATree_Phase1_FoundationAudit_v53_Pre_R3_Backup_20261218.rbxl`, `ChopATree_Phase0_Test_v48_R2_Restore_Pre_R3_Backup_20261218.rbxl`, and `ChopATree_Phase0_Test_v53_R3_KeepAlive_1673651023_PrePublish_20261218.rbxl`.
+- **Version 54 is saved, not published.** A Save event is not publication. The available Rustudio integration exposes Save but no working Publish action; publication must be completed manually in Studio and then verified against the isolated place's published version.
+
+### Live execution sequence
+
+1. Publish the reviewed version-54 build to the isolated Phase 0 test place. Verify the published version before any test join.
+2. Owner and keepalive join the same Server A. Wait for B1 and B2/B3 PASS evidence. Do not let the owner leave before B3 is confirmed.
+3. Owner leaves Server A; keepalive remains connected. Wait for and capture B5 PASS before the owner rejoins.
+4. After B5 PASS, the keepalive may leave Server A. Owner rejoins into a different JobId (Server B) and waits for B4 PASS.
+5. Keepalive joins Server B. Owner leaves Server B; keepalive remains until B10 PASS and evidence is captured.
+6. B10 may remove only the exact R3 owner key after inactive-session verification and uncached absence readback. If any stage is FAIL or UNVERIFIED, stop and retain the key; do not retry the marker or manually delete data.
+
+R2 remains consumed and untouched. Its retained key and unknown cleanup state are not part of R3. At this checkpoint, no R3 live DataStore request, owner profile load, marker write, B4/B5/B10 execution, or publication has occurred.
