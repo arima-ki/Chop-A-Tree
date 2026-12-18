@@ -7,12 +7,15 @@ updated: 2026-12-18
 
 # AI Start Here — Chop A Tree
 
+> [!warning] Resume checkpoint — 2026-12-18 Batch B R4
+> Before any Phase 0 action, read [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]], [[03 Development/Phase Tracker|Phase Tracker]], and the R4 authorization/plan/verification/live-template records. Inspect the current Rustudio session first: the last verified state was isolated PlaceVersion 55, Edit mode, 1,334 instances, `unsaved_changes=true`; R4 requires v56+. Five current R4 scripts were exported and compile-checked, but the new deferred-release assertion remains individually UNVERIFIED. Review the Data release lifecycle deviation. Do not save, publish, or run live tests until the owner review/approval gate.
+
 Mandatory entry point for every AI account. This is navigation, not a replacement for source documents.
 
 ## Authority and roles
 
 - Owner is project director and final authority.
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1 is the current design authority; the v0.3 PDF and older v0.3 tabs are historical references where they conflict.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] v1.3 is the current design authority; the v0.3 PDF and superseded guide versions are historical references where they conflict.
 - ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub, testing and project records.
 - Claude accounts provide separate documentation, architecture and independent QA/code-review work. Do not edit the same files or Studio place concurrently.
 - One active writer per task. Only one AI edits the live Rustudio place at a time.
