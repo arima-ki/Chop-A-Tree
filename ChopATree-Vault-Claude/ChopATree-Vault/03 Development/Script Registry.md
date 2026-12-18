@@ -65,7 +65,7 @@ The latest Rustudio Explorer inspection of ChopATree_Phase0_Test found:
 - ServerScriptService.Server.Tests.ReceiptLedgerTests: Studio-only MOCK regression suite; 15/15 PASS.
 - ServerScriptService.Server.Tests.AnalyticsMockTests: Studio-only MOCK suite; 13/13 PASS.
 
-Current source snapshots are preserved in [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch C-D Mock Implementation 2026-12-17/README]]. The Edit DataModel was saved and subsequently published to the isolated test place as PlaceVersion 50 (observed by reopening the Roblox place on 2026-12-17). Config, Data, ReceiptService and both mock suites match the merged GitHub snapshots. Fake-only suites do not establish live DataStore, Roblox receipt-delivery or Creator Hub delivery behavior. These tests do not establish live DataStore, Roblox receipt-delivery, or Creator Hub delivery behavior.
+Current source snapshots are preserved in [[README (P0 Batch C&D Mock Implementation)]]. The Edit DataModel was saved and subsequently published to the isolated test place as PlaceVersion 50 (observed by reopening the Roblox place on 2026-12-17). Config, Data, ReceiptService and both mock suites match the merged GitHub snapshots. Fake-only suites do not establish live DataStore, Roblox receipt-delivery or Creator Hub delivery behavior. These tests do not establish live DataStore, Roblox receipt-delivery, or Creator Hub delivery behavior.
 
 
 ## 2026-12-17 — Main experience PlaceVersion 44 inventory (Rustudio read-only audit)
@@ -93,7 +93,7 @@ Rustudio reopened the isolated `ChopATree_Phase0_Test` at published version 52, 
 | `ReplicatedStorage.Shared.Config` | ModuleScript; frozen configuration | Adds `Net.RateStrikeMultiplier = 3`; compile PASS; 3,786 bytes; Git blob `11cd7a57c4e9dbed8c344b2e9c6480a68f734614` |
 | `ServerScriptService.Server.Tests.NetRateStrikePolicyTests` | ModuleScript; Studio-only regression suite | 18/18 PASS; not loaded by Main; 5,867 bytes; Git blob `d6c8be566c3670b9160e6e7f26f52264130b05cd` |
 
-The exact source and test snapshots are stored in [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Review Candidates/2026-12-17 P1-A4 Net Rate Strike Policy Implementation/README]]. The candidate is a local file, not a Roblox-published version. Main experience PlaceVersion 44 and published isolated version 52 remain unchanged. The R3 keepalive gate was not entered. The pre-change local backup is preserved separately.
+The exact source and test snapshots are stored in [[README (P1-A4 Net Strike Policy)]]. The candidate is a local file, not a Roblox-published version. Main experience PlaceVersion 44 and published isolated version 52 remain unchanged. The R3 keepalive gate was not entered. The pre-change local backup is preserved separately.
 
 
 ## 2026-12-17 Phase 1 local development candidate — P1-A4 + P1-A5
@@ -116,7 +116,7 @@ All nine candidate source files were fetched from GitHub and compared byte-for-b
 
 The legacy `encyclopedia` field is retained unchanged when present, but its exact saved shape is not verified. No conversion to Tree Index is claimed. All persistence tests used ProfileStore's in-memory mock. No production DataStore, real player profile, cloud save or publish was used.
 
-Full source/evidence package: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-17 P1-A5 Profile Schema v2 Migration/README]].
+Full source/evidence package: [[README (P1 Local Dev Candidate)]].
 
 
 ## 2026-12-18 — Six-plot local candidate source snapshot
@@ -133,7 +133,7 @@ Pre-edit backup:
 
 `/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_PRE_SixPlot_20261218.rbxl`
 
-Exact current sources were archived in [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Six-Plot World Foundation/README]]. The six-plot allocator is in-memory per server session; it does not save plot ownership, implement planting, or set the actual Roblox server maximum. In the Studio session, `Players.MaxPlayers` remained 60.
+Exact current sources were archived in [[README (6 Plot Foundation)]]. The six-plot allocator is in-memory per server session; it does not save plot ownership, implement planting, or set the actual Roblox server maximum. In the Studio session, `Players.MaxPlayers` remained 60.
 
 **Current world status:** Workspace still has no imported lobby, plot models or biome geometry. The repaired GLB import is pending; the parked 1,119-child asset collection contains temporary references and remains untouched. Seed machines, hauling stations and shops are deferred from this batch. See [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Six Plot World Foundation Implementation 2026-12-18]].
 
@@ -152,7 +152,7 @@ Candidate-only changes:
 
 **Final evidence:** 190 PASS / 0 FAIL / 11 LIVE-ONLY SKIP for the one-player Studio regression runner; separate PlotService MOCK suite 7/7 PASS; all 24 ServerScriptService script containers compile. Final candidate reopened cleanly in Edit mode (1,333 instances; `unsaved_changes=false`), with Phase0Tests disabled.
 
-This is not adopted into the main experience. Main v44 remains untouched, `Players.MaxPlayers` remains 60, and map visuals are absent pending owner/modeler placement. No live profile/DataStore test or publication was performed. Source and patch fragment: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Phase0 Studio Mock Isolation/README]]. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
+This is not adopted into the main experience. Main v44 remains untouched, `Players.MaxPlayers` remains 60, and map visuals are absent pending owner/modeler placement. No live profile/DataStore test or publication was performed. Source and patch fragment: [[README (P0 Mock Isolation Candidate)]]. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
 
 
 ## 2026-12-18 — Phase 1 foundation audit corrections (local candidate only)

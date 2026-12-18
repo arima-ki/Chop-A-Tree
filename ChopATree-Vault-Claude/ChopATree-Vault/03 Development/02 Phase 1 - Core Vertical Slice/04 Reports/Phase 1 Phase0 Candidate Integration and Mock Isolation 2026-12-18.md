@@ -118,4 +118,4 @@ The candidate changes did not touch the published main place, production profile
 
 ## Reproducible source snapshot
 
-The focused source snapshot and patch fragment are archived at [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Phase0 Studio Mock Isolation/README]]. It contains the complete final `Phase0Tests.luau` source and the exact ProfileStore probe-guard replacement block plus required attribute.
+The focused source snapshot and patch fragment are archived at [[README (P0 Mock Isolation Candidate)]]. It contains the complete final `Phase0Tests.luau` source and the exact ProfileStore probe-guard replacement block plus required attribute.

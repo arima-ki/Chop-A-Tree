@@ -23,9 +23,9 @@ Rustudio Android local candidate, reopened in Edit mode with 1,333 instances and
 - `ProfileStore Studio Diagnostic Probe Guard.md`: exact replacement block and required ModuleScript attribute for the candidate-only ProfileStore patch.
 
 The remaining candidate systems (Config, Data v2 migration, Net P1-A4, PlotService and their regression tests) are preserved in their earlier reviewed source packages:
-- [[2026-12-17 P1-A5 Profile Schema v2 Migration/README]]
-- [[2026-12-18 Six-Plot World Foundation/README]]
-- [[2026-12-17 P1-A4 Net Rate Strike Policy Implementation/README]]
+- [[README (P1 Local Dev Candidate)]]
+- [[README (6 Plot Foundation)]]
+- [[README (P1-A4 Net Strike Policy)]]
 
 ## Verification
 

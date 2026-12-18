@@ -448,7 +448,7 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Actual client/server RemoteEvent test using the real `Config.RateLimits.SwingAxe`: 10 calls produced 2 accepted handler executions, 8 logged drops and 0 rate-limit strikes. A separate client/server malformed-then-valid payload test showed the invalid payload was rejected/struck and the next valid request reached its handler.
 - Studio Play reported no runtime errors. Expected warnings came from deliberately rate-limited requests and injected fake failures in existing MOCK suites.
 - Saved and reopened the local candidate at `ChopATree_Phase0_Test_v52_P1A4_Net_Strike_Policy_Candidate_FINAL3_20261217.rbxl`; final Edit session: 200 instances, `unsaved_changes=false`. The main published place and isolated published version 52 were not saved to or published. No live DataStore/profile/purchase/receipt/Robux operations occurred.
-- Source, test and verification package recorded under [[01 Phase 0 - Foundation/06 Source Snapshots/Review Candidates/2026-12-17 P1-A4 Net Rate Strike Policy Implementation/README]]. P1-A4 is implemented and verified in the local candidate; it must be adopted/reverified in the Phase 1 local development place before Phase 1 remotes are added.
+- Source, test and verification package recorded under [[README (P1-A4 Net Strike Policy)]]. P1-A4 is implemented and verified in the local candidate; it must be adopted/reverified in the Phase 1 local development place before Phase 1 remotes are added.
 
 
 ## 2026-12-17 — Phase 1 local candidate P1-A4 + P1-A5 profile schema v2
@@ -458,7 +458,7 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - New v2 profiles do not include `encyclopedia`; the new canonical field is `treeIndex`. Legacy conversion remains pending because the actual persisted shape is not verified; no real profile was inspected. `petIndex` is only an empty schema placeholder, not pet gameplay.
 - Verification on the saved/reopened FINAL2 candidate: Phase 0 suite **170 PASS / 0 FAIL / 11 SKIP**; P1-A4 Net suite **18/18 PASS**; 23/23 source compile checks; actual client/server transport accepted 2/10 valid burst calls, dropped 8 without strikes, and rejected/struck malformed payload while accepting the next valid call.
 - All profile tests used the in-memory mock. No live DataStore, production profile, cloud save, publish, purchase, receipt, Robux or Creator Hub operation occurred. Main published PlaceVersion 44 remains unchanged and profile version 1.
-- Candidate and evidence: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-17 P1-A5 Profile Schema v2 Migration/README]].
+- Candidate and evidence: [[README (P1 Local Dev Candidate)]].
 
 
 ## 2026-12-17 — Post-merge FINAL3 retest and source parity (ChatGPT / Rustudio + GitHub)
