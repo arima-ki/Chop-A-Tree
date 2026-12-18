@@ -153,3 +153,24 @@ Candidate-only changes:
 **Final evidence:** 190 PASS / 0 FAIL / 11 LIVE-ONLY SKIP for the one-player Studio regression runner; separate PlotService MOCK suite 7/7 PASS; all 24 ServerScriptService script containers compile. Final candidate reopened cleanly in Edit mode (1,333 instances; `unsaved_changes=false`), with Phase0Tests disabled.
 
 This is not adopted into the main experience. Main v44 remains untouched, `Players.MaxPlayers` remains 60, and map visuals are absent pending owner/modeler placement. No live profile/DataStore test or publication was performed. Source and patch fragment: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Phase0 Studio Mock Isolation/README]]. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
+
+
+## 2026-12-18 — Phase 1 foundation audit corrections (local candidate only)
+
+**Final saved local candidate:** `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes; 1,333 instances).
+
+| Studio path | Latest local-candidate change | Latest evidence |
+|---|---|---|
+| `ReplicatedStorage.Shared.Config` | Analytics custom-event allowlist aligned to Master Guide v1.3 §7.6 (19 exact production names). | Luau compile PASS; exact-list assertion PASS. |
+| `ServerScriptService.Server.Analytics` | Custom event default value 1 is explicit; non-finite values rejected. | Luau compile PASS; Analytics suite includes default/NaN/infinity tests. |
+| `ServerScriptService.Server.Tests.CoreTests` | Exact Analytics event-set assertion. | Luau compile PASS; Studio suite PASS. |
+| `ServerScriptService.Server.Tests.AnalyticsTests` | Replaced synthetic event name; refuses old names; validates default and non-finite values. | Luau compile PASS; Analytics module 32 PASS / 0 FAIL / 2 LIVE-ONLY SKIP. |
+| `ServerScriptService.Server.ReceiptService` | Validates receipt table and required fields plus profile purchase-history type before processing. | Luau compile PASS; Receipt module 22 PASS / 0 FAIL / 2 LIVE-ONLY SKIP. |
+| `ServerScriptService.Server.Tests.ReceiptTests` | Four malformed receipt-input cases. | Luau compile PASS; all four new tests PASS. |
+| `ServerScriptService.Server.Tests.PlotServiceTests` | Six-plot allocator regressions plus actual place player-cap assertion. | 8 PASS / 0 FAIL / 0 SKIP; includes Studio check `Players.MaxPlayers == Config.World.TargetMaxPlayersPerServer == 6`. |
+
+**Latest verification:** full Studio Phase 0/safety/P1-A4 runner **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**; PlotService suite **8 PASS / 0 FAIL / 0 SKIP**, including Studio `Players.MaxPlayers == 6`; 24/24 server scripts/test modules compile; Config separately compiles. Test runner restored disabled, ProfileStore Studio probe guard still enabled.
+
+**Open contract/readiness items:** Master Guide v1.3 includes `luckBoost` in the v2 profile field list, but the current template has no `luckBoost` and the guide does not fully define its exact saved shape. The candidate's actual `Players.MaxPlayers` has now been set to 6 and verified by a Studio test; no six-client test or published-place setting change was performed. Workspace has no map/plot models; gameplay and Phase 1 acceptance remain open. Real receipt cross-server idempotency and Creator Hub delivery remain unverified.
+
+**Candidate-only status:** the final `.rbxl` was reopened and saved in place; Rustudio confirms Edit mode, 1,333 instances and `unsaved_changes=false`. It remains a local Android/Rustudio file with `roblox_place=null`; no cloud save or publish. Main v44 and GitHub main code are unchanged. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]].

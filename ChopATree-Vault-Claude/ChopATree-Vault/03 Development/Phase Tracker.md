@@ -10,6 +10,13 @@ updated: 2026-12-18
 
 # Phase Tracker
 
+> [!important] 2026-12-18 — Foundation audit correction (ChatGPT / Rustudio)
+> **Latest isolated candidate:** `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes; 1,333 instances). This supersedes the earlier 190/0/11 test count in the preceding mock-isolation note: after analytics allowlist/default-value corrections and receipt boundary validation, the latest Studio run is **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**. The separate PlotService suite is now **8/8 PASS** (7 MOCK assertions plus an actual Studio `Players.MaxPlayers` property check). All 24 server scripts/test modules compile; shared Config also compiles.
+> **Local candidate corrections:** exact 19-event Master Guide v1.3 analytics allowlist; explicit custom-event default value 1 and rejection of NaN/infinite values; receipt table/field/profile-history validation; four receipt malformed-input tests. See [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]].
+> **Open findings:** v1.3 profile schema lists `luckBoost`, but its exact stored shape is not defined in the guide and candidate template currently omits it; candidate `Players.MaxPlayers` is set to 6 and verified locally (not published); physical map/plot models are absent; gameplay and all live-only checks remain incomplete. Do not guess at the Luck schema or treat target config as an applied server cap.
+> The saved candidate was reopened and then saved cleanly in place (`unsaved_changes=false`; 1,333 instances). `Players.MaxPlayers=6`; test runner `Disabled=true`; ProfileStore `SkipStudioDataStoreProbe=true`. It remains local with no attached Roblox place. Main v44 is untouched and no live DataStore, purchase or publish operation occurred.
+
+
 > [!important] 2026-12-18 — Owner-approved six-plot world foundation (ChatGPT / Rustudio)
 > **Current batch:** repaired-map lobby, all six biome groups, and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. Use only `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` for current map findings/integration; preserve the original GLB as an archive.
 > **Asset ownership (D38):** the owner and appointed modelers create, import, place and correct all visual assets, including map/building models, shops, hauling stations, seed machines, animations and VFX. ChatGPT does not create, import, move, position or modify visual assets. ChatGPT builds code, defines technical interfaces, performs read-only compatibility checks and tests the supplied models after they are placed. See [[Production Responsibilities and Asset Handoff Agreement]]. Align code work to the owner's asset delivery schedule.

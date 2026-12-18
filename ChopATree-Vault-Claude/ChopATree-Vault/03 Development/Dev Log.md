@@ -1,3 +1,19 @@
+# 2026-12-18 — Phase 1 foundation audit and focused corrections (ChatGPT / Rustudio)
+
+- Re-checked the isolated Android/Rustudio candidate and current repository authority. Used Nugget Concept Master Guide **v1.3**, not the older uploaded v1.1 guide. Inspected current Config, Analytics, ReceiptService, Data, ProfileStore, Loader, Net, PlotService, test modules and the current Phase 1 plan before editing.
+- Created a recoverable copy before the changes. Corrected the candidate's Analytics custom-event allowlist to the exact 19 production event names in Master Guide v1.3 §7.6; replaced the old synthetic test event with an approved event; strengthened CoreTests to compare the exact list.
+- Hardened Analytics.custom: omitted custom-event value is explicitly sent as 1; NaN and +/- infinity are rejected before service calls. Added mock assertions for the default and invalid values.
+- Hardened ReceiptService.process to reject non-table receipts, invalid PlayerId/ProductId/PurchaseId fields, and malformed profile purchase history before attempting grants or indexing; added four malformed-input MOCK regressions.
+- Latest Studio one-player test run after all edits: **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**. Safety: mock store selected and ProfileStore reports NoAccess in Studio. PlotService suite after setting verification: **8 PASS / 0 FAIL / 0 SKIP**, including a Studio assertion that `Players.MaxPlayers` equals 6 and matches Config. All **24/24** server scripts/test modules compiled; shared Config compiled.
+- Output review: the only filtered error was the deliberate FixtureFailRequire test fixture used to prove Loader fails closed. Other warnings came from intentional malformed payloads, rate-limit tests and mock fault injection. No failed assertions.
+- Restored `Phase0Tests.Disabled=true`, stopped Play, and confirmed ProfileStore `SkipStudioDataStoreProbe=true`. Reopened the final saved file, reran the 198/0/11 Phase 0 suite, then stopped Play and saved the restored disabled state in place; Rustudio confirmed Edit mode and `unsaved_changes=false`. Saved candidate: `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes, 1,333 instances). It is not attached to a Roblox place and was not published.
+- Remaining gaps: the v1.3 schema lists `luckBoost`, but the guide does not fully define its stored shape and the template omits it; the local candidate's actual `Players.MaxPlayers` is now 6 and is tested, but no six-client or published-server test was performed; the map/physical plots are not present; no gameplay, live DataStore test, Creator Hub delivery or real receipt test is claimed.
+- Receipt risk carried to Phase 3: same-process duplicate/simultaneous tests do not prove cross-server idempotency. Roblox documents possible concurrent ProcessReceipt delivery across servers; the current profile's recent purchase history is capped at 200. Confirm the durable ledger strategy before enabling products.
+- No main v44 changes, cloud saves, publish, production profile access, purchases, Robux spend, or visual asset operations occurred. No autonomous subagents were available; concurrent tool inspections were used instead.
+- Full report: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]].
+
+---
+
 ## 2026-12-17 — Post-merge publication verification and Phase 1 kickoff (ChatGPT / Rustudio + GitHub)
 
 - Verified PR #36 is merged to `main` at merge commit `f8b5a8ae02b7e8fb92fe00e9b6eb0dafc3b5f350`.

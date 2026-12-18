@@ -6,7 +6,7 @@ tags:
   - planning
 created: 2026-12-17
 updated: 2026-12-18
-status: PARTIAL — local six-plot allocator implemented; repaired GLB import and physical map are pending
+status: PARTIAL — local foundation audit/corrections verified; repaired GLB, physical map, gameplay and live acceptance remain open
 ---
 
 # Phase 1 — Core Vertical Slice Implementation Plan
@@ -220,3 +220,20 @@ Production place was opened only as a local copy for read-only inspection; it wa
 A separate local candidate derived from a local copy of main PlaceVersion 44 now includes the approved P1-A4 Net rate-strike policy and a ProfileStore v1→v2 migration. This does not alter the production-place inventory above: main v44 remains version 1 and unchanged.
 
 The candidate's migration creates missing `treeIndex` and `petIndex`, preserves legacy `encyclopedia` data unchanged, validates before mutation, and runs before `Reconcile()`. The exact legacy record shape is unknown, so semantic conversion is deferred. Full Phase 0 suite 170/0/11, P1-A4 suite 18/18, compile 23/23, and client/server transport checks passed. All persistence tests used the mock store; no production DataStore or real profile was accessed. Map/asset and gameplay gates remain open.
+
+
+### 2026-12-18 — Foundation audit and candidate corrections
+
+Master Guide **v1.3** is the current design authority. The older v1.1/v1.2 references in historical notes do not supersede it.
+
+A read-only/focused audit of the current local candidate was followed by small candidate-only fixes:
+- Analytics Config now matches the exact 19 custom event names in v1.3 §7.6; wrapper defaults omitted custom-event value to 1 and refuses non-finite values.
+- ReceiptService validates receipt shape and required fields before lookup/grant; four malformed-input MOCK regressions were added.
+- Latest one-player Studio regression: **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**; separate PlotService suite **8 PASS / 0 FAIL / 0 SKIP**, including actual `Players.MaxPlayers` check; all 24 server scripts/test modules compile, Config separately compiles.
+- Final local file copy: `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes; 1,333 instances), reopened and saved cleanly in Edit mode with test runner disabled. Not connected to a Roblox place, cloud-saved or published.
+
+**Foundation audit remains PARTIAL.** The v1.3 profile schema lists `luckBoost`, but its exact persisted shape is not fully defined in the guide and the current template omits it. The local candidate's actual `Players.MaxPlayers` property is now 6 and is verified against the Config target by a Studio test; no six-client or published-server test has been performed. Workspace does not contain the approved lobby/plot/biome visuals; physical binding, gameplay, six-player/multiplayer testing, mobile performance, Creator Hub analytics and real receipt/DataStore acceptance remain open. The 11 skipped tests remain LIVE-ONLY SKIP, not passes.
+
+Receipt durability is a Phase 3 gate: same-process mocks do not establish cross-server receipt idempotency, and the current purchase history is capped at 200 IDs. Verify the design against Roblox's documented receipt callback behavior before enabling paid products.
+
+Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]]. This does not complete Phase 0's remaining live criteria or Phase 1 acceptance.
