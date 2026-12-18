@@ -9,10 +9,10 @@ source: nugget_concept.pdf (Decisions & Risks tab)
 
 # Decisions
 
-## Approved (D1–D15)
+## Original approvals (D1–D15; superseded rows are marked)
 | # | Decision |
 |---|---|
-| D1 | Eight fixed plots, four left, four right |
+| D1 | HISTORICAL — eight fixed plots, four left and four right; superseded by D34 on 2026-12-18 |
 | D2 | Free-placement planting on the player's own plot |
 | D3 | The lobby is the finish line for stumps |
 | D4 | Seed machine in front of every base, 3 s per stump, in the background |
@@ -67,7 +67,7 @@ Owner responses recorded in the doc: not technically a clone of Grow a Garden (k
 
 ## Resolved by the Master Guide (2026-12-15)
 > [!success] v0.3 questions reconciled; later updates recorded separately
-> The owner granted full authority on 2026-12-15; the v0.3 questions were addressed in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] (sections 2 and 12). D32–D33 are separate owner-confirmed presentation updates dated 2026-12-17. Do not treat an OPEN/DEFERRED design item as approved for implementation.
+> The owner granted full authority on 2026-12-15; the v0.3 questions were addressed in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] (sections 2 and 12). D32–D33 are separate owner-confirmed presentation updates dated 2026-12-17. D34–D38 record the later world-foundation and production-responsibility overrides dated 2026-12-18. Do not treat an OPEN/DEFERRED design item as approved for implementation.
 
 | # | Decision (details in the Master Guide) |
 |---|---|
@@ -114,4 +114,15 @@ This is a narrow exception to D18's general pause/scheduling decision. It does n
 | D32 | Replace the user-facing Encyclopedia with the **Index**, containing a Tree Index and Pet Index. Tree entries show silhouettes while locked and reveal the proper tree image/model when unlocked. Selecting an unlocked tree shows name, description, first-unlocked date, rarity and general base passive income per second. The displayed rate excludes mutations, totems, player-specific bonuses and temporary multipliers. Tree discovery history persists independently of current inventory and planted specimens. |
 | D33 | Approve the Pet Index presentation and equipped-pet HUD design only. The Pet Index sits below the Tree Index in the overall Index interface, is navigated from the left side, groups pets by rarity, uses locked silhouettes, and reveals name, rarity, passive benefits and hatch unlock date when unlocked. The right-side HUD panel shows equipped pet icon, name, rarity and passive benefit. Pet acquisition, hatching, egg systems, species, abilities, benefit values, rarity weights, equip capacity and pet gameplay implementation remain DEFERRED/OPEN under D21. |
 
-D32–D33 supersede only the former Encyclopedia naming/presentation and the absence of a defined Index/HUD presentation. They do **not** change the launch deferral of pet/egg gameplay or authorize an egg shop, hatching economy, new passive-income formulas, or implementation. See [[Tree Index, Pet Index and HUD Specification]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]].
+D32–D33 supersede only the former Encyclopedia naming/presentation and the absence of a defined Index/HUD presentation. D34–D37 are the owner's 2026-12-18 overrides for plot count, server capacity target, current world-batch scope and repaired-map source. See [[Tree Index, Pet Index and HUD Specification]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.2]].
+
+
+## Owner-approved world foundation overrides — 2026-12-18
+
+| # | Decision |
+|---|---|
+| D34 | Exactly six fixed plots, named by the repaired map as `Plot_01` through `Plot_06`, with one player assigned to each. This supersedes D1's eight-plot layout. Do not invent a different plot arrangement or add seventh/eighth plots. |
+| D35 | Target a maximum of six concurrent players per server, one player per plot. This is a capacity target, not a measured performance improvement. Roblox's actual `Players.MaxPlayers` value must be set in the target place's settings; the local PlotService provides a six-slot fallback but cannot change that engine setting. |
+| D36 | Current world implementation batch is limited to the lobby, all six biome groups and the six plots. Seed machines, hauling stations and shops are deliberately deferred to a later batch; their future design is not cancelled. |
+| D37 | Use only `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` for the current map implementation and its findings. Preserve the original GLB unchanged as an archive; do not combine source geometry or coordinates from the original with the repaired candidate. |
+| D38 | The owner and appointed modelers own creation and in-Studio placement/implementation of all visual assets: 3D models, map/environment geometry, buildings, shops, hauling stations, seed machines, visual design, animations and VFX. ChatGPT must not create, redesign, animate, author VFX, import, move or position visual assets. ChatGPT owns programming, server/client systems, data/remotes, security, technical asset requirements, compatibility inspection and tests; it may connect scripts to the owner/modeler-supplied asset structure after those assets have been placed. Engineering work must align with the owner's asset schedule and designs. |

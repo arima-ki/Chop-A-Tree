@@ -5,17 +5,17 @@ tags:
   - phase1
   - planning
 created: 2026-12-17
-updated: 2026-12-17
-status: Read-only preflight complete — implementation not started
+updated: 2026-12-18
+status: PARTIAL — local foundation audit/corrections verified; repaired GLB, physical map, gameplay and live acceptance remain open
 ---
 
 # Phase 1 — Core Vertical Slice Implementation Plan
 
 ## 1. Authority and entry conditions
 
-**Phase 1 is authorized to be planned.** The owner explicitly directed continuation on 2026-12-17. Phase 0 is **Accepted for progression, not Fully accepted** under D31. Its remaining live-only checks stay open and must not be silently relabelled as passes.
+**Phase 1 is authorized.** The owner explicitly directed implementation on 2026-12-18. Phase 0 is **Accepted for progression, not Fully accepted** under D31. Its remaining live-only checks stay open and must not be silently relabelled as passes.
 
-This document is a task plan, not evidence that Phase 1 has started or that any gameplay exists.
+**Owner's current first work batch:** the owner/modelers handle the repaired map's lobby, all six biome groups and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. ChatGPT handles the six-plot/gameplay code and technical checks against the supplied assets; visual asset creation and placement are not its responsibility. This plan records real partial implementation; it does not claim the repaired map has already been placed.
 
 ### Place targeting
 
@@ -46,7 +46,7 @@ Phase 1 does not include the full six-biome rollout, paid products, receipt inte
 
 | Workstream | Required behavior | Authority |
 |---|---|---|
-| Plot/lobby slice | One deterministic test plot; spawn, seed machine, hauling station, gate and safe lobby boundary | Server owns plot assignment and gate checks |
+| World foundation | Repaired-map lobby, all six biome groups, exactly six plot groups; one player assigned to each plot | Server owns session plot assignment and ownership; physical boundaries must be verified from the imported map |
 | S2 TreeService | Mossroot ordinary tree pool, cap/timer, Common/Uncommon/Rare; no client-triggered spawn | Server |
 | S3 ChopService | Validate axe, cooldown, range, alive state; accumulate contribution and select stump owner | Server |
 | S4 StumpService | Explicit Standing/Dropped/Held/Stored lifecycle; one stump per player; pickup/drop/carry and valid-ground recovery | Server |
@@ -76,12 +76,13 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ### Gate 1 — Small playable geometry slice
 
-1. Integrate only the approved lobby entry, one plot, one seed machine, one hauling station, the bat-free entrance strip and the Mossroot Glade lane.
-2. Use a reversible sample; preserve source assets and parked collections.
-3. Verify Roblox-player scale, pivots, anchoring, collisions, streaming and mobile draw/physics cost.
-4. Verify the full walk route from spawn through the biome and back through the gate.
+1. The owner/modelers create and place the repaired-map lobby, exactly six plot groups and all six biome groups. Preserve the original GLB unchanged as an archive. ChatGPT does not import, move, position or edit visual map assets.
+2. Do not add seed machines, hauling stations or shops in this batch; those models are future owner/modeler work.
+3. Keep parked temporary assets parked; the owner/modelers handle visual asset imports and replacements.
+4. After the owner/modelers place the approved assets, ChatGPT performs a read-only technical inspection of the hierarchy, required names, scale, plot spacing, lobby spawn, track entrance, collision, safe-zone boundary, pivots and walk routes. Any visual/model corrections go back to the owner/modelers.
+5. ChatGPT then writes and tests gameplay code against the agreed asset names, attributes and interaction points. Measure phone performance in a comparable test; do not infer FPS from GLB triangle counts.
 
-**Exit:** geometry is navigable on touch and keyboard; collision and boundary behavior are correct; no mass asset movement/deletion.
+**Exit:** the owner/modelers have placed the lobby, exactly six plots and all six biome groups; technical compatibility and required model interfaces have been inspected; defects are documented for the owner/modelers; server/client code is bound and tested against the supplied structure; phone performance is measured. ChatGPT does not perform visual asset corrections or placement.
 
 ### Gate 2 — Extraction loop, server first
 
@@ -125,11 +126,11 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 - Record exact place version, device, player count, test steps, output/log evidence and PASS/FAIL/PARTIAL/SKIP/UNVERIFIED.
 - No test against production player profiles or destructive production DataStore keys.
 
-**Phase 1 exit criteria:** one plot, one biome and the complete extraction loop with Greedmark work on PC and Infinix Smart 9; 8-tester playtest passes the kill criteria; baseline phone maintains 30 FPS; no duplicated stumps in tests. If kill criteria fail, revise the loop rather than expanding scope.
+**Phase 1 exit criteria:** the world foundation (lobby, six plots and six biome groups) is accepted first. Then the first playable extraction slice (one active plot and Mossroot Glade gameplay) must complete the chop-to-plant loop with Greedmark rules; playtest with up to six concurrent players; baseline phone maintains 30 FPS; no duplicated stumps in tests. If kill criteria fail, revise the loop rather than expanding scope.
 
 ## 5. Required design references
 
-- Master Guide v1.1 is the current game-design authority; the v0.3 PDF is historical where they differ.
+- Master Guide v1.2 is the current game-design authority; the v0.3 PDF is historical where they differ.
 - Systems S2–S8 and S10 define gameplay contracts.
 - Sections 3–5 define lobby, track, economy and tuning constraints.
 - Section 9 defines mobile/PC feel and first-session experience.
@@ -219,3 +220,20 @@ Production place was opened only as a local copy for read-only inspection; it wa
 A separate local candidate derived from a local copy of main PlaceVersion 44 now includes the approved P1-A4 Net rate-strike policy and a ProfileStore v1→v2 migration. This does not alter the production-place inventory above: main v44 remains version 1 and unchanged.
 
 The candidate's migration creates missing `treeIndex` and `petIndex`, preserves legacy `encyclopedia` data unchanged, validates before mutation, and runs before `Reconcile()`. The exact legacy record shape is unknown, so semantic conversion is deferred. Full Phase 0 suite 170/0/11, P1-A4 suite 18/18, compile 23/23, and client/server transport checks passed. All persistence tests used the mock store; no production DataStore or real profile was accessed. Map/asset and gameplay gates remain open.
+
+
+### 2026-12-18 — Foundation audit and candidate corrections
+
+Master Guide **v1.3** is the current design authority. The older v1.1/v1.2 references in historical notes do not supersede it.
+
+A read-only/focused audit of the current local candidate was followed by small candidate-only fixes:
+- Analytics Config now matches the exact 19 custom event names in v1.3 §7.6; wrapper defaults omitted custom-event value to 1 and refuses non-finite values.
+- ReceiptService validates receipt shape and required fields before lookup/grant; four malformed-input MOCK regressions were added.
+- Latest one-player Studio regression: **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**; separate PlotService suite **8 PASS / 0 FAIL / 0 SKIP**, including actual `Players.MaxPlayers` check; all 24 server scripts/test modules compile, Config separately compiles.
+- Final local file copy: `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes; 1,333 instances), reopened and saved cleanly in Edit mode with test runner disabled. Not connected to a Roblox place, cloud-saved or published.
+
+**Foundation audit remains PARTIAL.** The v1.3 profile schema lists `luckBoost`, but its exact persisted shape is not fully defined in the guide and the current template omits it. The local candidate's actual `Players.MaxPlayers` property is now 6 and is verified against the Config target by a Studio test; no six-client or published-server test has been performed. Workspace does not contain the approved lobby/plot/biome visuals; physical binding, gameplay, six-player/multiplayer testing, mobile performance, Creator Hub analytics and real receipt/DataStore acceptance remain open. The 11 skipped tests remain LIVE-ONLY SKIP, not passes.
+
+Receipt durability is a Phase 3 gate: same-process mocks do not establish cross-server receipt idempotency, and the current purchase history is capped at 200 IDs. Verify the design against Roblox's documented receipt callback behavior before enabling paid products.
+
+Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]]. This does not complete Phase 0's remaining live criteria or Phase 1 acceptance.

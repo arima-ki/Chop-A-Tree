@@ -2,7 +2,7 @@
 title: Script Registry
 tags: [development, scripts, registry]
 created: 2026-12-13
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Script Registry
@@ -11,7 +11,7 @@ Inventory transcribed from the Phase 0 closeout report. Refresh from live Explor
 
 | Studio path | Type / role | Evidence reported |
 |---|---|---|
-| `ServerScriptService.Server.Main` | Script; entry point calling Loader | Present; startup observed |
+| `ServerScriptService.Server.Main` | Script; entry point calling Loader | Current Phase 1 local candidate starts Net, PlotService, Data, Analytics and ReceiptService in that order; Studio startup observed 2026-12-18 |
 | `ServerScriptService.Server.Loader` | ModuleScript; initialization/startup | Present; read during closeout |
 | `ServerScriptService.Server.Net` | ModuleScript; remote validation/rate limits | Historical repaired source archive retained; new P1-A4 local candidate implemented and Studio-verified 2026-12-17 (see candidate source package below) |
 | `ServerScriptService.Server.Data` | ModuleScript; ProfileStore lifecycle/save | Present; current source verified (6,117 bytes; hash `725688264`; includes N1 exception cleanup) |
@@ -26,12 +26,18 @@ Inventory transcribed from the Phase 0 closeout report. Refresh from live Explor
 | `ServerScriptService.Server.Tests.ReceiptTests` | ModuleScript; receipt tests | Included in 159/0/11 run |
 | `ServerScriptService.Server.Tests.TestKit` | ModuleScript; test utilities | Read during closeout |
 | `ServerScriptService.Server.Tests.Fakes` | ModuleScript; fake services/fixtures | Read during closeout |
-| `ReplicatedStorage.Shared.Config` | ModuleScript; frozen configuration | Present; `UseLiveStoreInStudio = false` |
+| `ReplicatedStorage.Shared.Config` | ModuleScript; frozen configuration | Local Phase 1 candidate includes six plot IDs, six biome names and six-player target; `UseLiveStoreInStudio = false` |
 | `ServerScriptService.Server.Packages.ProfileStore` | Package; persistence dependency | Present; size/hash noted, not fully reviewed |
+| `ServerScriptService.Server.PlotService` | ModuleScript; server-owned session plot allocation | Added in the local Phase 1 candidate 2026-12-18; 7/7 MOCK PASS; one-player Studio assignment observed | 
+| `ServerScriptService.Server.Tests.PlotServiceTests` | ModuleScript; isolated plot allocator tests | Added 2026-12-18; 7/7 MOCK PASS; no DataStore/player-profile use |
 
 ## Runtime-created structures
 - `ReplicatedStorage.Remotes` is created at runtime by Net. Zero children during a server-only Run was reported as expected because no remote is registered yet.
 - No gameplay remotes were registered in the Phase 0 state described by the closeout report.
+
+## Production responsibility boundary — D38
+
+The owner and appointed modelers own all visual asset creation and in-Studio placement: models, map/environment geometry, visual designs, animations and VFX. ChatGPT owns code, technical interfaces, read-only compatibility inspection and gameplay tests against supplied assets. ChatGPT must not create, import, move, position or modify visual assets. See [[Production Responsibilities and Asset Handoff Agreement]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]].
 
 ## Change protocol
 Before editing, record exact Studio path, class, source fingerprint, owner/agent, status, dependencies and tests. After editing, record the new fingerprint and evidence. Re-read current Studio source; this registry is not a substitute.
@@ -111,3 +117,60 @@ All nine candidate source files were fetched from GitHub and compared byte-for-b
 The legacy `encyclopedia` field is retained unchanged when present, but its exact saved shape is not verified. No conversion to Tree Index is claimed. All persistence tests used ProfileStore's in-memory mock. No production DataStore, real player profile, cloud save or publish was used.
 
 Full source/evidence package: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-17 P1-A5 Profile Schema v2 Migration/README]].
+
+
+## 2026-12-18 — Six-plot local candidate source snapshot
+
+The current local Phase 1 candidate is saved at:
+
+`/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl`
+
+A separate clean candidate copy is also saved as:
+
+`/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_SixPlots_LobbySixBiomes_Candidate_20261218.rbxl`
+
+Pre-edit backup:
+
+`/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_PRE_SixPlot_20261218.rbxl`
+
+Exact current sources were archived in [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Six-Plot World Foundation/README]]. The six-plot allocator is in-memory per server session; it does not save plot ownership, implement planting, or set the actual Roblox server maximum. In the Studio session, `Players.MaxPlayers` remained 60.
+
+**Current world status:** Workspace still has no imported lobby, plot models or biome geometry. The repaired GLB import is pending; the parked 1,119-child asset collection contains temporary references and remains untouched. Seed machines, hauling stations and shops are deferred from this batch. See [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Six Plot World Foundation Implementation 2026-12-18]].
+
+## 2026-12-18 — Phase 1 candidate: Phase 0 mock isolation and integration
+
+**Final saved local candidate:**
+`/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_SixPlots_Phase0Integrated_Candidate_20261218.rbxl`
+
+**Pre-patch backup:**
+`/data/user/0/io.github.rippelz.rustudio/files/imports/ChopATree_Phase1_SixPlot_PreMockIsolationPatch_20261218.rbxl`
+
+Candidate-only changes:
+- `ServerScriptService.Server.Packages.ProfileStore`: Studio-only `SkipStudioDataStoreProbe` attribute guard; in guarded Studio mode the library state is `NoAccess`, so a live DataStore handle is not created. Final ModuleScript attribute: `SkipStudioDataStoreProbe=true`.
+- `ServerScriptService.Server.Phase0Tests`: fail-closed assertions require the initialized `Data` module to have selected ProfileStore.Mock and the library to be `NoAccess`; adds safety checks and the dedicated P1-A4 regression suite.
+- Existing candidate Config, P1-A4 Net policy, P1-A5 Data v2 migration, PlotService and tests retained.
+
+**Final evidence:** 190 PASS / 0 FAIL / 11 LIVE-ONLY SKIP for the one-player Studio regression runner; separate PlotService MOCK suite 7/7 PASS; all 24 ServerScriptService script containers compile. Final candidate reopened cleanly in Edit mode (1,333 instances; `unsaved_changes=false`), with Phase0Tests disabled.
+
+This is not adopted into the main experience. Main v44 remains untouched, `Players.MaxPlayers` remains 60, and map visuals are absent pending owner/modeler placement. No live profile/DataStore test or publication was performed. Source and patch fragment: [[02 Phase 1 - Core Vertical Slice/06 Source Snapshots/Review Candidates/2026-12-18 Phase0 Studio Mock Isolation/README]]. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
+
+
+## 2026-12-18 — Phase 1 foundation audit corrections (local candidate only)
+
+**Final saved local candidate:** `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes; 1,333 instances).
+
+| Studio path | Latest local-candidate change | Latest evidence |
+|---|---|---|
+| `ReplicatedStorage.Shared.Config` | Analytics custom-event allowlist aligned to Master Guide v1.3 §7.6 (19 exact production names). | Luau compile PASS; exact-list assertion PASS. |
+| `ServerScriptService.Server.Analytics` | Custom event default value 1 is explicit; non-finite values rejected. | Luau compile PASS; Analytics suite includes default/NaN/infinity tests. |
+| `ServerScriptService.Server.Tests.CoreTests` | Exact Analytics event-set assertion. | Luau compile PASS; Studio suite PASS. |
+| `ServerScriptService.Server.Tests.AnalyticsTests` | Replaced synthetic event name; refuses old names; validates default and non-finite values. | Luau compile PASS; Analytics module 32 PASS / 0 FAIL / 2 LIVE-ONLY SKIP. |
+| `ServerScriptService.Server.ReceiptService` | Validates receipt table and required fields plus profile purchase-history type before processing. | Luau compile PASS; Receipt module 22 PASS / 0 FAIL / 2 LIVE-ONLY SKIP. |
+| `ServerScriptService.Server.Tests.ReceiptTests` | Four malformed receipt-input cases. | Luau compile PASS; all four new tests PASS. |
+| `ServerScriptService.Server.Tests.PlotServiceTests` | Six-plot allocator regressions plus actual place player-cap assertion. | 8 PASS / 0 FAIL / 0 SKIP; includes Studio check `Players.MaxPlayers == Config.World.TargetMaxPlayersPerServer == 6`. |
+
+**Latest verification:** full Studio Phase 0/safety/P1-A4 runner **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**; PlotService suite **8 PASS / 0 FAIL / 0 SKIP**, including Studio `Players.MaxPlayers == 6`; 24/24 server scripts/test modules compile; Config separately compiles. Test runner restored disabled, ProfileStore Studio probe guard still enabled.
+
+**Open contract/readiness items:** Master Guide v1.3 includes `luckBoost` in the v2 profile field list, but the current template has no `luckBoost` and the guide does not fully define its exact saved shape. The candidate's actual `Players.MaxPlayers` has now been set to 6 and verified by a Studio test; no six-client test or published-place setting change was performed. Workspace has no map/plot models; gameplay and Phase 1 acceptance remain open. Real receipt cross-server idempotency and Creator Hub delivery remain unverified.
+
+**Candidate-only status:** the final `.rbxl` was reopened and saved in place; Rustudio confirms Edit mode, 1,333 instances and `unsaved_changes=false`. It remains a local Android/Rustudio file with `roblox_place=null`; no cloud save or publish. Main v44 and GitHub main code are unchanged. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]].

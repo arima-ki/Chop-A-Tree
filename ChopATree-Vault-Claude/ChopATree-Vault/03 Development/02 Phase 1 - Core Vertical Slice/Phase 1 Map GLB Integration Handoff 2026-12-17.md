@@ -15,9 +15,37 @@ status: PARTIAL — package reported by Claude #3; source files not independentl
 
 ## Purpose
 
-Record the corrected Phase 1 map integration direction and the first package report from Claude #3. This note preserves the distinction between the owner's existing 3D source map, a repaired GLB, and a native placeholder layout. It is a handoff/evidence record, not approval to import, save, publish, or modify a Roblox place.
+## Owner-approved implementation override — 2026-12-18
 
-## Source-of-truth correction
+This 2026-12-17 handoff has been superseded where it conflicts with the owner's later explicit direction:
+
+- **Only current map source:** `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb`. Do not base current findings or placement on the original GLB. Keep the original unchanged as an archive.
+- **Current implementation scope:** the repaired map's lobby, exactly six plots (`Plot_01`–`Plot_06`) and all six launch biome groups.
+- **Deferred:** seed machines, hauling stations and all shops. These are future work, not missing requirements for this batch.
+- **Six-player target:** one player per plot. The local allocator is implemented, but `Players.MaxPlayers` is controlled by the target place's settings and still reads 60 in the current unlinked Studio candidate.
+- **Import authority:** the owner has approved local implementation of this batch. This does not authorize production publishing or live player-data changes.
+
+### Current Rustudio evidence — 2026-12-18
+
+The open candidate is `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl`, not a published place and not linked to a Roblox PlaceId. Its Workspace contains the default base Part and SpawnLocation, not the lobby, plot models or biome geometry. The 1,119-child `ServerStorage.OriginStack_Parked` collection remains parked; its mesh parts include temporary `rbxtemp://` references and are not safe to move into the playable world.
+
+A server-side session allocator now exists at `ServerScriptService.Server.PlotService`, with six IDs in `ReplicatedStorage.Shared.Config.World`. It is started by `Server.Main`. Focused MOCK tests passed 7/7. In one-player Studio Play, the test player received the `PlotId = Plot_01` attribute and PlotService initialization completed. This does not prove six-client assignment or physical plot integration.
+
+The repaired GLB exists in the repository, but its 13,973,464-byte binary was not available at a local filesystem path accessible to Rustudio during this session. Therefore no GLB import, asset upload, plot placement, collision/scale check, mobile performance test or visual acceptance is claimed. Do not fabricate geometry from GLB-unit coordinates or move the temporary parked meshes to work around the missing import.
+
+### Next asset and engineering handoff
+
+1. The owner/modelers obtain and place the repaired map's visual assets in the Roblox project: lobby, exactly six plot groups and all six biome groups. The original GLB remains an archive.
+2. The owner/modelers own all visual asset creation and placement, including import, arrangement, model correction, materials, animation and VFX. ChatGPT does not create, import, move, position or modify visual assets.
+3. Once placed, ChatGPT performs a read-only technical inspection and reports whether the supplied hierarchy has the expected names, plot groups, interaction points, scale, pivots, collision setup and temporary-reference status. Any model corrections are returned to the owner/modelers.
+4. The owner/modelers provide or confirm stable model names, attributes, interaction points and any required tags. ChatGPT writes gameplay code against that agreed interface.
+5. Test server ownership and gameplay behavior against the supplied physical models, then measure phone performance in a comparable test.
+6. Seed machines, hauling stations and shops stay deferred until the owner/modelers deliver those assets and the owner approves that later batch.
+
+
+Record the original 2026-12-17 Phase 1 map integration review and later implementation evidence. On 2026-12-18, the owner explicitly approved local isolated implementation of the repaired map's lobby, six plots and six biome groups. This does not authorize publishing or production-place/player-data changes.
+
+## Historical source-of-truth note — superseded for the current batch by D37
 
 The owner confirms that the existing map model is already available:
 
@@ -118,9 +146,9 @@ Continue the corrected GLB-first package work. Keep the original model intact, c
 
 ## Current decision and gate
 
-**Decision:** GLB-first integration. The original map model, not the native placeholder builder, is the visual source of truth.
+**Decision:** the repaired six-biome GLB is the sole visual source for the current implementation batch. The original GLB stays unchanged as an archive; a native placeholder builder is not a substitute. Current owner-approved scope is lobby + six plots + six biome groups; machines, hauling stations and shops are deferred.
 
-**Not approved by this note:** changing the original GLB, uploading assets, importing into either Roblox place, editing/publishing the main experience, or treating proposed anchor coordinates as approved.
+**Still not authorized by this implementation record:** publishing, production place changes, or production player-data operations. Local isolated import and verification are authorized, but remain pending until the repaired binary is available in Rustudio.
 
 **Current status:** PARTIAL. Claude #3 reports a package and an in-memory builder test, but the package files and GLB binaries have not been independently inspected in this session. The main-place temporary-reference scan, actual GLB import, persistent asset upload, world-scale verification, and playtesting remain UNVERIFIED or UNKNOWN.
 

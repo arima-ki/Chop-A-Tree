@@ -2,7 +2,7 @@
 title: Technical Debt Register
 tags: [development, technical-debt]
 created: 2026-12-13
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # Technical Debt Register
@@ -35,3 +35,17 @@ Severity is not permission to edit. Assign owner and target phase when prioritiz
 | P1-A5 | Main v44 `Data.newTemplate` includes `encyclopedia`, omits `treeIndex`, and Config profile version is 1; §7.2 specifies Tree Index persistence. | High — persistence/schema | PARTIAL — v1→v2 migration implemented in Phase 1 local candidate; legacy conversion pending; main v44 unchanged | Migration creates `treeIndex`/`petIndex`, preserves any legacy `encyclopedia` value unchanged, validates before writing, and runs before Reconcile. Do not inspect production profiles. Verify exact legacy shape with a non-production fixture before writing a conversion adapter or adopting to live. |
 
 These are observed readiness issues, not permission to edit/publish production code.
+
+| P1-A6 | ProfileStore's bundled Studio API-access probe unconditionally writes `____PS` to the experience's DataStore namespace, even when the game Data module later selects ProfileStore.Mock. | Blocker for safe Studio testing of main-derived candidates | RESOLVED IN ISOLATED PHASE 1 CANDIDATE; MAIN PLACE NOT ADOPTED | Candidate-only `SkipStudioDataStoreProbe=true` guard suppresses the Studio probe and forces ProfileStore `NoAccess`; the hardened Phase0Tests runner refuses to run unless Data selected Mock and ProfileStore is NoAccess. The corrected candidate passed 190/0/11 with 24/24 compile. The earlier diagnostic key was not deleted; do not attempt cleanup without an exact scoped plan. |
+
+  
+## 2026-12-18 — Foundation audit findings (local candidate)
+
+| ID | Finding | Severity | Status | Next step |
+|---|---|---|---|---|
+| P1-A7 | Candidate Analytics custom-event allowlist contained superseded names and a test-only event instead of the exact Master Guide v1.3 §7.6 list; wrapper did not explicitly pass the documented default custom-event value. | Medium | RESOLVED IN ISOLATED LOCAL CANDIDATE; MAIN NOT ADOPTED | Config now contains the exact 19 production names; Analytics.custom explicitly defaults to 1 and rejects non-finite values. Core/Analytics tests verify exact names, old-name refusal, default and invalid values. Latest Studio suite 198/0/11. |
+| P1-A8 | v2 profile template omits `luckBoost`, which is listed in Master Guide v1.3 §7.2. | High — schema completeness / future paid Luck feature | OPEN — exact field shape not fully specified by the guide | Confirm the authoritative saved shape and migration behavior before adding the field. Do not invent the contract or ship paid Luck before this is resolved. |
+| P1-A9 | Receipt idempotency is tested with same-process mocks, but cross-server concurrent ProcessReceipt delivery is not proven; recent purchase history is capped at 200 IDs. | High — Phase 3 purchase integrity | OPEN — live/cross-server behavior unverified | Before real products, verify cross-server session/receipt locking and define durable retention for PurchaseIds. Roblox documents that the same receipt may be processed on different servers in some join/switch scenarios. Do not treat MOCK concurrency as proof. |
+| P1-A10 | Candidate Config targets six players, but the actual Rustudio `Players.MaxPlayers` property read 60. | Blocker for six-player acceptance | RESOLVED IN ISOLATED LOCAL CANDIDATE; NOT PUBLISHED | Set candidate `Players.MaxPlayers=6`, read the property back, and added a Studio test comparing it with Config. PlotService suite now 8/8 PASS. The published main place remains unchanged; no six-client test was run. |
+| P1-A11 | ReceiptService accepted field access before verifying malformed receipt input. | Medium — receipt boundary safety | RESOLVED IN ISOLATED LOCAL CANDIDATE; MAIN NOT ADOPTED | Validate table shape, finite integer PlayerId/ProductId, PurchaseId string, and purchase-history table before indexing or granting. Added four MOCK regressions; Receipt module 22 PASS / 0 FAIL. |
+

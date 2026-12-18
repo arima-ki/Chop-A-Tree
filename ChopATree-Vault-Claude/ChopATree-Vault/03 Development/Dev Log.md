@@ -1,3 +1,19 @@
+# 2026-12-18 — Phase 1 foundation audit and focused corrections (ChatGPT / Rustudio)
+
+- Re-checked the isolated Android/Rustudio candidate and current repository authority. Used Nugget Concept Master Guide **v1.3**, not the older uploaded v1.1 guide. Inspected current Config, Analytics, ReceiptService, Data, ProfileStore, Loader, Net, PlotService, test modules and the current Phase 1 plan before editing.
+- Created a recoverable copy before the changes. Corrected the candidate's Analytics custom-event allowlist to the exact 19 production event names in Master Guide v1.3 §7.6; replaced the old synthetic test event with an approved event; strengthened CoreTests to compare the exact list.
+- Hardened Analytics.custom: omitted custom-event value is explicitly sent as 1; NaN and +/- infinity are rejected before service calls. Added mock assertions for the default and invalid values.
+- Hardened ReceiptService.process to reject non-table receipts, invalid PlayerId/ProductId/PurchaseId fields, and malformed profile purchase history before attempting grants or indexing; added four malformed-input MOCK regressions.
+- Latest Studio one-player test run after all edits: **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**. Safety: mock store selected and ProfileStore reports NoAccess in Studio. PlotService suite after setting verification: **8 PASS / 0 FAIL / 0 SKIP**, including a Studio assertion that `Players.MaxPlayers` equals 6 and matches Config. All **24/24** server scripts/test modules compiled; shared Config compiled.
+- Output review: the only filtered error was the deliberate FixtureFailRequire test fixture used to prove Loader fails closed. Other warnings came from intentional malformed payloads, rate-limit tests and mock fault injection. No failed assertions.
+- Restored `Phase0Tests.Disabled=true`, stopped Play, and confirmed ProfileStore `SkipStudioDataStoreProbe=true`. Reopened the final saved file, reran the 198/0/11 Phase 0 suite, then stopped Play and saved the restored disabled state in place; Rustudio confirmed Edit mode and `unsaved_changes=false`. Saved candidate: `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes, 1,333 instances). It is not attached to a Roblox place and was not published.
+- Remaining gaps: the v1.3 schema lists `luckBoost`, but the guide does not fully define its stored shape and the template omits it; the local candidate's actual `Players.MaxPlayers` is now 6 and is tested, but no six-client or published-server test was performed; the map/physical plots are not present; no gameplay, live DataStore test, Creator Hub delivery or real receipt test is claimed.
+- Receipt risk carried to Phase 3: same-process duplicate/simultaneous tests do not prove cross-server idempotency. Roblox documents possible concurrent ProcessReceipt delivery across servers; the current profile's recent purchase history is capped at 200. Confirm the durable ledger strategy before enabling products.
+- No main v44 changes, cloud saves, publish, production profile access, purchases, Robux spend, or visual asset operations occurred. No autonomous subagents were available; concurrent tool inspections were used instead.
+- Full report: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]].
+
+---
+
 ## 2026-12-17 — Post-merge publication verification and Phase 1 kickoff (ChatGPT / Rustudio + GitHub)
 
 - Verified PR #36 is merged to `main` at merge commit `f8b5a8ae02b7e8fb92fe00e9b6eb0dafc3b5f350`.
@@ -155,6 +171,49 @@ created: 2026-12-12
 ---
 
 # Dev Log
+
+## 2026-12-18 — Six-plot server allocator and map-scope correction (ChatGPT / Rustudio + GitHub)
+
+**Owner-approved first batch:** lobby, exactly six plots, and all six biome groups from the repaired GLB. Seed machines, hauling stations and shops are explicitly deferred. D34–D37 and Master Guide v1.2 record the superseding decisions.
+
+### Local candidate changes
+
+- Backed up the pre-edit local candidate to `ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_PRE_SixPlot_20261218.rbxl` (231,446 bytes; 1,331 instances).
+- Added `Config.World` with exactly six plot IDs, the six approved biome names and a six-player server-size target.
+- Added `ServerScriptService.Server.PlotService`. It assigns one session plot per player, frees it on departure, refuses a seventh plot assignment, exposes ownership checks and can sync owner attributes to a matching plot Model after map import.
+- Added `ServerScriptService.Server.Tests.PlotServiceTests` and wired `PlotService` into `Server.Main` after Net initialization.
+- Saved updated local candidate copy to `ChopATree_Phase1_LocalDev_SixPlots_LobbySixBiomes_Candidate_20261218.rbxl` (234,549 bytes; 1,333 instances). The open working DataModel remains in Edit mode with unsaved edits relative to its originally opened file; the saved candidate copy is the explicit handoff artifact.
+
+### Verification
+
+- Focused plot suite: **7 PASS / 0 FAIL / 0 SKIP (MOCK)**.
+- Existing Phase 0 regression suite rerun after the Main startup change: **170 PASS / 0 FAIL / 11 SKIP** in Rustudio Studio. All 11 skipped checks are LIVE-ONLY; `Phase0Tests.Disabled` was restored to `true`. ProfileStore reported Roblox API services unavailable, so no live DataStore was used.
+- Config, PlotService, PlotServiceTests and Main all compiled successfully in Rustudio.
+
+| Check | Result | Evidence / limit |
+|---|---|---|
+| Six ordered, unique plot IDs and six biome names | PASS | 7/7 focused MOCK checks |
+| Six players receive distinct slots in the allocator test | PASS | MOCK only; not six real Studio clients |
+| Duplicate assignment does not allocate a second plot | PASS | MOCK |
+| Seventh player is refused when all six slots are occupied | PASS | MOCK |
+| Leaving player releases its slot for reuse | PASS | MOCK |
+| One player per plot ownership check | PASS | MOCK |
+| Server startup | PASS | Rustudio Output shows Net, PlotService, Data, Analytics and ReceiptService init completed |
+| One-player Studio assignment | PASS | Test player received Player attribute `PlotId = Plot_01` |
+| Actual server maximum | UNVERIFIED / NOT SET | `Players.MaxPlayers` read as 60; Creator Dashboard place setting still needs to be changed to six |
+| Repaired GLB import, lobby, six physical plots and six biomes in Workspace | SKIP | GLB bytes were not available at an importable local path in this Android/Rustudio session; current Workspace still has no map |
+| Six-client Studio test | SKIP | Not performed |
+| Mobile FPS/memory/collision/scale test | SKIP | Cannot be measured before import |
+| Live DataStore or production test | SKIP | Not performed; Studio stated Roblox API services unavailable |
+
+### Important implementation boundary
+
+The allocator is a first server-side foundation, not a finished plot system. Physical plot models, plot boundaries, planting checks, growth, player-specific plot presentation and persistent assignment are not implemented yet. Ownership is allocated per server session; saved plot contents remain in the existing player profile model and were not modified here.
+
+The 1,119-child `ServerStorage.OriginStack_Parked` collection was not moved. Its MeshParts include temporary `rbxtemp://` references; treating them as ready map assets would create broken references. The repaired map is the only accepted map source for the current batch; its coordinates are GLB units, not verified Roblox studs.
+
+No map assets were uploaded, no production place was opened or changed, no game was published, no player data was touched, and no purchases or Robux were used.
+
 
 ## 2026-12-16 — Minimum published-version guard saved as version 47 (ChatGPT / Rustudio)
 
@@ -428,3 +487,21 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Open Place for FINAL3 was refused because the current test-place session had unsaved changes. discard_changes was not used. No further Rustudio changes or cloud save/publish occurred in the final inspection.
 - The earlier P1-A5 evidence still records the FINAL3 file as saved and reopened before restart. Next session must open that exact .rbxl with Open Place and verify before any further tests.
 - No main-place edits, production DataStore/profile operations, permanent asset uploads, purchases, Robux spend, or publish occurred during this final checkpoint.
+
+## 2026-12-18 — Phase 1 candidate Phase 0 integration and Studio mock isolation (ChatGPT / Rustudio)
+
+- Loaded the ro-engineer skill and support references for implementation, security boundaries, code review and test evidence. Rustudio has one active Android Studio window and no Team Create session; no separate agent coordinator was exposed. Reviews were performed as separate engineering passes using the available connected tools.
+- Confirmed PR #52 (D38) merged to `main` at `c538a6265bff2ae1a629f79ec2449ee4fbfcf991`. This is the base for the isolated documentation branch; no changes were merged back to main.
+- Opened main `ChopAtree` PlaceId `99568640958553`, UniverseId `10781856284`, published version 44, as a local copy. Saved a separate pre-integration backup `ChopAtree_MainPlace_v44_PrePhase0Integration_20261218.rbxl` (226,124 bytes, 1,327 instances). No main-place script or instance was edited.
+- Opened the separate Phase 1 six-plot local candidate. Saved a pre-patch backup `ChopATree_Phase1_SixPlot_PreMockIsolationPatch_20261218.rbxl` (234,551 bytes, 1,333 instances).
+- Source inspection found ProfileStore's built-in Studio access probe calls `DataStoreService:GetDataStore("____PS"):SetAsync("____PS", os.time())`, separate from `Data` module's mock-store selection. The previous main-v44 local-copy Studio audit had reported Roblox API access available; the diagnostic key was not removed or modified.
+- In the isolated Phase 1 candidate only, added the `SkipStudioDataStoreProbe` Studio-only ModuleScript attribute guard; final attribute is `true`. In this guarded Studio mode ProfileStore sets `DataStoreState="NoAccess"`; non-Studio server behavior remains on the original Access path.
+- Hardened Phase0Tests to fail closed unless Data initialization completes, `Data._test.storeIsMock()==true`, and ProfileStore is `NoAccess`. The runner now reports these two safety checks and includes the P1-A4 suite.
+- Edit-mode preflight: mock selection and NoAccess confirmed; synthetic v1→v2 migration, legacy data preservation, malformed fail-closed migration and v2 template checks PASS; PlotService MOCK **7/7 PASS**.
+- One-player Studio Play regression: **190 PASS / 0 FAIL / 11 SKIP**. Module summary: Safety 2/0/0, Core 23/0/1, Net 54/0/2, Data 47/0/4, Analytics 28/0/2, Receipt 18/0/2, P1-A4 rate-strike 18/0/0. Profile safety assertions passed before the profile tests. No new ProfileStore API access probe message appeared in this run.
+- Luau compiler sweep: all **24/24** Script/ModuleScript objects under `ServerScriptService.Server` compiled successfully.
+- Stopped Play and restored `Phase0Tests.Disabled=true`. Saved final candidate `ChopATree_Phase1_SixPlots_Phase0Integrated_Candidate_20261218.rbxl` (235,516 bytes, 1,333 instances), reopened it, and confirmed Edit mode with `unsaved_changes=false`.
+- Final saved candidate audit: ProfileStore guard attribute present; Config remains profile v2, six plots and six biomes; PlotService and P1-A4 modules/tests remain present; Workspace remains baseplate-only; parked 1,119-child asset folder unchanged; `Players.MaxPlayers=60`.
+- No Roblox cloud save/publish, live profile persistence test, purchase, receipt, Robux, permanent asset upload or visual modification occurred. Main published PlaceVersion 44 remains untouched.
+- Remaining: adopt P1-A4/P1-A5 only after a representative non-production legacy profile fixture and proper review; verify actual six-player place setting when approved; owner/modeler visual assets; gameplay systems; six-client, mobile-performance and all live-only acceptance checks.
+- Full report: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
