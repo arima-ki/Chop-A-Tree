@@ -43,7 +43,7 @@ The 2026-12-16 approval covered the single-use R2 run only: B1–B5 + B10 in the
 
 R3 used a separate namespace and single-use run marker under the owner's exact 2026-12-18 authorization. The approved B1–B5 + B10 sequence is complete; the marker is consumed and the exact R3 key has been cleaned. Do not repeat the run or manually touch the key. B6/B7 remain excluded; no observer was configured and `ObserverUserId` remains nil.
 
-See [[Phase0 BatchB Approval Scope]] and [[Dev Log]] for the source-backed R2/R3 record.
+See [[Phase0 BatchB Approval Scope]], [[05 R3 Live Evidence and Closeout/Batch B R3 Live Evidence and Closeout 2026-12-18]] and [[Dev Log]] for the source-backed R2/R3 record.
 
 ## Mandatory read order
 
