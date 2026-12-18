@@ -520,3 +520,17 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - No Roblox cloud save/publish, live profile persistence test, purchase, receipt, Robux, permanent asset upload or visual modification occurred. Main published PlaceVersion 44 remains untouched.
 - Remaining: adopt P1-A4/P1-A5 only after a representative non-production legacy profile fixture and proper review; verify actual six-player place setting when approved; owner/modeler visual assets; gameplay systems; six-client, mobile-performance and all live-only acceptance checks.
 - Full report: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
+
+
+---
+
+## 2026-12-18 — Batch A and Batch B R3 evidence reconciliation (ChatGPT / GitHub)
+
+- Reconciled Batch A against the original 11 LIVE-only checks. Batch A directly supports: (1) live Loader require/init failure behavior — PASS; (2) real client-to-server RemoteEvent validation — PASS; (3) rate limiting under actual mobile/network conditions — PARTIAL. T3a passed; T3b produced the expected 3 accepted / 7 rejected outcome, but the owner reported a misclick, so procedure fidelity remains PARTIAL. Network type was not recorded and no numeric RTT was measured. Batch A did not test checks 4–11.
+- Reconciled the separately approved R3 live run. Published isolated test-place PlaceVersion was **55**; the archived integrated source snapshots are v54. B1–B5 and B10 passed. Server A JobId `e6ff2b2d-8441-4328-a2fa-87cb81116660`; Server B JobId `099f5faa-130c-4a05-842e-8fa6d2b781b4`.
+- Evidence provenance: B1/B4/B10 were visually inspected in conversation screenshots; B2/B3 were owner-reported; B5 was owner-reported after its PASS line appeared in Creator Hub. The B5 screenshot was not retained in the repository. The report does not label all results as independently screenshot-verified.
+- B10 confirmed removal of only `P0B_R3_Player_1692466097` from `P0_PlayerProfiles_BatchB_20261216_R3`, followed by uncached raw `GetAsync` absence readback. The log reported no other key changed. R2 key `P0B_Player_1692466097` remains untouched and its historical cleanup status remains unknown.
+- The v54 Config snapshot confirms approved no-profile keepalive UserId `1673651023`; an earlier Phase Tracker value `10755960263` was stale and has been corrected in current status records.
+- The owner reported accidentally tapping Publish twice. The evidence shows PlaceVersion 55 but does not show that the live sequence executed twice.
+- Updated Batch A evidence crosswalk, R3 live closeout, approval record, Batch B overview, Phase 0 overview/evidence index, Phase Tracker, Home, AI Start Here and Master Guide v1.3 to preserve consistent, qualified status. No Roblox Studio action, save, publish, live DataStore operation, source-code edit, key manipulation or production change was performed during this documentation work.
+- R3 B5/B4 demonstrates sequential PlayerRemoving release and rejoin on a distinct JobId. It does not prove simultaneous second-server contention or server-shutdown release. Phase 0 remains accepted for progression, not fully accepted.
