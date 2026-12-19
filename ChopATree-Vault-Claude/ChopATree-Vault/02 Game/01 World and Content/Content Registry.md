@@ -4,10 +4,20 @@ tags:
   - game
   - content
   - assets
+  - copilot-conversation
 created: 2026-12-12
 source: nugget_concept.pdf (Content Registry tab)
+epoch: 1797641907467
+modelKey: ""
 ---
 
+**user**: wsp copilot
+[Context: Notes: ChopATree-Vault-Claude/ChopATree-Vault/02 Game/01 World and Content/Content Registry.md]
+[Timestamp: 2026/12/19 08:58:27]
+
+**ai**: 
+<errorChunk>Model request failed: No chat model enabled. Enable a model under Settings → Basic → Agents → Quick Chat, or add one on the BYOK tab.</errorChunk>
+[Timestamp: 2026/12/19 08:58:27]
 > [!warning] Historical v0.3 reference — Master Guide v1.1 governs
 > This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
 
