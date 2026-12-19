@@ -3,7 +3,7 @@ title: Phase 0 Batch B — Player Data and Sessions
 tags: [development, phase0, batch-b, overview]
 created: 2026-12-17
 updated: 2026-12-19
-status: R3 B1–B5 and B10 live pass; R4 shutdown-aware candidate Mock verified; broader Batch B acceptance remains incomplete
+status: R4 live attempt PARTIAL; B6, B7 and B10 UNVERIFIED; continuation required
 ---
 
 # Batch B — Player Data and Sessions
@@ -20,20 +20,22 @@ Batch B has **partial acceptance evidence; it is not fully complete**. Keep the 
 | R3 v54 source preparation | Saved source snapshots and integrated test build; 20/20 targeted MOCK checks PASS; 11 relevant scripts/modules compile PASS. | Preparation/source evidence only. The published live server evidence is PlaceVersion 55. |
 | R3 live execution | B1–B5 and B10 PASS in isolated PlaceVersion 55. | Evidence provenance varies; B2/B3/B5 are owner-reported. See the dated R3 live closeout. |
 
-| R4 candidate follow-up (2026-12-19) | **CANDIDATE REWORKED / MOCK VERIFIED** — 5 compiler PASS; Data 52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP. | Rustudio Edit DataModel only; published baseline v57, current edits unsaved; no R4 LIVE run or DataStore action. See [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]]. |
+| R4 live attempt (2026-12-19) | **PARTIAL — B1/B4 PASS; B6/B7/B10 UNVERIFIED.** | Published isolated PlaceVersion 58. B2/B3 direct logs not retained; B5 not repeated. Exact-key cleanup state UNKNOWN. R4 marker/key consumed; do not replay. See [[06 Session Log/Batch B R4 Partial Live Attempt and Pause 2026-12-19|R4 partial live attempt and pause]]. |
 
-## R4 follow-up — shutdown-aware candidate (2026-12-19)
+## R4 live attempt — partial closeout (2026-12-19)
 
-The previous test-only profile-preservation bypass was removed. The candidate now waits one Heartbeat before PlayerRemoving release and checks `ProfileStore.IsClosing`: ordinary departures still call `Profile:EndSession()`; during closing, ProfileStore retains responsibility for its final save. This is a timing mitigation, not proof of actual callback ordering.
+The shutdown-aware candidate was saved/published as isolated test-place PlaceVersion **58** and the owner-authorized single-use R4 live sequence was attempted. Result: **PARTIAL — EVIDENCE INCOMPLETE**.
 
-- Compiler: **5/5 PASS**.
-- Studio/Mock Data: **52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**; test asserted Studio, live store disabled, ProfileStore NoAccess, and Mock selected.
-- Output seq185/186 contain the normal-leave and shutdown-handoff regression PASS lines; seq218/219 contain suite totals.
-- Roblox does not guarantee the ordering of PlayerRemoving relative to BindToClose callbacks. Actual shutdown remains unverified.
-- Rustudio Edit DataModel remains v57, 1,334 instances, `unsaved_changes=true`; edits not saved/published.
-- No R4 live key or profile accessed. B1/B2/B3/B4/B6/B7/B10 remain UNVERIFIED. B6 remains read-only GetAsync.
+- **B1 PASS** — screenshot-inspected; exact place/universe/version and designated owner/observer configuration accepted.
+- **B4 PASS** — screenshot-inspected; fresh JobId 2d8ed004-be64-4bd2-b388-46d767349978 read the marker from first JobId 2509235f-ae50-4441-b31d-49a9cc24f76.
+- **B2/B3:** direct PASS log lines were not retained. B4 confirms marker readback, but direct setup evidence remains incomplete.
+- **B5 NOT RUN in R4:** not repeated because R3 already supplied sequential PlayerRemoving evidence.
+- **B6 UNVERIFIED:** observer server fa6a92fb-29e3-41db-8f89-46cb7e861817 reported that the read-only view lacked the exact confirmed marker or the JobId did not match the active session.
+- **B7 UNVERIFIED:** fresh-server profile load found no confirmed ProfileStore Shutdown save marker. No controlled-shutdown PASS was demonstrated.
+- **B10 UNVERIFIED; cleanup state UNKNOWN:** owner left the fresh server, but no B10 log confirmed removal of the exact R4 owner key and uncached absence readback. The expected server was no longer listed; a different shut-down server had no B10 entry. Server disappearance is not proof of key removal.
+- No manual DataStore deletion was performed. No production data/place, other player key, purchases, receipts, analytics or Robux were touched.
 
-See [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]] and [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]].
+**Continuation:** R4 is single-use and consumed. Do not replay the same R4 marker/key. A future live attempt requires a fresh namespace and marker plus fresh owner approval. Continue B6, B7 and B10 after reviewing [[06 Session Log/Batch B R4 Partial Live Attempt and Pause 2026-12-19|R4 partial live attempt and pause]].
 
 ## R4 original paused candidate — historical checkpoint (2026-12-18)
 
