@@ -16,27 +16,27 @@ source: nugget_concept.pdf (Systems tab)
 
 Server is authority; the client only presents. Numbers marked DRAFT are untested. Numbers live in [[Economy]], saves and remotes in [[Data and Remotes]].
 
-## S1 Spectacle Director (PROPOSED)
+## S1 Spectacle Director (APPROVED)
 - One scheduler for signature trees, Colossal events, and later Golden Tree Rush, World Tree Siege, seasons. Only one spectacle at a time.
-- Rolls every 3 min. Chance starts 10%, +10% per miss, never over 30 (DRAFT), about 11 min average. Success = Signature (default) or Colossal (25% of successes, DRAFT).
-- Tier choice (PROPOSED): a tier where at least one present player can chop the tree (axe tier ≥ tree tier − 1), weighted to the highest. Secret trees exist in every biome.
+- Rolls every 3 min. Chance starts 10%, +10% per miss, never over 30 (APPROVED), about 11 min average. Success = Signature (default) or Colossal (25% of successes, APPROVED).
+- Tier choice (APPROVED): a tier where at least one present player can chop the tree (axe tier ≥ tree tier − 1), weighted to the highest. Secret trees exist in every biome.
 - One server-wide toast + map marker. Weather messages go only to the struck player.
 - Event-tree HP computed at spawn from present players. Every event type ships dark behind a boolean flag with UTC start/end. No persistence.
 
 ## S2 Ordinary tree spawning (KEEP)
-Timers only, never player action. Per-biome cap and respawn delay. Types Common/Uncommon/Rare; Secret only via S1.
+Timers only, never player action. Per-biome cap and respawn delay. Types Common/Uncommon/Rare/Legendary; Secret only via S1.
 
 ## S3 Chopping (ChopService)
 - Client sends swings only. Server checks axe, cooldown, range, tree alive.
-- Stump owner = most damage among players present at the fall (present = connected and inside biome, PROPOSED). Tie → first to reach total. Top contributor left → next present contributor. Nobody present → unclaimed at tree. Stump spawns beside the winner (APPROVED).
-- Event trees have five stages by remaining HP: arrival, bark (70%), branch (40%), root (15%), collapse (DRAFT).
-- Chop echo (APPROVED, Should): Tier 5–6 tree sends a sound ring every 5 swings (DRAFT).
+- Stump owner = most damage among players present at the fall (present = connected and inside biome, APPROVED). Tie → first to reach total. Top contributor left → next present contributor. Nobody present → unclaimed at tree. Stump spawns beside the winner (APPROVED).
+- Event trees have five stages by remaining HP: arrival, bark (70%), branch (40%), root (15%), collapse (DENIED).
+- Chop echo (APPROVED, Should): Tier 5–6 tree sends a sound ring every 5 swings (APPROVED).
 
 ## S4 Stump lifecycle
-Pickup by ProximityPrompt (server rechecks distance, free stump, empty slot, not ragdolled). One stump per player; carry slow-down by tier. Greedmark beacon on Tier 3+ stumps. **Every stump tier is stealable (APPROVED).** Hit, death, leaving game or map drops the stump. Anyone may pick up; a pickup by a different player after a bat-hit drop is a **theft**: stolen counter +1 (cap 3), new carrier immune 2 s (DRAFT). Deaths and disconnects are not thefts. Ordinary unclaimed stumps despawn after 60 s (DRAFT); Tier 4+ or event stumps stay with a beam. Server state machine: Standing tree → Dropped → Held → Stored; other transitions rejected and logged.
+Pickup by ProximityPrompt (server rechecks distance, free stump, empty slot, not ragdolled). One stump per player; carry slow-down by tier. Greedmark beacon on Tier 3+ stumps. **Every stump tier is stealable (APPROVED).** Hit, death, leaving game or map drops the stump. Anyone may pick up; a pickup by a different player after a bat-hit drop is a **theft**: stolen counter +1 (cap 3), new carrier immune 2 s (APPROVED). Deaths and disconnects are not thefts. Ordinary unclaimed stumps despawn after 60 s (APPROVED); Tier 4+ or event stumps stay for 60 s also. Server state machine: Standing tree → Dropped → Held → Stored; other transitions rejected and logged.
 
 ## S5 Bats and Greedmark (BatService)
-Hit works **only on a player carrying a stealable stump**, only in biome zones beyond the entrance strip, never in lobby, strip, or while training. Cooldown 3 s. Fling 10 m (~35 studs) with ragdoll ≥ 1 s (DRAFT) and the stump drops. Victim immune 3 s, new thief 2 s (DRAFT). One bat button on mobile, one key on PC. Known risk R7: a veteran can still take a newcomer's Tier 1 stump.
+Hit works **on on a player carrying a stealable stump and is inside the biome areas**, only in biome zones beyond the entrance strip, never in lobby, strip, or while training. Cooldown 3 s. Fling 10 m (~35 studs) with ragdoll ≥ 1 s (APPROVED) and the stump drops. Victim immune 3 s, new thief 2 s (APPROVED). One bat button on mobile, one key on PC. Known risk R7: a veteran can still take a newcomer's Tier 1 stump.
 
 ## S6 Lobby delivery and specimens
 Entering the lobby zone anywhere moves the stump into inventory. Ordinary stumps are counts (no limit). Special stumps (Tier 4+, event, or stolen ≥ 1) are individual records. Delivery triggers a Tree Index discovery check and analytics event.
@@ -59,8 +59,8 @@ One station per player (own only). SP/s = station rate × effective multiplier. 
 ## S12 Speed products (model APPROVED)
 Four Developer Products: 2×, 4×, 6×, 8×. Model 1: paid tier raises the training multiplier only; WalkSpeed formula, 48 cap, carry slow-down, bat rules unchanged. No compounding. Duration/expiry/stacking OPEN (PROPOSED defaults in [[Decisions]]).
 
-## S13 Shops (DEFERRED FROM CURRENT WORLD BATCH)
-Future design: four shops — Axe, Run Multiplier, Equipment (totems + shovel), Robux Shop. Prices from server config. Check, deduct, grant without yielding. Coins buy deterministic items only. Robux Shop shows the full catalog at fixed, identical prices; highlights by progression but never hides products. Do not place or integrate shops in the current lobby/map batch. Hauling stations are also deferred.
+## S13 Shops (APPROVED)
+Future design: four shops — Axe, Run Multiplier, Equipment Shop, Egg Shop. Prices from server config. Check, deduct, grant without yielding. Coins buy deterministic items only. Robux Shop shows the full catalog at fixed, identical prices; highlights by progression but never hides products. Do not place or integrate shops in the current lobby/map batch.
 
 ## S14 Totems
 One per tier per plot, affects only its own tier within radius. Attributes: income bonus, size luck, mutation chance (top), offline-cap extension (top two). Luck attributes need the OPEN gate.
@@ -68,7 +68,7 @@ One per tier per plot, affects only its own tier within radius. Attributes: inco
 ## S15 Mutations and weather
 Each weather rolls on its own timer. When triggered, each online player has 25% chance of being struck: "Your land has been struck!", a small clear area on their own plot, never on a tree, gone after ~5 min (DRAFT). Fresh seeds only. Weather luck shifts only the size roll. Bloodmoon is the featured launch weather (limit rule OPEN).
 
-## S16 Tree Index (PROPOSED; supersedes Encyclopedia)
+## S16 Tree Index (APPROVED)
 Records discovery and lifetime collection history, not possession. Species discovered on first delivery, grown on first planting. Milestones 25/50/75/100% reward status, pedestal slots, board points; never a currency. The legacy profile field `encyclopedia` is compatibility-only and is not the canonical new save field.
 
 | Mutation | Source | Status |

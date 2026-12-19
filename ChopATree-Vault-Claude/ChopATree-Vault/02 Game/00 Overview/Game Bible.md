@@ -62,7 +62,7 @@ Race the whole server to rare and colossal trees, fight other players for the st
 
 ## Scope
 **Launch candidate** = Production phases 0–5 complete. Phase 6 is live ops.
-- **Must:** extraction loop with Greedmark rules, 8 plots with free placement, six axes, hauling training and Run Multiplier, six functional biomes, seed machine, per-second tree income, plot expansion, totems, one Colossal Tree Event, weather with launch mutations, encyclopedia, base showcase, basic rankings, both Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow.
+- **Must:** extraction loop with Greedmark rules, 6 plots with free placement, six axes, hauling training and Run Multiplier, six functional biomes, seed machine, per-second tree income, plot expansion, totems, one Colossal Tree Event, weather with launch mutations, tree index, base showcase, basic rankings, both Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow.
 - **Should:** Greedmark beacon, chop echo, daily/weekly goals, server challenges, scripted rival in first session.
 - **Could:** tap-chop timing (approved for after core is stable), species behaviors.
 - **Won't (launch):** World Tree Siege, Golden Tree Rush, seasonal content beyond framework, Egg shop, biomes 7+, any other Robux product, prestige, newcomer shield.
@@ -78,7 +78,7 @@ Stop and fix before building more if:
 ## Originality
 Borrowed conventions: carry-and-steal bases, garden plots. Our differentiators: physical extraction, stump provenance (Notorious), colossal events, stump-to-specimen pipeline, base showcase. Avoid another game's mutation names and the rejected tree-heart mechanic.
 
-## Rules of the master doc
+## Rules of the master document
 One home per fact · purchased coins must not fund random outcomes · text beats images · no claims of progress · nothing built before blocking decisions are approved.
 
 Related: [[Systems]] · [[Economy]] · [[Decisions]] · [[Conflicts and Superseded]]
