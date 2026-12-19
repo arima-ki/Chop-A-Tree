@@ -10,7 +10,13 @@ updated: 2026-12-19
 
 # Phase Tracker
 
-> [!warning] 2026-12-19 — Batch B R4 candidate reworked; live gate remains
+> [!warning] 2026-12-19 — Batch B R4 live attempt paused PARTIAL
+> **Run:** isolated ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, published PlaceVersion 58. R4 was a single-use live run using DataStore P0_PlayerProfiles_BatchB_20261218_R4, exact owner key P0B_R4_Player_1692466097, marker P0B-20261218-R4.
+> **Evidence:** B1 PASS (screenshot-inspected); B4 PASS (screenshot-inspected; fresh JobId 2d8ed004-be64-4bd2-b388-46d767349978 read the marker from first JobId 2509235f-ae50-4441-b31d-49a9cc24f76). Direct B2/B3 PASS logs were not retained; B4 confirms marker readback but does not replace those direct log captures. B5 was not run in R4 because R3 already supplied PlayerRemoving evidence.
+> **Continue later:** B6 UNVERIFIED (observer read-only view lacked exact confirmed marker/JobId match); B7 UNVERIFIED (fresh server found no confirmed ProfileStore Shutdown save marker); B10 UNVERIFIED — cleanup state UNKNOWN (no exact-key removal plus uncached absence evidence). Do not treat server disappearance as key cleanup.
+> **Run consumed:** do not replay this R4 key/marker. Next attempt requires a fresh namespace/marker and fresh owner approval. Full evidence and next-session procedure: [[06 Session Log/Batch B R4 Partial Live Attempt and Pause 2026-12-19|R4 partial live attempt and pause]].
+
+> [!info] Historical checkpoint — 2026-12-19 R4 candidate rework before live execution
 > **Rustudio:** isolated `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`, Edit mode, 1,334 instances, published v57, `unsaved_changes=true`. Version 57 is the prior published source; today's edits remain unsaved/unpublished.
 > **Fix:** removed the R4-only profile-preservation bypass. PlayerRemoving waits one Heartbeat, then normal release calls `Profile:EndSession()` unless `ProfileStore.IsClosing` is true. This is a candidate timing mitigation, not a guaranteed ordering solution.
 > **Verification:** 5/5 edited scripts compile; Studio/Mock Data suite **52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**. Run asserted Studio, `UseLiveStoreInStudio=false`, `DataStoreState="NoAccess"`, and ProfileStore.Mock selected. Output seq185/186 cover the lifecycle cases; seq218/219 record totals.
