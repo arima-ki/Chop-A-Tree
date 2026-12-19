@@ -2,8 +2,8 @@
 title: Phase 0 Batch B — Player Data and Sessions
 tags: [development, phase0, batch-b, overview]
 created: 2026-12-17
-updated: 2026-12-18
-status: R3 B1–B5 and B10 live pass; broader Batch B acceptance remains incomplete
+updated: 2026-12-19
+status: R3 B1–B5 and B10 live pass; R4 shutdown-aware candidate Mock verified; broader Batch B acceptance remains incomplete
 ---
 
 # Batch B — Player Data and Sessions
@@ -20,12 +20,24 @@ Batch B has **partial acceptance evidence; it is not fully complete**. Keep the 
 | R3 v54 source preparation | Saved source snapshots and integrated test build; 20/20 targeted MOCK checks PASS; 11 relevant scripts/modules compile PASS. | Preparation/source evidence only. The published live server evidence is PlaceVersion 55. |
 | R3 live execution | B1–B5 and B10 PASS in isolated PlaceVersion 55. | Evidence provenance varies; B2/B3/B5 are owner-reported. See the dated R3 live closeout. |
 
-| R4 candidate preparation (2026-12-18) | **PARTIAL / PAUSED** — five current edited scripts compile; Data module output 50/0/4; new deferred-release assertion individually UNVERIFIED; all R4 LIVE checks UNVERIFIED. | Current Rustudio Edit DataModel only; published baseline v55, candidate requires v56+, `unsaved_changes=true`; no R4 live run or verified final save/publish. See [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]. |
+| R4 candidate follow-up (2026-12-19) | **CANDIDATE REWORKED / MOCK VERIFIED** — 5 compiler PASS; Data 52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP. | Rustudio Edit DataModel only; published baseline v57, current edits unsaved; no R4 LIVE run or DataStore action. See [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]]. |
 
+## R4 follow-up — shutdown-aware candidate (2026-12-19)
 
-## R4 paused candidate — current checkpoint (2026-12-18)
+The previous test-only profile-preservation bypass was removed. The candidate now waits one Heartbeat before PlayerRemoving release and checks `ProfileStore.IsClosing`: ordinary departures still call `Profile:EndSession()`; during closing, ProfileStore retains responsibility for its final save. This is a timing mitigation, not proof of actual callback ordering.
 
-R4 is a preparation-only candidate, not a completed live run. The current Rustudio Edit DataModel contains the later R4 source edits. Five current scripts compile, but the exact new deferred-release assertion has not been individually confirmed in Output. Rustudio reports the isolated place at PlaceVersion 55 and `unsaved_changes=true`; R4 Main/Probe require version 56 or later.
+- Compiler: **5/5 PASS**.
+- Studio/Mock Data: **52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**; test asserted Studio, live store disabled, ProfileStore NoAccess, and Mock selected.
+- Output seq185/186 contain the normal-leave and shutdown-handoff regression PASS lines; seq218/219 contain suite totals.
+- Roblox does not guarantee the ordering of PlayerRemoving relative to BindToClose callbacks. Actual shutdown remains unverified.
+- Rustudio Edit DataModel remains v57, 1,334 instances, `unsaved_changes=true`; edits not saved/published.
+- No R4 live key or profile accessed. B1/B2/B3/B4/B6/B7/B10 remain UNVERIFIED. B6 remains read-only GetAsync.
+
+See [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]] and [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]].
+
+## R4 original paused candidate — historical checkpoint (2026-12-18)
+
+This following section preserves the **2026-12-18 pause state** and is historical. It was superseded by the 2026-12-19 shutdown-aware rework and Mock verification in [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]]. The updated source snapshot is [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]]. The candidate remains unsaved/unpublished at published baseline v57. All R4 live checks remain UNVERIFIED.
 
 - Preparation authorization: [[01 Plans and Approvals/Batch B R4 Preparation Authorization and Scope 2026-12-18]]
 - B6/B7 design and owner procedure: [[05 R4 Candidate/Batch B R4 B6-B7 Candidate Plan 2026-12-18]]

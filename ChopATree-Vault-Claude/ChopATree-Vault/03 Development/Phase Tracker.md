@@ -5,17 +5,18 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Phase Tracker
 
-> [!warning] 2026-12-18 — Batch B R4 paused at candidate preparation
-> **Current Rustudio target:** isolated `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`, Edit mode, 1,334 instances, published baseline reported as PlaceVersion **55**, and `unsaved_changes=true`. A prior Output cloud-save event exists, but its resulting version and inclusion of every final edit are not confirmed.
-> **R4 source prep:** five current scripts exported to [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Paused Candidate 2026-12-18/README|R4 paused current-source snapshot]]; all five current edited scripts compile (`ok=true`). Latest Data module run reported **50 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**, but the new deferred-release assertion has no matching inspected Output line and remains **UNVERIFIED**.
-> **Not done:** no R4 live join, R4 DataStore action, B6/B7 execution, verified final cloud save, or publication. R4 Main/Probe require PlaceVersion 56 or later and deliberately refuse Studio. All R4 live checks remain UNVERIFIED; R3 B5 remains its separate PASS.
-> **Review before continuation:** the current Data release code contains an owner-only, test-config-gated deferred `EndSession()` path for B7. This differs from the written R4 plan's statement that the shared Data release lifecycle would not be changed. Review this deviation before any save/publish/live step.
-> **Resume:** inspect Rustudio state and compare the five current snapshots with a fresh export and the baseline R4 candidate; review the Data lifecycle deviation; rerun MOCK and capture the specific assertion; then stop at the owner review/approval gate. Full record: [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]].
+> [!warning] 2026-12-19 — Batch B R4 candidate reworked; live gate remains
+> **Rustudio:** isolated `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`, Edit mode, 1,334 instances, published v57, `unsaved_changes=true`. Version 57 is the prior published source; today's edits remain unsaved/unpublished.
+> **Fix:** removed the R4-only profile-preservation bypass. PlayerRemoving waits one Heartbeat, then normal release calls `Profile:EndSession()` unless `ProfileStore.IsClosing` is true. This is a candidate timing mitigation, not a guaranteed ordering solution.
+> **Verification:** 5/5 edited scripts compile; Studio/Mock Data suite **52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**. Run asserted Studio, `UseLiveStoreInStudio=false`, `DataStoreState="NoAccess"`, and ProfileStore.Mock selected. Output seq185/186 cover the lifecycle cases; seq218/219 record totals.
+> **Unresolved:** Roblox does not document deterministic ordering between PlayerRemoving and BindToClose; client-labelled Rustudio `Data.init` DataStore error remains an unresolved source-context anomaly.
+> **Not done:** no cloud save/publication, no R4 live B1/B2/B3/B4/B6/B7/B10, no R4 key action, and no production data/place changes. B6 remains read-only GetAsync.
+> **Owner gate:** approval required before saving/publishing this isolated candidate and running the one-use R4 live shutdown/cleanup sequence. Full record: [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]]. Source: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]].
 
 > [!important] 2026-12-18 — Foundation audit correction (ChatGPT / Rustudio)
 > **Latest isolated candidate:** `ChopATree_Phase1_FoundationAudit_SixPlayerVerified_Candidate_20261218.rbxl` (236,950 bytes; 1,333 instances). This supersedes the earlier 190/0/11 test count in the preceding mock-isolation note: after analytics allowlist/default-value corrections and receipt boundary validation, the latest Studio run is **198 PASS / 0 FAIL / 11 LIVE-ONLY SKIP**. The separate PlotService suite is now **8/8 PASS** (7 MOCK assertions plus an actual Studio `Players.MaxPlayers` property check). All 24 server scripts/test modules compile; shared Config also compiles.

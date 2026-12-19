@@ -2,7 +2,7 @@
 title: Batch B R4 Candidate Verification
 tags: [development, phase0, batch-b, mock, studio, verification, r4]
 created: 2026-12-18
-status: PARTIAL — SOURCE COMPILES AND TARGETED MOCK/STUDIO DATA TESTS PASS; LIVE B6/B7 NOT RUN
+status: PARTIAL — SHUTDOWN-AWARE CANDIDATE REWORKED; 52 MOCK/STUDIO PASS; LIVE B6/B7 NOT RUN
 ---
 
 # Batch B R4 candidate verification
@@ -111,3 +111,19 @@ The B6 observer still uses only bounded read-only `ProfileStore:GetAsync` and do
 The ProfileStore source review confirmed that active profiles remain in its internal AutoSaveList until ended, and its BindToClose handler attempts the shutdown save for those active profiles. This is design/source inspection, not proof of a successful live shutdown or persistence result.
 
 See the complete [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|pause and resume checkpoint]].
+
+
+---
+
+## 2026-12-19 follow-up — shutdown-aware release rework and fresh Mock evidence
+
+This addendum updates only the current candidate status; historical source/test results above remain intact.
+
+- Rustudio target: isolated PlaceId `122381743902063`, UniverseId `10787052135`. Published baseline v57. Current Edit DataModel: 1,334 instances, Edit mode, `unsaved_changes=true`; today's edits were not saved or published.
+- Removed `PreserveProfileForShutdownTest`, its owner-only setter, and the release branch that held a profile open after owner departure. PlayerRemoving now waits one Heartbeat, then the normal release checks `ProfileStore.IsClosing`: ordinary departure ends the session, while an already-closing ProfileStore retains the final save path.
+- Updated B3 messaging to report B7 READY without arming a bypass. B6 remains read-only GetAsync.
+- Fresh compiler: **5/5 PASS** (Config, Data, Main, Probe, DataTests).
+- Studio/Mock Data suite: **52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**. Pre-test assertions confirmed Studio, `UseLiveStoreInStudio=false`, `DataStoreState="NoAccess"`, and `storeIsMock()=true`. Output seq185/186 are lifecycle regression PASS lines; seq218/219 are suite summaries.
+- Roblox docs do not guarantee callback ordering between PlayerRemoving and BindToClose; the one-Heartbeat handoff is a candidate mitigation, not a deterministic guarantee. Live B7 remains unverified.
+- Rustudio Play still logged a client-labelled Data.init/DataStore access error with an older source path. The inspected hierarchy had no project LocalScript/client caller. Keep this as an unresolved Rustudio source-context anomaly.
+- No R4 live checks or key operations; no production place/data changes. Current candidate is unsaved/unpublished. Full session log: [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]]; source archive: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]].
