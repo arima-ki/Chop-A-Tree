@@ -29,6 +29,10 @@ Use this index to distinguish source snapshots by purpose and test run. A file b
 
 [[Batch B/R4 Paused Candidate 2026-12-18/README]] contains five exact source exports from the Rustudio Edit DataModel at pause, including the later shutdown-deferral edits. It is intentionally separate from the baseline `R4 Candidate` folder. At capture, Rustudio reported PlaceVersion 55 and `unsaved_changes=true`; a prior Output save event did not identify the final saved version or prove that all current edits were included. The export is a source snapshot, not a saved or published place.
 
+## Batch B R4 shutdown-aware editor snapshot (2026-12-19)
+
+[[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]] archives five exact current Edit DataModel sources. Capture state: PlaceVersion 57, 1,334 instances, `unsaved_changes=true`. The archive does not prove the changes were saved or published. The prior owner-only profile-preservation bypass was removed; the replacement uses a one-Heartbeat handoff and `ProfileStore.IsClosing` check. Compiler: 5/5 PASS; Data Studio/Mock: 52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP. Actual B7 shutdown ordering and all R4 live checks remain UNVERIFIED. See [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]].
+
 ## Do not confuse
 
 - The repaired Phase 0 archive is not the same as the Batch B test-place source snapshots.

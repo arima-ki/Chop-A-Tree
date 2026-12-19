@@ -2,13 +2,13 @@
 title: AI Start Here
 tags: [process, ai, handoff]
 created: 2026-12-13
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # AI Start Here — Chop A Tree
 
-> [!warning] Resume checkpoint — 2026-12-18 Batch B R4
-> Before any Phase 0 action, read [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]], [[03 Development/Phase Tracker|Phase Tracker]], and the R4 authorization/plan/verification/live-template records. Inspect the current Rustudio session first: the last verified state was isolated PlaceVersion 55, Edit mode, 1,334 instances, `unsaved_changes=true`; R4 requires v56+. Five current R4 scripts were exported and compile-checked, but the new deferred-release assertion remains individually UNVERIFIED. Review the Data release lifecycle deviation. Do not save, publish, or run live tests until the owner review/approval gate.
+> [!warning] Resume checkpoint — 2026-12-19 Batch B R4
+> Read [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]], [[03 Development/Phase Tracker|Phase Tracker]], the original R4 authorization/plan/live template, and [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]]. The isolated place is published at v57, but the reworked Rustudio Edit candidate is unsaved (`unsaved_changes=true`). Five scripts compile and Studio/Mock Data tests report 52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP. The owner-only preservation bypass has been removed. The one-Heartbeat PlayerRemoving/BindToClose handoff is not proven deterministic; actual shutdown ordering and all R4 live checks remain UNVERIFIED. The client-labelled Rustudio Data.init error remains unresolved. Do not save/publish or initiate R4 live DataStore operations until the owner approves that exact test sequence.
 
 Mandatory entry point for every AI account. This is navigation, not a replacement for source documents.
 
@@ -27,7 +27,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Do not move test plans, approvals, source archives, test harnesses or evidence into Game Knowledge.
 - Phase 0 already has its own nested batch/evidence/source/rollback structure. Preserve it.
 
-## Current implementation status (2026-12-18)
+## Current implementation status (2026-12-19)
 
 - Production place: ChopATree, PlaceId `99568640958553`, UniverseId `10781856284`. Do not open or publish it without a specific approved task.
 - Isolated Phase 0 test place: PlaceId `122381743902063`, UniverseId `10787052135`.
@@ -38,6 +38,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Batch B R2: **B1/B2/B3 PASS; B5 UNVERIFIED; B4 and B10 NOT TESTED; exact-key cleanup is not confirmed.** R2 is consumed and must not be reused.
 - Batch B R3 candidate: Luau compile checks and Studio fake-store harness **H0–H15: 16/16 PASS**. This remains MOCK/STUDIO evidence, separate from the live run.
 - Batch B R3 live run: **B1–B5 and B10 PASS** in isolated published PlaceVersion 55. B2/B3/B5 are owner-reported; B1/B4/B10 were screenshot-inspected. The exact R3 owner key was removed and raw-readback absence verified; the R2 key remains untouched with cleanup unknown.
+- Batch B R4 follow-up (2026-12-19): removed the test-only profile-preservation bypass and reworked the candidate to use a one-Heartbeat handoff followed by a `ProfileStore.IsClosing` check. Five scripts compile; Data Studio/Mock tests are **52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP** with live DataStore access disabled. This candidate is still unsaved/unpublished at the v57 baseline; B1/B2/B3/B4/B6/B7/B10 remain UNVERIFIED. Roblox does not guarantee PlayerRemoving/BindToClose callback ordering, so B7 needs real controlled shutdown evidence. The Rustudio client-labelled Data.init error remains unresolved; see [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]].
 - The R3 v54 source snapshots confirm keepalive UserId `1673651023`. The live sequence used different Server A/Server B JobIds and completed the B5 release before B4 rejoin. It did not test simultaneous second-server contention or server-shutdown release.
 
 ## Batch B approval and safety boundary

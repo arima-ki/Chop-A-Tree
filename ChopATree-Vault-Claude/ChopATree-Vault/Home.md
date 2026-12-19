@@ -4,7 +4,7 @@ tags:
   - home
   - moc
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Chop A Tree — Vault Home
@@ -16,8 +16,8 @@ updated: 2026-12-18
 > **Phase 0 — Accepted for progression; not fully accepted.** Batch A is PASS WITH EVIDENCE LIMITATIONS: Loader failure and real RemoteEvent validation passed; rate-limit procedure remains PARTIAL. Tier B's synthetic cross-server handoff passed its narrow test. R2 remains B1/B2/B3 PASS, B5 UNVERIFIED, B4/B10 NOT TESTED, with cleanup unknown. R3 B1–B5 and B10 passed in isolated PlaceVersion 55; B2/B3/B5 are owner-reported and B1/B4/B10 screenshot-inspected. The R3 exact key was cleaned and absence verified. See [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[Phase Tracker]] and [[Dev Log]].
 
 
-> [!warning] 2026-12-18 — Production/test work paused at Batch B R4 preparation
-> Current R4 candidate is not live-tested or confirmed saved/published. Rustudio reports isolated PlaceVersion 55 and `unsaved_changes=true`; the candidate requires 56+. Five current scripts compile; the new deferred-release assertion is still individually UNVERIFIED. Resume from [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]; review the Data release plan deviation before any save/publish/live step.
+> [!warning] 2026-12-19 — R4 candidate reworked and MOCK-verified; live gate remains
+> The isolated `ChopATree_Phase0_Test` is published at v57, but today's shutdown-aware code edits remain unsaved in Rustudio Edit mode (`unsaved_changes=true`). Five scripts compile; Data suite is 52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP using ProfileStore.Mock and DataStoreState NoAccess. The unsafe owner-only profile-hold bypass was removed. Actual PlayerRemoving/BindToClose ordering, live B6/B7, and R4 key operations remain UNVERIFIED. A client-labelled Rustudio Data.init error remains unresolved. Resume from [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]]; source archive: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]]. Do not save/publish/live-test without the separate owner gate.
 
 ## Current production state
 
