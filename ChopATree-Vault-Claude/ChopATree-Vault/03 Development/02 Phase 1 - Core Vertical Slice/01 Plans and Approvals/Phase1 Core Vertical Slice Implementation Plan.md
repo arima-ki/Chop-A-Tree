@@ -15,7 +15,7 @@ status: PARTIAL — local foundation audit/corrections verified; repaired GLB, p
 
 **Phase 1 is authorized.** The owner explicitly directed implementation on 2026-12-18. Phase 0 is **Accepted for progression, not Fully accepted** under D31. Its remaining live-only checks stay open and must not be silently relabelled as passes.
 
-**Owner's current first work batch:** the owner/modelers handle the repaired map's lobby, all six biome groups and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. ChatGPT handles the six-plot/gameplay code and technical checks against the supplied assets; visual asset creation and placement are not its responsibility. This plan records real partial implementation; it does not claim the repaired map has already been placed.
+**Owner's current first work batch:** the owner/modelers handle the repaired map's lobby, all six biome groups and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. ChatGPT, Codex and Claude handles the six-plot/gameplay code and technical checks against the supplied assets; visual asset creation and placement are not its responsibility. This plan records real partial implementation; it does not claim the repaired map has already been placed.
 
 ### Place targeting
 
@@ -40,23 +40,23 @@ Deliver one complete, playable vertical slice:
 - A mobile-first HUD and controls that remain usable on PC and mobile.
 - Greedmark behavior implemented to the approved rule set; no extra biomes or systems are pulled forward.
 
-Phase 1 does not include the full six-biome rollout, paid products, receipt integration, events beyond the scripted first-session Secret tree, encyclopedia, pets, or Phase 2 competitive-hardening scope.
+Phase 1 does not include the full six-biome rollout, paid products, receipt integration, events beyond the scripted first-session Secret tree, tree and pet index, pets, or Phase 2 competitive-hardening scope.
 
 ## 3. System scope and ownership boundaries
 
-| Workstream | Required behavior | Authority |
-|---|---|---|
-| World foundation | Repaired-map lobby, all six biome groups, exactly six plot groups; one player assigned to each plot | Server owns session plot assignment and ownership; physical boundaries must be verified from the imported map |
-| S2 TreeService | Mossroot ordinary tree pool, cap/timer, Common/Uncommon/Rare; no client-triggered spawn | Server |
-| S3 ChopService | Validate axe, cooldown, range, alive state; accumulate contribution and select stump owner | Server |
-| S4 StumpService | Explicit Standing/Dropped/Held/Stored lifecycle; one stump per player; pickup/drop/carry and valid-ground recovery | Server |
-| S5 BatService | Only valid carrier targets on the track; cooldown, range, zone and state validation; no lobby attacks | Server |
-| S6 Delivery/Gate | Server verifies carrier and crossing into the safe lobby before storing/converting | Server |
-| S7 SeedMachine | Convert owned delivered stumps into seed/specimen inventory using approved rules | Server |
-| S8 PlotService | Plant only owned seeds inside owned plot; validate reach, ground and placement; uproot per approved rules | Server |
-| S10 IncomeService | Per-second income from planted trees; server time, caps and persistence-safe accrual | Server |
-| First-session Director | Guided 0–15 minute flow, scripted Elder Mossroot and rival; one scripted instance per player/session as specified | Server owns state; client presents |
-| HUD/controllers | Coins, income rate, carry state, objective, bat action, shop/upgrade prompts, leave; touch-first layout | Client presentation/input |
+| Workstream             | Required behavior                                                                                                  | Authority                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| World foundation       | Repaired-map lobby, all six biome groups, exactly six plot groups; one player assigned to each plot                | Server owns session plot assignment and ownership; physical boundaries must be verified from the imported map |
+| S2 TreeService         | Mossroot ordinary tree pool, cap/timer, Common/Uncommon/Rare/Legendary; no client-triggered spawn                  | Server                                                                                                        |
+| S3 ChopService         | Validate axe, cooldown, range, alive state; accumulate contribution and select stump owner                         | Server                                                                                                        |
+| S4 StumpService        | Explicit Standing/Dropped/Held/Stored lifecycle; one stump per player; pickup/drop/carry and valid-ground recovery | Server                                                                                                        |
+| S5 BatService          | Only valid carrier targets on the track; cooldown, range, zone and state validation; no lobby attacks              | Server                                                                                                        |
+| S6 Delivery/Gate       | Server verifies carrier and crossing into the safe lobby before storing/converting                                 | Server                                                                                                        |
+| S7 SeedMachine         | Convert owned delivered stumps into seed/specimen inventory using approved rules                                   | Server                                                                                                        |
+| S8 PlotService         | Plant only owned seeds inside owned plot; validate reach, ground and placement; uproot per approved rules          | Server                                                                                                        |
+| S10 IncomeService      | Per-second income from planted trees; server time, caps and persistence-safe accrual                               | Server                                                                                                        |
+| First-session Director | Guided 0–15 minute flow, scripted Elder Mossroot and rival; one scripted instance per player/session as specified  | Server owns state; client presents                                                                            |
+| HUD/controllers        | Coins, income rate, carry state, objective, bat action, shop/upgrade prompts, leave; touch-first layout            | Client presentation/input                                                                                     |
 
 Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect actual production-place modules and call sites before adding or changing any system. Do not create a parallel service architecture if an existing module already owns the responsibility.
 
