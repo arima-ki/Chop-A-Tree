@@ -11,13 +11,6 @@ epoch: 1797641907467
 modelKey: ""
 ---
 
-**user**: wsp copilot
-[Context: Notes: ChopATree-Vault-Claude/ChopATree-Vault/02 Game/01 World and Content/Content Registry.md]
-[Timestamp: 2026/12/19 08:58:27]
-
-**ai**: 
-<errorChunk>Model request failed: No chat model enabled. Enable a model under Settings → Basic → Agents → Quick Chat, or add one on the BYOK tab.</errorChunk>
-[Timestamp: 2026/12/19 08:58:27]
 > [!warning] Historical v0.3 reference — Master Guide v1.1 governs
 > This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
 
@@ -36,14 +29,14 @@ Everything is **Not started**. Statuses: Not started · In progress · Imported 
 | 6 | Seraph Haven | White, gold, sky pink | Halo Poplar | Dawn Aspen | Cloudbloom | Tree of Life | Seraph Crown |
 
 ## Visual standard by rarity
-| Class | Model | Effects and audio |
-|---|---|---|
-| Common | One shared kit mesh per biome | Ambient leaf drift, standard fall sound |
-| Uncommon | Shared mesh, unique canopy material | One small ambient particle |
-| Rare | Unique silhouette | Soft glow, falling leaves, fall dust, distinct sting |
-| Secret | Unique hero model | Distance beacon column, arrival effect, hero fall, announcement horn |
-| Colossal | Huge hero model with damage-stage variants | Ground tremor, light pillar, stage effects, collapse, stump with column beam |
-| Mutation transformation | Mutated look | One transformation moment on planting |
+| Class                   | Model                                      | Effects and audio                                                            |
+| ----------------------- | ------------------------------------------ | ---------------------------------------------------------------------------- |
+| Common                  | One shared kit mesh per biome              | Ambient leaf drift, standard fall sound                                      |
+| Uncommon                | Shared mesh, unique canopy material        | One small ambient particle                                                   |
+| Rare                    | Unique silhouette                          | Soft glow, falling leaves, fall dust, distinct sting                         |
+| Secret                  | Unique tree model                          | Distance beacon column, arrival effect, hero fall, announcement horn         |
+| Colossal                | Huge hero model with damage-stage variants | Ground tremor, light pillar, stage effects, collapse, stump with column beam |
+| Mutation transformation | Mutated look                               | One transformation moment on planting                                        |
 
 **Production priority:** 1 Tree of Life + shared colossal kit · 2 falls and stump drops · 3 six Secret trees · 4 six mutation transformations · 5 six Rare trees · 6 biome environment kits · 7 Uncommon variants · 8 Common kits.
 
@@ -62,13 +55,13 @@ Rarity label → name (mutation, size, species) → income/s → "1 in N" line. 
 - Equipped-pet HUD: compact pet icon/card with name, rarity and passive benefit; capacity OPEN.
 - UI inspiration: owner screenshot selects only Shop, Index, bottom-left currency and right-side Animals/equipped-pet area. See [[Tree Index, Pet Index and HUD Specification]].
 
-## Deferred content
+## APPROVED content
 Eggs: Wild (Common), Enchanted (Uncommon), Ancient (Rare), Primal (Rare), Mystic (Legendary), Eternal (Mythic). Pets not designed.
 
 ## Asset checklists
 - **Animations:** swing axe, swing bat, carry (idle/walk), hauling loop, ragdoll and fling, plant, shovel, colossal stages and collapse
 - **UI:** HUD (coins, +rate, carry, bat button, objective arrow, boost indicator, Leave), toast, specimen card, four shop windows, Robux catalog, seed machine panel, pedestal tooltip, Tree Index, Pet Index, equipped-pet HUD, boards, goals, offline earnings toast
-- **Audio:** chop hit, tree fall, pickup, bat swing/hit, fling, lobby entry, convert tick, plant, income tick, purchase, four weather stings, spectacle horn, colossal stage sounds, discovery chime
+- **Audio:** chop hit, tree fall, pickup, bat swing/hit, fling, lobby entry, convert tick, plant, income tick, purchase, four weather stings, spectacle horn, colossal stage sounds, discovery chime, hud taps, map's background audio.
 - **VFX:** hit sparks, fall dust, Greedmark beacon, fling trail, weather, struck-area indicator, totem radius ring, colossal pillar + tremor, mutation transformations
 - **Models:** biome kits, trees, stumps, seeds, axes, bat, shovel, stations, seed machine, shops, fence and sign, totems, pedestals, Colossal hero models
 

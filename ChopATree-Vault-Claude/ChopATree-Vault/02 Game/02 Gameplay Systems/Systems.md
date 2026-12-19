@@ -79,16 +79,18 @@ Records discovery and lifetime collection history, not possession. Species disco
 | Corrupted | Biome hazard | DEFERRED |
 | Aging trees | | REJECTED |
 
-## S17 Rankings, challenges, goals (PROPOSED)
-Boards: lifetime, seasonal, weekly "rising". Server challenges scale with player count. Three daily + one weekly goal, coin rewards scaled to income. Missed day costs only that day's reward.
+## S17 Rankings, challenges, goals (APPROVED)
+Boards: all-time, seasonal, weekly leadervosrds. Server challenges scale with player count. Three daily + one weekly goal, coin rewards scaled to income. Missed day costs only that day's reward.
 
 ## S18 Event types
-- **Colossal Tree Event** (PROPOSED, Phase 4): huge silhouette, five stages, arrival warning (~20 s tremor + beam, DRAFT), collapse, valuable stump. Winner delivers a Colossal Stump → specimen locked to Gigantic + Celestial. Flagship hero: Tree of Life.
+- **Colossal Tree Event** (APPROVED, Phase 4): huge silhouette, five stages, arrival warning (~20 s tremor + beam, DRAFT), collapse, valuable stump. Winner delivers a Colossal Stump → specimen locked to Gigantic + Celestial. Flagship hero: Tree of Life.
 - **World Tree Siege** (DEFERRED, Phase 6): shared credit, 10% qualifies, reward never the stump.
 - **Golden Tree Rush** (DEFERRED, Phase 6). **Seasonal framework** (PROPOSED, Phase 6). **Species behaviors** (DEFERRED).
 
 ## S19 Eggs and pets
-Owner kept them. No Egg shop among the first four; placement OPEN; pets not designed. Needs the OPEN gate (split balance or earn-only) and a Roblox policy check before building.
+**(OPEN)**
+Owner's new decision; 
+egg shop is open and is included in the 4 shopsm placement OPEN: pets not designed. Needs the OPEN gate (split balance or earn-only) and a Roblox policy check before building.
 
 ## S20 Tap-chop timing
 Approved for after the core is stable. Server-side lag tolerance and anti-autoclick check.

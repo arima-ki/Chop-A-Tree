@@ -104,7 +104,7 @@ Study only:
 
 Ignore the Daily Rewards window, level bar, bottom-right boosts, and all unrelated UI.
 
-The screenshot is an inspirational reference for layout and visual hierarchy, not a pixel-perfect specification. Do not copy its unrelated features. Use bright, readable Roblox-style UI, clear rarity differentiation, recognizable locked silhouettes, consistent cards, large touch targets, and mobile-first responsive layout.
+The screenshot is an inspirational [[]]reference for layout and visual hierarchy, not a pixel-perfect specification. Do not copy its unrelated features. Use bright, readable Roblox-style UI, clear rarity differentiation, recognizable locked silhouettes, consistent cards, large touch targets, and mobile-first responsive layout.
 
 The screenshot binary is not embedded in this text record. It remains an owner-supplied conversation attachment; the design meaning and selected regions are recorded here. If the image is later added to the repository, store it under the vault's asset/reference convention and update this note with an Obsidian-relative embed.
 

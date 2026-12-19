@@ -26,14 +26,14 @@ source: nugget_concept.pdf (Economy tab)
 - Coins are a double; above ~9 × 10^15 integers stop being exact. Amber at 2.3 × 10^15 is close, so coin math needs care. Short notation K, M, B, T, Qa.
 
 ## Tiers
-| Tier | Biome | HP | Base rate/s | Concurrent trees | Respawn |
-|---|---|---|---|---|---|
-| 1 | Mossroot Glade | 50 | 1 | 14 | 15 s |
-| 2 | Emberleaf Woods | 150 | 125 | 12 | 30 s |
-| 3 | Sunscar Dunes | 450 | 15,625 | 10 | 45 s |
-| 4 | Glimmervault | 1,350 | 1.95 M | 8 | 60 s |
-| 5 | Moonwhisper Grove | 4,050 | 244 M | 6 | 75 s |
-| 6 | Seraph Haven | 12,150 | 30.5 B | 4 | 90 s |
+| Tier | Biome             | HP     | Base rate/s | Concurrent trees | Respawn |
+| ---- | ----------------- | ------ | ----------- | ---------------- | ------- |
+| 1    | Mossroot Glade    | 50     | 1           | 14               | 15 s    |
+| 2    | Emberleaf Woods   | 150    | 125         | 12               | 30 s    |
+| 3    | Sunscar Dunes     | 450    | 15,625      | 10               | 45 s    |
+| 4    | Glimmervault      | 1,350  | 1.95 M      | 8                | 60 s    |
+| 5    | Moonwhisper Grove | 4,050  | 244 M       | 6                | 75 s    |
+| 6    | Seraph Haven      | 12,150 | 30.5 B      | 4                | 90 s    |
 
 ## Types and sizes
 | Type | Spawn | HP | Income |
@@ -52,29 +52,29 @@ source: nugget_concept.pdf (Economy tab)
 
 Luck multiplies the weight of every size above Small, then renormalises: ×1.5 → 72.7/20.5/6.1/0.7 · ×2 → 66.7/25/7.5/0.8 · ×4 → 50/37.5/11.3/1.3 · ×7 → 36.4/47.7/14.3/1.6.
 
-## Mutations (income multipliers PROPOSED, weather luck approved)
-| Mutation | Source | Luck (size roll) | Income |
-|---|---|---|---|
-| Windborne (Galewind) | Strike | ×1.5 | ×1.5 |
-| Gilded (Midas Rain) | Strike | ×2 | ×2 |
-| Stormbark (Thunderstorm) | Strike | ×4 | ×3 |
-| Crimson (Bloodmoon) | Strike | ×7 | ×4 |
-| Notorious | Stump stolen ≥ 2× | none | ×1.25 |
-| Celestial | Colossal stump | locked Gigantic | ×2.5 |
+## Mutations (income multipliers APPROVED, weather luck approved)
+| Mutation                 | Source            | Luck (size roll) | Income |
+| ------------------------ | ----------------- | ---------------- | ------ |
+| Windborne (Galewind)     | Strike            | ×1.5             | ×1.5   |
+| Gilded (Midas Rain)      | Strike            | ×2               | ×2     |
+| Stormbark (Thunderstorm) | Strike            | ×4               | ×3     |
+| Crimson (Bloodmoon)      | Strike            | ×7               | ×4     |
+| Notorious                | Stump stolen ≥ 2× | none             | ×1.25  |
+| Celestial                | Colossal stump    | locked Gigantic  | ×2.5   |
 
 Colossal specimen = Secret ×3 × Gigantic ×5 × (1 + 1.5) = ×37.5. Worst case ×75 is trimmed by the ×40 ceiling. At the ceiling: T4 78 M/s, T5 9.8 B/s, T6 1.2 T/s.
 
-## Axes (PROPOSED prices)
-| # | Axe | Damage | Price |
-|---|---|---|---|
-| 1 | Basic | 10 | Free |
-| 2 | Stone | 30 | 2,000 |
-| 3 | Arcane | 90 | 970,000 |
-| 4 | Obsidian | 270 | 7.3 B |
-| 5 | Supreme | 810 | 9.7 T |
-| 6 | Amber | 2,430 | 2.3 Qa |
+## Axes (APPROVED prices)
+| #   | Axe      | Damage | Price   |
+| --- | -------- | ------ | ------- |
+| 1   | Basic    | 10     | Free    |
+| 2   | Stone    | 30     | 2,000   |
+| 3   | Arcane   | 90     | 970,000 |
+| 4   | Obsidian | 270    | 7.3 B   |
+| 5   | Supreme  | 810    | 9.7 T   |
+| 6   | Amber    | 2,430  | 2.3 Qa  |
 
-## Hauling stations and Run Multiplier (DRAFT)
+## Hauling stations and Run Multiplier (APPROVED)
 | Station | SP/s | Price |
 |---|---|---|
 | Wooden | 1 | Free |
@@ -98,7 +98,7 @@ Minutes of continuous training to reach walk speed 36 (66,667 SP): Wooden ×1 1,
 
 ## Robux products
 - Speed: 2×/4×/6×/8× for **20/50/100/200 Robux** (approved). Model 1 approved; direct-movement Model 2 not recommended. Honest read: earned multiplier reaches ×2 at level 3 and ×6 at level 8, so the speed ladder is a low-ticket early convenience, not the main revenue source.
-- Coins: **30,000 for 50 R**, **100,000 for 200 R**, scaling with progression. PROPOSED rule: each pack grants the larger of its starting amount and fixed hours of current income (~2 h small, ~7 h large). **Value-ladder problem OPEN:** 7 h for 200 R is worse value than 2 h for 50 R (fix: 8 h, or price 175 R). A scaling pack never buys an axe.
+- Coins: **30,000 for 50 R**, **100,000 for 200 R**, scaling with progression. APPROVED rule: each pack grants the larger of its starting amount and fixed hours of current income (~2 h small, ~7 h large). **Value-ladder problem OPEN:** 7 h for 200 R is worse value than 2 h for 50 R (fix: 8 h, or price 175 R). A scaling pack never buys an axe.
 
 ## Totems (DRAFT; luck gate OPEN)
 Price = 7,200 × 6 × R(t) × income bonus (not in pace model, likely re-priced).
@@ -111,7 +111,7 @@ Price = 7,200 × 6 × R(t) × income bonus (not in pace model, likely re-priced)
 | Moonwhisper Shrine | 5 | 40% | +80%, ×2, offline cap +1 h | 8.4 T |
 | Seraph Crown | 6 | 50% | +100%, ×2.5, mutation 2%, offline cap +2 h | 1.3 Qa |
 
-## Spectacle and goals (DRAFT)
+## Spectacle and goals (APPROVED)
 Director roll every 3 min; Colossal about one per 44 min. Event HP = target time × combined damage/s of eligible players × engagement (target 75 s, engagement 0.6). Example: 4 players with Obsidian axes (450 dmg/s each) → HP 81,000. Participation pool = 900 s × R(t) × 3, split by share, 10% to qualify. Daily goal = 10 min of income; weekly = 60 min.
 
 ## Simulation (model output only)
