@@ -1,3 +1,18 @@
+# 2026-12-19 — R4 shutdown-aware release rework and Mock verification (ChatGPT / Rustudio)
+
+- Resumed from the merged R4 pause checkpoint. Read the R4 plan, candidate verification, live evidence template, source archive, Phase Tracker and Batch B overview.
+- Starting Rustudio: isolated PlaceId 122381743902063, UniverseId 10787052135, displayed v57, Edit mode, 1,334 instances, `unsaved_changes=false`. Final state: Edit mode, v57, 1,334 instances, `unsaved_changes=true`. No cloud save or publication.
+- Removed the owner-only `PreserveProfileForShutdownTest` bypass from Config, Data, Main and Probe. Data now routes PlayerRemoving through a one-Heartbeat handoff, then calls `Profile:EndSession()` only when `ProfileStore.IsClosing` is false.
+- DataTests now covers ordinary leave and simulated shutdown-handoff paths.
+- Compiler: Config 2 functions, Data 29, Main 1, Probe 30, DataTests 34; all returned `ok=true` (**5/5 PASS**).
+- Studio Play assertions: Studio true, `UseLiveStoreInStudio=false`, ProfileStore NoAccess, `storeIsMock()=true`. Data suite: **52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**. Output seq185/186 are new lifecycle PASS lines; seq218/219 are summaries.
+- Roblox docs do not guarantee PlayerRemoving/BindToClose ordering; one Heartbeat is only a candidate mitigation. Actual shutdown remains unverified.
+- Fresh Play emitted client-labelled `Data.init failed: DataStore can't be accessed from client` with an old bundle path (seq142–146); no project LocalScript/client caller found in the inspected hierarchy. Record as unresolved Rustudio source-context anomaly; do not weaken server/client boundaries.
+- No R4 key/profile access, live B1/B2/B3/B4/B6/B7/B10, production edits, purchases, receipts, analytics, Robux or asset operation. Main PlaceId 99568640958553 untouched.
+- Full record: [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]]; exact source archive: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]]. Next step requires owner approval for saving/publishing and the single-use R4 live shutdown/cleanup procedure.
+
+---
+
 # 2026-12-18 — Batch B R3 keepalive build prepared and saved as version 54 (ChatGPT / Rustudio)
 
 - Owner explicitly authorized isolated R3 preparation/publication and supplied keepalive UserId `1673651023`. Owner UserId remains `1692466097`; the keepalive is a no-profile account only.
