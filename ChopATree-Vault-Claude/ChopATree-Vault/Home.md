@@ -4,7 +4,7 @@ tags:
   - home
   - moc
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # Chop A Tree — Vault Home
@@ -13,11 +13,11 @@ updated: 2026-12-18
 > Record project decisions, specifications, handoffs, session logs, assets, and verified progress in this vault. Add a dated session note at the end of every working session.
 
 > [!success] Current evidence-backed status
-> **Phase 0 — Accepted for progression; not fully accepted.** Batch A is PASS WITH EVIDENCE LIMITATIONS: Loader failure and real RemoteEvent validation passed; rate-limit procedure remains PARTIAL. Tier B's synthetic cross-server handoff passed its narrow test. R2 remains B1/B2/B3 PASS, B5 UNVERIFIED, B4/B10 NOT TESTED, with cleanup unknown. R3 B1–B5 and B10 passed in isolated PlaceVersion 55; B2/B3/B5 are owner-reported and B1/B4/B10 screenshot-inspected. The R3 exact key was cleaned and absence verified. See [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[Phase Tracker]] and [[Dev Log]].
+> **Phase 0 — Accepted for progression; not fully accepted.** Batch A is PASS WITH EVIDENCE LIMITATIONS: Loader failure and real RemoteEvent validation passed; rate-limit procedure remains PARTIAL. Tier B's synthetic cross-server handoff passed its narrow test. R2 remains B1/B2/B3 PASS, B5 UNVERIFIED, B4/B10 NOT TESTED, with cleanup unknown. R3 B1–B5 and B10 passed in isolated PlaceVersion 55; its exact key was cleaned and absence verified. R4 (published PlaceVersion 58) is **PARTIAL**: B1/B4 PASS; B6/B7/B10 UNVERIFIED; B10 cleanup state UNKNOWN. R4 is consumed; next attempt needs a fresh namespace/marker and fresh approval. See [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[Phase Tracker]] and [[Dev Log]].
 
 
-> [!warning] 2026-12-18 — Production/test work paused at Batch B R4 preparation
-> Current R4 candidate is not live-tested or confirmed saved/published. Rustudio reports isolated PlaceVersion 55 and `unsaved_changes=true`; the candidate requires 56+. Five current scripts compile; the new deferred-release assertion is still individually UNVERIFIED. Resume from [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]; review the Data release plan deviation before any save/publish/live step.
+> [!warning] 2026-12-19 — R4 live attempt paused PARTIAL
+> Published isolated PlaceVersion 58. B1/B4 PASS; B6/B7/B10 UNVERIFIED; B10 cleanup state UNKNOWN. Do not replay the single-use R4 marker/key. Continue with a fresh namespace/marker and fresh owner approval. Full evidence: [[06 Session Log/Batch B R4 Partial Live Attempt and Pause 2026-12-19|R4 partial live attempt and pause]].
 
 ## Current production state
 

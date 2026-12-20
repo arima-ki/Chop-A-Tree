@@ -1,3 +1,33 @@
+# 2026-12-19 — Batch B R4 partial live attempt and pause (ChatGPT / owner)
+
+- Owner-authorized single-use R4 live sequence was attempted in isolated ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, published PlaceVersion 58. Namespace: P0_PlayerProfiles_BatchB_20261218_R4; exact owner key: P0B_R4_Player_1692466097; marker: P0B-20261218-R4.
+- B1 PASS — screenshot-inspected in the friend's observer server. Exact place/universe/version, owner, namespace and designated no-profile observer configuration were accepted.
+- B4 PASS — screenshot-inspected. Fresh owner JobId 2d8ed004-be64-4bd2-b388-46d767349978 read the confirmed marker from first owner JobId 2509235f-ae50-4441-b31d-49a9cc24f76.
+- Direct B2/B3 PASS log lines were not captured in retained screenshots. B4 proves marker readback on a fresh server but does not substitute for the direct setup logs. R4 B5 was not run; R3 already supplied sequential PlayerRemoving evidence.
+- B6 UNVERIFIED — observer server JobId fa6a92fb-29e3-41db-8f89-46cb7e861817 logged that the read-only view lacked the exact R4 confirmed marker or its JobId did not match the active session. B6 remains read-only GetAsync, not a competing StartSessionAsync test.
+- B7 UNVERIFIED — fresh owner server log stated that no confirmed ProfileStore Shutdown save marker was found. No controlled-shutdown PASS is claimed.
+- B10 UNVERIFIED; cleanup state UNKNOWN — owner left the fresh server, but no B10 evidence was obtained. The expected JobId was no longer listed. A different server JobId d335a768-6649-46ec-879d-1ee7775988ae appeared shut down and had no B10 result. No evidence confirms exact-key removal followed by uncached raw GetAsync absence readback.
+- No manual key deletion was performed. No production data/place, other player key, purchase, receipt, analytics or Robux operation occurred.
+- Owner requested pause and continuation on another day. R4 is consumed as a single-use run; do not replay its marker/key. A future attempt needs a fresh namespace/marker and fresh owner approval.
+- Full record: [[06 Session Log/Batch B R4 Partial Live Attempt and Pause 2026-12-19|R4 partial live attempt and pause]]. Phase Tracker, Batch B Overview, Phase 0 Overview and Home were updated in the same documentation change.
+
+---
+
+# 2026-12-19 — R4 shutdown-aware release rework and Mock verification (ChatGPT / Rustudio)
+
+- Resumed from the merged R4 pause checkpoint. Read the R4 plan, candidate verification, live evidence template, source archive, Phase Tracker and Batch B overview.
+- Starting Rustudio: isolated PlaceId 122381743902063, UniverseId 10787052135, displayed v57, Edit mode, 1,334 instances, `unsaved_changes=false`. Final state: Edit mode, v57, 1,334 instances, `unsaved_changes=true`. No cloud save or publication.
+- Removed the owner-only `PreserveProfileForShutdownTest` bypass from Config, Data, Main and Probe. Data now routes PlayerRemoving through a one-Heartbeat handoff, then calls `Profile:EndSession()` only when `ProfileStore.IsClosing` is false.
+- DataTests now covers ordinary leave and simulated shutdown-handoff paths.
+- Compiler: Config 2 functions, Data 29, Main 1, Probe 30, DataTests 34; all returned `ok=true` (**5/5 PASS**).
+- Studio Play assertions: Studio true, `UseLiveStoreInStudio=false`, ProfileStore NoAccess, `storeIsMock()=true`. Data suite: **52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP**. Output seq185/186 are new lifecycle PASS lines; seq218/219 are summaries.
+- Roblox docs do not guarantee PlayerRemoving/BindToClose ordering; one Heartbeat is only a candidate mitigation. Actual shutdown remains unverified.
+- Fresh Play emitted client-labelled `Data.init failed: DataStore can't be accessed from client` with an old bundle path (seq142–146); no project LocalScript/client caller found in the inspected hierarchy. Record as unresolved Rustudio source-context anomaly; do not weaken server/client boundaries.
+- No R4 key/profile access, live B1/B2/B3/B4/B6/B7/B10, production edits, purchases, receipts, analytics, Robux or asset operation. Main PlaceId 99568640958553 untouched.
+- Full record: [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]]; exact source archive: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]]. Next step requires owner approval for saving/publishing and the single-use R4 live shutdown/cleanup procedure.
+
+---
+
 # 2026-12-18 — Batch B R3 keepalive build prepared and saved as version 54 (ChatGPT / Rustudio)
 
 - Owner explicitly authorized isolated R3 preparation/publication and supplied keepalive UserId `1673651023`. Owner UserId remains `1692466097`; the keepalive is a no-profile account only.

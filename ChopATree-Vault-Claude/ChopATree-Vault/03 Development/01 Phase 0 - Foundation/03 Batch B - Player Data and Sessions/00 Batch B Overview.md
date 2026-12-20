@@ -2,8 +2,8 @@
 title: Phase 0 Batch B — Player Data and Sessions
 tags: [development, phase0, batch-b, overview]
 created: 2026-12-17
-updated: 2026-12-18
-status: R3 B1–B5 and B10 live pass; broader Batch B acceptance remains incomplete
+updated: 2026-12-19
+status: R4 live attempt PARTIAL; B6, B7 and B10 UNVERIFIED; continuation required
 ---
 
 # Batch B — Player Data and Sessions
@@ -20,12 +20,26 @@ Batch B has **partial acceptance evidence; it is not fully complete**. Keep the 
 | R3 v54 source preparation | Saved source snapshots and integrated test build; 20/20 targeted MOCK checks PASS; 11 relevant scripts/modules compile PASS. | Preparation/source evidence only. The published live server evidence is PlaceVersion 55. |
 | R3 live execution | B1–B5 and B10 PASS in isolated PlaceVersion 55. | Evidence provenance varies; B2/B3/B5 are owner-reported. See the dated R3 live closeout. |
 
-| R4 candidate preparation (2026-12-18) | **PARTIAL / PAUSED** — five current edited scripts compile; Data module output 50/0/4; new deferred-release assertion individually UNVERIFIED; all R4 LIVE checks UNVERIFIED. | Current Rustudio Edit DataModel only; published baseline v55, candidate requires v56+, `unsaved_changes=true`; no R4 live run or verified final save/publish. See [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]. |
+| R4 live attempt (2026-12-19) | **PARTIAL — B1/B4 PASS; B6/B7/B10 UNVERIFIED.** | Published isolated PlaceVersion 58. B2/B3 direct logs not retained; B5 not repeated. Exact-key cleanup state UNKNOWN. R4 marker/key consumed; do not replay. See [[06 Session Log/Batch B R4 Partial Live Attempt and Pause 2026-12-19|R4 partial live attempt and pause]]. |
 
+## R4 live attempt — partial closeout (2026-12-19)
 
-## R4 paused candidate — current checkpoint (2026-12-18)
+The shutdown-aware candidate was saved/published as isolated test-place PlaceVersion **58** and the owner-authorized single-use R4 live sequence was attempted. Result: **PARTIAL — EVIDENCE INCOMPLETE**.
 
-R4 is a preparation-only candidate, not a completed live run. The current Rustudio Edit DataModel contains the later R4 source edits. Five current scripts compile, but the exact new deferred-release assertion has not been individually confirmed in Output. Rustudio reports the isolated place at PlaceVersion 55 and `unsaved_changes=true`; R4 Main/Probe require version 56 or later.
+- **B1 PASS** — screenshot-inspected; exact place/universe/version and designated owner/observer configuration accepted.
+- **B4 PASS** — screenshot-inspected; fresh JobId 2d8ed004-be64-4bd2-b388-46d767349978 read the marker from first JobId 2509235f-ae50-4441-b31d-49a9cc24f76.
+- **B2/B3:** direct PASS log lines were not retained. B4 confirms marker readback, but direct setup evidence remains incomplete.
+- **B5 NOT RUN in R4:** not repeated because R3 already supplied sequential PlayerRemoving evidence.
+- **B6 UNVERIFIED:** observer server fa6a92fb-29e3-41db-8f89-46cb7e861817 reported that the read-only view lacked the exact confirmed marker or the JobId did not match the active session.
+- **B7 UNVERIFIED:** fresh-server profile load found no confirmed ProfileStore Shutdown save marker. No controlled-shutdown PASS was demonstrated.
+- **B10 UNVERIFIED; cleanup state UNKNOWN:** owner left the fresh server, but no B10 log confirmed removal of the exact R4 owner key and uncached absence readback. The expected server was no longer listed; a different shut-down server had no B10 entry. Server disappearance is not proof of key removal.
+- No manual DataStore deletion was performed. No production data/place, other player key, purchases, receipts, analytics or Robux were touched.
+
+**Continuation:** R4 is single-use and consumed. Do not replay the same R4 marker/key. A future live attempt requires a fresh namespace and marker plus fresh owner approval. Continue B6, B7 and B10 after reviewing [[06 Session Log/Batch B R4 Partial Live Attempt and Pause 2026-12-19|R4 partial live attempt and pause]].
+
+## R4 original paused candidate — historical checkpoint (2026-12-18)
+
+This following section preserves the **2026-12-18 pause state** and is historical. It was superseded by the 2026-12-19 shutdown-aware rework and Mock verification in [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]]. The updated source snapshot is [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]]. The candidate remains unsaved/unpublished at published baseline v57. All R4 live checks remain UNVERIFIED.
 
 - Preparation authorization: [[01 Plans and Approvals/Batch B R4 Preparation Authorization and Scope 2026-12-18]]
 - B6/B7 design and owner procedure: [[05 R4 Candidate/Batch B R4 B6-B7 Candidate Plan 2026-12-18]]
