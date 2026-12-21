@@ -605,7 +605,7 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | D54 | Codex is assigned a combined end-to-end engineering role covering code construction, architecture, repository edits, Rustudio operation (when connected), testing, verification and documentation. This records project authority only; actual GitHub/Rustudio account permissions and tool availability must be separately configured and verified. One active writer and one active Studio editor remain mandatory. |
 | D55 | Master Guide v1.4 is the single active design authority. Earlier separate guide snapshots are retired from the current repository workflow; the v1.0 snapshot file is removed. Git commit history is retained and is not rewritten. |
 
-D34–D38 remain active unless explicitly superseded: six fixed plots, six-player server target, repaired map-source authority, and owner/modeler asset ownership. D21's egg/pet deferral is superseded by D40 only to the extent that Egg Shop is reopened and content is now OPEN for owner-led production; no egg/pet contents, pricing or acquisition method are invented here.
+D34–D38 remain active unless explicitly superseded: six fixed plots, six-player server target, repaired map-source authority, and owner/modeler asset ownership. **D36 is partially superseded by D53:** the earlier deferral of shops from the map work batch is lifted only for the four approved shop building placements; seed machines and hauling stations remain deferred, and shop interfaces are still not approved. D38 continues to assign visual asset creation/placement to the owner and appointed modelers. D21's egg/pet deferral is superseded by D40 only to the extent that Egg Shop is reopened and content is now OPEN for owner-led production; no egg/pet contents, pricing or acquisition method are invented here.
 
 ### 12.2 Deferred, open and rejected
 
@@ -660,7 +660,7 @@ CR1–CR19 below record earlier reconciliations from v1.3 and remain historical.
 | R4 | Number precision | Cap 9 quadrillion, short notation (D28) | Before Phase 3 |
 | R5 | Weak monetization value | Honest catalog, retune packs from data | Low conversion |
 | R6 | Pay-to-win perception | Deterministic sinks, training-only speed, small luck effect | Complaints |
-| R7 | Greedmark harassment or low population | Carrier-only bats, immunity windows, scripted rival | Early drop at funnel steps 2 to 5 |
+| R7 | Greedmark harassment or low population | Biome-only bat combat, lobby safe zone, line-of-sight validation and per-player immunity windows | Harassment reports or early drop at funnel steps 2 to 5 |
 | R8 | Spectacle too heavy for phones | Effect tiers, budgets, 10-minute phone test | Under 30 FPS |
 | R9 | Scope too big for four developers | Cut order, phases, functional kits | A phase slips |
 | R10 | Announcement fatigue | One spectacle at a time, one toast | Players mute or ignore |
