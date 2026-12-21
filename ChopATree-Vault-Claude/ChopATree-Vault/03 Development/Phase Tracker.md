@@ -19,7 +19,7 @@ updated: 2026-12-21
 >
 > **Open design/data blockers:** Legendary stump lifetime only for Tiers 1–3; whether an expired source-tree spawn slot remains vacant or may be filled by a different tree; six-tier spawn/hatch odds and rarity-specific HP/income/pet values (Secret 0.01% was an example only); mutation-by-rarity multiplier matrix; final six-level hauling cost/output/movement curve (owner says prices are final, but the exact six-row table is absent); totem prices/higher-biome cooldowns/location/ownership; coin-pack grant arithmetic and nine-hour interpretation; global leaderboard metric definitions/tie rules/update cadence/storage; Colossal reward values/eligibility and whether the physical stump/specimen/Celestial mutation is shared; S3 contributor threshold and ownership/tie rules; chop echo sound design; Egg Shop contents/currency/prices/odds/acquisition and paid-random policy review; temporary paid Speed effect under D51; Tree Index mutation discovery trigger and completion denominators; actual Codex GitHub/Rustudio permissions. See Conflicts and Superseded C20–C36.
 >
-> **Review branch:** `docs/owner-design-reconciliation-v1-4-2026-12-21`. The work is not merged to `main`; it still requires repository-wide consistency review and owner review.
+> **Review branch / PR:** `docs/owner-design-reconciliation-v1-4-2026-12-21` · [Draft PR #65](https://github.com/arima-ki/Chop-A-Tree/pull/65). GitHub reports 34 changed files; branch is 72 commits ahead of `main`, 0 behind. The PR is open/DRAFT and not merged. Owner review is required.
 
 
 > [!warning] 2026-12-19 — Batch B R4 live attempt paused PARTIAL
