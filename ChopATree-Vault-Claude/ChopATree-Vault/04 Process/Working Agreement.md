@@ -14,15 +14,18 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 | 5 | 2026-12-13 | Made this a shared cross-agent agreement; corrected stale GitHub verification instructions | Vault link and consistency audit |
 | 6 | 2026-12-17 | Reconciled roles, canonical design authority, current status sources, monetization and historical pending-item references with Master Guide v1.1 and Decisions D1–D33 | Documentation consistency audit and owner authorization |
 | 7 | 2026-12-17 | Added a mandatory beginner-friendly owner-facing explanation standard while preserving full engineering detail (section 15) | Owner instruction; shared agent communication update |
+| 8 | 2026-12-21 | Reconciled authority to Master Guide v1.4; recorded D39–D55; assigned Codex as primary end-to-end engineering executor and clarified actual-permission limits | Owner instructions; v1.4 consistency audit |
 
 
 ## 1. Identity and purpose
-- Chop A Tree is a Roblox multiplayer game for PC and mobile, designed for up to 8 players per server.
-- The owner is project director and final authority for vision, scope, priorities, monetization, live services, publishing and approvals.
-- **ChatGPT is the active implementation/operator and verification lead** for Rustudio, GitHub, testing and project records when connected and explicitly authorized for the task.
-- Claude accounts provide separate design/documentation, architecture, technical investigation and independent QA/code-review support. Their specific task assignments are established in [[04 Process/AI Team and Handoffs|AI Team and Handoffs]].
-- One active writer per task and one active Studio editor. Do not edit the same files or live Studio place concurrently.
-- This agreement governs collaboration and process. It does not override the current design authority or prove implementation.
+- Chop A Tree is a Roblox multiplayer game for PC and mobile, designed for up to six concurrent players per server (D35).
+- The owner is project director and final authority for vision, scope, priorities, economy, monetization, live services, publishing and approvals.
+- **Codex is the primary end-to-end engineering executor** for assigned tasks: architecture/planning, implementation code, repository edits, Rustudio operation when connected, debugging, testing, verification and documentation. This combines the former ChatGPT and Claude execution task scopes.
+- **ChatGPT provides independent technical review, QA and oversight.** It must not write the same task concurrently with Codex.
+- **Claude accounts may provide an independent architecture/design/review second opinion when assigned.** Assume regular Claude only; do not assume Claude Code, terminal, autonomous repository editing or Rustudio access.
+- The role assignment does not itself grant GitHub collaborator permission, connect a Rustudio session or provide tool access. Verify actual account permissions and tool connectivity before claiming access.
+- One active writer per task and one active Studio editor. Never edit the same files or live Studio place concurrently.
+- This agreement governs collaboration and process. It does not override current design authority or prove implementation.
 
 ## 2. Environment (hard constraint)
 - The owner works in Roblox Studio only through Rustudio on Android. No desktop Studio, terminal, Rojo, or Git workflow is assumed on the owner's side. Every workflow must work on a phone.
@@ -36,57 +39,61 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 - Note 2026-12-13 (E2, E3): the Rustudio window restarted between sessions (pid 21222, 13377, 22086). Re-run `session_info` at the start of each session.
 
 ## 3. Sources and where they live
+
 | Source | Location | Authority |
 |---|---|---|
-| Current game design | Vault note [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] | Current consolidated design authority |
-| Historical concept source, master v0.3 (61 pp) | Project doc `nugget_concept.pdf` | Historical provenance; superseded by Master Guide v1.1 |
-| Documentation vault | Repo `arima-ki/Chop-A-Tree` (resolves to `chop-a-tree`), branch `main`, path `ChopATree-Vault-Claude/ChopATree-Vault/` | Specs, decisions, logs. Not proof of implementation |
-| Attached vault ZIP | Session attachment (12-12) | Identical to the repo copy on 12-12 except `01 About Me/Son.md`, which is absent from the repo |
-| Engineering standards | Project docs `ro-engineer-SKILL.md`, `ro-engineer-support-pack.md` | Engineering references |
-| Operating rules | Project instructions, `Chop_A_Tree_Claude_Usage_Context.md` | Process rules |
-| Account memory export | Session attachment (12-12) | Historical continuity. Older than PDF v0.3 in several places |
-| Live implementation | Rustudio place 99568640958553 | What exists now |
-| Phase 0 static review (12-12) | Project doc `claude/phase0-static-review-2026-12-12.md` | Findings F1 to F8, static only (superseded in part by the closeout report) |
-| Historical Phase 0 closeout report (12-13) | Vault note `03 Development/01 Phase 0 - Foundation/10 Historical Closeout/Phase0-Closeout-Dec13.md` | Historical closeout snapshot; current acceptance status is maintained in Phase 0 Overview, Phase Tracker and Dev Log |
-| Pre-repair backup | Repo `main`, commit `a4399ef`, folder `ChopATree Backup (Phase 0)/Backup-2026-12-13/` (Net, Data, Analytics, AnalyticsTests, DataTests, MANIFEST.md); a second older backup commit `be31202` is also reported | Rollback copies of the ORIGINAL files. Not the repaired code. Verified 12-13: sizes, SHA-256 and check hashes match the manifest. Never restore them over the repaired live scripts |
+| Current game design | [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] | Sole active design authority |
+| Owner decisions | [[02 Game/06 Decisions and Governance/Decisions|Decisions]] | Dated approvals and supersessions D1–D55 |
+| Active conflicts | [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] | Current unresolved design/data dependencies |
+| Vault | Repo `arima-ki/Chop-A-Tree`, branch `main`, path `ChopATree-Vault-Claude/ChopATree-Vault/` | Specs, decisions, logs; not proof of implementation |
+| Engineering references | Project files `ro-engineer-SKILL.md`, `ro-engineer-support-pack.md` | Engineering process and safety |
+| Production instructions | Project instructions and `Chop_A_Tree_ChatGPT_Project_Production_Instructions.md` | Collaboration and operational rules |
+| Live implementation | Connected Rustudio place/session | What actually exists now |
+| Phase/evidence records | Phase Tracker, Phase 0 Overview, Dev Log and session evidence | Implementation and verification history |
 
-Repository identity is `arima-ki/Chop-A-Tree`, default branch `main`, with the vault under `ChopATree-Vault-Claude/ChopATree-Vault/`. Any recorded repository head or branch comparison in older evidence is historical; fetch the current `main` head before each task. Treat `main` as the owner's Obsidian synchronization branch and make AI-authored changes on a separate review branch.
-Memory note: the handoff named memory files `chop-a-tree-process.md`, `chop-a-tree-conflicts.md`, `chop-a-tree-dev-log.md` and `profile.md`. They do not exist in the memory this session can read (only `areas/chop-a-tree.md`); this agreement and the two report docs hold that content now.
+The repository default branch `main` is the owner's Obsidian synchronization branch. Fetch its current head before each task. AI-authored work uses a separate review branch; do not merge it without explicit owner approval.
+
+Historical backup records and evidence remain historical. Never restore an original pre-repair backup over repaired current scripts. Preserve exact rollback artifacts.
 
 ## 4. Source authority and conflict rules
+
 Order of authority:
-1. The owner's latest explicit instruction.
-2. Live project evidence, for any implementation claim.
-3. Current design authority: [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide]] v1.1, read together with approved items in the vault's Decisions note.
-4. Operating docs and engineering references.
-5. Recommendations, assumptions, general knowledge.
+1. Latest explicit owner instruction/approval.
+2. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] for current design rules.
+3. [[02 Game/06 Decisions and Governance/Decisions|Decisions]] for dated owner approvals and supersessions.
+4. Current Roblox place/scripts/runtime for implementation claims.
+5. Phase Tracker, Dev Log and evidence reports for verification state.
+6. Process/engineering references, then clearly labelled recommendations and general knowledge.
 
 Rules:
-- Master Guide v1.1 and approved Decisions entries govern current design. The v0.3 PDF and notes derived from it are historical; consult [[Conflicts and Superseded]] for known supersessions and unresolved conflicts.
-- Memory export, handoff messages and vault status pages are history or reports. A status line proves nothing about the current build.
-- Do not guess which account made a change. No tool exposes per-edit authorship here; attribute only what source, hashes, logs or commits show, and label the rest "reported by the owner".
-- If two authoritative sources conflict and the conflict affects implementation, state it and ask the owner. Never resolve it silently.
-
+- Master Guide v1.4 is the sole active Master Guide. Do not consult older Master Guide snapshots or the v0.3 PDF as working design specifications.
+- Supporting tabs are secondary references and must match v1.4 and current Decisions. If a supporting note conflicts, correct it; do not silently choose it over the Master Guide.
+- Live source/runtime proves what exists, not necessarily what is intended.
+- Do not guess authorship from Obsidian sync commits or shared Studio state.
+- If a current owner instruction or approved source is incomplete/ambiguous, record the exact issue in Conflicts and Superseded and ask before implementing behavior/economy that depends on it.
 
 ## 5. Core concept and systems
-- **Current design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]]. Read it before design, specification or implementation decisions. Approved decisions are recorded in [[02 Game/06 Decisions and Governance/Decisions|Decisions]].
-- Core identity: discover and race for valuable trees, contest the stump, carry it home, plant it, grow and display the specimen, then explore farther. The physical extraction and stump-contest loop is the product; income, weather, totems and collection support it.
-- The current collection interface is the **Index**, with Tree Index and Pet Index presentation. The Pet Index and equipped-pet HUD presentation do not approve pet acquisition, hatching, abilities or launch implementation; those remain DEFERRED/OPEN under D21 and D33.
-- Current system contracts and values belong in the Master Guide and their focused supporting notes. Supporting notes are secondary references; when they conflict, follow the Master Guide and approved Decisions.
-- The historical v0.3 PDF and its derived tabs are provenance/history, not current specifications. Read their supersession banners before consulting them.
-- Never infer implementation from design documentation. Verify code, Studio state and evidence separately.
 
+- Core identity remains the physical tree extraction, stump contest, carry-to-lobby, planting, passive income and collection loop.
+- Ordinary tree and pet rarity order is Common, Uncommon, Rare, Legendary, Mythical, Secret. Secret is a distinct top rarity. Colossal/event trees are separate from ordinary rarity tiers.
+- Egg Shop is included; six egg names/mappings are approved, but egg contents and pet content/design remain OPEN for owner-led production.
+- Stump expiry, open-biome bat targeting, local-only chop echo, hidden biome totems, Tree Index species/mutation discovery, global leaderboards, Colossal rewards, multiplicative mutation stacking, and six-level hauling progression are defined in Master Guide v1.4.
+- Four shop placements are approved. Shop interfaces are not approved. The purchase-processing mechanism is approved, but catalogs/prices require owner approval except for explicitly final axe and hauling prices.
+- S3 contribution rules and chop echo sound design remain DRAFT where specified. Do not treat them as final implementation requirements until resolved.
+- For missing values (rarity odds, Legendary stump lifetime, six-level hauling table, mutation-by-rarity matrix, totem prices/cooldowns, global board metrics, Colossal rewards and coin pack grants), follow the OPEN register. Do not invent or revive old numbers.
+- Distinguish design intent, implementation state and verification state in every report.
 
 ## 6. Approved engineering principles
-- Gameplay state, economy, grants, inventory, stumps and persistence are server-authoritative. The client sends intent only.
-- Every remote validates sender, type/shape, finite numbers, bounds, ownership, legal state, distance and rate limits. Types alone are not validation.
-- Purchase grants are handled server-side by one receipt path, are idempotent and durable, and are reported as granted only after the required save confirmation.
-- The approved paid catalog has exactly three Developer Product categories: **Speed, Coin and Luck**. The Luck product is the only paid probability modifier and must follow the odds-disclosure and restricted-account safeguards in Master Guide v1.1 (D19). No other paid random outcome, product category, gamepass or subscription is authorized.
-- Coins buy deterministic benefits only. Totems do not provide luck or mutation chance (D20). Eggs and pets remain deferred past launch; if ever implemented, they are earn-only (D21).
-- `--!strict` for new Luau. Prefer `task` APIs over legacy `wait`, `spawn` or `delay`. Do not use `InvokeClient`. Clean up connections, delayed work and per-player resources.
-- Test with mocks or isolated non-production data only. Keep `UseLiveStoreInStudio=false`. Never use production profiles or DataStore keys for testing.
-- Avoid new frameworks, dependencies and abstractions without a measured need. Preserve working systems and make the smallest complete change.
 
+- Gameplay state, economy, grants, inventory, stump state, bat outcomes, progression and persistence are server-authoritative. Clients send intent only.
+- Validate every remote for sender, type/shape, finite numbers, bounds, ownership, legal state, distance/line of sight where relevant, cooldown and rate limits.
+- Purchase processing is server-side, idempotent and durable. Never grant from a client message.
+- Shop placement approval does not approve shop UI or every item/price. Use only owner-approved catalogs.
+- Totems are hidden-biome discoveries/purchases, not Equipment Shop stock. No totem size luck or mutation chance.
+- Use mocks or isolated non-production data only. Keep `UseLiveStoreInStudio=false`. Never test against production player profiles/DataStore keys.
+- Preserve working systems. Avoid broad rewrites, new frameworks or dependencies without a measured need.
+- Follow Roblox current safety/policy requirements for paid randomness, receipt handling and young audiences. Do not introduce manipulative purchase pressure.
+- Prefer `--!strict` for new Luau where compatible; use bounded/cancellable work and clean up player/character/instance lifetimes.
 
 ## 7. Current phase and verified status
 This agreement does not duplicate the live Phase 0 matrix or current technical-debt statuses. Those change as evidence is added; use the designated records:
@@ -100,7 +107,7 @@ The last verified repository snapshot and historical E1–E3 evidence below rema
 
 
 ## 8. Open decisions, conflicts and risks
-- Current approved, deferred, rejected and open design states are maintained in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] and [[02 Game/06 Decisions and Governance/Decisions|Decisions]].
+- Current approved, deferred, rejected and open design states are maintained in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and [[02 Game/06 Decisions and Governance/Decisions|Decisions]].
 - Historical conflicts and superseded proposals are catalogued in [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]]. Its historical rows are not pending owner questions unless explicitly re-opened by a dated decision.
 - Current design risks are recorded in the Master Guide's risk section. The separate v0.3-derived Risk Register is historical reference material.
 - Current engineering findings belong in [[03 Development/Technical Debt Register|Technical Debt Register]], not in this agreement.
@@ -109,12 +116,15 @@ The last verified repository snapshot and historical E1–E3 evidence below rema
 
 
 ## 9. Responsibilities and collaboration
-- The owner is project director and final authority.
-- ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub, testing and project records, within the owner's authorization and task scope.
-- Claude accounts provide separate design/documentation, architecture, technical investigation and independent QA/code-review support. See [[04 Process/AI Team and Handoffs|AI Team and Handoffs]] for handoff expectations.
-- No account silently overrides another account's verified work. Do not claim another assistant reviewed or verified something until it actually did.
-- Keep one active writer per task. Before any live-place write, confirm one active Studio editor, healthy Team Create synchronization, current session identity and an approved scope.
-- GitHub: `main` is the owner's Obsidian synchronization branch. Create a separate branch from the current `main` head for AI-authored changes. Present a reviewable PR; do not merge, rebase onto `main`, force-push or delete branches without the owner's explicit approval.
+
+- Owner is project director and final authority.
+- Codex is the primary end-to-end engineering executor for an approved task. Its assigned scope may include architecture, code construction, repository edits, Rustudio operation when connected, debugging, tests, verification and documentation.
+- ChatGPT is the independent reviewer/QA/oversight role; it should inspect Codex's work and identify defects, regressions, unsupported claims and missing tests. It must not concurrently write the same task.
+- Claude may be assigned an independent architecture/design/code-review second opinion. Regular Claude access only is assumed.
+- No account silently overrides another account's verified work. Do not claim an agent reviewed or verified something until it actually did.
+- One active writer per task and one active Rustudio editor. Before any Studio write, confirm correct place, session, Team Create connectivity and approved scope.
+- GitHub: `main` is the owner's Obsidian synchronization branch. AI-authored changes use a dedicated branch from current `main`. Present a reviewable PR. Do not merge, rebase onto main, force-push or delete branches without explicit owner approval.
+- Codex's project role is not proof of actual GitHub collaborator rights or Rustudio access. Check the external account and connected tool session before relying on them.
 - Obsidian local state is not directly accessible to remote AI agents. GitHub reflects it only after a confirmed sync commit.
 
 ## 10. Workflow
@@ -142,7 +152,7 @@ Rule (owner instruction, 2026-12-12): never overwrite historical findings. Add t
 
 ## 13. Verification protocol before every significant task
 This file is the primary shared process agreement, not the design authority or proof of implementation.
-1. Read [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] for design rules, then [[02 Game/06 Decisions and Governance/Decisions|Decisions]] for approved decisions. Read [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] and the latest [[03 Development/Dev Log|Dev Log]] entry for implementation status and evidence. Read [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] for historical conflict context. Check the current `main` head before relying on any repo snapshot. Do not rely on the historical `a4399ef` head or assume command-line Git is available. If GitHub access is unavailable, state that the source check is blocked and request current files or a verified snapshot.
+1. Read [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] for design rules, then [[02 Game/06 Decisions and Governance/Decisions|Decisions]] for approved decisions. Read [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] and the latest [[03 Development/Dev Log|Dev Log]] entry for implementation status and evidence. Read [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] for historical conflict context. Check the current `main` head before relying on any repo snapshot. Do not rely on the historical `a4399ef` head or assume command-line Git is available. If GitHub access is unavailable, state that the source check is blocked and request current files or a verified snapshot.
 2. Inspect the live Rustudio place whenever implementation status matters: `session_info`, `team_create_status`, then `get_tree`, `get_source`, `get_properties`, `read_output` as needed. Read-only unless the owner authorizes a write.
 3. If this agreement conflicts with the current owner instruction or canonical design/evidence sources, follow the current authority for the relevant domain, tell the owner if the conflict affects work, and reconcile this file through a dated revision. Preserve genuinely historical evidence as history rather than presenting it as current.
 4. Report the evidence type for each claim: static, mock, Studio runtime, live-only, or unverified.
@@ -176,7 +186,7 @@ Read in full: memory export (12 files), the vault ZIP (31 notes), `nugget_concep
 Do not use the historical pending list from revision 4 as a current task list. Current work and blockers are maintained in:
 - [[03 Development/Phase Tracker|Phase Tracker]] and [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] for Phase 0 acceptance and gated test work.
 - [[03 Development/Technical Debt Register|Technical Debt Register]] for engineering findings.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] for design items that remain OPEN or DEFERRED.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] for design items that remain OPEN or DEFERRED.
 - The latest [[03 Development/Dev Log|Dev Log]] entry for the most recent verified session state.
 
 R2 remains consumed with cleanup unconfirmed, R3 has only MOCK/STUDIO candidate evidence and requires separate exact owner approval before any live action, and Phase 0 is accepted for progression but not fully accepted. Verify the latest records before acting; this summary is not permission to publish or access any live DataStore.

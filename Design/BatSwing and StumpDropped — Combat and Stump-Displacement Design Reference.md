@@ -1,11 +1,23 @@
 # BatSwing and StumpDropped — Combat and Stump-Displacement Design Reference
 
-**Status:** APPROVED DESIGN, aligned to Master Guide v1.3  
+**Status:** APPROVED DESIGN with 2026-12-21 owner override; implementation not verified  
 **Owner reference:** Uploaded gameplay recording, 61.8 seconds, supplied 2026-12-18  
 **Scope:** BatSwing request/validation, ragdoll response, stump drop, and StumpDropped client notification  
 **Implementation status:** NOT IMPLEMENTED / NOT VERIFIED by this document
 
 ---
+
+> [!important] Current owner override — 2026-12-21
+> **Master Guide v1.4 / Decision D42 supersedes any carrier-only target restriction below.**
+> - A valid BatSwing may target any other eligible player the attacker can see while both are inside a valid biome area. The target does not need to carry a stump.
+> - The lobby and entrance strip are safe. Entering a biome removes lobby immunity.
+> - Server line-of-sight validation is required.
+> - The hit victim receives 3 seconds of immunity against all incoming bat attacks, even when not carrying a stump.
+> - A thief receives 2 seconds of immunity after pickup. Immunity is per affected player, not global.
+> - A successful hit drops a stump only if the target is carrying one. A non-carrier can be hit but has no stump to drop.
+> - Knockback/ragdoll and attack cooldown remain governed by the approved current Master Guide values. Exact attack radius/cone must be read from approved Config or resolved by owner; knockback distance is not attack range.
+>
+> This reference's older carrier-only text, carrier-only test cases, and any OPEN line-of-sight question are historical and superseded. The rest of its engineering lifecycle/security guidance remains usable only where consistent with v1.4.
 
 ## 1. Purpose
 
@@ -24,7 +36,7 @@ This document supplements, and does not replace, the Master Guide's S4 Stump Lif
 When values or rules differ, use this authority order:
 
 1. Latest explicit owner decision.
-2. Nugget Concept Master Guide v1.3, especially S4 and S5.
+2. Nugget Concept Master Guide v1.4, especially S4 and S5.
 3. This detailed interaction reference.
 4. Visual observations from the uploaded recording.
 5. Engineering recommendations clearly labelled as recommendations.
@@ -53,8 +65,8 @@ The following are existing approved project rules, not guesses extracted from th
 | Ragdoll | At least 1 second | S5 |
 | Victim immunity | 3 seconds after a hit | S5 |
 | New thief immunity | 2 seconds after pickup | S5 |
-| Valid target | Player carrying a stealable stump | S5 |
-| Valid area | Track beyond entrance strip; never lobby or training | S5 |
+| Valid target | Any other eligible player visible to the attacker inside a valid biome area; stump carrying is not required | S5 / D42 |
+| Valid area | Both players are inside valid biome areas; lobby and entrance strip are safe; entering a biome removes lobby immunity | S5 / D42 |
 | Controls | One bat button on mobile; one key on PC | S5 |
 | Attack geometry | Same range and cone on mobile and PC | S5 |
 | Stump drop | Hit, death, leaving, or leaving map drops the stump where the carrier is; move to valid ground if needed | S4 |
@@ -77,16 +89,16 @@ Do not change these values because a video looks faster or slower. Any tuning re
 
 A client-side swing animation is presentation only. It does not prove a hit and must never decide that a stump has dropped.
 
-### 3.2 Victim / stump carrier
+### 3.2 Victim / optional stump carrier
 
-1. The victim is carrying a stealable stump (Held).
+1. The victim is another eligible player visible to the attacker within the valid biome area. The victim may or may not be carrying a stump.
 2. A valid attacker hits them.
-3. The server confirms the hit and applies the approved knockback/ragdoll response.
-4. The server drops the victim's stump at the victim's hit-resolution position, corrected to valid ground if necessary.
-5. The victim receives the approved 3-second bat immunity.
-6. The stump is now in the Dropped state and is available for a later valid pickup.
+3. The server confirms the hit, applies the approved knockback/ragdoll response and starts the victim's 3-second immunity against all incoming bat attacks.
+4. If the victim is carrying a stump (Held), the server drops that stump at the victim's hit-resolution position, corrected to valid ground if necessary.
+5. If the victim is not carrying a stump, no stump transition occurs.
+6. A later pickup by a different player after a bat-hit drop is processed by the normal S4 theft rules; a thief receives the 2-second immunity.
 
-The victim does not lose the stump by having it silently returned to their base. The stump remains physically represented at the drop location.
+The victim does not lose a carried stump by having it silently returned to their base. If there was no carried stump, the hit still resolves but there is no stump drop.
 
 ### 3.3 Other players
 
@@ -133,13 +145,14 @@ On every BatSwing request, the server should validate all relevant conditions us
 3. **Bat eligibility:** attacker is allowed to use the bat and is not in a state that blocks the action.
 4. **Cooldown:** at least 3 seconds have elapsed since the attacker's last accepted swing, following the approved S5 rule.
 5. **Location:** attacker is on the valid track beyond the entrance strip, not in the lobby or training area.
-6. **Target eligibility:** target is another valid player and is currently carrying a stealable stump.
-7. **Target lifecycle/state:** target has a valid current character and is not protected by the approved post-hit immunity window or another state that makes the hit invalid.
-8. **Distance:** server-computed attacker-to-target distance is inside the configured approved bat range.
-9. **Attack cone:** target is inside the approved forward attack cone, evaluated using server-observed character orientation/position and the project's chosen hit-query method.
-10. **Rate/duplicate protection:** repeated or malformed requests cannot bypass cooldown or cause multiple hits from one accepted swing.
+6. **Target eligibility:** target is another valid player within a biome area. Target does not need to carry a stump.
+7. **Line of sight:** server verifies that the attacker has a clear line of sight to the target using a server-side obstruction check.
+8. **Target lifecycle/state:** target has a valid current character and is not protected by the approved post-hit immunity window or another invalid state.
+9. **Distance:** server-computed attacker-to-target distance is inside the configured approved bat range.
+10. **Attack cone:** target is inside the approved forward attack cone, evaluated using server-observed character orientation/position and the project's chosen hit-query method.
+11. **Rate/duplicate protection:** repeated or malformed requests cannot bypass cooldown or cause multiple hits from one accepted swing.
 
-The Master Guide approves the range/cone concept and knockback distance but does not provide a separate numeric attack-radius or cone-angle value in S5. Do not confuse the 35-stud knockback distance with attack range. The actual range and cone tuning values must be located in existing Config or explicitly decided before implementation.
+The Master Guide approves the range/cone concept, line-of-sight rule and knockback distance but does not provide a separate numeric attack-radius or cone-angle value in S5. Do not confuse the 35-stud knockback distance with attack range. The actual range and cone tuning values must be located in existing Config or explicitly decided before implementation.
 
 ### 4.4 Hit resolution
 
@@ -147,18 +160,18 @@ A successful hit is one server-authoritative transaction. The server should:
 - identify the one eligible victim selected by the approved hit-query/target-selection rule;
 - reserve/consume the attacker's cooldown so duplicate requests cannot resolve again;
 - confirm the victim is still eligible at resolution time;
-- start the victim's 3-second hit-immunity window;
+- start the victim's 3-second immunity against all incoming bat attacks;
 - apply the approved knockback and ragdoll response;
-- invoke the stump lifecycle transition to drop the victim's held stump;
+- if the victim carries a stump, invoke the stump lifecycle transition to drop it; otherwise do not change stump state;
 - publish the confirmed state change to clients.
 
-If no eligible target is found, the server must not drop any stump or ragdoll a player. Whether a miss consumes the full cooldown should follow the existing project contract or be decided explicitly; do not silently choose a new rule.
+If no eligible target is found, the server must not hit/ragdoll a player or change stump state. If a valid target is hit while not carrying a stump, the hit and victim immunity still apply, but no stump is dropped. Whether a miss consumes the full cooldown should follow the existing project contract or be decided explicitly; do not silently choose a new rule.
 
 ### 4.5 Multiple targets and simultaneous swings
 
 S5 does not specify multi-target hits, target priority, or simultaneous-hit arbitration. These remain OPEN. Implementation must not accidentally hit every carrier in a large query volume. Define a deterministic target-selection rule before implementation (for example, nearest eligible target within the cone), then have the owner approve it if it changes gameplay behavior.
 
-If two attackers attempt to hit the same carrier nearly simultaneously, the server must serialize/guard the victim's state transition so only one hit can successfully consume the carrier's current held stump. The second request must re-check state and be rejected if the target is already ragdolled, immune, or no longer carrying a stump.
+If two attackers attempt to hit the same carrier nearly simultaneously, the server must serialize/guard the victim's state transition so only one hit can successfully consume the carrier's current held stump. The second request must re-check state and be rejected if the target is already ragdolled or inside the 3-second victim immunity window. The target's stump-carry state is not a target-eligibility requirement under D42; if the target is no longer carrying a stump, a hit must not perform another stump transition.
 
 ## 5. Ragdoll and knockback response
 
@@ -367,13 +380,13 @@ Tests must be labelled MOCK, STUDIO, or LIVE. A mock pass does not prove real ne
 
 | Test | Expected result |
 |---|---|
-| Eligible carrier hit inside valid range/cone | One confirmed hit; victim ragdolls; stump drops at victim's hit position |
+| Eligible visible player hit inside valid range/cone and biome | One confirmed hit; victim receives 3-second immunity; if carrying a stump it drops at victim's hit position |
 | Carrier hit outside range | No hit, no ragdoll, no stump drop |
 | Carrier outside attack cone | No hit, no ragdoll, no stump drop |
-| Non-carrier targeted | No hit effect or stump transition |
-| Target in lobby/training/entrance strip | Bat hit rejected |
+| Eligible non-carrier targeted inside biome/LOS | Hit resolves; victim receives immunity; no stump transition |
+| Target or attacker in lobby/entrance strip/outside biome | Bat hit rejected; lobby immunity is lost immediately on biome entry |
 | Attacker swings again before 3 s | Rejected by server cooldown |
-| Victim targeted during 3 s immunity | Rejected |
+| Hit victim targeted during 3-second immunity, including while not carrying a stump | Rejected |
 | Knockback/ragdoll | Approximately 35-stud approved fling behavior; ragdoll lasts at least 1 s |
 | Ground placement blocked/invalid | Stump is moved to a valid nearby ground position using S4 fallback |
 | Bat-hit drop then another player picks up | Stolen counter increments once, capped at 3; new thief receives 2 s immunity |
@@ -389,13 +402,12 @@ Tests must be labelled MOCK, STUDIO, or LIVE. A mock pass does not prove real ne
 
 ## 12. Open decisions — do not guess
 
-These details are not numerically or behaviorally defined by the video or current S4/S5 text:
+These details are not numerically or behaviorally defined by the video or current S4/S5 text, or remain open after D42:
 
 1. Exact BatSwing detection radius (studs), separate from knockback distance.
 2. Exact forward cone angle.
-3. Whether hit detection requires line of sight or obstruction checks.
-4. Whether a missed swing consumes the full 3-second cooldown.
-5. Which target wins when multiple eligible carriers are inside the cone.
+3. Whether a missed swing consumes the full 3-second cooldown.
+4. Which target wins when multiple eligible players are inside the cone.
 6. Exact red-ring meaning, visibility rules, and appearance.
 7. Exact ragdoll implementation and recovery animation.
 8. Whether knockback is a fixed displacement, impulse/velocity target, or bounded physical fling, while preserving the approved 10 m target.
@@ -409,7 +421,7 @@ Resolve these through existing code/config inspection and explicit owner decisio
 
 Before writing code:
 
-1. Read Master Guide v1.3 S3, S4, S5, S7 and the current remote/data sections.
+1. Read Master Guide v1.4 S3, S4, S5, S6 and the current remote/data sections.
 2. Inspect current scripts, remotes, stump state machine, carry attachment, pickup path, character lifecycle/ragdoll support, and Config.
 3. Confirm whether BatSwing or StumpDropped interfaces already exist under different names.
 4. Locate approved range/cone values. If absent, ask the owner rather than inventing them.
@@ -427,7 +439,7 @@ Do not publish, modify production configuration, or use real player data as part
 The feature may be considered design-complete only when open decisions are resolved. It may be considered implemented only when code and interfaces exist. It may be considered verified only when evidence demonstrates:
 
 - valid BatSwing requests are accepted and invalid requests rejected;
-- cooldown, range, cone, area, carrier eligibility and immunity are enforced server-side;
+- cooldown, range, cone, biome area, line of sight, general player-target eligibility and immunity are enforced server-side;
 - victim receives the approved ragdoll and knockback response;
 - carried stump transitions exactly once from Held to Dropped;
 - drop location is the victim's hit-resolution location, safely grounded;
@@ -442,6 +454,6 @@ The feature may be considered design-complete only when open decisions are resol
 
 ## Change-control note
 
-This is a design and engineering reference, not proof of implementation. The Master Guide remains authoritative for the approved 3-second cooldown, 10 m (~35 stud) knockback, minimum 1-second ragdoll, 3-second victim immunity, 2-second new-thief immunity, carrier-only targeting, and allowed combat area. Exact attack radius/cone values and the red ring's precise meaning remain open unless confirmed in current Config or by the owner.
+This is a design and engineering reference, not proof of implementation. The Master Guide v1.4 remains authoritative for the approved 3-second attacker cooldown, 10 m (~35 stud) knockback, minimum 1-second ragdoll, 3-second victim immunity, 2-second thief immunity, any-visible-player targeting inside biomes, line-of-sight validation and the lobby safe zone. Exact attack radius/cone values and the red ring's precise meaning remain open unless confirmed in current Config or by the owner.
 
 No Roblox scripts, visual assets, live settings, production data, or published place are changed by adding this document.

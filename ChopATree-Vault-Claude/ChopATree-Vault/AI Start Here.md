@@ -2,22 +2,27 @@
 title: AI Start Here
 tags: [process, ai, handoff]
 created: 2026-12-13
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # AI Start Here — Chop A Tree
 
-> [!warning] Resume checkpoint — 2026-12-19 Batch B R4
-> Read [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]], [[03 Development/Phase Tracker|Phase Tracker]], the original R4 authorization/plan/live template, and [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]]. The isolated place is published at v57, but the reworked Rustudio Edit candidate is unsaved (`unsaved_changes=true`). Five scripts compile and Studio/Mock Data tests report 52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP. The owner-only preservation bypass has been removed. The one-Heartbeat PlayerRemoving/BindToClose handoff is not proven deterministic; actual shutdown ordering and all R4 live checks remain UNVERIFIED. The client-labelled Rustudio Data.init error remains unresolved. Do not save/publish or initiate R4 live DataStore operations until the owner approves that exact test sequence.
+> [!warning] Current checkpoint — 2026-12-21 owner design revision
+> R4 live attempt is **PARTIAL and consumed** in the isolated test place (published PlaceVersion 58): B1 and B4 PASS; B6, B7 and B10 remain UNVERIFIED. Exact R4 cleanup state is UNKNOWN; do not replay the R4 marker/key or manually delete it. Another attempt requires a fresh namespace, marker, plan and explicit approval.
+>
+> Owner-approved design revisions D39–D55 are recorded in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]], [[Decisions]] and [[Conflicts and Superseded]]. This is design documentation, not Roblox implementation. Current reconciliation work is on a separate GitHub review branch; it has not been merged into `main`.
+
 
 Mandatory entry point for every AI account. This is navigation, not a replacement for source documents.
 
 ## Authority and roles
 
 - Owner is project director and final authority.
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] v1.3 is the current design authority; the v0.3 PDF and superseded guide versions are historical references where they conflict.
-- ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub, testing and project records.
-- Claude accounts provide separate documentation, architecture and independent QA/code-review work. Do not edit the same files or Studio place concurrently.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole active design authority. Older Master Guide snapshots and the v0.3 PDF are not active workflow inputs.
+- **Codex** is the primary end-to-end engineering executor for assigned tasks: architecture/planning, code writing, GitHub repository edits, Rustudio operation when connected, testing, verification and documentation.
+- **ChatGPT** provides independent technical review, QA and oversight; do not write the same task concurrently with Codex.
+- **Claude** can provide an independent architecture/design/review second opinion when assigned. Assume regular Claude only; do not assume Claude Code, terminal or Studio access.
+- The role assignment does not grant external GitHub permissions or Rustudio access. Verify actual accounts, tool connections and session access before claiming capability.
 - One active writer per task. Only one AI edits the live Rustudio place at a time.
 
 ## Game knowledge navigation
@@ -53,7 +58,7 @@ See [[Phase0 BatchB Approval Scope]], [[05 R3 Live Evidence and Closeout/Batch B
 
 1. [[Working Agreement]]
 2. [[Operating Rules]] and [[Engineering Standards]]
-3. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]]
+3. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]]
 4. [[Decisions]] and [[Conflicts and Superseded]]
 5. [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[Phase Tracker]] and [[Dev Log]]
 6. Relevant system notes and [[Script Registry]]

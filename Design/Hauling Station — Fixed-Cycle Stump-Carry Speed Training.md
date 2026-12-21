@@ -6,11 +6,26 @@ tags:
   - training
   - speed
 created: 2026-12-18
-status: owner-directed design reference; implementation not started
-source: owner-supplied reference video and current Nugget Concept Master Guide v1.3
+status: owner-approved progression direction; six-level value table not present in repository; implementation unverified
+source: owner instructions through 2026-12-21 and Nugget Concept Master Guide v1.4
 ---
 
 # Hauling Station — Fixed-Cycle Stump-Carry Speed Training
+
+> [!important] Owner override — 2026-12-21
+> Master Guide v1.4 and Decision D51 supersede the former five station tiers plus separate eight-level Run Multiplier model described in the historic sections below.
+>
+> **Current approved contract:**
+> - One completed haul cycle is exactly **1.0 second**. This interval is fixed and cannot be upgraded.
+> - One integrated permanent speed progression has a maximum of **6 upgrade levels**.
+> - Run Multiplier and Speed Points are not a separate progression track from the hauling station's upgrades.
+> - Upgrades affect the player's ordinary movement speed, progression/haul output and carrying movement. The real stump's carry slow-down still applies.
+> - Owner states the six upgrade prices are final, but the repository does not contain the exact final six-row price/output table. The older five-station and eight-level tables below are **superseded and must not be used for Config, purchases or live implementation**.
+> - The existing one-second cycle examples remain useful as presentation/history only. The exact six-level reward amounts, costs, movement-speed curve, carry-speed formula and interaction with paid speed products must be transcribed from the owner's final source before implementation.
+>
+> The detailed material below preserves the 2026-12-18 reference-video analysis and older design model for provenance. Use it only where it does not conflict with the D51 override. It is not a current price table or a complete implementation specification.
+
+
 
 > **Status:** Design reference only. This document records the owner's 2026-12-18 direction for the hauling station. It is not evidence that a hauling station, TrainingService, animation, or upgrade UI exists in the current Roblox place.
 >
@@ -167,7 +182,7 @@ No upgrade changes the 1.0-second interval. Higher levels increase only the SP a
 
 ### 5.1 Existing project formula
 
-Master Guide v1.3 currently defines:
+The superseded v1.3 model defined:
 
 **SP per second = station rate × effective training multiplier**
 
@@ -197,7 +212,7 @@ Station tiers are bought in order. A player cannot purchase a later tier while s
 
 ### 5.3 Existing approved earned Run Multiplier
 
-The current Master Guide defines eight earned levels:
+The older, superseded v1.3 model defined eight earned levels:
 
 | Earned level | Total multiplier |
 |---:|---:|
@@ -221,7 +236,7 @@ It is not the earned multiplier multiplied by the paid multiplier. The approved 
 
 ### 5.5 Worked examples from the current project rate table
 
-These examples demonstrate the existing formula, not new balance proposals:
+These historical examples demonstrate the superseded v1.3 formula, not the current D51 integrated six-level progression:
 
 | Station | Effective multiplier | SP per completed haul |
 |---|---:|---:|
@@ -257,7 +272,7 @@ WalkSpeed = 16 + 32 × SP / (SP + 40,000)
 
 The training prop is visual only. It must not be counted as a real carried stump and must not apply the real stump's carry slow-down during training.
 
-This preserves the existing distinction between earning speed and applying movement rules.
+This preserves the distinction between earning permanent speed progression and applying movement modifiers. The final D51 integrated six-level formulas are still required.
 
 ## 7. Player interaction flow
 

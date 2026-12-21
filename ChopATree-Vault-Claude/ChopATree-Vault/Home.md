@@ -4,7 +4,7 @@ tags:
   - home
   - moc
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Chop A Tree — Vault Home
@@ -21,8 +21,12 @@ updated: 2026-12-19
 
 ## Current production state
 
-- **Design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] is the current design reference. The v0.3 PDF and superseded guide versions are historical; where they differ, the Master Guide wins.
-- **Current development operator:** ChatGPT is handling hands-on implementation, Rustudio operation, GitHub integration, testing and evidence verification. Claude accounts are used for separate documentation, architecture and independent review tasks. Only one writer per task and one active Studio editor.
+> [!important] Design reconciliation — awaiting owner review
+> Master Guide v1.4 and owner decisions D39–D55 have been reconciled on a separate branch. [Draft PR #65](https://github.com/arima-ki/Chop-A-Tree/pull/65) is open for review. It has not been merged into `main`; no Roblox code or published place was changed.
+
+
+- **Design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the current design reference. The v0.3 PDF and superseded guide versions are historical; where they differ, the Master Guide wins.
+- **Current engineering assignment:** Codex is the primary end-to-end engineering executor (architecture, code writing, GitHub edits, Rustudio operation when connected, tests, verification and documentation). ChatGPT is the independent reviewer/QA lead; Claude may provide a second opinion when assigned. Actual GitHub/Rustudio access must be verified separately. One active writer per task and one active Studio editor.
 - **Phase 0:** accepted for progression, not fully accepted. Five acceptance criteria are not all supported by live evidence.
 - **Batch A:** PASS WITH EVIDENCE LIMITATIONS. See the Phase Tracker and Batch A evidence note.
 - **Batch B R2:** B1/B2/B3 PASS; B5 UNVERIFIED; B4/B10 NOT TESTED; exact-key cleanup not confirmed. R2 is consumed and untouched.
@@ -35,7 +39,7 @@ updated: 2026-12-19
 
 1. [[AI Start Here]]
 2. [[Working Agreement]], [[Owner Engineering Preferences]], [[Operating Rules]] and [[Engineering Standards]]
-3. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] — design authority
+3. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] — design authority
 4. [[Decisions]] and [[Conflicts and Superseded]]
 5. [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[Phase Tracker]] and [[Dev Log]] — Phase 0 relationships, implementation status and evidence
 6. Relevant system notes and [[Script Registry]] before code changes
@@ -45,7 +49,7 @@ updated: 2026-12-19
 
 **Game Knowledge**
 - [[08 Game Knowledge Map|08 Game Knowledge Map]] — central map of game domains and their relationships.
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] — current design authority.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] — current design authority.
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] · [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] · [[02 Game/06 Decisions and Governance/Risk Register|Risk Register]]
 
 **Design**

@@ -5,10 +5,22 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Phase Tracker
+
+> [!important] 2026-12-21 — Owner design revision checkpoint (documentation only)
+> **Current design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]]. Owner decisions D39–D55 are recorded in [[02 Game/06 Decisions and Governance/Decisions|Decisions]] and reconciled in [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]].
+>
+> **Design changes now documented:** six ordinary tree/pet rarity tiers; stump expiry groupings and no source-tree respawn on expiry; open-biome player-vs-player bat targeting with line of sight and per-player immunity; automatic stump inventory delivery on lobby entry; reopened Egg Shop and six egg-name mappings; hidden biome totems; Tree Index species/mutation discovery and 25/50/75/100% milestones; four global leaderboards/no server challenges; final Colossal event design with shared and contribution rewards; multiplicative mutation stacking by rarity; final coin-only axe prices and re-equip behavior; fixed 1-second integrated six-level hauling progression; four shop building placements but no shop UI; Codex primary engineering executor with ChatGPT independent review.
+>
+> **Implementation status:** these are design approvals and documentation updates only. They do not establish that any Roblox gameplay, UI, economy values, visual assets or data migrations have been implemented or tested. No Rustudio source, place setting, production DataStore or published place was changed.
+>
+> **Open design/data blockers:** Legendary stump lifetime only for Tiers 1–3; whether an expired source-tree spawn slot remains vacant or may be filled by a different tree; six-tier spawn/hatch odds and rarity-specific HP/income/pet values (Secret 0.01% was an example only); mutation-by-rarity multiplier matrix; final six-level hauling cost/output/movement curve (owner says prices are final, but the exact six-row table is absent); totem prices/higher-biome cooldowns/location/ownership; coin-pack grant arithmetic and nine-hour interpretation; global leaderboard metric definitions/tie rules/update cadence/storage; Colossal reward values/eligibility and whether the physical stump/specimen/Celestial mutation is shared; S3 contributor threshold and ownership/tie rules; chop echo sound design; Egg Shop contents/currency/prices/odds/acquisition and paid-random policy review; temporary paid Speed effect under D51; Tree Index mutation discovery trigger and completion denominators; actual Codex GitHub/Rustudio permissions. See Conflicts and Superseded C20–C36.
+>
+> **Review branch / PR:** `docs/owner-design-reconciliation-v1-4-2026-12-21` · [Draft PR #65](https://github.com/arima-ki/Chop-A-Tree/pull/65). The PR is open/DRAFT and not merged. See PR #65 for the current branch comparison and changed-file summary. Owner review is required.
+
 
 > [!warning] 2026-12-19 — Batch B R4 live attempt paused PARTIAL
 > **Run:** isolated ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, published PlaceVersion 58. R4 was a single-use live run using DataStore P0_PlayerProfiles_BatchB_20261218_R4, exact owner key P0B_R4_Player_1692466097, marker P0B-20261218-R4.
@@ -99,7 +111,7 @@ updated: 2026-12-19
 | 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server, with all live-only acceptance checks proven | Implemented; accepted for progression, not fully accepted. Historical Studio suite 161/0/11; Batch A evidence-limited PASS; Tier B synthetic handoff LIVE PASS for its narrow check; Batch B R2 B1/B2/B3 PASS, B5 UNVERIFIED, B4/B10 not tested; R3 candidate published in test-place v50. Receipt MOCK 15/15 and Analytics MOCK 13/13 PASS; Batch D isolated real DataStore synthetic ledger cases and fresh-session cleanup PASS. An isolated ProfileStore save/load round-trip also passed against live Roblox DataStores in Rustudio Studio Play, using a dedicated synthetic store/key; fresh-session read-back and exact-key cleanup passed. This does not certify the Batch B R3 path or live-server restart, PlayerRemoving, failure/throttling, or shutdown behavior. Actual MarketplaceService delivery, Creator Hub delivery and other live acceptance remain incomplete. |
 | 1 | Core vertical slice | Six-plot lobby and six-biome map foundation first; then one playable plot/biome extraction loop | Local six-plot allocator implemented and tested (2026-12-18); repaired GLB import and physical world are pending. |
 | 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in six-player tests; saves survive | Not started; Phase 0 fully accepted criteria remain outstanding; R3 live activity requires a separate renewed approval |
-| 3 | Progression and economy | Axes, training, Run Multiplier, plots, both product types; economy re-run | Not started; includes real receipt/retry acceptance before real product rollout |
+| 3 | Progression and economy | Six coin-only axes; integrated six-level permanent hauling/speed progression; plot expansion; hidden biome totems; approved Speed, Coin and Luck products; economy re-run | Not started; includes real receipt/retry acceptance before real product rollout |
 
 ## Phase 0 checklist
 Scope: Loader · Config · Net · Data (ProfileStore) · Analytics · receipt handler skeleton · anti-exploit basics. **No gameplay.**

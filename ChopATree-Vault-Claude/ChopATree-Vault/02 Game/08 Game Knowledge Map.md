@@ -2,7 +2,7 @@
 title: Game Knowledge Map
 tags: [game, moc, navigation]
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-21
 ---
 
 # Chop A Tree — Game Knowledge Map
@@ -10,10 +10,10 @@ updated: 2026-12-17
 This is the navigation hub for **what the game is and how its player-facing and technical systems relate**. It is separate from production tracking, phase execution, test evidence, and operational process.
 
 > [!important] Design authority
-> [[02 Game/00 Overview/Nugget Concept Master Guide]] v1.1 is the current design authority. Supporting notes provide focused detail; when they conflict, the Master Guide and approved entries in [[02 Game/06 Decisions and Governance/Decisions]] govern. Historical notes are not proof of implementation.
+> [[02 Game/00 Overview/Nugget Concept Master Guide]] v1.4 is the current design authority. Supporting notes provide focused detail; when they conflict, the Master Guide and approved entries in [[02 Game/06 Decisions and Governance/Decisions]] govern. Historical notes are not proof of implementation.
 
 ## Game identity and vision
-- [[02 Game/00 Overview/Nugget Concept Master Guide]] — complete current design authority.
+- [[02 Game/00 Overview/Nugget Concept Master Guide]] — sole active design authority.
 - [[02 Game/00 Overview/Game Bible]] — historical concept reference; consult its supersession warning.
 - [[02 Game/00 Overview/Game Identity and Inspirations]] — owner-confirmed inspiration mapping: map from Steal an Egg, bases from Grow a Garden, Greedmark bat-hitting from Steal a Brainrot.
 
@@ -25,7 +25,7 @@ This is the navigation hub for **what the game is and how its player-facing and 
 | Economy and progression | Income, currencies, prices, upgrades, progression balance | [[02 Game/03 Economy and Progression/Economy]] |
 | Collection and player UI | Tree Index, Pet Index presentation, HUD, interaction and UX | [[02 Game/04 Collection and Player UI/Tree Index, Pet Index and HUD Specification]] · [[02 Game/04 Collection and Player UI/UX and Feel]] |
 | Technical architecture | Server authority, profile data, remotes, validation and persistence contracts | [[02 Game/05 Technical Architecture/Data and Remotes]] |
-| Decisions and governance | Approved decisions, superseded conflicts and design risks | [[02 Game/06 Decisions and Governance/Decisions]] · [[02 Game/06 Decisions and Governance/Conflicts and Superseded]] · [[02 Game/06 Decisions and Governance/Risk Register]] |
+| Decisions and governance | Approved decisions D1–D55, current conflicts and design risks | [[02 Game/06 Decisions and Governance/Decisions]] · [[02 Game/06 Decisions and Governance/Conflicts and Superseded]] · [[02 Game/06 Decisions and Governance/Risk Register]] |
 | Live operations and commercial | Events, operations, monetization constraints and commercial design | [[02 Game/07 Live Operations and Commercial/Live Ops and Commercial]] |
 
 ## How the game systems connect
@@ -44,6 +44,13 @@ This is the navigation hub for **what the game is and how its player-facing and 
 - [[03 Development/Phase Tracker|Phase Tracker]] — implementation phase status.
 - [[03 Development/Dev Log|Dev Log]] — chronological engineering record.
 - [[04 Process/Operating Rules|Operating Rules]] and [[04 Process/Engineering Standards|Engineering Standards]] — how development work is conducted.
+
+## Current scope markers — 2026-12-21
+
+- Ordinary tree/pet rarity order: Common → Uncommon → Rare → Legendary → Mythical → Secret. Event trees are separate.
+- Four shop placements are approved; shop interfaces are not. Egg/pet content remains open owner-led production.
+- The current stump timers, general biome bat targeting, hidden biome totems, global leaderboards, and integrated six-level hauling direction are recorded in Master Guide v1.4 and the focused Systems/Economy notes.
+- See [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] for exact remaining missing values and rule conflicts.
 
 ## Navigation rule
 

@@ -582,3 +582,69 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Next: inspect the current editor and source, compare both source archives, resolve the Data release deviation, rerun MOCK with the individual assertion visible, update verification, and stop for owner review. Saving/publishing and live testing require a separate exact owner decision.
 - Full record: [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]. Current source archive: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Paused Candidate 2026-12-18/README|R4 paused current-source snapshot]].
 
+
+
+---
+
+## 2026-12-21 — Owner design revision and Master Guide v1.4 reconciliation (ChatGPT / GitHub)
+
+**Scope:** documentation-only reconciliation of the owner's latest design approvals. No Roblox scripts, Rustudio instances, live place settings, player data, DataStores, purchases, assets, or published place were changed.
+
+### Current authority and decisions
+
+- Created the new canonical [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and recorded owner decisions D39–D55.
+- D55 retires previous standalone Master Guide snapshots from the active repository workflow. Deleted the file 05 Sources/Historical Master Guide v1.0 Snapshot.md on the review branch. Git history is retained; no history rewrite or force-push was performed.
+- The v0.3 PDF is treated as historical provenance, not an active working specification.
+- D36 is now explicitly partially superseded by D53: four shop building placements are approved for owner/modeler scheduling; shop UI remains unapproved; seed machines and hauling stations remain deferred. D38 visual asset ownership remains in force.
+
+### Updated design/supporting records
+
+- Master Guide v1.4.
+- Decisions D39–D55.
+- Conflicts and Superseded — current open register C20–C36.
+- Systems — S1–S20 aligned to the owner rules; S3 remains DRAFT.
+- Economy — final axe prices, integrated six-level hauling direction, hidden biome totems and coin-pack proposal separated from approved numbers.
+- Content Registry — six rarity tiers, approved egg names/mapping, owner-led open production, approved audio cue inventory.
+- Tree Index, Pet Index and HUD Specification.
+- UX and Feel.
+- Live Ops and Commercial.
+- Data and Remotes.
+- Game Bible historical banner and current authority reference.
+- Game Identity and Inspirations.
+- Game Knowledge Map and category indexes.
+- AI Team and Handoffs, Working Agreement, Operating Rules, AI Start Here and Home — Codex is recorded as primary end-to-end engineering executor, ChatGPT independent reviewer and Claude optional second opinion. The records explicitly state that this does not grant actual GitHub/Rustudio account permissions or tool connectivity.
+- Phase 1 Implementation Plan — updated for new gameplay rules, six-player server cap, shop-placement scope and Codex role.
+- Phase Tracker — added a design-only checkpoint; no implementation status was changed.
+- Source Index — points to v1.4 and no longer links to the retired v1.0 snapshot.
+- Design/Hauling Station reference — old five-station/eight-level values marked superseded by D51.
+- Design/BatSwing and StumpDropped reference — old carrier-only target model marked superseded by D42.
+
+### Current unresolved issues preserved in the conflict register
+
+1. Legendary stump lifetime for Tiers 1–3 remains unresolved. Tier 4+ Legendary stumps are Valuable and therefore use 20 seconds.
+2. When an expired stump removes its source tree, the source tree does not respawn; whether the biome spawn slot can later be filled by a different tree remains open.
+3. Coin-pack example grants conflict arithmetically with a nine-hour income basis. The linear schedule is PROPOSED only, not a final owner-approved payout.
+4. Exact six-tier tree spawn/hatch odds and rarity-specific HP/income/pet benefit values are missing. Secret 0.01% remains an example only.
+5. The mutation multipliers stack multiplicatively and vary by tree rarity, but the complete rarity-by-mutation matrix is not in the vault.
+6. The integrated six-level hauling/speed progression and fixed one-second cycle are approved, but the final six-level price/output/movement table is absent from the old five-station/eight-level tables.
+7. Hidden-totem exact locations, prices, higher-tier cooldown schedule, ownership/cap and final stat values remain open.
+8. The four physical shop placements are approved; shop UI is not. Clarify whether the separate Robux catalog has a physical placement or remains a separate interface/stand concept.
+9. Global leaderboard categories are approved; exact speed/stump/passive-income metric definitions, tie-breaks, cadence and global storage remain open.
+10. Colossal reward values/eligibility remain open; clarify whether the physical stump/specimen and Celestial mutation are shared to all eligible participants or remain winner-only.
+11. S3 contributor threshold and final owner-selection/tie rules remain DRAFT; disconnect before resolution removes reward/participation credit.
+12. Chop echo is local-only but the sound design/trigger remains DRAFT.
+13. Egg Shop acquisition, currency, contents, prices and odds remain owner-led OPEN production. Any randomized coin-funded egg outcome requires explicit owner approval and current Roblox paid-random policy review.
+14. Existing temporary paid Speed effect must be reconciled with D51's integrated permanent six-level progression before implementation.
+15. Tree Index mutation discovery trigger, species/mutation completion denominators and future-content denominator treatment remain open.
+16. Codex's project role is recorded, but actual GitHub/Rustudio permissions and tool connectivity remain subject to real account verification.
+
+### Engineering and verification status
+
+- Branch: docs/owner-design-reconciliation-v1-4-2026-12-21
+- Base: main at feec194e5d427f2fac1f39ffdb4a04873441f71c.
+- Work consists of GitHub file edits and one approved file deletion on the separate review branch.
+- No Roblox code compile, Studio Play, live test, save, publish or runtime QA was run because this task changed design documentation only.
+- Obsidian sync is not confirmed. main remains unchanged.
+- Core active design/process references were checked against the current v1.4 authority. Remaining v1.1–v1.3 references in dated Dev Log, Phase Tracker, evidence and handoff records are historical provenance, not active design instructions. Draft PR #65 is open for owner review: https://github.com/arima-ki/Chop-A-Tree/pull/65. GitHub reports it is open/DRAFT and not merged. The PR metadata contains the current branch comparison and changed-file summary. No merge or Obsidian sync is performed.
+
+**Status:** DOCUMENTATION RECONCILIATION READY FOR OWNER REVIEW — all edits remain on the isolated review branch pending owner review; no design change is implemented or runtime-verified by this log entry.

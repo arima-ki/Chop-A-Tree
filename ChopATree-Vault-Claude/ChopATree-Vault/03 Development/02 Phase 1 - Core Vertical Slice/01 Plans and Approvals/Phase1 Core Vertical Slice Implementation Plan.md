@@ -5,7 +5,7 @@ tags:
   - phase1
   - planning
 created: 2026-12-17
-updated: 2026-12-18
+updated: 2026-12-21
 status: PARTIAL — local foundation audit/corrections verified; repaired GLB, physical map, gameplay and live acceptance remain open
 ---
 
@@ -15,7 +15,7 @@ status: PARTIAL — local foundation audit/corrections verified; repaired GLB, p
 
 **Phase 1 is authorized.** The owner explicitly directed implementation on 2026-12-18. Phase 0 is **Accepted for progression, not Fully accepted** under D31. Its remaining live-only checks stay open and must not be silently relabelled as passes.
 
-**Owner's current first work batch:** the owner/modelers handle the repaired map's lobby, all six biome groups and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. ChatGPT, Codex and Claude handles the six-plot/gameplay code and technical checks against the supplied assets; visual asset creation and placement are not its responsibility. This plan records real partial implementation; it does not claim the repaired map has already been placed.
+**Owner's current first work batch:** the owner/modelers handle the repaired map's lobby, all six biome groups and exactly six plots. Four shop building placements are now APPROVED (Axe, Egg, Speed Multiplier, Equipment) and may be scheduled as visual asset work; shop interfaces remain NOT APPROVED. Seed machines and hauling stations remain deferred. Codex is the primary end-to-end engineering executor; ChatGPT independently reviews its work; Claude may provide an assigned second opinion. Visual asset creation and placement remain owner/modeler responsibility under D38. This plan records partial implementation; it does not claim the repaired map has been placed.
 
 ### Place targeting
 
@@ -40,18 +40,18 @@ Deliver one complete, playable vertical slice:
 - A mobile-first HUD and controls that remain usable on PC and mobile.
 - Greedmark behavior implemented to the approved rule set; no extra biomes or systems are pulled forward.
 
-Phase 1 does not include the full six-biome rollout, paid products, receipt integration, events beyond the scripted first-session Secret tree, tree and pet index, pets, or Phase 2 competitive-hardening scope.
+Phase 1 does not include the full six-biome gameplay rollout, paid-product/receipt integration, events beyond the scripted first-session Secret tree, Tree Index/Pet Index UI, pet gameplay, or Phase 2 competitive-hardening scope. The Egg Shop building placement is approved under D53, but its content, acquisition rules and interface remain OPEN/unapproved and are not part of this first playable slice.
 
 ## 3. System scope and ownership boundaries
 
 | Workstream             | Required behavior                                                                                                  | Authority                                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | World foundation       | Repaired-map lobby, all six biome groups, exactly six plot groups; one player assigned to each plot                | Server owns session plot assignment and ownership; physical boundaries must be verified from the imported map |
-| S2 TreeService         | Mossroot ordinary tree pool, cap/timer, Common/Uncommon/Rare/Legendary; no client-triggered spawn                  | Server                                                                                                        |
-| S3 ChopService         | Validate axe, cooldown, range, alive state; accumulate contribution and select stump owner                         | Server                                                                                                        |
-| S4 StumpService        | Explicit Standing/Dropped/Held/Stored lifecycle; one stump per player; pickup/drop/carry and valid-ground recovery | Server                                                                                                        |
-| S5 BatService          | Only valid carrier targets on the track; cooldown, range, zone and state validation; no lobby attacks              | Server                                                                                                        |
-| S6 Delivery/Gate       | Server verifies carrier and crossing into the safe lobby before storing/converting                                 | Server                                                                                                        |
+| S2 TreeService         | Mossroot ordinary tree pool, cap/timer, six rarities Common/Uncommon/Rare/Legendary/Mythical/Secret; odds/rates OPEN | Server |
+| S3 ChopService         | Validate axe/cooldown/range/alive state; track damage. Contributor threshold and owner-selection/tie rules remain DRAFT/OPEN; do not implement qualification/reward logic until resolved | Server |
+| S4 StumpService        | Explicit Standing/Dropped/Held/Stored lifecycle; one stump/player; validated pickup/drop/carry; timer stops while carried and restarts on every drop; 60s Common–Rare, 20s valuable/Mythical/Secret; Legendary lifetime OPEN | Server |
+| S5 BatService          | Any valid visible player in biome areas; lobby/entrance strip safe; server line-of-sight, cooldown, range, zone and immunity validation | Server |
+| S6 Delivery/Gate       | Server detects carrier entering lobby and automatically stores stump to inventory; no extra delivery prompt | Server |
 | S7 SeedMachine         | Convert owned delivered stumps into seed/specimen inventory using approved rules                                   | Server                                                                                                        |
 | S8 PlotService         | Plant only owned seeds inside owned plot; validate reach, ground and placement; uproot per approved rules          | Server                                                                                                        |
 | S10 IncomeService      | Per-second income from planted trees; server time, caps and persistence-safe accrual                               | Server                                                                                                        |
@@ -69,18 +69,18 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 3. Inspect Workspace hierarchy, ServerScriptService, ReplicatedStorage, StarterPlayer, StarterGui, ServerStorage and existing asset folders.
 4. Inventory all scripts, remotes, packages, Config values, profile schema and boot order.
 5. Locate the approved owner map/source assets and establish whether they are already present. Preserve source/parked collections.
-6. Compare the actual place against the Master Guide, Script Registry and asset records.
+6. Compare the actual place against Master Guide v1.4, current Decisions, Script Registry and asset records.
 7. Produce a read-only gap report and rollback plan before implementation.
 
 **Exit:** target identity confirmed; no unexplained source conflicts; backups and source ownership recorded; no production writes during preflight.
 
 ### Gate 1 — Small playable geometry slice
 
-1. The owner/modelers create and place the repaired-map lobby, exactly six plot groups and all six biome groups. Preserve the original GLB unchanged as an archive. ChatGPT does not import, move, position or edit visual map assets.
-2. Do not add seed machines, hauling stations or shops in this batch; those models are future owner/modeler work.
+1. The owner/modelers create and place the repaired-map lobby, exactly six plot groups and all six biome groups. Four shop building placements are also owner-approved for owner/modeler scheduling; shop UI/interfaces remain unapproved. Preserve the original GLB unchanged as an archive. Codex/ChatGPT do not import, move, position or edit visual map assets.
+2. Seed machines and hauling stations remain outside this batch. The four shop building placements are approved, but their asset schedule is controlled by the owner/modelers. Do not create shop interfaces.
 3. Keep parked temporary assets parked; the owner/modelers handle visual asset imports and replacements.
-4. After the owner/modelers place the approved assets, ChatGPT performs a read-only technical inspection of the hierarchy, required names, scale, plot spacing, lobby spawn, track entrance, collision, safe-zone boundary, pivots and walk routes. Any visual/model corrections go back to the owner/modelers.
-5. ChatGPT then writes and tests gameplay code against the agreed asset names, attributes and interaction points. Measure phone performance in a comparable test; do not infer FPS from GLB triangle counts.
+4. After the owner/modelers place the approved assets, Codex/ChatGPT performs a read-only technical inspection of the hierarchy, required names, scale, plot spacing, lobby spawn, track entrance, collision, safe-zone boundary, pivots and walk routes. Any visual/model corrections go back to the owner/modelers.
+5. Codex writes and tests gameplay code against the agreed asset names, attributes and interaction points; ChatGPT independently reviews the code and verification evidence. Measure phone performance in a comparable test; do not infer FPS from GLB triangle counts.
 
 **Exit:** the owner/modelers have placed the lobby, exactly six plots and all six biome groups; technical compatibility and required model interfaces have been inspected; defects are documented for the owner/modelers; server/client code is bound and tested against the supplied structure; phone performance is measured. ChatGPT does not perform visual asset corrections or placement.
 
@@ -90,10 +90,10 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 2. Implement swing request validation and damage contribution tracking.
 3. Implement fall, ownership selection, stump spawn and state transitions.
 4. Implement pickup, carry constraints, drop on hit/death/leave/out-of-bounds and recovery.
-5. Implement bat target restrictions, cooldown, immunity and theft counting.
+5. Implement bat targeting against any valid visible player in a biome, line-of-sight checks, cooldown, lobby/entrance safety, per-player immunity and theft counting only when a stump is later picked up by another player.
 6. Implement server-validated lobby delivery and conversion.
 
-**Exit:** deterministic tests cover duplicate requests, invalid payloads, range/cooldown bypass, simultaneous pickup, simultaneous bat hits, disconnect, death, respawn, out-of-bounds and duplicate stump prevention.
+**Exit:** deterministic tests cover duplicate requests, invalid payloads, range/cone/line-of-sight and cooldown bypass, lobby/entrance rejection, valid non-carrier hits with no stump drop, victim immunity while not carrying, simultaneous bat hits, simultaneous pickup, disconnect, death, respawn, stump expiry/re-drop timer reset, out-of-bounds and duplicate stump prevention.
 
 ### Gate 3 — Planting and income
 
@@ -120,7 +120,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 - Unit/mock checks for state machines, ownership, economy mutations and malformed requests.
 - Studio integration with one server/client and repeat join/leave/respawn cycles.
-- Multiplayer tests with up to 8 testers for extraction contention and Greedmark fairness.
+- Multiplayer tests with up to 6 concurrent players in one server for extraction contention and Greedmark fairness. Additional testers may rotate between sessions; the server capacity target remains six.
 - Baseline phone target: Infinix Smart 9, minimum 30 FPS during representative gameplay.
 - PC keyboard/mouse and mobile touch checks.
 - Record exact place version, device, player count, test steps, output/log evidence and PASS/FAIL/PARTIAL/SKIP/UNVERIFIED.
@@ -130,7 +130,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ## 5. Required design references
 
-- Master Guide v1.2 is the current game-design authority; the v0.3 PDF is historical where they differ.
+- Master Guide v1.4 is the sole current game-design authority. Older guide snapshots and the v0.3 PDF are not active workflow inputs.
 - Systems S2–S8 and S10 define gameplay contracts.
 - Sections 3–5 define lobby, track, economy and tuning constraints.
 - Section 9 defines mobile/PC feel and first-session experience.
@@ -161,7 +161,25 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 | Mobile performance | Profile representative scenes on the baseline phone at every geometry/system gate |
 | Unresolved tuning conflict | Do not inline-adjust; reconcile against Master Guide and Decisions |
 
-## 8. Read-only production-place preflight — 2026-12-17
+## 8. Owner design revision alignment — 2026-12-21
+
+The current design contract is Master Guide v1.4. These owner decisions affect Phase 1 planning but do not claim implementation:
+- Six ordinary tree/pet rarities are approved; spawn odds and rarity-specific HP/income values remain OPEN.
+- S3 contribution threshold and disconnect eligibility are DRAFT/OPEN. Do not implement reward qualification until exact threshold and ownership rules are approved.
+- S4 timers: 60 seconds for Common/Uncommon/Rare; 20 seconds for valuable and Mythical/Secret; Legendary lifetime remains OPEN because the owner wording conflicts. Timer stops while carried and restarts in full on each drop. Expiry removes the stump and its source tree does not respawn.
+- S5 permits attacks against any visible valid player inside a biome, requires line of sight, and keeps lobby/entrance strip safe. Hit-victim and thief immunity rules follow v1.4.
+- S6 automatically stores a carried stump when the carrier enters the lobby.
+- Four shop building placements are approved; shop UI/interfaces are not. Totems are hidden biome purchases, not Equipment Shop stock.
+- Tree Index species/mutation discovery, first-discovery timestamps and 25/50/75/100% reward milestones are approved; values/denominators remain OPEN.
+- Global leaderboards replace the previous ranking/challenge package: speed, stumps carried, stumps stolen, passive income. No server challenges for now.
+- Colossal Tree Event design is final and separate from ordinary rarity; reward formula values still need rebalancing.
+- Mutation multipliers stack multiplicatively and vary by tree rarity; complete matrix must be supplied before coding.
+- Axe prices are final coin-only. Integrated hauling/speed progression has six maximum levels and a fixed one-second cycle. The final six-level price/output table must be entered before implementation.
+- Egg Shop and approved egg names are in scope for owner-led content production; egg contents and pet content remain OPEN. Do not invent entries.
+
+These changes supersede conflicting v1.3-era plan text. The six-player server capacity target remains six; a test group may have more than six rotating participants, but no single server may exceed the target.
+
+## 9. Read-only production-place preflight — 2026-12-17
 
 **PASS — identity and inspection.** The connected Rustudio window opened the production experience as a **local copy**, not a live editing session:
 
@@ -203,7 +221,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 No live production server, production DataStore, profile record, purchase, receipt, Robux transaction or publish was accessed.
 
-## 9. Current status
+## 10. Current status
 
 - Plan: prepared for owner review.
 - Production-place read-only inspection: PASS; production local copy v44 inspected, no writes.
