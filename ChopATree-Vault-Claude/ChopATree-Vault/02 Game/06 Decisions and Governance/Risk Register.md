@@ -20,7 +20,7 @@ source: nugget_concept.pdf
 | R4 | Scale and pack mismatch; number precision | Med/High | Decide scale and packs together | Before Phase 3 |
 | R5 | Weak monetization value | Med/High | Honest catalog, progression highlights | Low conversion |
 | R6 | Pay-to-win perception | Med/High | Deterministic coin sinks; speed changes training gain only; Luck is the sole paid probability modifier and requires disclosed odds and restricted-account gating (D19) | Complaints |
-| R7 | Greedmark harassment or low population | Med/High | Carrier-only bats, immunity windows, scripted rival | Early drop at funnel 2–5 |
+| R7 | Greedmark harassment or low population | Med/High | Any-visible-player biome combat with server line-of-sight, lobby/entrance safe zone, and 3-second hit-victim / 2-second thief immunity (D42) | Harassment reports or early drop at funnel 2–5 |
 | R8 | Spectacle too heavy for phones | Med/High | Effect tiers, budgets, 10-min phone test | Under 30 FPS |
 | R9 | Scope too big for four developers | High/High | Cut order, phases, functional kits | A phase slips |
 | R10 | Announcement fatigue | Med/Med | One spectacle at a time, one toast | Players mute |
@@ -29,4 +29,4 @@ source: nugget_concept.pdf
 | R13 | Free placement and Gigantic trees | Med/Med | Tree cap, simpler visitor models, footprint rules | Planting complaints |
 | R14 | Originality overlap | Med/Med | Renamed mutations, own identity | Before art lock |
 
-The CR entries in [[Decisions]] are resolved historical contradictions, not open issues. Record any newly discovered conflict as a dated entry in [[Decisions]] and [[Conflicts and Superseded]]; use the Master Guide v1.1 risk section for the active risk baseline.
+The CR entries in [[Decisions]] are resolved historical contradictions, not open issues. Record any newly discovered conflict as a dated entry in [[Decisions]] and [[Conflicts and Superseded]]; use the Master Guide v1.4 risk section for the active risk baseline.
