@@ -40,7 +40,7 @@ Deliver one complete, playable vertical slice:
 - A mobile-first HUD and controls that remain usable on PC and mobile.
 - Greedmark behavior implemented to the approved rule set; no extra biomes or systems are pulled forward.
 
-Phase 1 does not include the full six-biome rollout, paid products, receipt integration, events beyond the scripted first-session Secret tree, tree and pet index, pets, or Phase 2 competitive-hardening scope.
+Phase 1 does not include the full six-biome gameplay rollout, paid-product/receipt integration, events beyond the scripted first-session Secret tree, Tree Index/Pet Index UI, pet gameplay, or Phase 2 competitive-hardening scope. The Egg Shop building placement is approved under D53, but its content, acquisition rules and interface remain OPEN/unapproved and are not part of this first playable slice.
 
 ## 3. System scope and ownership boundaries
 
@@ -48,8 +48,8 @@ Phase 1 does not include the full six-biome rollout, paid products, receipt inte
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | World foundation       | Repaired-map lobby, all six biome groups, exactly six plot groups; one player assigned to each plot                | Server owns session plot assignment and ownership; physical boundaries must be verified from the imported map |
 | S2 TreeService         | Mossroot ordinary tree pool, cap/timer, six rarities Common/Uncommon/Rare/Legendary/Mythical/Secret; odds/rates OPEN | Server |
-| S3 ChopService         | Validate axe/cooldown/range/alive state; track damage and contribution. Threshold and final owner-selection rules remain DRAFT/OPEN | Server |
-| S4 StumpService        | Explicit Standing/Dropped/Held/Stored lifecycle; one stump/player; validated pickup/drop/carry; 60s Common–Rare and 20s valuable/Mythical/Secret uncarried timers; Legendary lifetime OPEN | Server |
+| S3 ChopService         | Validate axe/cooldown/range/alive state; track damage. Contributor threshold and owner-selection/tie rules remain DRAFT/OPEN; do not implement qualification/reward logic until resolved | Server |
+| S4 StumpService        | Explicit Standing/Dropped/Held/Stored lifecycle; one stump/player; validated pickup/drop/carry; timer stops while carried and restarts on every drop; 60s Common–Rare, 20s valuable/Mythical/Secret; Legendary lifetime OPEN | Server |
 | S5 BatService          | Any valid visible player in biome areas; lobby/entrance strip safe; server line-of-sight, cooldown, range, zone and immunity validation | Server |
 | S6 Delivery/Gate       | Server detects carrier entering lobby and automatically stores stump to inventory; no extra delivery prompt | Server |
 | S7 SeedMachine         | Convert owned delivered stumps into seed/specimen inventory using approved rules                                   | Server                                                                                                        |
@@ -69,7 +69,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 3. Inspect Workspace hierarchy, ServerScriptService, ReplicatedStorage, StarterPlayer, StarterGui, ServerStorage and existing asset folders.
 4. Inventory all scripts, remotes, packages, Config values, profile schema and boot order.
 5. Locate the approved owner map/source assets and establish whether they are already present. Preserve source/parked collections.
-6. Compare the actual place against the Master Guide, Script Registry and asset records.
+6. Compare the actual place against Master Guide v1.4, current Decisions, Script Registry and asset records.
 7. Produce a read-only gap report and rollback plan before implementation.
 
 **Exit:** target identity confirmed; no unexplained source conflicts; backups and source ownership recorded; no production writes during preflight.
@@ -90,10 +90,10 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 2. Implement swing request validation and damage contribution tracking.
 3. Implement fall, ownership selection, stump spawn and state transitions.
 4. Implement pickup, carry constraints, drop on hit/death/leave/out-of-bounds and recovery.
-5. Implement bat target restrictions, cooldown, immunity and theft counting.
+5. Implement bat targeting against any valid visible player in a biome, line-of-sight checks, cooldown, lobby/entrance safety, per-player immunity and theft counting only when a stump is later picked up by another player.
 6. Implement server-validated lobby delivery and conversion.
 
-**Exit:** deterministic tests cover duplicate requests, invalid payloads, range/cooldown bypass, simultaneous pickup, simultaneous bat hits, disconnect, death, respawn, out-of-bounds and duplicate stump prevention.
+**Exit:** deterministic tests cover duplicate requests, invalid payloads, range/cone/line-of-sight and cooldown bypass, lobby/entrance rejection, valid non-carrier hits with no stump drop, victim immunity while not carrying, simultaneous bat hits, simultaneous pickup, disconnect, death, respawn, stump expiry/re-drop timer reset, out-of-bounds and duplicate stump prevention.
 
 ### Gate 3 — Planting and income
 
