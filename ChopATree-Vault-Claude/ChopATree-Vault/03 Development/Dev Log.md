@@ -582,3 +582,66 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Next: inspect the current editor and source, compare both source archives, resolve the Data release deviation, rerun MOCK with the individual assertion visible, update verification, and stop for owner review. Saving/publishing and live testing require a separate exact owner decision.
 - Full record: [[06 Session Log/Batch B2 R4 Preparation and Pause 2026-12-18|Batch B2 R4 pause and resume checkpoint]]. Current source archive: [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Paused Candidate 2026-12-18/README|R4 paused current-source snapshot]].
 
+
+
+---
+
+## 2026-12-21 — Owner design revision and Master Guide v1.4 reconciliation (ChatGPT / GitHub)
+
+**Scope:** documentation-only reconciliation of the owner's latest design approvals. No Roblox scripts, Rustudio instances, live place settings, player data, DataStores, purchases, assets, or published place were changed.
+
+### Current authority and decisions
+
+- Created the new canonical [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and recorded owner decisions D39–D55.
+- D55 retires previous standalone Master Guide snapshots from the active repository workflow. Deleted the file 05 Sources/Historical Master Guide v1.0 Snapshot.md on the review branch. Git history is retained; no history rewrite or force-push was performed.
+- The v0.3 PDF is treated as historical provenance, not an active working specification.
+- D36 is now explicitly partially superseded by D53: four shop building placements are approved for owner/modeler scheduling; shop UI remains unapproved; seed machines and hauling stations remain deferred. D38 visual asset ownership remains in force.
+
+### Updated design/supporting records
+
+- Master Guide v1.4.
+- Decisions D39–D55.
+- Conflicts and Superseded — current open register C20–C33.
+- Systems — S1–S20 aligned to the owner rules; S3 remains DRAFT.
+- Economy — final axe prices, integrated six-level hauling direction, hidden biome totems and coin-pack proposal separated from approved numbers.
+- Content Registry — six rarity tiers, approved egg names/mapping, owner-led open production, approved audio cue inventory.
+- Tree Index, Pet Index and HUD Specification.
+- UX and Feel.
+- Live Ops and Commercial.
+- Data and Remotes.
+- Game Bible historical banner and current authority reference.
+- Game Identity and Inspirations.
+- Game Knowledge Map and category indexes.
+- AI Team and Handoffs, Working Agreement, Operating Rules, AI Start Here and Home — Codex is recorded as primary end-to-end engineering executor, ChatGPT independent reviewer and Claude optional second opinion. The records explicitly state that this does not grant actual GitHub/Rustudio account permissions or tool connectivity.
+- Phase 1 Implementation Plan — updated for new gameplay rules, six-player server cap, shop-placement scope and Codex role.
+- Phase Tracker — added a design-only checkpoint; no implementation status was changed.
+- Source Index — points to v1.4 and no longer links to the retired v1.0 snapshot.
+- Design/Hauling Station reference — old five-station/eight-level values marked superseded by D51.
+- Design/BatSwing and StumpDropped reference — old carrier-only target model marked superseded by D42.
+
+### Current unresolved issues preserved in the conflict register
+
+1. Legendary stump lifetime remains unresolved due conflicting owner wording.
+2. Stump source tree does not respawn on expiry; whether the biome spawn slot remains permanently vacant or is refilled by a different tree is not specified.
+3. Coin-pack example grants conflict arithmetically with a 9-hour income basis. A linear schedule is recorded as PROPOSED only, not a final owner-approved payout.
+4. Exact six-tier tree spawn odds, HP/income multipliers and pet rarity/value tables are missing. Secret 0.01% remains an example only.
+5. Approved mutation multipliers differ by tree rarity, but the full rarity-by-mutation matrix is not present.
+6. Owner says the final six hauling prices are approved, but the vault's old five station tiers/eight Run Multiplier levels do not contain the six-level table. No old numbers were reused.
+7. Hidden-totem exact prices, higher-biome cooldown schedule, location and ownership/cap rules remain open.
+8. Shop building placement is approved; UI/interfaces are not. The physical placement/presentation of the separate Robux catalog still needs clarification.
+9. Global leaderboard categories are approved; exact speed/stump/passive-income metric definitions, tie-breaks, cadence and global storage remain open.
+10. Colossal event reward amounts, contribution formula and eligibility threshold need rebalancing.
+11. S3 contributor threshold and final owner-selection/tie rules remain DRAFT.
+12. Chop echo sound design remains DRAFT; local-only playback is approved.
+13. Codex's project role is recorded, but actual GitHub/Rustudio access remains subject to real account/connection verification.
+
+### Engineering and verification status
+
+- Branch: docs/owner-design-reconciliation-v1-4-2026-12-21
+- Base: main at feec194e5d427f2fac1f39ffdb4a04873441f71c.
+- Work consists of GitHub file edits and one approved file deletion on the separate review branch.
+- No Roblox code compile, Studio Play, live test, save, publish or runtime QA was run because this task changed design documentation only.
+- Obsidian sync is not confirmed. main remains unchanged.
+- A repository-wide stale-reference scan and draft PR review remain to be completed before presenting the reconciliation for owner review.
+
+**Status:** DOCUMENTATION RECONCILIATION IN PROGRESS — no design changes are implemented or runtime-verified by this log entry.
