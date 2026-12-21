@@ -54,7 +54,7 @@ Important new supersessions:
 
 | ID | Conflict / missing link | What is confirmed | What remains OPEN |
 |---|---|---|---|
-| C20 | Legendary stump lifetime | Common/Uncommon/Rare = 60 s; Valuable Tier 4+/event and Mythical/Secret = 20 s | Legendary from Tier 4+ is already Valuable and therefore uses 20 s. Legendary from Tiers 1–3 remains unresolved because owner wording conflicted between 60 s generally and limiting that group to Common–Rare. |
+| C20 | Legendary stump lifetime | Common/Uncommon/Rare = 60 s; Valuable Tier 4+/event and Mythical/Secret = 20 s | Tier 4+ Legendary is Valuable and uses 20 s. Legendary from Tiers 1–3 remains unresolved because owner wording conflicted between 60 s generally and limiting that group to Common–Rare. |
 | C21 | Stump expiry and tree respawn | Expired stump disappears; source tree does not respawn | Does the biome slot remain vacant permanently, or may a different tree later spawn in that slot? |
 | C22 | Coin-pack example arithmetic | Five requested prices and 9-hour income basis | Example payouts at 322,000 coins/s do not equal 9 hours. Proposed linear table in Master Guide §6.1 awaits owner approval. |
 | C23 | Six-tier rarity weights | Common→Uncommon→Rare→Legendary→Mythical→Secret; Secret highest | Exact spawn/hatch weights and rarity-specific HP/income/pet benefit values. 0.01% Secret was an example only. |
