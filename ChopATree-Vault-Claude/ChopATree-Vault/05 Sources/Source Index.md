@@ -3,14 +3,14 @@ title: Source Index
 tags:
   - sources
 created: 2026-12-12
+updated: 2026-12-21
 ---
 
 # Source Index
 
 | Source                                                                     | What it is                                                                                                  | Authority                                         |
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] | Consolidated current game design authority, launch scope and design/evidence distinctions | Primary design authority |
-| [[05 Sources/Historical Master Guide v1.0 Snapshot|Historical Master Guide v1.0 Snapshot]] | Prior consolidated guide version, retained for change history | Superseded; do not use for current decisions |
+| [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] | Consolidated current game design authority, launch scope and design/evidence distinctions | Primary design authority |
 | `nugget_concept.pdf` | Chop a Tree: Gameplan Hub, master v0.3, 61 pages | Historical source snapshot; superseded by Master Guide v1.1 |
 | Project docs `00_READ_FIRST` … `35_SENIOR_FINAL_REVIEW` (24 and 30 absent) | Team operating system: discovery, code placement, assets, tools, handoffs, protected systems, QA, decisions | Process rules → [[Operating Rules]]               |
 | `ro-engineer-SKILL.md`                                                     | Primary Roblox engineering skill                                                                            | Engineering → [[Engineering Standards]]           |
