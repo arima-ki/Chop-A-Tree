@@ -21,6 +21,10 @@ updated: 2026-12-21
 
 ## Current production state
 
+> [!important] Design reconciliation — awaiting owner review
+> Master Guide v1.4 and owner decisions D39–D55 have been reconciled on a separate branch. [Draft PR #65](https://github.com/arima-ki/Chop-A-Tree/pull/65) is open for review. It has not been merged into `main`; no Roblox code or published place was changed.
+
+
 - **Design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the current design reference. The v0.3 PDF and superseded guide versions are historical; where they differ, the Master Guide wins.
 - **Current engineering assignment:** Codex is the primary end-to-end engineering executor (architecture, code writing, GitHub edits, Rustudio operation when connected, tests, verification and documentation). ChatGPT is the independent reviewer/QA lead; Claude may provide a second opinion when assigned. Actual GitHub/Rustudio access must be verified separately. One active writer per task and one active Studio editor.
 - **Phase 0:** accepted for progression, not fully accepted. Five acceptance criteria are not all supported by live evidence.
