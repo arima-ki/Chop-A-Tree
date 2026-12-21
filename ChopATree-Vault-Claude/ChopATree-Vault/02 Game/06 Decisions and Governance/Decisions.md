@@ -61,7 +61,7 @@ The following schedule records the 2026-12-14 deferral and is retained as histor
 **Evidence rule:** Preserve the historical 161 passed / 0 failed / 11 LIVE-ONLY skipped result. The 11 skips remain SKIP/UNVERIFIED until the corresponding live behavior is actually observed. Documentation changes are not test passes.
 
 
-Also approved: pacing targets and 8 h offline cap · bats hit only stump carriers, any stump tier · shovel destroys, no storage · mutation income multipliers separate from weather luck (principle; exact values PROPOSED) · smooth-rendering option in Settings · paid products must not bother free players · purple stand is the Robux Shop.
+Historical baseline approvals (later supersessions are recorded below): pacing targets and 8 h offline cap · bats originally hit only stump carriers (SUPERSEDED by D42, which allows any visible valid player in a biome) · shovel destroys, no storage · mutation income multipliers separate from weather luck (principle; exact values PROPOSED at that time) · smooth-rendering option in Settings · paid products must not bother free players · purple stand was historically identified as the Robux Shop (physical placement of the current Robux catalog remains OPEN under C27).
 
 Owner responses recorded in the doc: not technically a clone of Grow a Garden (kept as perception risk R1); passive income acceptable while sustained CCU holds (R2 on watch list).
 
