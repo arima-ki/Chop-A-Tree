@@ -97,7 +97,15 @@ Four global boards:
 No server challenges for now. Exact metric definitions, tie-breaking, update cadence and global persistence mechanism are OPEN. Keep daily/weekly goals separate; they are not leaderboard challenges.
 
 ## S18 — Colossal Tree Event
-Fully APPROVED and final as an event classification, separate from Common–Secret ordinary rarities. The previously listed event presentation/stage/arrival/hero content remains approved. Rewards are shared among eligible participants, with individual contribution bonuses based on relative contribution. Repeat completions can reward the same player again. Exact contribution threshold and numeric reward amounts await the updated progression/economy balance.
+Fully APPROVED and final as a separate event classification, never an ordinary Common–Secret rarity. Final presentation/content (details governed by Master Guide v1.4 §S18):
+- Large hero-tree silhouette distinct from ordinary spawns.
+- Approximately 20-second pre-spawn warning with ground tremor and visible beam/pillar plus approved strong event audio.
+- Five damage/presentation stages: arrival, bark at 70% remaining HP, branches at 40%, roots at 15%, collapse.
+- Dramatic collapse/fall; valuable Colossal stump with a visible column beam.
+- One Tree of Life hero model and one shared Colossal kit; no per-biome hero variants.
+- Existing event HP model uses eligible combined DPS × target time × engagement factor.
+
+Rewards are shared among participants, with individual bonuses based on relative contribution. Repeat completions can reward the same player again. Numeric reward/bonus values and eligibility threshold await updated progression/economy balance. **OPEN:** whether the physical Colossal stump/specimen and Celestial mutation are shared to all eligible participants or remain winner-only, due to the earlier winner-stump rule.
 
 ## S19 — Eggs and pets
 Egg Shop inclusion and placement are approved. Egg names/mapping:
