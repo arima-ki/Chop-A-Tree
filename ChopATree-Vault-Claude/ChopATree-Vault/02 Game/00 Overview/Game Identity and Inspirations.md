@@ -107,7 +107,7 @@ The stump-to-specimen journey is the bridge between the inspirations. It ties ex
 
 This note records the owner's explicit inspiration mapping and the meaning of the supplied map screenshot. It is subordinate to the detailed rules and current decisions in:
 
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] — current design authority for the world, core loop, systems, and launch scope.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] — sole current design authority for the world, core loop, systems, numbers and scope.
 - [[Game Bible]] — historical v0.3 reference; consult only with its supersession warning.
 - [[Decisions]] — approved decisions and development gates.
 - [[Systems]] — system contracts, including stump lifecycle and Greedmark.
