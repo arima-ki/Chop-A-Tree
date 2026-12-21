@@ -601,7 +601,7 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 
 - Master Guide v1.4.
 - Decisions D39–D55.
-- Conflicts and Superseded — current open register C20–C33.
+- Conflicts and Superseded — current open register C20–C36.
 - Systems — S1–S20 aligned to the owner rules; S3 remains DRAFT.
 - Economy — final axe prices, integrated six-level hauling direction, hidden biome totems and coin-pack proposal separated from approved numbers.
 - Content Registry — six rarity tiers, approved egg names/mapping, owner-led open production, approved audio cue inventory.
@@ -621,19 +621,22 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 
 ### Current unresolved issues preserved in the conflict register
 
-1. Legendary stump lifetime remains unresolved due conflicting owner wording.
-2. Stump source tree does not respawn on expiry; whether the biome spawn slot remains permanently vacant or is refilled by a different tree is not specified.
-3. Coin-pack example grants conflict arithmetically with a 9-hour income basis. A linear schedule is recorded as PROPOSED only, not a final owner-approved payout.
-4. Exact six-tier tree spawn odds, HP/income multipliers and pet rarity/value tables are missing. Secret 0.01% remains an example only.
-5. Approved mutation multipliers differ by tree rarity, but the full rarity-by-mutation matrix is not present.
-6. Owner says the final six hauling prices are approved, but the vault's old five station tiers/eight Run Multiplier levels do not contain the six-level table. No old numbers were reused.
-7. Hidden-totem exact prices, higher-biome cooldown schedule, location and ownership/cap rules remain open.
-8. Shop building placement is approved; UI/interfaces are not. The physical placement/presentation of the separate Robux catalog still needs clarification.
+1. Legendary stump lifetime for Tiers 1–3 remains unresolved. Tier 4+ Legendary stumps are Valuable and therefore use 20 seconds.
+2. When an expired stump removes its source tree, the source tree does not respawn; whether the biome spawn slot can later be filled by a different tree remains open.
+3. Coin-pack example grants conflict arithmetically with a nine-hour income basis. The linear schedule is PROPOSED only, not a final owner-approved payout.
+4. Exact six-tier tree spawn/hatch odds and rarity-specific HP/income/pet benefit values are missing. Secret 0.01% remains an example only.
+5. The mutation multipliers stack multiplicatively and vary by tree rarity, but the complete rarity-by-mutation matrix is not in the vault.
+6. The integrated six-level hauling/speed progression and fixed one-second cycle are approved, but the final six-level price/output/movement table is absent from the old five-station/eight-level tables.
+7. Hidden-totem exact locations, prices, higher-tier cooldown schedule, ownership/cap and final stat values remain open.
+8. The four physical shop placements are approved; shop UI is not. Clarify whether the separate Robux catalog has a physical placement or remains a separate interface/stand concept.
 9. Global leaderboard categories are approved; exact speed/stump/passive-income metric definitions, tie-breaks, cadence and global storage remain open.
-10. Colossal event reward amounts, contribution formula and eligibility threshold need rebalancing.
-11. S3 contributor threshold and final owner-selection/tie rules remain DRAFT.
-12. Chop echo sound design remains DRAFT; local-only playback is approved.
-13. Codex's project role is recorded, but actual GitHub/Rustudio access remains subject to real account/connection verification.
+10. Colossal reward values/eligibility remain open; clarify whether the physical stump/specimen and Celestial mutation are shared to all eligible participants or remain winner-only.
+11. S3 contributor threshold and final owner-selection/tie rules remain DRAFT; disconnect before resolution removes reward/participation credit.
+12. Chop echo is local-only but the sound design/trigger remains DRAFT.
+13. Egg Shop acquisition, currency, contents, prices and odds remain owner-led OPEN production. Any randomized coin-funded egg outcome requires explicit owner approval and current Roblox paid-random policy review.
+14. Existing temporary paid Speed effect must be reconciled with D51's integrated permanent six-level progression before implementation.
+15. Tree Index mutation discovery trigger, species/mutation completion denominators and future-content denominator treatment remain open.
+16. Codex's project role is recorded, but actual GitHub/Rustudio permissions and tool connectivity remain subject to real account verification.
 
 ### Engineering and verification status
 
@@ -642,6 +645,6 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Work consists of GitHub file edits and one approved file deletion on the separate review branch.
 - No Roblox code compile, Studio Play, live test, save, publish or runtime QA was run because this task changed design documentation only.
 - Obsidian sync is not confirmed. main remains unchanged.
-- A repository-wide stale-reference scan and draft PR review remain to be completed before presenting the reconciliation for owner review.
+- Core active design/process references were checked against the current v1.4 authority. Remaining v1.1–v1.3 references in dated Dev Log, Phase Tracker, evidence and handoff records are historical provenance, not active design instructions. The draft PR still requires review; no merge or Obsidian sync is performed.
 
-**Status:** DOCUMENTATION RECONCILIATION IN PROGRESS — no design changes are implemented or runtime-verified by this log entry.
+**Status:** DOCUMENTATION RECONCILIATION READY FOR OWNER REVIEW — all edits remain on the isolated review branch; no design change is implemented or runtime-verified by this log entry.
