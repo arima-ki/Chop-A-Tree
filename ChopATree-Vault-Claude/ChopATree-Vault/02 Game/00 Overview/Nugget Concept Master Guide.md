@@ -250,6 +250,8 @@ All mutation income multipliers are owner-approved and final in principle. Each 
 The approved values differ by tree rarity. The current v1.3 table stored only one value per mutation and therefore does not contain the required complete rarity-by-mutation matrix. The matrix must be entered from the owner's approved values before Config or implementation work. Do not guess or copy one universal multiplier to every rarity. Weather luck remains an independent size-roll input, not a mutation income multiplier.
 
 ### 5.8 Axes
+All six axes are purchased with coins only. There are no additional unlock requirements or mandatory previous-axe purchase gates. Buying a new axe equips/replaces the currently equipped axe. Any axe the player already owns may be re-equipped through the Axe Shop without paying again. Exact ownership/equipped persistence must be checked against the current profile schema before implementation.
+
 | Axe | Damage | Price |
 |---|---|---|
 | 1 Basic | 10 | Free |
@@ -414,7 +416,7 @@ Every remote goes through Net: check sender, types, ranges, then rate limit. The
 | DestroyTree | own tree, shovel, confirm flag | 2 per s |
 | PlacePedestal, RemovePedestal | owns both, pedestal unlocked | 4 per s |
 | StartTraining, StopTraining | own station, inside lobby | 1 per s |
-| Buy | price from Config, order rule, funds, deduct and grant without yielding | 2 per s |
+| Buy | known owner-approved item, server Config price, eligibility/funds; axe purchases have no sequential unlock gate; previously owned axes may be re-equipped without charge | 2 per s |
 | BuyTotem | discovered hidden biome totem location, correct biome, server price, cooldown and ownership/cap rules | 1 per server-configured cooldown |
 | PromptProduct | key exists, tier still helps, policy check for Luck | 1 per 2 s |
 | ClaimGoal | goal complete, not claimed | 1 per s |
