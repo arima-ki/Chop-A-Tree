@@ -380,20 +380,20 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 |---|---|
 | version | Number, migrations on load |
 | coins, lastCreditedAt | Balance and last credit time |
-| axeTier, stationTier, runMultiplierLevel | 1 to 6, 1 to 5, 0 to 8 |
-| sp | Speed Points |
+| axe ownership / equipped axe | Purchased axe ownership and currently equipped axe; exact persisted identifiers require source inspection |
+| integrated speed progression | Permanent six-level upgrade state and permanent speed/progression output; exact persisted identifiers and points representation require source inspection |
 | speedBoost, luckBoost | Active tier or luck and remaining time |
 | purchases | Recent PurchaseIds, saved with each grant |
 | stumps, seeds | Counts per species |
 | specimens | Records for special items |
 | plot | Expansion level, planted specimens, totems, pedestals |
 | treeIndex | Per-tree discovery state and first-unlocked UTC timestamp; lifetime collection history |
-| petIndex | Per-pet discovery state and first-unlocked UTC timestamp where applicable; equipped state only when pet gameplay is approved |
+| petIndex | Logical placeholder for owner-defined pet discovery/equipment records; species/content/passives are OPEN owner-led production, so no fabricated entries or migration assumptions |
 | goals, season | Progress, season id and points |
 | queue | Seed machine queue |
 | onboarding, stats | Step reached, counters |
 
-**Version 2 compatibility rule (2026-12-17):** v1→v2 creates missing `treeIndex` and `petIndex` tables without replacing existing Index records. If a v1 profile contains the legacy `encyclopedia` field, migration preserves it unchanged; new v2 profiles do not create that field and new systems must write to `treeIndex`. The exact legacy persisted record shape is not verified, so no conversion is attempted until a representative non-production fixture exists. `petIndex` is a schema placeholder only; pet acquisition, ownership and gameplay remain deferred. The migration runs before ProfileStore `Reconcile()` so a missing version cannot be silently replaced by the current template version.
+**Version 2 compatibility rule (2026-12-17):** v1→v2 creates missing `treeIndex` and `petIndex` tables without replacing existing Index records. If a v1 profile contains the legacy `encyclopedia` field, migration preserves it unchanged; new v2 profiles do not create that field and new systems must write to `treeIndex`. The exact legacy persisted record shape is not verified, so no conversion is attempted until a representative non-production fixture exists. `petIndex` is a schema placeholder only; pet content, acquisition and equipment contracts remain OPEN for owner-led production. Do not infer an implementation schema or create pet ownership fields until the owner supplies the pet/equipment rules. The migration runs before ProfileStore `Reconcile()` so a missing version cannot be silently replaced by the current template version.
 
 ### 7.3 Remotes
 Every remote goes through Net: check sender, types, ranges, then rate limit. The server re-checks everything.
@@ -401,7 +401,7 @@ Every remote goes through Net: check sender, types, ranges, then rate limit. The
 | Remote | Server checks | Rate |
 |---|---|---|
 | SwingAxe | axe equipped, cooldown, range, tree alive | 2 per s |
-| SwingBat | cooldown 3 s, biome zone, range, target holds stealable stump | 1 per 3 s |
+| SwingBat | attacker and target are valid players inside biome areas, server line-of-sight, cooldown, range/cone, target immunity; target need not carry a stump | 1 per 3 s |
 | PickupStump | distance, free stump, empty slot, not ragdolled | 4 per s |
 | ConvertAll | has stumps, at own machine | 1 per s |
 | PlantSeed | owns it, inside own plot, clear ground, in reach | 4 per s |
@@ -409,7 +409,7 @@ Every remote goes through Net: check sender, types, ranges, then rate limit. The
 | PlacePedestal, RemovePedestal | owns both, pedestal unlocked | 4 per s |
 | StartTraining, StopTraining | own station, inside lobby | 1 per s |
 | Buy | price from Config, order rule, funds, deduct and grant without yielding | 2 per s |
-| PlaceTotem | owns it, inside own plot, one per tier | 4 per s |
+| BuyTotem | discovered hidden biome totem location, correct biome, server price, cooldown and ownership/cap rules | 1 per server-configured cooldown |
 | PromptProduct | key exists, tier still helps, policy check for Luck | 1 per 2 s |
 | ClaimGoal | goal complete, not claimed | 1 per s |
 
@@ -544,7 +544,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 **Phases 1 to 5 in one line each.**
 - **Phase 1:** S2 to S8, S10, scripted Secret tree and rival, first-session flow, mobile HUD, with Mossroot Glade as the first playable biome. The map foundation must still contain all six repaired-map biome groups and six plots. Kill criteria (APPROVED): at the six-player-per-server playtest, stop and fix if the median tester has not completed one chop-to-plant loop in 5 minutes, fewer than half ask to keep playing after 10 minutes, fewer than half of valuable-stump carriers call the fight fair, or the Infinix Smart 9 stays under 30 FPS after one optimisation pass. Also no duplicated stumps.
 - **Phase 2:** S4 and S5 edge cases, disconnect handling, entrance strip, rejoin saves, up to six concurrent players. No duplication or loss across all cases; griefing reports reviewed.
-- **Phase 3:** Six axes, stations, Run Multiplier, plot expansion, totems, full biome gameplay kits, the Robux Shop and all three product types, tested with isolated test purchases; the economy model re-run on measured data.
+- **Phase 3:** Six coin-only axes; integrated six-level permanent hauling/speed progression with fixed one-second haul interval; plot expansion; hidden biome totems; full biome gameplay kits; approved paid Speed/Coin/Luck products after D51 interaction and coin-pack grant rules are resolved; isolated test purchases; and economy re-run on measured data.
 - **Phase 4:** S1 Director, signature trees, chop echo, Greedmark beacon, weather and the launch mutations including Notorious; the Colossal Tree Event last (Should), with the Celestial mutation and the Tree of Life.
 - **Phase 5:** Tree Index, Pet Index presentation, showcase, four global leaderboards, approved goals, offline toast, closed playtest and release checklist. Server challenges are not included.
 
@@ -556,7 +556,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 
 **Release checklist (every build).** Smoke test, regression list, multi-client test, low-end phone test, save and load round trip, purchase test, and an Error Report check one hour after publish. Before launch, test-only modules (Phase0Tests, Tests folder, harness scripts) are removed from the published build.
 
-**Ownership.** One owner per system. A handoff note says what changed, which files, what was tested, risks and the next action. A system that passes its phase is Stable and only its owner changes it. Roles: owner is project director and final authority; Codex is the primary end-to-end engineering executor for approved tasks (architecture, code writing, repo edits, Rustudio operation when connected, testing, verification and documentation); ChatGPT independently reviews/QA's its work; Claude may provide an assigned second opinion. Actual GitHub/Rustudio access must be verified. One active writer per task; no parallel edits to the same files or live Studio place. Only one assistant edits the live Rustudio place at a time. No dates are committed; phases are gated by evidence, not the calendar.
+**Ownership.** One owner per system. A handoff note says what changed, which files, what was tested, risks and the next action. A system that passes its phase is Stable and only its owner changes it. Roles: owner is project director and final authority; Codex is the primary end-to-end engineering executor for approved tasks (architecture, code writing, repo edits, Rustudio operation when connected, testing, verification and documentation); ChatGPT independently reviews and QA-checks Codex's work; Claude may provide an assigned second opinion. Actual GitHub/Rustudio access must be verified. One active writer per task; no parallel edits to the same files or live Studio place. Only one assistant edits the live Rustudio place at a time. No dates are committed; phases are gated by evidence, not the calendar.
 
 ### 11.2 Phase 0 finishing process
 
