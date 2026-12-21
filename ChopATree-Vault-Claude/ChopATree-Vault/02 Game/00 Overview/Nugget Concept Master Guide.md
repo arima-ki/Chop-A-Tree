@@ -310,11 +310,19 @@ Three paid categories only (D19): Speed, Coin and Luck Developer Products. All p
 
 ### 6.1 Catalog
 
-Existing approved speed-product prices remain a separate Robux catalog pending reconciliation with the new permanent speed progression. No purchase UI is approved.
+The approved paid product categories remain **Speed, Coin and Luck Developer Products**. Exact product IDs are not created until the approved isolated Phase 3 workflow. Purchase UI is not approved.
 
-**Coin packs — proposed for owner review, not approved payouts:** the recommended baseline is 9 hours of current total passive income for the 50 Robux pack, scaling linearly by Robux price. Formula: `coinsGranted = currentTotalPassiveIncomePerSecond × 32,400 × (packRobux / 50)`.
+| Product key | Type | Grant / current term | Price |
+|---|---|---|---:|
+| SPEED_2X, SPEED_4X, SPEED_6X, SPEED_8X | Speed | Tier 2, 4, 6, 8; 60 active minutes per purchase | 20 / 50 / 100 / 200 Robux |
+| LUCK_2X | Luck | 2× size luck for 30 active minutes | 50 Robux |
+| COIN packs | Coin | Five proposed prices and income-scaled payouts below | 50 / 100 / 300 / 500 / 1,000 Robux |
 
-At an example income of 322,000 coins/second, nine hours equals 10,432,800,000 coins.
+The approved Speed product durations, price points and Luck product terms remain recorded, but the paid Speed effect must be reconciled with D51's integrated permanent six-level progression before implementation. No new product ID or live grant is authorized by this document.
+
+**Coin packs — proposed for owner review, not approved payouts:** the suggested baseline is 9 hours of current total passive income for the 50 Robux pack, scaling linearly by Robux price. Formula: `coinsGranted = currentTotalPassiveIncomePerSecond × 32,400 × (packRobux / 50)`.
+
+At 322,000 coins/second, nine hours equals 10,432,800,000 coins.
 
 | Price | Proposed income-hours | Proposed grant at 322,000 coins/s |
 |---:|---:|---:|
@@ -324,16 +332,21 @@ At an example income of 322,000 coins/second, nine hours equals 10,432,800,000 c
 | 500 Robux | 90 h | 104,328,000,000 |
 | 1,000 Robux | 180 h | 208,656,000,000 |
 
-This proposal is a transparent linear baseline, not an owner-approved final catalog. The owner's separate example values (200,000 at 100 Robux; 600,000 at 300 Robux; 3,000,000 at 1,000 Robux) do not equal nine hours at 322,000 coins/second. Resolve that arithmetic conflict before creating product IDs, Config values or purchase grants.
+This linear schedule is a recommendation, not an owner-approved final catalog. The owner's separate example values (200,000 at 100 Robux; 600,000 at 300 Robux; 3,000,000 at 1,000 Robux) do not equal nine hours at 322,000 coins/second. Resolve the arithmetic and nine-hour interpretation before creating product IDs, Config values or purchase grants.
 
-### 6.2 Speed product rules (D22)
-Model 1 (APPROVED): a paid tier raises the effective training multiplier only. The walk-speed formula, the 48 cap, carry slow-down and bat rules never change, so paying never changes movement directly. Effective multiplier = the larger of earned and paid; nothing compounds and x8 is the ceiling. Rules:
-- Duration: 60 minutes of active time per purchase (time the player is in a server). The countdown pauses while the player is away.
-- Same tier extends the time. A higher tier replaces a lower active one and keeps the remaining time. If a lower-tier purchase was already initiated before a higher tier became active and its receipt completes afterward, the server honors it as stored time to run after the higher tier ends.
+### 6.2 Speed product rules (D22) — integration pending after D51
+
+The existing approved Speed product price points and time-handling rules remain recorded:
+- Product tiers: 2×, 4×, 6× and 8× at 20, 50, 100 and 200 Robux.
+- 60 minutes of active server time per purchase; time pauses while the player is away.
+- Same tier extends stored time. A higher tier replaces a lower active tier while retaining remaining time.
 - Stored time is capped at 8 hours.
-- Death, server hop and rejoin change nothing; state lives in the profile.
-- The shop disables starting a new purchase for any tier that does not exceed the current effective multiplier, with the reason. If an already-initiated purchase completes after the effective tier changes and it no longer helps immediately, the server still grants it as stored time (the player paid).
-- Honest expectation: the speed ladder is a low-ticket early-game convenience because the earned multiplier reaches x2 at level 3.
+- Death, server hop and rejoin do not erase the stored time.
+- An already-initiated purchase that completes after the effective tier changes must still be granted as stored paid time.
+
+**Superseded interaction model:** the old D22 Model 1 said a paid tier raises the effective training multiplier and uses `max(earned, paid)`, with paid speed not directly changing movement. D51 now defines one integrated permanent six-level progression whose upgrades affect movement speed, progression/haul output and carrying movement. The exact interaction between temporary paid Speed tiers and the new six-level progression is not yet specified. Do not implement the old separate multiplier or claim the paid products' final in-game effect until the owner approves the reconciled rule.
+
+The current shop interface is not approved. These terms are product-design records only.
 
 ### 6.3 Luck product and Roblox policy (D19)
 Roblox counts luck boosts as paid probability modifiers. Rules the product must meet:
@@ -341,7 +354,7 @@ Roblox counts luck boosts as paid probability modifiers. Rules the product must 
 2. **Live odds.** While the boost is active the HUD shows "Luck x2 active" and the planting card shows the current odds, updated dynamically.
 3. **Restricted accounts.** The server checks `PolicyService:GetPolicyInfoForPlayerAsync()`. If `ArePaidRandomItemsRestricted` is true, the Luck product is hidden from the shop and any purchase request is refused with a message. Speed and coin products are unaffected.
 4. **Scope.** The boost shifts only the size roll of fresh seeds planted while it is active. It does not touch mutation chance, spawn rates, combat or movement. Effective luck is the larger of the boost and weather luck; sources never multiply.
-5. **No other paid luck.** Totem luck is removed (D20), eggs are deferred (D21), and coins buy no random outcomes. This product is the only paid probability modifier.
+5. **No other paid probability modifier.** Totem size luck and mutation chance remain removed (D20). The Egg Shop is now included, but egg currency, contents, odds and acquisition rules remain OPEN. No direct Robux egg purchase or coin-purchaseable randomized egg outcome is approved yet. Because coin packs can supply Robux-purchased currency, the final egg acquisition model must be reviewed against Roblox paid-random-item requirements before implementation. This Luck product remains the only currently approved paid probability modifier.
 6. **Time.** 30 minutes of active time; same product extends; stored time capped at 4 hours; the countdown pauses while away.
 
 Effect size: x2 luck lifts the average size multiplier from x1.16 to x1.27, about 9.5% more income on trees planted during the boost. It is a small advantage by design.
@@ -353,7 +366,7 @@ The owner requires coin packs to scale from the player's current total passive i
 Income must be read from server-owned player progression at the moment of grant. The client never supplies the income rate or resulting coin amount. Exact starting minimums, pack IDs and final grant formula remain OPEN.
 
 ### 6.5 Fairness
-Paid products must not bother free players. Coins buy deterministic items only. Nothing paid affects bats or chases. Excluded and REJECTED: gamepasses, subscriptions, paid eggs, paid RNG other than the disclosed Luck product, paid mutation chances, paid growth items, paid processing skips, paid event beacons, paid bat or combat advantages, paid display capacity, any other Developer Product. Axe cosmetics and a purchasable Premium Hauler are DEFERRED. The tree heart reveal is REJECTED.
+Paid products must not bother free players. Nothing paid affects bats or chases. The Egg Shop is approved as a shop, but its purchase currency/acquisition model is OPEN; do not create direct Robux egg sales or a randomized egg outcome funded by Robux-derived coins until the owner approves the exact model and current Roblox policy is checked. Excluded and REJECTED unless the owner explicitly changes them: gamepasses, subscriptions, undisclosed paid randomness, paid mutation chances, paid growth items, paid processing skips, paid event beacons, paid bat or combat advantages, paid display capacity, and any other Developer Product. Axe cosmetics and a purchasable Premium Hauler are DEFERRED. The tree heart reveal is REJECTED.
 
 ## 7. Data, remotes, purchases, security, analytics
 
@@ -460,7 +473,7 @@ The owner has not supplied Legendary or Mythical tree names. Leave those cells O
 Common: shared kit mesh per biome and low-cost ambient effects. Uncommon: shared base mesh with distinct canopy material and one small particle. Rare: unique silhouette and restrained glow/fall effects. Legendary and Mythical: visual/attribute/effect standards OPEN until owner content is supplied. Secret: the highest distinct rarity, with the strongest unique visual design, attributes/passive treatment and overall VFX package; exact species-specific design remains open. Colossal event trees use their separate approved event-hero model/stage treatment and are not Secret rarity.
 
 ### 8.3 Items and progression
-Axes (Basic, Stone, Arcane, Obsidian, Supreme, Amber), stations (Wooden, Iron, Amethyst, Diamond, Celestial), Run Multiplier levels 1 to 8 on one stand, six totems, starter bat and shovel (free), plot (fence, planting ground, Expand Plot signboard, pedestals), lobby (six fixed plots and spawn sign). The seed machines, hauling stations and four shops remain planned game content but are deferred from the current map batch.
+Axes: Basic, Stone, Arcane, Obsidian, Supreme, Amber (final coin-only prices in §5.8). Hauling/speed: one integrated permanent six-level upgrade path; fixed 1-second haul interval; no separate Run Multiplier track. Exact six-level cost/output table is not yet present in the vault. Totems: six biome-specific hidden purchase points, not Equipment Shop stock. Four approved building placements: Axe Shop, Egg Shop, Speed Multiplier Shop, Equipment Shop. Shop UI is not approved. Starter bat and shovel remain free; plot includes fence, planting ground, Expand Plot signboard and pedestals. Seed machines and hauling stations remain deferred from the current map batch.
 
 ### 8.4 Mutation looks
 Thunderstorm / Stormbark: blue storm, lightning, electric veins. Bloodmoon / Crimson: red sky and moon, red foliage. Midas Rain / Gilded: golden rain, metallic leaves. Galewind / Windborne: swirling wind, drifting leaves. Stolen twice or more / Notorious: chain wraps and scarred bark. Colossal stump / Celestial: stars and a luminous canopy.
@@ -469,7 +482,11 @@ Thunderstorm / Stormbark: blue storm, lightning, electric veins. Bloodmoon / Cri
 Rarity label, then the name (mutation, size, species), then income per second, then the "1 in N" line. Notorious trees add a "Stolen xN" badge. At most 12 cards draw at once.
 
 ### 8.6 Asset checklists
-Animations: swing axe, swing bat, carry (idle and walk), hauling loop, ragdoll and fling, plant, colossal stages and collapse. UI: HUD (coins, +rate, carry, bat button, objective arrow, boost indicators, Leave), toast, specimen card, four shop windows, Robux catalog with odds panel, seed machine panel, pedestal tooltip, Tree Index, Pet Index, equipped-pet HUD, boards, goals, offline earnings toast. Audio: chop hit, tree fall, stump pickup, bat swing, bat hit, fling, lobby entry, convert tick, plant, income tick, purchase, four weather stings, spectacle horn, colossal stage sounds, discovery chime. VFX: hit sparks, fall dust, Greedmark beacon, fling trail, weather effects, struck-area indicator, totem ring, colossal pillar and tremor, mutation transformations. Models: biome kits, trees, stumps, seeds, axes, bat, shovel, stations, seed machine, shops, fence and sign, totems, pedestals, the Tree of Life and the shared colossal kit.
+**Approved audio cue inventory (assets not yet created/verified):** chop hit, tree fall, stump pickup, bat swing, bat hit, fling, lobby entry, conversion tick, plant, income tick, purchase, four weather stings, spectacle horn, Colossal stage sounds, discovery chime, HUD taps and map background audio. Chop echo is local-only and its sound-design details remain DRAFT.
+
+**Visual/animation asset requirements:** swing axe, swing bat, carry (idle/walk), hauling animation, ragdoll/fling, plant, Colossal event stages/collapse; hit/fall effects, weather, totem indicators, Colossal pillar/tremor, mutation transformations; biome kits, ordinary trees, stumps, seeds, axes, bat, shovel, hauling station, seed machine, four shop buildings, totems, pedestals and Colossal hero kit.
+
+**UI inventory:** HUD, toasts, specimen/tree cards, Tree Index, Pet Index presentation, equipped-pet display, leaderboards, goals and offline earnings display. Shop interfaces/windows and any Robux catalog screen require separate owner approval; the four shop building placements do not approve their UI.
 
 ### 8.7 Egg and pet production status
 
@@ -510,16 +527,16 @@ Daily/weekly goals and event-calendar framework are separate from the removed se
 
 ### 11.1 Phase overview
 
-> **Owner work-order override (2026-12-18):** Build the repaired map's lobby, all six biome groups and exactly six plots first. Seed machines, hauling stations and shops are deferred to a later batch. Map import and visual acceptance are separate from gameplay-system completion.
+> **Owner work-order override (2026-12-18, updated by D53 on 2026-12-21):** Build the repaired map's lobby, all six biome groups and exactly six plots. Four shop building placements (Axe, Egg, Speed Multiplier, Equipment) are now approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred. Shop UI/interfaces are not approved. Map import and visual acceptance are separate from gameplay-system completion.
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Config, Net, Data, Analytics and the receipt skeleton run on the server | Implemented. Historical Studio regression: 161 passed, 0 failed, 11 LIVE-ONLY skipped. Accepted for progression, not fully accepted. Batch A: PASS WITH EVIDENCE LIMITATIONS. R3 live Batch B: B1–B5 and B10 PASS in isolated PlaceVersion 55; B2/B3/B5 owner-reported, B1/B4/B10 screenshot-inspected. R2 remains consumed with cleanup unknown; further Phase 0 acceptance work remains. |
+| 0 | Foundation | Loader, Config, Net, Data, Analytics and the receipt skeleton run on the server | Accepted for progression, not fully accepted. Historical Studio regression: 161 passed, 0 failed, 11 LIVE-ONLY skipped. Batch A: PASS WITH EVIDENCE LIMITATIONS. R3 live Batch B evidence is recorded separately. R4 live attempt (PlaceVersion 58) was PARTIAL: B1 and B4 PASS; B2/B3 direct logs incomplete; B5 not run; B6/B7/B10 UNVERIFIED; cleanup UNKNOWN. R4 marker/key consumed; do not replay. See Phase Tracker and R4 session log. |
 | 1 | Core vertical slice | Lobby, six fixed plots and six-biome map foundation, followed by the complete extraction loop | World foundation started 2026-12-18; local six-plot allocator implemented; repaired GLB import and physical map remain unverified |
 | 2 | Competitive stability | Stump recovery and anti-grief hold in six-player tests; saves survive | Not started |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, Speed, Coin and Luck products work; economy re-run | Not started |
 | 4 | Signature spectacle | Rare trees, the mutation showcase and one Colossal Tree Event work on the baseline phone | Not started |
-| 5 | Collection and social | Tree Index, Pet Index presentation, showcase, rankings and challenges work | Not started |
+| 5 | Collection and social | Tree Index, Pet Index presentation, showcase and four global leaderboards work | Not started; server challenges are not included for now |
 | 6 | Expansion and live operations | More species, World Tree Siege, Golden Tree Rush, seasons | Not started |
 
 Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every phase passes a baseline-phone check before exit. The repaired launch map's six visual biome groups are included in the owner-prioritized world foundation. Full gameplay behavior and polish in every biome remain separate work and are not proven by map integration.
@@ -529,17 +546,17 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 - **Phase 2:** S4 and S5 edge cases, disconnect handling, entrance strip, rejoin saves, up to six concurrent players. No duplication or loss across all cases; griefing reports reviewed.
 - **Phase 3:** Six axes, stations, Run Multiplier, plot expansion, totems, full biome gameplay kits, the Robux Shop and all three product types, tested with isolated test purchases; the economy model re-run on measured data.
 - **Phase 4:** S1 Director, signature trees, chop echo, Greedmark beacon, weather and the launch mutations including Notorious; the Colossal Tree Event last (Should), with the Celestial mutation and the Tree of Life.
-- **Phase 5:** Index, showcase, rankings, server challenges, goals, offline toast, closed playtest, release checklist.
+- **Phase 5:** Tree Index, Pet Index presentation, showcase, four global leaderboards, approved goals, offline toast, closed playtest and release checklist. Server challenges are not included.
 
-**Cut order if behind:** 1 Colossal Tree Event, 2 chop echo, 3 server challenges, 4 tap-chop timing, 5 totem tiers 4 to 6, 6 daily and weekly goals. Cannot cut: the extraction loop, saving, receipts, mobile controls, the first-session flow, server authority over coins, stumps and speed.
+**Cut order if behind:** 1 Colossal Tree Event, 2 chop echo, 3 tap-chop timing, 4 totem tiers 4 to 6, 5 daily and weekly goals. Server challenges are not in the current scope. Cannot cut: the extraction loop, saving, receipts, mobile controls, the first-session flow, server authority over coins, stumps and speed.
 
-**Scope.** Must: extraction loop with Greedmark rules, six fixed plots with free placement, six axes, hauling training and Run Multiplier, six-biome map foundation, six functional biome kits, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, base showcase, basic rankings, all three Robux product types with receipts, analytics, saving, anti-exploit basics, mobile controls, first-session flow. The current map batch places only the lobby, six plots and six biome groups; seed machines, hauling stations and shops are excluded until a later owner-approved batch. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, server challenges, the scripted rival. Could: tap-chop timing, species behaviors. Won't at launch: World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, eggs and pets, biomes 7 and up, any other Robux product, prestige, newcomer shield.
+**Scope.** Must: extraction loop with Greedmark rules, six fixed plots with free placement, six axes, hauling training and Run Multiplier, six-biome map foundation, six functional biome kits, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, base showcase, four global leaderboards, all three approved Robux product categories with compliant receipt handling, analytics, saving, anti-exploit basics, mobile controls and first-session flow. The current map foundation contains the lobby, six plots and six biome groups; four shop building placements are now approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred from the current map batch; shop UI is not approved. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, scripted rival. Could: tap-chop timing, species behaviors. Not in current scope: server challenges, World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, additional biomes, any other Robux products, prestige and newcomer shield. Egg/pet contents and gameplay timing remain OPEN for owner-led production; do not infer launch inclusion or exclusion from the shop placement decision.
 
 **Definition of done (every feature).** Works on PC and phone, and with 2 or more clients (up to 6) for anything that replicates. Server authority kept; every remote validated and rate limited. Saved data round-trips on leave and rejoin. Feedback on two channels; no popup that appears by itself. Ten minutes on the Infinix Smart 9 with no FPS decay and flat memory. Analytics events added; no number outside Config. No duplicate system; names follow the registry.
 
 **Release checklist (every build).** Smoke test, regression list, multi-client test, low-end phone test, save and load round trip, purchase test, and an Error Report check one hour after publish. Before launch, test-only modules (Phase0Tests, Tests folder, harness scripts) are removed from the published build.
 
-**Ownership.** One owner per system. A handoff note says what changed, which files, what was tested, risks and the next action. A system that passes its phase is Stable and only its owner changes it. Roles: owner is project director and final authority; ChatGPT is the active implementation/operator and verification lead for Rustudio, GitHub and project records; Claude accounts provide separate design/documentation, architecture and independent QA/code-review work. One active writer per task; no parallel edits to the same files or live Studio place. Only one assistant edits the live Rustudio place at a time. No dates are committed; phases are gated by evidence, not the calendar.
+**Ownership.** One owner per system. A handoff note says what changed, which files, what was tested, risks and the next action. A system that passes its phase is Stable and only its owner changes it. Roles: owner is project director and final authority; Codex is the primary end-to-end engineering executor for approved tasks (architecture, code writing, repo edits, Rustudio operation when connected, testing, verification and documentation); ChatGPT independently reviews/QA's its work; Claude may provide an assigned second opinion. Actual GitHub/Rustudio access must be verified. One active writer per task; no parallel edits to the same files or live Studio place. Only one assistant edits the live Rustudio place at a time. No dates are committed; phases are gated by evidence, not the calendar.
 
 ### 11.2 Phase 0 finishing process
 
