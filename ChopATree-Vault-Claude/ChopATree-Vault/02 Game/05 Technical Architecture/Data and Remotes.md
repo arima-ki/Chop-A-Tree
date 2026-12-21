@@ -72,7 +72,7 @@ Names are logical examples unless they already exist in the current Net module. 
 | SwingBat | Cooldown, attacker and target both inside valid biome area, target is another valid player, line of sight, range/cone and target immunity; target need not carry a stump |
 | PickupStump | Stump exists and is Dropped, server distance, empty carry slot, valid character/state, active timer not expired |
 | Lobby auto-delivery | Server zone detection; validate current carrier/stump link and commit inventory storage; no client delivery claim |
-| Buy | Item exists in approved catalog, server price, purchase eligibility, funds, no yielding between balance check/deduction/grant |
+| Buy | Item exists in approved catalog, server price, purchase eligibility, funds, no yielding between balance check/deduction/grant; axe purchase has no sequential unlock gate; re-equip requires existing ownership and no second charge |
 | Totem purchase | Player is at the discovered biome totem location, price/cooldown/ownership checked by server |
 | Start/Stop training | Own station, valid lobby location/state, one active session, one-second server-owned reward scheduler |
 | Tree/Index display request | Read-only display data; client cannot write discoveries or rewards |
