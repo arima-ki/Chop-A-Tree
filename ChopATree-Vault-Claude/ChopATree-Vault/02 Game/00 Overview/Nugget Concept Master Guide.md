@@ -675,8 +675,8 @@ CR1–CR19 below record earlier reconciliations from v1.3 and remain historical.
 
 | ID | Conflict / missing link | Current safe treatment |
 |---|---|---|
-| C20 | Legendary lifetime appears once in the 60-second group, but the later clarification says only Common/Uncommon/Rare receive 60 seconds. | OPEN; do not assign Legendary to either timer yet. |
-| C21 | 20-second description uses “valuable” alongside Mythical/Secret, while Legendary is not explicitly mapped. | Valuable keeps its existing Tier 4+/event meaning; Legendary lifetime separately OPEN. |
+| C20 | Legendary lifetime appears once in the 60-second group, but the later clarification says only Common/Uncommon/Rare receive 60 seconds. | Tier 4+ Legendary stumps fall under the Valuable (Tier 4+) rule and use 20 seconds. Legendary from Tiers 1–3 remains OPEN; do not choose 60 or 20 seconds until clarified. |
+| C21 | Valuable Tier 4+/event classification overlaps with tree rarity. | Valuable classification takes precedence: any Tier 4+ or event stump uses 20 seconds, including a Legendary stump from Tier 4+. Only Legendary in Tiers 1–3 remains open. |
 | C22 | The source tree does not respawn after stump expiry, but the fate of the biome spawn slot is unstated. | Source tree instance is not restored; replacement-slot policy OPEN. |
 | C23 | Coin-pack example amounts do not equal nine hours at 322,000 coins/second. | Proposed linear 9-hour-per-50-Robux model shown in §6.1; owner approval required. |
 | C24 | Old universal mutation multipliers conflict with new rarity-specific values. | Multiplicative stacking approved; rarity-by-mutation matrix required before Config. |
