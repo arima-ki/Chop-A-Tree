@@ -1058,7 +1058,7 @@ The repository and production records show that these are still planned gameplay
 | Seed machine/planting | Defined in S7/S8 | Deferred from current world asset batch; gameplay implementation not verified |
 | Tree Index | Owner-approved presentation design | Not implemented in inspected main v44 HUD/UI baseline |
 | Inventory HUD/window | This document's supporting design proposal | Not implemented in inspected main v44 HUD/UI baseline |
-| Axe Shop | Six final coin-only axe prices approved; previously purchased axes can be re-equipped | Building placement approved; interface not approved; purchase-code implementation not verified |
+| Axe Shop | Six final coin-only axe prices approved; no sequential unlock requirement; previously purchased axes can be re-equipped without another charge | Building placement approved; shop interface not approved; server purchase functionality is approved as a capability but code implementation remains unverified |
 | Physical shop/station/tree assets | Owner/modeler responsibility | Must inspect delivered assets before integration |
 
 The inspected main experience v44 had no TreeService, ChopService, CarryService, BatService, SpecimenService, or EconomyService in the reviewed Server folder; StarterGui, StarterPlayerScripts, and StarterCharacterScripts were empty in that baseline. The latest isolated Phase 1 foundation candidate has a six-plot allocator, but that does not prove the extraction systems or HUD exist.
