@@ -5,91 +5,134 @@ tags:
   - technical
   - security
 created: 2026-12-12
-source: nugget_concept.pdf (Data & Remotes tab)
+updated: 2026-12-21
+authority: Nugget Concept Master Guide v1.4
 ---
-
-> [!warning] Historical v0.3 reference — Master Guide v1.1 governs
-> This note preserves the earlier v0.3 structure and may contain superseded numbers, OPEN/DRAFT/PROPOSED labels, or design rules. Before making a design or implementation decision, consult [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] v1.1. Where this note differs, the Master Guide wins. This banner does not certify any feature as implemented or tested.
 
 # Data and Remotes
 
+> [!important] Current authority
+> This note records logical data/remote contracts. It is not evidence that the fields, remotes or systems exist in the current Roblox place. Master Guide v1.4 and Decisions D39–D55 control design intent. Inspect the actual profile schema and Net implementation before making code changes or migrations.
+
 ## Server rules
-`--!strict` everywhere · one Trove per player · no polling loops · tunables only in Config · client presents only · EconomyService never loops every tree each second (recompute plot rate on change, credit by elapsed time).
 
-## Build order (Phase 0 modules)
-| Module | Job | Depends on |
+- Server owns economy, tree state, damage, stumps, bat hit results, inventory, purchases, Index discoveries, leaderboard values and persistence.
+- Client sends intent and displays server-approved state only.
+- Validate sender, type/shape, finite numbers, bounds, ownership, legal state, distance, line of sight where required, cooldown and rate limit.
+- Never trust client-supplied damage, currency, purchase price, stump holder, contribution total, discovery or leaderboard score.
+- Use existing Loader, Config, Net, Data, Analytics, ReceiptService and Trove conventions. Do not create duplicate services.
+
+## System boundaries / responsibilities
+
+| System | Server responsibility | Client responsibility |
 |---|---|---|
-| Loader | Starts services in fixed order | none |
-| Config | Every tunable number (copied from [[Economy]]) | none |
-| Net | Remote validation wrapper with rate limits | Config |
-| Data | ProfileStore, versioned, session locked | none |
-| Analytics | One server-side wrapper | Data |
-| ReceiptService | The single Developer Product receipt handler | Data, Config |
-| EconomyService | Income rate, lazy accrual, offline credit, shops, boosts | Data, Config, Analytics |
-| Tree/Chop/Carry/BatService | Trees, damage, stumps, bats | Net, Config |
-| Plot/SpecimenService | Planting, shovel, species, Tree Index, pedestals | Net, Data, Config |
-| SpectacleDirector, WeatherService | Event and weather rolls | Config, Analytics |
-| TrainingService | Stations, SP, walk speed | Data, Config |
+| Tree/Chop | Spawn, validate swings, apply damage, track S3 contribution, resolve fall/reward | Send swing intent, show approved feedback |
+| Stump/Carry | Own stump lifecycle and timers; validate pickup/drop/store; prevent duplicates | Request pickup where applicable, show carry state |
+| Bat | Validate biome zone, line of sight, cooldown, target and immunity; apply hit/ragdoll/knockback; drop stump if carried | Send bat intent; show local hit/response feedback |
+| Delivery | Detect player entering lobby and automatically store carried stump | Display inventory/carry transition |
+| Economy/Purchase | Derive price/grant from Config and profile; atomically deduct/grant | Request purchase and display server response |
+| Hauling/Speed | Own 6-level permanent progression, fixed 1-second haul cycle, speed points/output and WalkSpeed | Request start/stop and display progress/rate |
+| Totems | Validate totem location/range, price, cooldown and eligibility | Show discovered totem and request purchase |
+| Tree Index | Persist species/mutation discoveries and first-discovery timestamps; compute milestones | Display index state and rewards |
+| Pet Index | Only after owner supplies pet content and acquisition contract | Display actual unlocked/approved pet content |
+| Global leaderboards | Compute/save global scores; prevent forged values | Read and display ranked results |
 
-## Save data (ProfileStore profile v2)
-`version` · `coins` (double) + `lastCreditedAt` (server UTC) · `axeTier` 1–6 · `stationTier` 1–5 · `runMultiplierLevel` 0–8 · `sp` · `speedBoost` (rules OPEN) · `purchases` (recent PurchaseIds, saved with each grant) · `stumps`/`seeds` (counts per species) · `specimens` (id, species, tier, size, mutation, stolen count cap 3, origin, created) · `plot` (expansion, planted specimens with x, z, plantedAt, totems, pedestals) · `treeIndex` (discovery and first-unlocked UTC timestamp) · `petIndex` (discovery only where applicable; no pet acquisition) · `goals`/`season` · `queue` (species, startedAt) · `onboarding`/`stats`. `storage` REMOVED.
+## Logical profile contract
 
-**Not saved:** carried stump, struck area, training session. All times server UTC. Compact records (ids/enums). Watch profile size vs DataStore limits (verify).
+The following is a design-level inventory, not a migration-ready schema. Match field names/types to the current profile after inspecting it.
 
-## Remotes (all through Net: sender, types, ranges, then rate limit)
-| Remote | Server checks | Rate |
+| Data | Required logical purpose | Persistence status |
 |---|---|---|
-| SwingAxe | axe equipped, cooldown 0.6 s with latency tolerance, range, tree alive | 2/s |
-| SwingBat | cooldown 3 s, biome zone, range, target holds stealable stump | 1 per 3 s |
-| PickupStump | distance, free stump, empty slot, not ragdolled | 4/s |
-| ConvertAll | has stumps, at own machine | 1/s |
-| PlantSeed | owns it, inside own plot, clear ground, in reach | 4/s |
-| DestroyTree | own tree, shovel, confirm flag | 2/s |
-| PlacePedestal / RemovePedestal | owns both, unlocked | 4/s |
-| StartTraining / StopTraining | own station, inside lobby | 1/s |
-| Buy | price from Config, order rule, funds, deduct+grant without yielding | 2/s |
-| PlaceTotem | own plot, one per tier | 4/s |
-| PromptProduct | key exists, tier still helps | 1 per 2 s |
-| ClaimGoal | goal complete, not claimed | 1/s |
+| coins | Current coin balance | Persistent |
+| lastCreditedAt | Server UTC timestamp for passive/offline accrual | Persistent |
+| Axe ownership/equipped state | Purchased axes and currently equipped axe | Persistent |
+| Integrated hauling upgrade level | One 6-level permanent progression | Persistent; exact schema name OPEN |
+| Permanent speed points | Total permanent speed progression | Persistent |
+| stumps, seeds, specimens | Inventory and provenance | Persistent |
+| treeIndex | Species discovery state + first-discovery UTC timestamp | Persistent |
+| treeIndex mutations or equivalent | Mutation discovery state + first-discovery timestamp | Persistent; final shape OPEN |
+| petIndex | Pet discovery only when owner-defined pets exist | OPEN; do not fabricate entries |
+| Totem state | Discovered/purchased biome totems and cooldown timestamps | Persistent; exact ownership/cap rules OPEN |
+| Lifetime stump statistics | Carried and stolen counters for global leaderboards | Persistent; exact metric definition OPEN |
+| Global leaderboard snapshots | Most speed, most stumps carried, most stumps stolen, highest passive income | Global storage design OPEN |
+| purchases / receipt ledger | Idempotent receipt IDs and durable grants | Persistent; use existing receipt architecture |
+| stats / onboarding | Approved progress/statistics | Persistent as specified by current schema |
 
-Server → client (display only): toast, stump state, struck area, spectacle announce, echo ring, HUD snapshot, offline earnings.
+Do not run a live migration from this logical list. Inspect the actual production/local-candidate profile schema, preserve legacy fields, validate all existing values and prepare a migration plan before any schema write.
+
+**Not saved as active session state:** current carried stump reference, temporary struck area, active training session, active local sound playback. Any persisted cooldown uses server UTC timestamps and server-side eligibility checks.
+
+## Remotes / requests
+
+Names are logical examples unless they already exist in the current Net module. Inspect the actual remote list before creating or renaming anything.
+
+| Request / signal | Server validation |
+|---|---|
+| SwingAxe | Axe ownership/equipped state, valid axe tier, cooldown, range, tree alive, payload and rate |
+| SwingBat | Cooldown, attacker and target both inside valid biome area, target is another valid player, line of sight, range/cone and target immunity; target need not carry a stump |
+| PickupStump | Stump exists and is Dropped, server distance, empty carry slot, valid character/state, active timer not expired |
+| Lobby auto-delivery | Server zone detection; validate current carrier/stump link and commit inventory storage; no client delivery claim |
+| Buy | Item exists in approved catalog, server price, purchase eligibility, funds, no yielding between balance check/deduction/grant |
+| Totem purchase | Player is at the discovered biome totem location, price/cooldown/ownership checked by server |
+| Start/Stop training | Own station, valid lobby location/state, one active session, one-second server-owned reward scheduler |
+| Tree/Index display request | Read-only display data; client cannot write discoveries or rewards |
+| Pet equip request | Remains blocked until pet ownership/equip contract is approved; server verifies ownership and allowed capacity |
+| Leaderboard read | Read-only query of approved global board; client cannot submit score |
+| Product prompt | Existing approved product key and policy restrictions; server handles receipt grant separately |
+
+### Bat hit and immunity contract
+
+A successful bat hit:
+1. Is validated on the server against cooldown, valid biome area and line of sight.
+2. Targets any eligible player in the biome, whether carrying a stump or not.
+3. Grants the hit victim 3 seconds of immunity against all incoming bat attacks.
+4. If the target carries a stump, transitions that stump to Dropped and starts/restarts its applicable uncarried timer.
+5. Grants a different player who later steals/picks up that stump the approved 2-second thief immunity.
+
+The immunity timer remains active even if the player does not carry a stump. The lobby is inherently safe; entering a biome removes lobby immunity. Only the affected victim/thief receives the window.
+
+## Stump timer contract
+
+- Common/Uncommon/Rare uncarried stump timer: 60 seconds.
+- Valuable and Mythical/Secret uncarried stump timer: 20 seconds.
+- Legendary lifetime: OPEN due to conflicting owner wording.
+- Start timer at first Dropped/un-carried state. Stop while Held/carried. A later drop starts a full new timer.
+- Expiry destroys the stump; the source tree does not respawn.
+- Whether the biome spawn slot can later spawn a different tree remains OPEN.
+- All timer transitions and destruction are server-owned.
+
+## Chop echo / audio delivery
+
+The approved chop echo behavior is local-only. The server may notify only the player whose accepted swing triggers the cue (for example, a targeted FireClient event); that client's presentation layer plays the approved local sound. Do not broadcast the cue or create a replicated Workspace sound. Trigger count and final sound design remain DRAFT.
 
 ## Purchases and receipts
-- One receipt handler, registered once, with the currently supported API (BindReceiptHandler or legacy ProcessReceipt — **verify**).
-- Idempotent and saved first: PurchaseId stored in the same update as the grant. Report granted only after the save is confirmed; otherwise "not processed yet" so Roblox retries. Never grant from the client.
-- Products: SPEED_2X/4X/6X/8X = 20/50/100/200 Robux · COINS_30K = 50 R · COINS_100K = 200 R · COINS_1M removed. Roblox product IDs: to be created.
-- Stale speed tier purchase still granted as stored time (PROPOSED). Fixed prices identical for everyone; no countdowns, fake scarcity, or random outcomes. One coin balance (split ledger only if the owner picks that gate).
 
-## Exploit matrix
-| Attack | Defence |
-|---|---|
-| Speed hack / teleport | Server sets walk speed from SP, ≤ 48; samples position every 0.5–1 s; first flag moves back, repeats kick; allow for fling/ragdoll/lag |
-| Duplicate stumps | One holder per stump state machine; lobby entry is a server zone check |
-| Remote spam / bad args | Net checks sender, types, ranges, rate |
-| Fake prompt trigger | Server rechecks distance and state |
-| Cooldown bypass | Server timestamps |
-| Editing coins/income | Client never sends amounts |
-| Clock tampering | Server UTC, capped offline credit |
-| Forged/duplicate purchase | PurchaseId cache; grant only from the receipt handler |
-| Boost tampering | Boost state on server |
-| Specimen duplication | Ids; single transaction; size/mutation locked after first roll |
-| Reroll size/mutation | Only fresh seeds roll |
-| Struck-area abuse | One per strike, fresh seeds, expires, own plot |
-| AFK event credit | Only validated hits in range |
-| Spoofed encyclopedia/boards | Only the server writes |
-| Bat abuse | Range, zone, stealable-stump rule, check carrier lost stump |
-| Planting in another plot | Ownership check |
+- One server receipt path, registered once and idempotent.
+- Durable grant state must be saved before the receipt is acknowledged as granted.
+- No client-side purchase message may grant items/currency.
+- Four shop placements are approved; shop interfaces are not. Purchase processing is approved, but only owner-approved items/prices may be placed in Config.
+- Axe prices are final and coin-only. Axe unlocks have no extra requirements; purchased axes can be re-equipped through the Axe Shop.
+- Integrated 6-level hauling progression is approved; exact final six-level price/output table must be entered before Config updates.
+- Egg contents/prices and Equipment Shop stock/prices remain OPEN.
+- Totems are hidden biome purchases, not Equipment Shop items; prices and higher-tier cooldowns remain OPEN.
+- Coin packs: 50/100/300/500/1000 Robux requested with a 9-hour income basis. Proposed payouts are not final; do not create product IDs or production grants from the proposal.
+- Existing Roblox product receipt/ledger safeguards remain mandatory. Actual MarketplaceService delivery/retry is still a separate LIVE test requirement.
+
+## Global leaderboard contract
+
+Four global boards are approved: speed, lifetime stumps carried, lifetime stumps stolen and total passive income (coins/second). The server derives all values. Exact score definition, tie handling, update cadence, OrderedDataStore layout and recovery/reconciliation strategy remain OPEN. No server challenges are included for now.
 
 ## Analytics
-One wrapper. Limit 120 + 20 × CCU requests/min, so log transactions and aggregates, never per-second ticks.
-- **Funnel:** 1 joined · 2 first swing · 3 first tree felled · 4 stump picked up · 5 reached lobby · 6 first seed converted · 7 first tree planted · 8 bought Stone axe · 9 first training · 10 took part in a spectacle · 11 first stump stolen or lost
-- **Economy sources:** TreeIncome, OfflineEarnings, GoalReward, CoinProduct. **Sinks:** AxeShop, Station, RunMultiplier, Totem, Expansion, StoragePedestal
-- **Custom events** (max 100 names): TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, EncyclopediaDiscovery (legacy analytics event name retained for event continuity), ProductPrompted, ProductGranted, BoostActivated, GoalClaimed
-- Sampled server memory event; check Error Report one hour after every publish.
 
-## Verify before implementing
-Receipt API · DataStore size/rate limits · ordered storage for boards · analytics API names/limits · ProximityPrompt on touch · StreamingEnabled behaviour · number precision for large coins · Roblox policy text for any random reward.
+Use the existing server-side analytics wrapper and approved event allowlist in Config/Master Guide. Do not emit per-second or per-swing spam events. Record meaningful aggregate events only. Analytics delivery and budget require their own LIVE evidence.
 
+## Security and lifecycle checklist
 
-> [!note] Owner-approved design update — 2026-12-17
-> The old `encyclopedia` profile concept is superseded at the design level by `treeIndex` and `petIndex` discovery records as described in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] and [[Tree Index, Pet Index and HUD Specification]]. A v1→v2 migration is now implemented and Studio-tested in the isolated Phase 1 local development candidate only. It creates missing Index tables and preserves an existing `encyclopedia` field unchanged; it does not convert legacy records because their exact saved shape is unverified. Main published PlaceVersion 44 remains on profile version 1 and has not been modified. Pet acquisition and gameplay remain deferred.
+- Validate all remote input and server state.
+- Use idempotent state transitions and unique IDs where needed.
+- Prevent duplicate stump ownership/reward/purchase grants.
+- Clear player/character connections and delayed work at lifecycle end.
+- Do not rely on client position or client clocks for authoritative outcomes.
+- Use server timestamps for stump timers, cooldowns, passive income and discovery.
+- Keep tests on mock/isolated data; no production profile/DataStore tests.
+- Label checks MOCK, STUDIO or LIVE; do not upgrade unverified behavior to PASS.
