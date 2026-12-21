@@ -24,7 +24,7 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D39-D55
 
 ## 2. Axe prices — FINAL / APPROVED
 
-All axes are bought with coins only. There are no additional unlock requirements. Buying an axe equips/replaces the currently equipped axe. Any previously purchased axe can be re-equipped through the Axe Shop.
+All axes are bought with coins only. There are no additional unlock requirements or sequential purchase gates. A player may buy any approved axe if they can afford its price. Buying an axe equips/replaces the currently equipped axe. Any previously purchased axe can be re-equipped through the Axe Shop without paying again.
 
 | # | Axe | Damage | Price | Status |
 |---:|---|---:|---:|---|
