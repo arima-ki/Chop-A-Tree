@@ -7,7 +7,7 @@ tags:
   - inspirations
 created: 2026-12-17
 status: owner-confirmed-design-context
-authority: owner-confirmed inspiration mapping; Master Guide v1.1 remains the gameplay-design authority
+authority: owner-confirmed inspiration mapping; Master Guide v1.4 is the sole gameplay-design authority
 ---
 
 # Game Identity and Inspirations
@@ -19,7 +19,7 @@ authority: owner-confirmed inspiration mapping; Master Guide v1.1 remains the ga
 
 | Reference game | What Chop A Tree takes inspiration from | Boundary |
 |---|---|---|
-| **Steal an Egg** | The **map / expedition structure**. The owner states that Chop A Tree's map is based on this game. | This does not mean every Steal an Egg mechanic belongs in Chop A Tree. In particular, it does not override the current decision that eggs and pets are deferred past launch. |
+| **Steal an Egg** | The **map / expedition structure**. The owner states that Chop A Tree's map layout is inspired by this game. | This does not mean every Steal an Egg mechanic belongs in Chop A Tree. The Egg Shop is now officially included, but egg contents and pet content remain open for owner-led production under D40. |
 | **Grow a Garden** | The **player bases and growing-plot concept**. The owner states that Chop A Tree's bases are based on this game. | The base is the home, cultivation, progression, and showcase layer. Chop A Tree's main product remains its own stump-extraction loop. |
 | **Steal a Brainrot** | **Greedmark's bat-hitting concept**. The owner explicitly identifies the bat-hitting mechanic as inspired by this game. | This is an inspiration reference, not permission to copy unrelated systems. Chop A Tree's own Greedmark rules in the Master Guide remain authoritative. |
 
@@ -50,14 +50,14 @@ SEE → WANT → RACE → COMPETE → EXTRACT → SECURE → GROW → DISPLAY �
 The owner supplied a 3D overview screenshot of the current intended map layout in the project conversation on 2026-12-17. The visible arrangement can be described as follows:
 
 - A broad, fenced, checkered-grass lobby island forms the central shared space.
-- Eight player plots are arranged in two opposing rows, with four plots on each side of the courtyard.
+- Six fixed player plot groups are arranged according to the repaired-map design; the exact live placement must be verified from the current approved map asset.
 - Base stations and shop stalls are placed around the plots and lobby edges.
 - A central circular stump / planter landmark sits in the open courtyard.
 - The front-facing **CHOP A TREE** sign marks the lobby's entry / spawn presentation.
 - At the far end, a **TO THE WOODS** gateway leads toward a separate, raised woodland route.
 - The woodland route is visually distinct from the base courtyard and communicates the transition from safe home space to expedition space.
 
-This is a visual description of the supplied reference, not a new specification for exact dimensions, collision, player scale, or final implementation. The Master Guide v1.1 remains the authority for the detailed world layout and map-integration requirements.
+This is a visual description of the supplied reference, not a new specification for exact dimensions, collision, player scale, or final implementation. The Master Guide v1.4 is the authority for the detailed world layout and current map-integration requirements.
 
 **Asset note:** This branch records the supplied screenshot's design meaning in text. The original PNG itself is not included as a repository asset in this change.
 
