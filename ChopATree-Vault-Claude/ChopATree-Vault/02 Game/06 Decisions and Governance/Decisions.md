@@ -67,14 +67,14 @@ Owner responses recorded in the doc: not technically a clone of Grow a Garden (k
 
 ## Resolved by the Master Guide (2026-12-15)
 > [!success] v0.3 questions reconciled; later updates recorded separately
-> The owner granted full authority on 2026-12-15; the v0.3 questions were addressed in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]] (sections 2 and 12). D32–D33 are separate owner-confirmed presentation updates dated 2026-12-17. D34–D38 record the later world-foundation and production-responsibility overrides dated 2026-12-18. Do not treat an OPEN/DEFERRED design item as approved for implementation.
+> The owner granted full authority on 2026-12-15; the v0.3 questions were addressed in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] (sections 2 and 12). D32–D33 are separate owner-confirmed presentation updates dated 2026-12-17. D34–D38 record the later world-foundation and production-responsibility overrides dated 2026-12-18. Do not treat an OPEN/DEFERRED design item as approved for implementation.
 
 | # | Decision (details in the Master Guide) |
 |---|---|
 | D18 | Live playtesting paused by the owner (2026-12-15). Phase 0 live batches stay scheduled: A, B, C before Phase 2 exits, D (receipts) before Phase 3 exits. Supersedes D17's "immediate priority". |
 | D19 | A third paid category is allowed: one Luck Developer Product (LUCK_2X, 2x size luck, 30 active minutes, 50 Robux) with numeric odds disclosure, live odds, and hiding it for accounts where `ArePaidRandomItemsRestricted` is true. It is the only paid probability modifier. |
 | D20 | Totems lose size luck and mutation chance; they keep income bonus and the offline-cap extension on the top two. |
-| D21 | Eggs and pets deferred past launch; earn-only if ever built. The split-balance gate is dropped. |
+| D21 | HISTORICAL — superseded in part by D40 (2026-12-21). The earlier launch deferral/earn-only direction remains provenance only; Egg Shop inclusion and egg names are now approved, while egg and pet content are OPEN for owner-led production. |
 | D22 | Speed products: 60 active minutes per purchase, same tier extends, higher tier replaces and keeps time, stored time capped at 8 h, death/hop/rejoin change nothing. |
 | D23 | Coin packs: larger of the starting amount and 2 h (small) or 9 h (large) of current income; the large pack fixes the value ladder. |
 | D24 | Mutation income multipliers (Windborne x1.5, Gilded x2, Stormbark x3, Crimson x4, Notorious x1.25, Celestial x2.5) and the x40 ceiling approved. |
@@ -112,9 +112,9 @@ This is a narrow exception to D18's general pause/scheduling decision. It does n
 | # | Decision |
 |---|---|
 | D32 | Replace the user-facing Encyclopedia with the **Index**, containing a Tree Index and Pet Index. Tree entries show silhouettes while locked and reveal the proper tree image/model when unlocked. Selecting an unlocked tree shows name, description, first-unlocked date, rarity and general base passive income per second. The displayed rate excludes mutations, totems, player-specific bonuses and temporary multipliers. Tree discovery history persists independently of current inventory and planted specimens. |
-| D33 | Approve the Pet Index presentation and equipped-pet HUD design only. The Pet Index sits below the Tree Index in the overall Index interface, is navigated from the left side, groups pets by rarity, uses locked silhouettes, and reveals name, rarity, passive benefits and hatch unlock date when unlocked. The right-side HUD panel shows equipped pet icon, name, rarity and passive benefit. Pet acquisition, hatching, egg systems, species, abilities, benefit values, rarity weights, equip capacity and pet gameplay implementation remain DEFERRED/OPEN under D21. |
+| D33 | Approve the Pet Index presentation and equipped-pet HUD design only. The Pet Index sits below the Tree Index in the overall Index interface, is navigated from the left side, groups pets by rarity, uses locked silhouettes, and reveals name, rarity, passive benefits and hatch unlock date when unlocked. The right-side HUD panel shows equipped pet icon, name, rarity and passive benefit. Pet species/content, abilities, benefit values, rarity weights, acquisition/hatching rules, equip capacity and gameplay implementation remain OPEN for owner-led production under D40. Do not invent content. |
 
-D32–D33 supersede only the former Encyclopedia naming/presentation and the absence of a defined Index/HUD presentation. D34–D37 are the owner's 2026-12-18 overrides for plot count, server capacity target, current world-batch scope and repaired-map source. See [[Tree Index, Pet Index and HUD Specification]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.2]].
+D32–D33 supersede only the former Encyclopedia naming/presentation and the absence of a defined Index/HUD presentation. D34–D38 are the owner's 2026-12-18 overrides for plot count, server capacity target, current world-batch scope, repaired-map source and production asset responsibility. See [[Tree Index, Pet Index and HUD Specification]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]].
 
 
 ## Owner-approved world foundation overrides — 2026-12-18
