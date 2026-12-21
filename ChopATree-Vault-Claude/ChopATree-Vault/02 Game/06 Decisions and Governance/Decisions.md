@@ -163,3 +163,4 @@ D32–D33 supersede only the former Encyclopedia naming/presentation and the abs
 - Earlier separate five-station/eight-level speed progression is superseded by D51.
 - Previous two-pack / 2-hour-small / 9-hour-large coin-pack schedule is superseded by D52's five requested price points and 9-hour income basis, pending final grant approval.
 - Earlier separate Claude/ChatGPT role split is revised by D54's combined Codex task scope, without removing the one-writer and one-Studio-editor safeguards.
+- D36's earlier deferral of shops from the current map batch is partially superseded by D53: the four shop building placements are approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred; shop interfaces remain unapproved. D38 visual-asset ownership remains in force.
