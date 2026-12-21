@@ -57,7 +57,7 @@ A 0.01% Secret probability was an example only. It is not a finalized tree spawn
 | Legendary | Visual standard and species content not yet supplied | OPEN production |
 | Mythical | Visual standard and species content not yet supplied | OPEN production |
 | Secret | Highest ordinary rarity; unique strong visual design, attributes/passive treatment and overall VFX package | OPEN by species; asset status requires verification |
-| Colossal Tree Event | Separate event hero content and approved stage/arrival/collapse presentation; not a rarity tier | Owner-approved design; asset implementation must be verified separately |
+| Colossal Tree Event | Separate event hero content: large silhouette, ~20-second tremor/beam warning, five stages (arrival, 70% bark, 40% branches, 15% roots, collapse), dramatic fall, valuable stump with column beam, Tree of Life hero model + shared Colossal kit; not a rarity tier | Final owner-approved design; asset creation/integration/verification remain separate and must be evidenced |
 | Mutation transformation | Per-mutation visual transformation when applicable | Asset state requires verification |
 
 ## Approved shop locations and shop scope
