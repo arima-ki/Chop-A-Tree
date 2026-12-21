@@ -8,7 +8,7 @@ source: nugget_concept.pdf
 ---
 
 > [!warning] Historical v0.3 risk snapshot — not the active risk register
-> This note preserves risk rows from the v0.3 concept source. Use the risk section in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] for current risk framing and mitigations. Historical rows below are retained for provenance and must not override v1.1 or approved Decisions.
+> This note preserves risk rows from the v0.3 concept source. Use the risk section in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] for current risk framing and mitigations. Historical rows below are retained for provenance only; they are not the active risk register and must not override v1.4 or current Decisions.
 
 # Risk Register
 
