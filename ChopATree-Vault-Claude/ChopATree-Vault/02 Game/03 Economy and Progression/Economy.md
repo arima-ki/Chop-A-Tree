@@ -113,6 +113,25 @@ At 322,000 coins per second:
 
 **Arithmetic conflict requiring owner review:** the other examples supplied for 322,000 coins/second were 200,000 coins at 100 Robux, 600,000 at 300 Robux and 3,000,000 at 1,000 Robux. These do not equal 9 hours of that income. The table above is a transparent recommendation, not a final approved payout schedule. Do not create product IDs, write Config values or enable real grants from this proposal.
 
+## 6A. Existing approved Robux Speed and Luck products
+
+These are separate Developer Products, not the permanent coin-purchased six-level hauling progression.
+
+| Product tier | Price | Existing approved active duration |
+|---|---:|---|
+| Speed 2× | 20 Robux | 60 active minutes |
+| Speed 4× | 50 Robux | 60 active minutes |
+| Speed 6× | 100 Robux | 60 active minutes |
+| Speed 8× | 200 Robux | 60 active minutes |
+| Luck 2× | 50 Robux | 30 active minutes |
+
+Existing approved duration handling:
+- Speed: same-tier purchase extends; higher tier replaces while preserving remaining time; stored time cap is 8 hours; death/server hop/rejoin do not erase time.
+- Luck: same product extends; stored time cap is 4 hours; countdown pauses while player is away.
+- Luck affects only the size roll of fresh seeds planted while active and must follow the numeric odds disclosure and restricted-account protections in Master Guide v1.4 §6.3.
+
+**Open integration issue:** D51 replaced the separate permanent Run Multiplier track with one integrated 6-level speed progression that also changes movement and hauling output. The older paid Speed rule (paid tier raises the effective training multiplier, max of earned and paid) must be reconciled with the new permanent progression before any Config, purchase grant or UI implementation. Keep the product price/duration record separate from the unresolved effect interaction.
+
 ## 7. Item and price approval map
 
 This answers where the current item and price information lives:
