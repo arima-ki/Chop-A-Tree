@@ -391,14 +391,14 @@ The owner has explicitly **not approved any shop interface, window, panel, layou
 
 The reference game's note about the best axe counting while another axe is held appears to describe a separation between the owned upgrade and the currently held visual tool.
 
-Chop A Tree currently stores an axeTier progression value and defines axe damage by that tier. It does not currently define a separate freely swappable collection of axe tools with independent stats.
+D50 changes the earlier single-current-tier model: the server must retain which axe tiers the player has purchased and which purchased axe is currently equipped. The exact persisted field names must be derived from the actual profile implementation and a migration plan; this reference does not claim those fields already exist.
 
-Therefore:
-
-- Keep axeTier as the authoritative server-owned damage progression.
-- Do not introduce a second tool-ownership/equipment system just to reproduce the reference wording.
-- If a future cosmetic axe can be equipped, it must not reduce the player's approved damage tier or bypass the server's owned axe tier.
-- Any separate axe cosmetics remain subject to the existing deferred/approved scope.
+Current owner-approved behavior:
+- A newly purchased axe is equipped and replaces the currently equipped axe.
+- An axe purchase has no extra unlock requirement beyond the approved coin price.
+- Any previously purchased axe may be re-equipped through the Axe Shop without buying it again.
+- The server derives the selected axe, ownership state, price and damage. The client cannot submit or set damage.
+- Do not create cosmetic axe bonuses or cash multipliers.
 
 ### 6.6 Purchase security
 
@@ -1098,8 +1098,9 @@ The following checks are required when implementation is authorized:
 - Special stumps create/update exactly one individual provenance record.
 - Tree Index discovery is recorded only after the approved delivery event.
 - First-unlocked timestamps never reset after repeat deliveries.
-- Axe purchases enforce the exact next-tier order and Config price.
-- Invalid or client-supplied price/damage/tier values are rejected.
+- Axe purchases allow any approved unowned axe when the player has sufficient coins; no additional unlock requirement is applied.
+- Re-equipping a previously purchased axe is allowed without charging again.
+- Invalid or client-supplied price/damage/ownership values are rejected.
 - UI sort/filter functions operate only on the inventory/Index snapshot provided by the server.
 
 ### STUDIO
