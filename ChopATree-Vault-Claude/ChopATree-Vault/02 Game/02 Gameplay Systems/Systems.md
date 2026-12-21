@@ -39,7 +39,7 @@ States: Standing, Dropped, Held and Stored. One stump per player. All stump rari
 **Uncarried lifetime:**
 - Common, Uncommon and Rare: 60 seconds.
 - Valuable (existing Tier 4+ or event category) and Mythical/Secret: 20 seconds.
-- Legendary: OPEN because the initial owner wording grouped it with the 60-second tiers, while the later clarification specified only Common/Uncommon/Rare.
+- Legendary from Tier 4+ biomes is Valuable and therefore uses 20 seconds. Legendary from Tiers 1–3 remains OPEN because the earlier wording grouped all Legendary with the 60-second tiers, while later wording specified only Common/Uncommon/Rare.
 
 The timer begins immediately when a stump becomes Dropped/un-carried. Picking it up stops the timer. Every subsequent drop starts a fresh full timer. Carried time does not count. On expiry the stump disappears and its source tree does not respawn. Whether the biome spawn slot can later be replenished by a different tree remains OPEN.
 
