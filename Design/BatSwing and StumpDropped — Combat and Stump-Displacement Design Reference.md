@@ -171,7 +171,7 @@ If no eligible target is found, the server must not hit/ragdoll a player or chan
 
 S5 does not specify multi-target hits, target priority, or simultaneous-hit arbitration. These remain OPEN. Implementation must not accidentally hit every carrier in a large query volume. Define a deterministic target-selection rule before implementation (for example, nearest eligible target within the cone), then have the owner approve it if it changes gameplay behavior.
 
-If two attackers attempt to hit the same carrier nearly simultaneously, the server must serialize/guard the victim's state transition so only one hit can successfully consume the carrier's current held stump. The second request must re-check state and be rejected if the target is already ragdolled, immune, or no longer carrying a stump.
+If two attackers attempt to hit the same carrier nearly simultaneously, the server must serialize/guard the victim's state transition so only one hit can successfully consume the carrier's current held stump. The second request must re-check state and be rejected if the target is already ragdolled or inside the 3-second victim immunity window. The target's stump-carry state is not a target-eligibility requirement under D42; if the target is no longer carrying a stump, a hit must not perform another stump transition.
 
 ## 5. Ragdoll and knockback response
 
