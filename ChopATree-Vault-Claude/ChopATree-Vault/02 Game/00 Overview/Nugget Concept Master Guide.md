@@ -685,10 +685,13 @@ CR1–CR19 below record earlier reconciliations from v1.3 and remain historical.
 | C27 | Four physical shop names omit the old purple Robux Shop reference. | Four placements are approved; separate Robux catalog/physical location remains OPEN. |
 | C28 | Purchase capability approved but specific stock/price/UI not globally approved. | Implement no shop UI or unapproved catalog entries. Axe prices remain a specific exception. |
 | C29 | “Most speed”, “most stumps carried” and “most stumps stolen” need precise metrics. | Global board categories approved; metric definitions/storage OPEN. |
-| C30 | Colossal eligibility threshold and reward amounts need retuning after progression changes. | Shared rewards and contribution bonus approved; numerical values OPEN. |
+| C30 | Colossal event reward sharing conflicts with the earlier winner-only physical stump rule. | Shared rewards, relative contribution bonuses and repeat completions are approved. Numeric values/eligibility remain OPEN. Clarify whether physical Colossal stump/specimen and Celestial mutation are shared to all eligible participants or remain winner-only. |
 | C31 | S3 contributor threshold and disconnect handling need a final numeric rule. | S3 stays DRAFT; disconnecting contributors lose reward/participation credit. |
 | C32 | Codex role can be assigned in project documentation, but external GitHub/Rustudio permissions depend on actual connections. | Role recorded; access not claimed until separately verified. |
-| C33 | Chop echo timing is approved as a local-only concept, but actual sound asset/style is unspecified. | DRAFT proposal remains separate from approved audio cue inventory.
+| C33 | Chop echo timing is approved as a local-only concept, but actual sound asset/style is unspecified. | DRAFT proposal remains separate from approved audio cue inventory. |
+| C34 | Egg Shop acquisition/currency/odds are not defined. | Egg Shop placement and names are approved; contents remain owner-led OPEN production. No direct Robux egg sale or randomized coin-funded egg outcome is approved. Any future randomized egg outcome requires explicit owner approval and current Roblox paid-random-item policy review because coin packs can be Robux-funded. |
+| C35 | Existing paid Speed product effect model predates D51's integrated six-level permanent speed progression. | Existing product prices/durations remain recorded. The temporary paid Speed effect on movement, progression and haul output must be reconciled with D51 before Config, product grant or UI implementation. |
+| C36 | Mutation discovery and Index completion denominator rules are incomplete. | Species/mutation discovery, first-discovery timestamps and 25/50/75/100% rewards are approved. Exact mutation-discovery trigger, species/mutation denominator split and treatment of future content remain OPEN. |
 
 ## 13. Risks
 
