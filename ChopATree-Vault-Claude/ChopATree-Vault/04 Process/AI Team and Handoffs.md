@@ -4,24 +4,25 @@ tags:
   - process
   - handoff
 created: 2026-12-12
-updated: 2026-12-17
+updated: 2026-12-21
 ---
 
 # AI Team and Handoffs
 
 ## Canonical design authority
 
-[[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] is the single current readable authority for game identity, design rules, system contracts, launch scope and the distinction between design intent and implementation status. Approved decision history is maintained in [[02 Game/06 Decisions and Governance/Decisions|Decisions]]. This handoff guide governs collaboration only; it cannot override the current design authority.
+[[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole current readable authority for game identity, design rules, system contracts, numbers and launch scope. Approved decision history is maintained in [[02 Game/06 Decisions and Governance/Decisions|Decisions]]. This handoff guide governs collaboration only; it cannot override the design authority.
 
 ## Team roles
 
 | Agent | Primary responsibility | Boundaries |
 |---|---|---|
-| **Owner** | Final authority over vision, scope, priorities, monetization, live services, publishing, and approvals | Only the owner can approve owner-level decisions or irreversible production actions |
-| **Claude accounts (task-assigned)** | Separate design/documentation, architecture, technical investigation and independent QA/code-review support | Work from an explicit task handoff; preserve shared state and evidence; do not edit the same files or Studio place concurrently |
-| **ChatGPT** | Active implementation/operator and verification lead for Rustudio, GitHub, testing and project records | Operate only within the owner's task authorization; inspect before changing; preserve one-writer and one-Studio-editor rules |
+| **Owner** | Project director and final authority over vision, scope, priorities, economy, monetization, live services, publishing and approvals | Only the owner approves owner-level decisions and irreversible/production-impacting actions |
+| **Codex** | **Primary end-to-end engineering executor.** Combines the former ChatGPT and Claude task scope: architecture/planning, code construction, repository edits, Rustudio operation when connected, debugging, testing, verification, technical documentation and production coordination | Work only within an explicit owner-approved task. Inspect before editing. Use one active writer per task and one Studio editor. External account permissions and actual tool connectivity must be verified; this document does not grant them |
+| **ChatGPT** | Independent reviewer, QA/checker and technical oversight for Codex deliverables; may inspect GitHub/Rustudio and perform bounded operations when separately assigned and connected | Do not become a parallel writer on the same task. Verify claims against source/runtime evidence |
+| **Claude accounts (task-assigned)** | Optional independent architecture, design or code-review second opinion when explicitly assigned | Regular Claude access only is assumed; do not assume Claude Code, terminal, autonomous repository editing or Rustudio access. No concurrent file/Studio edits |
 
-Roles describe current owner-assigned responsibilities. Verify the active account's actual tools and permissions at the start of each session. Never infer authorship from shared Studio state or bulk Git sync commits.
+The owner authorizes project scope; this role table does not change GitHub collaborator settings, grant a Codex account permissions, connect a Rustudio session, or prove that any tool is currently available. Check actual tools and permissions before claiming access. Never infer authorship from shared Studio state or bulk Git sync commits.
 
 ## One active writer
 - One agent owns each task at a time.
@@ -34,7 +35,7 @@ Roles describe current owner-assigned responsibilities. Verify the active accoun
 ## Mandatory startup sequence
 1. Read [[AI Start Here]].
 2. Read [[Working Agreement]] and [[Operating Rules]].
-3. Read [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.1]] and [[02 Game/06 Decisions and Governance/Decisions|Decisions]] before design or implementation changes.
+3. Read [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and [[02 Game/06 Decisions and Governance/Decisions|Decisions]] before design or implementation changes.
 4. Read [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] for historical conflict context.
 5. Read [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/Dev Log|Dev Log]], and the relevant closeout/session evidence before stating implementation status.
 6. Inspect the live Studio place if the task depends on current code, properties, runtime, or sync.
@@ -47,7 +48,7 @@ All agents must communicate substantive work in two connected layers:
 1. **Beginner explanation for the owner:** describe the goal, player-visible effect, and step-by-step behavior in plain language. Define unfamiliar words. Assume the owner is a beginner Roblox developer.
 2. **Full technical handoff:** preserve the exact files/paths, script types, identifiers, APIs, data flow, server/client responsibilities, logic, validation, edge cases, dependencies, test evidence, trade-offs and unresolved risks. Do not simplify away engineering complexity.
 
-Before implementation, explain what is changing, why, and what it will do. After implementation, explain what changed and how it works, then list tests and exact results, what was not tested, and the next step. Keep code identifiers and technical facts exact. This instruction applies equally to ChatGPT, all Claude accounts and future agents.
+Before implementation, explain what is changing, why, and what it will do. After implementation, explain what changed and how it works, then list tests and exact results, what was not tested, and the next step. Keep code identifiers and technical facts exact. This instruction applies to Codex as primary executor, ChatGPT as independent reviewer, Claude when assigned, and future project agents.
 
 ## Task packet
 ```text
