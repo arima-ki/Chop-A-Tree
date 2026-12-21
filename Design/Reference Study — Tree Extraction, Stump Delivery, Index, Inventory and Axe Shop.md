@@ -9,11 +9,12 @@ tags:
   - inventory
   - axe-shop
 created: 2026-12-18
-status: owner-directed reference study; implementation not started
+updated: 2026-12-21
+status: supporting reference study; implementation not started; owner overrides recorded
 sources:
   - owner-supplied gameplay video 1000031812.mp4
   - owner-supplied UI video 1000031814.mp4
-  - Nugget Concept Master Guide v1.3
+  - Nugget Concept Master Guide v1.4
   - Tree Index, Pet Index and HUD Specification
 ---
 
@@ -21,7 +22,8 @@ sources:
 
 > **Status:** Detailed reference study and adaptation blueprint. This document records what is visibly demonstrated in the two owner-supplied gameplay videos, maps it to Chop A Tree, and specifies the intended design direction. It does not claim that any reference-game feature or any new Chop A Tree gameplay/UI system is implemented.
 >
-> **Design authority:** The current Chop A Tree Master Guide v1.3 and later explicit owner instructions remain authoritative. Existing approved rules and numbers are preserved. This document is a detailed supporting reference, not an automatic replacement of the Master Guide or a new economy approval.
+> [!important] Owner-approved overrides — 2026-12-21
+> [[ChopATree-Vault-Claude/ChopATree-Vault/02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole active design authority. This study is secondary evidence/adaptation material. Decisions D39–D55 supersede conflicting older statements below. In particular: six rarity tiers; Egg Shop and egg names approved but contents/pets OPEN; four shop building placements approved but shop UI NOT approved; old Run Multiplier model superseded by an integrated six-level permanent speed progression; and general visible-player BatSwing targeting with line of sight replaces carrier-only targeting. Treat older examples, wireframes, checklists and implementation plans below as historical unless reconciled with v1.4.
 >
 > **Visual-asset boundary:** The owner and appointed modelers create and place all tree models, stump models, shop models, UI artwork, animations and VFX. Engineering connects code to the delivered, agreed assets. This study does not authorize ChatGPT to create, import, move, position, or modify visual assets.
 
@@ -44,7 +46,7 @@ The reference therefore informs the *presentation and clarity* of the loop, whil
 | Reference-game concept | Chop A Tree equivalent |
 |---|---|
 | Tree that can be chopped | One of our biome-specific trees |
-| White/shiny tree presentation | Our approved Common, Uncommon, Rare, or Secret tree presentation, with our own species and visual language |
+| White/shiny tree presentation | Our six ordinary rarity tiers: Common, Uncommon, Rare, Legendary, Mythical, Secret; event trees are separate |
 | Fruit reward dropped by the tree | The actual collectible fallen trunk/stump |
 | Fruit pickup | Server-validated stump pickup |
 | Fruit carried by avatar | Physical stump carry, with the approved tier-specific carry slowdown |
@@ -52,7 +54,7 @@ The reference therefore informs the *presentation and clarity* of the loop, whil
 | Fruit secured feedback | Stump secured/delivered feedback |
 | Fruit enters a backpack category | Stump is transferred to the server-owned Stumps inventory |
 | Incubator/fruit processing loop | Our seed-machine conversion, planting, and bottom-to-top tree-growth loop |
-| Pet Index | Our Tree Index; Pet Index presentation remains separate and pet gameplay remains deferred |
+| Pet Index | Our Tree Index and separately approved Pet Index presentation; pet content and gameplay remain OPEN for owner-led production |
 | Axe Shop | Our six-tier axe progression: Basic, Stone, Arcane, Obsidian, Supreme, Amber |
 | Backpack inventory | Our Stumps, Seeds, and equipment presentation, without copying pet/egg/fruit categories or capacities |
 
@@ -194,13 +196,15 @@ Do not detach random model parts or let clients decide the final fall position.
 
 The current Content Registry already defines the Chop A Tree visual language:
 
-| Class | Existing design direction |
+| Class | Current design direction |
 |---|---|
 | Common | Shared biome kit mesh; ambient leaf drift and standard fall sound |
 | Uncommon | Shared mesh with unique canopy material; one small ambient particle |
 | Rare | Unique silhouette, soft glow, falling leaves, fall dust, distinct audio sting |
-| Secret | Unique hero model, distance beacon, arrival effect, hero fall, announcement horn |
-| Colossal | Huge hero model with damage stages, tremor, light pillar, stage effects, collapse, and stump beam |
+| Legendary | Visual/attribute/effect standard OPEN pending owner content |
+| Mythical | Visual/attribute/effect standard OPEN pending owner content |
+| Secret | Highest distinct ordinary rarity; unique strong model, attributes/passive treatment and overall VFX package |
+| Colossal Event | Separate event classification: large hero silhouette, ~20-second tremor/beam warning, five damage stages, dramatic collapse, valuable stump/column beam, Tree of Life hero model + shared kit |
 
 Use the reference video's white-canopy contrast as a lesson in target readability, not as a request to make every rare tree white. Our Rare trees already require unique silhouettes. Our Secret and Colossal trees have stronger spectacle treatment.
 
@@ -371,42 +375,17 @@ The damage values follow the approved project model: axe damage = 10 × 3^(axe t
 
 Axes increase chopping power. They do not grant the reference game's separate Cash multiplier. Tree coins come from planted-tree income under S10, not from an unapproved axe cash bonus.
 
-### 6.4 Recommended shop hierarchy
+### 6.4 Chop A Tree shop interface status — NOT APPROVED
 
-The Axe Shop should present:
+The reference recording's Axe Shop panel is an OBSERVED reference-game interface only. It is not an approved Chop A Tree UI design.
 
-- **Current axe:** name, owned state, damage value.
-- **Next upgrade:** next axe name, damage value, exact coin price.
-- **Future axes:** visible but locked, with their damage and price shown only to the extent approved by our design/content rules.
-- **Lock reason:** “Buy the previous axe first” or “Reach the required axe tier first.”
-- **Maximum state:** Amber owned; no nonexistent next upgrade or purchase action.
-- **Buy feedback:** server-confirmed purchase, new axe tier, and updated damage display.
+Under owner decision D53, the four shop building placements are approved:
+- Axe Shop
+- Egg Shop
+- Speed Multiplier Shop
+- Equipment Shop
 
-A simplified information layout:
-
-~~~text
-                 AXE SHOP
-
-CURRENT AXE
-BASIC
-Damage: 10
-OWNED
-
-NEXT UPGRADE
-STONE AXE
-Damage: 30
-Price: 2,000 Coins
-[ BUY STONE AXE ]
-
-FUTURE AXES
-ARCANE       Damage: 90       LOCKED
-OBSIDIAN     Damage: 270      LOCKED
-SUPREME      Damage: 810      LOCKED
-AMBER        Damage: 2,430    LOCKED
-Buy the previous axe first.
-~~~
-
-This is a hierarchy/wireframe, not final graphical artwork.
+The owner has explicitly **not approved any shop interface, window, panel, layout, button flow or visual design**. The server-side purchase-processing capability is approved, but the content/prices of specific stock remain subject to owner approval unless already marked final. Do not implement the reference wireframe or build shop UI from this study until a separate owner approval is recorded.
 
 ### 6.5 “Best axe counts” — adaptation decision
 
@@ -428,13 +407,12 @@ The shop is a presentation layer. The server owns the purchase.
 The client may request “buy the next axe,” but it cannot choose the price, damage, or tier to grant. The server validates:
 
 - Player identity and profile readiness.
-- The requested purchase key is a valid known axe tier.
-- The next tier is exactly the one allowed by progression order.
-- The player has enough coins.
-- The current profile axe tier is the expected previous tier.
-- The purchase is not duplicated or raced by a second request.
-- The cost comes from Config.
-- Balance deduction and tier grant are committed without an exploitable yield between the check and grant.
+- The requested axe identifier is a valid approved axe entry.
+- If the axe is already owned, re-equipping it is permitted under the owner-approved rule.
+- If the axe is not owned, the exact approved coin price is affordable; there is no additional unlock requirement.
+- The purchase/re-equip request is not duplicated or raced by another request.
+- The cost and grant come from server Config; the client never supplies price or damage.
+- Balance deduction and ownership/equipped-state update are committed without an exploitable yield between the check and grant.
 
 After success, the server sends the new axe tier/damage snapshot to the client. The client does not grant its own upgrade.
 
@@ -504,7 +482,7 @@ The reference video's category/progress layout can strengthen the presentation w
      [LOCKED]    [LOCKED]    [LOCKED]
 ~~~
 
-This is a presentation proposal. The final grouping can be organized around the six biomes, the four tree classes, or a combination. It must not invent additional tree species or rarity classes.
+This is a presentation proposal. The final grouping can be organized around the six biomes and the six approved ordinary rarity tiers, or a combination. Do not invent tree species or rarity classes. Event trees remain separate from ordinary rarity.
 
 ### 7.5 Locked and unlocked card behavior
 
@@ -545,7 +523,7 @@ The income shown in the Index must not masquerade as the player's current plot r
 
 The reference panel is a **Pet Index**, not a Tree Index. We borrow the collection presentation pattern only.
 
-Chop A Tree's Pet Index presentation remains separately documented. Pet acquisition, hatching, species, passive abilities, numerical benefits, rarity weights, and equipment capacity remain deferred/open. Do not create invented pets, hatch rewards, or Pet Index bonuses in this work.
+Chop A Tree's Pet Index presentation is approved. Pet species, content, visual designs, abilities, passive values, rarity weights, acquisition/hatching rules and equipment capacity remain OPEN for owner-led production. The approved rarity order is Common, Uncommon, Rare, Legendary, Mythical, Secret. Do not create invented pets, hatch rewards or Pet Index bonuses. The Egg Shop and six egg names/mappings are approved, but egg contents and visuals remain OPEN; no content has been supplied yet.
 
 ## 8. Video 2 — inventory/backpack study
 
@@ -706,13 +684,13 @@ The existing UX/Feel specification already says:
 - Large, non-overlapping touch targets, at least 14 px text, and safe-area respect.
 - One contextual mobile action button; other interactions use ProximityPrompt or a world tap.
 
-This reference study does not remove those existing rules. The current pet gameplay scope remains deferred, so do not fill the right-side panel with invented pet data.
+This reference study does not authorize a shop interface or invented pet data. The right-side pet area remains a presentation reference only; pet content/equipment is OPEN for owner-led production. No shop interface/window has been approved.
 
 ### 9.3 Recommended Chop A Tree HUD mapping
 
 | Reference role | Chop A Tree role |
 |---|---|
-| Shop button | Opens the four approved shop categories; Axe Shop is one of them |
+| Shop button | Four shop building placements are approved (Axe, Egg, Speed Multiplier, Equipment), but shop interfaces/windows and their interaction presentation are NOT APPROVED |
 | Index button | Opens Tree Index/Pet Index navigation; Tree Index is the active tree collection surface |
 | Bottom-left currency | Coins and actual plot income/s, as approved |
 | Reward carry visual | Physical carried stump plus a compact carry indicator |
@@ -850,7 +828,7 @@ The client must never send final damage, a selected winner, a stump owner, stump
 
 ## 12. Data model alignment
 
-The existing Master Guide v1.3 already has the core fields needed for this adaptation.
+The older v1.3 schema contained fields that are superseded by D51. This study records logical needs only; inspect the current profile code and use the integrated six-level progression contract in v1.4.
 
 | Project data | Intended use in this reference-inspired experience |
 |---|---|
@@ -861,7 +839,7 @@ The existing Master Guide v1.3 already has the core fields needed for this adapt
 | treeIndex | Lifetime tree discovery state and first-unlocked UTC timestamp |
 | coins | Server-owned balance used for deterministic upgrades |
 | plot | Player's planted specimens and plot state |
-| sp | Permanent hauling/training Speed Points; not a chopping reward |
+| integrated speed progression | One permanent six-level speed/hauling upgrade path; exact persisted field identifiers require inspection of current code |
 
 A delivered stump does not give coins. It becomes inventory. A seed is produced later by the seed machine. A planted tree is the source of per-second plot income. Keep these economic steps separate.
 
@@ -950,13 +928,13 @@ This document does not silently alter the following:
 | Existing project rule | How this study handles it |
 |---|---|
 | Six approved biomes and species roster | Kept; no reference-game fruit zones or copied species |
-| Four tree classes: Common, Uncommon, Rare, Secret | Kept; no added Shiny class without owner decision |
+| Six ordinary tree rarity tiers: Common, Uncommon, Rare, Legendary, Mythical, Secret | Current approved rarity order; Colossal event trees are separate |
 | Secret trees come from the Spectacle Director | Kept |
 | Rare trees have unique silhouettes and controlled effects | Kept and emphasized |
 | Stump owner is resolved by server damage/presence rules | Kept |
 | One stump per player | Kept |
 | Every stump tier is stealable under S5 rules | Kept |
-| Bat rules and safe-lobby restrictions | Kept |
+| Bat rules | Any valid visible player inside a biome may be hit; line of sight required; lobby and entrance strip are safe; per-player immunity applies |
 | Lobby entry delivers stump into inventory | Kept and made central to the UI flow |
 | Delivery gives no coins | Kept |
 | Ordinary stumps/seeds are counts per species; special stumps are records | Kept |
@@ -964,10 +942,10 @@ This document does not silently alter the following:
 | Seed machine converts stump to same-species seed in 3 seconds | Kept |
 | Trees pay coins per second after planting | Kept |
 | Six Chop A Tree axes and their approved damage/prices | Kept |
-| Tree Index design and Pet Index scope | Kept |
+| Tree Index and Pet Index | Tree species/mutation discovery, permanent first timestamps, and 25/50/75/100% rewards approved; pet presentation approved but pet contents remain OPEN |
 | Visual asset ownership under D38 | Kept |
 | Auto Swing in the reference game | Not adopted |
-| Reference fruit, eggs, pets, incubator, hatch speed, cash axe multipliers, and item capacities | Not adopted |
+| Reference fruit, reference-game pet/egg content, incubator, hatch speed, cash axe multipliers, and item capacities | Not adopted; Chop A Tree's own Egg Shop and egg names are approved, but content/acquisition remains OPEN |
 
 ### 15.1 Main open questions for later implementation
 
@@ -998,10 +976,10 @@ The reference should guide the order of presentation work, but it does not overr
 
 ### Phase 3 — progression and economy
 
-1. Implement all six axe tiers and their purchase order.
-2. Build the full Axe Shop panel around the existing six-tier config.
-3. Implement hauling stations and Run Multiplier progression.
-4. Connect the inventory/Index display to the complete progression economy.
+1. Implement server-side axe purchase/re-equip functionality using the final six axe prices; no additional unlock requirements beyond coin cost.
+2. Do not build an Axe Shop panel/interface until separately approved. Only the shop building placement is approved.
+3. Implement the integrated permanent six-level hauling/speed progression with the fixed one-second interval after the final six-level costs/output/movement table is supplied.
+4. Connect the inventory/Index display to the approved progression data, keeping pet content OPEN until supplied.
 5. Re-run the economy model against measured playtest data as required by the phase plan.
 
 ### UI refinement and validation
@@ -1032,16 +1010,16 @@ The reference should guide the order of presentation work, but it does not overr
 - [ ] Ordinary and special inventory representations are correct.
 - [ ] Tree Index discovery triggers only on the approved successful-delivery event.
 
-### Axe Shop
+### Axe purchase capability (shop interface NOT APPROVED)
 
-- [ ] The panel shows current axe, next axe, damage, and exact price.
-- [ ] Future rows show locked/required progression clearly.
-- [ ] All six approved axe names/values match Config.
-- [ ] Locked upgrades cannot be bought early.
-- [ ] An unaffordable upgrade does not deduct coins or grant damage.
-- [ ] Duplicate buy requests cannot double-grant.
-- [ ] Amber-owned state displays MAX/end-of-ladder.
-- [ ] No reference-game cash multiplier has been introduced.
+- [ ] Server purchase processing uses the six final coin-only axe prices.
+- [ ] No additional unlock requirement is imposed beyond having enough coins.
+- [ ] Buying an axe equips/replaces the current axe.
+- [ ] Any previously purchased axe can be re-equipped through the Axe Shop without a second purchase.
+- [ ] An unaffordable purchase does not deduct coins or grant damage.
+- [ ] Duplicate or concurrent buy requests cannot double-grant or double-deduct.
+- [ ] Server derives price and ownership; client-supplied price/tier is never trusted.
+- [ ] Do not build shop UI/panel/window until the owner separately approves its interface.
 
 ### Tree Index
 
@@ -1080,7 +1058,7 @@ The repository and production records show that these are still planned gameplay
 | Seed machine/planting | Defined in S7/S8 | Deferred from current world asset batch; gameplay implementation not verified |
 | Tree Index | Owner-approved presentation design | Not implemented in inspected main v44 HUD/UI baseline |
 | Inventory HUD/window | This document's supporting design proposal | Not implemented in inspected main v44 HUD/UI baseline |
-| Axe Shop | Six axes and values approved in Master Guide | Full shop implementation not verified; shops deferred from current modeler asset batch |
+| Axe Shop | Six final coin-only axe prices approved; previously purchased axes can be re-equipped | Building placement approved; interface not approved; purchase-code implementation not verified |
 | Physical shop/station/tree assets | Owner/modeler responsibility | Must inspect delivered assets before integration |
 
 The inspected main experience v44 had no TreeService, ChopService, CarryService, BatService, SpecimenService, or EconomyService in the reviewed Server folder; StarterGui, StarterPlayerScripts, and StarterCharacterScripts were empty in that baseline. The latest isolated Phase 1 foundation candidate has a six-plot allocator, but that does not prove the extraction systems or HUD exist.
@@ -1089,7 +1067,7 @@ No runtime gameplay test, inventory save/load test, multi-client tree-fall test,
 
 ## 19. Related Chop A Tree references
 
-- Nugget Concept Master Guide v1.3 — primary game design authority.
+- Nugget Concept Master Guide v1.4 — primary game design authority.
 - Systems S2–S8 and S10 — tree spawn, chop, stump lifecycle, bats, lobby delivery, seed conversion, planting, and income.
 - Tree Index, Pet Index and HUD Specification — approved Index fields and presentation.
 - UX and Feel — mobile-first HUD, action feedback, delivery effect, and performance guidance.
