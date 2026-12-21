@@ -180,17 +180,23 @@ All coin figures are in model units: a Tier 1 Common Small tree pays 1 coin per 
 Trees are the engine; income comes only from planted trees. One currency; coins buy deterministic items only. Visual rarity is not economic rarity: mutation multipliers are small and capped. Passive income rewards specimen quality and is never the only way to progress.
 
 ### 5.2 Sources and sinks
-Sources: tree income (online and offline), goal rewards, small event pools, coin products. Sinks: axes, stations, Run Multiplier levels, totems, plot expansion. Once the last axe, station and level are bought, only totems and expansion remain and both are cheap next to late income. This sink gap is accepted at launch and watched as risk R3. The response, if coins pile up, is a cosmetic coin shop in Phase 6 (no gameplay effect, priced from measured income); nothing that touches random outcomes.
 
-### 5.3 Formulas (t = tier 1 to 6)
-- Tier rate R(t) = 125^(t-1) coins per second.
-- Tree income = R(t) x type x size x (1 + (mutation - 1) + totem income bonus), with type x size x bucket never above the x40 ceiling.
-- Tree HP = 50 x 3^(t-1). Axe damage = 10 x 3^(axe-1), swing cooldown 0.6 s.
-- Walk speed = 16 + 32 x SP / (SP + 40,000). SP per second = station rate x effective multiplier.
-- Luck multiplies the weight of every size above Small, then odds are renormalised to 100%. Effective luck is the single largest source (weather or Luck product); sources never multiply.
-- Odds line "1 in N" = 1 / (P(species) x P(size) x P(mutation source)) from the real tables.
-- Carry slow-down: speed x (1 - 0.04 x tier).
-- Offline credit = total rate x min(time away, 8 h + totem extension).
+**Sources:** planted-tree passive income (online/offline), approved goal rewards, shared event reward pools and approved coin products.
+
+**Sinks:** coin-only axe purchases, the integrated six-level permanent hauling/speed progression, hidden biome totems, plot expansion and other individually owner-approved deterministic shop items. There is no separate Run Multiplier purchase track.
+
+A late-game sink gap remains an accepted watch item (R3). If coins accumulate excessively after measured playtests, a cosmetic coin shop may be considered in Phase 6; it must not introduce unapproved random outcomes or gameplay advantages.
+
+### 5.3 Formulas (t = biome tier 1 to 6)
+
+- Common Small base income rate: `R(t) = 125^(t-1)` coins per second.
+- Tree income: `R(t) × rarityMultiplier × sizeMultiplier × mutationMultiplier₁ × mutationMultiplier₂ × ... × (1 + applicable totem income bonus)`. Mutation multipliers stack multiplicatively and use the owner-approved rarity-specific matrix. Apply the existing approved D24 income ceiling after calculating the combined multipliers; do not use the old additive mutation expression.
+- Tree HP: `50 × 3^(t-1)`. Axe damage: `10 × 3^(axeTier-1)`. Swing cooldown: 0.6 s unless a later approved latency-tolerance rule changes the effective server validation.
+- Size odds retain the current size table in §5.6 until rebalanced against the six-rarity system. Luck changes the size distribution only; the effective size-luck source is the single largest source (weather or approved Luck product), not their product.
+- Displayed odds "1 in N" must be derived from the actual server spawn/size/mutation probability tables and updated when those tables change.
+- Permanent speed progression is one integrated six-level system with the fixed 1-second haul interval. The old SP/station-rate/effective-Run-Multiplier formula is superseded. The final movement-speed curve, haul output per cycle and carrying-speed calculation must be entered with the final six-level Config table before implementation. The previously established 48 WalkSpeed ceiling remains unless a later owner decision changes it.
+- Stump carry slow-down remains active on top of upgraded speed. Its exact application/formula must be reconciled with the new integrated speed curve before implementation; do not assume the old `speed × (1 - 0.04 × tier)` formula is the final D51 implementation formula.
+- Offline credit = total approved tree income × min(time away, 8 h + approved totem extension), with the existing server-side cap and balance safety.
 
 ### 5.4 Plot expansion
 Start with room for 4 trees. Ten expansions, each adds room for 2 trees (4 to 24). Cost of expansion n (n = 0 to 9) = 3,000,000 x 1.9^n.
@@ -534,7 +540,7 @@ Daily/weekly goals and event-calendar framework are separate from the removed se
 | 0 | Foundation | Loader, Config, Net, Data, Analytics and the receipt skeleton run on the server | Accepted for progression, not fully accepted. Historical Studio regression: 161 passed, 0 failed, 11 LIVE-ONLY skipped. Batch A: PASS WITH EVIDENCE LIMITATIONS. R3 live Batch B evidence is recorded separately. R4 live attempt (PlaceVersion 58) was PARTIAL: B1 and B4 PASS; B2/B3 direct logs incomplete; B5 not run; B6/B7/B10 UNVERIFIED; cleanup UNKNOWN. R4 marker/key consumed; do not replay. See Phase Tracker and R4 session log. |
 | 1 | Core vertical slice | Lobby, six fixed plots and six-biome map foundation, followed by the complete extraction loop | World foundation started 2026-12-18; local six-plot allocator implemented; repaired GLB import and physical map remain unverified |
 | 2 | Competitive stability | Stump recovery and anti-grief hold in six-player tests; saves survive | Not started |
-| 3 | Progression and economy | Axes, training, Run Multiplier, plots, Speed, Coin and Luck products work; economy re-run | Not started |
+| 3 | Progression and economy | Six coin-only axes; integrated six-level permanent hauling/speed progression; plot expansion; hidden biome totems; approved Speed, Coin and Luck products work; economy re-run | Not started |
 | 4 | Signature spectacle | Rare trees, the mutation showcase and one Colossal Tree Event work on the baseline phone | Not started |
 | 5 | Collection and social | Tree Index, Pet Index presentation, showcase and four global leaderboards work | Not started; server challenges are not included for now |
 | 6 | Expansion and live operations | More species, World Tree Siege, Golden Tree Rush, seasons | Not started |
@@ -550,7 +556,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 
 **Cut order if behind:** 1 Colossal Tree Event, 2 chop echo, 3 tap-chop timing, 4 totem tiers 4 to 6, 5 daily and weekly goals. Server challenges are not in the current scope. Cannot cut: the extraction loop, saving, receipts, mobile controls, the first-session flow, server authority over coins, stumps and speed.
 
-**Scope.** Must: extraction loop with Greedmark rules, six fixed plots with free placement, six axes, hauling training and Run Multiplier, six-biome map foundation, six functional biome kits, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, base showcase, four global leaderboards, all three approved Robux product categories with compliant receipt handling, analytics, saving, anti-exploit basics, mobile controls and first-session flow. The current map foundation contains the lobby, six plots and six biome groups; four shop building placements are now approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred from the current map batch; shop UI is not approved. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, scripted rival. Could: tap-chop timing, species behaviors. Not in current scope: server challenges, World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, additional biomes, any other Robux products, prestige and newcomer shield. Egg/pet contents and gameplay timing remain OPEN for owner-led production; do not infer launch inclusion or exclusion from the shop placement decision.
+**Scope.** Must: extraction loop with Greedmark rules, six fixed plots with free placement, six axes, integrated six-level hauling/speed progression, six-biome map foundation, six functional biome kits, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, base showcase, four global leaderboards, all three approved Robux product categories with compliant receipt handling, analytics, saving, anti-exploit basics, mobile controls and first-session flow. The current map foundation contains the lobby, six plots and six biome groups; four shop building placements are now approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred from the current map batch; shop UI is not approved. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, scripted rival. Could: tap-chop timing, species behaviors. Not in current scope: server challenges, World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, additional biomes, any other Robux products, prestige and newcomer shield. Egg/pet contents and gameplay timing remain OPEN for owner-led production; do not infer launch inclusion or exclusion from the shop placement decision.
 
 **Definition of done (every feature).** Works on PC and phone, and with 2 or more clients (up to 6) for anything that replicates. Server authority kept; every remote validated and rate limited. Saved data round-trips on leave and rejoin. Feedback on two channels; no popup that appears by itself. Ten minutes on the Infinix Smart 9 with no FPS decay and flat memory. Analytics events added; no number outside Config. No duplicate system; names follow the registry.
 
