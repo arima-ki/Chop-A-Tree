@@ -404,7 +404,7 @@ Current owner-approved behavior:
 
 The shop is a presentation layer. The server owns the purchase.
 
-The client may request “buy the next axe,” but it cannot choose the price, damage, or tier to grant. The server validates:
+A future separately approved shop interface may let the client request purchase of a specific axe identifier, but it cannot choose the price or damage to grant. Sequential “buy the next axe” gating is not part of D50. The server validates:
 
 - Player identity and profile readiness.
 - The requested axe identifier is a valid approved axe entry.
@@ -1113,8 +1113,10 @@ The following checks are required when implementation is authorized:
 - The carry visual disappears only after server-confirmed storage.
 - The inventory count/record and secured toast match.
 - Tree Index unlocks the correct species and detail fields.
-- Axe Shop displays all six approved tiers and prices.
-- Purchase sequence, insufficient funds, repeated requests, and MAX state behave correctly.
+- The server accepts purchase of any approved unowned axe when its final coin price is affordable; there is no sequential unlock gate.
+- Buying an axe equips it; previously purchased axes can be re-equipped without a second charge.
+- Insufficient funds, malformed identifiers, duplicate/concurrent requests and ownership races are rejected safely.
+- No Axe Shop UI/window test is applicable until the owner separately approves a shop interface.
 - Inventory and Index windows are usable on mobile without covering movement/combat controls.
 - Multi-client stump contests, bat hits, and concurrent tree chopping do not duplicate or lose items.
 - Low-end phone performance meets the existing baseline target.
