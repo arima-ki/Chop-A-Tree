@@ -5,10 +5,22 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Phase Tracker
+
+> [!important] 2026-12-21 — Owner design revision checkpoint (documentation only)
+> **Current design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]]. Owner decisions D39–D55 are recorded in [[02 Game/06 Decisions and Governance/Decisions|Decisions]] and reconciled in [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]].
+>
+> **Design changes now documented:** six ordinary tree/pet rarity tiers; stump expiry groupings and no source-tree respawn on expiry; open-biome player-vs-player bat targeting with line of sight and per-player immunity; automatic stump inventory delivery on lobby entry; reopened Egg Shop and six egg-name mappings; hidden biome totems; Tree Index species/mutation discovery and 25/50/75/100% milestones; four global leaderboards/no server challenges; final Colossal event design with shared and contribution rewards; multiplicative mutation stacking by rarity; final coin-only axe prices and re-equip behavior; fixed 1-second integrated six-level hauling progression; four shop building placements but no shop UI; Codex primary engineering executor with ChatGPT independent review.
+>
+> **Implementation status:** these are design approvals and documentation updates only. They do not establish that any Roblox gameplay, UI, economy values, visual assets or data migrations have been implemented or tested. No Rustudio source, place setting, production DataStore or published place was changed.
+>
+> **Open design/data blockers:** Legendary stump lifetime; source-tree spawn-slot replacement after stump expiry; six-tier odds and rarity multipliers; complete mutation-by-rarity matrix; exact six-level hauling price/output/movement curve (owner says prices are final but the table is absent); totem prices and higher-tier cooldowns; coin-pack grant arithmetic; global leaderboard metric definitions/storage; Colossal reward values and qualification threshold; S3 contributor threshold/tie rules; chop echo sound design. See the current conflict register.
+>
+> **Review branch:** `docs/owner-design-reconciliation-v1-4-2026-12-21`. The work is not merged to `main`; it still requires repository-wide consistency review and owner review.
+
 
 > [!warning] 2026-12-19 — Batch B R4 live attempt paused PARTIAL
 > **Run:** isolated ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, published PlaceVersion 58. R4 was a single-use live run using DataStore P0_PlayerProfiles_BatchB_20261218_R4, exact owner key P0B_R4_Player_1692466097, marker P0B-20261218-R4.
