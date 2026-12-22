@@ -4,34 +4,38 @@ tags:
   - game
   - master-guide
   - design
-version: 1.1
+version: 1.2
 created: 2026-12-15
-supersedes: nugget_concept.pdf (master document v0.3)
-source: nugget_concept.pdf v0.3, vault Decisions D1-D33, owner instructions through 2026-12-17
+updated: 2026-12-17
+supersedes: nugget_concept.pdf (master document v0.3); Master Guide v1.1 (historical snapshot in 05 Sources)
+source: nugget_concept.pdf v0.3, vault Decisions D1-D33, owner instructions through 2026-12-17, independent audit reconciliation (section 14.1)
 ---
 
-# Chop A Tree: Master Guide v1.1
+# Chop A Tree: Master Guide v1.2
 
-This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Version 1.1 incorporates the owner's 2026-12-17 Index, Pet Index and HUD design update; see D32–D33. The owner's 2026-12-15 full-authority grant resolved the v0.3 launch design. Explicit OPEN/DEFERRED items remain marked as such; in particular, pet acquisition and gameplay are not approved by the Index presentation update.
+This guide replaces the v0.3 concept PDF as the single readable reference for how the game works, why, and where production stands. Version 1.2 reconciles v1.1 with an independent audit (revision history in section 14.1); v1.1 had added the owner's 2026-12-17 Index, Pet Index and HUD design update (D32–D33). The owner's 2026-12-15 full-authority grant delegated the remaining v0.3 launch design decisions; each decision's approval basis is recorded in section 12.4, so a delegated decision is never presented as personally confirmed by the owner. Undecided items are labeled DEFERRED or PROPOSED, and pet acquisition and gameplay are not approved by the Index presentation update.
 
-The PDF stays in the vault as a historical snapshot. When this guide and the PDF disagree, this guide wins. Supporting vault tabs are maintained as secondary references and must be reconciled with this guide. The 2026-12-17 Index and HUD update is also detailed in [[Tree Index, Pet Index and HUD Specification]].
+The PDF stays in the vault as a historical snapshot, and so do the preserved guide versions [[05 Sources/Historical Master Guide v1.0 Snapshot|v1.0]] and [[05 Sources/Historical Master Guide v1.1 Snapshot|v1.1]]. When this guide and the PDF or an earlier version disagree, this guide wins. Status and test evidence are not duplicated here: the [[Phase Tracker]] and the dated Phase 0 records win on current status. Supporting vault tabs are maintained as secondary references and must be reconciled with this guide. The 2026-12-17 Index and HUD update is also detailed in [[Tree Index, Pet Index and HUD Specification]].
 
 ## 0. How to read this guide
 
 **Design status tags**
 
-| Tag                | Meaning                                                                                                                      |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| APPROVED           | Decided by the owner, or decided under the owner's full-authority grant of 2026-12-15 (marked "v1.0 decision"). Build to it. |
-| DEFERRED           | Parked for after launch. Not built, not designed further.                                                                    |
-| REJECTED / REMOVED | Excluded. Do not reintroduce.                                                                                                |
-| SCHEDULED          | Work or evidence that is owed and tied to a phase.                                                                           |
+| Label | Meaning |
+|---|---|
+| OWNER-APPROVED | Explicitly approved by the owner. Build to it. |
+| DELEGATED-APPROVED | Decided by the guide's author under the owner's documented full-authority grant of 2026-12-15. Build to it, but the owner has not personally confirmed it; section 12.4 records the basis. |
+| PROPOSED | Not approved. Implementation is prohibited until the owner approves it. |
+| DEFERRED | Intentionally postponed. Not built and not designed further until the owner brings it back. |
+| REJECTED | Explicitly declined. Do not reintroduce. "REMOVED" has the same effect. |
+
+SCHEDULED is not a decision label: it marks work or evidence that is owed and tied to a phase. An item that is undecided and not yet proposed is DEFERRED. Where this guide still says "approved" in lower case, section 12.4 says by whom.
 
 **Evidence labels** (for anything built or tested): PASS, FAIL, PARTIAL, SKIP, UNVERIFIED. A design is never evidence. A test is labelled MOCK, STUDIO or LIVE-ONLY.
 
 **Three things stay separate:** design intent (this guide), implementation state (the Roblox place and the code), verification state (test results).
 
-**Tuning rule.** Every number in this guide is a launch value and is APPROVED. Numbers are changed only in `Config`, only after measured playtest data, and only with a recorded decision (Decision Record template). A change to a rule, not just a number, needs the owner. Simulation output in this guide is model output, never playtest data.
+**Tuning rule.** Every number in this guide is a launch value, OWNER-APPROVED where the owner approved it (D1–D15, the speed tiers and coin pack sizes, D32–D33) and DELEGATED-APPROVED otherwise (12.4). The owner has not individually confirmed every value. Numbers are changed only in `Config`, only after measured playtest data, and only with a recorded decision (Decision Record template). A change to a rule, not just a number, needs the owner. Simulation output in this guide is a modeled estimate, never measured playtest data.
 
 **Where facts live.** Rules in section 4, numbers in section 5, purchases in section 6, saves and remotes in section 7, assets in section 8, feel in section 9, growth in section 10, phases in section 11, decisions in section 12, risks in section 13.
 
@@ -70,26 +74,28 @@ The PDF stays in the vault as a historical snapshot. When this guide and the PDF
 
 **Originality.** Borrowed conventions: carry-and-steal bases and garden plots. Differentiators: physical extraction, stump provenance (the Notorious mutation), the stump-to-specimen pipeline, the base showcase, rare-tree spectacles. Avoided: another game's mutation names and the rejected tree heart mechanic.
 
-## 2. What changed in v1.0
+## 2. What changed since v0.3 (D18 to D33)
 
-This is the change record from the v0.3 PDF. Each row is APPROVED as a v1.0 decision.
+This is the change record from the v0.3 PDF. The Status column uses the labels in section 0; the basis for each is in 12.4.
 
-| ID | Change | Why |
-|---|---|---|
-| D18 | Live playtesting was paused by the owner (2026-12-15); subsequent live work remains batch-gated. The owner approved the exact isolated Batch B scope B1–B5 + B10 on 2026-12-16, including two test-place-only publications and exact-key cleanup. This scoped approval does not authorize other batches or production activity. Supersedes D17's "immediate priority" wording. | Owner instruction |
-| D19 | A third paid product category is allowed: one Luck Developer Product, 2x size luck, priced in Robux, with required odds disclosure. | Owner grant; section 6.3 |
-| D20 | Totems lose size luck and mutation chance. They keep income bonus, plus offline-cap extension on the top two. | Roblox counts coin-bought luck as a paid probability modifier. One compliance surface (the Luck product) is simpler than two. |
-| D21 | Eggs and pets are DEFERRED past launch. If ever built they are earn-only. The split-balance gate is dropped. | Removes the policy risk and a second ledger. |
-| D22 | Speed product rules decided (section 6.2). | Was undecided |
-| D23 | Coin pack rule decided, value ladder fixed (section 6.4). | Was undecided |
-| D24 | Mutation income multipliers and the x40 income ceiling approved at the values in section 5.7. | Was undecided |
-| D25 | Colossal trees are de-emphasised: Should instead of Must, one hero model, 15% of spectacle successes, thumbnail and hook no longer lead with them. | Owner grant |
-| D26 | Bloodmoon is an ordinary launch weather at 20% per hour. Not limited, no scarcity. | Was undecided |
-| D27 | Plot size: starts with room for 4 trees, 10 expansions of 2 trees each, up to 24. | Was undecided |
-| D28 | Coin balance is capped at 9 quadrillion. | Number precision |
-| D29 | Season length 28 days. Limited events run at least 48 hours. | Was undecided |
-| D30 | Every v0.3 number that was provisional becomes an APPROVED launch value under the tuning rule above. | No holes |
-| D31 | Phase 0 closure rule: two levels, "Accepted for progression" and "Fully accepted" (section 11.2). | Evidence honesty |
+| ID | Change | Why | Status |
+|---|---|---|---|
+| D18 | Live playtesting was paused by the owner (2026-12-15); live work stays batch-gated and each batch needs the owner's exact approval. The owner's 2026-12-16 approval covered one isolated-test-place Batch B run (R2), which is consumed; it does not authorize R3, any other batch or production activity. Supersedes D17's "immediate priority" wording. Records: [[Decisions]] and the Batch B records linked from the [[Phase Tracker]]. | Owner instruction | OWNER-APPROVED |
+| D19 | A third paid product category is allowed: one Luck Developer Product, 2x size luck, priced in Robux, with required odds disclosure. | Owner grant; section 6.3 | DELEGATED-APPROVED |
+| D20 | Totems lose size luck and mutation chance. They keep income bonus, plus offline-cap extension on the top two. | Roblox counts coin-bought luck as a paid probability modifier. One compliance surface (the Luck product) is simpler than two. | DELEGATED-APPROVED |
+| D21 | Eggs and pets are DEFERRED past launch. If ever built they are earn-only. The split-balance gate is dropped. | Removes the policy risk and a second ledger. | DELEGATED-APPROVED |
+| D22 | Speed product rules decided (section 6.2). | Was undecided | DELEGATED-APPROVED |
+| D23 | Coin pack rule decided, value ladder fixed (section 6.4). | Was undecided | DELEGATED-APPROVED |
+| D24 | Mutation income multipliers and the x40 income ceiling approved at the values in section 5.7. | Was undecided | DELEGATED-APPROVED |
+| D25 | Colossal trees are de-emphasised: Should instead of Must, one hero model, 15% of spectacle successes, thumbnail and hook no longer lead with them. | Owner grant | DELEGATED-APPROVED |
+| D26 | Bloodmoon is an ordinary launch weather at 20% per hour. Not limited, no scarcity. | Was undecided | DELEGATED-APPROVED |
+| D27 | Plot size: starts with room for 4 trees, 10 expansions of 2 trees each, up to 24. | Was undecided | DELEGATED-APPROVED |
+| D28 | Coin balance is capped at 9 quadrillion. | Number precision | DELEGATED-APPROVED |
+| D29 | Season length 28 days. Limited events run at least 48 hours. | Was undecided | DELEGATED-APPROVED |
+| D30 | Every v0.3 number that was provisional becomes an APPROVED launch value under the tuning rule above. | No holes | DELEGATED-APPROVED |
+| D31 | Phase 0 closure rule: two levels, "Accepted for progression" and "Fully accepted" (section 11.2). | Evidence honesty | DELEGATED-APPROVED |
+| D32 | The Encyclopedia is renamed the Index, with a Tree Index and a Pet Index (S16, section 9, [[Tree Index, Pet Index and HUD Specification]]). | Owner instruction 2026-12-17 | OWNER-APPROVED |
+| D33 | Approves the Pet Index presentation and the equipped-pet HUD design only. It does not approve pet acquisition, hatching, egg shops, abilities, benefit values, rarity weights, equip capacity or launch scope (all DEFERRED). | Owner instruction 2026-12-17 | OWNER-APPROVED (presentation only) |
 
 D1 to D17 remain as recorded in the vault Decisions note.
 
@@ -137,7 +143,11 @@ One contract per system. "Server" means the Roblox server is the authority and t
 
 **S15 Mutations and weather.** A tree carries one mutation. Each weather rolls on its own timer. When one triggers, each online player has a 25% chance of being struck: "Your land has been struck!" and a small area appears at a random clear spot on their own plot, never on a tree. A plot with no clear ground is skipped. The area disappears after about 5 minutes if unplanted. Only fresh seeds can use it. Weather luck is free and shifts only the size roll; the income multiplier of a mutation is separate (section 5.7). Bloodmoon: ordinary weather per D26.
 
-**S16 Index.** The former Encyclopedia is renamed and redesigned as the Index, with two sections: Tree Index and Pet Index. The Tree Index contains every tree type currently in the game. Locked entries show a recognizable silhouette or blank/obscured model shape; unlocked entries show the proper tree UI image/model and are selectable. The selected tree panel shows name, description, first-unlocked date, rarity and general base passive income per second. That income is a catalogue reference only: exclude mutation multipliers, totem bonuses, player-specific bonuses and temporary effects. First-unlock history is permanent and is not erased if a planted specimen is destroyed. Tree discovery is distinct from inventory and planted specimens. The Pet Index appears below the Tree Index in the overall Index UI and is reached by a left-side navigation control. It contains all pet types currently defined in the game, grouped by rarity. Locked entries show silhouettes; unlocked entries show pet name, rarity, passive benefits and date unlocked when obtained through hatching. Pet species, abilities, benefit values, rarity weights, hatching/acquisition rules and equipment capacity remain OPEN/DEFERRED; do not invent them. The Index's UI presentation is owner-approved, but this does not bring pets or eggs into launch implementation. Tree and pet discovery history is server-owned. Milestones at 25, 50, 75 and 100% reward status, pedestal slots and board points, never a new currency. See [[Tree Index, Pet Index and HUD Specification]].
+**S16 Index.** The former Encyclopedia is renamed and redesigned as the Index, with two sections: Tree Index and Pet Index. The Tree Index contains every tree type currently in the game. Locked entries show a recognizable silhouette or blank/obscured model shape; unlocked entries show the proper tree UI image/model and are selectable. The selected tree panel shows name, description, first-unlocked date, rarity and general base passive income per second. That income is a catalogue reference only: exclude mutation multipliers, totem bonuses, player-specific bonuses and temporary effects. First-unlock history is permanent and is not erased if a planted specimen is destroyed. Tree discovery is distinct from inventory and planted specimens. The Pet Index appears below the Tree Index in the overall Index UI and is reached by a left-side navigation control. It contains all pet types currently defined in the game, grouped by rarity. Locked entries show silhouettes; unlocked entries show pet name, rarity, passive benefits and date unlocked when obtained through hatching. Pet species, abilities, benefit values, rarity weights, hatching/acquisition rules and equipment capacity remain DEFERRED; do not invent them. The Index's UI presentation is owner-approved, but this does not bring pets or eggs into launch implementation. Tree and pet discovery history is server-owned. Milestones at 25, 50, 75 and 100% reward status, pedestal slots and board points, never a new currency. See [[Tree Index, Pet Index and HUD Specification]].
+
+**S16 clarifications (v1.2).** *Four records stay apart:* tree unlock history, the current stumps, seeds and planted trees (S6, S8), pet unlock history, and equipped pets. A tree unlocks on its first delivery to the lobby (S6). The Index never copies planted trees, and destroying a planted tree never removes an Index entry. The tree's lifetime bests (best size, mutations seen, best specimen) are recorded for pedestals (S9) and boards (S17) and are not part of the owner-specified panel; whether to show them is a presentation question for the owner (PROPOSED, not approved). *The Tree Index can be built as specified; the Pet Index presentation can be designed without any pet system.* Until approved pet definitions exist in the content registry, the Pet Index shows a clear empty or unavailable state: no entries, names, rarities, benefits or silhouettes are shown or invented. A presentation approval is never approval to implement the underlying pet system.
+
+*Base income reference (PROPOSED).* The owner defines the Tree Index income as a general base rate that excludes mutation, totem, player-specific and temporary inputs. The guide's reading is the tier rate R(t) (5.3) times the tree's type multiplier (5.6), for a Small tree. Whether the type multiplier and the Small size belong in the reference rate is not confirmed, so this reading is PROPOSED and must be confirmed by the owner before the display is built. If confirmed, the values are derived from existing formulas and change no economy number (Tier 1 Common 1, Uncommon 1.25, Rare 1.75, Secret 3, then x125 per tier). A planted tree's own card (S10) shows its real rate, which can be higher.
 
 | Mutation | Source and player action | Status |
 |---|---|---|
@@ -160,7 +170,7 @@ One contract per system. "Server" means the Roblox server is the authority and t
 | Seasonal framework | APPROVED, Phase 6 | Season-keyed data pack; entries return in a later season |
 | Species behaviors (Rootbound, Heat-building) | DEFERRED | Not launch requirements |
 
-**S19 Eggs and pets.** Pet and egg gameplay/acquisition remain DEFERRED past launch under D21. The owner has separately approved the Pet Index presentation and equipped-pet HUD specification (D33); this does not approve pet implementation, hatching, egg shops, pet abilities, benefit values, rarity weights or equipment capacity. If ever built: earn-only, never bought with coins or Robux, odds disclosed.
+**S19 Eggs and pets.** Pet and egg gameplay/acquisition remain DEFERRED past launch under D21. The owner has separately approved the Pet Index presentation and equipped-pet HUD specification (D33); this does not approve pet implementation, hatching, egg shops, pet abilities, benefit values, rarity weights or equipment capacity. If ever built: earn-only, never bought with coins or Robux, odds disclosed. Acquisition, hatching, abilities, economy, equip capacity and progression stay DEFERRED unless the owner explicitly approves them, and a presentation approval is never approval of the underlying system. Any pet benefit would be server-applied and may not touch bats, chases, stump ownership, carrying or the approved tree formulas (R17).
 
 **S20 Tap-chop timing.** A single-tap timing mark per swing gives bonus damage. Built only after the core is stable, with server lag tolerance and an anti-autoclick check.
 
@@ -222,7 +232,7 @@ Average wild type multiplier is x1.15.
 | x4 | 50% | 37.5% | 11.3% | 1.3% | x1.41 |
 | x7 | 36.4% | 47.7% | 14.3% | 1.6% | x1.52 |
 
-Displayed odds are rounded; they are shown with the line "Probabilities are rounded; displayed values may not total exactly 100%."
+Displayed odds are rounded; they are shown with the line "Probabilities are rounded; displayed values may not total exactly 100%." Every displayed odds figure (the shop card, the HUD, the planting card, any "1 in N" line) is computed from the configured probability tables in `Config`, never typed separately; the tables above are the launch values.
 
 ### 5.7 Mutations and inflation control (D24)
 Weather luck values (D15) shift only the size roll. Income multipliers are separate and smaller:
@@ -273,7 +283,9 @@ The earned ceiling stays x6 and the paid ceiling x8 (no change to approved Run M
 ### 5.10 Pacing targets (APPROVED)
 Average player: Obsidian near day 3, Supreme near day 10, Amber near day 24. The rounded prices land on day 4, day 11 and day 24 in simulation. The old claim "Amber after 24 hours of play" is retired.
 
-### 5.11 Simulation summary (model output, not playtest data)
+### 5.11 Simulation summary (modeled estimates, not measured playtest data)
+Every figure in this section is a modeled estimate from the stated assumptions. None of it comes from measured play.
+
 Profiles: Slow (50% efficiency, 25% stumps lost, 25 min day 1 then 20 min every other day), Average (70%, 15%, 45 min then 30 min daily), Active (90%, 10%, 90 min then 60 min daily). Assumptions: biome distances 60 to 410 studs, loop times 26 to 77 s before efficiency, plot capacity 4 to 24, offline credit capped at 8 h, buying order axe first then training and expansion up to 25% of the next axe price.
 
 | Axe | Slow | Average | Active |
@@ -300,7 +312,7 @@ Price = 7,200 x 6 x R(t) x income bonus (as a fraction): the totem pays for itse
 | Moonwhisper Shrine | 5 | 40% | Income +80%, offline cap +1 h | 8.4 trillion |
 | Seraph Crown | 6 | 50% | Income +100%, offline cap +2 h | 1.3 quadrillion |
 
-The totem prices are not part of the pace simulation; they are re-checked against measured income at the Phase 3 exit. All prices stay far under the 9 quadrillion balance cap (D28).
+The totem prices are not part of the pace simulation above. Totem costs must be included in the progression validation, and the totem prices re-checked against measured income, before the Phase 3 exit. All prices stay far under the 9 quadrillion balance cap (D28).
 
 ### 5.13 Spectacle and goal numbers
 Event HP = target time x combined damage per second of eligible players x engagement factor. Target 75 s, engagement 0.6. Eligible means axe tier at least tree tier minus 1 and inside the biome at spawn. Example: 4 players with Obsidian axes (450 damage per second each) give HP = 75 x 1,800 x 0.6 = 81,000. Participation pool = 900 s x R(t) x 3, split by share, 10% share to qualify; small on purpose because the reward is status. Daily goal reward = 10 minutes of current income, weekly = 60 minutes.
@@ -325,10 +337,10 @@ Roblox product IDs are created when Phase 3 starts, in the isolated test univers
 ### 6.2 Speed product rules (D22)
 Model 1 (APPROVED): a paid tier raises the effective training multiplier only. The walk-speed formula, the 48 cap, carry slow-down and bat rules never change, so paying never changes movement directly. Effective multiplier = the larger of earned and paid; nothing compounds and x8 is the ceiling. Rules:
 - Duration: 60 minutes of active time per purchase (time the player is in a server). The countdown pauses while the player is away.
-- Same tier extends the time. A higher tier replaces a lower active one and keeps the remaining time. If a lower-tier purchase was already initiated before a higher tier became active and its receipt completes afterward, the server honors it as stored time to run after the higher tier ends.
+- Buying the same tier as the active paid tier extends its time. A higher tier replaces a lower active one and keeps the remaining time. If a lower-tier purchase was already initiated before a higher tier became active and its receipt completes afterward, the server honors it as stored time to run after the higher tier ends.
 - Stored time is capped at 8 hours.
 - Death, server hop and rejoin change nothing; state lives in the profile.
-- The shop disables starting a new purchase for any tier that does not exceed the current effective multiplier, with the reason. If an already-initiated purchase completes after the effective tier changes and it no longer helps immediately, the server still grants it as stored time (the player paid).
+- The shop disables starting a new purchase for any tier that does not exceed the earned multiplier, or that is below the active paid tier, with the reason. The active paid tier itself stays buyable so it can be extended. If an already-initiated purchase completes after the effective tier changes and it no longer helps immediately, the server still grants it as stored time (the player paid).
 - Honest expectation: the speed ladder is a low-ticket early-game convenience because the earned multiplier reaches x2 at level 3.
 
 ### 6.3 Luck product and Roblox policy (D19)
@@ -342,8 +354,10 @@ Roblox counts luck boosts as paid probability modifiers. Rules the product must 
 
 Effect size: x2 luck lifts the average size multiplier from x1.16 to x1.27, about 9.5% more income on trees planted during the boost. It is a small advantage by design.
 
+7. **Compliance is not established by this text.** Documenting disclosure rules does not make the product compliant. Before the Luck product is implemented, the current Roblox paid-random-items policy, its odds-disclosure requirements and the behavior of `PolicyService:GetPolicyInfoForPlayerAsync()` (including `ArePaidRandomItemsRestricted`) must be checked against the live Roblox documentation, and the result recorded. Until then the product is not releasable.
+
 ### 6.4 Coin packs (D23)
-Each pack grants the larger of its starting amount and a number of hours of the player's current plot income (read at the moment of grant): 2 hours for the small pack, 9 hours for the large pack. If nothing is planted, the starting amount is granted. The large pack costs 22.2 Robux per income-hour against 25 for the small pack, which fixes the value ladder. The shop shows the exact amount before purchase. Because the pack scales with income it always buys a few hours of play: it helps but never buys an axe. Coin packs matter mostly in week 1.
+Each pack grants the larger of its starting amount and a number of hours of the player's current plot income (read at the moment of grant): 2 hours for the small pack, 9 hours for the large pack. If nothing is planted (income 0), the starting amount is granted. The amount is computed on the server at the moment of grant with finite-number checks, and the resulting balance is clamped to the balance cap (5.14) so the grant can never exceed the cap or overflow. The large pack costs 22.2 Robux per income-hour against 25 for the small pack, which fixes the value ladder. The shop shows the exact amount before purchase. Because the pack scales with income it always buys a few hours of play: it helps but never buys an axe. Coin packs matter mostly in week 1.
 
 ### 6.5 Fairness
 Paid products must not bother free players. Coins buy deterministic items only. Nothing paid affects bats or chases. Excluded and REJECTED: gamepasses, subscriptions, paid eggs, paid RNG other than the disclosed Luck product, paid mutation chances, paid growth items, paid processing skips, paid event beacons, paid bat or combat advantages, paid display capacity, any other Developer Product. Axe cosmetics and a purchasable Premium Hauler are DEFERRED. The tree heart reveal is REJECTED.
@@ -373,6 +387,17 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | queue | Seed machine queue |
 | onboarding, stats | Step reached, counters |
 
+#### 7.2a Index data and schema safeguards
+The profile fields `treeIndex` and `petIndex` in the table above are design-level names. The change of the design term from Encyclopedia to Index does not authorize renaming or restructuring any saved profile field. The archived `Data` sources in the vault still contain an empty `encyclopedia` table; the current live place was not inspected for this guide, so its present schema is UNVERIFIED. Four things stay separate: design terminology, runtime implementation, the persistent profile schema, and migration requirements.
+
+Any change to saved data requires all of the following before it ships:
+- inspection of the current `Data` implementation and the live profile template;
+- a migration plan and a profile version bump where the saved shape changes, with backward compatibility for existing profiles;
+- regression tests, including loading an older profile;
+- owner approval where the decision rules require it (production data and economy changes always do).
+
+Static tree content (name, description, rarity) lives in the content registry and `Config`, not in each profile. The profile holds only unlock state, the first-unlock UTC time (written once, never overwritten) and the lifetime bests. Pet records are added only when pets are approved.
+
 ### 7.3 Remotes
 Every remote goes through Net: check sender, types, ranges, then rate limit. The server re-checks everything.
 
@@ -391,7 +416,7 @@ Every remote goes through Net: check sender, types, ranges, then rate limit. The
 | PromptProduct | key exists, tier still helps, policy check for Luck | 1 per 2 s |
 | ClaimGoal | goal complete, not claimed | 1 per s |
 
-Server to client remotes carry display data only.
+Server to client remotes carry display data only. The Index needs no write remote: the server sends the Index snapshot and an update on each unlock, and the client never sends an unlock. Any future equip or unequip remote is DEFERRED with pets and must be validated and rate limited.
 
 **Rate-limit policy (technical debt F2 resolved by decision).** A call over the rate limit is dropped and logged. It adds a strike only when the player exceeds three times the allowed rate inside the window; an ordinary lag burst never kicks. Invalid payloads add a strike each. Kick on strike threshold. The change and its tests are scheduled in the Phase 0 finishing process.
 
@@ -415,6 +440,7 @@ One receipt handler, registered exactly once with the currently supported receip
 | Struck-area abuse | One area per strike, fresh seeds only, expires, checked against own plot |
 | Event credit farming or AFK | Only validated hits in range count |
 | Spoofed Index or board entries | Only the server writes them |
+| Spoofed pet equip or pet benefit | The server owns equipped state and benefits; the client only displays them (DEFERRED with pets) |
 | Bat reach, auto-hit, ignoring ragdoll | Server range check, zone and stealable-stump rule |
 | Planting in another plot | Plot ownership check |
 | Paid-random restriction bypass | Policy check on the server at purchase and at grant |
@@ -471,7 +497,7 @@ Egg names kept for later: Wild, Enchanted, Ancient, Primal, Mystic, Eternal. Pet
 
 Design for the phone first, check on PC. Baseline test phone Infinix Smart 9. Target at least 30 FPS on every supported device.
 
-- **HUD:** left-side Shop and Index entry points; bottom-left coin balance and income-rate display; carry indicator, bat button, objective arrow while a spectacle is active, small indicators for active speed and luck boosts, Leave during training only. The right-side panel is reserved for equipped-pet cards showing pet icon, name, rarity and passive benefit. It is a compact equipped summary, not the full Pet Index. Do not assume an equipment capacity; it remains OPEN. Pet state and benefits are server-authoritative. If pets are not implemented, this panel remains an approved future UI specification and must not display fabricated pets. Mobile uses one contextual action button; everything else is a ProximityPrompt or a tap in the world.
+- **HUD:** left-side Shop and Index entry points; bottom-left coin balance and income-rate display; carry indicator, bat button, objective arrow while a spectacle is active, small indicators for active speed and luck boosts, Leave during training only. The right-side panel is reserved for equipped-pet cards showing pet icon, name, rarity and passive benefit. It is a compact equipped summary, not the full Pet Index. Do not assume an equipment capacity; it is DEFERRED until the owner decides. Pet state and benefits are server-authoritative. While no pet system exists, or no pet is equipped, this panel is not drawn, occupies no permanent HUD space and shows no fabricated pets; it remains an approved future UI specification. Mobile uses one contextual action button; everything else is a ProximityPrompt or a tap in the world.
 - **Windows** (four shops, catalog, Index with Tree Index and Pet Index navigation, goals, boards) appear only when the player taps something and close with one tap. They never appear by themselves.
 - **Notifications:** one single-line toast at the top, about 4 s, one at a time.
 - **Touch targets** are large and never overlap. Text at least 14 px. Respect safe areas.
@@ -481,8 +507,12 @@ Design for the phone first, check on PC. Baseline test phone Infinix Smart 9. Ta
 - **Effects:** Hero, Standard and Ambient tiers. Quality High, Medium, Low chosen by device; Low keeps silhouettes, beams and sounds and drops secondary particles and screen effects. StreamingEnabled for the track, a tree cap per biome, pooled and limited particles, hit effects on the client only. A smooth-rendering option is in Settings (APPROVED).
 - **Performance test:** a 10-minute session on the Infinix Smart 9 with no FPS decay and flat memory. Exact memory, texture and particle budgets are set from the first baseline-phone profile and recorded in Config notes; they are not guessed here.
 - **Index entries:** locked tree and pet entries use recognizable silhouettes; unlocked entries reveal their proper image/model. Rarity must not rely on colour alone. Tree and pet cards share a consistent layout and remain readable on mobile.
-- **Equipped pets:** the right-side HUD uses compact cards/labels for each equipped pet: icon, name, rarity and passive benefit. Capacity remains OPEN.
+- **Equipped pets:** the right-side HUD uses compact cards/labels for each equipped pet: icon, name, rarity and passive benefit. Capacity is DEFERRED.
 - **UI inspiration:** use the owner-supplied Roblox screenshot only for the left Shop button, left Index button, bottom-left currency display, and right-side Animals panel reinterpreted as equipped-pet cards. Ignore Daily Rewards, level bar, bottom-right boosts and unrelated elements. Treat it as layout inspiration, not a pixel-perfect spec.
+
+![HUD reference: Shop and Index buttons on the left, currency at the bottom-left, Animals panel on the right](../../05%20Sources/Reference%20Images/HUD-Reference-2026-12-17.png)
+
+*Figure 9.1. UI inspiration reference supplied by the owner on 2026-12-17. Only the Shop button and Index button on the left, the currency display at the bottom-left, and the Animals panel on the right (reinterpreted as equipped-pet cards) are relevant. The Daily Rewards window, level bar, bottom-right boosters, the Rewards button and every other element are not part of this design. Colors and sizes are not requirements.*
 - **Accessibility:** colour is never the only signal; every sound has a visual twin; screen shake can be turned off.
 
 ## 10. Growth and live operations
@@ -525,11 +555,11 @@ Targets for retention and revenue are set from playtest baselines, never guessed
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
-| 0 | Foundation | Loader, Config, Net, Data, Analytics and the receipt skeleton run on the server | Implemented. Studio-verified (161 passed, 0 failed, 11 LIVE-ONLY skipped). Accepted for progression, not fully accepted. Batch A has evidence-limited completion; Batch B B1–B5 + B10 is approved but live execution remains UNVERIFIED. |
+| 0 | Foundation | Loader, Config, Net, Data, Analytics and the receipt skeleton run on the server | Implemented. Accepted for progression, not fully accepted: live acceptance is incomplete and Phase 0 is not complete. Current status: [[Phase Tracker]] and [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview\|Phase 0 Overview]]. |
 | 1 | Core vertical slice | One plot, one biome, the whole extraction loop with Greedmark on PC and the Infinix Smart 9 | Not started. Begins on the owner's instruction |
 | 2 | Competitive stability | Bat rules, stump recovery and anti-grief hold in 8-player tests; saves survive | Not started |
 | 3 | Progression and economy | Axes, training, Run Multiplier, plots, Speed, Coin and Luck products work; economy re-run | Not started |
-| 4 | Signature spectacle | Rare trees, the mutation showcase and one Colossal Tree Event work on the baseline phone | Not started |
+| 4 | Signature spectacle | Rare trees and the mutation showcase work on the baseline phone; the Colossal Tree Event (Should, D25), if built, passes the same check | Not started |
 | 5 | Collection and social | Tree Index, Pet Index presentation, showcase, rankings and challenges work | Not started |
 | 6 | Expansion and live operations | More species, World Tree Siege, Golden Tree Rush, seasons | Not started |
 
@@ -556,58 +586,39 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 
 **Scope.** Loader, Config, Net, Data (ProfileStore), Analytics, receipt handler skeleton, anti-exploit basics. No gameplay.
 
-**Closure status (D31).** Phase 0 is **Accepted for progression**, not **Fully accepted**. Studio and source evidence supports progression. The original Phase 0 exit condition remains unmet because live evidence is incomplete. A document update or source compile is never a live test pass.
+**Closure status (D31).** Phase 0 is **Accepted for progression**, not **Fully accepted**, and is not complete. Studio and source evidence supports progression. The original exit condition remains unmet because live evidence is incomplete. A document update, a source compile, a saved place or a mock pass is never a live test pass.
 
-**Five acceptance criteria — current evidence**
+**Where the volatile detail lives.** Run identifiers, namespaces, run markers, test steps, stop conditions, cleanup procedures, versions and evidence are kept only in the dedicated records, so they cannot go stale here: [[Phase Tracker]] (status), [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]], [[03 Development/01 Phase 0 - Foundation/03 Batch B - Player Data and Sessions/00 Batch B Overview|Batch B Overview]], [[R3 Candidate Verification]] and [[Dev Log]]. This guide states only the design rules and the current summary below.
 
-| Criterion | Current evidence | Status |
+**Five acceptance criteria: summary** (authoritative detail in the Phase Tracker)
+
+| Criterion | Summary | Status |
 |---|---|---|
-| 1. Bad remotes are rejected | Batch A recorded T2 validation, T3a cadence, T3b burst outcome, require/init failure handling, restoration, and final boot in the isolated test place. T3b procedure is PARTIAL; network type and numeric RTT are UNVERIFIED; final A1/A5 live smoke was owner-reported without a screenshot, with Studio Play corroboration. | PARTIAL — evidence limitations remain |
-| 2. A profile saves and loads | H0–H14 fake-store regression: 15/15 PASS, 0 FAIL. Actual Player Studio Mock load, confirmed save callback, and PlayerRemoving cleanup passed. No live Batch B profile load/save has occurred. | PARTIAL — live persistence UNVERIFIED |
-| 3. A second server cannot load a held profile | Earlier Tier B runs held the key on one server each; they did not demonstrate a second-server contention attempt. Batch B B6 observer is excluded from the current approval. | UNVERIFIED |
-| 4. An analytics test event logs | Studio wrapper and unit-test evidence exists. Creator Hub delivery and budget under real concurrency have not been verified. | PARTIAL |
-| 5. Receipt idempotency passes | Fake-environment tests exist. No real Developer Product delivery or Roblox receipt retry was tested. | PARTIAL |
+| 1. Bad remotes are rejected | Batch A live checks passed with recorded limitations (T3b procedure PARTIAL; network type and numeric RTT UNVERIFIED) | PARTIAL |
+| 2. A profile saves and loads | MOCK/STUDIO passes only for the actual player-profile service. A live Batch B run (R2, now consumed) recorded B1/B2/B3 PASS, B5 UNVERIFIED, B4 and B10 not tested, cleanup unconfirmed. The R3 candidate is compile-checked and passed its fake-store harness (MOCK/STUDIO); no R3 live DataStore operation, publication or owner join/rejoin has occurred | PARTIAL; live persistence UNVERIFIED |
+| 3. A second server cannot load a held profile | The Tier B synthetic cross-server handoff has LIVE PASS evidence for that narrow synthetic check. It does not cover a real player profile | PARTIAL; real-profile behavior UNVERIFIED |
+| 4. An analytics test event logs | Studio accepts the wrapper calls; Creator Hub delivery and budget are not verified | PARTIAL |
+| 5. Receipt idempotency passes | Fake-environment tests only; no real Developer Product delivery or Roblox retry observed | PARTIAL |
 
-**Historical LIVE-ONLY checks.** Preserve the original eleven live-only checks as SKIP/UNVERIFIED until each is actually observed: live Loader failure; real client RemoteEvent firing; rate limits under real latency; cross-server profile locking; persistence across real restarts; real DataStore failures and throttling; session end on real shutdown; Creator Hub analytics delivery; analytics budget under real concurrency; real Developer Product receipt delivery; Roblox receipt retries. Batch A and Batch B evidence closes only the exact checks it actually demonstrates.
+**The eleven historical LIVE-ONLY checks** stay SKIP or UNVERIFIED until each is actually observed: live Loader failure; real client RemoteEvent firing; rate limits under real latency; cross-server profile locking; persistence across real restarts; real DataStore failures and throttling; session end on real shutdown; Creator Hub analytics delivery; analytics budget under real concurrency; real Developer Product receipt delivery; Roblox receipt retries. A record closes only the exact checks it demonstrates.
 
-**Accepted for progression** means the Studio checks pass, repaired source is archived and verified, and remaining live work is scheduled. This level is met. **Fully accepted** requires PASS evidence for all five criteria from live-server behavior in the isolated test experience. This level is not met.
+**Closure levels.** *Accepted for progression:* Studio checks pass, repaired source is archived and verified, and remaining live work is scheduled. This level is met. *Fully accepted:* PASS evidence for all five criteria from live-server behavior in the isolated test experience. This level is not met.
 
-**Phase 0 work record**
+**Current position and what is still required (summary, no run instructions).**
+- R3 is a candidate only: LIVE NOT RUN. It uses a separate isolated DataStore namespace and an exact owner test key, and it needs its own renewed, exact owner approval before any publication or live DataStore operation. The earlier approval applied to R2 only.
+- The planned B5 observation still requires a verified no-profile keepalive account identity. None is configured.
+- A verified publishing capability is still required.
+- B6 (second-server observer) and B7 (controlled shutdown) remain excluded. The production place and production data are out of scope.
+- Batch C (analytics delivery and budget) and Batch D (real receipt delivery and retry) are scheduled and separately gated. Batch D needs explicit approval and Robux controls before any purchase test.
+- Hardening items (rate-limit strike policy F2, test-module packaging N2, the empty backup folder N3, store naming F3) are tracked in the [[Technical Debt Register]].
 
-| Step | Work | Current state |
-|---|---|---|
-| P0-1 | Studio verification of modules (MOCK/STUDIO) | PASS: 161 passed, 0 failed, 11 LIVE-ONLY skipped (historical aggregate) |
-| P0-2 | Repaired source and test harness archive with hashes; preserve pre-repair backup | PASS; archived source fingerprints verified |
-| P0-3 | Isolated test experience | Place 122381743902063; universe 10787052135 |
-| P0-4 | Technical debt and hardening | F2 rate-limit strike-policy change is scheduled, not implemented. Other findings remain tracked in Technical Debt Register. |
-| P0-5 | Batch A boot/network | PASS WITH EVIDENCE LIMITATIONS (2026-12-15); see Phase Tracker and Batch A evidence note |
-| P0-6 | Batch B data/session | Owner approved **B1–B5 + B10 only** on 2026-12-16. Studio preflight is complete; live execution has not occurred. |
-| P0-7 | Batch C analytics delivery/budget | Scheduled before Phase 2 exit; separately gated |
-| P0-8 | Batch D receipt delivery/retry | Scheduled before Phase 3 exit; separate approval and purchase/Robux controls required |
-| P0-9 | Final Phase 0 acceptance report | After all required live criteria have evidence |
+**Rules for every live batch.** Isolated test experience only, with a dedicated non-production store and key prefix. The owner approves each batch with its exact checks, place, namespace, publication and purchase implications, safeguards, cleanup and stop conditions; a material scope change needs fresh approval. Stop if the place being edited is not the test place. Production DataStores, configuration, products and Robux are never touched. Record each result as PASS, FAIL, PARTIAL, SKIP or UNVERIFIED with the environment (MOCK, STUDIO or LIVE) and the supporting artifact. Static review, compilation, Studio Mock, owner report and live-server observation are distinct evidence types.
 
-**Batch B exact approved boundary (2026-12-16).**
-
-- Isolated experience only: PlaceId `122381743902063`, UniverseId `10787052135`.
-- Owner profile subject: UserId `1692466097`.
-- Dedicated DataStore: `P0_PlayerProfiles_BatchB_20261215`; prefix `P0B_Player_`; exact permitted key `P0B_Player_1692466097`.
-- Profile version 1; `UseLiveStoreInStudio=false`; Studio must use ProfileStore.Mock. No observer ID is configured.
-- Approved checks: B1 exact environment/namespace validation; B2 owner profile load; B3 one exact run-marker save with confirmed callback; B4 fresh-server rejoin and marker readback; B5 PlayerRemoving release verification; B10 removal and uncached absence readback of only the exact owner test key.
-- Single-use run marker: `P0B-20261216-R2`. The previous R1 marker was conservatively retired during the probe correction; no live join or DataStore operation occurred. Publishing without an owner join does not consume R2; never reuse it after the first owner join/test attempt. Any retry requires a new marker and a newly reviewed/published guarded build.
-- Rustudio Output seq56 records Publish success for version 45, followed by a separate Save confirmation error at seq58–59. The corrected R2 guarded build was subsequently saved as version 46 (Output seq95; 195 instances; `unsaved_changes=false`) and backed up locally. Version 46 is saved but not yet published. Independently verify the current Published version and actual live server metadata before any profile operation.
-- Studio evidence: H0–H14 15/15 PASS, actual Player Mock lifecycle PASS, Main Studio guard PASS, and Main/Probe/Data/Config compile PASS. The probe's post-GetAsync shutdown re-check was added after static race review; updated Probe compile PASS (25 functions, 1,233 optimized instructions / 1,424 O0). These are MOCK/STUDIO/source results, not LIVE persistence evidence.
-- No Batch B live DataStore request, owner profile load, marker write, fresh-server rejoin, live release, or exact-key deletion has occurred.
-
-**Stop conditions.** Stop on any wrong place/universe/namespace, unexpected or malformed marker, non-owner profile load, ambiguous session state, unconfirmed save, unexpected DataStore response, shutdown during release verification, or unconfirmed deletion. No automatic retry. If deletion cannot be verified, retain and document the exact test key; never report cleanup PASS.
-
-**Excluded from this approval.** B6 second-server observer, B7 controlled shutdown, B9 deliberate live request flooding, other player profiles, production place/data, purchases, receipts, Robux, analytics delivery, and gameplay changes. Batch C and D remain separately gated.
-
-**Publication and rollback.** The approved Batch B work uses publications to the isolated test place only: the corrected guarded build and the restored build. The owner's later full-authority instruction authorizes additional test-place-only publications needed for this correction and restoration. Production is never included. After successful B10 evidence, restore the exact version-33 Data and Config baselines and the original 11-line Tier A + Tier B Main, remove the temporary probe, verify rollback, then publish the restored test place. The Data and Config rollback sources were compared against historical isolated test-place version 33 and match. Never access or publish the production place.
-
-**Evidence rule.** Record PASS / FAIL / PARTIAL / SKIP / UNVERIFIED with environment MOCK / STUDIO / LIVE and the supporting artifact. Static review, compilation, Studio Mock, owner report, and live-server observation are distinct evidence types.
 ## 12. Decisions
 
 ### 12.1 Approved decisions
+D1 to D15 are OWNER-APPROVED. D16 and D17 are historical schedule decisions. The status of D18 to D33 is in section 2 and the basis in 12.4.
+
 | # | Decision |
 |---|---|
 | D1 | Eight fixed plots, four left and four right |
@@ -665,6 +676,35 @@ Also approved: bats hit only stump carriers of any tier; shovel destroys, no sto
 | CR17 | Six biomes at launch vs production cost | Functional kits in Phase 3, polish later |
 | CR18 | Colossal as the headline vs production cost | De-emphasised (D25) |
 | CR19 | Paid luck rejected vs owner grant for a 2x luck product | Allowed as the only paid probability modifier with disclosure (D19) |
+| CR20 | Eggs and pets DEFERRED (D21) vs the owner's Pet Index and equipped-pet HUD specification (D33) | Presentation approved; gameplay stays DEFERRED; the Pet Index shows an empty state until approved pets exist |
+| CR21 | Guide v1.1 said the second-server check was UNVERIFIED while the Phase Tracker recorded the Tier B synthetic handoff as LIVE PASS | Both are kept: the synthetic handoff is PASS (LIVE) for its narrow check, real-profile behavior is UNVERIFIED (11.2) |
+| CR22 | Speed products: the shop disabled the active paid tier while the rules say the same tier extends | The active paid tier stays buyable (6.2) |
+| CR23 | Guide v1.1 carried R2 run details that went stale | Volatile Phase 0 detail moved to the dedicated records (11.2) |
+
+### 12.4 Approval basis (D18 to D33)
+
+The owner's 2026-12-15 grant named two topics (the Robux price and terms of a 2x luck purchase, and de-emphasising Colossal tree content) and added "etc.", asking that no approval question remain in the file. Decisions the author resolved under that grant are DELEGATED-APPROVED. They are decided and buildable, but the owner has not personally confirmed each value.
+
+| Decision | Label | Basis |
+|---|---|---|
+| D18 | OWNER-APPROVED | Owner instructions of 2026-12-15 (pause) and 2026-12-16 (one scoped Batch B run) |
+| D19 | DELEGATED-APPROVED | Owner named the 2x luck purchase and delegated its price and terms; the 50 Robux price, 30 minutes and policy safeguards were set by the author. D19 amends owner-approved D10 |
+| D20 | DELEGATED-APPROVED | Author decision. It reverses totem attributes the owner approved in v0.3, so owner confirmation is recommended (12.5) |
+| D21 to D24 | DELEGATED-APPROVED | Author decisions (pets earn-only if ever built; speed duration, cap and stacking; the coin-pack hours rule; mutation multipliers). Model 1, the speed tiers and the coin pack sizes were owner-approved earlier |
+| D25 | DELEGATED-APPROVED | Owner named the topic; Must-to-Should, the 15% share and the packaging change were set by the author |
+| D26 to D31 | DELEGATED-APPROVED | Author decisions (Bloodmoon, plot size, coin cap, season length, launch-value rule, closure rule) |
+| D32 | OWNER-APPROVED | Owner instruction of 2026-12-17 |
+| D33 | OWNER-APPROVED (presentation only) | Owner instruction of 2026-12-17; no pet system is approved |
+
+Also set by the author under the grant: the Phase 6 cosmetic coin shop, the rate-limit strike policy (7.3, F2), the 12-card display cap, and the plaza and flag-sign purposes. v0.3 items that were PROPOSED or DRAFT in the PDF (for example the Colossal event, the seasonal framework and the Phase 1 kill criteria) are DELEGATED-APPROVED here, not OWNER-APPROVED.
+
+### 12.5 DEFERRED and unresolved items
+
+Nothing below is approved or built, and no value or name is invented.
+- **Pets (DEFERRED):** launch scope, acquisition and hatching, any Egg Shop, odds and rarity weights, pet types and names, rarity tiers, passive benefit types and values, equip capacity, the pet management interface, Pet Index milestones, pet save fields and migration.
+- **Index presentation (PROPOSED):** the base-income reading in S16, and whether the panel shows lifetime bests.
+- **Owner confirmation recommended:** D20 (reverses owner-approved totem attributes) and D19's amendment of owner-approved D10.
+- **Schema (7.2a):** the live profile template and any rename of `encyclopedia` need inspection, a migration plan and approval before any change.
 
 ## 13. Risks
 
@@ -686,17 +726,24 @@ Also approved: bats hit only stump carriers of any tier; shovel destroys, no sto
 | R14 | Originality overlap | Renamed mutations, own identity | Before art lock |
 | R15 | Paid-random policy: Luck product or future changes in Roblox rules | Disclosure, live odds, restricted-account gating, re-check the policy page before Phase 3 and at every release | Policy change or enforcement notice |
 | R16 | Phase 0 live criteria unproven while later phases proceed | Closure rule keeps the status honest; batches scheduled before Phase 2 and Phase 3 exits | A live test fails or a phase exit approaches |
+| R17 | Pet benefits or acquisition weaken the stump-extraction loop or add a second paid probability surface | Guardrails in S19; pets DEFERRED; an owner decision is needed first | Before any pet design work |
+| R18 | Delegated decisions are mistaken for owner-confirmed ones | Labels in section 0; approval basis in 12.4 | A delegated value is challenged |
 
 **Verify before implementing.** Receipt API in current use, DataStore size and rate limits, ordered storage for boards, analytics API names and limits, ProximityPrompt behaviour on touch, StreamingEnabled behaviour, the Roblox paid-random-items policy text, and `PolicyService` field names.
 
 ## 14. Change control
 
 - This guide is the design authority after the owner's instructions. Changes to a rule need the owner; changes to a number need measured data and a decision record.
-- The vault tabs (Game Bible, Systems, Economy, Data and Remotes, Content Registry, UX and Feel, Live Ops and Commercial, Decisions, Risk Register, Phase Tracker) are updated from this guide; the Phase Tracker and Decisions notes carry D18 to D31.
+- The vault tabs (Game Bible, Systems, Economy, Data and Remotes, Content Registry, UX and Feel, Live Ops and Commercial, Decisions, Risk Register, Phase Tracker) are updated from this guide; the Phase Tracker and Decisions notes carry D18 to D33.
 - Implementation claims come from the live Roblox place and its tests, not from this guide.
 - Every assistant reads this guide, the Decisions note, the Phase Tracker and the Dev Log before development work, and records handoffs in the Dev Log.
+- A change to saved data (renaming or restructuring a profile field, or adding pet records) follows 7.2a: inspection, a migration plan, backward compatibility, regression tests and owner approval where the decision rules require it.
+- Volatile Phase 0 operational detail is not copied into this guide; it is linked (11.2).
 
+### 14.1 Revision history
 
-## Phase 0 Batch B guard correction — 2026-12-16
-
-The isolated test-place Batch B guarded Main and server-only probe now require `game.PlaceVersion >= 46`, in addition to exact PlaceId, UniverseId, Studio and dedicated namespace checks. This blocks the older version-45 publication carrying retired R1 code. The corrected R2 build is saved as version 47 but remains unpublished; live Batch B is still unrun. No production place or data is in scope.
+| Version | Date | Change |
+|---|---|---|
+| v1.0 | 2026-12-15 | First consolidated guide, replacing the v0.3 PDF; D18 to D31 decided. Preserved in [[05 Sources/Historical Master Guide v1.0 Snapshot|Historical Master Guide v1.0 Snapshot]] |
+| v1.1 | 2026-12-17 | Owner's Index, Pet Index and HUD design (D32, D33). Preserved in [[05 Sources/Historical Master Guide v1.1 Snapshot|Historical Master Guide v1.1 Snapshot]] |
+| v1.2 | 2026-12-17 | Audit reconciliation: five-label approval vocabulary and a per-decision approval basis (12.4); obsolete R2 run detail removed from 11.2 and replaced by links; R3 state recorded as a MOCK candidate with live not run; Tier B and criterion 3 reconciled with the Phase Tracker (CR21); Pet Index empty state, no permanent HUD space and the screenshot (Figure 9.1); schema safeguards (7.2a); speed-rule contradiction fixed (6.2); Phase 4 exit aligned with D25; economy and policy clarifications (5.6, 5.11, 5.12, 6.3, 6.4); risks R17 and R18 |
