@@ -47,7 +47,9 @@ local function newMemoryStore(): any
 end
 
 local function openLedgerStore(isStudio: boolean): (any, boolean)
-	if isStudio and not Config.Data.UseLiveStoreInStudio then
+	-- Always in memory in Studio: ProfileStore can fall back to memory-only profiles there, and a permanent
+	-- "granted" record must never outlive the reward it describes.
+	if isStudio then
 		return newMemoryStore(), true
 	end
 	return DataStoreService:GetDataStore(Config.Receipts.LedgerStoreName), false
