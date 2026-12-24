@@ -39,7 +39,7 @@ local function sameList(a: { string }, b: { string }): boolean
 end
 
 return function(_ctx: { player: Player })
-	local fakePlayer = {}
+	local fakePlayer = { UserId = 1 } -- the service checks that the player matches the receipt
 	local fakeData = Data.newTemplate()
 	local saveWorks = true
 	local env = fakeEnv(fakePlayer, fakeData, function(_p: any, check_: (saved: any) -> boolean)
@@ -105,6 +105,11 @@ return function(_ctx: { player: Player })
 	task.wait(0.3)
 	check("MOCK", "three concurrent deliveries of one receipt all report granted but grant once", results[1] == granted and results[2] == granted and results[3] == granted and fakeData.stats.testPurchases == countBefore + 1)
 
+	local wrongEnv = fakeEnv({ UserId = 2 }, Data.newTemplate(), function()
+		return true
+	end)
+	check("MOCK", "a player whose UserId does not match the receipt is refused", ReceiptService.process({ PurchaseId = "WRONG-ID", PlayerId = 1, ProductId = -1 }, wrongEnv) == notYet)
+
 	-- Permanent ledger (replaces the old 200-entry history)
 	check("STUDIO", "in Studio the receipt ledger is in memory, never a real DataStore", ReceiptService._test.ledgerIsMock())
 	local manyData = Data.newTemplate()
@@ -132,6 +137,7 @@ return function(_ctx: { player: Player })
 	-- Through the real Data.saveConfirmed with a fake store
 	Fakes.withStore(Fakes.store("ok"), function()
 		local fp = Fakes.player("FakeBuyer")
+		fp.UserId = 1
 		Data._test.load(fp)
 		local profile = Data._test.getStore().lastProfile
 		local liveData = Data.get(fp)
