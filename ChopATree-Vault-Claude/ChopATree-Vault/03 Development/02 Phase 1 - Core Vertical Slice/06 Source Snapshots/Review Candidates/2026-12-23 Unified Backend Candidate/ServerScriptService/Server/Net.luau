@@ -105,6 +105,10 @@ local function process(entry: Entry, player: Player, ...: any): (boolean, string
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then
 		return false, "sender is not a player"
 	end
+	-- A queued event can arrive after PlayerRemoving; creating state then would never be cleaned up.
+	if player.Parent ~= Players then
+		return false, "sender has left"
+	end
 	local argc = select("#", ...)
 	local args = { ... }
 	local validators = entry.spec.args

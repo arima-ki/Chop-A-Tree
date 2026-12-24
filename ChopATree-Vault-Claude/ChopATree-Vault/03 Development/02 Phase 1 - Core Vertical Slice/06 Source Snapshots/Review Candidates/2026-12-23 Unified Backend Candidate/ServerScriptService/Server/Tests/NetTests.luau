@@ -217,6 +217,16 @@ local function run(player: Player)
 	check("MOCK", "PlayerRemoving cleanup clears strikes, buckets and rate windows", after.strikes == 0 and after.buckets == 0 and after.rateWindows == 0)
 	check("MOCK", "cleanup ignores a missing or non-Player argument", pcall(Net._test.cleanup, nil :: any) and pcall(Net._test.cleanup, "x" :: any))
 
+	local made, ghost = pcall(Instance.new, "Player")
+	if made then
+		local ok = Net.simulate("TestEcho", ghost :: any, 5, "hi")
+		local state = Net._test.state(ghost :: any)
+		check("MOCK", "a queued call from a player who already left is dropped and leaves no state", not ok and state.buckets == 0 and state.rateWindows == 0)
+		ghost:Destroy()
+	else
+		skip("LIVE-ONLY", "a queued call from a player who already left is dropped", "this Studio cannot create a detached Player")
+	end
+
 	-- 7. Registration rules and remote instances -------------------------------------------------------------
 	local echo = ReplicatedStorage.Remotes:FindFirstChild("TestEcho")
 	check("STUDIO", "a registered remote exists as a RemoteEvent in ReplicatedStorage.Remotes", echo ~= nil and echo:IsA("RemoteEvent"))

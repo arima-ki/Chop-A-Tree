@@ -6,7 +6,13 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Config = require(ReplicatedStorage.Shared.Config)
-local ProfileStore = require(script.Parent.Packages.ProfileStore)
+local profileStoreModule = script.Parent.Packages.ProfileStore
+if RunService:IsStudio() and not Config.Data.UseLiveStoreInStudio then
+	-- Set before require: stops ProfileStore writing its diagnostic key to a real DataStore from Studio.
+	profileStoreModule:SetAttribute("SkipStudioDataStoreProbe", true)
+end
+local ProfileStore = require(profileStoreModule)
+local ProfileSchema = require(script.Parent.ProfileSchema)
 local Trove = require(script.Parent.Trove)
 
 local Data = {}
@@ -17,103 +23,9 @@ local store: any = nil
 local usingMock = false
 local changed = Instance.new("BindableEvent")
 
-function Data.newTemplate(): { [string]: any }
-	local start = Config.Data.Start
-	return {
-		version = Config.Data.ProfileVersion,
-		coins = start.coins,
-		lastCreditedAt = 0,
-		axeTier = start.axeTier, -- equipped axe
-		ownedAxes = { [tostring(start.axeTier)] = true }, -- string keys: DataStore-safe
-		speedLevel = start.speedLevel, -- one integrated hauling/speed progression (D51)
-		speedBoost = { tier = 0, remaining = 0 },
-		luckBoost = { tier = 0, remaining = 0 },
-		purchases = {}, -- receipt IDs from the older profile-history handler
-		pendingPurchases = {}, -- short-lived receipt markers; the receipt ledger is the permanent record
-		stumps = {},
-		seeds = {},
-		specimens = {},
-		plot = { expansion = 0, planted = {}, totems = {}, pedestals = {} },
-		treeIndex = {},
-		petIndex = {}, -- Empty until pet acquisition/state is separately approved.
-		goals = {},
-		season = { id = 0, points = 0 },
-		queue = {},
-		onboarding = { done = {} },
-		stats = {},
-	}
-end
-
-local migrations: { [number]: (data: any) -> () } = {}
-
--- Fields that game code indexes into. A wrong type here must never be silently overwritten.
-local TABLE_FIELDS = {
-	"treeIndex", "petIndex", "encyclopedia", "ownedAxes", "speedBoost", "luckBoost", "purchases",
-	"pendingPurchases", "stumps", "seeds", "specimens", "plot", "goals", "season", "queue", "onboarding", "stats",
-}
-
-local function validateTableFields(data: any)
-	for _, field in ipairs(TABLE_FIELDS) do
-		local value = data[field]
-		if value ~= nil and type(value) ~= "table" then
-			error(("profile field %s must be a table; refusing to overwrite it"):format(field))
-		end
-	end
-end
-
-local function isWholeNumber(value: any, min: number, max: number): boolean
-	return type(value) == "number" and value % 1 == 0 and value >= min and value <= max
-end
-
--- v1 -> v2. Validates everything before writing anything, so a bad profile is never left half-migrated.
--- Old fields (encyclopedia, stationTier, runMultiplierLevel, sp) are kept untouched for a possible rollback.
-migrations[1] = function(data: any)
-	validateTableFields(data)
-	local axeTier = data.axeTier
-	if axeTier ~= nil and not isWholeNumber(axeTier, 1, Config.Data.MaxAxeTier) then
-		error("profile field axeTier is invalid; refusing to guess axe ownership")
-	end
-	local stationTier = data.stationTier
-	if stationTier ~= nil and not isWholeNumber(stationTier, 1, Config.Data.MaxSpeedLevel + 1) then
-		error("profile field stationTier is invalid; refusing to guess the speed level")
-	end
-
-	if data.treeIndex == nil then data.treeIndex = {} end
-	if data.petIndex == nil then data.petIndex = {} end
-	-- Version 1 sold axes in order, so reaching a tier means owning every tier below it.
-	if data.ownedAxes == nil then
-		local owned: { [string]: boolean } = {}
-		for tier = 1, axeTier or Config.Data.Start.axeTier do
-			owned[tostring(tier)] = true
-		end
-		data.ownedAxes = owned
-	end
-	-- Old station tier 1 was the free starting station, i.e. zero upgrades bought.
-	if data.speedLevel == nil then
-		data.speedLevel = if stationTier ~= nil then stationTier - 1 else Config.Data.Start.speedLevel
-	end
-end
-
-function Data.migrate(data: any)
-	if type(data) ~= "table" then
-		error("profile data must be a table")
-	end
-	local version = data.version
-	if type(version) ~= "number" or version ~= version or version % 1 ~= 0 or version < 1 or version == math.huge then
-		error("profile has a missing or invalid schema version")
-	end
-	if version > Config.Data.ProfileVersion then
-		error(("profile version %d is newer than this server (%d)"):format(version, Config.Data.ProfileVersion))
-	end
-	while data.version < Config.Data.ProfileVersion do
-		local step = migrations[data.version]
-		if step == nil then error("missing migration from version " .. data.version) end
-		step(data)
-		data.version += 1
-	end
-	-- Also covers profiles that were already at the current version.
-	validateTableFields(data)
-end
+-- Schema rules live in ProfileSchema.
+Data.newTemplate = ProfileSchema.newTemplate
+Data.migrate = ProfileSchema.migrate
 
 -- A published copy of this candidate must not touch profiles outside the designated test place.
 function Data.isPlaceAllowed(isStudio: boolean, placeId: number): boolean

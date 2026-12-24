@@ -43,7 +43,6 @@ local Config = {
 	},
 
 	-- Master Guide section 7.3: calls allowed per `per` seconds, per player, per remote.
-	-- BuyTotem is not listed yet: its cooldown value is still OPEN.
 	RateLimits = {
 		SwingAxe = { count = 2, per = 1 },
 		SwingBat = { count = 1, per = 3 },
@@ -56,7 +55,9 @@ local Config = {
 		StartTraining = { count = 1, per = 1 },
 		StopTraining = { count = 1, per = 1 },
 		Buy = { count = 2, per = 1 },
-		PlaceTotem = { count = 4, per = 1 },
+		-- Network anti-spam only. The real per-biome buy cooldown (Tier 1: 2 hours) is saved game state that the
+		-- future totem handler enforces; prices and higher-tier cooldowns are still OPEN, so no handler exists.
+		BuyTotem = { count = 1, per = 1 },
 		PromptProduct = { count = 1, per = 2 },
 		ClaimGoal = { count = 1, per = 1 },
 	},
@@ -82,6 +83,12 @@ local Config = {
 		},
 		MaxAxeTier = 6,
 		MaxSpeedLevel = 6,
+		MaxCoins = 9e15, -- D28
+		MaxPlotExpansions = 10, -- D27
+		MaxSpeedBoostTier = 8,
+		MaxLuckBoostTier = 2,
+		-- Version 1 ranges, used only to read old profiles.
+		Legacy = { MaxStationTier = 5, MaxRunMultiplierLevel = 8 },
 	},
 
 	-- One permanent record per PurchaseId, kept apart from player profiles so it is never trimmed.

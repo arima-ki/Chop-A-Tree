@@ -12,6 +12,7 @@ local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Data = require(script.Parent.Data)
+local ProfileSchema = require(script.Parent.ProfileSchema)
 
 local ReceiptService = {}
 
@@ -221,12 +222,57 @@ local function completeOnStore(
 		and record.state == "granted"
 end
 
--- Grant callbacks must be synchronous, validate all preconditions before mutation, and must not
--- throw after changing profile data. The profile marker and grant are saved in one profile save.
+-- Grants must be synchronous. A grant that errors, yields or leaves the profile invalid is rolled back.
+-- A grant that could pass a limit (for example the coin cap) must clip to it.
+-- The profile marker and grant are saved in one profile save.
 function ReceiptService.registerGrant(productKey: string, grant: (player: any, data: any) -> ())
 	assert((Config.Products :: any)[productKey] ~= nil, "unknown product key " .. productKey)
 	assert(grants[productKey] == nil, "grant already registered for " .. productKey)
 	grants[productKey] = grant
+end
+
+-- Remembers the contents of every table in the profile so they can be put back without replacing any table.
+local function snapshotTables(root: any): { [any]: any }
+	local saved: { [any]: any } = {}
+	local function visit(value: any)
+		if saved[value] ~= nil then
+			return
+		end
+		saved[value] = table.clone(value)
+		for _, child in pairs(value) do
+			if type(child) == "table" then
+				visit(child)
+			end
+		end
+	end
+	visit(root)
+	return saved
+end
+
+local function restoreTables(saved: { [any]: any })
+	for target, contents in pairs(saved) do
+		table.clear(target)
+		for key, value in pairs(contents) do
+			target[key] = value
+		end
+	end
+end
+
+local function runGrant(grant: (player: any, data: any) -> (), player: any, data: any): (boolean, any)
+	local saved = snapshotTables(data)
+	local thread = coroutine.create(grant)
+	local ok, err = coroutine.resume(thread, player, data)
+	if ok and coroutine.status(thread) ~= "dead" then
+		pcall(task.cancel, thread)
+		ok, err = false, "grant yielded; grants must be synchronous"
+	end
+	if ok and data.version == Config.Data.ProfileVersion then
+		ok, err = pcall(ProfileSchema.validate, data)
+	end
+	if not ok then
+		restoreTables(saved)
+	end
+	return ok, err
 end
 
 local function cleanupPendingMarker(player: any, data: any, purchaseId: string, env: Env)
@@ -317,7 +363,7 @@ local function processLocked(receiptInfo: any, env: Env): Enum.ProductPurchaseDe
 				releaseOnStore(store, purchaseId, userId, productId, productKey, claimToken)
 				return Enum.ProductPurchaseDecision.NotProcessedYet
 			end
-			local grantOk, grantErr = pcall(grant, player, data)
+			local grantOk, grantErr = runGrant(grant, player, data)
 			if not grantOk then
 				warn(("[Receipt] grant %s failed: %s"):format(productKey, tostring(grantErr)))
 				releaseOnStore(store, purchaseId, userId, productId, productKey, claimToken)

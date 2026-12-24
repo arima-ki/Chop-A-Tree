@@ -64,23 +64,23 @@ return function(ctx: { player: Player })
 	-- 3. Template and migration ----------------------------------------------------------------------------
 	local a, b = Data.newTemplate(), Data.newTemplate()
 	check("MOCK", "newTemplate returns independent tables each call", a.plot ~= b.plot and a.purchases ~= b.purchases and a.onboarding.done ~= b.onboarding.done and a.speedBoost ~= b.speedBoost and a.treeIndex ~= b.treeIndex and a.petIndex ~= b.petIndex)
-	local fields = { "version", "coins", "lastCreditedAt", "axeTier", "ownedAxes", "speedLevel", "speedBoost", "luckBoost", "purchases", "pendingPurchases", "stumps", "seeds", "specimens", "plot", "treeIndex", "petIndex", "goals", "season", "queue", "onboarding", "stats" }
+	local fields = { "version", "coins", "lastCreditedAt", "axeTier", "ownedAxes", "speedLevel", "sp", "speedBoost", "luckBoost", "purchases", "pendingPurchases", "stumps", "seeds", "specimens", "plot", "treeIndex", "petIndex", "goals", "season", "queue", "onboarding", "stats" }
 	local complete = true
 	for _, field in ipairs(fields) do
 		if a[field] == nil then
 			complete = false
 		end
 	end
-	check("MOCK", "the v2 template has all v1.4 fields and none of the superseded ones", complete and a.storage == nil and a.encyclopedia == nil and a.stationTier == nil and a.runMultiplierLevel == nil and a.sp == nil)
+	check("MOCK", "the v2 template has all v1.4 fields and none of the superseded ones", complete and a.storage == nil and a.encyclopedia == nil and a.stationTier == nil and a.runMultiplierLevel == nil and a.sp == 0)
 	check("MOCK", "starting values: axe 1 owned and equipped, no speed upgrades, coins 0", a.axeTier == 1 and a.ownedAxes["1"] == true and a.speedLevel == 0 and a.coins == 0 and a.version == 2 and a.speedBoost ~= a.luckBoost)
-	check("MOCK", "migrating a current-version profile succeeds", pcall(Data.migrate, { version = 2 }))
+	check("MOCK", "migrating a current-version profile succeeds", pcall(Data.migrate, Data.newTemplate()))
 	check("MOCK", "migrating a profile newer than this server fails", not pcall(Data.migrate, { version = 3 }))
 	check("MOCK", "profile version zero fails closed", not pcall(Data.migrate, { version = 0 }))
 
 	local legacyFixture = {
 		LegacySentinel = { marker = "preserve-exactly", nested = { count = 17 } },
 	}
-	local legacyProfile = { version = 1, encyclopedia = Fakes.deepCopy(legacyFixture) }
+	local legacyProfile = Fakes.v1Profile({ encyclopedia = Fakes.deepCopy(legacyFixture) })
 	local legacyOk = pcall(Data.migrate, legacyProfile)
 	check("MOCK", "v1 migration creates Tree/Pet Index tables and preserves legacy Encyclopedia records",
 		legacyOk and legacyProfile.version == 2 and type(legacyProfile.treeIndex) == "table"
@@ -93,12 +93,11 @@ return function(ctx: { player: Player })
 		pcall(Data.migrate, legacyProfile) and legacyProfile.version == 2
 			and legacyProfile.treeIndex == migratedTreeIndex and legacyProfile.petIndex == migratedPetIndex)
 
-	local existingIndexes = {
-		version = 1,
+	local existingIndexes = Fakes.v1Profile({
 		treeIndex = { Mossroot = { discovered = true, firstUnlockedAt = 123 } },
 		petIndex = { LegacyPet = { discovered = true } },
 		encyclopedia = Fakes.deepCopy(legacyFixture),
-	}
+	})
 	local existingTree = existingIndexes.treeIndex
 	local existingPet = existingIndexes.petIndex
 	local existingOk = pcall(Data.migrate, existingIndexes)
@@ -107,18 +106,19 @@ return function(ctx: { player: Player })
 			and existingIndexes.treeIndex.Mossroot.firstUnlockedAt == 123
 			and existingIndexes.petIndex.LegacyPet.discovered == true)
 
-	local malformed = { version = 1, petIndex = "invalid", encyclopedia = Fakes.deepCopy(legacyFixture) }
+	local malformed = Fakes.v1Profile({ petIndex = "invalid", encyclopedia = Fakes.deepCopy(legacyFixture) })
 	local malformedOk = pcall(Data.migrate, malformed)
 	check("MOCK", "malformed legacy schema fails closed without partial field writes",
 		not malformedOk and malformed.version == 1 and malformed.treeIndex == nil
 			and malformed.petIndex == "invalid"
 			and malformed.encyclopedia.LegacySentinel.marker == "preserve-exactly")
-	local progressed = { version = 1, axeTier = 3, stationTier = 4, runMultiplierLevel = 2, sp = 50 }
+	local progressed = Fakes.v1Profile({ axeTier = 3, stationTier = 4, runMultiplierLevel = 2, sp = 50 })
 	local progressedOk = pcall(Data.migrate, progressed)
 	check("MOCK", "v1 progress carries over: owned axes, speed level, and old fields kept",
 		progressedOk and progressed.ownedAxes["1"] and progressed.ownedAxes["2"] and progressed.ownedAxes["3"] and progressed.ownedAxes["4"] == nil
 			and progressed.speedLevel == 3 and progressed.stationTier == 4 and progressed.runMultiplierLevel == 2 and progressed.sp == 50)
-	for _, bad in ipairs({ { version = 1, axeTier = 99 }, { version = 1, axeTier = "3" }, { version = 1, stationTier = 0 }, { version = 1, purchases = "x" }, { version = 1, speedBoost = 5 } }) do
+	for _, override in ipairs({ { axeTier = 99 }, { axeTier = "3" }, { stationTier = 0 }, { purchases = "x" }, { speedBoost = 5 } }) do
+		local bad = Fakes.v1Profile(override)
 		local ok = pcall(Data.migrate, bad)
 		check("MOCK", "an impossible or wrongly typed old value fails closed without partial writes",
 			not ok and bad.version == 1 and bad.treeIndex == nil and bad.ownedAxes == nil and bad.speedLevel == nil)
@@ -134,6 +134,10 @@ return function(ctx: { player: Player })
 	check("MOCK", "ProfileStore migration fixture session starts", reconcileProfile ~= nil)
 	if reconcileProfile then
 		reconcileProfile.Data.version = 1
+		reconcileProfile.Data.stationTier = 1
+		reconcileProfile.Data.runMultiplierLevel = 0
+		reconcileProfile.Data.ownedAxes = nil
+		reconcileProfile.Data.speedLevel = nil
 		reconcileProfile.Data.treeIndex = { Mossroot = { discovered = true, firstUnlockedAt = 123 } }
 		reconcileProfile.Data.petIndex = { LegacyPet = { discovered = true } }
 		reconcileProfile.Data.encyclopedia = Fakes.deepCopy(legacyFixture)
@@ -146,6 +150,176 @@ return function(ctx: { player: Player })
 				and reconcileProfile.Data.encyclopedia.LegacySentinel.nested.count == 17)
 		reconcileProfile:EndSession()
 	end
+
+	-- 3b. Legacy conversion, validation and recovery (2026-12-24) ------------------------------------------------
+	local function deepEqual(x: any, y: any): boolean
+		if type(x) ~= "table" or type(y) ~= "table" then
+			return x == y or (x ~= x and y ~= y)
+		end
+		for k, v in pairs(x) do
+			if not deepEqual(v, y[k]) then
+				return false
+			end
+		end
+		for k in pairs(y) do
+			if x[k] == nil then
+				return false
+			end
+		end
+		return true
+	end
+	local function rejectedUntouched(profile: any): boolean
+		local before = Fakes.deepCopy(profile)
+		local ok = pcall(Data.migrate, profile)
+		return not ok and deepEqual(profile, before)
+	end
+
+	-- Every possible old (station, run multiplier) pair.
+	local formulaOk, monotonic = true, true
+	local levels: { [string]: number } = {}
+	for station = 1, 5 do
+		for multiplier = 0, 8 do
+			local old = Fakes.v1Profile({ stationTier = station, runMultiplierLevel = multiplier, sp = 1234.5, coins = 99 })
+			local ok = pcall(Data.migrate, old)
+			local level = old.speedLevel
+			levels[station .. "," .. multiplier] = level
+			formulaOk = formulaOk and ok and level == math.ceil(((station - 1) + multiplier) / 2) and level >= 0 and level <= 6
+				and old.sp == 1234.5 and old.coins == 99 and old.stationTier == station and old.runMultiplierLevel == multiplier
+			monotonic = monotonic and (station == 1 or level >= levels[(station - 1) .. "," .. multiplier])
+				and (multiplier == 0 or level >= levels[station .. "," .. (multiplier - 1)])
+		end
+	end
+	check("MOCK", "all 45 old speed combinations convert to half their upgrade steps, rounded up, keeping sp, coins and old fields", formulaOk)
+	check("MOCK", "more old upgrades never give a lower new level", monotonic)
+	check("MOCK", "conversion examples: new player 0, one station upgrade 1, max station 2, max multiplier 4, both max 6",
+		levels["1,0"] == 0 and levels["2,0"] == 1 and levels["5,0"] == 2 and levels["1,8"] == 4 and levels["5,8"] == 6)
+
+	local nanValue, infValue = 0 / 0, math.huge
+	local boundaries = {
+		{ field = "stationTier", bad = { -1, 0, 6, 7, 1.5, "3", nanValue, infValue }, good = { 1, 5 } },
+		{ field = "runMultiplierLevel", bad = { -1, 9, 2.5, "1", nanValue, infValue }, good = { 0, 8 } },
+		{ field = "axeTier", bad = { -1, 0, 7, 2.5, "3", nanValue }, good = { 1, 6 } },
+		{ field = "sp", bad = { -1, "5", nanValue, infValue }, good = { 0, 1e12 } },
+		{ field = "coins", bad = { -1, 9.1e15, "5", nanValue, infValue }, good = { 0, 9e15 } },
+	}
+	for _, case in ipairs(boundaries) do
+		local ok = true
+		for _, value in ipairs(case.bad) do
+			ok = ok and rejectedUntouched(Fakes.v1Profile({ [case.field] = value }))
+		end
+		for _, value in ipairs(case.good) do
+			ok = ok and pcall(Data.migrate, Fakes.v1Profile({ [case.field] = value }))
+		end
+		check("MOCK", "version 1 " .. case.field .. ": negative, out-of-range and wrong-type values are rejected untouched, limits accepted", ok)
+	end
+	local missingOk = true
+	for _, field in ipairs({ "coins", "axeTier", "stationTier", "runMultiplierLevel", "sp" }) do
+		missingOk = missingOk and rejectedUntouched(Fakes.v1Profile(nil, field))
+	end
+	check("MOCK", "a version 1 profile missing progress is rejected, never filled with defaults", missingOk)
+
+	local axes = Fakes.v1Profile({ axeTier = 6 })
+	Data.migrate(axes)
+	local axeCount = 0
+	for _ in pairs(axes.ownedAxes) do
+		axeCount += 1
+	end
+	check("MOCK", "old axe tier 6 means axes 1 to 6 owned, tier 6 equipped", axeCount == 6 and axes.axeTier == 6)
+
+	-- Version 2 profiles are validated on every load.
+	local damage: { { name: string, apply: (p: any) -> () } } = {
+		{ name = "coins missing", apply = function(p) p.coins = nil end },
+		{ name = "coins negative", apply = function(p) p.coins = -1 end },
+		{ name = "coins NaN", apply = function(p) p.coins = nanValue end },
+		{ name = "coins over cap", apply = function(p) p.coins = 9.1e15 end },
+		{ name = "axe not owned", apply = function(p) p.axeTier = 3 end },
+		{ name = "starter axe removed", apply = function(p) p.ownedAxes = { ["2"] = true }; p.axeTier = 2 end },
+		{ name = "unknown axe", apply = function(p) p.ownedAxes["9"] = true end },
+		{ name = "axe key alias", apply = function(p) p.ownedAxes["01"] = true end },
+		{ name = "ownership not true", apply = function(p) p.ownedAxes["2"] = 1 end },
+		{ name = "speed level 7", apply = function(p) p.speedLevel = 7 end },
+		{ name = "speed level missing", apply = function(p) p.speedLevel = nil end },
+		{ name = "speed boost tier", apply = function(p) p.speedBoost.tier = 99 end },
+		{ name = "luck boost time", apply = function(p) p.luckBoost.remaining = -5 end },
+		{ name = "purchase id", apply = function(p) p.purchases = { 7 } end },
+		{ name = "purchase list shape", apply = function(p) p.purchases = { a = "x" } end },
+		{ name = "pending marker", apply = function(p) p.pendingPurchases = { x = 1 } end },
+		{ name = "stump count", apply = function(p) p.stumps = { oak = -1 } end },
+		{ name = "seed count", apply = function(p) p.seeds = { oak = 1.5 } end },
+		{ name = "specimen not a record", apply = function(p) p.specimens = { "x" } end },
+		{ name = "duplicate specimen id", apply = function(p) p.specimens = { { id = "A" }, { id = "A" } } end },
+		{ name = "duplicate planted id", apply = function(p) p.plot.planted = { { id = "B" }, { id = "B" } } end },
+		{ name = "plot expansion 11", apply = function(p) p.plot.expansion = 11 end },
+		{ name = "inventory missing", apply = function(p) p.specimens = nil end },
+		{ name = "tree index entry", apply = function(p) p.treeIndex = { Oak = true } end },
+		{ name = "season points", apply = function(p) p.season.points = -1 end },
+	}
+	local accepted: { string } = {}
+	for _, case in ipairs(damage) do
+		local profile = Data.newTemplate()
+		case.apply(profile)
+		if not rejectedUntouched(profile) then
+			table.insert(accepted, case.name)
+		end
+	end
+	check("MOCK", #damage .. " kinds of damaged version 2 profile are all rejected and left untouched", #accepted == 0, table.concat(accepted, ", "))
+
+	local healthy: any = Data.newTemplate()
+	healthy.coins, healthy.axeTier, healthy.speedLevel = 9e15, 5, 6
+	healthy.ownedAxes = { ["1"] = true, ["5"] = true } -- v1.4 has no buy-in-order rule
+	healthy.specimens = { { id = "A" }, { id = "B" } }
+	healthy.unknownFutureField = { anything = true }
+	local previousCandidate: any = Data.newTemplate()
+	previousCandidate.sp = nil -- saved by the 2026-12-23 candidate, which had no sp field
+	check("MOCK", "valid limit values, skipped axes, unknown extra fields and 2026-12-23 profiles still load",
+		pcall(Data.migrate, healthy) and pcall(Data.migrate, previousCandidate) and healthy.unknownFutureField.anything == true)
+
+	-- A server that dies after converting but before saving simply converts again, with the same result.
+	local stored = Fakes.v1Profile({ axeTier = 4, stationTier = 3, runMultiplierLevel = 5, sp = 800, coins = 1234 })
+	local firstTry, secondTry = Fakes.deepCopy(stored), Fakes.deepCopy(stored)
+	Data.migrate(firstTry)
+	Data.migrate(secondTry)
+	local snapshot = Fakes.deepCopy(firstTry)
+	Data.migrate(firstTry)
+	Data.migrate(firstTry)
+	check("MOCK", "conversion is deterministic and repeating it changes nothing",
+		deepEqual(firstTry, secondTry) and deepEqual(firstTry, snapshot) and firstTry.speedLevel == 3)
+
+	-- Stored version 1 data, through ProfileStore.Mock and the real Data module, including a rejoin.
+	local rejoinStore = ProfileStore.New("Phase0_Migration_Rejoin", Data.newTemplate()).Mock
+	local function seed(userId: number, contents: any)
+		local session = rejoinStore:StartSessionAsync(Config.Data.KeyPrefix .. userId, { Cancel = never })
+		table.clear(session.Data)
+		for k, v in pairs(contents) do
+			session.Data[k] = v
+		end
+		session:EndSession()
+		task.wait(0.5)
+	end
+	Fakes.withStore(rejoinStore, function()
+		local first = Fakes.player("FakeRejoin")
+		seed(first.UserId, stored)
+		Data._test.load(first)
+		local loaded = Fakes.deepCopy(Data.get(first))
+		Data._test.release(first)
+		task.wait(0.5)
+		local again = Fakes.player("FakeRejoin")
+		again.UserId = first.UserId
+		Data._test.load(again)
+		check("MOCK", "old save converts on join and is identical after leaving and rejoining (ProfileStore.Mock)",
+			loaded ~= nil and loaded.version == 2 and loaded.speedLevel == 3 and loaded.coins == 1234 and deepEqual(loaded, Data.get(again)))
+		Data._test.release(again)
+		task.wait(0.5)
+
+		local broken = Fakes.player("FakeDamagedSave")
+		seed(broken.UserId, Fakes.v1Profile({ stationTier = 9, coins = 500 }))
+		Data._test.load(broken)
+		task.wait(0.5)
+		local view = rejoinStore:GetAsync(Config.Data.KeyPrefix .. broken.UserId)
+		check("MOCK", "a damaged old save kicks the player and the stored data is left as it was",
+			broken.kicked ~= nil and Data.get(broken) == nil and view ~= nil and view.Data.version == 1
+				and view.Data.stationTier == 9 and view.Data.coins == 500 and view.Data.speedLevel == nil)
+	end)
 
 	-- 4. Lifecycle through the real Data module ------------------------------------------------------------------
 	Fakes.withStore(Fakes.store("ok"), function()

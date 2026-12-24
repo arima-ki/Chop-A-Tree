@@ -38,6 +38,28 @@ return function(_ctx: { player: Player })
 	check("MOCK", "a module that errors on require stops the boot with its name", not requireOk and tostring(requireErr):find("could not require FixtureFailRequire", 1, true) ~= nil, tostring(requireErr))
 	check("STUDIO", "the real boot started Net, PlotService, Data, Analytics and ReceiptService as the same module instances", Loader.get("Net") == require(server.Net) and Loader.get("PlotService") == require(server.PlotService) and Loader.get("Data") == require(server.Data) and Loader.get("Analytics") == require(server.Analytics) and Loader.get("ReceiptService") == require(server.ReceiptService))
 
+	-- A failed boot turns players away instead of letting them play without saves.
+	local refused: { [string]: string } = {}
+	local function fakePlayer(name: string): any
+		return { Kick = function(_self: any, message: string) refused[name] = message end }
+	end
+	local onJoin: ((any) -> ())? = nil
+	local present = fakePlayer("present")
+	local fakePlayers = {
+		PlayerAdded = { Connect = function(_self: any, fn: (any) -> ()) onJoin = fn end },
+		GetPlayers = function() return { present } end,
+	}
+	check("MOCK", "a successful boot kicks nobody", Loader.boot({ tests.FixtureA }, fakePlayers) == true and next(refused) == nil and onJoin == nil)
+	local booted = Loader.boot({ tests.FixtureFailInit }, fakePlayers) -- prints one expected error
+	if onJoin ~= nil then
+		onJoin(fakePlayer("late"))
+	end
+	check("MOCK", "a failed boot kicks players already there and everyone who joins later", booted == false and refused.present ~= nil and refused.late ~= nil)
+
+	local remotes = ReplicatedStorage:FindFirstChild("Remotes")
+	check("STUDIO", "no totem remote exists while its rules are OPEN (BuyTotem has no handler; PlaceTotem is gone)",
+		remotes ~= nil and remotes:FindFirstChild("BuyTotem") == nil and remotes:FindFirstChild("PlaceTotem") == nil)
+
 	-- Trove -----------------------------------------------------------------------------------------------
 	local order: { string } = {}
 	local trove = Trove.new()
@@ -78,7 +100,7 @@ return function(_ctx: { player: Player })
 	local expectedRates: { [string]: { number } } = {
 		SwingAxe = { 2, 1 }, SwingBat = { 1, 3 }, PickupStump = { 4, 1 }, ConvertAll = { 1, 1 }, PlantSeed = { 4, 1 },
 		DestroyTree = { 2, 1 }, PlacePedestal = { 4, 1 }, RemovePedestal = { 4, 1 }, StartTraining = { 1, 1 },
-		StopTraining = { 1, 1 }, Buy = { 2, 1 }, PlaceTotem = { 4, 1 }, PromptProduct = { 1, 2 }, ClaimGoal = { 1, 1 },
+		StopTraining = { 1, 1 }, Buy = { 2, 1 }, BuyTotem = { 1, 1 }, PromptProduct = { 1, 2 }, ClaimGoal = { 1, 1 },
 	}
 	local ratesMatch, rateCount = true, 0
 	for name, limit in pairs(Config.RateLimits :: any) do

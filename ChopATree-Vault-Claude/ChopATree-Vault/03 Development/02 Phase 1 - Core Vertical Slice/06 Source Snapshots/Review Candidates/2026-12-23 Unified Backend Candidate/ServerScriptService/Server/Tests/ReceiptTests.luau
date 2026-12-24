@@ -62,6 +62,18 @@ return function(_ctx: { player: Player })
 		if d.stats.throwGrant then
 			error("grant bug (expected in this test)")
 		end
+		if d.stats.halfGrant then -- changes the profile, then goes wrong
+			d.coins += 100
+			d.plot.expansion += 1
+			if d.stats.halfGrant == "yield" then
+				task.wait()
+				d.coins += 100
+			elseif d.stats.halfGrant == "invalid" then
+				d.coins = -1
+			else
+				error("grant bug after changing data (expected in this test)")
+			end
+		end
 		d.stats.testPurchases = (d.stats.testPurchases or 0) + 1
 	end)
 	check("MOCK", "a second grant for the same product is refused", not pcall(ReceiptService.registerGrant, "TEST", function() end))
@@ -89,6 +101,22 @@ return function(_ctx: { player: Player })
 	fakeData.stats.throwGrant = nil
 	local dRetry = ReceiptService.process(infoThrow, env)
 	check("MOCK", "the same receipt succeeds once the grant works, with exactly one grant", dRetry == granted and fakeData.stats.testPurchases == before + 1)
+
+	-- All-or-nothing grants
+	for _, mode in ipairs({ "error", "yield", "invalid" }) do
+		local plot, coins, expansion = fakeData.plot, fakeData.coins, fakeData.plot.expansion
+		local count = fakeData.stats.testPurchases
+		local info = { PurchaseId = "HALF-" .. mode, PlayerId = 1, ProductId = -1 }
+		fakeData.stats.halfGrant = mode
+		local failed = ReceiptService.process(info, env)
+		task.wait(0.1) -- a yielding grant must not resume later
+		check("MOCK", "a grant that changes data then " .. (if mode == "error" then "errors" elseif mode == "yield" then "yields" else "leaves it invalid") .. " is rolled back completely",
+			failed == notYet and fakeData.coins == coins and fakeData.plot == plot and fakeData.plot.expansion == expansion
+				and fakeData.stats.testPurchases == count and fakeData.pendingPurchases[info.PurchaseId] == nil)
+		fakeData.stats.halfGrant = nil
+		check("MOCK", "the retry after a rolled-back " .. mode .. " grant gives it exactly once",
+			ReceiptService.process(info, env) == granted and fakeData.stats.testPurchases == count + 1)
+	end
 
 	-- Concurrent duplicate deliveries
 	local slowEnv = fakeEnv(fakePlayer, fakeData, function(_p: any, check_: (saved: any) -> boolean)
