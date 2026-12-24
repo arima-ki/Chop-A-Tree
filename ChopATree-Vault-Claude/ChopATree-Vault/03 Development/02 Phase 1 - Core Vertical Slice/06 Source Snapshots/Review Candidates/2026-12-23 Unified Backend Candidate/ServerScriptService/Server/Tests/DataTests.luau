@@ -283,7 +283,7 @@ return function(ctx: { player: Player })
 	Data.migrate(firstTry)
 	Data.migrate(firstTry)
 	check("MOCK", "conversion is deterministic and repeating it changes nothing",
-		deepEqual(firstTry, secondTry) and deepEqual(firstTry, snapshot) and firstTry.speedLevel == 3)
+		deepEqual(firstTry, secondTry) and deepEqual(firstTry, snapshot) and firstTry.speedLevel == 4)
 
 	-- Stored version 1 data, through ProfileStore.Mock and the real Data module, including a rejoin.
 	local rejoinStore = ProfileStore.New("Phase0_Migration_Rejoin", Data.newTemplate()).Mock
@@ -307,7 +307,7 @@ return function(ctx: { player: Player })
 		again.UserId = first.UserId
 		Data._test.load(again)
 		check("MOCK", "old save converts on join and is identical after leaving and rejoining (ProfileStore.Mock)",
-			loaded ~= nil and loaded.version == 2 and loaded.speedLevel == 3 and loaded.coins == 1234 and deepEqual(loaded, Data.get(again)))
+			loaded ~= nil and loaded.version == 2 and loaded.speedLevel == 4 and loaded.coins == 1234 and deepEqual(loaded, Data.get(again)))
 		Data._test.release(again)
 		task.wait(0.5)
 
