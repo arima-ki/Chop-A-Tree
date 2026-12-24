@@ -10,6 +10,9 @@ updated: 2026-12-21
 
 # Phase Tracker
 
+> [!important] 2026-12-24 — Unified backend candidate in the test place
+> ChopATree_Phase0_Test saved version 60: one merged backend, v1.4 save format, development store names. Studio 251 PASS / 0 FAIL / 11 SKIP. Live-only checks UNVERIFIED; real game untouched. This supersedes the three-way source split noted in the 2026-12-22 audit. See Dev Log 2026-12-24.
+
 > [!important] 2026-12-21 — Owner design revision checkpoint (documentation only)
 > **Current design authority:** [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]]. Owner decisions D39–D55 are recorded in [[02 Game/06 Decisions and Governance/Decisions|Decisions]] and reconciled in [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]].
 >

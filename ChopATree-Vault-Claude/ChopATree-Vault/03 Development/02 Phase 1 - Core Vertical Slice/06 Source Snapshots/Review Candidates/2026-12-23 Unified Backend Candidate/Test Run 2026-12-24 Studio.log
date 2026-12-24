@@ -1,0 +1,414 @@
+# Studio Play test run - 2026-12-24 20:01 (Asia/Manila)
+# Place: ChopATree_Phase0_Test (122381743902063), saved Roblox version 60.
+# Phase0Tests was enabled inside the running Play session only; the saved place keeps it disabled.
+# Result: 251 passed, 0 failed, 11 skipped (LIVE-ONLY). Player saves and receipt ledger were in-memory.
+# Warnings and the FixtureFailRequire error are triggered on purpose by the tests.
+# Server lines only; source-location suffixes removed; player name replaced.
+20:01:26.287 print [Server] [Loader] Net.init ok (0 ms)
+20:01:26.287 print [Server] [Loader] PlotService.init ok (0 ms)
+20:01:26.287 print [Server] [Loader] Data.init ok (0 ms)
+20:01:26.287 print [Server] [Loader] Analytics.init ok (0 ms)
+20:01:26.287 print [Server] [Loader] ReceiptService.init ok (0 ms)
+20:01:26.287 print [Server] [Loader] ReceiptService.start ok (0 ms)
+20:01:38.030 print [Server] [Phase0] PASS [STUDIO] Safety: Data selected the in-memory ProfileStore mock
+20:01:38.030 print [Server] [Phase0] PASS [STUDIO] Safety: ProfileStore live DataStore access is disabled for this candidate
+20:01:38.030 print [Server] [Loader] FixtureA.init ok (0 ms)
+20:01:38.030 print [Server] [Loader] FixtureB.init ok (0 ms)
+20:01:38.030 print [Server] [Loader] FixtureA.start ok (0 ms)
+20:01:38.030 print [Server] [Loader] FixtureB.start ok (0 ms)
+20:01:38.030 print [Server] [Phase0] PASS [MOCK] Core: Loader runs every init before any start, in list order
+20:01:38.030 print [Server] [Phase0] PASS [MOCK] Core: Loader.get returns the started service
+20:01:38.030 print [Server] [Phase0] PASS [MOCK] Core: Loader.get errors for an unknown service
+20:01:38.030 print [Server] [Phase0] PASS [MOCK] Core: a failing init stops the boot with the service name in the error
+20:01:38.030 print [Server] [Phase0] PASS [MOCK] Core: after a failed init no later init or any start has run
+20:01:38.031 error [Server] ServerScriptService.Server.Tests.FixtureFailRequire:2: require boom
+20:01:38.031 info  [Server] ⁣Stack Begin
+20:01:38.031 info  [Server] ⁣Script 'ServerScriptService.Server.Tests.FixtureFailRequire', Line 2
+20:01:38.031 info  [Server] ⁣Stack End
+20:01:38.031 print [Server] [Phase0] PASS [MOCK] Core: a module that errors on require stops the boot with its name
+20:01:38.031 print [Server] [Phase0] PASS [STUDIO] Core: the real boot started Net, PlotService, Data, Analytics and ReceiptService as the same module instances
+20:01:38.053 print [Server] [Phase0] PASS [MOCK] Core: a Trove connection runs while the trove is alive
+20:01:38.053 print [Server] [Phase0] PASS [MOCK] Core: Clean disposes items in reverse order of adding
+20:01:38.053 print [Server] [Phase0] PASS [STUDIO] Core: Clean destroys owned instances
+20:01:38.076 print [Server] [Phase0] PASS [MOCK] Core: Clean disconnects owned connections
+20:01:38.076 print [Server] [Phase0] PASS [MOCK] Core: Clean is idempotent
+20:01:38.076 print [Server] [Phase0] PASS [MOCK] Core: an item added after Clean is disposed immediately (no leak after the owner left)
+20:01:38.078 warn  [Server] [Trove] cleanup error: ServerScriptService.Server.Tests.CoreTests:70: disposer boom (expected in this test)
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: an error in one disposer does not stop the others
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: Config and its sections are frozen
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: writing to Config fails
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: rate limits match the Hub (Data & Remotes section 3) exactly, no extras
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: speed and luck prices match Master Guide v1.4: 20/50/100/200 and 50
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: coin packs use the five requested prices and set no payout while the formula is OPEN
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: only TEST is testOnly; every real product id is still the 0 placeholder
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: Data config: profile version 2, mock store in Studio, v1.4 start values
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: Data and receipt stores are development names, never the production store
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: Net config: 25 strikes within 60 s and rate strikes only above 3x
+20:01:38.078 print [Server] [Phase0] PASS [MOCK] Core: custom analytics event allowlist matches Master Guide v1.4 exactly
+20:01:38.078 print [Server] [Phase0] SKIP [LIVE-ONLY] Core: Loader behaviour when a real service fails during a live server boot - Studio cannot reproduce a production boot failure; the fixtures above cover the logic
+20:01:38.078 print [Server] [Phase0] PASS [STUDIO] Net: valid call is accepted
+20:01:38.078 warn  [Server] [Net] rejected TestEcho from TestPlayer: argument 1 invalid
+20:01:38.078 print [Server] [Phase0] PASS [STUDIO] Net: wrong type is rejected
+20:01:38.078 warn  [Server] [Net] rejected TestEcho from TestPlayer: argument 1 invalid
+20:01:38.078 print [Server] [Phase0] PASS [STUDIO] Net: out-of-range is rejected
+20:01:38.078 warn  [Server] [Net] rejected TestEcho from TestPlayer: too many arguments
+20:01:38.078 print [Server] [Phase0] PASS [STUDIO] Net: extra argument is rejected
+20:01:38.079 warn  [Server] [Net] rejected TestEcho from TestPlayer: argument 1 invalid
+20:01:38.079 print [Server] [Phase0] PASS [STUDIO] Net: NaN is rejected
+20:01:38.079 warn  [Server] [Net] rejected TestEcho from TestPlayer: argument 2 invalid
+20:01:38.079 print [Server] [Phase0] PASS [STUDIO] Net: missing argument is rejected
+20:01:38.079 warn  [Server] [Net] rejected TestEcho from TestPlayer: argument 2 invalid
+20:01:38.079 print [Server] [Phase0] PASS [STUDIO] Net: over-long string is rejected
+20:01:38.105 print [Server] [Phase0] PASS [STUDIO] Net: handler ran only for the valid call
+20:01:38.105 print [Server] [Phase0] PASS [STUDIO] Net: handler receives the sender and the validated arguments
+20:01:38.106 warn  [Server] [Net] dropped TestRate from TestPlayer: rate limited
+20:01:38.106 print [Server] [Phase0] PASS [STUDIO] Net: third call inside the window is rate limited
+20:01:38.106 print [Server] [Phase0] PASS [STUDIO] Net: duplicate remote name is refused
+20:01:38.106 print [Server] [Phase0] PASS [MOCK] Net: integer(1,10) accepts the boundaries 1, 5, 10
+20:01:38.106 print [Server] [Phase0] PASS [MOCK] Net: integer(1,10) rejects 0, 11, 5.5, -1, NaN and infinity
+20:01:38.106 print [Server] [Phase0] PASS [MOCK] Net: integer rejects strings, booleans, tables, functions and vectors
+20:01:38.106 print [Server] [Phase0] PASS [MOCK] Net: range(0,1) accepts 0, 0.5, 1 and rejects outside values, NaN, infinity
+20:01:38.106 print [Server] [Phase0] PASS [MOCK] Net: string(5) accepts '' and 5 characters, rejects 6 and non-strings
+20:01:38.106 print [Server] [Phase0] PASS [MOCK] Net: string() default limit is Config.Net.MaxStringLength
+20:01:38.106 print [Server] [Phase0] PASS [MOCK] Net: boolean accepts true/false only
+20:01:38.106 print [Server] [Phase0] PASS [MOCK] Net: vector3 accepts finite vectors, rejects NaN/infinite components and other types
+20:01:38.106 print [Server] [Phase0] PASS [STUDIO] Net: instance('Part') accepts a Part, rejects other instances and types
+20:01:38.106 print [Server] [Phase0] PASS [MOCK] Net: optional accepts nil and valid values, rejects invalid ones
+20:01:38.106 print [Server] [Phase0] PASS [MOCK] Net: oneOf accepts listed values only
+20:01:38.127 print [Server] [Phase0] PASS [STUDIO] Net: a nil, table, string, number or non-Player instance sender is rejected
+20:01:38.127 print [Server] [Phase0] PASS [STUDIO] Net: spoofed senders never reach the handler
+20:01:38.127 print [Server] [Phase0] PASS [STUDIO] Net: spoofed senders do not add strikes to the real player
+20:01:38.127 warn  [Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments
+20:01:38.127 warn  [Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments
+20:01:38.127 warn  [Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments
+20:01:38.127 warn  [Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments
+20:01:38.127 warn  [Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments
+20:01:38.127 warn  [Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments
+20:01:38.127 warn  [Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments
+20:01:38.127 warn  [Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments
+20:01:38.153 print [Server] [Phase0] PASS [STUDIO] Net: no invalid argument combination reaches the protected handler
+20:01:38.171 print [Server] [Phase0] PASS [STUDIO] Net: a valid call after the invalid ones does
+20:01:38.171 warn  [Server] [Net] dropped TestProtectedB from TestPlayer: rate limited
+20:01:38.215 print [Server] [Phase0] PASS [STUDIO] Net: a rate-limited call never reaches the protected handler
+20:01:38.215 warn  [Server] [Net] handler TestThrow errored: ServerScriptService.Server.Tests.NetTests:110: handler boom (expected in this test)
+20:01:38.234 warn  [Server] [Net] handler TestThrow errored: ServerScriptService.Server.Tests.NetTests:110: handler boom (expected in this test)
+20:01:38.234 print [Server] [Phase0] PASS [STUDIO] Net: a throwing handler is contained and the remote keeps working
+20:01:38.234 print [Server] [Phase0] PASS [STUDIO] Net: a yielding handler does not block the caller
+20:01:38.545 print [Server] [Phase0] PASS [STUDIO] Net: a yielding handler still completes
+20:01:38.545 warn  [Server] [Net] rejected TestOptional from TestPlayer: argument 2 invalid
+20:01:38.569 print [Server] [Phase0] PASS [STUDIO] Net: an omitted optional argument is accepted, an invalid one is not
+20:01:38.569 warn  [Server] [Net] dropped TestRefill from TestPlayer: rate limited
+20:01:38.569 print [Server] [Phase0] PASS [MOCK] Net: a burst up to the bucket size is accepted, the next call is limited
+20:01:38.569 print [Server] [Phase0] PASS [MOCK] Net: 0.6 refilled tokens are not enough for a call
+20:01:38.569 print [Server] [Phase0] PASS [MOCK] Net: a token has refilled after 0.4 s
+20:01:38.569 print [Server] [Phase0] PASS [MOCK] Net: and the refilled token is consumed
+20:01:38.569 warn  [Server] [Net] dropped TestRefill from TestPlayer: rate limited
+20:01:38.569 print [Server] [Phase0] PASS [MOCK] Net: refill is capped at the bucket size
+20:01:38.569 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.570 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 print [Server] [Phase0] PASS [MOCK] Net: one fewer strike than the limit does not kick
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.574 print [Server] [Phase0] PASS [MOCK] Net: reaching the strike limit kicks the player
+20:01:38.574 print [Server] [Phase0] PASS [MOCK] Net: strikes reset after a kick
+20:01:38.574 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 warn  [Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: strikes older than the window expire instead of adding up
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: steady swinging at the weapon cooldown is never limited
+20:01:38.575 warn  [Server] [Net] dropped TestSwingAxe from TestPlayer: rate limited
+20:01:38.575 print [Server] [Phase0] INFO  Net: a 2.4 s lag stall delivering 4 queued swings: 2 accepted, 0 rate-limit strikes; ordinary bursts are dropped without strikes
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: a single lag burst cannot kick a legitimate player
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: per-player state exists before cleanup
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: PlayerRemoving cleanup clears strikes, buckets and rate windows
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: cleanup ignores a missing or non-Player argument
+20:01:38.575 print [Server] [Phase0] PASS [STUDIO] Net: a registered remote exists as a RemoteEvent in ReplicatedStorage.Remotes
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: a remote without any rate limit is refused
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: a duplicate client event is refused
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: a client event cannot reuse a client-to-server remote name
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: a client-to-server remote cannot reuse a client event name
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: sending an unknown client event errors
+20:01:38.575 print [Server] [Phase0] PASS [STUDIO] Net: sending a defined client event to a real player works
+20:01:38.575 print [Server] [Phase0] PASS [MOCK] Net: simulating an unknown remote errors
+20:01:38.575 print [Server] [Phase0] SKIP [LIVE-ONLY] Net: real RemoteEvent.OnServerEvent path from a client - needs a client FireServer; no client script was added. Next safe step: fire the remote from the client context or a second device
+20:01:38.575 print [Server] [Phase0] SKIP [LIVE-ONLY] Net: rate limits and kicks under real network latency - Studio cannot reproduce mobile latency or reordering
+20:01:38.575 print [Server] [Phase0] PASS [STUDIO] Data: profile loaded for the test player
+20:01:39.073 print [Server] [Phase0] PASS [STUDIO] Data: Data.get still returns that same profile table half a second later
+20:01:39.073 print [Server] [Phase0] PASS [STUDIO] Data: Data._test.getProfile returns the active owner Profile
+20:01:39.073 print [Server] [Phase0] PASS [STUDIO] Data: this Studio run uses the in-memory mock store, never the live DataStore
+20:01:39.087 print [Server] [Phase0] PASS [STUDIO] Data: Data.saveConfirmed confirms a save of the real player's profile
+20:01:39.101 print [Server] [Phase0] PASS [MOCK] Data: test session starts
+20:01:39.131 print [Server] [Phase0] PASS [MOCK] Data: saved data comes back after a reload
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: ProfileStore:GetAsync reads the held profile without replacing its active session
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: a held profile cannot be loaded twice in one server
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: newTemplate returns independent tables each call
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: the v2 template has all v1.4 fields and none of the superseded ones
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: starting values: axe 1 owned and equipped, no speed upgrades, coins 0
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: migrating a current-version profile succeeds
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: migrating a profile newer than this server fails
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: profile version zero fails closed
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: v1 migration creates Tree/Pet Index tables and preserves legacy Encyclopedia records
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: v2 migration is idempotent and preserves existing Index table identities
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: v1 migration never overwrites already-present Index records
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: malformed legacy schema fails closed without partial field writes
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: v1 progress carries over: owned axes, speed level, and old fields kept
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: an impossible or wrongly typed old value fails closed without partial writes
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: an impossible or wrongly typed old value fails closed without partial writes
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: an impossible or wrongly typed old value fails closed without partial writes
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: an impossible or wrongly typed old value fails closed without partial writes
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: an impossible or wrongly typed old value fails closed without partial writes
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: a current-version profile with a damaged table field is refused
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: live servers load profiles only in the designated test place; Studio is allowed
+20:01:39.154 print [Server] [Phase0] PASS [MOCK] Data: missing profile version fails closed
+20:01:39.168 print [Server] [Phase0] PASS [MOCK] Data: ProfileStore migration fixture session starts
+20:01:39.168 print [Server] [Phase0] PASS [MOCK] Data: migration-before-Reconcile preserves legacy data and existing Index records
+20:01:39.168 print [Server] [Phase0] PASS [MOCK] Data: load registers a migrated profile for the player
+20:01:39.168 print [Server] [Phase0] PASS [MOCK] Data: load calls AddUserId and Reconcile and uses the Player_<userId> key
+20:01:39.168 print [Server] [Phase0] PASS [MOCK] Data: load creates a trove for the player
+20:01:39.168 print [Server] [Phase0] PASS [MOCK] Data: a duplicate load request is ignored (one session start)
+20:01:39.168 print [Server] [Phase0] PASS [MOCK] Data: release ends the session once, clears profile and trove, and does not kick
+20:01:39.168 print [Server] [Phase0] PASS [MOCK] Data: releasing twice is safe and ends the session only once
+20:01:39.181 print [Server] [Phase0] PASS [MOCK] Data: ordinary PlayerRemoving waits one Heartbeat then ends the profile and clears Data/Trove state
+20:01:39.230 print [Server] [Phase0] PASS [MOCK] Data: shutdown begins during PlayerRemoving Heartbeat handoff; Data/Trove clear without Manual EndSession
+20:01:39.230 print [Server] [Phase0] PASS [MOCK] Data: load migrates v1 profile before Reconcile and preserves legacy data
+20:01:39.230 warn  [Server] [Data] migration failed for FakeMissingVersion: ServerScriptService.Server.Data:103: profile has a missing or invalid schema version
+20:01:39.330 print [Server] [Phase0] PASS [MOCK] Data: load refuses a profile with no version before Reconcile can mask it
+20:01:39.431 print [Server] [Phase0] PASS [MOCK] Data: a load that returns no profile kicks the player and leaves no state
+20:01:39.431 warn  [Server] [Data] failed to start session for FakeErrorLoad: ServerScriptService.Server.Tests.Fakes:97: DataStore unavailable
+20:01:39.542 print [Server] [Phase0] PASS [MOCK] Data: a store that throws kicks the player and leaves no state
+20:01:39.542 warn  [Server] [Data] migration failed for FakeNewer: ServerScriptService.Server.Data:106: profile version 99 is newer than this server (2)
+20:01:39.646 print [Server] [Phase0] PASS [MOCK] Data: a profile newer than this server is refused: session ended, player kicked, no state
+20:01:39.646 warn  [Server] [Data] migration failed for FakeNoMigration: ServerScriptService.Server.Data:103: profile has a missing or invalid schema version
+20:01:39.759 print [Server] [Phase0] PASS [MOCK] Data: a version-zero profile is refused the same way
+20:01:39.873 print [Server] [Phase0] PASS [MOCK] Data: while waiting on the session lock the player holds a trove
+20:01:40.022 print [Server] [Phase0] PASS [MOCK] Data: waitFor returns nil when the player leaves before the profile loads
+20:01:40.022 print [Server] [Phase0] PASS [MOCK] Data: leaving while waiting for the lock leaves no profile, trove or kick
+20:01:40.258 print [Server] [Phase0] PASS [MOCK] Data: a profile that arrives after the player left is ended and never registered
+20:01:40.561 print [Server] [Phase0] PASS [MOCK] Data: waitFor returns the profile data once it loads
+20:01:40.674 print [Server] [Phase0] PASS [MOCK] Data: a lost session removes the profile and kicks the player
+20:01:40.674 print [Server] [Phase0] PASS [MOCK] Data: and the player's trove is cleaned once they are gone
+20:01:40.674 print [Server] [Phase0] PASS [MOCK] Data: saveConfirmed is true when the saved snapshot satisfies the check
+20:01:40.727 print [Server] [Phase0] PASS [MOCK] Data: an old snapshot is reported first, the fresh one second: confirmed on the fresh one
+20:01:40.727 warn  [Server] [Data] profile save errored: ServerScriptService.Server.Tests.DataTests:322: save boom (expected in this test)
+20:01:40.727 print [Server] [Phase0] PASS [MOCK] Data: a throwing Profile:Save returns false without escaping
+20:01:40.727 print [Server] [Phase0] PASS [MOCK] Data: saveConfirmed still works after a throwing Profile:Save
+20:01:41.036 print [Server] [Phase0] PASS [MOCK] Data: a save that never reports returns false after the timeout
+20:01:41.036 warn  [Server] [Data] saveConfirmed check errored: ServerScriptService.Server.Tests.DataTests:344: check bug (expected in this test)
+20:01:41.036 print [Server] [Phase0] PASS [MOCK] Data: a throwing check fails fast instead of waiting for the timeout
+20:01:41.140 print [Server] [Phase0] PASS [MOCK] Data: a session that ends while waiting returns false promptly
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Data: saveConfirmed is false at once for a player without a profile
+20:01:41.268 print [Server] [Phase0] SKIP [LIVE-ONLY] Data: a second server cannot load a held profile (cross-server session lock) - needs two live servers on a published place; Studio shares one process and the mock store
+20:01:41.268 print [Server] [Phase0] SKIP [LIVE-ONLY] Data: profile persistence across real server restarts - the mock store is in memory; needs the live DataStore, which these tests must never touch
+20:01:41.268 print [Server] [Phase0] SKIP [LIVE-ONLY] Data: real DataStore failures, throttling and save retries - only fake stores can simulate them here; the real behaviour belongs to ProfileStore and needs a live test
+20:01:41.268 print [Server] [Phase0] SKIP [LIVE-ONLY] Data: session end on server shutdown (ProfileStore.IsClosing) - IsClosing is set only by BindToClose when a live server closes
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: custom event is logged
+20:01:41.268 warn  [Server] [Analytics] unknown custom event NotInConfig
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: unknown custom event is refused
+20:01:41.268 warn  [Server] [Analytics] unknown custom event EncyclopediaDiscovery
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: the superseded Encyclopedia event name is refused
+20:01:41.268 warn  [Server] [Analytics] unknown custom event SpecimenUprooted
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: the unapproved SpecimenUprooted event name is refused
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: a funnel step is logged only once
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: an omitted custom event value is sent as the AnalyticsService default of 1
+20:01:41.268 warn  [Server] [Analytics] invalid custom event value for TreeFelled
+20:01:41.268 warn  [Server] [Analytics] invalid custom event value for TreeFelled
+20:01:41.268 warn  [Server] [Analytics] invalid custom event value for TreeFelled
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: NaN and infinite custom event values are rejected without sending
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: an economy Source event is accepted by AnalyticsService
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: an economy Sink event is accepted by AnalyticsService
+20:01:41.268 warn  [Server] [Analytics] economy Coins failed: Bogus is not a valid member of "Enum.AnalyticsEconomyFlowType"
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: an invalid economy flow is refused without throwing
+20:01:41.268 warn  [Server] [Analytics] economy Coins failed: Bogus is not a valid member of "Enum.AnalyticsEconomyTransactionType"
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: an invalid economy transaction type is refused without throwing
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: a progression Begin event is accepted by AnalyticsService
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: a progression Complete event is accepted by AnalyticsService
+20:01:41.268 warn  [Server] [Analytics] progression AxeTier failed: ServerScriptService.Server.Analytics:139: invalid progression status Nope
+20:01:41.268 print [Server] [Phase0] PASS [STUDIO] Analytics: an invalid progression status is refused without throwing
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: economy sends the amount before the ending balance, as AnalyticsService documents
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: economy sends the flow enum, the transaction type name and the SKU
+20:01:41.268 warn  [Server] [Analytics] economy Coins failed: ServerScriptService.Server.Tests.AnalyticsTests:23: fake LogEconomyEvent failure (expected in this test)
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: an economy event whose send fails returns false
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: progression Begin is sent as AnalyticsProgressionType.Start with the level and a level name
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: progression Complete is sent as AnalyticsProgressionType.Complete
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: progression Fail is sent as AnalyticsProgressionType.Fail
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: progression defaults the level to 1 and passes an explicit level name through
+20:01:41.268 warn  [Server] [Analytics] progression AxeTier failed: ServerScriptService.Server.Analytics:139: invalid progression status Nope
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: an invalid progression status is refused and nothing is sent
+20:01:41.268 warn  [Server] [Analytics] progression AxeTier failed: ServerScriptService.Server.Tests.AnalyticsTests:23: fake LogProgressionEvent failure (expected in this test)
+20:01:41.268 print [Server] [Phase0] PASS [MOCK] Analytics: a progression event whose send fails returns false
+20:01:41.287 print [Server] [Phase0] PASS [STUDIO] Analytics: a logged funnel step is in the profile and in the next saved snapshot
+20:01:41.287 warn  [Server] [Analytics] funnel FakeStep failed: ServerScriptService.Server.Tests.AnalyticsTests:23: fake LogOnboardingFunnelStepEvent failure (expected in this test)
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Analytics: a funnel step whose send fails returns false
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Analytics: and is not marked done, so it can be retried
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Analytics: and a failed send is not recorded as sent
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Analytics: the retry succeeds and marks the step done
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Analytics: a step that is already done is not sent again
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Analytics: a funnel step for a player without a profile returns false
+20:01:41.287 print [Server] [Phase0] PASS [STUDIO] Analytics: the per-minute budget caps accepted events and counts the dropped ones
+20:01:41.287 print [Server] [Phase0] PASS [STUDIO] Analytics: a new one-minute window restores the budget
+20:01:41.287 print [Server] [Phase0] SKIP [LIVE-ONLY] Analytics: events appearing on the Creator Hub analytics dashboard - Studio does not report to the dashboard; verify on a published live server
+20:01:41.287 print [Server] [Phase0] SKIP [LIVE-ONLY] Analytics: budget scaling with real concurrent users - Studio runs one player; the formula is checked with the player count that exists
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: a non-table receipt is rejected without throwing
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: a string PlayerId is rejected before player lookup
+20:01:41.287 warn  [Server] [Receipt] malformed receipt metadata; leaving receipt unresolved.
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: a missing PurchaseId is rejected before grant
+20:01:41.287 warn  [Server] [Receipt] malformed receipt metadata; leaving receipt unresolved.
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: the zero placeholder ProductId is rejected
+20:01:41.287 warn  [Server] [Receipt] no grant registered for TEST
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: a mapped product with no registered grant is not processed and nothing is recorded
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: a grant for an unknown product key is refused
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: a second grant for the same product is refused
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: a repeated receipt grants once
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: an unconfirmed save is retried and never double granted
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: player not in the server is not processed
+20:01:41.287 warn  [Server] [Receipt] unknown product id 12345
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: unknown product is not processed
+20:01:41.287 warn  [Server] [Receipt] grant TEST failed: ServerScriptService.Server.Tests.ReceiptTests:63: grant bug (expected in this test)
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: a throwing grant is not processed, not recorded and grants nothing
+20:01:41.287 print [Server] [Phase0] PASS [MOCK] Receipt: the same receipt succeeds once the grant works, with exactly one grant
+20:01:41.605 print [Server] [Phase0] PASS [MOCK] Receipt: three concurrent deliveries of one receipt all report granted but grant once
+20:01:41.605 print [Server] [Phase0] PASS [MOCK] Receipt: a player whose UserId does not match the receipt is refused
+20:01:41.605 print [Server] [Phase0] PASS [STUDIO] Receipt: in Studio the receipt ledger is in memory, never a real DataStore
+20:01:41.605 print [Server] [Phase0] PASS [MOCK] Receipt: a very old receipt is still recognised and not granted again; no markers pile up
+20:01:41.605 warn  [Server] [Receipt] profile purchase history is damaged; leaving receipt unresolved.
+20:01:41.605 print [Server] [Phase0] PASS [MOCK] Receipt: damaged purchases leaves the receipt unresolved and untouched
+20:01:41.605 warn  [Server] [Receipt] profile purchase history is damaged; leaving receipt unresolved.
+20:01:41.605 print [Server] [Phase0] PASS [MOCK] Receipt: damaged pendingPurchases leaves the receipt unresolved and untouched
+20:01:42.040 print [Server] [Phase0] PASS [MOCK] Receipt: when the save never completes the receipt is not processed after the timeout, with the grant applied once in memory
+20:01:42.040 print [Server] [Phase0] PASS [MOCK] Receipt: the retry once saves work is granted without a second grant
+20:01:42.040 print [Server] [Phase0] PASS [MOCK] Receipt: the ProcessReceipt handler returns NotProcessedYet for malformed receipt info without throwing
+20:01:42.040 print [Server] [Phase0] PASS [MOCK] Receipt: the handler returns NotProcessedYet for a player who is not in the server
+20:01:42.040 print [Server] [Phase0] PASS [MOCK] Receipt: init registers the receipt handler exactly once: a second init is refused
+20:01:42.040 print [Server] [Phase0] PASS [MOCK] Receipt: missingGrants flags live products that have no grant
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] Receipt: the shipped Config has no live product without a grant
+20:01:42.041 print [Server] [Phase0] SKIP [LIVE-ONLY] Receipt: Roblox calling ProcessReceipt for a real Developer Product purchase - Roblox does not deliver receipts in Studio and the real product IDs are still placeholders
+20:01:42.041 print [Server] [Phase0] SKIP [LIVE-ONLY] Receipt: receipt retries by Roblox after NotProcessedYet - only Roblox's servers retry receipts
+20:01:42.041 warn  [Server] [Net] dropped P1A4_RatePolicy_Burst from TestPlayer: rate limited
+20:01:42.041 warn  [Server] [Net] dropped P1A4_RatePolicy_Burst from TestPlayer: rate limited
+20:01:42.041 warn  [Server] [Net] rejected P1A4_RatePolicy_Burst from TestPlayer: argument 1 invalid
+20:01:42.041 warn  [Server] [Net] rejected P1A4_RatePolicy_Burst from TestPlayer: argument 1 invalid
+20:01:42.041 warn  [Server] [Net] dropped P1A4_RatePolicy_Burst from TestPlayer: rate limited
+20:01:42.041 warn  [Server] [Net] rejected P1A4_RatePolicy_Burst from TestPlayer: too many arguments
+20:01:42.041 warn  [Server] [Net] rejected P1A4_RatePolicy_Burst from TestPlayer: argument 1 invalid
+20:01:42.041 warn  [Server] [Net] dropped P1A4_RatePolicy_Threshold from TestPlayer: rate limited
+20:01:42.041 warn  [Server] [Net] dropped P1A4_RatePolicy_Threshold from TestPlayer: rate limited
+20:01:42.041 warn  [Server] [Net] dropped P1A4_RatePolicy_Kick from TestPlayer: rate limited
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: ordinary 10-call SwingAxe burst accepts 2 and drops 8
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: ordinary burst adds no rate-limit strikes
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: only accepted requests reach the handler
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: malformed payload is validated before rate-limit handling
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: malformed payload still adds one strike
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: valid over-limit request is dropped without an ordinary-burst strike
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: invalid request is rejected and struck
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: invalid request does not consume a valid-call token
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: extra argument is rejected
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: missing argument is rejected
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: both argument-count errors add strikes
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: calls at 2x and 3x allowance are dropped without strikes
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: first rate-limited call above 3x allowance adds one strike
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: exact 60-second boundary remains inside the strike window
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: rate-attempt window resets after more than 60 seconds
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: new window requires exceeding 3x again and expired strikes reset
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: 25 over-3x strikes reach the configured kick threshold once
+20:01:42.041 print [Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: player cleanup clears token buckets and rate windows
+20:01:42.041 warn  [Server] [Analytics] unknown custom event NotInConfig
+20:01:42.041 warn  [Server] [Analytics] custom TreeFelled failed: ServerScriptService.Server.Tests.AnalyticsMockTests:33: intentional fake analytics failure
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: configured custom event is accepted
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: successful custom event is recorded
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: unconfigured custom event is rejected
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: economy Source wrapper succeeds
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: economy arguments use amount before ending balance
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: progression Begin wrapper succeeds
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: progression Begin maps to AnalyticsProgressionType.Start
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: service exception returns false
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: failed event is not recorded as sent
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: per-minute budget admits exactly the configured allowance
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: events beyond the budget are dropped and counted
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: recent event ring remains capped at 50
+20:01:42.041 print [Server] [Phase0] PASS [MOCK] AnalyticsMock: new time window restores the budget
+20:01:42.041 warn  [Server] [Receipt] ledger completion UpdateAsync failed: ServerScriptService.Server.Tests.ReceiptLedgerTests:56: intentional fake ledger completion outage
+20:01:42.347 warn  [Server] [Receipt] grant TEST failed: ServerScriptService.Server.Tests.ReceiptLedgerTests:103: intentional grant failure before mutation
+20:01:42.347 warn  [Server] [Receipt] malformed receipt metadata; leaving receipt unresolved.
+20:01:42.347 warn  [Server] [Receipt] ledger claim UpdateAsync failed: ServerScriptService.Server.Tests.ReceiptLedgerTests:50: intentional fake ledger outage
+20:01:42.347 warn  [Server] [Receipt] ledger claim release failed: ServerScriptService.Server.Tests.ReceiptLedgerTests:50: intentional fake ledger outage
+20:01:42.347 warn  [Server] [Receipt] malformed receipt metadata; leaving receipt unresolved.
+20:01:42.347 warn  [Server] [Receipt] unknown product id 999999
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: profile template includes pending receipt markers
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: same-server duplicate is acknowledged once
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: 205 receipts remain idempotent beyond the former 200-ID history limit
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: failed profile save remains retryable without a second grant
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: profile marker recovers an interrupted ledger completion without regrant
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: separate service instances cannot grant an active receipt twice
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: active claim is exclusive and expired claim can be recovered
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: PurchaseId metadata collision is rejected
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: legacy profile receipt is migrated without a second grant
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: grant exception is deferred and retry succeeds once
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: product with no grant is never acknowledged
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: missing player and missing profile remain retryable
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: ledger outage defers receipt without granting
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: malformed, overlong, and unknown-product receipts are deferred
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] ReceiptLedger: successful transactions leave no pending profile markers
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] Plot: world config has six unique plot IDs and a six-player target
+20:01:42.347 print [Server] [Phase0] PASS [STUDIO] Plot: actual Players.MaxPlayers is six and matches the configured target
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] Plot: world config contains exactly the six approved biome names
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] Plot: six players receive one unique plot each in fixed order
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] Plot: duplicate assignment does not give one player a second plot
+20:01:42.347 warn  [Server] [PlotService] no plot available for PlotTester7; server has reached the six-player plot limit
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] Plot: seventh player is refused when all six plots are occupied
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] Plot: leaving player releases the plot for the next player
+20:01:42.347 print [Server] [Phase0] PASS [MOCK] Plot: players cannot claim another player's plot
+20:01:42.347 print [Server] [Phase0] runtime 4.3 s
+20:01:42.347 print [Server] [Phase0] MODULE Safety     pass 2  fail 0  skip 0
+20:01:42.347 print [Server] [Phase0] MODULE Core       pass 24  fail 0  skip 1
+20:01:42.347 print [Server] [Phase0] MODULE Net        pass 54  fail 0  skip 2
+20:01:42.347 print [Server] [Phase0] MODULE Data       pass 59  fail 0  skip 4
+20:01:42.347 print [Server] [Phase0] MODULE Analytics  pass 32  fail 0  skip 2
+20:01:42.347 print [Server] [Phase0] MODULE Receipt    pass 26  fail 0  skip 2
+20:01:42.347 print [Server] [Phase0] MODULE NetRateStrikePolicy pass 18  fail 0  skip 0
+20:01:42.347 print [Server] [Phase0] MODULE AnalyticsMock pass 13  fail 0  skip 0
+20:01:42.347 print [Server] [Phase0] MODULE ReceiptLedger pass 15  fail 0  skip 0
+20:01:42.347 print [Server] [Phase0] MODULE Plot       pass 8  fail 0  skip 0
+20:01:42.347 print [Server] [Phase0] DONE  251 passed, 0 failed, 11 skipped

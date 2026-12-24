@@ -1,3 +1,13 @@
+# 2026-12-24 — Unified Phase 0 backend installed and Studio-tested (Claude / Rustudio)
+
+- Owner asked Claude to fix the findings of the 2026-12-22 backend audit. Exact v59 test place source was snapshotted first.
+- Merged the three save-data copies, removed Batch B test-only code, aligned the v2 save format with Master Guide v1.4 and moved to development store names.
+- Installed in ChopATree_Phase0_Test (PlaceId 122381743902063); saved as Roblox version 60. Studio Play: 251 PASS / 0 FAIL / 11 SKIP. Player join and mock save smoke test PASS.
+- UNVERIFIED: all live-only behavior (real persistence, cross-server lock, shutdown save, receipts, six players). No publish, production place, production key or Robux operation.
+- Branch `claude2/unified-backend-candidate-2026-12-23`. Details, decisions and rollback caveat: candidate folder README.
+
+---
+
 # 2026-12-19 — Batch B R4 partial live attempt and pause (ChatGPT / owner)
 
 - Owner-authorized single-use R4 live sequence was attempted in isolated ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, published PlaceVersion 58. Namespace: P0_PlayerProfiles_BatchB_20261218_R4; exact owner key: P0B_R4_Player_1692466097; marker: P0B-20261218-R4.
