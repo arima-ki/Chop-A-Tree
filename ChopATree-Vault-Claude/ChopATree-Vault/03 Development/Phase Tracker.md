@@ -5,10 +5,23 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-21
+updated: 2026-12-25
 ---
 
 # Phase Tracker
+
+> [!important] 2026-12-25 — Economy Engineering before remaining gameplay implementation
+> **Owner work-order priority:** build and review the game's formulas, calculations, progression tables and economy simulations before implementing the remaining gameplay systems. This is a calculation/documentation/simulation phase only; it does not change the Master Guide's design authority, phase definitions or visual-asset ownership.
+>
+> **Immediate sequence:** finish Claude's currently reported independent review of the unified backend; record its findings and completion state; then proceed directly to the [[02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Engineering Foundation|Economy Engineering Foundation]]. Claude is assigned technical formula derivation and simulation within approved design; ChatGPT independently reviews the results. No Roblox gameplay code, Config edits, models, UI, place edits, publishing, live economy changes or production data operations are authorized by this work order.
+>
+> **Evidence context:** PR #65 merged to main at `a988b4137fa106d5b82fdfd8452d5ac4550ce3d` (Master Guide v1.4 / D39–D55 reconciliation). PR #66 merged at `32f94a362f84cba221f5dec28cb14e3509ea75c7`; its test-place report records v60 and 251 PASS / 0 FAIL / 11 SKIP. The owner-shared 2026-12-25 Claude screenshot showed the independent backend review had begun and economy work was next; it did not prove either task had completed.
+>
+> **Separate Rustudio QA checkpoint (ChatGPT, 2026-12-25):** opened the recovered isolated `ChopATree_Phase0_Test` session at displayed version 63. Local edits tightened v2 ProfileSchema validation for required `petIndex` and required nested plot fields, and added regression coverage. Studio Play reported **275 PASS / 0 FAIL / 12 LIVE-ONLY SKIP**; these local edits remain **unsaved to the Roblox place and unpublished**. The test runner was restored to `Disabled=true`. Local backup copies were created before and after these edits. Rustudio still emits a client-labelled `Data.init failed: DataStore can't be accessed from client` message; keep this anomaly unresolved and do not weaken server/client boundaries. These local Rustudio edits are separate from this documentation PR and are not represented as merged repository source.
+>
+> **Current economy boundary:** Master Guide v1.4 is authoritative. Existing approved formulas and values must be preserved; missing rarity/mutation/speed tables and proposed coin-pack arithmetic stay OPEN/PROPOSED. The 8-hour offline cap plus totem extensions must not be confused with the proposed 9-hour coin-pack income basis. See the new Economy Engineering Foundation work order.
+>
+> **No implementation in this work order.** A separate owner-reviewed gate is required before converting the completed mathematical specification into gameplay systems.
 
 > [!important] 2026-12-24 — Unified backend candidate in the test place
 > ChopATree_Phase0_Test saved version 60: one merged backend, v1.4 save format, development store names. Studio 251 PASS / 0 FAIL / 11 SKIP. Live-only checks UNVERIFIED; real game untouched. This supersedes the three-way source split noted in the 2026-12-22 audit. See Dev Log 2026-12-24.
@@ -22,7 +35,7 @@ updated: 2026-12-21
 >
 > **Open design/data blockers:** Legendary stump lifetime only for Tiers 1–3; whether an expired source-tree spawn slot remains vacant or may be filled by a different tree; six-tier spawn/hatch odds and rarity-specific HP/income/pet values (Secret 0.01% was an example only); mutation-by-rarity multiplier matrix; final six-level hauling cost/output/movement curve (owner says prices are final, but the exact six-row table is absent); totem prices/higher-biome cooldowns/location/ownership; coin-pack grant arithmetic and nine-hour interpretation; global leaderboard metric definitions/tie rules/update cadence/storage; Colossal reward values/eligibility and whether the physical stump/specimen/Celestial mutation is shared; S3 contributor threshold and ownership/tie rules; chop echo sound design; Egg Shop contents/currency/prices/odds/acquisition and paid-random policy review; temporary paid Speed effect under D51; Tree Index mutation discovery trigger and completion denominators; actual Codex GitHub/Rustudio permissions. See Conflicts and Superseded C20–C36.
 >
-> **Review branch / PR:** `docs/owner-design-reconciliation-v1-4-2026-12-21` · [Draft PR #65](https://github.com/arima-ki/Chop-A-Tree/pull/65). The PR is open/DRAFT and not merged. See PR #65 for the current branch comparison and changed-file summary. Owner review is required.
+> **Review branch / PR:** `docs/owner-design-reconciliation-v1-4-2026-12-21` · [PR #65](https://github.com/arima-ki/Chop-A-Tree/pull/65). **MERGED** to `main` on 2026-12-21 at `a988b4137fa106d5b82fdfd8452d5ac4550ce3d`. The old DRAFT/open status in this historical checkpoint is superseded by GitHub's merged PR record.
 
 
 > [!warning] 2026-12-19 — Batch B R4 live attempt paused PARTIAL

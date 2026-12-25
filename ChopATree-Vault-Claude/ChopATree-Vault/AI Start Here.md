@@ -2,15 +2,24 @@
 title: AI Start Here
 tags: [process, ai, handoff]
 created: 2026-12-13
-updated: 2026-12-21
+updated: 2026-12-25
 ---
 
 # AI Start Here — Chop A Tree
 
+> [!important] 2026-12-25 — Current owner work-order priority: Economy Engineering first
+> Before implementing the remaining gameplay systems, complete the mathematical economy foundation: formulas, derived values, progression tables, documented assumptions and isolated simulations. This is a work-order priority, not a rewrite of the Master Guide or the phase feature definitions.
+>
+> Claude should first close and record the independent backend review he had begun (owner-shared screenshot, 2026-12-25), then lead the calculation-only Economy Engineering assignment. The owner delegates technical formulas, conversions and numerical analysis within approved design. ChatGPT provides independent mathematical and technical review.
+>
+> **No gameplay implementation is authorized by this work order.** Do not edit Roblox scripts or Config, install gameplay services, create UI, change models/maps/animations/VFX, modify a Rustudio place, publish, create product IDs, activate grants, spend Robux, or touch production data. Calculations may be documented and simulated outside the running game. A separate owner-authorized task is required before implementation.
+>
+> See [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Engineering Foundation|Economy Engineering Foundation]]. PR #65 and PR #66 are both merged; see Phase Tracker and Dev Log for current evidence and limitations.
+
 > [!warning] Current checkpoint — 2026-12-21 owner design revision
 > R4 live attempt is **PARTIAL and consumed** in the isolated test place (published PlaceVersion 58): B1 and B4 PASS; B6, B7 and B10 remain UNVERIFIED. Exact R4 cleanup state is UNKNOWN; do not replay the R4 marker/key or manually delete it. Another attempt requires a fresh namespace, marker, plan and explicit approval.
 >
-> Owner-approved design revisions D39–D55 are recorded in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]], [[Decisions]] and [[Conflicts and Superseded]]. This is design documentation, not Roblox implementation. Current reconciliation work is on a separate GitHub review branch; it has not been merged into `main`.
+> Owner-approved design revisions D39–D55 are recorded in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]], [[Decisions]] and [[Conflicts and Superseded]]. This is design documentation, not Roblox implementation. At the time this historical checkpoint was written, the reconciliation branch was still under review. PR #65 later merged into `main` on 2026-12-21; see the 2026-12-25 checkpoint and Phase Tracker for the verified merge record.
 
 
 > [!important] 2026-12-24 — Unified backend candidate in the test place
@@ -24,7 +33,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole active design authority. Older Master Guide snapshots and the v0.3 PDF are not active workflow inputs.
 - **Codex** is the primary end-to-end engineering executor for assigned tasks: architecture/planning, code writing, GitHub repository edits, Rustudio operation when connected, testing, verification and documentation.
 - **ChatGPT** provides independent technical review, QA and oversight; do not write the same task concurrently with Codex.
-- **Claude** can provide an independent architecture/design/review second opinion when assigned. Assume regular Claude only; do not assume Claude Code, terminal or Studio access.
+- **Claude** can provide an assigned architecture/design/review second opinion. For the 2026-12-25 Economy Engineering work order, Claude is specifically assigned to derive and document technical formulas, conversions, numerical tables and isolated simulations after closing the in-progress backend review. This scoped assignment does not authorize gameplay implementation. Assume regular Claude only; do not assume Claude Code, terminal or Studio access.
 - The role assignment does not grant external GitHub permissions or Rustudio access. Verify actual accounts, tool connections and session access before claiming capability.
 - One active writer per task. Only one AI edits the live Rustudio place at a time.
 
