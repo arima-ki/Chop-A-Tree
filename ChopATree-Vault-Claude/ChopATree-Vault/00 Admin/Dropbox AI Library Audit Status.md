@@ -2334,3 +2334,48 @@ Important source-derived points:
 - Rig retargeting and FACS are optional art pipeline concerns; they are not assumptions about current Chop A Tree pet rigs.
 
 The source's API snapshot is dated 2026-10-27. All version-sensitive members, quotas, service behavior and monetization policy must be checked against current Roblox documentation before implementation.
+
+
+### API and Concept Atlas — complete inventory pass
+
+The direct-child listing of 62 API and Concept Atlas returned 310 Markdown entries with no further pagination. Every one of the 310 notes was fetched. The earlier 257-note set was completed with the remaining 53 notes. Review depth is primarily TL;DR/key-fact/index-card level, with deeper full-text inspection for selected high-impact notes. This is a complete fetch/coverage pass, not a claim that every linked source document was read in full.
+
+The final 53 entries covered:
+- Bezier curves, metatables, GuiService, SurfaceGui, reduced motion, Motor6D Part1 naming, FaceControls, Humanoid, UDim2, Roblox Assistant, NPCs, HttpService, Wave Function Collapse, subscriptions, DevEx, Parallel Luau, Discord and Blockbench.
+- Telegraphing, Frame, Tower Defense, Texture, CharacterAppearanceLoaded, MouseButton1Click, knockback, tycoon systems, game feel/juice, playtesting, ConfigService, AnimationConstraint, GetChatGroupsAsync, MagicaVoxel, InputBinding, FindFirstChild and Studio plugins.
+- ColorCorrectionEffect, SetNetworkOwner, CanvasGroup, ContextActionService, LoadAnimation, AudioDeviceInput, text filtering, decimation, GetPartBoundsInBox, InputAction, interpolation, SurfaceAppearance, GetPartsInPart, ApplyDescription, AutoLocalize, FieldOfView and Kick.
+
+Additional practical findings:
+- Metatables and runtime objects do not survive DataStore/remote serialization as live objects; persist validated plain data and reconstruct runtime behavior.
+- Use FindFirstChild for optional objects; WaitForChild only for expected replication/creation, with bounded waits and revalidation after yields.
+- GuiService and reduced-motion preferences are client-side presentation inputs; respect changing preferences and keep comfort controls separate for motion and flashes.
+- SurfaceGui canvas resolution is a memory/rendering cost; per-player content should not be exposed as a shared world surface unintentionally.
+- Humanoid is a movement/state controller; custom movement or ragdoll systems must coordinate with its state machine rather than fight it.
+- HttpService is server-side integration; keep secrets server-only, batch requests, respect budgets, and never let external service failure block core gameplay.
+- Parallel Luau and Actors are not a default optimization; profile first and respect DataModel parallel-safety constraints.
+- CharacterAppearanceLoaded and description APIs have lifecycle/yield implications; re-check character identity after async operations.
+- ContextActionService and newer InputAction bindings must not compete for the same physical action.
+- Spatial bounds queries are broad-phase; GetPartsInPart is more geometry-aware within collision fidelity. Neither removes the need for server-side gameplay validation.
+- SetNetworkOwner changes physics simulation ownership, not the game's trust boundary.
+- Text shown to other players must use Roblox text filtering; do not display unfiltered player-generated text.
+- Dynamic character/avatar APIs, subscriptions, DevEx, ads, chat groups and social features are not approved project scope by being present in the Atlas.
+
+**Version warning:** the Atlas includes an API snapshot dated 2026-10-27 and external-project measurements. Verify current Roblox API names, behavior, quotas and policy before implementation. No Studio plugins, parallel scripts, HTTP calls, subscriptions, Developer Exchange actions, purchases or live settings were executed.
+
+### Worked Builds — end-to-end examples reviewed
+
+All 16 files in 24 Worked Builds were fetched and inspected at TL;DR, section-outline and selected deep-section level. Priority deep reads included Pet Hatching and Following, Saved Inventory, Shop with Game Passes and Developer Products, Global Leaderboards, and Quest Chain System.
+
+Key transferable patterns:
+- Pet hatching: server performs the weighted roll; the server independently checks prompt distance, cooldown and spend; pets are stored by stable unique ID; equip validates ownership and cap; cosmetic followers can be client-rendered when they have no server gameplay collision/authority.
+- Inventory: one data writer, one remote creator, one per-player rate limiter, explicit item identity, and no yield between final validation and a state mutation.
+- Developer products: one ProcessReceipt owner; PurchaseId and grant are durably recorded together; acknowledge only after save; NotProcessedYet is the safe outcome when profile ownership or persistence is uncertain. Pass ownership and product receipts are different models.
+- Leaderboards: canonical scores remain in player profiles; OrderedDataStores are rebuildable projections; write only on change and on a budgeted schedule; monotonic boards should not be lowered by stale servers.
+- Quests: the server owns progress; the client can request a claim but cannot report progress; quest IDs remain stable and are not array positions; completion and reward grant must be idempotent.
+- Gathering/crafting/placement examples validate range, ownership, recipe and costs on the server, and avoid yielding between checking and consuming ingredients.
+- Daily reward examples use a server time/day index and explicit missed-day policy; client time is display-only.
+- Rebirth/progression examples use one shared math/config source, reject NaN/infinity/fractions/out-of-range counts and avoid yields between affordability validation and reset.
+- Combat examples send intent, not claimed damage/hit outcome; server performs its own validation and hit resolution.
+- Codes examples keep active code lists server-side, normalize input and rate-limit attempts.
+
+**Important limitation:** the worked-build source explicitly labels its code as reviewed, not run, and bases API details on an October 2026 snapshot. It is a teaching/reference implementation, not a ready-made production module set. It must not be copied into Chop A Tree without architecture comparison, API verification, tests and owner approval for scope changes.
