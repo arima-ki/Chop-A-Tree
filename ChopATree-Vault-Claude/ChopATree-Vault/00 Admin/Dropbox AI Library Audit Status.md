@@ -1387,3 +1387,21 @@ Directly useful lessons:
 - Currency transactions remain server-owned, validated, non-yielding during mutation and logged after commit.
 
 Coverage for 09 Gameplay Systems is now 30/41 notes reviewed in the continued pass; 11 remain.
+
+
+### Gameplay Systems section completion — 2026-12-25
+
+All **41/41** files in 09 Gameplay Systems have now been reviewed at TL;DR/checklist level. This includes the final NPC AI and difficulty-tuning notes; previous batches covered zones, interaction prompts, inventories, damage/hitboxes, carries, progression/economy, physics, cameras, pathfinding, quests, RNG, parkour, rounds, wildlife and other genre-specific systems.
+
+Project-relevant consolidated findings:
+- Use server-side point-in-volume/spatial queries with explicit priority and hysteresis for biome/plot/safe-zone membership; do not rely on TouchEnded for zone exit.
+- Use ProximityPrompt for deliberate player actions and Touched only for actual contact events, always with server distance/state/cooldown checks and per-object/player deduplication.
+- Persistent inventory and progression live in the profile; Tool instances are equipment representations. All actions validate ownership/catalogue/capacity/locks on the server.
+- One server-owned transaction/damage/state pipeline, one owner per contested property, non-yielding commit section, idempotency and cleanup on every exit path.
+- Carrying, death, disconnect, zone change, failed setup and interruptions must converge on one guarded release/cleanup routine.
+- Timed modifiers use server timestamps and explicit stack/expiry policies; progression costs derive from a common income model and are tested through simulations.
+- NPCs should use the cheapest suitable state/behaviour model, distance-gated update cadence, same-zone/leash rules and bounded attack tokens. Ambient wildlife should be client-only unless it affects gameplay.
+- Cosmetic camera, hit feedback, audio and VFX are client presentation; the server remains authoritative for chop timing, hit validity, rewards, inventory and economy.
+- The many shooter, police, vehicle, round-based, downed/revive, parkour and complex combat examples are reference-only unless the owner separately approves those mechanics.
+
+Coverage: 09 Gameplay Systems 41/41 root documents reviewed at summary/checklist level. This is not a full line-by-line read of every note or a test of any sample implementation.
