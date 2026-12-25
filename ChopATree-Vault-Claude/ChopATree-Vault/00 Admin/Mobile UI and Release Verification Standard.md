@@ -169,3 +169,25 @@ These are architecture recommendations, not a decision that every listed setting
 - Drag-and-drop is optional; provide a tap-to-move alternative and a non-drag control path for touch, keyboard and gamepad. A client drag is only a request; the server checks ownership, locks, capacity, compatibility and the destination before mutation.
 
 The project must define the supported languages, text review process and any user-generated text policy before localization ships. This section does not approve new languages or UI features by itself.
+
+
+## 13. Join-time and deferred-loading verification
+
+A loading screen is presentation, not optimisation. Measure the stages that matter:
+- Connection/load complete.
+- Player profile and essential character state ready.
+- First playable control/action available.
+- First gameplay area visible and interactive.
+
+Record each stage by device class, app/platform version, graphics preset and build/PlaceVersion where available. Use real low-end phones as the main performance reference. A good average can hide poor p90/p95 join times or device-specific stalls.
+
+Before adding more content to the join path:
+- Audit what replicates to every client before the experience is ready. Large static libraries in ReplicatedStorage are downloaded/deserialised for all clients even if each player only needs a small subset.
+- Keep ReplicatedFirst small and self-contained; do not make the early loading path depend on content that has not replicated yet.
+- Put server-only templates and source assets in server-only storage. Put owner-only or late-needed content behind the appropriate controlled delivery path.
+- Defer non-essential pet, cosmetic, shop, animation and biome assets until they are needed; prefetch before the player reaches the interaction when possible.
+- Use streaming deliberately for the world. Client scripts must tolerate Workspace instances being absent, streaming in later or streaming out again.
+- Do not preload the entire future game to hide a slow first screen. Preload only what is needed for the first playable moment, then stage subsequent content.
+- When a player moves/teleports to a distant area, request or stage the destination content where supported and handle timeout/failure.
+
+A join-time improvement is accepted only when the same device/test conditions show a measurable improvement in ready/playable times and no new missing-asset, nil-reference or stream-in defects. Studio device emulation is a layout aid, not proof of performance on the target phone.
