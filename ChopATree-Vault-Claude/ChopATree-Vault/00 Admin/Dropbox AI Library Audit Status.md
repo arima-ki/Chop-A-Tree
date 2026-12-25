@@ -804,3 +804,30 @@ Cross-cutting lessons retained for Chop A Tree:
 - One system owns each contested property/joint; weapon grip corrections must not fight animation tracks, and FOV contributions must be replaced rather than accumulated.
 
 The current Gameplay Interaction and World-State Standard already carries the important server/interaction/state-machine rules. These external examples remain reference material rather than duplicate modules.
+
+
+### Additional field-note, physics and materials findings — 2026-12-25
+
+The **56 Field Notes section (22/22)** has been reviewed at TL;DR plus key mistake/checklist level. Highest-value notes for this project:
+- Keep Studio Edit, server Play and client Play DataModels distinct; runtime client-created UI/instances are not automatically persisted.
+- Never edit runtime state for later persistence without a deliberate, authorised export/bake workflow.
+- One writer per shared script/place area; every agent edits only after a fresh read and changed-since-read check. Play mode is a single-holder lock.
+- Cleanup tables must tolerate optional nil entries; no holes in arrays used with ipairs/#. Connections, sounds and effects need explicit ownership and cleanup.
+- Per-frame camera/spring feedback needs stable render phase, dt clamps, NaN/finite guards, tracked FOV contributions and reduced-motion support.
+- Hold-input loops reuse the same gates as tap input and clear on focus loss, death, menu open and cancel.
+- Client hit prediction is cosmetic only; server owns damage/numbers/status. Suppress duplicate server echoes per target.
+- Self-expiring server-time timestamps are safer than delayed callbacks for freeze/stun/cooldown release; a stuck watchdog must respect intentional holds and server-recheck reports.
+- A player-data reset is a destructive, owner-approved operation only; enumerate every store/key/migration path, preserve pre-reset data and never erase receipt history.
+- Audio role registries must verify actual IDs/content, measured onset and peak; one sound role should not silently map to a different reused asset.
+
+**25 Physics and Vehicles** received a relevance-focused pass, not full section review. Relevant items include moving platforms, physics assemblies, constraints, ropes/chains, character-carried physics objects, network ownership, destruction/fracture and streaming. Car suspension, aircraft, boats, race vehicle damage and similar topics remain out of scope. Transferable guidance: classify physics objects as server-relevant versus cosmetic; server-own gameplay-critical assemblies; avoid unnecessary self-collision; use bounded constraints; keep cosmetic debris client-side/pooled; and use template/state data for structural break/rebuild.
+
+**44 Materials and Surfaces: 8/8** root guides have now been reviewed at summary/checklist level (terrain materials, procedural materials/skies, MaterialService/custom variants, baking, SurfaceAppearance/PBR, stylised-vs-realistic pipelines, tiling/trim/decal techniques and hub). Key practical points:
+- Base Material selection affects more than appearance; preserve intended physical/audio behaviour.
+- Set a small readable material palette per camera view; keep path/play areas, edges, hazards and landmarks visually distinct.
+- Register variants by stable names, set both Material and MaterialVariant, and validate the registry in both execution contexts.
+- Reuse imported mesh/appearance templates instead of re-importing each placement; downscale textures to actual camera-distance budgets.
+- Evaluate in a look-development scene with the game's real lighting/sky. Default Studio lighting is not acceptance evidence.
+- No third-party material or texture pack was imported.
+
+These findings are covered by the existing World and Biome Asset Production Standard and Animation/VFX/Audio Standard; no new production asset has been created or integrated.
