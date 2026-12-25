@@ -627,3 +627,21 @@ All **27/27** root documents in 14 3D Modeling have now been reviewed at summary
 Reusable takeaways: define objective mesh acceptance checks before generation; review focal-feature close-ups as well as full renders; don't use one geometry resolution for every feature; preserve silhouette/style consistency across variants; and make export settings part of the asset specification. The numeric gates in this reference are examples for its asset family, not universal Chop A Tree thresholds.
 
 This closes the 3D Modeling root-document review at summary/checklist level. It does not validate any Blender output, imported MeshPart, collision setup or mobile performance.
+
+
+### AI Tools section completion — 2026-12-25
+
+All **30/30** documents in 15 AI Tools have now been reviewed at TL;DR plus relevant common-mistake/checklist level. This includes the AI-generated asset/content policy discussion, AI pitfalls for data/monetization, networking/security, UI/input, physics/animation and stale APIs; AI image/audio/material/3D generation; Studio Assistant and AI coding tools; orchestration and agent workflows; vault/benchmark evaluation; AI NPCs/text generation; Windows toolchain pitfalls; and the built-in AI tools timeline.
+
+Key transferable lessons:
+- Tool output needs provenance, review, and a measured acceptance pipeline; generation alone is not completion.
+- Set hard measurable gates for measurable properties; reserve visual reviewers for silhouette, readability, motion, audio quality and other judgement.
+- Reviewers need the real artifact/evidence and fixed criteria, not the maker's preferred score or persuasive explanation.
+- Benchmark both answer quality and full cost, including sub-agent usage, latency and when retrieval was unnecessary.
+- Be aware of stale API/tool names; verify the currently connected tool list and official documentation rather than copying dated examples.
+- Protect unreleased project code, credentials and asset sources when using cloud or third-party AI tools.
+- AI-generated output remains subject to moderation, experience content/maturity disclosure, rights/permissions and authenticity rules; do not assume AI output is unowned or unrestricted.
+- Do not add in-game LLM NPCs, user-generated AI content or runtime generation to Chop A Tree without a separate owner-approved feature/design and compliance review.
+
+The AI Production Quality Gates document was expanded with an original project-specific objective-gates-before-subjective-review standard.
+
