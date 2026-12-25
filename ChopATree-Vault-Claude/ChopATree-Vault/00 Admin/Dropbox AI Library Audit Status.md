@@ -522,3 +522,22 @@ A final cross-check against the recursive file inventories confirms:
 - **11 Monetization Publishing and Live Ops: 20/20** notes read at summary/checklist level.
 
 This is document-level review only. It is not execution of all testing protocols, current platform-policy verification, or adoption of the monetization/offer recommendations.
+
+
+### Architecture and networking completion pass — 2026-12-25
+
+All **18/18** notes in 03 Architecture and Networking have now been reviewed at TL;DR plus relevant common-mistake/checklist level. This includes Frameworks, Replication Rules, Teleporting/Multi-Place Games, Interest Management, Instance Streaming, Client Prediction/Reconciliation, Entity Component Systems, Snapshot Interpolation, Cross-Server Messaging, Exploits/Anti-Cheat and Network Ownership, in addition to earlier-reviewed Server Authority, Remotes, Rate Limiting, Project Structure, Lifecycle and Client-Server Model.
+
+Cross-cutting principles:
+- Pick the simplest architecture that fits measured scale; do not adopt an ECS/framework for complexity alone.
+- Shared state has one replication channel and one authoritative writer. Persistent state must be reconstructible by late joiners; one-shot moments use events.
+- Private per-player state must not be exposed via public attributes, leaderstats or ReplicatedStorage. Hidden information stays server-side until the server decides it can be revealed.
+- Interest management uses per-player relevance, enter/leave hysteresis and reliable spawn/despawn; do not broadcast all entities or effects to all clients.
+- Streaming must remain enabled where the world benefits from it. Client code must tolerate streamed-out instances; use deliberate atomic/persistent settings and prefetch server move destinations.
+- Teleports are server-initiated; transfer data is hints/non-authoritative context only. Durable tickets/rewards live in stores and are validated/consumed by the destination.
+- Cross-server MessagingService is an at-most-hint notification path, not durable state. Handle dropped/duplicated/late messages with store-backed state, IDs, timestamps and bounded retry.
+- Client prediction can make presentation feel immediate, but currency, kills, loot and ownership are never predicted as truth.
+- Network ownership must be deliberate for gameplay-critical unanchored objects. Client-owned Touched/physics is not proof of a legitimate event.
+- Avoid custom snapshot replication/ECS unless profiling and requirements justify them; it adds complexity that the current six-biome simulator may not need.
+
+Several docs contain dated API rename/deprecation and quota claims from October 2026. These claims are preserved as source references; verify current official Roblox Creator documentation before changing APIs or architecture.
