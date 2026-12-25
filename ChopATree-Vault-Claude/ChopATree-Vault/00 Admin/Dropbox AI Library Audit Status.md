@@ -1941,3 +1941,28 @@ The Mobile UI and Player Experience Standard was extended with original guidance
 A tutorial-specific source note confirms that steps should have one clear verb/target and complete from a server-known event; the client must not declare tutorial completion. Guidance should be contextual, device-aware and cleaned up/rebuilt after respawn. These principles are recorded in the UI standard; no tutorial flow or UI art direction is approved by this audit.
 
 **Caution:** The source notes contain exact pixel/tap-size recommendations and current API member names. Treat these as design references, not hard-coded project budgets. Verify current engine members and measure on the actual target devices. No UI code was implemented or tested in this pass.
+
+
+### World Building and Art Engine Reference Cards — full folder pass
+
+All 17 notes in 62 Engine Reference Cards / 06 World Building and Art were fetched and inspected:
+- Textures/decals and texture memory.
+- Voxel style kits and modular construction workflows.
+- Collision/physics geometry and grid placement.
+- Art budgets (triangles, draw calls, memory).
+- Zone/biome art direction and world composition.
+- Terrain, materials, MaterialVariants and SurfaceAppearance.
+- Procedural world generation.
+- Water, sky and atmosphere.
+- LOD and model streaming.
+- Roads/rivers/curved paths.
+- Blender modelling, Roblox level design, Parts/Unions/MeshParts.
+
+The 3D Asset, VFX, Audio and Mobile Integration Standard was extended with original project guidance for:
+- Macro-to-micro world building and six-biome visual readability.
+- Separation of visual geometry and simple collision geometry.
+- Texture/material reuse and full asset-cost accounting.
+- LOD and streaming decisions with low-end mobile validation.
+- Reproducible seeded generation, explicitly marked as optional and not approved as a new system.
+
+The source contains numerical recommendations from other projects and platform snapshots (including per-object triangle and texture budgets). Those are not adopted as Chop A Tree limits. The repaired GLB and six-biome map still require their own import, hierarchy, collision, streaming and target-device performance evidence. No binary asset was imported or changed during this text review.
