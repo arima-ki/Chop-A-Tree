@@ -1234,3 +1234,29 @@ The file itself says each line is only a short summary and instructs the reader 
 
 The complete `INDEX.md` (340,752 characters, 1,505 lines) and `INDEX_SLIM.md` (216,299 characters, 1,504 lines) were fetched and structurally inspected. They provide machine-readable note inventories and approximate token counts for 62 sections; asset folders 20 and 30 are explicitly not indexed. These indexes were not treated as a substitute for reading the underlying notes.
 
+
+
+### Economy design and player-QoL source pass — 2026-12-25
+
+All **7/7** notes in 48 Economy Design Deep Dive were reviewed at TL;DR plus relevant mistakes/checklist level:
+- Pricing Curves and Upgrade Costs
+- Economy Telemetry and Balancing Live
+- Drop Tables, Rarity and Pity Systems
+- Currency Architecture
+- Player-Driven Trading Economies
+- Simulating an Economy Before Launch
+- section hub
+
+Directly useful to Chop A Tree:
+- Write both cost and benefit curves for each progression track; compare benefit per coin on the actual greedy purchase path, calculate payback time and natural caps, and test multiplicative stacking.
+- Use one named, versioned data table for drops. Keep weighted picks separate from independent chances; compute expected drops and pity distributions, test roll-by-roll and diff changes.
+- Run deterministic simulations with the same seeds for baseline and proposed balance changes. Include casual/regular/high-engagement player archetypes, session-length distributions, stuck-dependent churn and endgame currency accumulation. Use the model for comparisons, not absolute launch forecasts.
+- Economy telemetry should originate from the authoritative wallet after a successful mutation, use stable transaction/SKU identifiers, and segment by progression cohort/config version. Reconcile sources and sinks.
+- Do not introduce tradeable progression items, premium currency trading or a player market just because the reference contains a trading-economy note; Chop A Tree's current approved design does not authorize those features.
+
+Selected **58 Player QoL and Game Tweaks** notes reviewed (11 of 28):
+- Settings Menu Essentials and Persistence; Inventory QoL; Purchase Receipts and Purchase History UI; Notification Queues; AFK Detection; Confirmation/Undo; Autosave/Ping/Error Feedback; Graphics/Performance Toggles; Hold vs Toggle Controls; Loading Screen Skip/First-Session Goals; Top 25 QoL Wins.
+- Transferable points: server-owned settings schema with bounded values/rate; persist only overrides; stable inventory IDs and sort tiebreaks; server-enforced locks in every destructive path; receipt UI must reflect server receipt state; no second client-side purchase grant; one bounded notification queue; no fake "saved" timer; do not let premium/trade actions proceed when persistence is known to be failing; keep gameplay telegraphs enabled on Low graphics; clear toggled movement states on death/menu/focus loss; loading screens need real ready signals and hard timeouts.
+- These are source design patterns, not approvals to add trading, AFK rewards, new settings, purchases, or additional first-session rewards.
+
+Coverage: 48 Economy Design Deep Dive 7/7 complete at summary/checklist level. 58 Player QoL 11/28 selected; 17 remain unreviewed.
