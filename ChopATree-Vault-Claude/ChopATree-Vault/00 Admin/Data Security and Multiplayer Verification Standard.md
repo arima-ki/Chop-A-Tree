@@ -145,3 +145,49 @@ Cross-server features need:
 - Isolated cross-server tests before any LIVE test.
 
 Do not add global events, server browsers, cross-server trading or matchmaking merely because an external reference demonstrates them. These are separate product/architecture decisions.
+
+
+## 14. Leaderboards are projections, not player-data authority
+
+For the approved global boards (highest speed, most stumps carried, most stumps stolen, highest passive income):
+- The loaded player profile remains the canonical source for the player's value.
+- OrderedDataStore is a ranking index/projection, not the only copy of the score.
+- Update only after a confirmed profile mutation, only for loaded profiles, and only when the indexed value changed.
+- Do not write on every tiny increment if a bounded/staggered update can preserve acceptable freshness.
+- Cache top-page reads per server and stagger refreshes; provide a clear unavailable/stale state if reads fail.
+- Define score semantics, reset period, tie-breaking, eligibility and large-number representation before implementation.
+- Never let a leaderboard read grant currency, items, ownership or authority.
+- Build a repair/rebuild path from canonical profile data for corrupted or manipulated entries.
+
+The current design has four leaderboard categories, but their exact score definitions and reset/tie-break rules remain open. This standard does not decide those product rules.
+
+## 15. Global configuration and live state
+
+Separate developer-authored tuning from game-written shared state:
+- Developer-controlled flags and tuning should have safe code defaults, validation, explicit refresh behavior and kill switches.
+- Game-written global counters/events require atomic updates or a suitable shared-state design; do not use a plain overwrite where concurrent servers can lose updates.
+- MessagingService is a notification channel, not the durable record.
+- MemoryStore is temporary and expires; use it only where loss/expiry is acceptable.
+- Version or epoch global state so old servers can detect incompatible configuration.
+- Avoid tight polling loops across all servers.
+
+Do not add live economy knobs or global events to production without explicit owner approval.
+
+## 16. Privacy and data deletion readiness
+
+Any persistent record keyed by a player identifier should be included in a data inventory. This can include:
+- Player profiles and settings.
+- Ordered leaderboard keys.
+- Purchase/reward ledgers.
+- Any future gift, trade, report or support records.
+- External analytics/services if later introduced.
+
+Maintain a map of stores, key patterns, scopes/prefixes, data purpose and retention/deletion mechanism. Any deletion workflow must be authenticated, auditable, tested with a dummy account and coordinated with active session ownership so the profile is not immediately rewritten.
+
+Do not collect player information that the game does not need. Keep secrets outside place scripts and client-visible assets. This is an engineering readiness rule, not a claim that a specific legal regime or webhook is already configured.
+
+## 17. Trading and cross-profile transactions are not approved features
+
+The external reference contains a detailed two-profile trade design. Its general lessons are useful: server-owned offers, stable item UIDs, versioned offers, shared inventory locks, idempotent operation IDs, explicit transaction states and recovery journals.
+
+However, player trading, gifting, auctions and cross-server transfers are not currently approved Chop A Tree features. Do not implement them or add UI for them without an explicit product decision. If approved later, design the transaction protocol before writing code; a single DataStore cannot atomically commit two different player keys.
