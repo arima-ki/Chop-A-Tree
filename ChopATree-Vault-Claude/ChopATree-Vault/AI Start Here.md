@@ -121,3 +121,37 @@ The owner supplied four Dropbox reference folders: AI Agent Knowledge, AI Agent 
 - [[00 Admin/AI Production Quality Gates|AI Production Quality Gates]] — acceptance gates for code, 3D assets, rigs, animation, UI, VFX and SFX.
 
 The external LihFolk licence prohibits redistribution of its vault, notes, skills, plugin and substantial parts without written permission. Do not mirror those materials into this repository. Apply general lessons through original Chop A Tree-specific standards and implementation. The Dropbox audit is partial; consult the original source for relevant tasks and do not claim every file or asset has been fully reviewed.
+
+
+## Additional external-reference standards (2026-12-25)
+
+Use these project-specific standards when a task touches the corresponding discipline:
+
+- [[00 Admin/Roblox Runtime and Data Safety Standard|Roblox Runtime and Data Safety Standard]] — server authority, remotes, lifecycle, concurrency, profile persistence, migrations and purchase integrity.
+- [[00 Admin/Economy Simulation and Progression Analysis Standard|Economy Simulation and Progression Analysis Standard]] — time-to-afford, progression curves, scenario simulations, rarity pacing and economy telemetry. This remains calculation/review guidance; current work-order approvals still govern what may be implemented.
+- [[00 Admin/Mobile UI and Release Verification Standard|Mobile UI and Release Verification Standard]] — mobile layout, safe areas, accessibility, UI behaviour, performance measurements and evidence-based release checks.
+
+See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]] for reviewed coverage and outstanding work. The external library is a reference source; this repo and the Master Guide remain authoritative for Chop A Tree.
+
+
+- [[00 Admin/World and Biome Asset Production Standard|World and Biome Asset Production Standard]] — approved-scope lobby/six-biome construction, modular environment assets, terrain safety, collision, foliage, streaming and mobile asset budgets.
+
+
+- [[00 Admin/Animation VFX and Audio Production Standard|Animation VFX and Audio Production Standard]] — rig/clip standards, gameplay marker authority, VFX readability and budgets, audio ownership, weather presentation and acceptance checks.
+
+
+- [[00 Admin/Gameplay Interaction and World-State Standard|Gameplay Interaction and World-State Standard]] — server-resolved zones, spatial queries, prompts, explicit object state machines, carry release, inventory transactions, NPC/pet update budgets and interaction lifecycle tests.
+
+
+- [[00 Admin/Animation and Rig Integration Standard|Animation and Rig Integration Standard]] — rig selection, R15/creature conventions, Blender export, marker boundaries, Animator replication, interruption cleanup and animation mobile budgets.
+- [[00 Admin/VFX and Audio Production Standard|VFX and Audio Production Standard]] — server-confirmed effect timing, client-side presentation, VFX/audio budgets, pooling, sound ownership and asset-permission checks.
+
+
+- [[00 Admin/Animation and Rig Integration Standard|Animation and Rig Integration Standard]] — rig selection, Blender export, marker boundaries, Animator replication, interruption cleanup and mobile animation budgets.
+- [[00 Admin/VFX and Audio Production Standard|VFX and Audio Production Standard]] — server-confirmed effect timing, client-side presentation, effect budgets, sound mix and asset-permission checks.
+
+
+- [[00 Admin/Gameplay Interaction and World-State Standard|Gameplay Interaction and World-State Standard]] — authoritative zone membership, spatial checks, prompts, stump/object state transitions, carrying, inventory mutations and lifecycle tests.
+- [[00 Admin/Animation VFX and Audio Production Standard|Animation VFX and Audio Production Standard]] — cross-discipline overview and shared event-timing rules; use the detailed animation/rig and VFX/audio standards below for production checklists.
+- [[00 Admin/Animation and Rig Integration Standard|Animation and Rig Integration Standard]] — rig selection, Blender export, marker boundaries, Animator replication, interruption cleanup and mobile animation budgets.
+- [[00 Admin/VFX and Audio Production Standard|VFX and Audio Production Standard]] — server-confirmed effect timing, client-side presentation, effect budgets, sound mix and asset-permission checks.

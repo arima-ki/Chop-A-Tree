@@ -123,3 +123,57 @@ Stop and ask the owner when:
 Only one AI should edit the live Rustudio place at a time. Before saving, inspect active local changes and compare them with the latest approved agent/repository work. If ownership of current edits is unclear, do not save, revert or publish. Record the uncertainty and request coordination.
 
 The project director retains final authority. This protocol grants no independent permission to publish, spend Robux, change production data/configuration or make destructive changes.
+
+
+## 10. Shared-place ownership and stale-edit protection
+
+- Maintain a written ownership map for active work: agent, place/branch, path or asset area, task, start time, status and handoff. One writer owns each module/GUI/map zone/asset family.
+- Before each edit, read the current source again. If the current source no longer matches the version used for the planned patch, stop and rebase the change; never replace a newer edit with stale content.
+- If batch work is split among agents, each item receives a claim with owner, claimed time, status and expiry. Re-read the claim after writing it to verify that no other agent claimed the same item.
+- Play mode is a single-holder lock. The holder announces the test, does not let another agent stop the session, and records the exact test result before releasing it.
+- Backups belong in version control or an external dated backup location, not inside the running game hierarchy where old scripts can be mistaken for live code.
+- After Studio crash/recovery/restart, verify the exact place, version and local changes before continuing. Do not assume the newest autosave/recovery copy contains every recent edit.
+- For Studio automation, use bounded paginated operations, avoid pathological pattern matching, compile-check generated source before writing, and abort if source changes between read and write.
+- Use short, searchable change markers or commit/log references during collaborative work; remove temporary markers only during an explicit cleanup pass.
+
+These steps are required for coordination in the shared Rustudio workflow. They do not override the owner approval gates for saving, publishing or destructive operations.
+
+## 11. Player-data reset safety
+
+A data reset is a destructive operation and requires a separate owner-approved recovery plan. Before any reset:
+- Inspect every current and legacy store/key path from the current code.
+- Confirm the player is offline from all active servers and the session lock is released.
+- Capture a backup of the exact current records and their versions.
+- Leave processed-purchase/receipt idempotency records intact unless a verified support case and approved recovery procedure says otherwise.
+- Treat ordered leaderboard stores and any secondary inventories/entitlements separately.
+- Verify the next load path cannot rehydrate old data from a legacy key.
+- Log exactly which stores/keys were touched and verify a fresh join.
+
+No production or live test data is to be reset as a debugging shortcut. Use isolated mock/development test data for routine tests.
+
+
+## 12. Bug reproduction and debugging evidence
+
+Before changing code for a bug, create a compact reproduction record:
+
+- Test environment: MOCK, STUDIO or LIVE; exact place/universe and version where relevant.
+- Starting state: profile fixture, character state, plot/biome, device, player count, network latency, streaming and relevant flags.
+- Steps: numbered actions that another tester can repeat.
+- Expected result and actual result.
+- Frequency: attempts versus failures (for example, 3 failures in 10 attempts), not just “sometimes”.
+- First incorrect value/state found; distinguish the visible symptom from the earliest known cause.
+- Side: SERVER, CLIENT or BOTH. Inspect both views when replication or UI state is involved.
+- Evidence: Output/stack trace, screenshots, runtime state, relevant profile fixture and build/commit.
+
+Debugging sequence:
+
+1. Reproduce on an isolated copy or test place; do not bisect or disable systems in the active shared place.
+2. Read the first relevant error and trace. Identify the nil/invalid expression and the caller that supplied it.
+3. Trace backward from the symptom to the first wrong value or state transition.
+4. List every yield, remote, deferred signal, streaming dependency and lifecycle transition between cause and symptom.
+5. Increase reproduction frequency safely with controlled latency, additional test clients, seeded RNG, bounded injected delays or mock service failures.
+6. Reduce the code/data scope only in a copy, preserving dependencies and recording each change.
+7. Implement the smallest fix, then rerun the original repro conditions and a regression test.
+8. Inspect fresh Output on both server and client. Report any skipped or unverified conditions.
+
+Do not “fix” load order with arbitrary sleeps. Connect lifecycle signals before enumerating existing objects, add an idempotent initialization guard, and re-check Player/Character identity after any yield. Do not use real player data, production keys or unapproved live diagnostics to make a repro faster.
