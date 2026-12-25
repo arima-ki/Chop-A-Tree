@@ -163,3 +163,47 @@ This integration document is a project-specific synthesis, not a completion cert
 ## Source attribution
 
 Primary external reference: **LihFolk Vault V2**, supplied by the owner through Dropbox under its included LICENSE.md. The owner-provided Dropbox folder is the source location linked above. This document contains original Chop A Tree process rules and paraphrased engineering lessons; it does not reproduce the external vault or plugin.
+
+
+## 10. Static-analysis and agent-hook limits
+
+A source scanner or AI post-edit hook is a review aid, not a security gate or correctness proof.
+
+When evaluating a scanner, record:
+- Which files and tools trigger it.
+- Whether it runs before or after the edit.
+- Whether it can prevent the edit, merely report it, or mutate the source.
+- Which patterns/rules it checks and which languages/runtime contexts it skips.
+- Whether it uses a parser/type checker or approximate lexical/regex rules.
+- How it handles intentional deprecated examples, vendored code, comments, generated code and known false positives.
+- Whether its Windows and POSIX engines agree on the same fixtures.
+- What tests were actually run and on which versions.
+
+For the supplied Complete Agent Optimization hook specifically:
+- It is registered as a PostToolUse hook for Write/Edit/MultiEdit.
+- Its decision: block response is returned after the file operation succeeded; the hook README explicitly says it does not undo that operation. It sends the reason back to the agent for the next corrective step.
+- It checks a small set of heuristic patterns (17 rules in the inspected TSV), such as deprecated scheduler calls, visible remote type checks, DataStore protection, receipt patterns, client-owned currency writes, unbounded loops and connection leaks.
+- The POSIX AWK and PowerShell implementations are intended to match, with a separate parity test script. They were not executed during the Dropbox audit.
+- It is not a full Luau parser/type checker, security verifier, unit test or runtime test. It can miss validation hidden in helpers and can flag safe code.
+
+For Chop A Tree, a static finding must be investigated in its full call path and dependencies before changing code. A clean scan never replaces typed boundary validation, code review, isolated testing or runtime evidence.
+
+
+## Current project-specific standards added from the reference audit
+
+The following original Chop A Tree documents are the operational outputs of the audit. Agents should consult the relevant standard before planning or reviewing a related change:
+
+- [[Luau Architecture and Runtime Reliability Standard]] — module layout, strict typing, event/task cleanup, yielding, serialization and performance discipline.
+- [[Data Security and Multiplayer Verification Standard]] — remote contracts, server authority, idempotency, profile sessions, receipts, migrations, recovery, leaderboards, privacy and fair enforcement.
+- [[Gameplay Systems and Economy Engineering Standard]] — inventory, currency, progression, RNG, zones, interactions, carries, movement and timed systems.
+- [[Performance and Verification Standard]] — profiling, mobile budgets, streaming, network, deterministic tests, soak testing and evidence status.
+- [[Mobile UI and Player Experience Standard]] — HUD ownership, touch layouts, accessibility, notifications, inventory lists, localization and motion.
+- [[3D Asset VFX Audio and Mobile Integration Standard]] — imported asset validation, collision, rigs, materials, VFX/audio and mobile performance.
+- [[Mobile Rustudio Change Safety Standard]] — mobile capability checks, shared-place safety, save/publish distinctions and isolated testing.
+- [[Animation and Rig Integration Standard]] — rig inventory, animation ownership, import and verification requirements.
+
+These are project-specific syntheses, not a 1:1 mirror of the external Dropbox library. The Dropbox source remains available through the owner's supplied shared folder for deeper task-specific reading. Audit status is recorded separately and must not be described as complete while any source category or binary asset remains unreviewed.
+
+## Audit discipline
+
+For every source group, report separately: inventory/listing, fetched, TL;DR/outline reviewed, full-text sections deeply reviewed, binary inspected, code executed, imported into Roblox, and runtime-tested. A fetch does not mean the entire source was understood; a source review does not mean the feature was implemented; a commit does not mean a PR was merged.

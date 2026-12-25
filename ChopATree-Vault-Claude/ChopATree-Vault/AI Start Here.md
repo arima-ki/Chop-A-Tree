@@ -121,3 +121,63 @@ The owner supplied four Dropbox reference folders: AI Agent Knowledge, AI Agent 
 - [[00 Admin/AI Production Quality Gates|AI Production Quality Gates]] — acceptance gates for code, 3D assets, rigs, animation, UI, VFX and SFX.
 
 The external LihFolk licence prohibits redistribution of its vault, notes, skills, plugin and substantial parts without written permission. Do not mirror those materials into this repository. Apply general lessons through original Chop A Tree-specific standards and implementation. The Dropbox audit is partial; consult the original source for relevant tasks and do not claim every file or asset has been fully reviewed.
+
+
+## Additional external-reference standards (2026-12-25)
+
+Use these project-specific standards when a task touches the corresponding discipline:
+
+- [[00 Admin/Roblox Runtime and Data Safety Standard|Roblox Runtime and Data Safety Standard]] — server authority, remotes, lifecycle, concurrency, profile persistence, migrations and purchase integrity.
+- [[00 Admin/Economy Simulation and Progression Analysis Standard|Economy Simulation and Progression Analysis Standard]] — time-to-afford, progression curves, scenario simulations, rarity pacing and economy telemetry. This remains calculation/review guidance; current work-order approvals still govern what may be implemented.
+- [[00 Admin/Mobile UI and Release Verification Standard|Mobile UI and Release Verification Standard]] — mobile layout, safe areas, accessibility, UI behaviour, performance measurements and evidence-based release checks.
+
+See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]] for reviewed coverage and outstanding work. The external library is a reference source; this repo and the Master Guide remain authoritative for Chop A Tree.
+
+
+- [[00 Admin/World and Biome Asset Production Standard|World and Biome Asset Production Standard]] — approved-scope lobby/six-biome construction, modular environment assets, terrain safety, collision, foliage, streaming and mobile asset budgets.
+
+
+- [[00 Admin/Animation VFX and Audio Production Standard|Animation VFX and Audio Production Standard]] — rig/clip standards, gameplay marker authority, VFX readability and budgets, audio ownership, weather presentation and acceptance checks.
+
+
+- [[00 Admin/Gameplay Interaction and World-State Standard|Gameplay Interaction and World-State Standard]] — server-resolved zones, spatial queries, prompts, explicit object state machines, carry release, inventory transactions, NPC/pet update budgets and interaction lifecycle tests.
+
+
+- [[00 Admin/Animation and Rig Integration Standard|Animation and Rig Integration Standard]] — rig selection, R15/creature conventions, Blender export, marker boundaries, Animator replication, interruption cleanup and animation mobile budgets.
+- [[00 Admin/VFX and Audio Production Standard|VFX and Audio Production Standard]] — server-confirmed effect timing, client-side presentation, VFX/audio budgets, pooling, sound ownership and asset-permission checks.
+
+
+- [[00 Admin/Animation and Rig Integration Standard|Animation and Rig Integration Standard]] — rig selection, Blender export, marker boundaries, Animator replication, interruption cleanup and mobile animation budgets.
+- [[00 Admin/VFX and Audio Production Standard|VFX and Audio Production Standard]] — server-confirmed effect timing, client-side presentation, effect budgets, sound mix and asset-permission checks.
+
+
+- [[00 Admin/Gameplay Interaction and World-State Standard|Gameplay Interaction and World-State Standard]] — authoritative zone membership, spatial checks, prompts, stump/object state transitions, carrying, inventory mutations and lifecycle tests.
+- [[00 Admin/Animation VFX and Audio Production Standard|Animation VFX and Audio Production Standard]] — cross-discipline overview and shared event-timing rules; use the detailed animation/rig and VFX/audio standards below for production checklists.
+- [[00 Admin/Animation and Rig Integration Standard|Animation and Rig Integration Standard]] — rig selection, Blender export, marker boundaries, Animator replication, interruption cleanup and mobile animation budgets.
+- [[00 Admin/VFX and Audio Production Standard|VFX and Audio Production Standard]] — server-confirmed effect timing, client-side presentation, effect budgets, sound mix and asset-permission checks.
+
+- [[00 Admin/Data Security and Multiplayer Verification Standard|Data Security and Multiplayer Verification Standard]] — profile lifecycle, session locking, idempotent rewards, migrations, remote validation, abuse tests and multiplayer acceptance evidence.
+- [[00 Admin/Mobile UI and Player Experience Standard|Mobile UI and Player Experience Standard]] — touch-first layouts, safe areas, accessibility, HUD feedback, shop/inventory interactions and onboarding verification.
+
+- [[00 Admin/Chop A Tree Roblox Engineering Field Manual|Chop A Tree Roblox Engineering Field Manual]] — cross-cutting Luau/runtime, security, persistence, economy, gameplay state, mobile performance, assets, QA and AI-agent workflow reference distilled into original project guidance. See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]] for source-review coverage and remaining gaps.
+
+
+## Dropbox-derived engineering references — 2026-12-25
+
+For gameplay, data, security, persistence, performance and test design, use:
+- [[00 Admin/Roblox Engineering Field Manual - Gameplay Data Security and Testing|Roblox Engineering Field Manual]] — project-specific engineering rules and implementation checks.
+- [[00 Admin/AI Engineering Retrieval Map|AI Engineering Retrieval Map]] — routes tasks and symptoms to the correct standards and source files.
+- [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]] — records what source material was reviewed, what was integrated and what remains incomplete.
+- [[00 Admin/Pet and Egg System Engineering Readiness|Pet and Egg System Engineering Readiness]] — technical readiness requirements for the approved Egg Shop without inventing missing pet design.
+
+These are original Chop A Tree references informed by the owner's external library. They do not replace Master Guide v1.4 or current code evidence. For any implementation, inspect the relevant current system and verify version-sensitive Roblox APIs against current official documentation.
+
+- [[00 Admin/AI Engineering Retrieval Map|AI Engineering Retrieval Map]] — task-to-source routing so agents find the relevant project decisions, current code, engineering standards, tests and handoff requirements before editing.
+
+- [[00 Admin/3D Asset VFX Audio and Mobile Integration Standard|3D Asset, VFX, Audio and Mobile Integration Standard]] — production gates for modelling, export/import, reuse, rigs, effects, sound and mobile performance.
+
+- [[00 Admin/Luau Architecture and Runtime Reliability Standard|Luau Architecture and Runtime Reliability Standard]] — strict typing, module boundaries, scheduling, event cleanup, error handling and performance.
+
+- [[00 Admin/Six Biome Worldbuilding and Art Direction Workflow|Six Biome Worldbuilding and Art Direction Workflow]] — plans the six approved biome environments without inventing themes; covers composition, collision, materials, streaming and mobile validation.
+
+- [[00 Admin/Mobile Rustudio Change Safety Standard|Mobile Rustudio Change Safety Standard]] — safe inspect/edit/save/test handoffs for the mobile-only Studio workflow.
