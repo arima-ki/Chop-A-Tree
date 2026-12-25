@@ -1911,3 +1911,33 @@ High-impact lessons captured:
 The Data Security and Multiplayer Verification Standard now includes original Chop A Tree rules for leaderboard projections, global configuration, privacy/data deletion readiness and an explicit note that trading/gifting/auctions/cross-server transfers remain unapproved.
 
 **Version warning:** These source notes quote October 2026 quotas, request budgets, retention behavior and newer platform APIs. Those numerical/platform details were not copied as authoritative project facts; verify current Creator Hub documentation before implementation.
+
+
+### UI and UX Engine Reference Cards — full folder pass
+
+All 31 notes in 62 Engine Reference Cards / 05 UI and UX were fetched and inspected. Coverage includes:
+- HUD layout and overlap arbitration.
+- Shop/settings/reward menu patterns.
+- Onboarding/first-time experience and tutorial step design.
+- Notification/toast systems.
+- Touch gestures and input ownership.
+- Layout scale/offset/constraints and UI layout objects.
+- UI design systems and style tokens.
+- Accessibility, localization and gamepad/console UX.
+- UI motion and interruption handling.
+- Drag/drop inventories and virtualized lists.
+- Nametags, world-space UI and off-screen objective markers.
+- Figma design frames, property mapping and handoff pipeline.
+- Race HUD, minimap/world map, ScreenGui fundamentals, responsive layouts and declarative UI.
+
+The Mobile UI and Player Experience Standard was extended with original guidance for:
+- A single coordinated HUD layout and notification arbitration.
+- Cross-device input ownership, touch gesture conflict avoidance and cleanup.
+- Semantic/localized notifications with pending/failure/retry states.
+- Accessibility, text expansion and localization.
+- Tween interruption/cancellation lifecycle.
+- Stable-UID drag/drop and efficient list rebinding.
+
+A tutorial-specific source note confirms that steps should have one clear verb/target and complete from a server-known event; the client must not declare tutorial completion. Guidance should be contextual, device-aware and cleaned up/rebuilt after respawn. These principles are recorded in the UI standard; no tutorial flow or UI art direction is approved by this audit.
+
+**Caution:** The source notes contain exact pixel/tap-size recommendations and current API member names. Treat these as design references, not hard-coded project budgets. Verify current engine members and measure on the actual target devices. No UI code was implemented or tested in this pass.
