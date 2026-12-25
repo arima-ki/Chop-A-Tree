@@ -1260,3 +1260,19 @@ Selected **58 Player QoL and Game Tweaks** notes reviewed (11 of 28):
 - These are source design patterns, not approvals to add trading, AFK rewards, new settings, purchases, or additional first-session rewards.
 
 Coverage: 48 Economy Design Deep Dive 7/7 complete at summary/checklist level. 58 Player QoL 11/28 selected; 17 remain unreviewed.
+
+
+### Player QoL section completion — 2026-12-25
+
+All **29/29** files in 58 Player QoL and Game Tweaks were reviewed at TL;DR/checklist level, including the start page and QoL audit checklist. Topics include accessibility, camera/comfort, respawn, UI scale/HUD, settings, purchase receipts, mobile button layouts, notifications, AFK, confirmation/undo, autosave feedback, low-end graphics, audio, controller, sprint/equip controls, loading, inventory, aim assist, tutorials, social blocks, server hop and friends/parties.
+
+The original Mobile UI and Release Verification Standard now adds project-specific guidance for:
+- one validated settings schema and device-specific preference buckets;
+- a shared comfort gate and preserving gameplay-critical telegraphs on Low graphics;
+- one owner for camera/FOV properties and safe reset paths for hold/toggle controls;
+- colour-independent information and platform text-size support;
+- safe-area touch layouts, controller focus, and non-hover-only tooltips;
+- server-side block-state checks for any future social interactions;
+- server-controlled respawn, real loading readiness/timeout, honest save status, typed rejection feedback and server-confirmed purchase UI.
+
+These are production standards, not approvals to introduce the source's optional features (trading, AFK income, custom button editing, friends/server browser, aim assist, or new purchase flows).
