@@ -105,3 +105,43 @@ Use PASS / FAIL / PARTIAL / SKIP / UNVERIFIED. A passing mock test does not prov
 ## 11. Source and implementation caveat
 
 This standard captures project policy and general engineering principles. It does not copy every external numerical threshold or API claim. Verify current Roblox API documentation before relying on quotas, retention periods, platform limits or policy rules. The current implementation must be inspected before applying any recommendation; do not create duplicate systems simply because a reference describes one.
+
+
+## 12. Network ownership, physics and streaming
+
+Physics ownership is a security and correctness concern. An unanchored assembly may be simulated by a client. Do not treat a client-owned assembly's Touched event, reported position or velocity as proof that an interaction is legitimate.
+
+For gameplay-critical interactions:
+- Validate the server-observed character and target positions.
+- Check range, allowed region, current object state and cooldown on the server.
+- Use raycasts/spatial queries with explicit filters when line of sight or overlap matters.
+- Decide which unanchored assemblies need server ownership; do not change ownership repeatedly without a measured reason.
+- Keep decorative or client-owned physics from determining rewards, damage, theft or item ownership.
+
+Instance Streaming is not a security boundary. It changes which Workspace instances are currently present on each client; it does not grant authority to a client or make missing instances safe to trust.
+
+Client code must tolerate streamed-out objects:
+- Use tags/attributes or a controlled lookup path rather than assuming every Workspace descendant is present.
+- Handle existing, added and removed tagged instances.
+- Revalidate object references after yields and deferred callbacks.
+- Keep persistent UI state outside streamed map objects.
+- Do not disable streaming just to hide client-code nil errors; fix the streaming assumptions and measure memory on target devices.
+
+Replication is not an instantaneous, globally ordered transaction. Do not assume separate property, attribute and remote updates arrive in the exact order a client expects. For each piece of state, choose one primary replication channel and design late-join snapshots. Server state remains canonical.
+
+## 13. Cross-server coordination
+
+MessagingService is best-effort notification, not durable state. Messages may be delayed, duplicated or missed. Use durable profile/DataStore state as the source of truth and a notification only to tell other servers that they should refresh or react.
+
+MemoryStore is temporary coordination with expiration. Every record needs an expiry, bounded retry and recovery path. It must not replace the player profile.
+
+Cross-server features need:
+- Message schema/version and payload-size limits.
+- Server-side publisher permissions.
+- Idempotent consumers.
+- Expiry and stale-message handling.
+- A way to rebuild correct state after a missed notification.
+- Explicit request budgets and backoff.
+- Isolated cross-server tests before any LIVE test.
+
+Do not add global events, server browsers, cross-server trading or matchmaking merely because an external reference demonstrates them. These are separate product/architecture decisions.
