@@ -616,3 +616,14 @@ A new original project standard was added:
 - 00 Admin/Animation VFX and Audio Production Standard.md
 
 It is linked from AI Start Here. This is a workflow/acceptance standard, not a claim that Chop A Tree currently has the corresponding models, rigs, animations, VFX, sounds or asset uploads. No Blender scripts were run; no animation or audio asset was imported or tested.
+
+
+### 3D modelling section completion — 2026-12-25
+
+All **27/27** root documents in 14 3D Modeling have now been reviewed at summary/checklist level, including the final two:
+- Mesh Gates for Generated Models — symmetry, centering/alignment, seating/contact, accent generation and cap triangulation.
+- Procedural Model Kits — separate radial detail budgets for small round parts, stylised proportions, bevel/weighted-normal/triangulation rules, colour attribute/export limits and per-class triangle gates.
+
+Reusable takeaways: define objective mesh acceptance checks before generation; review focal-feature close-ups as well as full renders; don't use one geometry resolution for every feature; preserve silhouette/style consistency across variants; and make export settings part of the asset specification. The numeric gates in this reference are examples for its asset family, not universal Chop A Tree thresholds.
+
+This closes the 3D Modeling root-document review at summary/checklist level. It does not validate any Blender output, imported MeshPart, collision setup or mobile performance.
