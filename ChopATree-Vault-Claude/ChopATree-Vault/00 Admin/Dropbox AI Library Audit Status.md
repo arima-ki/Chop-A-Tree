@@ -2152,3 +2152,25 @@ Lessons captured:
 - AvatarEditorService, dynamic head and face controls are optional avatar systems, not required by the current pet/game scope.
 
 Dated age-rating, maturity, platform policy and API rename statements are not adopted as current facts without checking Roblox's current official policy/reference pages.
+
+
+### API and Concept Atlas — ninth targeted pass
+
+Twenty more entries were fetched and inspected:
+- TweenService; WalkSpeed; Bone; Lighting; Cross Product.
+- PrimaryPart; GetProductInfo; LightInfluence; TextureID; CFrame.
+- RemoteEvent; Noclip; ReplicatedStorage; Audio API; Combos.
+- Part0; Spatial Queries; GetNetworkPing; RequiresLineOfSight; ServerRestartScheduled.
+
+Important lessons:
+- WalkSpeed is not trusted server truth; validate actual movement against approved modifiers and physical plausibility.
+- Bone.Transform is animation offset layered over rest pose; inspect rest pose, hierarchy and bone coordinate systems.
+- Explicitly set model PrimaryPart/pivot and test all placement/rotation/scaling operations.
+- ReplicatedStorage contributes to join/client memory; keep only content needed by clients and keep secrets/server templates in ServerStorage.
+- Spatial queries only see instances loaded on the side that runs them; server validation must use server-observed state and account for streaming.
+- Use RemoteEvent for requests/state changes, UnreliableRemoteEvent only for replaceable updates, and never depend on a client return for critical server flow.
+- Prompt LOS, range and parent/attachment placement affect usability; the server still validates action range and state.
+- Animation/physics operations should use the correct RunService phase and be measured, not moved to per-frame callbacks casually.
+- Server restart notifications can support early drain/save coordination, but they are not a replacement for BindToClose or session ownership.
+
+Some API Atlas notes combine official facts, reference-project measurements and recommendations. Each category must be kept distinct; platform values and deprecated names require current verification.
