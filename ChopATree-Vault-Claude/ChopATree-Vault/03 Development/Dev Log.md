@@ -1,3 +1,14 @@
+# 2026-12-26 — Backend corrections finished; economy values decided on paper (Claude)
+
+- Backend: the audit and owner-listed findings are fixed. Studio 277 PASS / 0 FAIL / 12 LIVE-ONLY SKIP (2026-12-25). Details: Backend Correction Record in the candidate folder.
+- ChatGPT's reported unsaved Studio edits were not found; equivalent checks were implemented and tested. The client-side `Data.init failed` error comes from a stray local plugin, not from the game.
+- Economy: under the owner's 2026-12-25 delegation, OPEN values are filled in (Economy Values), with a simulation and one independent Claude review. Two new anti-shortcut rules are proposed as SET. Finding: approved pacing days and final axe prices no longer agree (Amber about day 11 for an Average player); final prices kept.
+- No Config, gameplay, place publish, product, purchase or production data change for the economy work.
+- Test place: the last five installed files were not confirmed saved to Roblox. Verify on next connection.
+- Open: ChatGPT review, owner acceptance, all LIVE tests.
+
+---
+
 # 2026-12-25 — Economy Engineering first work order (ChatGPT / owner)
 
 - Owner set the near-term priority: derive, document, simulate and independently review the complete economy mathematics before implementing the remaining gameplay systems. Models, map, animations, VFX and shop visuals are not prerequisites for formula work.
