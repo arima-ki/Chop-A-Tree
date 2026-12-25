@@ -2244,3 +2244,26 @@ Lessons captured:
 - Lighting settings are global and platform-dependent; no art-direction or lighting values were changed.
 
 The Audio API and newer UI/animation members are subject to current engine compatibility checks. No code or assets were changed in this source review.
+
+
+### API and Concept Atlas — thirteenth targeted pass
+
+Twenty more entries were fetched and inspected:
+- Honeypots; Item Duplication; FACS; Retargeting; Player.
+- TintColor; Model Context Protocol; TimePosition; IncrementAsync; StudsPerTile.
+- GetUserSubscriptionStatusAsync; Stamina; AdjustSpeed; Edge Flow; AudioEmitter.
+- ComputeAsync; RegisterKeyframeSequence; LocalScript; BindToRenderStep; DataStoreService.
+
+Lessons captured:
+- Honeypots are signals for probing, not proof by themselves; combine with validated evidence and proportionate enforcement.
+- Duplication defects cluster around retries, yielding, concurrency, disconnects and partial commits; test failure paths, not only success.
+- Player lifecycle tables and cooldowns must key by stable player identity and be cleaned on leave.
+- Retargeting depends on compatible skeleton/rest poses; test the actual target rig, not just the source clip.
+- IncrementAsync is atomic per key but not a substitute for a capped/idempotent transaction where metadata and supply limits must be enforced.
+- Pathfinding ComputeAsync yields and can fail; schedule it at bounded intervals and handle failure.
+- BindToRenderStep is for carefully ordered camera/render work, not heavy gameplay logic.
+- Runtime-generated KeyframeSequence registration may produce temporary IDs; do not ship those as permanent animation assets.
+- DataStoreService is durable storage, but all access must remain centralized behind the approved profile/persistence owner.
+- New Audio API objects need explicit routing/pooling; compatibility must be checked before replacing existing sound systems.
+
+Subscription, paid random-item and monetization API notes are not approvals to add subscriptions, passes or random-purchase systems.
