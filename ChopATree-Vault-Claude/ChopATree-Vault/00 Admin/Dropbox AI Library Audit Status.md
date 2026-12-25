@@ -1335,3 +1335,12 @@ Direct project lessons:
 - The source's AI-agent case study advocates independent blind review and recording failed attempts as well as successes; it is a source methodology, not proof its scoring rubric is universally valid.
 
 The current project standards already cover task handoffs, quality gates, asset pipeline integrity, release verification and recovery. This review does not authorise deletion, publish, live configuration changes, data restoration or a new game launch plan.
+
+
+### Level design and procedural generation completion — 2026-12-25
+
+- **33 Level Design:** 11/11 root files reviewed at TL;DR/checklist level, including Playtest Heatmaps. Heatmaps should use versioned map identifiers, quantised cells, aggregated counts rather than player IDs, batched writes and before/after comparison. No live player tracking or analytics pipeline is approved by this note.
+- **34 Procedural Generation:** 7/7 root files reviewed at TL;DR/checklist level, including Wave Function Collapse and its hub. Useful principles: stable seeded generation, bounded retries, global layout constraints before local solving, directed edge/socket rules, deduplicated rotations, filler tiles and measured contradiction rates. Procedural generation is not required for the current fixed six-biome map unless separately approved.
+- **40 Game Math:** all 8/8 root files reviewed at TL;DR/checklist level across probability/statistics, curves, collision/intersection, vectors, big-number precision, rotations/quaternions and interpolation/easing. Numeric representations must be selected for the actual value range; avoid lossy float32 transport for large currency/time values and use percentiles/distributions for rare outcomes rather than averages alone.
+
+No procedural map generator, heatmap collection or new analytics feature was implemented.
