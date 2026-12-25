@@ -96,3 +96,59 @@ Permitted project approach: use what is learned to create original Chop A Tree s
 The audit is complete only when the relevant files in all four folders have been inventoried and reviewed at a depth appropriate to their purpose, missing/unreadable files are listed, executable code has been distinguished from documentation and has been safely assessed, asset licences are understood, and an owner-facing report states remaining uncertainty.
 
 Until then, status remains **PARTIAL**.
+
+## Additional review pass — 2026-12-25
+
+The recursive inventory was refreshed through Dropbox. Current observed entry counts (files/folders):
+
+- AI Agent Knowledge: 1,524 files, 91 folders (1,457 Markdown; 29 PNG; 11 Python; 9 FBX; 9 Blend; 9 GLB).
+- AI Agent Vault: 42 files, 6 folders (26 Markdown, 3 JSON, 8 Python, 1 JSONL, 2 TXT, 1 Canvas, 1 PNG).
+- AI Agent Skills: six folders, zero files returned by recursive listing.
+- Complete Agent Optimization: 213 files, 18 folders (34 Markdown, 174 JSON, 1 TSV, 1 AWK, 1 SH, 1 PowerShell and 1 Python file).
+
+### AI Agent Knowledge — further material reviewed
+
+Additional content was read at TL;DR plus key mistake/checklist level across:
+
+- **03 Architecture and Networking:** server authority, remotes, abuse patterns, rate limiting, bootstrapping, server shutdown lifecycle and network ownership.
+- **02 Luau Scripting:** strict typing, scheduling/yielding and ModuleScript caching/initialization.
+- **05 UI and UX:** responsive layouts, safe areas, ScreenGui structure, HUD composition, touch gestures, menu states, accessibility, motion and large inventory lists.
+- **12 Performance Testing and Debugging:** release QA, multiplayer/device testing, mobile optimization, clock-controlled tests, migration fixtures, telemetry and leak measurement.
+- **23 Debugging Deep Dives:** reproduce/isolate/bisect, race conditions, DataStore diagnosis and client-server desync.
+- **48 Economy Design Deep Dive / 10 Game Design and Genres / 11 Monetization Publishing and Live Ops:** upgrade cost/benefit, economy simulation, drop-table math, sinks/faucets, currency architecture, progression pacing, pricing, analytics, game passes, refunds, receipt handling and random-item odds disclosure.
+- **04 Data and Persistence / 09 Gameplay Systems / 41 Multiplayer Services / 50 Team Collaboration:** session locking, autosave/shutdown, schema migrations, recovery, server-owned inventory, currency/progression systems, teleport session envelopes, server migration, code review and scope control.
+
+This pass was not a line-by-line review of every document in these folders. It does, however, extend the reviewed technical coverage substantially. The large 57 API and Concept Atlas (310 files) and 62 Engine Reference Cards (148 files) remain too large to claim complete review; targeted cards should be consulted by topic. Some folders and documents remain unreviewed.
+
+### AI Agent Vault / retrieval tooling
+
+The _tools directory was inventoried and its main Python utilities inspected structurally: vault search (BM25F-style retrieval over title/tags/TL;DR/headings/body/symptom index), index/router generation, API snapshot checking, Luau snippet compilation, fact-consistency/staleness checks, retrieval evaluation and link/atlas generation. The utilities were not executed. The committed API snapshot is dated and must not replace a current official API check.
+
+The vault's Open Questions - Whole Vault.md was read at summary level. It explicitly records conflicts between official docs, among its own notes, and uncertainties from the reference project. This reinforces the rule that dates, disputed facts and unverified values must remain labelled. The symptom index is still not fully reviewed line by line.
+
+### Complete Agent Optimization — commands, agents and hooks
+
+The command definitions (new-system, audit, assets, learn, trend-game, council), lookup and council agent definitions, hook configuration, rule table and POSIX checker were inspected. The scanner's rule set covers likely issues such as deprecated scheduler APIs, client-argument validation, InvokeClient, protected DataStore calls, player-key overwrite patterns, shutdown saves, receipt idempotency, paid-random policy checks, connection cleanup, unbounded loops and client-owned currency.
+
+These checks are heuristics, not a type checker or proof of correctness. The Windows checker and the full hook runtime were not executed. The folder does not contain a skills directory or quality-score rubric set despite the README describing those as part of the complete plugin. The benchmark folder contains 189 JSON artefacts; raw runs were not individually reviewed or re-executed. The published benchmark summaries disclose important limitations: question selection overlaps the library, graders are Claude models, sample sizes are small, some lookup token costs omit delegated sub-agent usage, and time-sensitive October 2026 facts need rechecking.
+
+### New original project documents submitted
+
+The following original Chop A Tree standards were added in the separate knowledge-integration follow-up PR branch (pending PR creation/merge at the time of this audit update):
+
+- 00 Admin/Roblox Runtime and Data Safety Standard.md
+- 00 Admin/Economy Simulation and Progression Analysis Standard.md
+- 00 Admin/Mobile UI and Release Verification Standard.md
+
+They adapt general methods into current project-specific controls and do not establish that gameplay code or assets have been implemented or tested.
+
+## Remaining work
+
+- Review the remaining AI Agent Knowledge documents by high-value topic; prioritise the API/engine cards and any unreviewed gameplay/persistence/UI/performance/production material used in a real task.
+- Read the remaining asset catalogues and inspect relevant Blend/FBX/GLB/PNG assets individually before considering use in Chop A Tree.
+- Inspect the actual contents and licensing of every separate asset pack/archive before use; the Dropbox root inventory did not include the separately referenced full pack catalogue.
+- Review AI Agent Vault index/symptom material at an appropriate retrieval depth and decide which original project-side tools would be valuable to implement independently.
+- Confirm whether the empty AI Agent Skills folders are the complete intended share or whether the skill files were omitted from Dropbox.
+- Verify time-sensitive Roblox platform/API/policy claims against current official documentation as each implementation/release task requires.
+
+Status remains **PARTIAL**. No claim is made that every file, asset, script, benchmark run or skill has been fully studied or executed.
