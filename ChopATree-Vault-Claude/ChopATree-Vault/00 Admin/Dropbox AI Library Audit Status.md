@@ -1735,3 +1735,44 @@ Selected Atlas entries reviewed in this pass: DataStore, UpdateAsync, RemoteEven
 The API Atlas and Engine Reference Cards remain large collections. This was a targeted retrieval pass, not a claim that every entry has been read. Static API snapshots are dated and are not a substitute for current Creator documentation.
 
 Coverage remains **PARTIAL**. Text review, metadata inventory, image preview, binary parsing, Blender execution, Roblox import and runtime/mobile testing are separate evidence categories.
+
+
+### Additional source review — animation, modelling, VFX, audio and UI
+
+The restarted pass also fetched and inspected these full source notes beyond prior summary-level coverage:
+
+- **14 3D Modeling:** Exporting and Validating Models for Roblox; Mesh Optimization for Mobile; Modeling Fundamentals for Games.
+- **08 Animation:** Animation Start Here hub, including its reading paths, source labels and warning that code snippets require verification.
+- **07 Lighting VFX and Audio:** VFX Design Playbook; Sound Fundamentals.
+- **05 UI and UX:** Safe Areas and Insets; Responsive UI for Phone Tablet Console and PC; Virtualized Lists and Large Inventories.
+- **18 Rigs and Skeletons:** folder-level inventory refreshed; nine rig family folders remain inventory evidence only, not binary validation.
+
+The source notes emphasize that mesh cost is not only triangle count: unique mesh/texture combinations, draw calls, transparency, texture memory, animation and simultaneous copies all matter. They also distinguish asset authoring, export, import, runtime and mobile performance as separate gates. UI references emphasize safe-area-aware layouts, capability-based input handling and avoiding one fixed desktop layout shrunk indefinitely. These principles are adapted into original project guidance, not imported as external numerical budgets.
+
+### Additional original project document committed on this branch
+
+- `00 Admin/3D Asset VFX Audio and Mobile Integration Standard.md`
+  - Defines asset briefs, silhouette/detail hierarchy, Blender export checks, pivot/scale conventions, mesh reuse, mobile rendering, rig checks, VFX readability/cost, audio permissions/mixing, mobile UI, inventory list performance and asset evidence levels.
+  - Explicitly states that the reference game's measured budgets are not automatically Chop A Tree budgets; our own target-device measurements are required.
+
+The AI Engineering Retrieval Map and AI Start Here page were updated to route modelling, animation, VFX, audio and mobile asset work to this standard.
+
+### Pet system source review
+
+The complete Pet Hatching and Following End to End worked-build note was fetched (approximately 43.8 KB) and its design, data, server, client-following, UI, testing and edge-case sections were inspected. The complete LihFolk Systems - Data and Purchase Guarantees note was also fetched and inspected. Their transferable principles are captured in the original Pet and Egg System Engineering Readiness note. Neither worked build was copied into the game or treated as tested.
+
+### Vault retrieval and API-card review
+
+- `ROUTER.md` was fetched in full; it describes task-to-topic retrieval and section-scoped reading.
+- `SYMPTOMS.md` was fetched in full (approximately 67.9 KB); its index spans camera, lighting, UI/mobile, input, animation/rigs, VFX/audio, physics, remotes, data loss/duplication, monetization, performance, scripts, tooling, modelling, streaming, security and publishing.
+- `Open Questions - Whole Vault.md` was fetched in full (approximately 27.5 KB); it documents disputed, dated and unverified platform facts. This supports the rule to preserve uncertainty and verify current APIs.
+- Selected skill companion notes for system building, DataStore safety and secure remotes were fetched and inspected.
+- Selected API atlas cards for `UpdateAsync`, `RemoteEvent`, `SetNetworkOwner` and `ProcessReceipt` were fetched. Their own content references an October 2026 API snapshot; those entries are retrieval hints, not current API authority.
+
+The complete 57 API and Concept Atlas and 62 Engine Reference Cards remain too large to claim exhaustive full-text review. The new retrieval map directs agents to relevant cards by task, and version-sensitive details must be verified against current Creator Hub documentation.
+
+### Current branch and PR status
+
+The documentation batch is included in the existing draft PR #73, branch `docs/dropbox-knowledge-audit-batch-01`. PR #73 is open and unmerged. The branch includes the original engineering manual, retrieval map, pet/egg readiness note, asset/VFX/audio/mobile standard, audit status update and AI Start Here links. Mergeability was not returned by the latest API snapshot (null); do not describe it as mergeable until GitHub confirms.
+
+No source scripts or hooks were executed. No binary rig assets were opened/imported, no Roblox code was changed, and no live place was modified.
