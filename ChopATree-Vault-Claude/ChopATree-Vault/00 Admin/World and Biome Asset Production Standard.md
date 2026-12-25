@@ -179,3 +179,20 @@ Before accepting a world or biome asset:
 ## Source note
 
 Original Chop A Tree-specific synthesis of the owner-supplied references on world building, terrain, materials, modular kits, foliage, collision, streaming, mobile art budgets and environment composition. Any version-sensitive Roblox API claim must be checked against current official documentation.
+
+
+## 13. Contributor and third-party asset handoff
+
+For any model, rig, animation, VFX, SFX, texture, code library or environment asset supplied by an outside contributor:
+
+- Write a bounded brief before work begins: intended use, style references, required files, excluded work, scale/pivot/rig requirements, performance budget, review criteria, delivery dates and revision count.
+- Record who created the work, who uploaded it, its source project/file, version/hash, export settings, Roblox asset IDs and all dependencies.
+- Require editable source files where the agreed deliverable includes them (for example, .blend plus exported FBX/GLB, texture sources, animation source and sound masters).
+- Record the ownership or licence permission that allows the experience to use, modify, upload, maintain and publish the work. Do not assume payment or upload access alone transfers every right.
+- Review third-party models and plugins for scripts, hidden dependencies, copied content and unapproved asset IDs before integration.
+- Contributors work in a separate copy or exchange source files. Do not give a contractor access to the live production place merely to deliver a model.
+- Grant the minimum group/Team Create permissions needed for the task, then remove them when the task ends.
+- Test the delivered source and exported asset against the project's scale, pivot, collision, rig, material, mobile and acceptance requirements before payment/acceptance is marked complete.
+- Preserve the source and delivery manifest so the asset can be rebuilt or replaced later.
+
+For any paid work, revenue share, licence agreement, ownership transfer or external purchase, use a written agreement and involve the owner's parent/guardian and a qualified professional as appropriate to local law. This is a production safeguard, not legal advice.
