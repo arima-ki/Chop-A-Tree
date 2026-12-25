@@ -149,3 +149,9 @@ See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]]
 
 - [[00 Admin/Animation and Rig Integration Standard|Animation and Rig Integration Standard]] — rig selection, Blender export, marker boundaries, Animator replication, interruption cleanup and mobile animation budgets.
 - [[00 Admin/VFX and Audio Production Standard|VFX and Audio Production Standard]] — server-confirmed effect timing, client-side presentation, effect budgets, sound mix and asset-permission checks.
+
+
+- [[00 Admin/Gameplay Interaction and World-State Standard|Gameplay Interaction and World-State Standard]] — authoritative zone membership, spatial checks, prompts, stump/object state transitions, carrying, inventory mutations and lifecycle tests.
+- [[00 Admin/Animation VFX and Audio Production Standard|Animation VFX and Audio Production Standard]] — cross-discipline overview and shared event-timing rules; use the detailed animation/rig and VFX/audio standards below for production checklists.
+- [[00 Admin/Animation and Rig Integration Standard|Animation and Rig Integration Standard]] — rig selection, Blender export, marker boundaries, Animator replication, interruption cleanup and mobile animation budgets.
+- [[00 Admin/VFX and Audio Production Standard|VFX and Audio Production Standard]] — server-confirmed effect timing, client-side presentation, effect budgets, sound mix and asset-permission checks.
