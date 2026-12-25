@@ -212,3 +212,62 @@ The reference library includes numerical budgets measured on one other productio
 ## Source trail and uncertainty
 
 This original standard was informed by owner-supplied reference notes on game modelling, export validation, mesh optimization, rigging, VFX design, sound pipelines, responsive UI, safe areas and large inventories. Some reference values are based on another game's measurements or platform documentation checked in October 2026. They are not project-verified budgets and must be rechecked against current Roblox documentation and real Chop A Tree mobile tests.
+
+
+## 12. World building and six-biome readability
+
+Build and test spaces from macro to micro:
+1. Blockout: routes, player scale, sightlines, spawn orientation and gameplay distances.
+2. Primary forms: large silhouettes, biome boundaries and landmarks.
+3. Composition: focal hierarchy and clear routes.
+4. Medium props: repeated structures and gameplay-readable objects.
+5. Small detail: only after the earlier layers work.
+
+For each biome, maintain a short art brief with its identity, landmark, silhouette/shape language, accent palette, lighting/atmosphere intent and explicit exclusions. Neighbouring biomes should be distinguishable by more than a colour swap. This is a production method, not an approval of any particular art direction.
+
+Test the six-biome chain from spawn and from travel paths. Make sure landmarks do not visually merge, gameplay targets remain readable, and decorative detail does not obscure trees, stumps, plots or navigation.
+
+## 13. Terrain, collision and materials
+
+Choose terrain or meshes by gameplay and visual purpose; do not force every environment surface into one technology.
+
+- Use simple invisible colliders for common walkable surfaces; keep visual detail separate from collision.
+- Turn off CanTouch and CanQuery on decoration that does not need interaction.
+- Use complex collision only where detailed physical interaction genuinely requires it.
+- Keep material variants and texture sets named and documented; understand whether TextureID or SurfaceAppearance controls the visible result before editing a material.
+- Avoid destructive material/terrain upgrades without a backup and replacement plan.
+- Keep terrain materials and global overrides consistent across all six biomes.
+
+## 14. Texture and geometry budgets
+
+Track more than triangle count:
+- Unique mesh assets and material slots.
+- Texture resolution and total texture memory.
+- Draw calls and transparent overdraw.
+- Collision geometry complexity.
+- Number of simultaneous instances and animated parts.
+- Shadow-casting parts and lighting cost.
+
+Atlases, trim sheets and shared material variants can reduce unique texture/material use. Repeated props should usually be one uploaded mesh cloned many times. Do not create a unique texture for every copy.
+
+The source library contains a 20,000-triangle per-object recommendation and texture-size rules from another project and platform snapshot. These are not universal guarantees or Chop A Tree acceptance limits. Validate current Roblox import constraints and profile the actual six-biome map on the target Android device.
+
+## 15. Level of detail and instance streaming
+
+- Use LOD/distance visibility for large environments and repeated distant props where it measurably helps.
+- Keep models atomic only where partial streaming would break a gameplay object or building.
+- Mark only truly essential objects persistent; excessive persistence defeats streaming's memory benefit.
+- Test arrival/teleport/plot transitions with destination streaming and ensure clients tolerate missing streamed instances.
+- Avoid oversized streaming radii chosen only to hide loading issues.
+- Compare memory and visual pop-in on low-end hardware.
+
+## 16. Procedural generation and reproducibility
+
+If procedural generation is approved later:
+- Use deterministic seeded randomness per purpose.
+- Derive chunk/region seeds from stable coordinates so one region can be regenerated without changing the rest.
+- Separate generation rules from placement data.
+- Preserve flat, accessible gameplay areas and validate collision.
+- Record generator version and seed with any saved generated layout.
+
+Procedural generation is not required or approved by this standard; do not introduce it just because the reference library contains a generator workflow.
