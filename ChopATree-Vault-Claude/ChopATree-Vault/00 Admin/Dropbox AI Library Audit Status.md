@@ -1170,3 +1170,16 @@ Transferable observations:
 - No paid ad campaign, creator deal, competitor asset use, paid random system or unapproved retention mechanic is proposed by this review.
 
 These sections are design/marketing references, not engineering authority and not approval to change Chop A Tree's art direction or monetization.
+
+
+### GitHub integration status correction — 2026-12-25
+
+The owner confirmed PR #68 was merged. PR #69 was also subsequently merged into `main`:
+- PR: https://github.com/arima-ki/Chop-A-Tree/pull/69
+- Merge commit: `7110fc326a9bcbb3bd5b98b841c0c334975b4bfe`
+- Final PR state at verification: closed, merged, not a draft.
+- 12 changed files; 2,834 additions; 0 deletions.
+
+The merged PR includes the project-specific standards and navigation updates listed in its description. Earlier draft wording in the PR description saying it remained a draft is stale; the actual GitHub metadata confirms it was merged.
+
+This records documentation integration only. It does not mean all Dropbox content was mirrored, all source claims independently verified, or any Roblox implementation was performed.
