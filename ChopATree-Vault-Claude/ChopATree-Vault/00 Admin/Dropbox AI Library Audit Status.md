@@ -2174,3 +2174,26 @@ Important lessons:
 - Server restart notifications can support early drain/save coordination, but they are not a replacement for BindToClose or session ownership.
 
 Some API Atlas notes combine official facts, reference-project measurements and recommendations. Each category must be kept distinct; platform values and deprecated names require current verification.
+
+
+### API and Concept Atlas — tenth targeted pass
+
+Twenty additional cards were fetched and inspected:
+- Color3; Drop Rates; Team Create; ViewportSize; Tilemaps.
+- GetRequestBudgetForRequestType; Leaderboards; Battle Pass; ResampleMode; ForceField.
+- TeleportAsync; Teams; Fixed Timestep; KeyframeSequence; Heartbeat.
+- GetMarkerReachedSignal; RemoveAsync; BulkMoveTo; Private Servers; InputAction.
+
+Key lessons:
+- Read/write budgets must inform background DataStore jobs; throttle and stagger rather than burst.
+- Leaderboards are public projections; profile data remains canonical and privacy/deletion requirements apply.
+- Drop rates and economy configuration are product decisions; document and review changes, never silently alter them.
+- InputAction and device-aware binding can unify input, but adoption requires checking current API availability and compatibility with the existing mobile controls.
+- A fixed-step loop is not automatically needed for every game system; use it only for simulation that needs stable time steps.
+- Keyframe markers are presentation timing cues; they must not be the only authority for a reward or damage event.
+- BulkMoveTo is an optimization only after profiling confirms many-part movement is a bottleneck.
+- TeleportAsync is server-side and requires error handling, but Studio/private test limitations mean separate approved test evidence is required.
+- Tilemap and private/reserved-server concepts are not relevant to the current six-biome plot foundation unless product scope changes.
+- Color3 conversion between Roblox and DCC tools must account for color-space differences.
+
+No battle pass, paid random item, teleport, private server, team mode or new input architecture was introduced.
