@@ -996,3 +996,23 @@ Transferable production requirements:
 - These business/legal documents explicitly say they are not legal advice. For paid agreements, revenue shares, licences or ownership transfers, involve the owner's parent/guardian and appropriate qualified advice before committing.
 
 The World and Biome Asset Production Standard was expanded with a contributor/third-party asset handoff section. This creates a general acceptance process only; no external contract, asset purchase, contributor access, payment or ownership transfer was initiated.
+
+
+### Gameplay Systems section completion — 2026-12-25
+
+All **41/41** notes in 09 Gameplay Systems were reviewed at TL;DR level, including the earlier in-depth reads of inventory, carrying/throwing, hitboxes, spatial queries, physics assemblies, currency/progression, prompts/interactions and RNG.
+
+The remaining notes covered NPC behaviours, AI director budgets, squads/attack tokens, round spawning, damage order, enemy archetypes, kill credit, camera systems, pathfinding and fallbacks, downed/revive states, parkour, map voting, vehicle camera effects and ambient wildlife.
+
+The cross-cutting observations:
+- Zone membership should be resolved from server-side point-in-volume/spatial query logic with deterministic priorities/hysteresis. Do not depend on Touched/TouchEnded as the sole zone source.
+- Player-chosen interactions use prompts; touch events are for physical contact and must be deduplicated; every interaction checks distance, ownership, state, rate/cooldown and server-side outcome.
+- Carrying/throwing is a multi-step state transition with one guarded release path for death, disconnect, interruption, zone change and failed setup. The current Chop A Tree stump rules remain the source of truth.
+- Hitboxes/damage use server-owned stats and one damage/interaction pipeline. Client markers/animations are feedback, not proof of a hit.
+- Server NPCs are only appropriate where their decisions affect gameplay. Cosmetic wildlife, pets and ambience should be client-side where possible, distance-gated and pooled/bounded.
+- NPC AI and physics work should use tick budgets, distance/zone gating, cleanup and explicit ownership. Do not add vehicle, combat, shooter, survival or parkour features from unrelated examples.
+- Weather gameplay effects are server-owned; clients render/interpolate. Client-rendered fog cannot determine sight or rewards.
+- Round/quest/timer state uses server timestamps and server-observed completion, not client clock or client-reported “done”.
+- Damage/status-effect math needs a single documented order of operations and one owner per affected stat. Do not allow multiple systems to write WalkSpeed/Health independently.
+
+This 41/41 mark refers to summary-level review, not implementation or verification of all examples.
