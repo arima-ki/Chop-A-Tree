@@ -1354,3 +1354,19 @@ The first 10 of 41 notes in 09 Gameplay Systems were re-read at TL;DR/checklist 
 - Most combat, police, round-spawn and gun-specific mechanics are not part of Chop A Tree's approved scope. Their architecture patterns are reference-only.
 
 Coverage for 09 Gameplay Systems remains in progress; this batch is not a complete review of the 41-note section.
+
+
+### Gameplay Systems targeted review — batch 2 of 4 — 2026-12-25
+
+The next 10 of 41 notes in 09 Gameplay Systems were reviewed at TL;DR/checklist level:
+- Tools and Inventory Systems; Damage Formula Pipeline; Spawning Teams and Rounds; Physics Assemblies and Constraints; Hitboxes and Hit Detection; Enemy Archetype Kit; Kill Credit/Assists; Camera Obstruction; Visual AI Debugging; Characters and Humanoids.
+
+Chop A Tree-relevant lessons:
+- Persistent inventory is profile data; Roblox Tool objects are only an equipped/held representation. The server validates ownership, catalogue identity, cooldowns, capacity and every bulk/destructive path.
+- Plan economic/state mutations before applying them; avoid yielding between validation and commit. Use one transaction owner and idempotency keys.
+- All gameplay damage should pass through one canonical server pipeline, with documented order and per-swing target deduplication. Client animation markers can align presentation, but are not a security boundary.
+- Server owns gameplay-critical physics assemblies; character-carried decorative props should not accidentally alter assembly mass/root selection.
+- Debug visualisation should be client-side, opt-in, distance/selection-limited and fed by bounded records; do not create permanent neon debug geometry in the live world.
+- Spawn/round systems are state machines, but the current Chop A Tree world is not a round-based game.
+
+Coverage for 09 Gameplay Systems is now 20/41 notes in this continued pass; remaining 21 are not yet reviewed in this pass.
