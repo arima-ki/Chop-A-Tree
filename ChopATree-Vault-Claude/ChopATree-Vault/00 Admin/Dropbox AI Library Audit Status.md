@@ -2129,3 +2129,26 @@ Key findings:
 - FBX/GLB export scale and leaf-bone settings must be tested against the actual source rig; the reference's default format choices are not universal.
 
 The API Atlas is still being reviewed in targeted batches. No policy setting, purchase product, daily reward, live-ops event, group permission or gameplay feature was changed.
+
+
+### API and Concept Atlas — eighth targeted pass
+
+Twenty further entries were fetched and inspected:
+- KeyframeSequenceProvider; BillboardGui; Actor; AvatarEditorService; VehicleSeat.
+- AssemblyAngularVelocity; Parallax; Replication; Open Cloud; UnreliableRemoteEvent.
+- ChangeHistoryService; Lerp; Strict Type Checking; Instance; TeleportService.
+- Destroying; Maturity Labels; RequestAsync; TopbarInset; FaceControls.
+
+Lessons captured:
+- UnreliableRemoteEvent is for replaceable/loss-tolerant data only; it may drop or reorder messages and must not carry canonical state.
+- Actor messages are within one server/client execution environment, not network remotes; parallelism is not automatic and requires profiling.
+- Replication is approximate and late joiners need explicit state reconstruction.
+- Instance/Destroying and player/character lifecycle connections need cleanup ownership.
+- BillboardGui/SurfaceGui visibility distance and input behavior should be deliberate; world-space UI can become a large mobile cost.
+- TopbarInset/safe-area values can change at runtime; do not cache one startup measurement.
+- ChangeHistoryService is an edit-time plugin workflow, not a runtime rollback mechanism.
+- Open Cloud credentials, HTTP headers and external request retries require server-side secret handling and least privilege.
+- TeleportService testing has platform-specific limitations; no live teleport test is implied.
+- AvatarEditorService, dynamic head and face controls are optional avatar systems, not required by the current pet/game scope.
+
+Dated age-rating, maturity, platform policy and API rename statements are not adopted as current facts without checking Roblox's current official policy/reference pages.
