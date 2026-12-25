@@ -4,7 +4,7 @@ tags:
   - game
   - economy
 created: 2026-12-12
-updated: 2026-12-21
+updated: 2026-12-25
 authority: Nugget Concept Master Guide v1.4; owner decisions D39-D55
 ---
 
@@ -164,3 +164,20 @@ Do not implement or tune these from stale data:
 7. Colossal shared-reward and contribution-bonus numbers.
 8. Global leaderboard metric formulas and update cadence.
 
+
+
+## 10. Economy Engineering work order — calculation-first (owner priority 2026-12-25)
+
+The owner has set a new near-term work-order priority: complete the mathematical economy foundation **before implementing the remaining gameplay systems**. This is a calculation, documentation and simulation assignment; it does not change the active design authority or the phase feature definitions.
+
+See [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Engineering Foundation|Economy Engineering Foundation]] for scope, deliverables and acceptance criteria.
+
+Rules for this work:
+- Treat this file and Master Guide v1.4 as source material; do not silently replace OPEN or PROPOSED entries with guessed values.
+- Derive technical formulas and conversions where the approved design gives enough information. Surface genuine game-design choices for the owner.
+- Record formulas, source references, units, worked examples, bounds, interactions, rounding, assumptions and simulation evidence.
+- Use documentation and isolated calculations only. No Roblox scripts, Config edits, gameplay services, UI, asset changes, Rustudio place changes, publishing, product IDs, purchases or production data operations are authorized.
+- The Master Guide's 8-hour base offline cap plus approved totem extensions is distinct from the proposed 9-hour coin-pack income basis. Do not conflate them.
+- Economy calculations must receive independent mathematical review before a separate implementation task is proposed.
+
+This work order is a preparation gate. A completed formula or simulation is not a gameplay implementation or proof of live behavior.
