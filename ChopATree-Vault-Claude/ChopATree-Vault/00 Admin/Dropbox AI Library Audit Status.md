@@ -1823,3 +1823,22 @@ High-value engineering reminders from these cards:
 **Staleness warning:** These cards contain API names, deprecation guidance, numerical limits and platform behaviors tied to an October 2026 snapshot. Some cards reference newer or changed members. They are useful retrieval hints but are not treated as current official API truth. Before using any specific member/signature/limit, verify it against current Creator Hub API documentation and the actual Studio environment.
 
 This is a targeted card pass, not the full 148-card set. The remaining cards and nested category folders still need review or documented exclusion.
+
+
+### Luau architecture and runtime review — additional pass
+
+The following six reference notes in the 62 Engine Reference Cards / 02 Luau Scripting folder were fetched and inspected in full:
+- Luau Language Essentials.
+- Luau Type System and Strict Mode.
+- Module Scripts and Requiring.
+- Task Library Coroutines and Yielding.
+- Error Handling - pcall xpcall and Promise Patterns.
+- Events Signals and Connections.
+- Parallel Luau and Actors.
+- Luau Performance Patterns with Benchmarks.
+
+The source material adds important distinctions: static type annotations do not validate remote payloads at runtime; ModuleScript caches are per Luau VM; module top-level yields and cyclic requires create initialization hazards; spawned tasks are separate error boundaries; long-lived event connections need explicit ownership/cleanup; deferred events require state revalidation; and Parallel Luau should be used only after profiling and thread-safety analysis.
+
+An original project-specific companion, `00 Admin/Luau Architecture and Runtime Reliability Standard.md`, was added and linked from AI Start Here and the AI Engineering Retrieval Map. It preserves the project's existing architecture and does not introduce a new framework/dependency.
+
+**Count correction:** The prior Engine Reference Cards pass listed 24 cards; the Luau folder pass adds eight more, for 32 targeted full-card fetches/inspections recorded across this continuation. The total 148-card corpus is still not fully reviewed.
