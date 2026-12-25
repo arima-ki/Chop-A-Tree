@@ -235,3 +235,24 @@ The source Skeleton Library states that the rigs have not been imported into Rob
 - Confirm the experience-owning group/user owns or has permission for every animation asset ID.
 - Inspect every moving prop's Motor6D/attachment, mass, collision and query flags.
 - Measure track count, procedural work and effect count on a low-end phone with multiple players/pets in view.
+
+
+## 19. Procedural motion, IK and spring safeguards
+
+- Use inverse kinematics only where a clear contact/target requirement exists; authored animation is often cheaper and more predictable for simple motion.
+- Clamp all geometric inputs before inverse trigonometry and guard zero-length vectors; unreachable targets must degrade gracefully rather than produce NaN transforms.
+- Maintain a stable pole/bend direction and joint limits; avoid per-frame branch flips and wrist/elbow discontinuities.
+- IK chains use rig attachment/joint frames and measured segment lengths, not assumptions about part centres or world axes.
+- IK enable/disable transitions should blend weight rather than snap; do not allow a solver to control the whole body when only a limb is intended.
+- Springs and smoothing must be frame-rate independent, handle large dt spikes and avoid cumulative drift.
+- Procedural joint writes occur in the correct simulation phase and compose with the Animator from a known base. Never repeatedly multiply onto last frame's Transform without restoring/recomputing the base.
+- Use one controller per property/joint and a clear priority/arbitration order for locomotion, action, carry and external control.
+
+## 20. Import/build pipeline idempotency
+
+- Separate offline source preparation, import, prepare/validation, ID assignment, runtime install and final release.
+- Import into a scratch/staging location; never mutate the only source asset.
+- Identify assets by stable manifest/content metadata rather than selection or ambiguous names.
+- Prepare/build steps must be safe to run twice and report missing clips, missing joints, invalid markers, bad scale/axis and duplicate IDs.
+- Keep source clip archives and a mapping from each runtime clip to its original source and version.
+- Large scripted asset batches require an inventory, backup and owner approval; inspect readers/references before removing anything.
