@@ -246,3 +246,36 @@ Additional QoL/pipeline findings:
 ## Current review boundary
 
 This continued review adds targeted, high-value coverage. It still does not mean all 1,457 Markdown files, 174 JSON files, all scripts, all images, all models, all animation/audio assets, or all benchmark records have been individually read, executed, imported or validated. The six AI Agent Skills folders were still empty in the Dropbox listing. Status remains **PARTIAL**.
+
+
+### Remaining AI tooling, UI design and Studio-plugin notes — 2026-12-25
+
+Additional AI-tooling notes reviewed at summary/checklist level: AI in Roblox Development Overview, Roblox Studio Assistant, AI Code Assistants for Luau, Evaluating AI Tools, Token Cost Benchmarks, What AI Models Get Wrong in Roblox, Windows Tooling Pitfalls, Obsidian Vaults for AI Agents, Local vs Cloud AI privacy, and Roblox Generative AI (Cube Mesh/Texture Generation).
+
+The general lesson: evaluate tools on real backlog tasks using time-to-accepted-result, not generation time; require acceptance criteria before testing; log attempts/fixes/integration/escapes; inspect data flows and permissions; do not expose secrets or unreleased code to a third-party tool without reviewing its data handling; and distinguish output generation from verification. A tool's benchmarks and quality claims remain vendor/source claims until independently reproduced.
+
+The LihFolk UI Design System and its spec were inspected, as were Studio plugin security/permissions and selection/bulk-edit guidance. The LihFolk visual style is proprietary/reference-specific and has **not** been adopted as Chop A Tree's art direction. Reusable principles are centralized design tokens, one owner per visual property, accessible state cues, touch targets, safe-area separation, idempotent painters and device checks. Plugin advice reinforces that permission prompts are not a sandbox; plugin capabilities/domains must be audited and any bulk edit must respect protected selections and rollback.
+
+### Additional Vault index and conflict audit
+
+- INDEX.md contains 1,505 lines grouped across the 60 named sections (including 01–62 with gaps); INDEX_SLIM.md contains 1,504 lines. These are navigation/search indexes, not source specifications.
+- SYMPTOMS.md contains 305 symptom-to-cause/fix entries across 20 categories. It is a useful debugging index but its summaries point to source notes; read those notes before applying a fix.
+- Open Questions - Whole Vault contains 18 platform-change rows, 37 docs-vs-docs disagreement rows and 7 docs-vs-reference-project disagreement rows, plus additional dated rounds of unresolved issues and unverified items.
+- Example disputes include texture limits, engine defaults, memory/profiler tooling, DataStore budget revisions, Studio/Team Create behaviours, AI platform limits, Blender export unit conventions and publishing APIs. The file's resolutions are the source authors' own research snapshots and are not independently re-verified in this audit.
+- roblox_facts_2026.json was inspected structurally. Its embedded API snapshot is dated 2026-10-27; it has 83 deprecated/renamed API mappings, 27 limit facts, 29 date entries, plus budgets, policy thresholds, monetization, discovery and unverified sections.
+- The source-generated consistency report states 39 tracked facts / 0 contradictions / 0 stale stamps as of 2026-10-29; the API checker report states 0 findings against its dated snapshot; the snippet report states 1,831 compiling blocks and 11 allowlisted fragments. Reports were inspected but not rerun. Their clean results only apply to the configured checks and that source snapshot.
+
+### Skill-package presence — confirmed limitation
+
+- AI Agent Skills has six root folders (UI, Roblox Debugging, Quality Score, VFX, Worldbuilding, Figma), but recursive listings returned no files.
+- AI Agent Vault contains ten readable skill companion documents and their start-page descriptions. These are human-readable guides, not necessarily the actual executable skill folders.
+- The index references a section 31 AI Skills for Roblox, but that path did not exist in the supplied Dropbox namespace during lookup.
+- Complete Agent Optimization README advertises a full skills/ and quality-score/rubrics package, but the supplied folder inventory has no skills/ directory and no rubric files. Do not claim the complete plugin was installed or available from this share.
+
+### Additional gameplay and worked-build notes reviewed
+
+- Gameplay systems: zone detection, physics assemblies, hitboxes, characters/Humanoids, carrying/throws, quests, stacking effects, progression, currencies, RNG/drop systems, click/prompt/touch interactions, combat architecture, gameplay weather and ambient creature AI.
+- Worked builds: saved inventory, pet hatching/following, shop/receipts, global leaderboards, survival gathering/crafting/placement, daily rewards, rebirth/prestige, round loops, quest chains, code redemption, melee combat, and roleplay paychecks.
+- Key cross-cutting practices: stable string UIDs for owned items; do not store Instances in profile data; one player-data writer; one receipt handler; server-observed progress and claims; no yield between a critical eligibility check and mutation; all-or-nothing crafting/gathering; deterministic sorted inventory; bounded physics/network ownership; no duplicate grants; client-only pet/ambient presentation where possible; and cleanup on leave/death/respawn.
+- These are example architecture patterns, not production-ready modules for Chop A Tree. Their service names, profiles, remotes, folder hierarchies and configuration must be mapped to the current unified backend before reuse.
+
