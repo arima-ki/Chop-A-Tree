@@ -2016,3 +2016,29 @@ Notable cross-checks:
 - Particle bursts and audio should be routed through shared quality/mix controls; source per-emitter particle counts are not adopted as Chop A Tree budgets.
 
 This is still a targeted selection, not a full review of the 57 Atlas corpus.
+
+
+### API and Concept Atlas — third targeted pass
+
+Twenty additional Atlas entries were fetched and inspected:
+- Random Seeds; MicroProfiler.
+- InputBegan; GetAttributeChangedSignal; GetInstanceAddedSignal.
+- Triggered; MaxActivationDistance; TouchEnded.
+- FloorMaterial; ChangeState; SetStateEnabled.
+- PreRender; PreSimulation.
+- Workspace; Model; Vector3; Part.
+- ViewportFrame; ScrollingFrame; UIStroke.
+
+Practical takeaways:
+- A deterministic seed only reproduces results when generator code, version and input data are also stable.
+- Profile before optimizing; inspect real frame work and memory.
+- CollectionService added signals do not cover already-tagged instances; process existing instances and removals too.
+- ProximityPrompt activation still needs server distance, ownership and state checks.
+- Touched/TouchEnded are not robust zone-state authorities; use a deliberate spatial/zone resolver.
+- Humanoid state changes may be ownership-side-specific and some settings do not replicate; verify before using.
+- Use RunService phases deliberately; keep render callbacks visual-only and lightweight.
+- Do not save Vector3/CFrame directly in player profiles; serialize explicit primitive components and validate.
+- A ViewportFrame per inventory cell can multiply scene rendering cost; prefer pre-rendered icons unless live 3D preview has clear value.
+- World-space UI needs visibility distance and streaming-safe lookup.
+
+These are index-card reminders, not complete API references. Version-sensitive behavior remains subject to current official documentation and runtime tests.
