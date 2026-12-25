@@ -1,0 +1,162 @@
+---
+title: Animation and Rig Integration Standard
+tags: [animation, rigging, blender, asset-pipeline, gameplay, mobile]
+created: 2026-12-25
+updated: 2026-12-25
+status: active-guidance
+authority: Nugget Concept Master Guide v1.4; approved gameplay/asset decisions
+---
+
+# Animation and Rig Integration Standard
+
+## Purpose
+
+This standard governs animation work for Chop A Tree's player characters, axes/tools, pets, creatures and other animated assets. It adapts external animation and rigging references into project-specific rules. It does not approve new combat mechanics, rigs, art direction or animation scope.
+
+## 1. Separate gameplay state from animation presentation
+
+The server owns gameplay state and outcomes. Animation is presentation.
+
+For chopping:
+- The player input starts immediate local feedback (animation anticipation, sound or a small effect) so the control feels responsive.
+- The server validates equipped axe, chopping state, target tree identity, range, ownership/biome constraints, rate/cooldown and current tree state.
+- The server decides when a chop is accepted, applies the approved damage/value calculation and emits the authoritative result.
+- The client may use animation markers for local trails, contact sounds, camera feedback and impact particles.
+- A client marker must never award coins, change tree HP, create a stump, determine rarity, or authorize a chop.
+- The approved swing cadence and tree/axe formulas remain in the Master Guide; do not derive them from clip length or change them to fit an animation.
+
+This general rule applies to every future action: local animation starts promptly, the server confirms the result, and clients correct presentation if the request is rejected.
+
+## 2. Choose the right rig
+
+Before authoring clips, declare the rig type and why it is appropriate:
+
+- **R15 character:** use the intended Roblox R15 joint/attachment conventions. Preserve required names and hierarchy.
+- **Tool/axe:** use a small, intentional rig attached to the character's hand through the chosen grip/joint arrangement. Do not animate an entire character for a small tool effect.
+- **Pet/creature:** choose Bone-skinned mesh, Motor6D/parts, or a simple AnimationController rig based on actual deformation needs.
+- **Static prop:** do not add a rig or per-frame animation if a simple tween/transform is enough.
+
+Do not add a Humanoid to every small creature merely to play idle motion. Use an appropriate lightweight rig and keep cosmetic followers client-rendered where possible.
+
+## 3. Rig naming and hierarchy
+
+- Define a stable rig family before making many related creatures.
+- Members of a family keep the same bone/joint names, hierarchy, bone roll and reference orientation.
+- Keep unused family bones only when the shared clip pipeline expects them; do not silently remove or rename a bone.
+- Maintain a clear root and documented forward/up axes.
+- Keep the rig's reference scale and rest pose fixed after production clips are authored. Rest-pose or roll changes require clip re-export and re-validation.
+- Preserve the R15 names and attachments expected by built-in character scripts where the asset uses R15.
+
+A matching name is not enough if bone roll, rest pose or orientation differs.
+
+## 4. Blender authoring and export
+
+For any Blender-made animated asset:
+
+- Keep the authoritative .blend file, linked textures, scripts and export settings.
+- Apply scale and intended transforms; use a documented origin/pivot and facing convention.
+- Keep the armature/root at the agreed origin and place feet or base contact at the documented ground plane.
+- Normalise weights and keep a deliberate influence limit appropriate to the target importer.
+- Avoid unnecessary leaf bones in FBX; verify current importer behaviour rather than stacking scale/axis corrections.
+- Export a tiny calibration clip first. It must reveal forward axis, up axis, unit scale, root motion and bone roll.
+- Export test formats to a scratch project/place. No automatic upload during a test import.
+- Record Blender version, exporter version, format, export preset, source hash, unit convention and asset ID.
+
+FBX and GLB may take different paths through importers. Do not assume the same axis/scale/animation behaviour without testing.
+
+## 5. Animation authoring brief
+
+Every clip should have a written spec before production:
+
+- Clip ID and rig family.
+- Gameplay/presentation purpose.
+- Start state and end state.
+- Length and intended playback speed range.
+- Priority and blend behaviour.
+- Key poses and silhouette requirement from the actual gameplay camera.
+- Markers and their meanings.
+- Whether the clip loops, can be interrupted or blends into another clip.
+- Required fallback if the clip cannot load.
+
+For Chop A Tree, likely relevant clip families include idle/locomotion, axe equip/hold, chopping anticipation/swing/recovery, stump carrying/holding, seed/egg/pet presentation and short UI/effect transitions. These are examples of likely asset categories, not approval of new gameplay.
+
+## 6. Markers and event handling
+
+Markers may coordinate presentation. They are not a security boundary.
+
+- Use stable marker names and a central list of allowed names.
+- Use animation markers for local effects such as trail on/off, footstep sound, impact flash, camera impulse and a confirmed-action flourish.
+- Connect marker listeners once per track/owner and disconnect them when the track ends or the rig is destroyed.
+- Avoid duplicate effects when both a full-body and an upper-body track are active.
+- If an effect needs server confirmation, wait for the server result and use that result's target/position/sequence; do not assume the local marker means the server accepted the action.
+- Server timing for gameplay uses explicit server-side tables/config and approved cadence. Do not use a client marker's timestamp as the hit time.
+- Marker behaviour must be tested at slow/fast playback speeds and on the owning player and remote viewers.
+
+## 7. Animator ownership and replication
+
+- Use the correct Animator under the intended Humanoid or AnimationController.
+- For player characters, ensure the Animator is created on the server and use the supported replication path for that character.
+- For non-player rigs where other clients need to observe the animation, verify the current server-started replication behaviour.
+- Do not create duplicate Animators to work around a missing asset permission or rig mismatch.
+- Cache loaded tracks per Animator/clip; avoid repeatedly loading the same clip each time it plays.
+- Use explicit track priorities and blend weights. A tool-hold animation should not accidentally override movement or a higher-priority action.
+- Verify exact API names and replication behaviour against current Roblox docs before implementation.
+
+## 8. Animation state and interruptions
+
+Every action clip must handle:
+- Player death/respawn.
+- Tool unequip.
+- Stump drop/store/transfer.
+- Target disappearing or becoming invalid.
+- Player leaving a zone.
+- New action cancelling the old one.
+- The animation asset failing to load.
+- The character rig being replaced or respawned.
+
+Every connection, track, procedural controller and temporary instance needs a clear cleanup owner. Never leave a marker listener or state flag active after the action ends.
+
+## 9. Animation LOD and mobile performance
+
+Animation LOD may reduce pose-writing and cosmetic procedural layers at distance. It must not skip authoritative gameplay time or state transitions.
+
+- Keep the server's gameplay state machine independent of whether a remote character is visually updated.
+- Cosmetic trails, footstep particles and tiny secondary motion may be suppressed at distance.
+- Do not let a distant character's skipped pose update suppress a gameplay event or change damage timing.
+- Limit simultaneous tracks, procedural IK, spring chains, secondary motion, particles and moving decorative parts.
+- Measure on a low-end phone with multiple players and pets/creatures in view.
+- Avoid replicating per-frame presentation data unless a tested requirement demands it.
+
+## 10. Animation acceptance checklist
+
+- [ ] Rig type and family documented.
+- [ ] Hierarchy, names, rest pose and bone roll verified.
+- [ ] Forward/up axis and unit scale checked with a calibration clip.
+- [ ] Source .blend, textures and export settings retained.
+- [ ] Published asset owner/permissions verified in the game-owning experience.
+- [ ] Clip loads in a published/private test experience; nonzero length verified.
+- [ ] Priority, blend and end pose checked over locomotion/idle.
+- [ ] Markers named and fired once; duplicate listeners absent.
+- [ ] Server gameplay result does not depend on client marker.
+- [ ] Interruptions, death, respawn, unequip and invalid target clean up correctly.
+- [ ] Tested at actual gameplay camera distance and on a low-end phone.
+- [ ] Track count, effect count and per-frame work remain bounded.
+
+## 11. Asset ownership and release
+
+- Upload animations under the experience-owning group or confirm explicit permissions for that experience.
+- Do not depend on a contractor's personal asset IDs without a stable permission and handover plan.
+- Keep an animation manifest: clip ID, rig family, source file, version/hash, marker list, owner/uploader, asset ID, permission status, gameplay role and test evidence.
+- Verify every clip in a private/published test experience before production use.
+- Keep a rollback mapping to the previous clip version.
+
+## 12. Chop A Tree boundaries
+
+- This document does not add new gameplay mechanics or change chopping cadence, axe damage, tree health, growth or stump rules.
+- The current owner-approved axe/tree formulas and server-authoritative gameplay architecture remain the authority.
+- Do not import the sample nine rig families or external combat-animation systems wholesale.
+- New asset work must follow the approved scope and coordinate with whoever owns the current asset/place task.
+
+## Source note
+
+Original Chop A Tree-specific synthesis of owner-supplied animation, rigging, Blender export, marker, replication, animation asset permission, LOD and performance references. Many source API details are dated October 2026 and must be independently checked against current Roblox documentation.
