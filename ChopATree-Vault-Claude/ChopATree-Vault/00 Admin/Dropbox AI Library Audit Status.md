@@ -943,3 +943,20 @@ The toolchain assumes Python, a local filesystem, a Luau compiler binary and Git
 - A key lesson across these examples is that “no yield during mutation” prevents interleaving but does not itself guarantee durable atomicity. Plan the complete transaction, use a reliable return contract, record idempotency state and only announce success/acknowledge after the authoritative save protocol succeeds.
 
 The Runtime and Data Safety Standard was expanded with a new section requiring all-or-nothing multi-resource transactions for item sales, egg hatches, stump conversions, bundles and receipts.
+
+
+### Debugging Deep Dives review — 2026-12-25
+
+All **9/9** notes in 23 Debugging Deep Dives were reviewed at TL;DR/checklist level. The highest-value methods were read more deeply:
+
+- Reproduction: write exact start state, steps, expected/actual, attempts/failures, test environment, device, client count, latency, place version. Increase failure frequency with controlled conditions, not guesses.
+- Isolation: find the first incorrect value/state, identify SERVER/CLIENT/BOTH, inspect both DataModels, and reduce code or data only in a copy.
+- Bisection: disable scripts only in a separate copy; preserve dependencies; record each midpoint; use Git/version history to narrow the change window.
+- Race debugging: enumerate yields and deferred events between cause and symptom; connect lifecycle events first and enumerate existing players/instances afterwards with idempotent guards; re-check Character identity after yields; do not use arbitrary sleeps as load-order fixes.
+- DataStore diagnosis: inspect budgets and key versions; verify via uncached reads; distinguish throttling, failed saves, stale overwrites and session lock contention; do not remove or alter live locks without an approved recovery procedure.
+- Client/server desync: classify missing, stale, divergent or out-of-order state; give each shared state one channel; persistent state is server-authored and reconstructible for late joiners, one-time events are separate, private inventory goes to the owner only.
+- Physics diagnosis: identify assembly boundaries, root, mass, anchored state and network owner before editing motion code; use two or more clients to investigate ownership handoffs.
+- UI diagnosis: inspect ancestor ZIndex/DisplayOrder, safe insets, overlays, clipping, actual input path and device-sized play mode—not only Edit mode.
+- Live-server diagnosis: log place version/job tag, bound and sample log telemetry, keep state dumps read-only and gated, and use feature flags/kill switches only under the project's approval rules.
+
+The AI Agent Task and Handoff Protocol now includes a formal reproduction/debugging evidence record and a reproduce → isolate → bisect → fix → regression-test workflow.
