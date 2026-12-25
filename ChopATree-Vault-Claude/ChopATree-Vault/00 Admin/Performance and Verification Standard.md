@@ -67,3 +67,38 @@ Use MicroProfiler/Script Profiler to identify the expensive category before chan
 - Every release checklist row needs evidence; skipped tests remain SKIP, not PASS.
 - Keep known issues and unverified risks explicit.
 - No production release recommendation until mobile usability, economy, persistence, remote security, purchases, analytics, error rates and recovery have evidence.
+
+
+## 8. Deterministic test seams
+
+- Pure economy, progression, drop, validation and migration logic should accept dependencies such as clock and RNG as inputs.
+- Time-based systems use one injectable clock abstraction; test just before, at and after expiry/reset boundaries without waiting real hours.
+- Randomized systems use injected seeded Random instances in tests; production reward randomness remains server-owned.
+- Fakes must model both success and failure, including throttling, timeout, unknown write outcome and duplicate callback delivery.
+- Prefer testing pure decisions directly, then a smaller number of engine integration tests that verify Roblox behavior.
+
+## 9. Multiplayer and persistence verification
+
+- Test each multiplayer feature with two clients in both join orders; include late join, leave/rejoin during interaction and network latency.
+- Test duplicate and concurrent requests, stale requests, slow/failing saves, full inventory, death/respawn and player departure.
+- Verify saved data read back after test scenarios; in-memory state alone is insufficient for persistence claims.
+- Dupe/security tests run only against isolated mock/test profiles and never against the production universe.
+- A fuzz harness must be impossible to invoke from live servers and must have no production DataStore path.
+
+## 10. Physics and asset performance gates
+
+- Static environment geometry should be anchored; visual-only geometry should disable CanCollide/CanTouch/CanQuery unless a specific use needs them.
+- Imported meshes need collision-fidelity review; use simple gameplay colliders for complex visuals where appropriate.
+- Avoid precise collision fidelity on distant/decorative assets unless required and measured.
+- Debug and tester commands are server-authorized per command, gated to the test environment and validated on every invocation.
+- Bug reports must derive identity from the server, cap payload size/rate, and avoid collecting unnecessary personal data.
+
+## 11. Test result discipline
+
+Every acceptance row records: build/place version, test class (MOCK/STUDIO/LIVE), device/client count, setup, action, expected result, actual result, evidence reference and status.
+- PASS: expected behavior demonstrated.
+- FAIL: test ran and behavior failed.
+- PARTIAL: only some acceptance criteria demonstrated.
+- SKIP: not run.
+- UNVERIFIED: evidence is insufficient.
+A skipped test never becomes a pass by inference. A clean static-analysis hook is not a security review or runtime proof.
