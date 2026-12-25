@@ -154,3 +154,21 @@ A failed hard gate cannot be offset by an attractive render or a high subjective
 For important visual deliverables, use an independent second review. When using multiple reviewers, report the median per criterion and record large disagreements rather than averaging away dissent. Recompute any total from the criterion evidence rather than trusting typed arithmetic.
 
 When a generator has proven stable across a representative batch, routine checks may use automated gates plus documented spot checks. Any generator, style or rubric change resets that confidence and requires renewed review. Do not copy an external numerical pass threshold as a universal project rule; set thresholds from the specific asset/system class and owner-approved visual direction.
+
+
+## Gate I — Storefront, discovery and launch claims
+
+Before accepting an icon, thumbnail, description, trailer or other store-facing material:
+
+- Every visible character, item, biome, mechanic, reward, shop or effect exists in the game or is explicitly labelled as planned/coming soon where the platform allows it.
+- Store imagery and text must not imply capabilities, odds, rewards, access or paid benefits that the live game does not provide.
+- Use only original or properly licensed characters, footage, audio, marks and visual assets.
+- Test the icon and thumbnails at actual small phone display sizes and in greyscale; the core subject, expression and promise must remain readable.
+- Leave player-count overlays and UI-safe edges clear. Avoid fine text, dense scenes, misleading UI, external handles and unsupported reward/Robux claims.
+- Match the real game's visual style and live lighting. Do not render a promise that the in-game experience cannot meet.
+- Keep a dated media archive and record which exact version is live. Do not replace several variables simultaneously if an experiment is intended to measure one.
+- Evaluate qualified play and first-session bounce alongside click-through; a more clickable image that attracts the wrong expectation is not a quality win.
+- For any experiment, predefine the hypothesis, control, one main variable, metric, guardrail, minimum sample/time window and stop rule. Label inconclusive results honestly; do not peek and stop early.
+- Record update/release dates so changes in thumbnail, title, onboarding and product configuration can be attributed.
+
+This gate does not authorise paid advertising, sponsored creator work, external spending or new monetization. Those require explicit owner approval and current platform-policy review.
