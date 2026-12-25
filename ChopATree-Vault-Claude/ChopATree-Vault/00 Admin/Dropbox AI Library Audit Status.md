@@ -2474,3 +2474,26 @@ Key engineering lessons integrated into Data Security and Multiplayer Verificati
 - Live configuration requires schema validation, kill switches, least privilege and owner approval for live changes.
 
 No real profile, DataStore key, receipt, product, live configuration, Open Cloud credential or production economy was accessed or modified. Current Roblox quotas/API details in the source are dated and are not copied as timeless facts.
+
+
+### Gameplay Systems and Performance — targeted high-impact review
+
+- 09 Gameplay Systems: 21 of 41 notes fetched in this batch, prioritizing zone detection, spatial queries, tools/inventory, physics assemblies, carries, status effects, progression, economy, prompts/interactions, combat architecture, RNG, NPC behavior, character movement and hit detection. This category is PARTIAL; remaining notes still need review.
+- 12 Performance Testing and Debugging: 20 of 30 notes fetched in this batch, prioritizing release QA, developer console, memory/leaks, multi-client/device testing, dupe hunting, MicroProfiler, soak tests, streaming QA, network budgets, migration fixtures, telemetry, rendering and mobile optimization. This category is PARTIAL; remaining notes still need review.
+
+Two original project documents were created:
+- Gameplay Systems and Economy Engineering Standard.md
+- Performance and Verification Standard.md
+
+Transferable rules recorded:
+- Profile inventory is canonical; Tool/Backpack instances are equipped representations.
+- Unique inventory entries need server-generated stable IDs and one shared mutation layer.
+- Currency requires explicit faucets/sinks and one income model; all transactions are server-side and atomic at the gameplay mutation boundary.
+- RNG is server-owned; displayed odds must match the actual algorithm; luck needs a documented formula and cap.
+- Zones use server-authoritative membership for gameplay; point-in-volume checks and hysteresis avoid touch-event flicker.
+- Prompts and touch events are interaction signals, not proof; validate server distance, ownership and state.
+- Carry/physics systems require explicit ownership, mass/collision behavior and one idempotent release path.
+- Performance work starts with profiling and reproducible baselines on target mobile hardware; test memory slopes, stream-out/in, multi-client load and churn.
+- PASS requires evidence; mock, Studio and live-test evidence are not interchangeable.
+
+No new gameplay feature, economy value, drop odds, movement mechanic or production configuration was approved or implemented by this documentation review.
