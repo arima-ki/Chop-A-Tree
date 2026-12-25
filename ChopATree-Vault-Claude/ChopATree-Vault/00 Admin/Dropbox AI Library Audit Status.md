@@ -757,3 +757,25 @@ Only general lessons were retained:
 - Experiments change one major variable at a time and predefine hypothesis, control, metrics, guardrails, sample/time window and stop rule.
 
 No other game's branding, content, prices, mechanics, character designs or art was copied. The external case-study monetization and scarcity patterns are not approvals or recommendations for Chop A Tree. A new Gate I (Storefront, discovery and launch claims) was added to AI Production Quality Gates. Paid advertising, creator payments and external spending remain outside this audit and need explicit owner approval.
+
+
+### Roblox Platform Features section completion — 2026-12-25
+
+All **18/18** root notes in 49 Roblox Platform Features have now been reviewed at summary/checklist level:
+- Engine limits/quotas/defaults; API renames/deprecations; engine/platform changes; Data/Cloud changes.
+- Platform server-authority/input migration notes; maturity/age rules; regional paid-random-item compliance.
+- Discovery/monetization changes; commerce/physical goods; badges/achievements; notifications/return prompts; subscriptions; friend/referral invites; photo capture; avatar context menus; console/VR release checklists.
+
+### Platform claims that remain unverified
+
+These notes have many dated references (mostly October 2026) and include conflicting claims between files. Examples that must be reconciled against current official Creator documentation before use:
+- ProcessReceipt versus the newer BindReceiptHandler / Enum.ReceiptDecision naming in one monetization note.
+- Multiple API rename timelines and migrations for TextChatService, group APIs, subscriptions, social invite/notification, photo capture and InputAction/authority.
+- Exact DataStore/MemoryStore/MessagingService/HTTP/remote limits and mesh/texture limits.
+- Discovery/ads ranking metrics and recommendation windows.
+- Age verification, paid random item restrictions, communication permissions and regional compliance.
+- Commerce physical-goods eligibility and revenue splits.
+
+Do not mass-rewrite working APIs just because an external note marks them deprecated. Verify the current supported name and migration status first. Do not use locale as a proxy for country, age or policy eligibility. For policy-sensitive features, fail closed when the authoritative policy lookup is unavailable and use a reviewed non-random/non-paid alternative where required.
+
+This section completion is summary-level reading, not current live platform verification or authorization to implement new social/commerce/monetization features.
