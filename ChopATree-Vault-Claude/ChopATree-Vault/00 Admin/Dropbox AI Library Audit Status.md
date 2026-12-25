@@ -1327,3 +1327,26 @@ Interpretation:
 
 The benchmark directory contains many per-task JSON files across versions and runs. They were inventoried, not individually regraded. The aggregate script was inspected statically only; no scripts were executed.
 
+
+
+### Remaining specialised guide review — 2026-12-25
+
+Additional TL;DR coverage completed:
+- **05 UI and UX:** Figma property mapping, off-screen markers, race HUD, gamepad/console navigation, style-brief vocabulary, declarative UI, minimap/world-map projection and Figma-to-Roblox handoff. These add specialised implementation references; no race, map or console feature is approved for Chop A Tree by this review.
+- **01 Studio and Workflow:** Studio interface, settings, AI assistant usage, Command Bar safety, Rojo/Wally/Selene/StyLua and Explorer/Properties. PC-oriented tool instructions are not assumed available in Rustudio/mobile.
+- **22 Anti-Exploit and Security:** threat modelling, economy exploit/race patterns and remote fuzzing; all 12 folder notes have now received TL;DR review.
+- **04 Data and Persistence:** Open Cloud and HttpService/external API security. External API keys must not be embedded in game scripts or client-visible content; outbound calls require error handling, quotas and server-only credentials. No external integration is approved by this reference review.
+
+### Honest remaining coverage gaps
+
+The four Dropbox root folders are inventoried, but the full source library is not yet exhaustively understood or production-validated. In particular:
+- AI Agent Knowledge still contains many notes in 09 Gameplay Systems, 57 API and Concept Atlas, 62 Engine Reference Cards, 14 3D Modeling, 19 Concept Sheets, 45 Procedural Blender Assets, 08 Animation, and other specialised sections that were only sampled or summary-reviewed.
+- Some sections have only TL;DR coverage; not every full article was read. Some prior fetch batches were truncated by tool output limits.
+- AI Agent Skills contains six empty category folders; executable skills are not supplied in that Dropbox root. The Complete Agent Optimization share contains commands/agents/hooks/benchmark material, but not the full plugin skill package described by its documentation.
+- Complete Agent Optimization benchmark results were read from summary reports and caveats, but raw run JSON was not independently regraded and the aggregation script was not executed.
+- The nine GLB/FBX/Blend rig families are inventoried, but their binary contents were not structurally parsed, opened in Blender, or imported/tested in Roblox.
+- The procedural Blender Python scripts were inspected selectively as text; none were executed. Preview images/concept sheets were not all individually inspected.
+- No external plugin was installed, no hook was executed, and no AI agent optimization benchmark was reproduced.
+- No Roblox place/scripts/assets/DataStores/live configuration were changed as part of this knowledge audit.
+
+The correct status remains **PARTIAL — high-value production principles have been extracted and integrated, but exhaustive source-by-source and asset-by-asset verification is not complete**. Do not mark this audit complete until every remaining source is either reviewed or explicitly excluded with a documented reason, all relevant asset payloads are inspected/tested, and the final standards are reconciled against current Chop A Tree code and approved design.
