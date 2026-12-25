@@ -1585,3 +1585,43 @@ The four Dropbox root folders are inventoried, but the full source library is no
 - No Roblox place/scripts/assets/DataStores/live configuration were changed as part of this knowledge audit.
 
 The correct status remains **PARTIAL — high-value production principles have been extracted and integrated, but exhaustive source-by-source and asset-by-asset verification is not complete**. Do not mark this audit complete until every remaining source is either reviewed or explicitly excluded with a documented reason, all relevant asset payloads are inspected/tested, and the final standards are reconciled against current Chop A Tree code and approved design.
+
+
+### Restarted review and first knowledge-base integration — 2026-12-25
+
+The audit was restarted against the live Dropbox source after the owner requested continuation. This entry records only the new work actually performed in this pass.
+
+#### Live source checks
+
+- Reconnected to the Dropbox account and refreshed folder listings for the four supplied root folders.
+- Reconfirmed that AI Agent Knowledge contains large topic folders including 09 Gameplay Systems (41 root notes), 04 Data and Persistence (15), 22 Anti-Exploit and Security (12), 41 Multiplayer Services (7), 12 Performance Testing and Debugging (30), 62 Engine Reference Cards (39 root entries including six subfolders), 57 API and Concept Atlas, 19 Concept Sheets, 08 Animation and 45 Procedural Blender Assets.
+- The Skills folder still shows six category folders with no files in the recursive listing.
+- Read full extracted text for selected high-value references in gameplay economy, inventory, RNG, carrying/physics, DataStore fundamentals, session locking, autosave/shutdown, purchase receipts, client boundary, economy duplication, remote fuzzing and mobile optimization. Tool output was used to extract section structure, core rules and checklists; this is a focused review batch, not proof that every paragraph in every file has been read.
+- Confirmed the worked inventory/shop/leaderboard example notes explicitly label their code as reviewed but not run. Their example code must not be treated as tested production code.
+
+#### New original project-side knowledge base
+
+Created:
+- `00 Admin/Chop A Tree Roblox Engineering Field Manual.md`
+
+The manual turns transferable findings into original Chop A Tree engineering rules. It covers the server/client boundary, Luau module structure, strict runtime validation, remotes, yielding and atomic transactions, profile persistence/session ownership, migrations, economy/inventory/receipts, server RNG, gameplay state machines, mobile performance, asset integration, UI/animation/VFX/audio separation, debugging, test evidence, AI-agent workflow and a system-by-system application map.
+
+It is an original synthesis and project reference, not an implementation claim. It does not override the Master Guide or approve features. It does not mean any code in the Dropbox examples was imported or tested.
+
+#### Repository state
+
+- Working branch: `docs/dropbox-knowledge-audit-batch-01`
+- The field manual was committed to that branch.
+- No Roblox place, Rustudio script, asset, DataStore, live setting or production economy was changed.
+- No Dropbox source folder was copied or modified.
+- The owner already retains their own Dropbox/local copy; the repository receives the project-specific operational knowledge needed by agents, not a duplicate source archive.
+
+#### Next audit batches
+
+1. Continue full-text review of remaining high-value API/Concept Atlas and Engine Reference Cards, verifying current APIs against official Roblox documentation when a concrete implementation depends on them.
+2. Review remaining 3D modelling, rigging, animation, concept-sheet and Blender materials; inspect binary assets separately from text notes.
+3. Complete the specialised UI, multiplayer, testing, monetization and live-operations source review, prioritising documents not already covered by previous batches.
+4. Review AI Agent Vault index/router/symptom/template sections and the remaining Complete Agent Optimization commands, agents, hooks and benchmark artifacts. Do not execute untrusted scripts or claim benchmark reproduction without a controlled run.
+5. Continue converting useful findings into original, linked Chop A Tree documentation and reconcile them against current project code and approved design.
+
+Status remains **PARTIAL**. The manual is a meaningful first integration, not completion of the four-folder audit.
