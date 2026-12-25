@@ -400,3 +400,33 @@ Maintain an inventory of every store/key pattern that can contain UserIds or pla
 - External HTTP/API credentials are server-only secrets with least privilege and rotation; never embed keys/webhook URLs in client-visible code or public assets.
 - Batch external requests, handle 429/retry-after and transient failures, and keep external outages from blocking core gameplay.
 - Open Cloud actions that affect live data or configuration require explicit owner approval and a verified backup/recovery path.
+
+
+## 31. Threat model and fair enforcement
+
+Maintain a feature-level threat model that lists assets, trust boundaries, authoritative owner, attacker-controlled inputs, impact, detection evidence and recovery path. Include remotes, prompts, touch events, client-owned physics, profile loading/saving, receipts, admin tools, HTTP integrations and third-party assets.
+
+- Prioritize by impact, reach, exploitability and stealth, not by how visible a bug is.
+- Treat every client-visible script and replicated value as inspectable by the client. Secrets, unreleased server-only data and privileged lists stay server-side.
+- Use multiple independent evidence categories for enforcement. Lag, streaming, server teleports, physics edge cases and legitimate rapid input can resemble abuse.
+- New detection rules begin in observation/shadow mode; measure false positives before enforcement.
+- One heuristic or one noisy event is not proof. Prefer rejecting an invalid action and protecting game state over immediate punishment.
+- Enforcement is proportionate, reversible, auditable and reviewable; record evidence and case identifiers while minimizing personal data.
+
+## 32. Remote fuzzing and negative-path tests
+
+Fuzzing is restricted to isolated MOCK/STUDIO environments and test profiles. Never expose a fuzz harness to live players or production data.
+
+- Cover wrong types, missing/extra fields, NaN/infinity, out-of-range numbers, oversized/deep tables, unknown IDs, stale state, duplicate tokens and rapid repeated requests.
+- Assert invariants after each test: no negative currency, no duplicate UID, no ownership mismatch, no unauthorized reward, no invalid state transition.
+- Run multi-client race scenarios and inject persistence delay/failure in mock dependencies.
+- Verify saved data read back after the scenario, not only in-memory state.
+- Keep a written list of every client-triggerable entry point, including prompts, touch and other engine callbacks.
+
+## 33. Privileged commands and account safety
+
+- Admin permissions are resolved server-side and fail closed when role/group lookup fails.
+- Use per-command capabilities, not one broad client-side admin flag.
+- Destructive/economy commands require confirmation, target validation and an immutable audit record.
+- Do not insert unreviewed toolbox admin systems or scripts with unknown dependencies.
+- Secure the owner account and connected developer tools with strong multi-factor authentication and least-privilege access; separate day-to-day testing from ownership/funds privileges where platform structure permits.
