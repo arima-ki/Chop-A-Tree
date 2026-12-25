@@ -405,3 +405,33 @@ All 11 Python files in 45 Procedural Blender Assets/scripts/ were fetched and st
 - Treat outputs as source-generated candidate assets. Review object hierarchy, mesh count, triangle count, materials, texture sizes, rig/bone structure, transforms, scale, pivot, collision, export settings and mobile cost before any integration.
 
 This inspection is static source review only. It does not count as model creation, Blender execution, export verification or Roblox asset validation.
+
+
+### World-building, terrain, materials and environment-art review — 2026-12-25
+
+The full 20-note root section for 06 World Building and Art has now been reviewed at summary/checklist level (with 20/20 including its index/start page and previously read root guides). Additional guides inspected include:
+
+- House Construction / Modular Kit Workflow; Parts, Unions and MeshParts; Modeling in Blender for Roblox; Environment Art Styles; Level of Detail and Model Streaming; Terrain Tools and Terrain API; Foliage Props and Scatter; Collision and Physics Geometry; Zone and Biome Art Direction; Textures/Decals/Texture Memory; World Composition and Set Dressing; Terrain Materials/Water/Performance; Water/Sky/Atmosphere; Level Design; MaterialVariants/SurfaceAppearance; Art Budgets; Grid Placement/Player Building.
+- Earlier root guides included world-building fundamentals, map/asset budgeting, terrain/placement and generation guidance.
+
+### Transferable decisions for the six-biome map
+
+- Each biome needs a written identity sentence, distinctive silhouette/landmark, accent hue, shape/scale bias, lighting/atmosphere profile and explicit "not this" list. Avoid recolour-only biomes.
+- Plan biome transitions so the next biome's landmark may be visible as a goal while its enemy/floor/reward details stay hidden until reveal. Streaming edges should be disguised with terrain, haze, walls or a transition.
+- Build the lobby and all biome areas in passes: layout/blockout → primary forms → composition → medium props → detail. Playtest blockout before expensive art.
+- Keep spawn, exits, paths, prompts, stations and gates free of decorative clutter. Prompt visibility and line-of-sight must be tested from actual standing positions.
+- Repeated trees/rocks/buildings should be shared assets cloned from a library, not repeatedly re-unioned or re-imported. Track unique meshes/materials/draw calls, not just total triangles.
+- Visual meshes should normally be non-colliding and non-queryable where possible; use simple primitive colliders for walking, paths and interaction. Do not use complex mesh collision for ordinary floors.
+- Canopies should not snag players. Tree pivots should be at trunk base; scatter must use a ground-only raycast, keep-out zones, seeded distribution and reproducible scaling. A Poisson-style spacing or hand-authored rules is preferable to naïve uniform random scattering.
+- Texture reuse, trim sheets, atlases and shared MaterialVariants reduce memory and draw calls. Keep most props at small, justified texture sizes; use hero textures only where camera distance supports them.
+- Terrain edits require named CopyRegion snapshots, small scoped writes, chunking, read-back/verification and a recovery plan. Do not use shared Undo as terrain rollback.
+- Streaming settings should be deliberate. Buildings may be Atomic where partial appearance would harm readability; Persistent should be reserved for essentials, not used indiscriminately. Server moves should request streaming before arrival.
+- The whole environment must be checked on a low-end phone at intended camera distances and low graphics settings. Lighting and foliage that look good in Blender/desktop may collapse on phone.
+
+### External reference API-version warning
+
+The Collision and Physics Geometry guide claims collision-group registration moved from PhysicsService to Workspace/WorldRoot in September 2026. This is a dated source claim, not independently verified here; do not use it to change APIs until official current Roblox docs confirm the precise supported members.
+
+### Current status
+
+06 World Building and Art: all 20 root markdown guides reviewed at summary/checklist level. The larger 89-file inventory includes subfolders/assets beyond these root guides; not every item in the section has been studied or visually validated. No terrain, map, model or asset was modified or imported.
