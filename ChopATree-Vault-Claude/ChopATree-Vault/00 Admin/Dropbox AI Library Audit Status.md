@@ -470,3 +470,20 @@ A new original project standard was added:
 
 It is linked from AI Start Here. It covers the approved lobby/six-biome scope, biome identity briefs, macro-to-micro build order, reusable modular kits, mesh/texture/instance budgets, terrain snapshots, deterministic foliage, streaming, collision and mobile acceptance. It does not change the Master Guide or authorize map edits.
 
+
+
+### Additional game-math and physics references — 2026-12-25
+
+The remaining high-value notes in 40 Game Math were reviewed: Intersection and Collision Math, Dot and Cross Products in Gameplay, plus the section hub. Key lessons relevant to Chop A Tree are to use shape-appropriate point-in-zone checks rather than relying solely on Touched, use swept/raycast tests for fast objects, explicitly handle parallel/degenerate geometry cases, guard zero-length vector normalisation, and keep facing/angle tests efficient and finite.
+
+The most relevant remaining 25 Physics and Vehicles notes reviewed were:
+- Vehicle Ownership and Anti-Exploit
+- Vehicle Spawner and Garage
+- Rides and Attractions (coasters, ziplines, elevators and cable cars)
+- Cars with Constraints
+- Centre of Mass, Anti-Flip and Self-Righting
+- Vehicle Damage, Repair and Wreck States
+- plus Moving Platforms and Ropes/Chains reviewed earlier.
+
+These are largely vehicle-specific and not a reason to add vehicle gameplay to Chop A Tree. Transferable aspects include explicit network-ownership transitions, server-validated spawn/repair/move requests, server-authored time for coordinated motion, limits on detached physics debris, and clean lifecycle handling. The rest of the 20-note vehicle section has not been reviewed because it is outside the present game's core systems.
+
