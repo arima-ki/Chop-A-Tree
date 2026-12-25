@@ -111,3 +111,13 @@ For substantial work, organize the response as: big picture → step-by-step beh
 - R3 LIVE: B1–B5 and B10 PASS in isolated PlaceVersion 55. B2/B3/B5 are owner-reported; B1/B4/B10 screenshot-inspected. B5 release preceded B4 rejoin on a different JobId; B10 removed only the exact R3 owner key and verified its absence.
 - The v54 archived Config snapshot confirms keepalive UserId `1673651023`. R3 marker is consumed; no repeat or manual key operation is authorized.
 [[Home]]
+
+## External AI production knowledge integration (2026-12-25)
+
+The owner supplied four Dropbox reference folders: AI Agent Knowledge, AI Agent Skills, AI Agent Vault and Complete Agent Optimization. Use them as external learning references, never as higher authority than this repository's project rules or the Nugget Concept Master Guide v1.4.
+
+- [[00 Admin/AI Agent Knowledge Integration Standard|AI Agent Knowledge Integration Standard]] — source hierarchy, licensing boundary, evidence labels and reusable engineering principles.
+- [[00 Admin/AI Agent Task and Handoff Protocol|AI Agent Task and Handoff Protocol]] — task scoping, implementation/research workflow, testing and agent handoffs.
+- [[00 Admin/AI Production Quality Gates|AI Production Quality Gates]] — acceptance gates for code, 3D assets, rigs, animation, UI, VFX and SFX.
+
+The external LihFolk licence prohibits redistribution of its vault, notes, skills, plugin and substantial parts without written permission. Do not mirror those materials into this repository. Apply general lessons through original Chop A Tree-specific standards and implementation. The Dropbox audit is partial; consult the original source for relevant tasks and do not claim every file or asset has been fully reviewed.
