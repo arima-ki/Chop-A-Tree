@@ -1405,3 +1405,183 @@ Project-relevant consolidated findings:
 - The many shooter, police, vehicle, round-based, downed/revive, parkour and complex combat examples are reference-only unless the owner separately approves those mechanics.
 
 Coverage: 09 Gameplay Systems 41/41 root documents reviewed at summary/checklist level. This is not a full line-by-line read of every note or a test of any sample implementation.
+
+
+### AI Agent Vault hub/skills metadata and checker-hook detail — 2026-12-25
+
+The remaining AI Agent Vault navigation documents were reviewed:
+- 000 Home.md
+- 00 Start Here.md
+- AI Skills Start Here.md
+- Glossary.md
+- _tools/README.md
+- LICENSE.md
+
+The hub metadata contains stale or inconsistent counts:
+- 000 Home.md advertises 1,300+ original notes, 59 sections and 22 AI skills.
+- The current Dropbox recursive inventory of AI Agent Knowledge contains 1,457 Markdown files in 59 top-level sections.
+- The Skills hub enumerates 10 named skill folders (the router plus nine specialist skills), while the 000 Home marketing summary says 22 AI skills.
+- The AI Agent Skills Dropbox root contains six category directories but zero files. The Complete Agent Optimization Dropbox root has no skills package or quality-score/rubrics folder. Thus the full advertised skill collection is not present in the supplied four-folder share.
+- 00 Start Here.md has historical per-section note counts (for example, lower counts than the current 20/41/31 etc. section inventories). Do not use those old counts as the current Dropbox inventory.
+- The 59 top-level section count in AI Agent Knowledge is confirmed by a fresh Dropbox root listing.
+
+### Complete Agent Optimization checker hook — static review
+
+The hook's README, JSON registration, shared TSV and both platform wrappers/engines were inspected. It has 17 rules across warnings/errors/info (deprecated scheduler calls, parent-before-property Instance.new, remote argument checks, server InvokeClient, DataStore pcall/SetAsync/BindToClose, receipt decision/idempotency/order, paid-random policy, connections-in-loops, tight infinite loops, client currency writes and unchecked FindFirstChild chains).
+
+Important limitations:
+- It runs after Claude Code Write/Edit/MultiEdit (PostToolUse), not before the change.
+- Its README explicitly states that a decision: block result does not undo the successful write; it sends the finding to the model as follow-up context.
+- It is a heuristic source scanner, not a complete Luau parser/type checker or runtime security test. Its remote check requires a visible validation pattern and may miss validation in helper modules; it may flag safe code.
+- The shell/AWK and PowerShell engines are intended to have parity and the README references a separate fixture/parity test runner, but that test runner was not included in the inspected hook directory listing and was not executed.
+- Hook timeouts, platform wrappers and Windows/POSIX behaviour were not tested in this environment.
+
+The AI Agent Knowledge Integration Standard now records these limitations so no future agent treats a green/clean hook result as proof of correctness.
+
+
+### Nested world-building knowledge mirrors — 2026-12-25
+
+The 06 World Building and Art folder includes five nested reference subfolders that mirror major canonical sections:
+- 01 Studio and Workflow: 14 files, same filename set as the canonical section.
+- 02 Luau Scripting: 20 files, same filename set.
+- 03 Architecture and Networking: 18 files, same filename set.
+- 04 Data and Persistence: 15 files, same filename set.
+- 05 UI and UX: 2 files, both already represented in the canonical UI section.
+
+All four full filename sets (67 files) match their canonical sections. Five representative document pairs (Studio Interface Tour, Luau Language Essentials, Server Authority and Validation, DataStore Fundamentals, Figma to Roblox UI Pipeline) were fetched and compared; all five were exactly identical in text and character count.
+
+These are curated duplicate paths for the World Building collection rather than 67 additional unique technical notes. They should not be counted as additional knowledge coverage or re-studied unless a future source update causes the duplicate copies to diverge. The two Figma notes under nested 05 UI are also present in canonical 05 UI and have already been reviewed there.
+
+
+### Rig binary source metadata — 2026-12-25
+
+The nine GLB files in 18 Rigs and Skeletons were individually resolved through Dropbox metadata. File sizes and provider content hashes were recorded in the Animation and Rig Integration Standard. The three asset formats (.blend, .fbx, .glb) are present for each of the nine rig families.
+
+The actual binary payloads were not downloaded into the working environment or parsed. Dropbox supplied preview/open links for the binary files, but these did not expose mesh/skeleton/animation contents to the audit. Therefore:
+- Source inventory is verified.
+- GLB/FBX/Blend structure, mesh counts, skinning, animation tracks, axis, units, bone roll, pivots, materials and internal references remain UNVERIFIED.
+- No Blender execution, Roblox import, asset upload or live test occurred.
+- The source's own Skeleton Library states the rigs are not yet imported/tested in Studio.
+
+
+
+### Additional core engineering review — continuation 2026-12-25
+
+#### 12 Performance Testing and Debugging
+
+The folder inventory is 30 notes. A targeted review covered performance fundamentals, mobile/low-end optimisation, memory, network/bandwidth, rendering, scripts, physics, MicroProfiler, Developer Console, memory-leak diagnosis, multi-client/device protocols, load/soak, streaming QA, live testing, test strategy, release QA, crash/error telemetry, controllable clocks, duplicate hunting, migration fixtures, UI automation, genre QA, TestEZ/Jest-Lua, zone culling, bug reports, gated tester tools and debugging.
+
+Reusable project requirements:
+- Measure frame time (milliseconds), worst-frame distribution and server/client separately; averages alone hide spikes.
+- Profile on the actual low-end Android target. Studio emulation is not device-performance evidence.
+- Track memory and instance trends over player join/leave churn; check connection cleanup and per-player table cleanup.
+- Measure remote/network traffic under realistic multi-client load; send effects only to relevant nearby clients and throttle high-frequency requests.
+- Keep static geometry anchored and visual-only geometry non-collidable/non-queryable/non-touchable where appropriate.
+- Test streaming out/in and make Workspace references tolerant of instances not being present.
+- Use controllable clocks and deterministic fixtures for timers, cooldowns, offline earnings and migration boundaries.
+- Test duplicate/retry/race/rejoin abuse in isolated environments with mock data, not the live universe.
+- A passing test needs a build label and evidence; do not count a skipped device or live test as a pass.
+
+#### 05 UI and UX
+
+The folder inventory contains 31 notes. The review covered accessibility, responsive layouts, safe areas/insets, HUD, ScreenGui, layout constraints, design systems, notifications, settings, onboarding/tutorials, virtualised lists, input, gestures, world-space UI, text, localisation, menu archetypes, motion and nametags. Remaining specialised guides (race HUD, off-screen markers, Figma mapping, gamepad/console, style directions, declarative UI and map/minimap) remain inventoried but need deeper project-relevance review.
+
+Key requirements are captured in the new Mobile UI and Player Experience Standard: true touch-first layouts, dynamic safe areas, readable text, modal input blocking, semantic notifications, pending/error states, server-confirmed tutorial completion, stable inventory selection and device verification.
+
+#### 41 Multiplayer Services
+
+All 7 notes were inventoried. The TL;DR review covered reserved/private servers, server browsers, session state across places, parties/group teleports, MemoryStore matchmaking queues and graceful shutdown/soft updates.
+
+Current applicability:
+- Session state and late-join snapshots are relevant to current server-owned gameplay.
+- Graceful shutdown and teleport handoff matter for persistence and future multi-place plans.
+- MemoryStore queues, server browsers, parties and private-server features are not approved features and should not be implemented merely because reference notes describe them.
+- Cross-server messaging is notification, not durable truth; missed messages must be recoverable from authoritative state.
+
+#### 01 Studio and Workflow
+
+The 14-note folder inventory is complete. TL;DR review covered packages/asset reuse, Team Create, places/universes, backups/version history, Creator Store safety, plugins, testing modes and Git/source control. Remaining specialised Studio tour, settings, Assistant, Command Bar, external tooling and Explorer/Properties notes are inventoried but not all deeply reviewed.
+
+Project-specific cautions:
+- Work in the approved test place for implementation/experiments.
+- Compare shared changes before saving; do not overwrite another agent's in-progress work.
+- Preserve backup/version evidence before high-risk edits.
+- Inspect Toolbox model scripts and dependencies before insertion.
+- Keep source-control branch changes separate from live place publishing.
+- The reference's PC-only workflow steps are not directly applicable to the owner's Rustudio/mobile workflow without an available equivalent.
+
+#### 22 Anti-Exploit and Security
+
+All 12 notes were inventoried. TL;DR review covered false-positive/lag enforcement, macro detection, admin permissions, account security, movement/combat detection, economy exploits, threat modelling, ban/appeal logging, remote fuzzing and client-boundary fundamentals.
+
+New Data Security and Multiplayer Verification Standard captures the transferable requirements: strict server validation, authoritative state, idempotent transactions, isolated fuzz tests, fail-closed permissions, no production data in test harnesses and evidence-based enforcement. Automated detection thresholds and punitive enforcement remain unapproved until measured against real false-positive rates and owner-approved policy.
+
+#### 04 Data and Persistence
+
+All 15 notes were inventoried. TL;DR review covered OrderedDataStores, DataStore fundamentals, autosave/shutdown, trading, MemoryStore, receipts, limited-item counters, session locking, migrations, recovery, global state and privacy/deletion.
+
+The new Data Security and Multiplayer Verification Standard captures the core invariants. Source-specific API quotas, retention windows and numerical limits are not adopted without current Roblox documentation verification. Trading, limited serial-numbered items and cross-server transfer systems are not approved by this reference review.
+
+#### 09 Gameplay Systems
+
+All 41 notes were inventoried. TL;DR review covered zones, rig/class selection, spatial queries, pathfinding, spawn directors, physics assemblies, hit detection, damage pipelines, NPC AI, tools/inventory, progression, economies, RNG, interaction prompts, cameras, status effects, quests, rounds, combat architecture and wildlife.
+
+Project-relevant conclusions:
+- Use one server-owned interaction/reward path; client feedback is presentation only.
+- Spatial checks must use server-controlled origins/filters and bounded query parameters.
+- Timed effects/cooldowns need a shared controllable clock in testable logic.
+- Keep ambient creatures and cosmetic world effects budgeted by player proximity.
+- The game's stump/axe/hauling mechanics are not a combat game; do not import unrelated weapons, damage, round, police or PvP systems.
+- The current project mechanics and Master Guide remain the authority for formulas, progression, rarity and rewards.
+
+### New project documentation created on this continuation
+
+- Data Security and Multiplayer Verification Standard.
+- Mobile UI and Player Experience Standard.
+- AI Start Here updated with links to both standards.
+
+These are original Chop A Tree-specific summaries, not a mirror of the source library. No Roblox scripts, assets, place settings, DataStores or live configuration were modified.
+
+
+### Complete Agent Optimization benchmark review — 2026-12-25
+
+The benchmark design, README, grading rubric, v1/v2/v2.1/v2.2/v2.3/v2.5 summaries, Set E/F reports, changelog and aggregation script were inspected. The aggregate script was read but not executed. Raw per-task JSON runs were inventoried but not exhaustively regraded or recomputed.
+
+Source-reported results:
+- v1: plugin 61.8/64 (96.6%) vs plain 45.4/64 (70.9%), but one run per arm and eight of 24 tasks deliberately tested recent platform changes.
+- v2 held-out Set B: plugin 61.0/66 vs plain 60.5/66, a small difference.
+- v2.5 held-out sets C/D/E: current plugin reported 91.3%, 93.7%, 91.9%; plain 88.3%, 87.4%, 84.3%. Set F was a smaller quick run: 92.3% vs 79.2%, with only one plain run and 12 tasks.
+- v2.5 compares current plugin with v2.4.0 and plain model; reported gains over plain vary by set. It reports current vs v2.4.0 as nearly level on unseen C-E.
+- The project README itself discloses important limitations: benchmark authors and graders are Claude models; grader family matches the system under test; only 2-3 runs per arm in later sets; lookup sub-agent tokens are excluded from main-agent token counts; Set F is small; some time-sensitive keys describe 2026 facts and need rechecking.
+
+Interpretation:
+- The benchmark is useful evidence that structured, curated retrieval can improve answers on the benchmark's chosen Roblox questions, particularly recent platform facts.
+- It does not establish that the plugin makes every model better, that the scores generalise to Chop A Tree production, or that its skills are safe to execute.
+- The results are source-reported; this audit did not reproduce them. The aggregation script and raw runs were not executed or independently recalculated.
+- Do not use the benchmark percentages as a project quality score or claim an independently verified 91-93% accuracy for our agents.
+
+The benchmark directory contains many per-task JSON files across versions and runs. They were inventoried, not individually regraded. The aggregate script was inspected statically only; no scripts were executed.
+
+
+
+### Remaining specialised guide review — 2026-12-25
+
+Additional TL;DR coverage completed:
+- **05 UI and UX:** Figma property mapping, off-screen markers, race HUD, gamepad/console navigation, style-brief vocabulary, declarative UI, minimap/world-map projection and Figma-to-Roblox handoff. These add specialised implementation references; no race, map or console feature is approved for Chop A Tree by this review.
+- **01 Studio and Workflow:** Studio interface, settings, AI assistant usage, Command Bar safety, Rojo/Wally/Selene/StyLua and Explorer/Properties. PC-oriented tool instructions are not assumed available in Rustudio/mobile.
+- **22 Anti-Exploit and Security:** threat modelling, economy exploit/race patterns and remote fuzzing; all 12 folder notes have now received TL;DR review.
+- **04 Data and Persistence:** Open Cloud and HttpService/external API security. External API keys must not be embedded in game scripts or client-visible content; outbound calls require error handling, quotas and server-only credentials. No external integration is approved by this reference review.
+
+### Honest remaining coverage gaps
+
+The four Dropbox root folders are inventoried, but the full source library is not yet exhaustively understood or production-validated. In particular:
+- AI Agent Knowledge still contains many notes in 09 Gameplay Systems, 57 API and Concept Atlas, 62 Engine Reference Cards, 14 3D Modeling, 19 Concept Sheets, 45 Procedural Blender Assets, 08 Animation, and other specialised sections that were only sampled or summary-reviewed.
+- Some sections have only TL;DR coverage; not every full article was read. Some prior fetch batches were truncated by tool output limits.
+- AI Agent Skills contains six empty category folders; executable skills are not supplied in that Dropbox root. The Complete Agent Optimization share contains commands/agents/hooks/benchmark material, but not the full plugin skill package described by its documentation.
+- Complete Agent Optimization benchmark results were read from summary reports and caveats, but raw run JSON was not independently regraded and the aggregation script was not executed.
+- The nine GLB/FBX/Blend rig families are inventoried, but their binary contents were not structurally parsed, opened in Blender, or imported/tested in Roblox.
+- The procedural Blender Python scripts were inspected selectively as text; none were executed. Preview images/concept sheets were not all individually inspected.
+- No external plugin was installed, no hook was executed, and no AI agent optimization benchmark was reproduced.
+- No Roblox place/scripts/assets/DataStores/live configuration were changed as part of this knowledge audit.
+
+The correct status remains **PARTIAL — high-value production principles have been extracted and integrated, but exhaustive source-by-source and asset-by-asset verification is not complete**. Do not mark this audit complete until every remaining source is either reviewed or explicitly excluded with a documented reason, all relevant asset payloads are inspected/tested, and the final standards are reconciled against current Chop A Tree code and approved design.
