@@ -1294,3 +1294,26 @@ Project-relevant lessons:
 **Critical source limitation:** the section is explicitly a 2025–2026 platform snapshot and contains dated quotas, policy eligibility, rollout dates, renamed APIs and some unresolved contradictions. It is useful as a change-alert checklist, not as a current API/policy authority. Every version-sensitive statement must be rechecked against the official Roblox Creator docs and current project implementation before use.
 
 Coverage: 49 Roblox Platform Features 18/18 summary/checklist reviewed. No platform settings, monetization, social feature or published place was changed.
+
+
+### Community and moderation section review — 2026-12-25
+
+All **7/7** files in 26 Community and Moderation were reviewed at TL;DR/checklist level:
+- Text Chat Customization with TextChatService
+- Groups, Roles and Permissions for Studios
+- Player Reports and In-Game Moderation
+- Discord Servers for Roblox Games
+- Voice Chat and Safety Features
+- Working with Content Creators
+- section hub
+
+Project-relevant safety principles:
+- Player-to-player chat must use Roblox's platform chat system and its age/eligibility controls. Do not pass raw player chat through custom remotes or build an unfiltered parallel chat channel.
+- Any future player-created names, signs, descriptions or other public text need server-side filtering before display, with bounded rate and moderation paths.
+- Custom trades, invites, parties, or other player interactions must respect platform block state on the server, in both directions.
+- Provide access to Roblox's platform report tools and a simple in-game rule-report path; rate-limit reports and keep the data minimal.
+- Staff privileges are server-checked, least-privilege, logged and reviewed; never trust a client-side username/role flag.
+- External community links, creator campaigns and voice chat are optional and policy-sensitive; they are not required game features. Do not add them without a separate approval and current policy review.
+- Any enabled social/voice feature must have a non-social gameplay path and must not gate progression or rewards behind voice participation.
+
+Coverage: 26 Community and Moderation 7/7 summary/checklist reviewed. No chat, voice, external link, moderation, group permission or social feature was enabled or modified.
