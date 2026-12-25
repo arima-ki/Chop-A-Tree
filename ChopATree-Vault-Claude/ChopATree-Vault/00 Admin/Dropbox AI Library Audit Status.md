@@ -1306,3 +1306,24 @@ Project-relevant conclusions:
 - AI Start Here updated with links to both standards.
 
 These are original Chop A Tree-specific summaries, not a mirror of the source library. No Roblox scripts, assets, place settings, DataStores or live configuration were modified.
+
+
+### Complete Agent Optimization benchmark review — 2026-12-25
+
+The benchmark design, README, grading rubric, v1/v2/v2.1/v2.2/v2.3/v2.5 summaries, Set E/F reports, changelog and aggregation script were inspected. The aggregate script was read but not executed. Raw per-task JSON runs were inventoried but not exhaustively regraded or recomputed.
+
+Source-reported results:
+- v1: plugin 61.8/64 (96.6%) vs plain 45.4/64 (70.9%), but one run per arm and eight of 24 tasks deliberately tested recent platform changes.
+- v2 held-out Set B: plugin 61.0/66 vs plain 60.5/66, a small difference.
+- v2.5 held-out sets C/D/E: current plugin reported 91.3%, 93.7%, 91.9%; plain 88.3%, 87.4%, 84.3%. Set F was a smaller quick run: 92.3% vs 79.2%, with only one plain run and 12 tasks.
+- v2.5 compares current plugin with v2.4.0 and plain model; reported gains over plain vary by set. It reports current vs v2.4.0 as nearly level on unseen C-E.
+- The project README itself discloses important limitations: benchmark authors and graders are Claude models; grader family matches the system under test; only 2-3 runs per arm in later sets; lookup sub-agent tokens are excluded from main-agent token counts; Set F is small; some time-sensitive keys describe 2026 facts and need rechecking.
+
+Interpretation:
+- The benchmark is useful evidence that structured, curated retrieval can improve answers on the benchmark's chosen Roblox questions, particularly recent platform facts.
+- It does not establish that the plugin makes every model better, that the scores generalise to Chop A Tree production, or that its skills are safe to execute.
+- The results are source-reported; this audit did not reproduce them. The aggregation script and raw runs were not executed or independently recalculated.
+- Do not use the benchmark percentages as a project quality score or claim an independently verified 91-93% accuracy for our agents.
+
+The benchmark directory contains many per-task JSON files across versions and runs. They were inventoried, not individually regraded. The aggregate script was inspected statically only; no scripts were executed.
+
