@@ -1776,3 +1776,50 @@ The complete 57 API and Concept Atlas and 62 Engine Reference Cards remain too l
 The documentation batch is included in the existing draft PR #73, branch `docs/dropbox-knowledge-audit-batch-01`. PR #73 is open and unmerged. The branch includes the original engineering manual, retrieval map, pet/egg readiness note, asset/VFX/audio/mobile standard, audit status update and AI Start Here links. Mergeability was not returned by the latest API snapshot (null); do not describe it as mergeable until GitHub confirms.
 
 No source scripts or hooks were executed. No binary rig assets were opened/imported, no Roblox code was changed, and no live place was modified.
+
+
+### Targeted Engine Reference Cards — additional pass
+
+The following 24 Engine Reference Cards were fetched and inspected at full-card level across this and the preceding continuation:
+- DataStoreService
+- Players
+- RemoteEvent
+- MarketplaceService
+- Animator
+- ParticleEmitter
+- SoundService
+- BasePart
+- Model
+- Workspace
+- UserInputService
+- RunService
+- ProximityPrompt
+- TeleportService
+- CollectionService
+- HttpService
+- TweenService
+- PhysicsService
+- BillboardGui
+- ScrollingFrame
+- GuiService
+- MemoryStoreService
+- Terrain
+- Humanoid
+
+High-value engineering reminders from these cards:
+- DataStore transforms can be retried and must not yield or perform external side effects; save ownership and request budgets matter.
+- Player lifecycle setup must handle players already present when initialization finishes, not only future PlayerAdded events.
+- Remote handlers must validate all client arguments; InvokeClient is unsafe for critical server flow.
+- Purchase handling must have one receipt authority and idempotent durable grants.
+- Animation tracks should be reused and cleaned up; load only when the rig is ready.
+- Spatial query types have different precision and overlap behavior; reuse query parameter objects where appropriate.
+- CollectionService systems must process existing, added and removed instances and clean per-instance connections/state.
+- Input capability is not the same as currently preferred input; UI prompts must adapt and respect processed input.
+- Per-frame work belongs in the correct RunService phase, uses delta time and has explicit cleanup.
+- World-space UI needs finite visibility distances and must not create unbounded overhead.
+- MemoryStore is temporary, not durable player-profile storage.
+- HttpService credentials must stay server-side; requests need error handling and backoff.
+
+**Staleness warning:** These cards contain API names, deprecation guidance, numerical limits and platform behaviors tied to an October 2026 snapshot. Some cards reference newer or changed members. They are useful retrieval hints but are not treated as current official API truth. Before using any specific member/signature/limit, verify it against current Creator Hub API documentation and the actual Studio environment.
+
+This is a targeted card pass, not the full 148-card set. The remaining cards and nested category folders still need review or documented exclusion.
