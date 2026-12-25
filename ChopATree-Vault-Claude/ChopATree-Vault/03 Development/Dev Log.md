@@ -1,3 +1,17 @@
+# 2026-12-25 — Economy Engineering first work order (ChatGPT / owner)
+
+- Owner set the near-term priority: derive, document, simulate and independently review the complete economy mathematics before implementing the remaining gameplay systems. Models, map, animations, VFX and shop visuals are not prerequisites for formula work.
+- Created the documentation work order **Economy Engineering Foundation**. It defines workstreams, approved mathematical anchors, open decisions, calculation format, scenario simulations, acceptance criteria and a strict no-implementation boundary.
+- Claude's owner-shared screenshot showed the unified backend test report (275 PASS / 0 FAIL / 12 LIVE-ONLY SKIP), a reported clean-save rejoin, and the beginning of an independent backend review. The screenshot indicated economy work was next; it does not establish that the independent review or economy work is complete. Current sequence: close and record the independent review, then begin calculation-only Economy Engineering.
+- GitHub status was rechecked: PR #65 is merged into main at `a988b4137fa106d5b82fdfd8452d5ac4550ce3d`; PR #66 is merged at `32f94a362f84cba221f5dec28cb14e3509ea75c7`. The older Phase Tracker statement that PR #65 was still open/DRAFT is corrected in this documentation branch.
+- Source rules preserved: Master Guide v1.4 remains authoritative; its known formulas/approved values are identified separately from OPEN tables and PROPOSED values. In particular, the proposed 9-hour coin-pack income basis is not the same as the 8-hour offline base cap plus approved totem extensions. The proposed coin-pack payout arithmetic remains unresolved.
+- Separate Rustudio QA in this session: recovered isolated `ChopATree_Phase0_Test` session displayed version 63. ChatGPT locally tightened v2 ProfileSchema validation (required `petIndex`, plot expansion, planted, totems and pedestals) and added regression cases in DataTests. Both scripts compiled; the subsequent Studio Play harness reported **275 PASS / 0 FAIL / 12 LIVE-ONLY SKIP**. The test runner was restored to `Disabled=true`; Play was stopped. A pre-edit backup and post-edit backup were created. Current Rustudio edits remain unsaved to the Roblox place and unpublished; they are not included in this GitHub documentation PR.
+- Rustudio continues to emit the client-labelled `[Loader] Data.init failed: DataStore can't be accessed from client` error. Treat it as an unresolved source-context anomaly. Do not weaken the server/client boundary to silence it.
+- This PR changes documentation only. No Roblox source was changed through GitHub, no Roblox place was saved or published by this PR, no production data was accessed, no purchases or Robux operations occurred, and no visual assets were created or modified.
+- Next: finish the independent backend review; begin the Economy Engineering Foundation calculation inventory; derive formulas and run isolated scenario checks; submit for independent review; obtain owner review before any separate gameplay implementation task.
+
+---
+
 # 2026-12-24 — Unified Phase 0 backend installed and Studio-tested (Claude / Rustudio)
 
 - Owner asked Claude to fix the findings of the 2026-12-22 backend audit. Exact v59 test place source was snapshotted first.
