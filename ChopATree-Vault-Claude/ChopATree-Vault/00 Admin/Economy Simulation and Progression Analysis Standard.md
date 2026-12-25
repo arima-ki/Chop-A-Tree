@@ -166,3 +166,18 @@ A good simulation helps compare design options; it does not predict exact live D
 ## Source note
 
 This standard is an original Chop A Tree synthesis of the owner-supplied references on economy design, pricing curves, inflation/faucets/sinks, simulation, rarity and pity, progression, telemetry and Roblox server authority. All numerical assumptions still require a traceable project source.
+
+
+## 11. Numeric precision and the upper currency boundary
+
+Chop A Tree's documented currency ceiling is close to Luau's exact-integer boundary for IEEE-754 double-precision numbers (2^53). This makes boundary testing mandatory.
+
+- Validate that every currency input is a finite, non-negative integer in the supported range. Reject NaN, positive/negative infinity, fractions, negative values and values above the approved cap.
+- Clamp safely before adding or multiplying. Do not compute an enormous intermediate value and only clamp after precision has already been lost.
+- For multipliers, compute in a documented order and cap each approved stage exactly where the design says it applies. Test combinations that approach the income and balance ceilings.
+- Round only at the approved transaction/display boundary. Keep the authoritative balance in one numeric representation; do not convert it through strings, float32 vectors/CFrames or approximate UI values and then write it back.
+- Test add, spend, reward, offline-income and product-grant calculations at: zero; one; one below a threshold; exact threshold; one above; maximum cap; and a value that would overflow the cap.
+- Test formatting at large suffix boundaries and nearby values so two different balances do not display as the same misleading number. The display is rounded presentation, never the saved balance.
+- If a future design genuinely requires values above the exact integer range, it needs a reviewed representation (for example, split integer components or a decimal/string encoding) and a migration plan. Do not silently switch numeric types mid-production.
+
+The current maximum is not permission to raise the cap. Any change to it is a design/economy decision requiring explicit owner approval and a full migration/leaderboard/analytics review.
