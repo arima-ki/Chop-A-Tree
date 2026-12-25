@@ -214,3 +214,35 @@ These have been incorporated as recommendations in the existing project quality/
 - Complete Agent Optimization PowerShell checker, full benchmark data and any absent plugin skill/rubric files remain unexecuted/unavailable in the Dropbox share.
 - The asset library's Blend/FBX/GLB/PNG files have not all been visually inspected, imported or tested.
 - The 58 QoL folder's final documents were only partly fetched due to Dropbox rate limiting.
+
+
+### Worked-build, game-system and settings review — 2026-12-25
+
+Additional AI Agent Knowledge material read at TL;DR plus key common-mistake/checklist level:
+
+- **09 Gameplay Systems:** Zone Detection, Physics Assemblies/Constraints, Hitboxes, Characters/Humanoids, Grabs/Carries/Throws, Quests/Objectives, Status Effects, Progression, Economies/Currencies, RNG Drops/Luck, Clickable/Interactive Parts, Combat Systems Architecture, gameplay weather and Wildlife/Ambient Creature AI.
+- **24 Worked Builds:** Saved Inventory, Pet Hatching/Following, Shop with Game Passes/Developer Products, Global Leaderboards, Survival Gather/Craft/Place, Daily Rewards, Rebirth/Prestige, LihFolk Systems Library and its Data/Purchase Guarantees note, plus the Worked Builds index.
+- The worked builds explicitly state some code is reviewed/example code and must remain labelled reviewed-not-run until actually tested. Their data, remote, receipt and bootstrap assumptions must be checked against Chop A Tree's unified backend before reuse.
+
+Additional QoL/pipeline findings:
+- Settings are best built from one typed schema and server-side sanitizer. Save only non-default overrides through the approved profile autosave path; debounce and batch slider changes; apply saved settings before revealing the HUD.
+- UI should use one notification queue with priority/caps and distinct feedback for pending, successful, delayed and failed transactions.
+- Inventory sorting needs deterministic tie-breakers; item locking must be enforced in every server-side destructive operation, not just one menu. Keep stable item UIDs and preserve scroll position during client list updates.
+- Tutorial skip must not skip server-required setup or cause duplicate starter grants. Any skip-related reward/setup is idempotent and server-applied.
+- Loading screens preload only first-screen assets and have a hard timeout; do not pretend progress is complete.
+- Low graphics modes may reduce decorative particles but must preserve gameplay telegraphs and critical effects.
+- Asset pipelines should use source manifests, stable IDs, deterministic exports, id maps written per successful upload and idempotent installers.
+- Generated UI should be baked consistently from shared tokens; controllers bind behaviour rather than independently restyling the same widgets.
+- Localization uses stable text keys and placeholders; display names are not identifiers.
+
+### AI Agent Vault utility facts/reports
+
+- The roblox_facts_2026.json file was inspected structurally. It contains sections for dated limits, budgets, dates, deprecated API mappings, server authority settings, policy thresholds, monetization, discovery and unverified claims.
+- Its API snapshot metadata says Studio API docs and API dump dated 2026-10-27; 83 deprecation mappings are recorded. This remains a dated local index.
+- The consistency report states 39 tracked facts, 0 contradictions and 0 old date stamps as of 2026-10-29. The report itself shows historical competing values in some notes (for example WalkSpeed, JumpHeight and mesh limits), and "0 contradictions" is limited to its configured tracked facts and regex set.
+- The API checker report states 0 findings for its snapshot; the snippet report states 1,831 compiling Luau blocks and 11 approved fragments. These reports were inspected but not rerun; they are the source's reported results, not independent verification in this audit.
+- Two dated Obsidian day/month templates and the Moon Map canvas were also inspected. These are vault-navigation/journaling aids, not production gameplay requirements.
+
+## Current review boundary
+
+This continued review adds targeted, high-value coverage. It still does not mean all 1,457 Markdown files, 174 JSON files, all scripts, all images, all models, all animation/audio assets, or all benchmark records have been individually read, executed, imported or validated. The six AI Agent Skills folders were still empty in the Dropbox listing. Status remains **PARTIAL**.
