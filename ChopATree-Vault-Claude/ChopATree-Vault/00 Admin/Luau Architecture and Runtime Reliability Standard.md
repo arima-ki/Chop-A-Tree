@@ -160,3 +160,50 @@ For Chop A Tree:
 ## Source trail and uncertainty
 
 This original Chop A Tree standard was informed by owner-supplied Luau language, strict typing, ModuleScript caching, task scheduling, event lifecycle, error handling, parallel execution and benchmark references. Several technical details in the source were checked against October 2026 documentation; current APIs and engine behavior must be verified before implementation.
+
+
+## 10. Serialization and table metatables
+
+Luau tables crossing a remote, DataStore or other serialization boundary must be treated as plain data.
+
+- Do not expect metatables, functions, closures, Instances or object identity to survive serialization.
+- Validate data before saving or relaying it; reject NaN, infinities, unsupported types, excessive nesting and unexpected keys.
+- Rebuild runtime objects and metatables from validated plain records after loading.
+- Keep profile schemas composed of supported primitive values, arrays and dictionaries with documented shape.
+- Never let a method-bearing object become the persisted source of truth.
+
+## 11. Instance lookup and lifecycle-safe waits
+
+- Use FindFirstChild when absence is a valid result; handle nil explicitly.
+- Use WaitForChild only when the object is expected to arrive, and provide a timeout when indefinite waiting would strand a system.
+- A successful WaitForChild does not prove the whole streamed model is present.
+- After a yield, revalidate the player, character, target Instance and state before using them.
+- For tagged objects, handle both already-existing objects and future additions/removals.
+- Do not depend on auto-numbered duplicate names or arbitrary child order.
+
+## 12. Yielding engine APIs and pathfinding
+
+Treat engine calls that yield as asynchronous boundaries:
+- Wrap expected-failure APIs (pathfinding, description application, HTTP, DataStore, Marketplace and teleport) in protected calls.
+- Check returned status and object validity, not only pcall success.
+- Do not hold a gameplay-critical lock while waiting unless the lock has timeout/recovery.
+- Pathfinding requests must be rate-limited and triggered by meaningful target/route changes, not every frame.
+- Re-check the NPC/character and current goal after ComputeAsync returns; discard stale results.
+- Keep AI decision loops non-yielding; schedule expensive work outside the decision tick.
+
+## 13. Physics ownership and server-observed state
+
+- Network ownership determines which machine simulates an unanchored assembly; it does not transfer gameplay authority.
+- Do not trust client-simulated position, velocity or Touched events as proof of a valid reward/action.
+- Use server-observed range/state checks and explicit spatial-query filters.
+- Set server ownership only for assemblies that need authoritative simulation; restore automatic ownership when appropriate and verify the assembly is unanchored/in Workspace.
+- Avoid repeated ownership flips, which can cause jitter and extra network work.
+- Bounds queries are broad-phase candidates; use exact geometry/raycast/overlap checks when false positives would affect gameplay.
+
+## 14. Luau parallelism and optimization
+
+- Do not introduce Actors/Parallel Luau just because multiple cores exist.
+- First profile the real bottleneck and verify the work can be safely partitioned.
+- Parallel work must not mutate shared DataModel state outside supported synchronization rules.
+- Keep authoritative profile/economy mutations serialized through the established server service.
+- A fixed timestep, BulkMoveTo or object pool is an optimization/design choice, not a default requirement. Require measured benefit and regression evidence.
