@@ -435,3 +435,38 @@ The Collision and Physics Geometry guide claims collision-group registration mov
 ### Current status
 
 06 World Building and Art: all 20 root markdown guides reviewed at summary/checklist level. The larger 89-file inventory includes subfolders/assets beyond these root guides; not every item in the section has been studied or visually validated. No terrain, map, model or asset was modified or imported.
+
+
+### Final world-building / Blender asset-source pass — 2026-12-25
+
+The 20 root guides in 06 World Building and Art were reviewed at summary/checklist level. The larger section still contains nested assets and supporting materials, so this is not a full review of every child item.
+
+The nine rig families and concept sheets were inventoried; representative PNG sheets/renders were visually previewed. The rig source note states those rigs have not yet been imported into Roblox Studio. No imported rig or Blender output is counted as validated.
+
+All 11 Blender Python generators in 45 Procedural Blender Assets/scripts were statically inspected:
+- build_shop_stand.py
+- build_cosmic_sword.py
+- build_dash.py
+- build_wolf_v3.py
+- build_mesh_vfx_pack.py
+- build_chibi_chicken.py
+- build_void_owl.py
+- build_celestial_gate.py
+- pose_void_owl.py
+- build_log_cabin.py
+- build_low_poly_trees.py
+
+Static review notes:
+- Scripts use bpy/bmesh/mathutils; several import NumPy.
+- build_log_cabin.py depends on project-local helper modules that are not shipped beside it.
+- build_dash.py requires an external rig Blend file.
+- Several scripts use context-sensitive bpy.ops selection/active-object commands, so headless build behaviour requires separate verification.
+- Generators create both target meshes and render/presentation objects; output needs explicit production-asset filtering.
+- Exports/saves vary (Blend, GLB, FBX, renders) and generally write to out/ directories.
+- No script was executed. No output was checked, exported, imported or tested. Blender-version, environment and API compatibility remain unverified.
+
+A new original project standard was added:
+- 00 Admin/World and Biome Asset Production Standard.md
+
+It is linked from AI Start Here. It covers the approved lobby/six-biome scope, biome identity briefs, macro-to-micro build order, reusable modular kits, mesh/texture/instance budgets, terrain snapshots, deterministic foliage, streaming, collision and mobile acceptance. It does not change the Master Guide or authorize map edits.
+
