@@ -138,3 +138,6 @@ See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]]
 
 
 - [[00 Admin/Animation VFX and Audio Production Standard|Animation VFX and Audio Production Standard]] — rig/clip standards, gameplay marker authority, VFX readability and budgets, audio ownership, weather presentation and acceptance checks.
+
+
+- [[00 Admin/Gameplay Interaction and World-State Standard|Gameplay Interaction and World-State Standard]] — server-resolved zones, spatial queries, prompts, explicit object state machines, carry release, inventory transactions, NPC/pet update budgets and interaction lifecycle tests.
