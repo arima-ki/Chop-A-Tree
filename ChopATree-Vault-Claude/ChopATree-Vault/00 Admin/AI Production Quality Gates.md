@@ -172,3 +172,23 @@ Before accepting an icon, thumbnail, description, trailer or other store-facing 
 - Record update/release dates so changes in thumbnail, title, onboarding and product configuration can be attributed.
 
 This gate does not authorise paid advertising, sponsored creator work, external spending or new monetization. Those require explicit owner approval and current platform-policy review.
+
+
+## Gate J — Shared Studio, runtime DataModel and multi-agent coordination
+
+Before any agent interacts with an open Rustudio/Studio place:
+
+- Verify the exact process/window, place ID, universe ID, mode (Edit/Play/Run), and active DataModel before reading or acting.
+- Distinguish Edit DataModel, server runtime DataModel and each client runtime DataModel. Runtime-created client UI or instances do not become persistent Edit-mode content just because they appeared during Play.
+- Inspection-only work is read-only. No script edit, source rewrite, Save, Revert, Stop, Play launch or place switch is implied by an inspection request.
+- Before a write, state the exact target paths/instances and expected effect. Read the current content immediately before writing and compare it with the version originally inspected; abort on unexpected changes.
+- Confirm the task is authorised for that place and risk class. Publishing, production configuration, destructive asset changes and live data actions require explicit owner approval.
+- Keep one writer per script/module/folder and one owner of Play mode at a time. Concurrent agents may inspect, but overlapping changes require an explicit handoff.
+- Track ownership with a small task/claim record: owner, target paths, start time, expected end/expiry, branch/commit or place version, and status.
+- Do not store temporary backups, generated logs or test harnesses inside the live game hierarchy. Keep backups separate and identify a tested recovery point.
+- Do not use shared Undo as an agent's rollback. For an open, isolated plugin recording, cancel the recording on failure; for place edits, use the authorised source/version recovery path.
+- Treat Save and Publish as different operations. Save persists to the selected place; Publish changes the live experience/version. Confirm the target and impact separately.
+- If an agent's changes are not yet understood or compared with the latest branch/place state, do not overwrite them or tell the owner it is safe to save.
+- Test harnesses, bypasses, debug commands and temporary seeds must be environment-gated and verified absent/disabled in the release state.
+
+Every Studio operation is reported as one of: inspected, written, compiled, Play-tested, saved locally, synchronized, published or LIVE-verified. Never collapse these into the word "done".
