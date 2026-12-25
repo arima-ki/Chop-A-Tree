@@ -2107,3 +2107,25 @@ Lessons relevant to project decisions:
 - R15/layered-clothing/face systems are not assumed for Chop A Tree custom pets; choose rig type from the approved asset brief.
 
 API and policy statements in the Atlas are dated. No package manager, desktop CI runner, plugin or external tooling was installed or executed.
+
+
+### API and Concept Atlas — seventh targeted pass
+
+Twenty additional entries were fetched and inspected:
+- GetRolesInGroupAsync; Anti-Cheat; PolicyService; Live Ops; R6.
+- Coroutines; InvokeClient; MaterialService; ServerStorage; Haptics.
+- Daily Rewards; RunService; Ragdolls; IKControl; AnimationController.
+- SurfaceLight; Kill Switches; FBX; Paid Random Items; AnimationTrack.
+
+Key findings:
+- Do not use RemoteFunction:InvokeClient for critical server flow; a client that never returns can leave the server yielding.
+- Server-side anti-cheat combines authoritative validation, physical plausibility and proportionate/reversible enforcement; one noisy signal is not proof.
+- PolicyService and paid-random-item rules are compliance-critical and must be checked against current Roblox policy before any monetized random mechanic. Egg Shop design does not imply paid random purchase approval.
+- Daily rewards require server-time logic, idempotent mark-before-grant and durable save; no daily reward feature is approved here.
+- Kill switches and live-ops changes require explicit, auditable controls; no live config was changed.
+- ServerStorage is not replicated to clients; sensitive templates and server-only state must stay out of replicated containers.
+- AnimationController is appropriate for non-Humanoid rigs; one Animator per rig and track cleanup matter.
+- Haptics, camera effects and ragdolls add device/simulation cost; only add them when approved and measured.
+- FBX/GLB export scale and leaf-bone settings must be tested against the actual source rig; the reference's default format choices are not universal.
+
+The API Atlas is still being reviewed in targeted batches. No policy setting, purchase product, daily reward, live-ops event, group permission or gameplay feature was changed.
