@@ -981,3 +981,18 @@ Transferable findings:
 - Do not add paid random rewards or monetization mechanics via an external genre example. Direct, transparent progression is safer than pressure-driven chance mechanics.
 
 The AI Production Quality Gates document now includes a Core-loop Clarity and Player Trust gate. This is a quality criterion only; it does not approve new retention, daily reward, social, purchase or random-reward features.
+
+
+### Business, licensing, contributor and asset-handoff review — 2026-12-25
+
+All **8/8** root documents in 28 Business and Careers were reviewed at TL;DR level. Four high-relevance documents were inspected in more depth: Legal Basics - IP Licenses and Assets; Open-Source Licenses for Roblox Libraries; Hiring Freelancers and Revenue Shares; Commissions Pricing and Contracts.
+
+Transferable production requirements:
+- Maintain an asset/library licence and source log. “Found online”, “free”, “public”, or “uploaded to Creator Store” does not automatically prove a right to use, modify, redistribute or commercially ship the asset.
+- Track creator, uploader, source file, licence/permission, version/hash, export settings, Roblox asset ID and dependencies separately. Platform upload permission is not the same as legal ownership.
+- A commissioned delivery brief should include deliverables, exclusions, source-file handoff, testing/acceptance bar, revision count, asset upload owner and ownership/licence terms.
+- External contributors work in a copy or through file handoff; do not give unnecessary access to the live production place. Apply least privilege and remove access after the task.
+- Keep editable sources and build/export manifests, not only the final Roblox asset IDs.
+- These business/legal documents explicitly say they are not legal advice. For paid agreements, revenue shares, licences or ownership transfers, involve the owner's parent/guardian and appropriate qualified advice before committing.
+
+The World and Biome Asset Production Standard was expanded with a contributor/third-party asset handoff section. This creates a general acceptance process only; no external contract, asset purchase, contributor access, payment or ownership transfer was initiated.
