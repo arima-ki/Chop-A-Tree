@@ -1087,3 +1087,20 @@ Additional math lessons:
 - These are engineering references; no gameplay formula, map layout or probability table was changed by this review.
 
 The audit status remains PARTIAL. The remaining large review targets are selected parts of 25 Physics and Vehicles, 13 Production and Case Studies, 51 2D Game Development and portions of the large API Atlas/engine-reference subfolders; some are low relevance to the current game and will remain reference-only rather than be copied into Chop A Tree standards.
+
+
+### Player QoL and production/case-study completion — 2026-12-25
+
+- **58 Player QoL and Game Tweaks: 28/28** documents reviewed at TL;DR level. Topics include settings/persistence, accessible palettes/text, camera/comfort, respawn, safe-area UI, purchase receipt feedback, mobile layout, notifications, AFK, confirmation/undo, save indicators, tutorial skip, low-end graphics, audio buses, controller, hold/toggle inputs, rebinding, server hop/rejoin, first-session loading, inventory UX, aim assistance and friends/parties.
+- Reusable points: one typed settings schema with server sanitisation; debounce and batch persistence through the profile path; settings available from the start; a single notification presenter with bounded queue; purchase pending/granted/delayed feedback; no client-authoritative cooldown or movement setting; hold/toggle state resets on death/menu/focus loss; use live PreferredInput/glyph adaptation; preserve inventory scroll and selection with stable UIDs; settings should remain accessible and comfort controls should not remove critical gameplay feedback.
+- Platform block/mute guidance is conditional and should be checked against current Roblox APIs/policy before any social feature. It does not approve adding trading, friends, party, voice or server-browser features to Chop A Tree.
+
+All **19/19** notes in 13 Production and Case Studies were inventoried and reviewed at TL;DR level. Five high-value documents were read more deeply:
+- **Fast Join and Deferred Loading:** ReplicatedStorage content is part of the join cost; measure connect/load/ready/playable by device; keep ReplicatedFirst small; defer nonessential content; keep Workspace streaming-safe; a loading screen alone is not an optimisation.
+- **Asset Pipelines:** source → export/upload → install → place/wire → verify; deterministic names and upload ID maps; dry-run, idempotent, reversible installers; place from a library folder, not raw import; verify geometry/materials/pivots/placement numerically.
+- **Release Process and Rollbacks:** Edited, Saved, Published and servers restarted are separate states; old servers may keep running old code; use kill switches and versioned data changes; a place rollback does not restore DataStores or uploaded assets.
+- **Live Incident Response:** detect → assess severity → contain → diagnose → fix → recover players → communicate → post-mortem. Data/Robux impact starts as highest severity; contain ongoing loss before investigating; prefer a known rollback over an untested hotfix when cause is unclear.
+- **Disaster Recovery:** recovery needs separate plans for places/code/assets/accounts/data. Data restore must be deliberate and account for legitimate progress since the incident; source docs contain dated DataStore version-retention facts that require current verification.
+
+The Mobile UI and Release Verification Standard was expanded with join-time/deferred-loading requirements: measure loaded/ready/playable stages by real device, audit all-client replicated content, keep ReplicatedFirst small, defer nonessential assets and make streamed Workspace references safe. No Roblox project or place was changed.
+
