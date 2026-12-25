@@ -1350,3 +1350,17 @@ The four Dropbox root folders are inventoried, but the full source library is no
 - No Roblox place/scripts/assets/DataStores/live configuration were changed as part of this knowledge audit.
 
 The correct status remains **PARTIAL — high-value production principles have been extracted and integrated, but exhaustive source-by-source and asset-by-asset verification is not complete**. Do not mark this audit complete until every remaining source is either reviewed or explicitly excluded with a documented reason, all relevant asset payloads are inspected/tested, and the final standards are reconciled against current Chop A Tree code and approved design.
+
+
+### 09 Gameplay Systems section completion — 2026-12-25
+
+All **41/41** notes in 09 Gameplay Systems have now received TL;DR review. This includes the remaining NPC behaviour, squad/attack-token, damage/status, pathfinding, character controller, parkour, downed/revive, ranged tactics, weather, explosion, camera, quest, map-voting and vehicle-chase references, in addition to the previously reviewed economy, inventory, progression, RNG, interaction, carry, physics and spatial-query topics.
+
+Scope filter for Chop A Tree:
+- Directly relevant: zone detection, tools/inventory, economy/progression, RNG, interaction prompts, server-side spatial queries, character/physics assembly handling, carry/drop state, camera obstruction, ambient creature budgets, time-based effects and server-authoritative objective/reward events.
+- Conditionally relevant only if an approved future feature needs them: NPC combat, squad tactics, damage pipelines, downed/revive, police/wanted, parkour, rounds, map voting, vehicle chases and weapon mechanics.
+- Explicitly not added: combat/PvP, firearms, police systems, round-based modes, vehicle mechanics or player-grab escape mechanics.
+
+The carry guide's player-to-player weld/network ownership recommendations must not be applied blindly to a stump. The project standard already separates world-object carry from player-to-player grabs. Likewise, source damage formulas and status-effect patterns do not override the Master Guide's approved axe/tree economy.
+
+Coverage here means all 41 TL;DR blocks were reviewed. It does not mean every full article was read or any feature was implemented/tested.
