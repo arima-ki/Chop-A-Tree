@@ -155,3 +155,17 @@ Build the settings foundation before adding many individual toggles.
 QoL requirements to consider during future design approval include a single notification queue with priority and limits, clear server-driven saving/retrying/failure indicators, camera FOV/shake controls, reduced motion and flash controls, optional damage-number density, audio category controls, mobile button placement, hold/toggle controls, and stable inventory sort/filter/lock behaviour.
 
 These are architecture recommendations, not a decision that every listed setting or menu is part of Chop A Tree's approved UI scope. Owner-approved design and current phase work orders still control what is built.
+
+
+## 12. Notifications, localization and large inventories
+
+- Route notifications through one client presenter with a finite queue, priority, merge rules, expiry and a visible-item cap. Drop stale low-priority items instead of letting the queue grow without bound.
+- Use inline feedback for a failed button action or form. A disappearing toast must not be the only record of an actionable warning or important purchase/save result.
+- The server sends a stable message kind plus typed parameters; the client formats and localizes it. Do not send preformatted English prose as the only state representation.
+- Use stable localization keys and parameters rather than concatenating translated sentences. Re-translate scripted text when the player's locale changes.
+- Keep player names, item names, IDs and numeric values from accidental automatic translation; choose AutoLocalize deliberately for scripted labels.
+- Avoid embedding important text in images. Allow text containers and buttons to grow or wrap for longer translations and pseudolocalization.
+- For large inventories, keep stable item UIDs, deterministic sorting with unique/gapped LayoutOrder values, pooled/virtualized rows, stable selection state and scroll position. Never key persistent identity by recycled cell index.
+- Drag-and-drop is optional; provide a tap-to-move alternative and a non-drag control path for touch, keyboard and gamepad. A client drag is only a request; the server checks ownership, locks, capacity, compatibility and the destination before mutation.
+
+The project must define the supported languages, text review process and any user-generated text policy before localization ships. This section does not approve new languages or UI features by itself.
