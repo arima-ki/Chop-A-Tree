@@ -2379,3 +2379,60 @@ Key transferable patterns:
 - Codes examples keep active code lists server-side, normalize input and rate-limit attempts.
 
 **Important limitation:** the worked-build source explicitly labels its code as reviewed, not run, and bases API details on an October 2026 snapshot. It is a teaching/reference implementation, not a ready-made production module set. It must not be copied into Chop A Tree without architecture comparison, API verification, tests and owner approval for scope changes.
+
+
+### Luau Cookbook — all 7 notes fetched and inspected
+
+Reviewed:
+- Tables, strings and time.
+- Math, CFrame and vectors.
+- Remotes and networking.
+- Data and saving.
+- UI.
+- Players and characters.
+- Cookbook Start Here.
+
+The recipes are explicitly labelled reviewed, not run. Useful patterns reinforced:
+- Use deep copy only when nested values require it; freeze shared config and clone before mutation.
+- Weighted random picks and gameplay outcomes run on the server.
+- Guard zero-length vectors, clamp inverse-trig inputs and use delta-time-based smoothing.
+- Remote arguments are unknown until runtime-validated; rate-limit before expensive work.
+- DataStore calls need bounded retries/backoff, explicit load outcomes, versioned migrations and a single ownership-aware writer.
+- UI buttons use cross-input activation; menu state and tweens have one owner; safe areas and respawn behavior are explicit.
+- PlayerAdded/CharacterAdded handlers cover already-present players/characters and clean up state on removal/respawn.
+- Choose clocks by purpose; client wall-clock is presentation, not reward authority.
+
+### Luau Scripting — all 20 notes fetched and inspected
+
+Coverage:
+- Events/signals/connections; ModuleScripts/requiring; language essentials; task/coroutines/yielding.
+- Instances/attributes/tags; strings/patterns/formatting; buffers/binary data; vectors/CFrames.
+- Performance benchmarks; metatables/OOP; error handling/retries; Parallel Luau/Actors.
+- CollectionService patterns; strict typing; native code generation; functions/closures/upvalues.
+- TextService filtering; tables/metatables/OOP; Script types and RunContext.
+
+The Luau Architecture and Runtime Reliability Standard was extended with original rules for plain-data serialization, lifecycle-safe lookups, yielding API boundaries, server-observed physics, spatial query precision and parallelism adoption. The source repeatedly warns that its snippets are reviewed, not executed; none were imported or run.
+
+### Architecture and Networking — all 18 notes fetched and inspected
+
+Coverage:
+- Network ownership; frameworks; replication rules; teleport/multi-place.
+- Interest management/per-player replication; RemoteEvents/RemoteFunctions/UnreliableRemoteEvents.
+- Remote abuse/rate limiting; Instance Streaming; server authority/validation.
+- Client prediction/reconciliation; project structure/bootstrap; server lifecycle/shutdown.
+- Client-server model; ECS; snapshot interpolation; cross-server messaging; exploits/anti-cheat.
+
+The Data Security and Multiplayer Verification Standard was extended with remote transport contracts, replication ownership, streaming safety, late-join snapshots, prediction/reconciliation boundaries and framework/ECS adoption gates.
+
+Key source lessons:
+- Physics ownership is not gameplay authority; client-owned physics cannot prove a reward or interaction.
+- One state has one canonical replication channel; late joiners need current state, not old events.
+- Remote validation should rate-limit before expensive parsing/lookups and validate finite numbers, lengths, identity, state, range and ownership.
+- Reliable messages carry lifecycle/state transitions; unreliable messages are only for replaceable presentation data.
+- MessagingService is best-effort notification; durable state lives elsewhere and must recover missed/duplicate/late messages.
+- Teleport data is not a trusted place for currency or rewards; use validated server state and appropriate stores.
+- Streaming is not a security boundary; clients must handle absent/streamed-out instances.
+- Client prediction may improve feel, but the server confirms all consequential outcomes.
+- Frameworks, ECS, parallelism and custom replication are not default upgrades; require a measured need and architecture approval.
+
+**Important source limitation:** The external worked builds and cookbooks explicitly say code was reviewed, not run, and API details are from an October 2026 snapshot. No numerical remote, DataStore or bandwidth limits are adopted without current official verification.
