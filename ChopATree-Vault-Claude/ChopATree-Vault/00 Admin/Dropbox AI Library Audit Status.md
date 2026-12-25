@@ -865,3 +865,46 @@ Further selected material read at TL;DR plus checklist level:
 - 18 Rigs and Skeletons: nine rig families inventoried; selected reference sheets previewed, but no rig was imported or tested.
 
 Audit status remains **PARTIAL**. Main reason: the full 1,457-document knowledge library is not fully read at line level, asset binaries have not been exhaustively inspected/validated, and source tools/benchmarks have not all been executed. The user asked to preserve what is useful and necessary, not to copy unrelated systems into the game.
+
+
+### Remaining agent-tooling, pipeline, plugin and field-note review — 2026-12-25
+
+Additional content reviewed at TL;DR/checklist level:
+
+- **15 AI Tools:** AI Pitfalls for UI/Input, stale APIs/Luau, networking/security, assets/import and data/monetization; AI material/texture generation; built-in AI tools timeline; benchmark methodology; LLM NPCs. These reinforce that AI-generated outputs require source ownership, moderation/security review, exact version checks, and actual in-game validation. LLM NPCs are not part of current approved game scope; no API keys or model-generated reward logic should be introduced.
+- **16 MCP and Agents:** all 15/15 root notes reviewed at summary level. Covers MCP basics, built-in/community server migration, tool permissions, agent handoff, project bootstrap, Studio MCP, client setup, review loops, scripting/worldbuilding workflows, Blender bridge, local HTTP, custom server and multiple agents in one Studio.
+- **17 Pipelines:** all 15/15 root notes reviewed at summary level. Covers asset upload, Rojo/Git/CI, localization, batch Studio operations, UI assets, build/test/release, character/creature, live content, thumbnail, art, environment, spreadsheet/config, Blender automation, audio and pipeline principles.
+- **39 Studio Plugins and Tooling:** all 7/7 notes reviewed at summary level. Covers DockWidget UI, permissions/security, publishing/update, plugin architecture, selection/bulk operations and ChangeHistoryService undo/recording.
+- **49 Roblox Platform Features:** all 18/18 root notes reviewed at summary level. This section includes API renames, quotas, data/cloud changes, engine/API changes, policy/age rules, paid-random regional compliance, server-authority/input migration, discovery/monetization, commerce, badges, notifications, subscriptions, capture and invites. All time-sensitive claims remain dated reference claims, not current verified platform facts.
+- **43 Genre Systems End to End:** the tycoon plot/dropper guide was read in full (35k characters); unrelated genre guides were not exhaustively read. The example itself states its code is reviewed, not run.
+- **47 Game Feel and Juice:** all 7/7 notes reviewed at TL;DR/checklist level, with emphasis on mobile effect budgets, bounded effect pooling, input feedback, reduced motion and synchronised audio/visual feedback.
+- **56 Field Notes:** all 21 substantive notes reviewed at TL;DR level; four particularly relevant notes were read in full: Running Many AI Agents on One Roblox Place; Resetting One Player's Data Safely; Studio Automation Without Freezing Studio; Moving Data Out of a Play Session.
+
+### Tycoon worked-build static review
+
+The end-to-end tycoon example is useful for a small number of patterns: server-owned income tick, saving income state directly into the active profile rather than copying it back on leave, server validation of purchase IDs, client-only cosmetic conveyor drops, and rebuilding plots from stable owned IDs.
+
+It is **not** a Chop A Tree implementation. It conflicts with approved design in several important assumptions:
+- Example uses eight plots; Chop A Tree's approved scope is six.
+- Example uses a two-hour offline cap and 50% offline rate; Chop A Tree follows the Master Guide's eight-hour base cap plus approved totem extensions.
+- Example separates Tycoon cash from meta coins; Chop A Tree must follow its own approved currency structure, not import this split.
+- Physical dropper/conveyor gameplay is not part of the approved current tree-growth/chopping loop.
+
+Static code observations (not runtime-tested):
+- MAX_DROPS_PER_PLOT is checked against each dropper's individual list, although the documented budget is per plot. Multiple droppers can therefore exceed the stated plot-level cap.
+- If a player is assigned as a visitor because all plots are occupied, assignPlot returns before updating LastSeen; a later plot assignment can count visitor time as offline time. This needs redesign if this reference pattern is ever adapted.
+- The example's migration refunds removed buttons with a flat placeholder value of 100; this is explicitly not a production-ready migration rule.
+- The code has no live test evidence and must not be pasted into the current backend without architecture mapping and a separate implementation approval.
+
+### Field-note practices incorporated
+
+- One owner per script/GUI/asset area; a written ownership map; expiring claims for batch jobs.
+- Fresh read and changed-since-read check before every write.
+- Play mode is a single-holder lock; backups live outside the game hierarchy.
+- Studio restart/recovery must verify the exact place and markers before continuing; never assume the newest autosave is complete.
+- Studio automation uses bounded pages and yields; avoid pathological unanchored Luau patterns; compile-check generated source; check source-size limits.
+- Runtime Client/Server/Edit data models are separate. Play-session edits disappear on Stop unless deliberately exported and reconstructed in Edit.
+- Resetting a player profile requires locating every store/key/legacy read, ensuring the player is offline and session lock released, taking backups, preserving receipt/idempotency history and verifying a fresh join. This remains a restricted owner-approved operation, not a debugging shortcut.
+- Held attacks, input buffers, stun/freeze and camera effects need explicit interruption/reset paths; frame-step math clamps large dt and guards NaN; UI and sound assets need stable IDs and measurable timing.
+
+The AI Agent Task and Handoff Protocol was updated with shared-place ownership, stale-edit protection, Play-mode locking, external backups and safe player-data reset requirements.
