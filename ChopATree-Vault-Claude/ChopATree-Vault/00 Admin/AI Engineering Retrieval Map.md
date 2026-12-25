@@ -27,8 +27,8 @@ Do not start coding from memory alone. Identify the system and retrieve the matc
 | Physics / hit detection | Roblox Engineering Field Manual | Server-observed positions, raycast/query filters, network ownership, collision groups |
 | Mobile performance | Mobile UI and Release Verification Standard; Roblox Engineering Field Manual | Target-device evidence, rendering, physics, memory, network, join spikes |
 | UI / touch controls | Mobile UI and Player Experience Standard | Safe areas, touch targets, responsive layout, state feedback, accessibility |
-| Model / rig / animation | Animation and Rig Integration Standard | Hierarchy, scale, pivot, rig type, animation ownership, import/runtime evidence |
-| VFX / SFX | Animation and Rig Integration Standard; Roblox Engineering Field Manual | Pooling need, overdraw, replication, accessibility, audio mix, mobile budget |
+| Model / rig / animation | Animation and Rig Integration Standard; 3D Asset VFX Audio and Mobile Integration Standard | Hierarchy, scale, pivot, rig type, animation ownership, import/runtime evidence |
+| VFX / SFX | 3D Asset VFX Audio and Mobile Integration Standard; Animation and Rig Integration Standard | Pooling need, overdraw, replication, accessibility, audio mix, mobile budget |
 | Bug / regression | AI Production Quality Gates; Roblox Engineering Field Manual | Reproduction, earliest wrong state, recent diff, regression test, fresh Output |
 | Release / production change | Phase Tracker, QA evidence, release checklist | All required test categories, rollback, owner approval |
 
