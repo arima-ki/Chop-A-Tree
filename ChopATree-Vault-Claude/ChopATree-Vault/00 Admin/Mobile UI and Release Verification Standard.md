@@ -191,3 +191,33 @@ Before adding more content to the join path:
 - When a player moves/teleports to a distant area, request or stage the destination content where supported and handle timeout/failure.
 
 A join-time improvement is accepted only when the same device/test conditions show a measurable improvement in ready/playable times and no new missing-asset, nil-reference or stream-in defects. Studio device emulation is a layout aid, not proof of performance on the target phone.
+
+
+## 13. Player settings, comfort and controls
+
+- Use one versioned settings schema shared by client and server. Each setting defines type, default, allowed values/range, step and whether it is device-specific.
+- The server validates setting patches, caps patch size and update rate, and stores only overrides from defaults. Client previews may apply immediately, but saving is batched through the profile's normal persistence path—not one write per slider tick.
+- Distinguish account-wide preferences from device-specific graphics/control layouts. Do not force a phone's Low graphics choice onto the same player's tablet/PC.
+- One central comfort/settings service owns reduced motion, flash intensity, damage-number visibility, camera shake, audio groups and other shared presentation preferences. Every effect asks this service rather than implementing its own incompatible toggle.
+- Reduced graphics may scale decorative VFX, shadows and post-processing, but must not hide gameplay-critical warnings, hit indicators or objective cues.
+- Camera effects need one owner per property (especially FieldOfView) and must respect platform sensitivity/inversion where custom camera input is used.
+- Hold/toggle actions must reset on death, menu open, focus loss, stun and character removal. Quick slots and auto-equip remain server-validated by item identity, ownership and cooldown.
+- Colour must never be the only information channel. Pair it with icons, shapes, labels or patterns; respect platform text-size preferences and allow containers to grow.
+- Settings must be accessible before the tutorial and should never remove the only channel for important gameplay information.
+
+## 14. Touch and controller acceptance
+
+- Test primary actions with actual touch input and one-handed reach; keep critical controls inside safe areas and away from system gestures.
+- If player-configurable button layout is later approved, store positions relative to the safe-area container and by device class; provide Save, Cancel and Reset that remain pinned.
+- Menus must set a deterministic selected object for gamepad, contain focus, support Back/Cancel, and restore focus to the control that opened them.
+- Rebinding controls must disable gameplay input during capture, reject reserved keys and resolve conflicts explicitly.
+- Tooltips need a touch path (long-press or an information control); hover-only explanations are insufficient.
+- Any future social/trade/invite interaction must honour platform block state on the server in both directions and must not disclose who blocked whom.
+
+## 15. Respawn, loading and player feedback
+
+- Respawn is server-controlled, with one death/respawn token preventing duplicate character loads. Spawn protection ends on offensive action and is enforced in the common damage path.
+- Loading screens close on an actual server/client readiness signal or a hard timeout; never hold the player indefinitely for an optional asset preload.
+- A "Saved" indicator is driven by server persistence results, not a client timer. Show retrying/failure states honestly.
+- Every rejected action returns a typed result code; the client maps it to a clear next step. Do not expose raw internal errors.
+- Purchase history/receipt UI reflects server-confirmed receipt state; no client completion event may grant the item or declare it granted.
