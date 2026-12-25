@@ -1134,3 +1134,19 @@ Most of the full 2D engine architecture is not applicable to Chop A Tree's 3D wo
 - EditableImage is device/permission/budget sensitive; avoid making essential game UI depend on it without fallback and low-device testing.
 
 No 2D game subsystem or EditableImage feature was added or approved.
+
+
+### Physics and Vehicles section completion — 2026-12-25
+
+All **20/20** notes in 25 Physics and Vehicles have now been reviewed at TL;DR level. The section covers physical assemblies/constraints, network ownership, moving platforms, ropes, destruction, vehicles, projectiles, aircraft and boats.
+
+Only a small portion is directly relevant to Chop A Tree:
+- Know the physics assembly root, mass and network owner before attaching objects; a large welded prop can affect root selection if not massless.
+- Gameplay-critical unanchored objects need deliberate network ownership; do not trust client-owned Touched/physics as reward evidence.
+- Mover constraints require explicit attachments and bounded force/torque; do not use unlimited force as a shortcut.
+- Cosmetic debris can be client-side pooled effects; physical fragments are only justified if they alter gameplay.
+- Fast moving interaction/projectile checks use swept casts and server validation rather than Touched alone.
+- Streamed world/vehicle templates need deliberate streaming modes and low-end device testing.
+- Vehicle steering, suspension, flight, boats, multi-seat roles and racing AI are not part of current Chop A Tree scope and are not promoted into project standards.
+
+All vehicle-specific numbers and API claims are reference examples, not settings for Chop A Tree. Current Roblox physics APIs must be verified against official docs before implementation.
