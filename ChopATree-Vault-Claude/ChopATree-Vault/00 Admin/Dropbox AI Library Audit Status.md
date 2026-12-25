@@ -1170,3 +1170,61 @@ Transferable observations:
 - No paid ad campaign, creator deal, competitor asset use, paid random system or unapproved retention mechanic is proposed by this review.
 
 These sections are design/marketing references, not engineering authority and not approval to change Chop A Tree's art direction or monetization.
+
+
+### Continuation: performance, UI, multiplayer, security and gameplay coverage — 2026-12-25
+
+#### 12 Performance Testing and Debugging
+
+The 30-note folder inventory is complete. TL;DR review covered performance fundamentals, mobile/low-end optimisation, memory, network/bandwidth, rendering, scripts, physics, MicroProfiler, Developer Console, memory-leak diagnosis, multi-client/device protocols, load/soak, streaming QA, live testing, test strategy, release QA, crash/error telemetry, controllable clocks, duplicate hunting, migration fixtures, UI automation, genre QA, TestEZ/Jest-Lua, zone culling, bug reports, gated tester tools and debugging.
+
+Transferable requirements: measure frame time and worst frames on actual low-end Android; profile server/client separately; track memory and instance trends during join/leave churn; measure network traffic under realistic multi-client load; keep static geometry anchored; disable unnecessary collision/query/touch on visual-only geometry; test streaming out/in; use deterministic clocks and fixtures; run duplicate/race/rejoin tests only in isolated environments. Studio emulation is not device-performance evidence.
+
+#### 05 UI and UX
+
+All 31 notes were inventoried and reviewed at TL;DR level, including specialised Figma mapping, off-screen markers, race HUD, gamepad/console navigation, style briefs, declarative UI and minimap/world-map projection. The Mobile UI and Player Experience Standard captures the applicable requirements: true touch-first layouts, dynamic safe areas, readable text, modal input blocking, semantic notifications, pending/error states, server-confirmed tutorial completion, stable inventory selection and device verification. Race/minimap/console systems are not approved by these references.
+
+#### 41 Multiplayer Services
+
+All 7 notes were reviewed at TL;DR level: reserved/private servers, server browsers, session state across places, parties/group teleports, MemoryStore matchmaking and graceful shutdown/soft updates. Late-join snapshots, session handoff and graceful shutdown are relevant engineering patterns. Server browsers, parties, private-server and matchmaking features are not approved game features. MessagingService is notification, not durable truth; receivers must recover missed updates.
+
+#### 01 Studio and Workflow
+
+All 14 notes were reviewed at TL;DR level: packages, Team Create, places/universes, backup/version history, Creator Store safety, plugins, test modes, Git, Studio interface/settings, AI assistant, Command Bar, external tooling and Explorer/Properties. Work in the approved test place; compare shared changes before saving; preserve backups before high-risk edits; inspect toolbox scripts; keep Git branch work separate from publishing. PC-oriented steps are not assumed available in Rustudio/mobile.
+
+#### 22 Anti-Exploit and Security
+
+All 12 notes were reviewed at TL;DR level, including false-positive handling, macro signals, admin permissions, account security, movement/combat detection, economy exploits, threat modelling, ban/appeal logging, remote fuzzing and client-boundary fundamentals. The Data Security and Multiplayer Verification Standard captures strict server validation, authoritative state, idempotent transactions, isolated fuzz tests, fail-closed permissions and evidence-based enforcement. No automated punishment threshold is approved without measured false-positive evidence and owner approval.
+
+#### 04 Data and Persistence
+
+All 15 notes were reviewed at TL;DR level, including OrderedDataStores, DataStore fundamentals, autosave/shutdown, trading, MemoryStore, receipts, atomic counters, session locking, migrations, recovery, global state and privacy. The Data Security and Multiplayer Verification Standard captures the core invariants. Current API quotas/retention and platform-specific numerical limits still require official-doc verification. Trading, limited serial-numbered items and cross-server transfers are not approved by this reference review.
+
+#### 09 Gameplay Systems
+
+All 41 notes have now received TL;DR review. Relevant topics include zones, tools/inventory, economy/progression, RNG, interaction prompts, server-side spatial queries, character/physics assembly handling, carry/drop state, camera obstruction, ambient creature budgets and time-based effects. Combat/PvP, firearms, police systems, downed/revive, rounds, map voting, parkour and vehicle mechanics remain out of current scope. Player-to-player grab mechanics must not be applied blindly to stump carrying.
+
+### Complete Agent Optimization benchmark review
+
+The benchmark README, design, grading rubric, v1/v2/v2.1/v2.2/v2.3/v2.5 summaries, Set E/F reports, changelog and aggregation script were inspected. The aggregation script was read but not executed; raw per-task JSON runs were inventoried, not independently regraded.
+
+Source-reported held-out sets C/D/E report current plugin accuracy of 91.3%, 93.7% and 91.9%, compared with plain-model scores of 88.3%, 87.4% and 84.3%. Set F is a smaller 12-task quick run (92.3% current vs 79.2% plain, with only one plain run). These are vendor-reported results, not independently reproduced. The source discloses that question writers and graders are Claude models, lookup sub-agent token use is excluded from reported main-agent usage, later sets have only 2-3 runs per arm, and time-sensitive keys are from October 2026. The benchmark supports the hypothesis that curated retrieval helps on its chosen questions; it does not prove general production accuracy or safe execution.
+
+### Additional project standards created
+
+- Data Security and Multiplayer Verification Standard.
+- Mobile UI and Player Experience Standard.
+- AI Start Here updated with links to both.
+
+### Remaining verification gaps
+
+- Many other AI Agent Knowledge sections remain only sampled or summary-reviewed, especially 57 API and Concept Atlas, 62 Engine Reference Cards, 14 3D Modeling, 19 Concept Sheets, 45 Procedural Blender Assets, 08 Animation and other specialist folders.
+- Not every full article was read; some prior fetch batches were truncated.
+- AI Agent Skills contains six empty category folders; the executable skill package described by the Vault is not present in the supplied Dropbox roots.
+- Benchmark raw JSON was not independently regraded; scripts were not executed.
+- Nine rig families are inventoried, but binary GLB/FBX/Blend payloads were not structurally parsed or imported/tested.
+- Blender scripts were inspected selectively as text; none were executed. Not all preview images/concept sheets were individually inspected.
+- No plugin was installed, no hook was executed and no optimization benchmark was reproduced.
+- No Roblox place, scripts, assets, DataStores or live configuration were modified.
+
+**Overall status remains PARTIAL.** The high-value principles have been integrated into project-owned standards, but exhaustive source-by-source and asset-by-asset verification is not complete. Do not mark the audit complete until remaining sources are reviewed or explicitly excluded, relevant asset payloads are inspected/tested, and standards are reconciled against current Chop A Tree code and approved design.
