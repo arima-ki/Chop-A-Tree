@@ -1150,3 +1150,23 @@ Only a small portion is directly relevant to Chop A Tree:
 - Vehicle steering, suspension, flight, boats, multi-seat roles and racing AI are not part of current Chop A Tree scope and are not promoted into project standards.
 
 All vehicle-specific numbers and API claims are reference examples, not settings for Chop A Tree. Current Roblox physics APIs must be verified against official docs before implementation.
+
+
+### Game teardown and thumbnail/store-page review — 2026-12-25
+
+- **59 Viral and Trend Game Teardowns:** all 16 substantive teardowns were reviewed at TL;DR level; the start page is a navigation hub.
+- **60 High-Craft Game Teardowns:** all 17 substantive teardowns were reviewed at TL;DR level; the start page is a navigation hub.
+- **61 Thumbnails and CTR:** all 7 substantive guides were reviewed at TL;DR level.
+
+Transferable observations:
+- Copy mechanisms, not another game's characters, names, art, assets or surface theme.
+- The first action and first reward should be understandable without a text wall; the onboarding experience needs real player testing.
+- Server owns inventory, currency, catches, pickups, round/survival outcomes and progression. Predictive client feedback may be used where appropriate, but the server validates the outcome.
+- Keep visual effects and physics debris bounded. Common actions should not produce high-cost presentation.
+- Give the player clear telegraphs, feedback and counterplay; do not turn high engagement into pressure, fake scarcity or manipulative offers.
+- A successful game's feature mix is not evidence that a particular mechanic caused its success. Treat teardowns as hypotheses and test the actual Chop A Tree loop.
+- Thumbnails and icons should remain readable at small phone size and in grayscale, show the true in-game experience and avoid implying features that are not shipped.
+- Store-page experiments require a pre-written hypothesis, one interpretable variable, a meaningful sample/time window and retention/quality guardrails. Do not optimise raw click-through at the expense of player expectations or post-click play-through.
+- No paid ad campaign, creator deal, competitor asset use, paid random system or unapproved retention mechanic is proposed by this review.
+
+These sections are design/marketing references, not engineering authority and not approval to change Chop A Tree's art direction or monetization.
