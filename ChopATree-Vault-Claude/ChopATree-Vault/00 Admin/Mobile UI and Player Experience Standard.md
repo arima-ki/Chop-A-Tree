@@ -74,3 +74,65 @@
 - Record screenshots or a short evidence capture for each acceptance case; label the build and device.
 
 This standard does not approve any particular UI art direction, shop layout, monetization design or new social feature. Those remain governed by project decisions.
+
+
+## 9. HUD layout arbitration and viewport acceptance
+
+Treat the HUD as one coordinated layout, not independent features placing controls wherever they fit.
+
+- Define reserved zones for core movement, action controls, status, objectives and temporary notifications before adding another HUD element.
+- Give each element a priority, allowed region, minimum/maximum size and stacking behavior.
+- Route popups through one presenter/queue; lower-priority notifications must not cover critical errors, active modals or required gameplay controls.
+- Check overlap at multiple real viewport aspect ratios and safe-area configurations.
+- Re-run the full layout check whenever a new persistent HUD element is introduced.
+
+The external reference's zero-overlap target across five viewports is a useful acceptance concept, not evidence that Chop A Tree has passed it. Record our own viewport set and evidence.
+
+## 10. Input modes and touch gestures
+
+- Use Activated for UI buttons so touch, mouse and gamepad activation share one path.
+- Check processed input and ensure only the active context owns an action.
+- Unbind contextual actions when the mode ends, UI closes, character is replaced or player lifecycle ends.
+- Do not let custom gestures compete with Roblox camera controls or thumbsticks.
+- Choose GuiObject input events, UserInputService events or a custom recognizer intentionally; avoid registering multiple overlapping handlers for one gesture.
+- Use screen-relative thresholds rather than fixed pixel distances.
+- Test multi-touch, interrupted touches, focus loss and mode transitions.
+
+## 11. Notifications and asynchronous feedback
+
+Represent notifications as semantic data (kind, parameters, priority, merge key and lifetime), not server-authored English strings.
+
+- Localize and format on the client.
+- Inline validation failures beside the relevant control.
+- Use persistent UI for information that must not disappear before the player acts.
+- Merge repetitive low-value events (for example rapid coin increments) rather than flooding the screen.
+- Queue and arbitrate notifications; never allow a low-priority toast to obscure a modal or critical state.
+- Every asynchronous action needs visible pending, success, failure and retry behavior where appropriate.
+
+## 12. Accessibility and localization
+
+- Test the largest supported text setting and ensure panels can grow or scroll without clipping.
+- Respect platform transparency/comfort preferences where supported.
+- Maintain readable contrast; do not communicate rarity or state by colour alone.
+- Avoid flashing and excessive motion; allow essential input immediately rather than waiting for a decorative entrance tween.
+- Keep dynamic text localizable; avoid sentence concatenation that breaks word order in other languages.
+- Design for translated text expansion and right-to-left layouts if those languages are supported.
+- Rebuild scripted text when the player's locale changes.
+
+## 13. UI motion lifecycle
+
+All transitions need an explicit owner and cancellation path:
+- A newer UI state cancels or supersedes stale tweens.
+- Completion callbacks confirm the tween actually completed and that the target state is still current.
+- Closing transitions should not leave invisible overlays intercepting input.
+- Decorative motion must not delay critical actions or become gameplay authority.
+- Use shared motion tokens rather than unrelated per-panel timing values.
+
+## 14. Inventory drag and list behavior
+
+- Use stable item UIDs; never trust a client-reported slot index as item identity.
+- A drag is an intent. The server validates ownership, current slot, item lock state and allowed destination.
+- Keep drag ghosts in a top-level layer so clipping/layout containers do not hide them.
+- Do not rebuild every visible card for a one-item change; update the affected cells.
+- Virtualize only when the actual inventory size and profiling justify it; test recycled-cell rebinding and selection state.
+
