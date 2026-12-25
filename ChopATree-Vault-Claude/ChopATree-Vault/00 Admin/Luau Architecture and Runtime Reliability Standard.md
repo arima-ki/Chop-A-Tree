@@ -207,3 +207,48 @@ Treat engine calls that yield as asynchronous boundaries:
 - Parallel work must not mutate shared DataModel state outside supported synchronization rules.
 - Keep authoritative profile/economy mutations serialized through the established server service.
 - A fixed timestep, BulkMoveTo or object pool is an optimization/design choice, not a default requirement. Require measured benefit and regression evidence.
+
+
+## 15. Luau house style and lifecycle requirements
+
+- New modules use `--!strict`; remote payloads enter as `unknown` and are narrowed by runtime checks. Type annotations are documentation/static analysis, never runtime security.
+- Prefer explicit service modules with a small number of entry scripts. Module top-level code defines constants/functions only; side effects belong in explicit `init`/`start` phases.
+- Avoid cyclic requires and module-load yields. Extract shared dependencies or inject them during initialization.
+- Keep shared configuration immutable (`table.freeze` where appropriate); clone before mutation. Arrays must remain dense; use dictionaries for keyed records.
+- Use strict sort comparators with stable tie-breakers. Never depend on unspecified child order or auto-generated duplicate names.
+- Avoid deprecated scheduling globals (`wait`, `spawn`, `delay`, `tick)); use `task` APIs and explicit clock semantics.
+
+## 16. Connection and entity lifecycle ownership
+
+Every connection, spawned loop, per-player table entry, per-character resource and tag binder must have a clear owner and teardown path.
+
+- Store connections in a cleanup object (Maid/Trove-style) owned by the player, character, service or entity that created them.
+- Clean per-character resources on character removal/death; clean per-player tables on PlayerRemoving.
+- With deferred signal behavior, handlers must tolerate the source Instance already being destroyed; use Once for one-shot events rather than hand-rolled disconnect races.
+- For CollectionService, connect added/removed signals, enumerate already-tagged instances, and make setup idempotent. Client binders must handle streaming in/out repeatedly.
+- Do not create per-object Heartbeat connections when one shared scheduler can handle the workload.
+
+## 17. Failure handling and asynchronous boundaries
+
+- Distinguish programmer bugs from expected service failures. Do not hide whole gameplay handlers inside broad pcall.
+- Wrap only expected-failure boundaries (DataStore, HTTP, Marketplace, teleport, pathfinding, text filtering) and return an explicit success/failure result.
+- Retries must be capped, exponential, jittered, idempotent and revalidated after waits. Never retry a failed player-data load as an empty profile.
+- A spawned thread's failure is not automatically caught by the caller's pcall; report it at the thread boundary with a useful traceback.
+- Timeouts and cancellation must be designed for long-running tasks. Re-check player/character/target identity after every yield.
+
+## 18. Luau types, serialization and player-generated text
+
+- Type remote payloads as unknown at the boundary, validate table shape and every field, then narrow. Check finite numbers, integer requirements, string lengths and allowed keys.
+- Keep DataStore/remote records plain and versioned; do not expect metatables, functions, Instances or buffer references to retain object identity across boundaries.
+- Buffer formats require explicit byte layout, versioning, bounds checks and writer-reader round-trip tests. Use buffers only when profiling justifies the complexity.
+- All player-written text visible to another player must be filtered on the server for its audience. If filtering fails, show nothing/neutral placeholder; never display the raw string. Use platform chat for chat.
+- String limits for player-facing text should account for UTF-8 code points, not just byte length. Use dedicated formatters for displayed currency, time and quantities.
+
+## 19. Performance evidence
+
+- Profile with MicroProfiler/Script Profiler on the target device before optimizing.
+- A benchmark must warm up, run multiple rounds, prevent dead-code elimination, report median and heap delta, and account for object count × update rate.
+- Avoid per-frame allocations, unbounded loops, per-instance connections and high-frequency polling. Stagger periodic work.
+- Parallel Luau, native codegen, buffers, object pools, fixed-step loops and bulk movement are optional optimizations; require a measured bottleneck and regression tests before adopting them.
+- Never use desktop benchmark results as proof of acceptable performance on the owner's Android test device.
+
