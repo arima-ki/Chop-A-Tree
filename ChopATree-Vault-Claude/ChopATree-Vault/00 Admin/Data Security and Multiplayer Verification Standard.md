@@ -191,3 +191,54 @@ Do not collect player information that the game does not need. Keep secrets outs
 The external reference contains a detailed two-profile trade design. Its general lessons are useful: server-owned offers, stable item UIDs, versioned offers, shared inventory locks, idempotent operation IDs, explicit transaction states and recovery journals.
 
 However, player trading, gifting, auctions and cross-server transfers are not currently approved Chop A Tree features. Do not implement them or add UI for them without an explicit product decision. If approved later, design the transaction protocol before writing code; a single DataStore cannot atomically commit two different player keys.
+
+
+## 14. Duplication and rollback invariants
+
+Every inventory mutation must preserve a unique-item invariant:
+- Each unique item has a stable server-generated UID.
+- A UID may exist in exactly one authoritative inventory/location at a time.
+- A client never chooses or reuses the UID for a grant.
+- Transfers remove from the source and add to the destination as one server-controlled transaction, or use a recoverable transaction state if multiple durable writes are unavoidable.
+- Retries return the prior result rather than re-granting.
+- A failed rollback must not mint value. If the player has already spent proceeds, do not restore the sold item while retaining the proceeds.
+
+For Chop A Tree, this applies to axes, pets, seeds, stumps, inventory entries and any future unique collectibles. It does not approve player trading or gifting.
+
+Required negative-path tests include:
+- Two requests for the same item at nearly the same time.
+- A request retried after a timeout where the first result is unknown.
+- Disconnect/rejoin during a transfer or reward.
+- A purchase followed by a refund/undo path.
+- A failed save after an in-memory mutation.
+- A stale client request after the item has changed owner/state.
+
+## 15. Honeypots and detection evidence
+
+A honeypot remote is an endpoint that a legitimate client has no reason to invoke. Its use is optional and should be considered only after the legitimate remote surface is clearly documented.
+
+- Do not treat a honeypot signal as proof of a specific exploit or identity.
+- Correlate with server-side evidence and distinguish exploit probing from bugs, stale clients and accidental calls.
+- Log enough context to investigate, but do not collect unnecessary personal data.
+- Keep enforcement proportional and reversible; do not automatically issue severe punishment from one signal.
+- Prefer narrow, purpose-specific remotes with explicit schemas and per-action rate limits.
+
+Do not add fake remotes merely to increase the number of detection signals. The legitimate remote contract and validation are the primary security controls.
+
+## 16. DataStore budget and global counter discipline
+
+- Measure request budgets before/after representative save cycles and during concurrent load tests.
+- Stagger background writes with jitter and bounded backoff; do not let every server write on the same fixed second.
+- OrderedDataStores are for sorted projections/leaderboards, not canonical player profiles.
+- A per-key atomic increment does not automatically enforce a global cap, reserve a unique serial number with metadata, or make a multi-key transaction atomic.
+- If a global counter or leaderboard is added, define sharding, aggregation cadence, stale-data behavior, budget use and rebuild/reconciliation before implementation.
+- Never infer current quotas or backup retention from a dated external reference; verify official documentation.
+
+## 17. Session recovery and player identity
+
+- A profile reset/recovery operation must account for active sessions that can write the old in-memory profile back.
+- Confirm the exact UserId, environment, store and key; never use display names as durable identity.
+- For an approved recovery, prevent active writers, verify lock release, preserve a pre-change backup and record the action.
+- Runtime cooldown/temporary state should be keyed by Player or UserId and cleaned up when the player leaves.
+- Identity-verification flags are not a substitute for gameplay validation or moderation evidence.
+
