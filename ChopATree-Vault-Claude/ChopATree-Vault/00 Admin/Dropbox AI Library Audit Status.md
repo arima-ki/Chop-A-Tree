@@ -1966,3 +1966,28 @@ The 3D Asset, VFX, Audio and Mobile Integration Standard was extended with origi
 - Reproducible seeded generation, explicitly marked as optional and not approved as a new system.
 
 The source contains numerical recommendations from other projects and platform snapshots (including per-object triangle and texture budgets). Those are not adopted as Chop A Tree limits. The repaired GLB and six-biome map still require their own import, hierarchy, collision, streaming and target-device performance evidence. No binary asset was imported or changed during this text review.
+
+
+### Studio and Workflow Engine Reference Cards — full folder pass
+
+All 14 notes in 62 Engine Reference Cards / 01 Studio and Workflow were fetched and inspected:
+- Version History and Backups.
+- Git and Source Control for Roblox.
+- Explorer Properties and Selection.
+- Creator Store and Toolbox Safety.
+- Testing Modes - Play Run and Multi-Client.
+- Command Bar and Studio Scripting.
+- Places, Universes and Experience Settings.
+- External Tooling (Rojo/Wally/Selene/StyLua).
+- Studio Assistant and AI Tools.
+- Studio Interface Tour.
+- Packages and Asset Reuse.
+- Team Create and Collaboration.
+- Plugins - Using and Writing.
+- Studio Settings and Shortcuts.
+
+Transferable safety lessons include named checkpoints before risky edits, scratch-place inspection of unknown assets, reading every inserted script, separate dev/live environments, multi-client testing for multiplayer, careful shared-place concurrency, explicit source-control ownership, and AI-generated code review rather than blind acceptance.
+
+Most of the reference's operational steps assume desktop Studio, local files, keyboard shortcuts, Command Bar, Rojo/Wally or desktop plugin workflows. They are not directly actionable in the owner's mobile Rustudio environment. A new original `00 Admin/Mobile Rustudio Change Safety Standard.md` was added and linked from AI Start Here and the AI Engineering Retrieval Map. It requires capability checks, read-before-write, one active writer, explicit save/publish/live distinctions, isolated test data and fresh runtime evidence.
+
+No desktop-only tools were assumed available or executed. No unknown plugins, Toolbox scripts or source-library hooks were run.
