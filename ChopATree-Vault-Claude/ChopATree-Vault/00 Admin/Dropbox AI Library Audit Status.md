@@ -779,3 +779,28 @@ These notes have many dated references (mostly October 2026) and include conflic
 Do not mass-rewrite working APIs just because an external note marks them deprecated. Verify the current supported name and migration status first. Do not use locale as a proxy for country, age or policy eligibility. For policy-sensitive features, fail closed when the authoritative policy lookup is unavailable and use a reviewed non-random/non-paid alternative where required.
 
 This section completion is summary-level reading, not current live platform verification or authorization to implement new social/commerce/monetization features.
+
+
+### Debugging, plugin engineering, genre-system and game-feel section completion — 2026-12-25
+
+All documents in the following smaller cross-cutting sections have now been reviewed at TL;DR plus relevant common-mistake/checklist level:
+
+- **23 Debugging Deep Dives: 9/9** — error/stack traces, reproduce/isolate/bisect, race/yield order, physics/network ownership, client-server desync, UI/input, DataStore issues, live servers, and hub.
+- **39 Studio Plugins and Tooling: 7/7** — DockWidgets, plugin security/permissions, plugin authoring, publishing/updating, selection/bulk tools, ChangeHistoryService/undo, and hub.
+- **43 Genre Systems End to End: 7/7** — Tycoon Plots and Droppers, Tower Defense, Obby checkpoints, horror monster chase, racing laps/checkpoints, arena rounds/spectating, and hub. These are design-pattern examples, not permission to add those unrelated game modes.
+- **47 Game Feel and Juice: 7/7** — mobile juice budgets, hit-stop/screen shake, squash/stretch/anticipation, input buffering, reward celebrations, audio/visual/haptic sync, and hub.
+
+Cross-cutting lessons retained for Chop A Tree:
+- A defect investigation starts with a reproducible test case, first incorrect state and server/client classification. Fixes are verified under more than the original run count, and leave a regression guard.
+- Lifecycle subscriptions must connect before iterating existing players/characters; guard double-init, re-check references after yields, and clean old connections on respawn/removal.
+- Never use arbitrary task.wait delays to fix load ordering. Express readiness as a state/signal with a timeout.
+- Plugin or automated place writes are synchronous, bounded and guarded by a fresh-read/changed-since-read check. Do not yield inside an undo/transaction recording; cancel on every failure.
+- Plugin permissions are not a sandbox. Audit domains, script injection, secrets, update provenance and cleanup behaviour.
+- For plot-based simulators: stable globally unique action IDs, server-bound plot ownership, request rate limits, server-side collection/placement validation, one-time rewards and explicit rejoin/migration tests.
+- Validate all numeric vectors and coordinates for NaN/infinity before range/bounds comparisons.
+- One central game-feel governor bounds pools, per-frame spawns and per-second particles. Informational effects/telegraphs remain identical on all quality tiers; decoration can be reduced.
+- Client may predict small immediate hit feedback for responsiveness; damage, numbers, rewards and state remain server-owned. Prediction needs per-target echo suppression and a rejection path.
+- Hit-stop, screen shake, VFX and audio require reduced-motion options, phone-frame-rate tuning and finite spring/delta-time guards.
+- One system owns each contested property/joint; weapon grip corrections must not fight animation tracks, and FOV contributions must be replaced rather than accumulated.
+
+The current Gameplay Interaction and World-State Standard already carries the important server/interaction/state-machine rules. These external examples remain reference material rather than duplicate modules.
