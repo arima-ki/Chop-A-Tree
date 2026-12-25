@@ -322,3 +322,34 @@ The monetization/live-ops notes were reviewed for compliance and player protecti
 - 62 Engine Reference Cards: all 33 root cards at summary level; deeper six topic folders not exhaustively reviewed.
 
 Audit status remains **PARTIAL**. No source code, benchmark execution, Blender asset, Roblox place import, live configuration or production data was modified as part of this Dropbox study.
+
+
+### Complete Agent Optimization — documentation/benchmark pass — 2026-12-25
+
+The remaining Markdown documentation and summary reports in Complete Agent Optimization were inspected, including CHANGELOG, benchmark README, benchmark DESIGN, grading rules, v1/v2/v2.1/v2.2/v2.3/v2.5 result summaries, held-out C/D/E/F result reports, and Asset Pack README.
+
+The benchmark documentation provides important context for interpreting its headline results:
+
+- Set A: 24 tasks / 64 points, including eight recent-platform tasks that favour an up-to-date reference.
+- Set B: 24 held-out tasks / 66 points, written without reference to the vault; its reported difference between arms is much smaller than Set A.
+- Three answer arms: plain model, direct vault reading, and delegated lookup. Same Claude model family/effort/date; no web, according to the source protocol.
+- Answers are shuffled/anonymised and graded against task checklists by three Claude graders; medians are reported.
+- Sets C–F are additional held-out sets, but each set was written after improvements prompted by earlier benchmark sets. Set F is only 12 tasks and has a wide confidence interval.
+- Main-agent token totals omit the lookup agent's own token usage, so delegated lookup is not fully costed.
+- Task authors and graders are Claude models from the same family as the system under test; the benchmark author wrote the questions and answer keys. The source's own documents disclose this as a limitation.
+- The raw benchmark JSON files and aggregation script were not independently executed or regraded in this audit. All percentages remain claims reported by the source's own benchmark documentation.
+
+The CHANGELOG shows the package evolved through 2.0–2.5.0 and advertises 10 specialist skills, later quality-gate and asset-generation additions. The Dropbox share still does not contain the full plugin skills/ and quality-score/rubrics/ directories that the README advertises. The Asset Pack README describes a separately downloaded pack with catalogue files; the actual complete pack/catalogues are not in the four Dropbox folder inventory. No external Blender/FBX/GLB/image/audio asset was imported or executed.
+
+The toolchain is principally designed for Claude Code and local shell/Python environments. Its hooks, commands and agents are useful workflow references, but this audit does not establish that the plugin runs in regular Claude, ChatGPT, or the owner's Android/Rustudio environment.
+
+### Coverage adjustment
+
+- Complete Agent Optimization: the discovered Markdown instructions, commands, agent definitions, hook documentation, benchmark design/grading, benchmark report summaries, changelog and asset-pack README have now been reviewed at a document/summary level. Its raw JSON run artefacts and checker implementations were not all deeply audited or executed.
+- The source AI Agent Vault index/symptom assets and dated reference facts have been inventoried and sampled; the full 1,505-line index and 370-line symptom index have not been individually read line by line.
+- AI Agent Skills: six directories still have no files. Ten skill companion descriptions in the Vault were read; the actual plugin skill directories are not present in the share.
+- AI Agent Knowledge: 37/37 short Core Concepts notes reviewed; sections 38/41/42/50 all reviewed at summary/checklist level as documented above. Other large sections remain partial.
+
+## Continuing audit status
+
+The audit remains **PARTIAL** because AI Agent Knowledge is a very large corpus and the Blender/FBX/GLB/PNG assets have not been individually inspected, opened or tested. The current source library is a reference collection, not installed memory or a runtime dependency. Each future task must retrieve and validate the relevant source material and verify current Roblox APIs/policies when needed.
