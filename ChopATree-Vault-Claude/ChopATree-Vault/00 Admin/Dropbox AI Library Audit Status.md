@@ -960,3 +960,24 @@ All **9/9** notes in 23 Debugging Deep Dives were reviewed at TL;DR/checklist le
 - Live-server diagnosis: log place version/job tag, bound and sample log telemetry, keep state dumps read-only and gated, and use feature flags/kill switches only under the project's approval rules.
 
 The AI Agent Task and Handoff Protocol now includes a formal reproduction/debugging evidence record and a reproduce → isolate → bisect → fix → regression-test workflow.
+
+
+### Game-design and simulator progression review — 2026-12-25
+
+All **32/32** notes in 10 Game Design and Genres were reviewed at TL;DR level. High-relevance notes were also read more deeply: Core Loops and Session Design, Progression and Pacing Design, First-Time User Experience and Onboarding, Retention and Return Hooks, Ethical Design and Player Trust, Balancing with Spreadsheets and Data, Simulator/RNG genre teardown, Simulator and Tycoon playbooks, Onboarding by Genre and Rarity Ladders/Drop Pacing.
+
+Transferable findings:
+- Express the loop in a short sentence with player verbs; each reward feeds a clear progression choice or useful sink.
+- Prototype the core action without rewards before balancing the economy. Client-side feedback can be immediate while server authority confirms the action.
+- Model the first session as arrival → control → first action → first reward → second loop → next goal. Use this as an evaluation method, not a mandatory feature/timing specification.
+- Progression costs should be evaluated in minutes of income at the point of unlock; inspect the full ladder because a small exponential-base change compounds dramatically.
+- Simulations should compare player archetypes/session patterns, include spending policy and stuck points, and use the same random seeds for A/B balance comparisons. Treat absolute DAU/retention predictions as guesses; use simulations for structural and relative comparisons.
+- For rarity systems, use one versioned server-owned roll table. Keep weighted picks separate from independent chances, validate all values, calculate exact displayed odds from the actual roll logic, and log table version with important outcomes.
+- Pity/guarantee mechanics change the effective distribution and need explicit rules for interactions, counters and multi-roll order. They are not automatically part of Chop A Tree design.
+- Evaluate rare rewards with median, p90 and p99 wait times, expected item supply and long-tail player experience—not average odds alone.
+- Rebalance the entire price ladder from one source model, not item-by-item. Never reset/rename production DataStores or alter saved currency as an ordinary balancing shortcut.
+- Daily rewards and return hooks must be server-timed, idempotent and non-punitive. Grace days are more respectful than a hard streak reset; no paid streak repair or pressure-based purchase prompts.
+- Avoid fake scarcity, resetting sales timers, confirm-shaming, loss-aversion pressure, accidental purchase placement, near-miss paid randomness, misleading odds and social status based on spending.
+- Do not add paid random rewards or monetization mechanics via an external genre example. Direct, transparent progression is safer than pressure-driven chance mechanics.
+
+The AI Production Quality Gates document now includes a Core-loop Clarity and Player Trust gate. This is a quality criterion only; it does not approve new retention, daily reward, social, purchase or random-reward features.
