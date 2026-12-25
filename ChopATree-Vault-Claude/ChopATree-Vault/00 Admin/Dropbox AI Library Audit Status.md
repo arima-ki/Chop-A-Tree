@@ -1216,3 +1216,15 @@ The 06 World Building and Art folder includes five nested reference subfolders t
 All four full filename sets (67 files) match their canonical sections. Five representative document pairs (Studio Interface Tour, Luau Language Essentials, Server Authority and Validation, DataStore Fundamentals, Figma to Roblox UI Pipeline) were fetched and compared; all five were exactly identical in text and character count.
 
 These are curated duplicate paths for the World Building collection rather than 67 additional unique technical notes. They should not be counted as additional knowledge coverage or re-studied unless a future source update causes the duplicate copies to diverge. The two Figma notes under nested 05 UI are also present in canonical 05 UI and have already been reviewed there.
+
+
+### Rig binary source metadata — 2026-12-25
+
+The nine GLB files in 18 Rigs and Skeletons were individually resolved through Dropbox metadata. File sizes and provider content hashes were recorded in the Animation and Rig Integration Standard. The three asset formats (.blend, .fbx, .glb) are present for each of the nine rig families.
+
+The actual binary payloads were not downloaded into the working environment or parsed. Dropbox supplied preview/open links for the binary files, but these did not expose mesh/skeleton/animation contents to the audit. Therefore:
+- Source inventory is verified.
+- GLB/FBX/Blend structure, mesh counts, skinning, animation tracks, axis, units, bone roll, pivots, materials and internal references remain UNVERIFIED.
+- No Blender execution, Roblox import, asset upload or live test occurred.
+- The source's own Skeleton Library states the rigs are not yet imported/tested in Studio.
+
