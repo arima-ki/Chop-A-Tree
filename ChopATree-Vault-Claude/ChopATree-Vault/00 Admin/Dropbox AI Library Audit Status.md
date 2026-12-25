@@ -1317,3 +1317,21 @@ Project-relevant safety principles:
 - Any enabled social/voice feature must have a non-social gameplay path and must not gate progression or rewards behind voice participation.
 
 Coverage: 26 Community and Moderation 7/7 summary/checklist reviewed. No chat, voice, external link, moderation, group permission or social feature was enabled or modified.
+
+
+### Production and case-study section completion — 2026-12-25
+
+All **19/19** root files in 13 Production and Case Studies have now been reviewed at TL;DR/checklist level or, where no TL;DR exists, by heading and relevant section inspection. This includes planning/scoping, team roles, asset pipelines, join/deferred loading, live incidents, phone UI, release/rollback, shared-place safety, lessons learned, enemy roster migration, AI-agent production, documentation, melee-game post-mortem, place cleanup, 30-day launch planning and disaster recovery.
+
+Direct project lessons:
+- Keep an ownership map for scripts/assets and an edit lock/hand-off for shared hot files; record the request, changed paths, verification level and revert.
+- Every asset family should have source, exporter, installer, placer and verifier stages. Install into a reusable library first; dry-run, idempotency and reversible records are required.
+- Preserve a canonical source file and asset ID map; don't rely on one Roblox import or uploaded asset as the only copy.
+- Build a new asset pipeline to a small vertical slice before mass generation; run measurable geometry/scale/pivot/collision/material checks.
+- Join readiness needs measured client/server timestamps and device cohorts; a polished loading screen is not a join-time fix. Keep ReplicatedFirst and replicated content small.
+- Release gates include server remotes, data/rejoin/shutdown/purchase, asset ownership/permissions, low-end phone, analytics and rollback. Old servers may continue running old code.
+- Incidents involving data or Robux require containment first, a timestamped timeline, test-place reproduction and an inspected recovery path; never restore a guessed snapshot while a player is online.
+- Do not delete source assets or place instances based on name search alone. Prove references and preserve a rollback.
+- The source's AI-agent case study advocates independent blind review and recording failed attempts as well as successes; it is a source methodology, not proof its scoring rubric is universally valid.
+
+The current project standards already cover task handoffs, quality gates, asset pipeline integrity, release verification and recovery. This review does not authorise deletion, publish, live configuration changes, data restoration or a new game launch plan.
