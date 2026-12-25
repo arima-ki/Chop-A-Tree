@@ -152,3 +152,17 @@ They adapt general methods into current project-specific controls and do not est
 - Verify time-sensitive Roblox platform/API/policy claims against current official documentation as each implementation/release task requires.
 
 Status remains **PARTIAL**. No claim is made that every file, asset, script, benchmark run or skill has been fully studied or executed.
+
+
+### Engine/API reference review — 2026-12-25
+
+- All **33 standalone root Engine Reference Cards** were reviewed at summary level, with attention to the TL;DR, relevant common mistakes, limits and defaults. Coverage included DataStoreService, MarketplaceService, RemoteEvent, RunService, Workspace, Players/Player, Instance, BasePart, Humanoid, ProximityPrompt, CollectionService, TweenService, Animator, ParticleEmitter, MemoryStoreService, MessagingService, TeleportService, HttpService, PhysicsService, Terrain, Model, GuiService, ScrollingFrame, UserInputService, ContextActionService, SoundService, BillboardGui, BadgeService, PathfindingService, Camera and TextChatService.
+- The six associated topic folders account for the remaining documents in the 148-file section. Those are largely deeper notes already represented elsewhere in AI Agent Knowledge. They have not all been re-read as part of the card review.
+- The 57 API and Concept Atlas contains **310 entries**. Selected high-relevance entries were reviewed, including ProcessReceipt, DataStore, BindToClose, PlayerRemoving, Touched, GetAttributeChangedSignal, Triggered, WorldPivot, Motor6D, R15, GLB/glTF, FBX, MeshPart, PBR, PreRender, PreSimulation, RemoteEvent, RemoteFunction, ProximityPrompt and TeleportAsync. The remaining atlas entries were not all reviewed.
+- Dropbox began rate-limiting fetches during the last Atlas batch. The final few selected entries were not retrieved; no content was inferred for them.
+
+### API/version caution
+
+The engine cards and atlas are dated reference material, not a live Roblox API service. Their limits and current/deprecated API claims must be verified against official Roblox Creator documentation when a future implementation depends on them. A reference card's existence or a static check passing does not prove the API behaves the same in the current engine build.
+
+Cross-cutting points reinforced by the cards include: use UpdateAsync/session ownership for shared player data, do not yield or perform side effects inside retryable transforms, validate client requests, choose the correct RunService phase, keep lifecycle connections cleaned up, treat network ownership as a trust boundary, use model pivots deliberately, and separate gameplay authority from animation/effect presentation.
