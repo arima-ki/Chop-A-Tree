@@ -562,3 +562,22 @@ Key reusable lessons:
 - Every feature still needs real-phone checks; design screenshots or device emulation alone do not prove real touch behaviour or performance.
 
 The original Mobile UI and Release Verification Standard has been expanded with notification, localization and large-inventory requirements. The section is considered reviewed at summary/checklist depth, not proof that each suggested API or UI pattern is already implemented in Chop A Tree.
+
+
+### UI/UX and API Atlas completion update — 2026-12-25
+
+The full **05 UI and UX section (31/31)** is now reviewed at summary/checklist level, including Localization, Notification and Toast Systems, Layout Objects, Figma mapping/handoff, Tutorials, Gamepad/Console, World-Space UI, Text/Fonts, Onboarding, Nametags, UI Style Directions, Declarative UI, Input Actions, Minimap and Drag/Drop.
+
+The UI standard was updated with:
+- bounded notification queues and inline error feedback;
+- server-supplied message kinds/typed parameters, with client-side formatting/localization;
+- stable localization keys, locale-change updates and flexible text layouts;
+- stable inventory UIDs, deterministic ordering, virtualized/poolable rows, preserved scroll/selection state and non-drag alternatives.
+
+### API Atlas sampled entries
+
+Beyond the earlier selected entries, additional high-relevance Atlas notes were read for DataStoreService, UpdateAsync, ProfileStore, PlayerRemoving, BindToClose, ProcessReceipt, RemoteEvent/RemoteFunction, ProximityPrompt, GetPartBoundsInBox, CollectionService, StreamingEnabled, Workspace, Model, MeshPart, Bone, AnimationController, Animator, ParticleEmitter and Terrain.
+
+Other sampled Atlas entries include the key products/policy/teleport, attribute, network ownership, audio and input concepts. The Atlas remains a 310-entry index; these cards summarize links to deeper notes and are not a replacement for full current API references.
+
+A continuing platform ambiguity remains: one monetization section introduces BindReceiptHandler/Enum.ReceiptDecision while several other notes refer to MarketplaceService.ProcessReceipt. Do not select one from this library alone. Verify current official Roblox Creator documentation and the current project code before changing receipt architecture.
