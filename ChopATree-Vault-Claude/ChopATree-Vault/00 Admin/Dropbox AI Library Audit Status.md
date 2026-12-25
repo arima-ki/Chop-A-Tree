@@ -2565,3 +2565,18 @@ Additional lessons:
 - Timed systems use a shared injectable server clock and absolute expiry; client clocks never decide claims.
 
 All 41 gameplay notes have been fetched at least at TL;DR/outline level. Selected high-impact notes were inspected more deeply. This is not equivalent to line-by-line reading of every note or implementing/testing every example.
+
+
+### Studio and Workflow — complete category fetch
+
+All 14 notes in 01 Studio and Workflow were fetched at TL;DR/outline level. Coverage includes package reuse, Studio interface/settings, Team Create, places/universes, AI tooling, version history/backups, Command Bar, Creator Store safety, plugins, test modes, external tooling, Explorer and Git source control.
+
+Project-specific takeaways reinforced in the Mobile Rustudio Change Safety Standard and AI Agent Knowledge Integration Standard:
+- Verify tool capability before use; desktop workflows such as Command Bar, Rojo, Wally, local filesystem and plugins are not assumed available in mobile Rustudio.
+- Read before write; inspect full relevant source, callers and dependencies; keep changes focused.
+- One active writer per shared script/place; never overwrite another agent's unsaved work.
+- Keep test and production places/data isolated; publishing/saving are distinct and require approval where specified.
+- AI-generated changes require review, test evidence and a reversible recovery path; static checks do not prove runtime correctness.
+- Third-party assets and Toolbox models require full hierarchy/script/dependency and licence inspection before insertion.
+
+No desktop Studio, Command Bar, Rojo, Wally, plugins or external scripts were executed during this audit. No Rustudio changes were made.
