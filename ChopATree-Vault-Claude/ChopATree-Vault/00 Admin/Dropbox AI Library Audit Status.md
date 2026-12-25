@@ -353,3 +353,40 @@ The toolchain is principally designed for Claude Code and local shell/Python env
 ## Continuing audit status
 
 The audit remains **PARTIAL** because AI Agent Knowledge is a very large corpus and the Blender/FBX/GLB/PNG assets have not been individually inspected, opened or tested. The current source library is a reference collection, not installed memory or a runtime dependency. Each future task must retrieve and validate the relevant source material and verify current Roblox APIs/policies when needed.
+
+
+### Additional Luau, persistence, security, math and level-design review — 2026-12-25
+
+Further notes reviewed at TL;DR plus common-mistake/checklist level:
+
+- **01 Studio and Workflow:** Studio Interface Tour; Version History/Backups; Command Bar/Studio Scripting; Creator Store/Toolbox Safety; Plugins; testing modes; Rojo/Wally/Selene/StyLua; Git/source control. Existing project constraints are reinforced: keep work in the isolated test place, no shared undo, no blind plugin permissions, source control and place-version history serve different purposes, and Studio-only tests do not prove live purchases/DataStores/teleports.
+- **04 Data and Persistence:** OrderedDataStores/Leaderboards; Trading Systems; Serial-Numbered Limited Items; Open Cloud APIs; Schema Migration case studies; Data Loss Prevention/Recovery; Global State/Live Config; HttpService/External APIs; Player Privacy/Data Deletion, in addition to earlier DataStore/session/receipt notes. Key practices: profile remains truth and ordered store is a derived index; serial minting uses an atomic DataStore counter plus idempotency; transaction IDs survive retry; schema steps are pure/non-yielding and must not shrink paid value; migration should preserve unknown fields/newer schemas; live config has code defaults and safe kill-switches; analytics and external systems need data-erasure inventories.
+- **22 Anti-Exploit and Security:** all 12 section notes reviewed at TL;DR/checklist level. Beyond remote validation: shadow-mode detection, multiple independent categories before punishment, server-initiated move exemptions, gameplay-critical physics server ownership, escrow/idempotent economic transactions, threat modelling across remotes/prompts/Touched/physics/profile loading/admin/third-party assets, auditable admin capabilities and recovery, and non-punitive handling of noisy macro/aim signals. This does not authorize building an automated ban system; fair enforcement and appeals remain essential.
+- **29 Luau Cookbook:** all six cookbook notes plus section hub reviewed at summary level. Important gotchas: avoid shallow copies for nested profile data, never use random sorting comparators, annotate empty tables, guard zero vectors/NaN, use dt-correct smoothing, runtime-validate remotes, clean per-player state on leave, use client/server boundaries correctly and avoid testing with real stores.
+- **35 Advanced Luau:** all six deep notes plus hub reviewed at summary/checklist level. Useful ideas: dependency injection for testable time/randomness/services; non-yielding module build and explicit start phase; avoid top-level side effects/cycles; connection semantics and cleanup; allocation-conscious hot paths; strict typed validators at network/storage boundaries; serialization uses dense arrays/string-keyed maps, rejects non-finite values and preserves schema/unknown fields; avoid custom schedulers unless they solve a measured need.
+- **40 Game Math:** probability/statistics, big-number precision, path curves, rotations/quaternions and interpolation/easing reviewed; a few remaining general math notes are lower priority. Most relevant to Chop A Tree: plan rare outcomes by distribution/percentiles rather than mean only; keep currency as safe numeric representation; guard finite values; document leaderboard order-preserving transforms for values beyond safe integer range; avoid passing precision-sensitive currency/time through float32 vectors/CFrames.
+- **33 Level Design:** lobby/hub design, flow/sightlines/landmarks, respawn/safe zones, teaching spaces, kill planes/bounds, instanced interiors, heatmaps, objective map structure, combat arena and obby design reviewed at summary/checklist level. For Chop A Tree the relevant subset is lobby flow, biome identity, visible landmarks, safe-zone and spawn flow, out-of-bounds recovery, and low-end mobile readability. Arena/obby specifics are references only, not current gameplay scope.
+- **34 Procedural Generation:** WFC, deterministic seeds, streamed/infinite worlds, procedural loot, noise/terrain and room/dungeon generation reviewed. Important methods: purpose-named independent random streams, hash-combined seeds, stable sorted iteration, store rolled values rather than seeds for owned items, separate pure generation description from instance construction, cap retries, build unparented then parent once, and measure generation cost. Full procedural world generation is not automatically appropriate for the current fixed six-biome plan.
+- **55 Modelling Nuance and Readability:** all eight substantive notes reviewed at summary/checklist level. Lessons: model to the actual Roblox camera and play distance, maintain a numeric style bible and golden assets, critique silhouette/proportion/value before detail, size bevel/edge features for visible pixel scale, keep small features readable at range, and spend triangles on silhouette/focal forms rather than hidden surfaces.
+
+### Representative asset preview (not import validation)
+
+The Dropbox file-preview tool successfully returned previews for:
+- Skeleton Library overview, R15 blocky rig sheet and quadruped wolf rig sheet.
+- Low-poly tree set, chibi chicken, void owl posed view, shop stand and mesh VFX pack.
+
+These are visual previews only. No Blend/FBX/GLB was opened in Blender, no rig was imported into Roblox Studio, no animation was run, and no mesh/material/collision/mobile budget was measured. The nine rig families remain unverified in Roblox, as the source note itself states.
+
+### Updated coverage notes
+
+- 01 Studio and Workflow: all 14 markdown notes have now been reviewed at TL;DR/checklist level.
+- 04 Data and Persistence: all 15 markdown notes have now been reviewed across prior and current passes at summary/checklist level.
+- 22 Anti-Exploit and Security: all 12/12 markdown notes reviewed at summary/checklist level.
+- 29 Luau Cookbook: all 7/7 entries (including the hub) reviewed at summary level.
+- 35 Advanced Luau: all 7/7 entries (including the hub) reviewed at summary level.
+- 33 Level Design: 10/11 notes reviewed; the start hub is navigation.
+- 34 Procedural Generation: 6/7 notes reviewed; the start hub is navigation.
+- 55 Modelling Nuance and Readability: all 9/9 entries including the hub reviewed; 8 substantive guides.
+- 40 Game Math: high-value numeric/probability/curve subset reviewed; 3 lower-priority general geometry notes remain.
+
+These counts refer to summary-level reading, not full line-by-line comprehension or execution of every code sample.
