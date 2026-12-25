@@ -2580,3 +2580,24 @@ Project-specific takeaways reinforced in the Mobile Rustudio Change Safety Stand
 - Third-party assets and Toolbox models require full hierarchy/script/dependency and licence inspection before insertion.
 
 No desktop Studio, Command Bar, Rojo, Wally, plugins or external scripts were executed during this audit. No Rustudio changes were made.
+
+
+### Animation — first four technical subfolders fetched
+
+In 08 Animation, the following 78 notes were fetched at TL;DR/outline level:
+- 01 Fundamentals: 19/19.
+- 02 Rigging and Importing: 15/15.
+- 03 Authoring: 25/25.
+- 05 Systems: 19/19.
+
+High-impact findings were integrated into Animation and Rig Integration Standard:
+- Gameplay timing remains server-owned; client markers are for presentation only.
+- Marker listeners and tracks require lifecycle cleanup and duplicate-listener protection.
+- Animator replication depends on correct Animator location and ownership; tracks should be cached.
+- Pose names, Motor6D/Bone names, root pose conventions, rest pose, bone roll and axis mapping must match the actual rig.
+- Procedural joint writes must use correct frame timing and one transform owner; visual LOD cannot pause gameplay state.
+- Blender exports need calibration clips, applied transforms, normalized weights and separate FBX/GLB validation.
+- Clip timing, hit/contact markers, playback speed and locomotion ground speed must be reviewed at actual game scale.
+- Animation asset ownership/permissions and published IDs are release gates.
+
+08 Animation remains PARTIAL: 04 Procedural (15), 06 Pipelines and Tooling (19), 07 Gotchas (7), 08 Snippets (9) and the root navigation/open-question notes still require review. No animation was generated, uploaded, imported or played in Roblox during this source-review pass.
