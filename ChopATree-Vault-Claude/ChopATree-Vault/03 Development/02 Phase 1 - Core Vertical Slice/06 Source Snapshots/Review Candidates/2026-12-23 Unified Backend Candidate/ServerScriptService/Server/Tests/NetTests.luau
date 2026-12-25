@@ -224,7 +224,7 @@ local function run(player: Player)
 		check("MOCK", "a queued call from a player who already left is dropped and leaves no state", not ok and state.buckets == 0 and state.rateWindows == 0)
 		ghost:Destroy()
 	else
-		skip("LIVE-ONLY", "a queued call from a player who already left is dropped", "this Studio cannot create a detached Player")
+		skip("LIVE-ONLY", "a queued call from a player who already left is dropped", "this Studio cannot create a detached Player; the guard is checked by reading only")
 	end
 
 	-- 7. Registration rules and remote instances -------------------------------------------------------------

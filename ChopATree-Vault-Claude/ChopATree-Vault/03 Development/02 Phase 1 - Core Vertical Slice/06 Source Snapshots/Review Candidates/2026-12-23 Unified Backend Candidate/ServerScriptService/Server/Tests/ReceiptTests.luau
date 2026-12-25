@@ -199,6 +199,6 @@ return function(_ctx: { player: Player })
 	check("MOCK", "missingGrants flags live products that have no grant", sameList(ReceiptService.missingGrants({ A = { productId = 5 }, B = { productId = 6, testOnly = true }, C = { productId = 0 }, D = { productId = 7 } }), { "A", "D" }))
 	check("MOCK", "the shipped Config has no live product without a grant", #ReceiptService.missingGrants() == 0)
 
-	skip("LIVE-ONLY", "Roblox calling ProcessReceipt for a real Developer Product purchase", "Roblox does not deliver receipts in Studio and the real product IDs are still placeholders")
+	skip("LIVE-ONLY", "Roblox calling ProcessReceipt for a real Developer Product purchase", "the real product IDs are still placeholders; needs a test purchase once they exist")
 	skip("LIVE-ONLY", "receipt retries by Roblox after NotProcessedYet", "only Roblox's servers retry receipts")
 end

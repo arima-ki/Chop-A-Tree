@@ -123,7 +123,11 @@ return function(ctx: { player: Player })
 		check("MOCK", "an impossible or wrongly typed old value fails closed without partial writes",
 			not ok and bad.version == 1 and bad.treeIndex == nil and bad.ownedAxes == nil and bad.speedLevel == nil)
 	end
-	check("MOCK", "a current-version profile with a damaged table field is refused", not pcall(Data.migrate, { version = 2, pendingPurchases = "x" }))
+	local badMarkers = Data.newTemplate()
+	badMarkers.pendingPurchases = "x"
+	local markersOk, markersErr = pcall(Data.migrate, badMarkers)
+	check("MOCK", "a current-version profile with a damaged table field is refused for that field",
+		not markersOk and string.find(tostring(markersErr), "pendingPurchases", 1, true) ~= nil)
 	check("MOCK", "live servers load profiles only in the designated test place; Studio is allowed",
 		Data.isPlaceAllowed(false, 122381743902063) and not Data.isPlaceAllowed(false, 99568640958553)
 			and not Data.isPlaceAllowed(false, 0) and Data.isPlaceAllowed(true, 0))
@@ -252,6 +256,14 @@ return function(ctx: { player: Player })
 		{ name = "plot expansion 11", apply = function(p) p.plot.expansion = 11 end },
 		{ name = "inventory missing", apply = function(p) p.specimens = nil end },
 		{ name = "tree index entry", apply = function(p) p.treeIndex = { Oak = true } end },
+		{ name = "speed boost missing", apply = function(p) p.speedBoost = nil end },
+		{ name = "boost time missing", apply = function(p) p.luckBoost.remaining = nil end },
+		{ name = "plot emptied", apply = function(p) p.plot = {} end },
+		{ name = "planted trees missing", apply = function(p) p.plot.planted = nil end },
+		{ name = "pet index missing", apply = function(p) p.petIndex = nil end },
+		{ name = "purchase markers missing", apply = function(p) p.pendingPurchases = nil end },
+		{ name = "season points missing", apply = function(p) p.season.points = nil end },
+		{ name = "onboarding steps missing", apply = function(p) p.onboarding.done = nil end },
 		{ name = "season points", apply = function(p) p.season.points = -1 end },
 	}
 	local accepted: { string } = {}
@@ -273,6 +285,14 @@ return function(ctx: { player: Player })
 	previousCandidate.sp = nil -- saved by the 2026-12-23 candidate, which had no sp field
 	check("MOCK", "valid limit values, skipped axes, unknown extra fields and 2026-12-23 profiles still load",
 		pcall(Data.migrate, healthy) and pcall(Data.migrate, previousCandidate) and healthy.unknownFutureField.anything == true)
+
+	-- Old saves that predate newer fields (no luckBoost, treeIndex, pendingPurchases; a smaller plot table).
+	local early = Fakes.v1Profile({ plot = { expansion = 3 }, coins = 77 })
+	local earlyOk, earlyErr = pcall(Data.migrate, early)
+	check("MOCK", "an old save without the newer fields converts, keeping what it had",
+		earlyOk and early.version == 2 and early.coins == 77 and early.plot.expansion == 3
+			and type(early.plot.planted) == "table" and early.luckBoost.tier == 0 and type(early.pendingPurchases) == "table",
+		tostring(earlyErr))
 
 	-- A server that dies after converting but before saving simply converts again, with the same result.
 	local stored = Fakes.v1Profile({ axeTier = 4, stationTier = 3, runMultiplierLevel = 5, sp = 800, coins = 1234 })
@@ -303,6 +323,9 @@ return function(ctx: { player: Player })
 		local loaded = Fakes.deepCopy(Data.get(first))
 		Data._test.release(first)
 		task.wait(0.5)
+		local saved = rejoinStore:GetAsync(Config.Data.KeyPrefix .. first.UserId)
+		check("MOCK", "the converted save is what got stored when the player left (ProfileStore.Mock)",
+			saved ~= nil and saved.Data.version == 2 and saved.Data.speedLevel == 4 and saved.Data.coins == 1234)
 		local again = Fakes.player("FakeRejoin")
 		again.UserId = first.UserId
 		Data._test.load(again)

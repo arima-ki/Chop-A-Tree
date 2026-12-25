@@ -202,6 +202,7 @@ local function run(): { passed: number, failed: number, total: number, checks: {
 		delayNextSave = true
 		saveEntered = false
 		local crossServerInfo = { PurchaseId = "CROSS-1", PlayerId = 1, ProductId = -1 }
+		local grantsBeforeCross = grantCount
 		local firstServerDecision = nil
 		task.spawn(function()
 			firstServerDecision = ServiceA.process(crossServerInfo, env)
@@ -222,6 +223,7 @@ local function run(): { passed: number, failed: number, total: number, checks: {
 				and secondServerDuringClaim == Decision.NotProcessedYet
 				and secondServerAfterCommit == Decision.PurchaseGranted
 				and records["CROSS-1"].state == "granted"
+				and grantCount == grantsBeforeCross + 1
 		)
 
 		local claimOne = ServiceA._test.claimOnStore(store, "ABANDONED-1", 1, -1, "TEST", "token-old")
@@ -256,6 +258,7 @@ local function run(): { passed: number, failed: number, total: number, checks: {
 				and records["LEGACY-1"].state == "granted"
 		)
 
+		local grantsBeforeThrow = grantCount
 		throwNextGrant = true
 		local throwDecision = ServiceA.process({
 			PurchaseId = "THROW-1",
@@ -272,6 +275,7 @@ local function run(): { passed: number, failed: number, total: number, checks: {
 			throwDecision == Decision.NotProcessedYet
 				and throwRetry == Decision.PurchaseGranted
 				and records["THROW-1"].state == "granted"
+				and grantCount == grantsBeforeThrow + 1
 		)
 
 		local noGrant = ServiceA.process({

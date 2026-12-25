@@ -1,6 +1,7 @@
 --!strict
 -- Profile schema v2: template, validation and the v1 -> v2 migration. Pure functions: no services, no yielding.
--- Rule: bad or ambiguous data is rejected. Nothing is ever "repaired" by replacing it with a default.
+-- Rule: bad or ambiguous data is rejected. A value that exists is never replaced with a default. The only
+-- defaults ever added are fields that version 1 did not have, during the one-time v1 -> v2 migration.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
 
@@ -86,10 +87,10 @@ end
 
 local function checkBoost(boost: any, field: string, maxTier: number)
 	expectTable(boost, field)
-	if boost.tier ~= nil and not isWhole(boost.tier, 0, maxTier) then
+	if not isWhole(boost.tier, 0, maxTier) then
 		invalid(field .. ".tier")
 	end
-	if boost.remaining ~= nil and not isNumber(boost.remaining, 0, math.huge) then
+	if not isNumber(boost.remaining, 0, math.huge) then
 		invalid(field .. ".remaining")
 	end
 end
@@ -153,12 +154,12 @@ local checks: { [string]: (value: any) -> () } = {
 	end,
 	plot = function(value)
 		expectTable(value, "plot")
-		if value.expansion ~= nil and not isWhole(value.expansion, 0, Config.Data.MaxPlotExpansions) then
+		if not isWhole(value.expansion, 0, Config.Data.MaxPlotExpansions) then
 			invalid("plot.expansion")
 		end
-		if value.planted ~= nil then checkRecords(value.planted, "plot.planted") end
-		if value.totems ~= nil then expectTable(value.totems, "plot.totems") end
-		if value.pedestals ~= nil then expectTable(value.pedestals, "plot.pedestals") end
+		checkRecords(value.planted, "plot.planted")
+		expectTable(value.totems, "plot.totems")
+		expectTable(value.pedestals, "plot.pedestals")
 	end,
 	treeIndex = function(value)
 		expectTable(value, "treeIndex")
@@ -180,24 +181,29 @@ local checks: { [string]: (value: any) -> () } = {
 	end,
 	season = function(value)
 		expectTable(value, "season")
-		if value.id ~= nil and not isWhole(value.id, 0, math.huge) then invalid("season.id") end
-		if value.points ~= nil and not isNumber(value.points, 0, math.huge) then invalid("season.points") end
+		if not isWhole(value.id, 0, math.huge) then invalid("season.id") end
+		if not isNumber(value.points, 0, math.huge) then invalid("season.points") end
 	end,
 	queue = function(value)
 		expectTable(value, "queue")
 	end,
 	onboarding = function(value)
 		expectTable(value, "onboarding")
-		if value.done ~= nil then expectTable(value.done, "onboarding.done") end
+		expectTable(value.done, "onboarding.done")
 	end,
 	stats = function(value)
 		expectTable(value, "stats")
 	end,
 }
 
--- A saved v2 profile must still have everything a player would miss. Other fields may be added by Reconcile.
+-- Every field a v2 save has had since the first v2 build. A save missing one is damaged.
+-- A field added to the template LATER must not be listed here (existing saves would be refused);
+-- Reconcile adds it instead. "sp" is such a field: the 2026-12-23 build saved v2 without it.
+-- "encyclopedia" exists only in converted v1 saves.
 local REQUIRED_V2 = {
-	"coins", "axeTier", "ownedAxes", "speedLevel", "purchases", "stumps", "seeds", "specimens", "plot", "treeIndex",
+	"coins", "lastCreditedAt", "axeTier", "ownedAxes", "speedLevel", "speedBoost", "luckBoost",
+	"purchases", "pendingPurchases", "stumps", "seeds", "specimens", "plot", "treeIndex", "petIndex",
+	"goals", "season", "queue", "onboarding", "stats",
 }
 
 -- Checks a current-version profile without changing it. Unknown extra fields are left alone.
@@ -228,6 +234,23 @@ function ProfileSchema.convertSpeedLevel(stationTier: number, runMultiplierLevel
 	return math.ceil(oldSteps * Config.Data.MaxSpeedLevel / oldMaxSteps)
 end
 
+-- Returns value with any sub-field that only exists in newer templates added, without touching the original.
+local function withMissing(value: any, default: any): any
+	if type(value) ~= "table" or type(default) ~= "table" then
+		return value -- wrong types are left for validate to reject
+	end
+	local copy = value
+	for key, item in pairs(default) do
+		if value[key] == nil then
+			if copy == value then
+				copy = table.clone(value)
+			end
+			copy[key] = item
+		end
+	end
+	return copy
+end
+
 -- Each migration only READS the old data and returns the fields to add. Nothing is written until the
 -- whole result has passed validation, so a failure can never leave a half-migrated profile.
 local migrations: { [number]: (data: any) -> { [string]: any } } = {}
@@ -247,11 +270,19 @@ migrations[1] = function(data: any)
 		invalid("runMultiplierLevel")
 	end
 
+	-- Fields version 1 did not have (or never filled: no v1 gameplay wrote to its containers) start empty.
 	local template = ProfileSchema.newTemplate()
 	local patch: { [string]: any } = {}
-	for _, field in ipairs({ "purchases", "stumps", "seeds", "specimens", "plot", "treeIndex", "petIndex" }) do
-		if data[field] == nil then
-			patch[field] = template[field]
+	for field, default in pairs(template) do
+		if field ~= "version" and field ~= "ownedAxes" and field ~= "speedLevel" then
+			if data[field] == nil then
+				patch[field] = default
+			else
+				local filled = withMissing(data[field], default)
+				if filled ~= data[field] then
+					patch[field] = filled
+				end
+			end
 		end
 	end
 	-- Version 1 sold axes strictly in order, so reaching a tier means owning every tier below it.
