@@ -1276,3 +1276,21 @@ The original Mobile UI and Release Verification Standard now adds project-specif
 - server-controlled respawn, real loading readiness/timeout, honest save status, typed rejection feedback and server-confirmed purchase UI.
 
 These are production standards, not approvals to introduce the source's optional features (trading, AFK income, custom button editing, friends/server browser, aim assist, or new purchase flows).
+
+
+### Roblox Platform Features section review — 2026-12-25
+
+All **18/18** files in 49 Roblox Platform Features were reviewed at TL;DR plus relevant common-mistake/checklist level. Topics include invitations/referrals, CaptureService, platform changes, regional paid-random rules, badges, avatar/social surfaces, subscriptions, console/VR, discovery/monetization, engine limits, experience notifications, Server Authority/Input migration, commerce, API renames, DataStore/cloud changes, engine/API changes and age/policy rules.
+
+Project-relevant lessons:
+- A prompt being opened or closed is not proof that an invited player arrived or qualified; referral rewards need server-observed qualification and idempotent cross-server delivery.
+- Badge awards belong on the server, should confirm badge availability, and need duplicate protection; a saved achievement ledger can remain the game's source of truth.
+- Policy checks must be server-side and fail closed on missing/error states; inspect indirect Robux-to-currency-to-random-reward paths, not just the final egg/crate prompt.
+- Platform social/block state must be respected by custom player-to-player interactions.
+- Do not trust teleport launch data for currency, inventory or loadouts; load authoritative state from the destination's persistent data.
+- Platform UI, subscriptions, commerce, CaptureService, console and VR features are optional and are not automatically part of Chop A Tree's scope.
+- New code should avoid known deprecated names, but do not mass-rewrite working code without a reviewed change plan.
+
+**Critical source limitation:** the section is explicitly a 2025–2026 platform snapshot and contains dated quotas, policy eligibility, rollout dates, renamed APIs and some unresolved contradictions. It is useful as a change-alert checklist, not as a current API/policy authority. Every version-sensitive statement must be rechecked against the official Roblox Creator docs and current project implementation before use.
+
+Coverage: 49 Roblox Platform Features 18/18 summary/checklist reviewed. No platform settings, monetization, social feature or published place was changed.
