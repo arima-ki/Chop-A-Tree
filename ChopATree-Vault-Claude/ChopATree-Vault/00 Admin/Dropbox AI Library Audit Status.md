@@ -739,3 +739,21 @@ Transferable and age-appropriate principles:
 - Paid advertising, sponsored creator campaigns or external spending are not authorised by this audit and are not proposed here.
 
 These are release and safety references only; they do not approve any new community, voice, Discord, advertising, creator or referral feature for Chop A Tree.
+
+
+### Top-game case studies and storefront/thumbnail QA completion — 2026-12-25
+
+- **32 Case Studies of Top Roblox Games: 19/19** notes reviewed at summary level, including Grow a Garden, Pet Simulator 99, Adopt Me, Fisch, Steal a Brainrot, Brookhaven, Blox Fruits, Tower Defense Simulator, 99 Nights, Murder Mystery 2, Forsaken, Rivals, Jailbreak, Doors, The Strongest Battlegrounds, Dead Rails, Dress to Impress and cross-game storefront patterns.
+- **61 Thumbnails and CTR: 8/8** notes reviewed at summary/checklist level, including scoring rubric, genre patterns, CTR-to-CCU funnel, composition/readability, upload/policy requirements, capture pipeline and A/B experiment method.
+
+Only general lessons were retained:
+- First-time players should understand the core verb and achieve a legitimate first success quickly, without a wall of tutorial text.
+- Show meaningful progression visibly (growth, collection, unlock status, goals) and maintain a dependable free progression loop.
+- Random rewards should sit on a clear base loop; odds and outcome rules use one source of truth.
+- Free progression should remain viable; duplicates or collection outcomes should have honest, design-approved value.
+- Keep cosmetics and paid effects from undermining fairness or gameplay readability.
+- Store media should accurately represent actual gameplay; evaluate at phone size, greyscale and alongside the actual competitive row.
+- Click-through alone is not success: assess first-play bounce, qualified play, average playtime and cohort retention together.
+- Experiments change one major variable at a time and predefine hypothesis, control, metrics, guardrails, sample/time window and stop rule.
+
+No other game's branding, content, prices, mechanics, character designs or art was copied. The external case-study monetization and scarcity patterns are not approvals or recommendations for Chop A Tree. A new Gate I (Storefront, discovery and launch claims) was added to AI Production Quality Gates. Paid advertising, creator payments and external spending remain outside this audit and need explicit owner approval.
