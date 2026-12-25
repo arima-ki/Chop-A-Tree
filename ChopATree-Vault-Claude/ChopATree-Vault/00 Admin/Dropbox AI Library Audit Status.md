@@ -487,3 +487,29 @@ The most relevant remaining 25 Physics and Vehicles notes reviewed were:
 
 These are largely vehicle-specific and not a reason to add vehicle gameplay to Chop A Tree. Transferable aspects include explicit network-ownership transitions, server-validated spawn/repair/move requests, server-authored time for coordinated motion, limits on detached physics debris, and clean lifecycle handling. The rest of the 20-note vehicle section has not been reviewed because it is outside the present game's core systems.
 
+
+
+### Additional QA/performance and monetization references — 2026-12-25
+
+Additional **12 Performance Testing and Debugging** notes read at TL;DR plus core mistakes/checklist level:
+
+- Weather performance budgets/quality tiers; Developer Console/Stats; Dupe Hunting tests; Network Performance; UI automation; Genre QA passes; Rendering Performance; client zone culling; automated Luau checks; bug report button; debugger/logging; Script Performance.
+- These augment the earlier-reviewed performance fundamentals, mobile optimization, soak testing, multi-client/live tests, network bandwidth, memory leaks, telemetry, migration tests, and release QA.
+- Transferable project lessons: particle budgets use alive count (rate × lifetime), not rate alone; every quality tier keeps gameplay information and visibility equivalent; use a real target phone rather than Studio-only memory/performance; test dupe/loss invariants against saved data after rejoin and shutdown; measure outgoing bandwidth per player under multi-client load; batch and distance-filter cosmetic effects; never send large/full state repeatedly when an initial snapshot plus deltas is appropriate; use static analysis only as a lead; debug overlays and bug reports need server-side authorization, size limits, rate limits and no secrets; avoid hot per-frame work when a system is hidden/off-screen/far away.
+
+Additional **11 Monetization Publishing and Live Ops** notes reviewed:
+- Unit Economics (ARPDAU/payer conversion/LTV); Robux Price Points/Offer Design; Onboarding Funnels/A-B Tests; Ads/Rewarded Video; Game Passes; Subscriptions; Community Building; Publishing; Thumbnails/Store Page; Discovery/Algorithm.
+- Transferable safe practices: record actual server-side receipt amounts and granted values; use cohort-based analytics rather than daily aggregate averages; version onboarding funnels when steps change; never use client event messages as authoritative purchase or progression evidence; ownership checks are cached server-side with an explicit unknown/error state; receipts and rewards remain durable/idempotent; first-session usability and phone join time deserve direct measurement; store media must honestly represent the actual experience.
+- Pricing-ladder optimisation, impulse offers, advertising, subscriptions and purchase prompts are not being recommended as new Chop A Tree features. External offer patterns do not change approved products, prices or teen-appropriate player-trust requirements.
+- These notes include dated Roblox policy and platform eligibility details. No such claim is treated as current without official-document verification.
+
+### Coverage update
+
+- 12 Performance Testing and Debugging: approximately 24/30 documents reviewed at TL;DR/checklist level across prior and current passes; six lower-priority notes remain.
+- 11 Monetization Publishing and Live Ops: approximately 18/20 documents reviewed across prior/current passes; remaining 1–2 lower-priority documents remain.
+- 06 World Building and Art: all 20 root guides reviewed at summary/checklist level, but nested assets/subfolders remain partially reviewed.
+- 45 Procedural Blender Assets: all 12 root Markdown notes reviewed at summary level; all 11 Python generators statically inspected; none executed. Image assets previewed selectively.
+- 18 Rigs and Skeletons: nine rig variants and concept sheets inventoried; a subset of PNG sheets previewed; no rig imported/tested.
+- 40 Game Math: seven high-value probability/precision/curve/collision/vector notes plus hub reviewed; three other geometry notes remain lower priority.
+- 25 Physics and Vehicles: selected applicable ownership/platform/rope/vehicle docs reviewed; most vehicle-specific docs are out of current game scope.
+- The four-folder audit remains **PARTIAL**, not because the useful high-level practices are absent, but because the largest knowledge corpus and many binaries/assets have not been individually examined or tested.
