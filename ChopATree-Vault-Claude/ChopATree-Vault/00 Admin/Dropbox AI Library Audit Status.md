@@ -1873,3 +1873,41 @@ The source material reinforces several important distinctions now reflected in t
 The existing Data Security and Multiplayer Verification Standard was extended with original project rules for network ownership, streaming-safe clients, replication and cross-server coordination. No new cross-server gameplay feature or teleport architecture is approved by this documentation update.
 
 No cross-server, teleport or LIVE service test was run.
+
+
+### Data and persistence Engine Reference Cards — full folder pass
+
+All 15 notes in 62 Engine Reference Cards / 04 Data and Persistence were fetched and inspected:
+- DataStore Fundamentals.
+- Session Locking and Profile Libraries.
+- Saving Correctly - Autosave and BindToClose.
+- Data Schema Design and Migrations.
+- Data Loss Prevention and Recovery.
+- Schema Migrations - Worked Case Studies.
+- Purchase Data and Receipts.
+- OrderedDataStores and Leaderboards.
+- Global State and Live Config.
+- Player Privacy and Data Deletion.
+- HttpService and External APIs.
+- MemoryStore Service.
+- Open Cloud APIs.
+- Serial-Numbered Limited Items - Atomic Counters.
+- Trading Systems Without Duplication.
+
+High-impact lessons captured:
+- A failed load is never a new profile; no save path exists until load success and session ownership are confirmed.
+- Session leases need fencing tokens; stale sessions must stop writing.
+- Autosave, leave, shutdown and purchase saves must share one serialized ownership path; shutdown saves need a deadline and must wait for outstanding leave saves.
+- UpdateAsync transforms can be retried and must be pure, non-yielding and free of external side effects.
+- Schema migrations must be deterministic, ordered, non-yielding, safe for all historical shapes, and refuse unknown newer schemas.
+- PurchaseId and the durable grant must be committed together; one central ProcessReceipt authority; no success response before durable grant.
+- OrderedDataStores are ranking indexes, not canonical player data; update only when changed and rebuild from profiles.
+- MemoryStore is temporary; MessagingService is best-effort; neither is durable profile storage.
+- Global config needs defaults, validation, refresh rules and kill switches.
+- Player-identifier data must be inventoried across profiles, boards and any external services; deletion requests require authenticated and tested handling.
+- Open Cloud keys must be least-privilege and kept outside scripts; external requests need bounded rate/retry/error handling.
+- Two-profile trading is a distributed transaction problem; its reference pattern is not approval to add trading to Chop A Tree.
+
+The Data Security and Multiplayer Verification Standard now includes original Chop A Tree rules for leaderboard projections, global configuration, privacy/data deletion readiness and an explicit note that trading/gifting/auctions/cross-server transfers remain unapproved.
+
+**Version warning:** These source notes quote October 2026 quotas, request budgets, retention behavior and newer platform APIs. Those numerical/platform details were not copied as authoritative project facts; verify current Creator Hub documentation before implementation.
