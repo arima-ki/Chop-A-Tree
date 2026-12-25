@@ -2611,3 +2611,36 @@ High-impact findings were integrated into Animation and Rig Integration Standard
 Animation and Rig Integration Standard now includes safeguards for IK numerical stability, joint/pole continuity, frame-rate-independent springs, procedural transform composition, import/build idempotency and source-asset preservation.
 
 No IK solver, procedural animation, rig import, asset build script or bulk asset cleanup was executed. Pipeline examples remain reference material pending deeper review and compatibility verification.
+
+
+### Animation — all 128 notes fetched in this continuation
+
+All eight Animation subfolders were enumerated and their 128 Markdown notes fetched:
+- 01 Fundamentals: 19/19
+- 02 Rigging and Importing: 15/15
+- 03 Authoring: 25/25
+- 04 Procedural: 15/15
+- 05 Systems: 19/19 (three fetch attempts returned connector errors and need retry)
+- 06 Pipelines and Tooling: 19/19
+- 07 Gotchas: 7/7
+- 08 Snippets: 9/9
+
+Review depth: all fetched notes received TL;DR/outline review. Selected high-impact notes were examined more deeply for Animator behavior, frame scheduling, replication, marker trust boundaries, asset permissions, rig compatibility, import staging, runtime controller ownership, IK, procedural motion, animation LOD, and test/debug procedures. This is not a claim that all 128 notes were read line-by-line or that any supplied code was executed.
+
+Animation and Rig Integration Standard was extended with runtime controller architecture, procedural scheduling, joint compatibility, keyframe/curve quality gates, marker trust boundaries, Blender export acceptance, reversible import steps, debugging protocol, LOD rules and a proposed small first animation batch.
+
+Important transfer rules:
+- One animation controller owns each rig's tracks and state arbitration; cache tracks instead of loading on every action.
+- Markers coordinate presentation only; server-side gameplay timing and validation remain authoritative.
+- Procedural joint writes must use a verified frame phase and stable base pose; avoid cumulative transform drift and multiple writers.
+- Support the actual joint types used by the selected rig; do not assume every joint is Motor6D.
+- Rig rest pose, bone roll, names, scale and axes are a versioned contract. Changing them requires clip revalidation.
+- FBX and GLB are separate pipelines; a calibration clip must prove the exact export/import chain.
+- Preserve source files and stage imports reversibly; verify idempotency and runtime behavior before any production insertion.
+- Animation LOD can reduce cosmetic work only; it cannot pause gameplay time or suppress authoritative events.
+
+### Current category coverage snapshot
+
+The following categories are now recorded as fetched at least at TL;DR/outline level in the current review sequence: 01 Studio and Workflow (14), 02 Luau Scripting (20), 03 Architecture and Networking (18), 04 Data and Persistence (15), 05 UI and UX (31), 08 Animation (128; three notes need retry), 09 Gameplay Systems (41), 12 Performance Testing and Debugging (30), 22 Anti-Exploit and Security (12), and 41 Multiplayer Services (7). Counts are note totals, not proof of deep reading.
+
+The 57 API and Concept Atlas batch previously recorded at 310/310 Markdown notes fetched remains mostly index/TL;DR level. Other previously reviewed art, asset, worldbuilding, concept and engine-reference groups retain their earlier documented depth. The full Dropbox library remains PARTIAL: binary assets, visual concept references, remaining knowledge groups, the AI Agent Vault corpus and Complete Agent Optimization benchmark artifacts still need deeper inspection.
