@@ -1170,3 +1170,35 @@ Transferable observations:
 - No paid ad campaign, creator deal, competitor asset use, paid random system or unapproved retention mechanic is proposed by this review.
 
 These sections are design/marketing references, not engineering authority and not approval to change Chop A Tree's art direction or monetization.
+
+
+### AI Agent Vault hub/skills metadata and checker-hook detail — 2026-12-25
+
+The remaining AI Agent Vault navigation documents were reviewed:
+- 000 Home.md
+- 00 Start Here.md
+- AI Skills Start Here.md
+- Glossary.md
+- _tools/README.md
+- LICENSE.md
+
+The hub metadata contains stale or inconsistent counts:
+- 000 Home.md advertises 1,300+ original notes, 59 sections and 22 AI skills.
+- The current Dropbox recursive inventory of AI Agent Knowledge contains 1,457 Markdown files in 59 top-level sections.
+- The Skills hub enumerates 10 named skill folders (the router plus nine specialist skills), while the 000 Home marketing summary says 22 AI skills.
+- The AI Agent Skills Dropbox root contains six category directories but zero files. The Complete Agent Optimization Dropbox root has no skills package or quality-score/rubrics folder. Thus the full advertised skill collection is not present in the supplied four-folder share.
+- 00 Start Here.md has historical per-section note counts (for example, lower counts than the current 20/41/31 etc. section inventories). Do not use those old counts as the current Dropbox inventory.
+- The 59 top-level section count in AI Agent Knowledge is confirmed by a fresh Dropbox root listing.
+
+### Complete Agent Optimization checker hook — static review
+
+The hook's README, JSON registration, shared TSV and both platform wrappers/engines were inspected. It has 17 rules across warnings/errors/info (deprecated scheduler calls, parent-before-property Instance.new, remote argument checks, server InvokeClient, DataStore pcall/SetAsync/BindToClose, receipt decision/idempotency/order, paid-random policy, connections-in-loops, tight infinite loops, client currency writes and unchecked FindFirstChild chains).
+
+Important limitations:
+- It runs after Claude Code Write/Edit/MultiEdit (PostToolUse), not before the change.
+- Its README explicitly states that a decision: block result does not undo the successful write; it sends the finding to the model as follow-up context.
+- It is a heuristic source scanner, not a complete Luau parser/type checker or runtime security test. Its remote check requires a visible validation pattern and may miss validation in helper modules; it may flag safe code.
+- The shell/AWK and PowerShell engines are intended to have parity and the README references a separate fixture/parity test runner, but that test runner was not included in the inspected hook directory listing and was not executed.
+- Hook timeouts, platform wrappers and Windows/POSIX behaviour were not tested in this environment.
+
+The AI Agent Knowledge Integration Standard now records these limitations so no future agent treats a green/clean hook result as proof of correctness.
