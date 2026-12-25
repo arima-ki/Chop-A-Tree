@@ -1121,3 +1121,16 @@ Relevant findings:
 - Most vehicle suspension/steering/gearbox content is outside Chop A Tree's current scope.
 
 The Gameplay Interaction and World-State Standard now explicitly distinguishes world-object carrying from player-to-player carrying and documents server-owned tree/object state with client-only debris for cosmetic destruction.
+
+
+### 2D Game Development section review — 2026-12-25
+
+All **10/10** notes in 51 2D Game Development were reviewed at TL;DR level. The section covers ScreenGui-based game loops, sprite sheets, 2D collision/platforming, 2.5D camera locking, pixel-art export, GUI replication, EditableImage and tilemaps/parallax.
+
+Most of the full 2D engine architecture is not applicable to Chop A Tree's 3D world. Reusable limited lessons:
+- Sprite sheets require explicit frame-pixel coordinates, padding/extrusion and correct ResampleMode; avoid per-frame Image swaps.
+- Fixed-step simulation with accumulator, frame-time clamp and interpolation helps deterministic tests and frame-independent logic, but do not build a custom 2D physics engine for Chop A Tree.
+- Tile visuals and collision data should remain separate if any grid-based UI/map asset is introduced.
+- EditableImage is device/permission/budget sensitive; avoid making essential game UI depend on it without fallback and low-device testing.
+
+No 2D game subsystem or EditableImage feature was added or approved.
