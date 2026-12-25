@@ -1033,3 +1033,39 @@ Key additions from the deep review:
 - Player trading changes the economy: item copies accumulate, price manipulation and scams become operational burdens. The reference itself advises against player markets for power-progression games and small teams without moderation capacity. Trading is not in current Chop A Tree scope; do not implement or plan it without explicit approval.
 - The Economy Simulation and Progression Analysis Standard was expanded with upgrade payback/competing tracks, price rounding/monotonicity, cohort telemetry and currency/trading scope safeguards.
 
+
+
+### Animation, rigging, VFX/audio and material-production deep review — 2026-12-25
+
+The 08 Animation recursive inventory contains 130 Markdown files across its root and eight subfolders. Earlier passes reviewed each subfolder at summary level. This pass re-read selected implementation-critical notes at greater depth: Markers and Events; Replication and Ownership; Animation Asset Permissions and Groups; Animator/Animation Objects; R15 Rig Anatomy; Creature Rig Conventions; Animation Data from Blender to Roblox; Importing Models and Rigs; Blender Armature and Bone Roll; FBX vs GLB export; Weapon Swing Design; Animation Review Checklist; Animation Quality Standard; Equip/Draw systems; Weapon/Combat Animation; VFX Timing with Animation; Animation LOD; Performance and Memory; Testing Animations in Studio and related timing notes.
+
+Key rules:
+- Animation markers are useful for local sound/trail/flash timing, but they are not a server security boundary. Server-approved chop timing, range and damage must remain authoritative.
+- Use one Animator under the intended rig; create/own it correctly and cache tracks. Do not create duplicate Animators to work around permission or rig problems.
+- A clip that fails permission/loading may silently have zero Length. Every published clip must be checked in the game-owning experience, not only in Studio.
+- Maintain a stable R15 or creature rig family. Bone/joint names, hierarchy, rest pose, bone roll and axis must remain consistent. A name match alone does not guarantee a shared clip fits.
+- Blender export needs an explicit calibration clip for scale, forward/up axes, root motion and bone roll. Keep source .blend, textures and exporter settings.
+- Import into a scratch place, locate by known content rather than selected object/name assumptions, validate hierarchy/pivot/scale/facing/clips/markers, then use an idempotent prepare step.
+- Animation LOD may skip cosmetic pose writes, but must not skip gameplay time or authoritative state transitions. Avoid remote marker-based damage.
+- Track listeners, animation tracks, procedural controllers and temporary instances need explicit cleanup. Test clip speed extremes, death/respawn, tool unequip and interrupted actions.
+- For Chop A Tree chopping, the local animation can provide immediate anticipation and feedback; server cadence and approved axe/tree formulas decide the actual chop. Animation length must not redefine the approved 0.6-second swing cadence.
+
+### Rig and concept asset inventory
+
+- **18 Rigs and Skeletons:** nine rig families with Blend/FBX/GLB exports (where supplied), plus a Skeleton Library note. Representative rig sheets were previously previewed. No rig was opened in Blender, imported to Roblox Studio or tested. The source library itself states these rigs are unverified in Studio.
+- **19 Concept Sheets:** one concept/index note and ten PNG rig-sheet images, including R6/R15, wolf, bird, serpent, spider and weapon rigs. Representative sheets were previewed; not every image was individually studied.
+- **45 Procedural Blender Assets:** all 12 root Markdown guides reviewed at summary level; 11 Python generators statically inspected. None of the scripts was run and none of their output was imported or tested.
+- **44 Materials and Surfaces:** all 8/8 documents reviewed; this pass rechecked Terrain Materials, MaterialService variants, PBR workflow, baking, stylised-vs-realistic pipelines and tiling/trim sheets.
+- **07 Lighting VFX and Audio:** all 6/6 documents reviewed; this pass rechecked VFX Design Playbook, Sound Fundamentals, Collectible Pickup FX, Blender VFX previews, audio licensing/upload rules and weather replication.
+
+### Additional original project standards
+
+Two new project standards have been added to this PR branch:
+- 00 Admin/Animation and Rig Integration Standard.md — rig selection, Blender export, markers vs server authority, Animator ownership/replication, interruption cleanup, asset permissions and mobile animation budget.
+- 00 Admin/VFX and Audio Production Standard.md — server-confirmed effect timing, client-side presentation, effect pooling/budgets, sound groups/mix, audio rights and live permission checks.
+
+AI Start Here.md links both documents.
+
+The existing World and Biome Asset Production Standard.md was expanded with a material pipeline section: shared stylised material library, selective PBR, texture/map budgets, tiling/trim reuse, moderate baking and phone-based sign-off.
+
+All of these are documentation-only additions. No Blender execution, Roblox import, animation upload, audio upload, model replacement, place edit or publishing was performed.
