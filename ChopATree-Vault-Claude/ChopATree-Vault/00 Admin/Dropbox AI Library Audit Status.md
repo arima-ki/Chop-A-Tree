@@ -722,3 +722,20 @@ A new original project document was added:
 
 It is linked from AI Start Here. It preserves the existing approved stump states (Standing, Dropped, Held, Stored) rather than redefining them and does not add new mechanics.
 
+
+
+### Community safety and marketing section completion — 2026-12-25
+
+All **7/7** notes in 26 Community and Moderation and **13/13** notes in 27 Marketing and Growth have now been reviewed at summary/checklist level.
+
+Transferable and age-appropriate principles:
+- Use Roblox-native report/block/mute/chat controls and respect platform privacy/age restrictions. Do not transport user chat through custom gameplay remotes or store/re-publish player messages.
+- Staff permissions should be least-privilege, server-checked and logged. Do not grant high-risk moderation or account permissions to untrusted staff; secure group/creator accounts with 2-step verification and a clear offboarding process.
+- Do not post player identifiers, reports or private gameplay data in public external community spaces. Keep player support/report information access-controlled and retention-limited.
+- Community links, creator collaborations, promotional claims and marketing disclosures must follow current platform and age-safety rules. The source's October 2026 policy claims remain dated; check official policy before implementing a social link or community feature.
+- Store descriptions and media should explain the actual gameplay loop, avoid misleading keywords/competitor names, and be readable at small sizes.
+- Test onboarding and retention before drawing conclusions from CCU, ad attribution or creator campaign results. Change one variable at a time and maintain a dated release/change log.
+- Do not promise unbuilt features, imply false scarcity, gate essential progress behind external communities, advertise free Robux or use pressure-based monetization.
+- Paid advertising, sponsored creator campaigns or external spending are not authorised by this audit and are not proposed here.
+
+These are release and safety references only; they do not approve any new community, voice, Discord, advertising, creator or referral feature for Chop A Tree.
