@@ -2436,3 +2436,23 @@ Key source lessons:
 - Frameworks, ECS, parallelism and custom replication are not default upgrades; require a measured need and architecture approval.
 
 **Important source limitation:** The external worked builds and cookbooks explicitly say code was reviewed, not run, and API details are from an October 2026 snapshot. No numerical remote, DataStore or bandwidth limits are adopted without current official verification.
+
+
+### Luau Scripting and Architecture/Networking — full category fetch and targeted deep review
+
+- All 20 notes in 02 Luau Scripting were fetched. Key sections were deeply inspected for signal lifecycle, module loading/cycles, typed remote validation, error/retry policy, CollectionService streaming binders and server-side text filtering.
+- All 18 notes in 03 Architecture and Networking were fetched. Targeted deep sections were inspected for remote transport semantics, argument serialization, remote abuse ordering, server-authority validation, re-entrancy races, purchase grants, replication, network ownership and streaming.
+
+Project-specific engineering rules integrated into the original repository standards:
+- Luau strict typing is a static-analysis aid, not runtime input validation. Remote payloads are treated as unknown and narrowed at runtime.
+- One explicit server/client entry point, deterministic init/start phases, no yielding module top-level code, no cyclic dependencies.
+- Every connection, loop, per-player table and per-character resource has an owner and cleanup path.
+- Expected external/service failures are handled narrowly; programmer bugs are not hidden by broad pcall. Retries are capped, jittered, idempotent and revalidated.
+- Every remote has a documented contract and validation order; rate-limit first, validate shape/bounds/ownership/context, then guard races and apply state.
+- Never rely on InvokeClient for server-critical decisions. Unreliable remotes are only for replaceable data and need sequence handling.
+- Client-owned physics is not trusted proof of hits, pickups, proximity or rewards.
+- Streaming-safe clients must handle stream-in/out and late joiners; tags/binders are idempotent and cleaned up.
+- MessagingService is notification transport, not canonical persistence.
+- Player-generated text visible to others is filtered server-side; on failure, raw text is never displayed.
+
+No source script was run, no remote was fuzzed against the live place, and no Roblox configuration was changed. Category fetch coverage does not mean all 38 documents were read word-for-word; the audit distinguishes full fetch, targeted deep review and implementation verification.
