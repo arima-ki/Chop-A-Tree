@@ -581,3 +581,38 @@ Beyond the earlier selected entries, additional high-relevance Atlas notes were 
 Other sampled Atlas entries include the key products/policy/teleport, attribute, network ownership, audio and input concepts. The Atlas remains a 310-entry index; these cards summarize links to deeper notes and are not a replacement for full current API references.
 
 A continuing platform ambiguity remains: one monetization section introduces BindReceiptHandler/Enum.ReceiptDecision while several other notes refer to MarketplaceService.ProcessReceipt. Do not select one from this library alone. Verify current official Roblox Creator documentation and the current project code before changing receipt architecture.
+
+
+### Animation, rigging, VFX and audio review — 2026-12-25
+
+The six documents in **07 Lighting VFX and Audio** were reviewed at TL;DR plus common-mistake/checklist level:
+- VFX Design Playbook
+- Sound Fundamentals
+- Collectible Pickup FX
+- VFX Previews in Blender
+- Music Licensing and Audio Upload Rules
+- Weather System Architecture
+
+Selected high-relevance animation notes were fetched from the eight Animation subfolders:
+- Animator Deep Dive; Playback/Priorities/Blending; Markers/Events; Replication/Ownership; Bones/Skinned Meshes.
+- Creature Rig Conventions; Exporting FBX vs GLB; Weight Painting/Skinning.
+- Enemy Animation State Protocol; VFX Timing with Animation; Animation LOD; Animation Performance/Memory.
+
+These augment the earlier review of the Animation section hub and all eight subfolder inventories at TL;DR/navigation level. The entire approximately 130-note animation section has not been read line-by-line; only high-value documents and all subfolder structures have been inspected.
+
+Key practices:
+- Animation is client-visible presentation. Hit eligibility, damage, chopping, rewards, cooldowns, ownership and purchases remain server-authoritative.
+- Gameplay-critical animation marker times must have matching server-readable data/validation; client markers only trigger visual/audio presentation.
+- Marker names are contract data and need cross-clip validation. Clean listener connections on track end/cancel and prevent queued effects from firing after an interrupted action.
+- Cache AnimationTracks per Animator, keep one Animator per rig, use correct priorities/blending, and explicitly handle respawn/equip/death.
+- Keep rig/bone/joint names stable. Test root translation, rest pose, forward axis, scale, weight normalisation, influence count and attachments.
+- Animation LOD may reduce cosmetic sampling/effects but must not alter hitboxes, damage, telegraphs or gameplay state.
+- VFX should have a layer table and tier budget. Keep a contrast/dark edge where needed, directionality readable, hot frames deliberate, and cap particles/lights/transparency/screen coverage.
+- Pickup feedback should use pooled client templates and shared loops; the server owns pickup records and validates batched claims by distance/rate. Never use server-side Touched coin instances as the value source.
+- Audio must have source/rights/uploader/asset ID/loudness/fallback records and be verified in a published test server. Studio-only playback does not prove live permissions.
+- Weather/biome state is server-owned; one client renderer interpolates Lighting/Atmosphere/audio using server-authored timestamps. Gameplay reads server weather state, not client presentation.
+
+A new original project standard was added:
+- 00 Admin/Animation VFX and Audio Production Standard.md
+
+It is linked from AI Start Here. This is a workflow/acceptance standard, not a claim that Chop A Tree currently has the corresponding models, rigs, animations, VFX, sounds or asset uploads. No Blender scripts were run; no animation or audio asset was imported or tested.
