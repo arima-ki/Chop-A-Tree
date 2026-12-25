@@ -1202,3 +1202,17 @@ Important limitations:
 - Hook timeouts, platform wrappers and Windows/POSIX behaviour were not tested in this environment.
 
 The AI Agent Knowledge Integration Standard now records these limitations so no future agent treats a green/clean hook result as proof of correctness.
+
+
+### Nested world-building knowledge mirrors — 2026-12-25
+
+The 06 World Building and Art folder includes five nested reference subfolders that mirror major canonical sections:
+- 01 Studio and Workflow: 14 files, same filename set as the canonical section.
+- 02 Luau Scripting: 20 files, same filename set.
+- 03 Architecture and Networking: 18 files, same filename set.
+- 04 Data and Persistence: 15 files, same filename set.
+- 05 UI and UX: 2 files, both already represented in the canonical UI section.
+
+All four full filename sets (67 files) match their canonical sections. Five representative document pairs (Studio Interface Tour, Luau Language Essentials, Server Authority and Validation, DataStore Fundamentals, Figma to Roblox UI Pipeline) were fetched and compared; all five were exactly identical in text and character count.
+
+These are curated duplicate paths for the World Building collection rather than 67 additional unique technical notes. They should not be counted as additional knowledge coverage or re-studied unless a future source update causes the duplicate copies to diverge. The two Figma notes under nested 05 UI are also present in canonical 05 UI and have already been reviewed there.
