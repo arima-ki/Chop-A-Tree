@@ -16,7 +16,7 @@ Do not start coding from memory alone. Identify the system and retrieve the matc
 
 | Task / symptom | Read first | Then inspect |
 |---|---|---|
-| New gameplay system | AI Agent Task and Handoff Protocol; Roblox Engineering Field Manual | Master Guide, Approved Decisions, similar existing service, remote inventory |
+| New gameplay system | AI Agent Task and Handoff Protocol; Roblox Engineering Field Manual; Luau Architecture and Runtime Reliability Standard | Master Guide, Approved Decisions, similar existing service, remote inventory |
 | RemoteEvent / exploit concern | Data Security and Multiplayer Verification Standard; Roblox Engineering Field Manual | Remote caller, payload, server validator, rate limits, affected state |
 | Coins / prices / upgrades | Economy Simulation and Progression Analysis Standard; Roblox Engineering Field Manual | Approved economy values, income/faucet/sink model, transaction service, analytics |
 | Inventory / item duplication | Roblox Engineering Field Manual | Profile schema, inventory service, all mutation paths, idempotency, lifecycle |
@@ -29,7 +29,7 @@ Do not start coding from memory alone. Identify the system and retrieve the matc
 | UI / touch controls | Mobile UI and Player Experience Standard | Safe areas, touch targets, responsive layout, state feedback, accessibility |
 | Model / rig / animation | Animation and Rig Integration Standard; 3D Asset VFX Audio and Mobile Integration Standard | Hierarchy, scale, pivot, rig type, animation ownership, import/runtime evidence |
 | VFX / SFX | 3D Asset VFX Audio and Mobile Integration Standard; Animation and Rig Integration Standard | Pooling need, overdraw, replication, accessibility, audio mix, mobile budget |
-| Bug / regression | AI Production Quality Gates; Roblox Engineering Field Manual | Reproduction, earliest wrong state, recent diff, regression test, fresh Output |
+| Bug / regression | AI Production Quality Gates; Roblox Engineering Field Manual; Luau Architecture and Runtime Reliability Standard | Reproduction, earliest wrong state, recent diff, regression test, fresh Output |
 | Release / production change | Phase Tracker, QA evidence, release checklist | All required test categories, rollback, owner approval |
 
 ## Mandatory task packet
