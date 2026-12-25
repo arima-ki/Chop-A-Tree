@@ -1228,3 +1228,81 @@ The actual binary payloads were not downloaded into the working environment or p
 - No Blender execution, Roblox import, asset upload or live test occurred.
 - The source's own Skeleton Library states the rigs are not yet imported/tested in Studio.
 
+
+
+### Additional core engineering review — continuation 2026-12-25
+
+#### 12 Performance Testing and Debugging
+
+The folder inventory is 30 notes. A targeted review covered performance fundamentals, mobile/low-end optimisation, memory, network/bandwidth, rendering, scripts, physics, MicroProfiler, Developer Console, memory-leak diagnosis, multi-client/device protocols, load/soak, streaming QA, live testing, test strategy, release QA, crash/error telemetry, controllable clocks, duplicate hunting, migration fixtures, UI automation, genre QA, TestEZ/Jest-Lua, zone culling, bug reports, gated tester tools and debugging.
+
+Reusable project requirements:
+- Measure frame time (milliseconds), worst-frame distribution and server/client separately; averages alone hide spikes.
+- Profile on the actual low-end Android target. Studio emulation is not device-performance evidence.
+- Track memory and instance trends over player join/leave churn; check connection cleanup and per-player table cleanup.
+- Measure remote/network traffic under realistic multi-client load; send effects only to relevant nearby clients and throttle high-frequency requests.
+- Keep static geometry anchored and visual-only geometry non-collidable/non-queryable/non-touchable where appropriate.
+- Test streaming out/in and make Workspace references tolerant of instances not being present.
+- Use controllable clocks and deterministic fixtures for timers, cooldowns, offline earnings and migration boundaries.
+- Test duplicate/retry/race/rejoin abuse in isolated environments with mock data, not the live universe.
+- A passing test needs a build label and evidence; do not count a skipped device or live test as a pass.
+
+#### 05 UI and UX
+
+The folder inventory contains 31 notes. The review covered accessibility, responsive layouts, safe areas/insets, HUD, ScreenGui, layout constraints, design systems, notifications, settings, onboarding/tutorials, virtualised lists, input, gestures, world-space UI, text, localisation, menu archetypes, motion and nametags. Remaining specialised guides (race HUD, off-screen markers, Figma mapping, gamepad/console, style directions, declarative UI and map/minimap) remain inventoried but need deeper project-relevance review.
+
+Key requirements are captured in the new Mobile UI and Player Experience Standard: true touch-first layouts, dynamic safe areas, readable text, modal input blocking, semantic notifications, pending/error states, server-confirmed tutorial completion, stable inventory selection and device verification.
+
+#### 41 Multiplayer Services
+
+All 7 notes were inventoried. The TL;DR review covered reserved/private servers, server browsers, session state across places, parties/group teleports, MemoryStore matchmaking queues and graceful shutdown/soft updates.
+
+Current applicability:
+- Session state and late-join snapshots are relevant to current server-owned gameplay.
+- Graceful shutdown and teleport handoff matter for persistence and future multi-place plans.
+- MemoryStore queues, server browsers, parties and private-server features are not approved features and should not be implemented merely because reference notes describe them.
+- Cross-server messaging is notification, not durable truth; missed messages must be recoverable from authoritative state.
+
+#### 01 Studio and Workflow
+
+The 14-note folder inventory is complete. TL;DR review covered packages/asset reuse, Team Create, places/universes, backups/version history, Creator Store safety, plugins, testing modes and Git/source control. Remaining specialised Studio tour, settings, Assistant, Command Bar, external tooling and Explorer/Properties notes are inventoried but not all deeply reviewed.
+
+Project-specific cautions:
+- Work in the approved test place for implementation/experiments.
+- Compare shared changes before saving; do not overwrite another agent's in-progress work.
+- Preserve backup/version evidence before high-risk edits.
+- Inspect Toolbox model scripts and dependencies before insertion.
+- Keep source-control branch changes separate from live place publishing.
+- The reference's PC-only workflow steps are not directly applicable to the owner's Rustudio/mobile workflow without an available equivalent.
+
+#### 22 Anti-Exploit and Security
+
+All 12 notes were inventoried. TL;DR review covered false-positive/lag enforcement, macro detection, admin permissions, account security, movement/combat detection, economy exploits, threat modelling, ban/appeal logging, remote fuzzing and client-boundary fundamentals.
+
+New Data Security and Multiplayer Verification Standard captures the transferable requirements: strict server validation, authoritative state, idempotent transactions, isolated fuzz tests, fail-closed permissions, no production data in test harnesses and evidence-based enforcement. Automated detection thresholds and punitive enforcement remain unapproved until measured against real false-positive rates and owner-approved policy.
+
+#### 04 Data and Persistence
+
+All 15 notes were inventoried. TL;DR review covered OrderedDataStores, DataStore fundamentals, autosave/shutdown, trading, MemoryStore, receipts, limited-item counters, session locking, migrations, recovery, global state and privacy/deletion.
+
+The new Data Security and Multiplayer Verification Standard captures the core invariants. Source-specific API quotas, retention windows and numerical limits are not adopted without current Roblox documentation verification. Trading, limited serial-numbered items and cross-server transfer systems are not approved by this reference review.
+
+#### 09 Gameplay Systems
+
+All 41 notes were inventoried. TL;DR review covered zones, rig/class selection, spatial queries, pathfinding, spawn directors, physics assemblies, hit detection, damage pipelines, NPC AI, tools/inventory, progression, economies, RNG, interaction prompts, cameras, status effects, quests, rounds, combat architecture and wildlife.
+
+Project-relevant conclusions:
+- Use one server-owned interaction/reward path; client feedback is presentation only.
+- Spatial checks must use server-controlled origins/filters and bounded query parameters.
+- Timed effects/cooldowns need a shared controllable clock in testable logic.
+- Keep ambient creatures and cosmetic world effects budgeted by player proximity.
+- The game's stump/axe/hauling mechanics are not a combat game; do not import unrelated weapons, damage, round, police or PvP systems.
+- The current project mechanics and Master Guide remain the authority for formulas, progression, rarity and rewards.
+
+### New project documentation created on this continuation
+
+- Data Security and Multiplayer Verification Standard.
+- Mobile UI and Player Experience Standard.
+- AI Start Here updated with links to both standards.
+
+These are original Chop A Tree-specific summaries, not a mirror of the source library. No Roblox scripts, assets, place settings, DataStores or live configuration were modified.
