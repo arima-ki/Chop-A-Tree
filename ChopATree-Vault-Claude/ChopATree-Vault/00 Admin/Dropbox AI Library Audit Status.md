@@ -2516,3 +2516,16 @@ Key lessons:
 - Soft updates need versioned profile/payload contracts and expand-then-contract schema changes.
 
 No new UI design, private server product, party system, matchmaking queue, cross-place teleport or multi-place feature was implemented or approved. These are reference patterns only.
+
+
+### Anti-Exploit and Security — complete category fetch
+
+All 12 notes in 22 Anti-Exploit and Security were fetched at TL;DR/outline level, including false positives/fair enforcement, macro detection, admin permissions, account recovery, movement/combat detection, economy duplication, threat modeling, bans/appeals and remote fuzzing.
+
+Security standards were extended to require:
+- Feature-level threat models spanning remotes, prompts, touch, physics, persistence, receipts, admin, HTTP and third-party assets.
+- Shadow-mode evaluation and independent evidence before enforcement; no punishment from one noisy signal.
+- MOCK/STUDIO-only fuzzing with isolated profiles, invariant assertions and post-save verification.
+- Server-side fail-closed admin permissions, least privilege and auditable privileged operations.
+
+No anti-cheat detector, ban system, admin command, fuzz harness or account setting was deployed or run. These are defensive standards only.
