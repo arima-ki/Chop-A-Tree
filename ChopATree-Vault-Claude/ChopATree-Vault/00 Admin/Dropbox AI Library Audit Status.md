@@ -2291,3 +2291,21 @@ Lessons captured:
 - World-generation algorithms such as Wave Function Collapse are optional research, not a reason to add procedural generation to the six-biome map.
 
 No external community link, subscription, advertising, UGC, voice chat, text-sharing or monetization feature was enabled.
+
+
+### API and Concept Atlas — fifteenth targeted pass
+
+Seven additional entries were fetched and inspected:
+- GetPartsInPart; ApplyDescription; AutoLocalize; FieldOfView; Kick.
+- Reduced Motion; Metatables.
+
+Key lessons:
+- GetPartsInPart is a more precise but more expensive geometry query than bounds-only queries; select it based on required accuracy and profile.
+- Deprecated appearance APIs may still appear in old notes; use current supported APIs only after checking Creator Hub and the actual engine version.
+- AutoLocalize should not rewrite dynamic values such as player names, timers or numeric counters; format/localize those through controlled client code.
+- Camera FOV should have one owner/stack so sprint, camera shake and other effects do not fight or accumulate.
+- Kick is a lifecycle/security action; use clear messages and release profile ownership safely before destructive account/data operations.
+- Reduced-motion and flash controls are separate accessibility concerns.
+- Metatables and Instances are not durable serialized profile data; convert to validated primitive data and reconstruct runtime objects after loading.
+
+This completes another targeted Atlas slice, not the full 310-entry Atlas. Remaining unreviewed entries and Atlas pagination are still to be checked.
