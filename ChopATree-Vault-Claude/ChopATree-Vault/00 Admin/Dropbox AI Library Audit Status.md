@@ -1069,3 +1069,21 @@ AI Start Here.md links both documents.
 The existing World and Biome Asset Production Standard.md was expanded with a material pipeline section: shared stylised material library, selective PBR, texture/map budgets, tiling/trim reuse, moderate baking and phone-based sign-off.
 
 All of these are documentation-only additions. No Blender execution, Roblox import, animation upload, audio upload, model replacement, place edit or publishing was performed.
+
+
+### Final game-math and level-design coverage pass — 2026-12-25
+
+- **40 Game Math: 7/7 substantive notes plus the start hub** reviewed at TL;DR/checklist level. This covers probability/statistics, curves/paths, big-number precision, rotations/quaternions, interpolation/easing, intersection/collision and dot/cross products.
+- **33 Level Design: 10/10 substantive guides plus the start hub** reviewed at summary/checklist level. Relevant scope includes lobby/hub, flow/sightlines/landmarks, spawn/safe zones, map bounds, teaching through spaces, heatmaps, instanced interiors and objective/arena/obby references.
+- **34 Procedural Generation: 6/6 substantive guides plus the start hub** reviewed at summary/checklist level. This includes WFC, deterministic seeds, streamed/infinite worlds, procedural loot, terrain/noise and room/dungeon generation.
+
+Additional math lessons:
+- State the representation and precision limit for every important numeric field. Do not pass large currency, timestamps or IDs through Vector3/CFrame/float32 containers.
+- Validate finite numbers before persistence and after multipliers; prevent NaN and infinity from entering a profile.
+- Probability design uses chance-to-hit by a given number of attempts and percentile waits, not the mistaken “1 in N means within N tries” intuition.
+- Use explicit stacking definitions for relative/additive/independent multipliers and disclose capped effects accurately.
+- Zone and hit tests must name their geometric shape and handle degenerate/parallel rays and origins inside shapes. Point-in-volume tests are preferred for zone membership; Touched is not a zone-state database.
+- Motion along a curve should use arc-length spacing and stable frames; frame-by-frame accumulation can drift, especially over long sessions.
+- These are engineering references; no gameplay formula, map layout or probability table was changed by this review.
+
+The audit status remains PARTIAL. The remaining large review targets are selected parts of 25 Physics and Vehicles, 13 Production and Case Studies, 51 2D Game Development and portions of the large API Atlas/engine-reference subfolders; some are low relevance to the current game and will remain reference-only rather than be copied into Chop A Tree standards.
