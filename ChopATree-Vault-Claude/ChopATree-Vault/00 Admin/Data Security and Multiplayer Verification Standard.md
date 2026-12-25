@@ -338,3 +338,65 @@ Network ownership is physics simulation delegation, not gameplay authority. Clie
 ## 23. Cross-server messages are notifications, not a database
 
 MessagingService messages can be delayed, duplicated, dropped or arrive out of order. Store canonical state in an appropriate persistent service; publish compact notifications with IDs/version/timestamp. Consumers must be idempotent and able to rebuild state after missed messages. Do not make a global economy or leaderboard depend on a single ephemeral message.
+
+
+## 24. Player profile load/save state machine
+
+A player profile has explicit states such as Loading, Ready, Locked, Failed and Leaving. Gameplay systems that mutate value operate only when the profile is Ready.
+
+- A successful read returning nil means a confirmed new profile. A failed read, malformed record, future schema or lock conflict is not a new profile.
+- A failed/locked load must never fall through to a default profile that can be saved over existing data.
+- A profile is loaded and written through one authoritative profile service. No side system may independently SetAsync/UpdateAsync the same player key.
+- Use session leases plus a per-session fencing token in the same UpdateAsync transform as the data. Every save verifies that the token is still owned by this server.
+- If ownership is lost or uncertain, stop all writes and block purchases/rewards until the profile is safely ready again.
+- Serialize saves per player; make autosave, PlayerRemoving and BindToClose cooperate rather than race.
+- Shutdown saves should be concurrent across different players but serialized per profile, idempotent, and bounded by a deadline.
+
+## 25. Purchase receipt durability
+
+- There is exactly one ProcessReceipt callback for the entire experience; it dispatches every approved Developer Product ID.
+- ProcessReceipt is the only grant authority for Developer Products. Prompt-finished events and client remotes are not purchase proof.
+- PurchaseId and the resulting grant are recorded together in the same durable profile mutation before returning PurchaseGranted.
+- Duplicate receipt delivery returns the recorded outcome and never grants twice.
+- If profile ownership or persistence is uncertain, return the platform's retry outcome; do not acknowledge a grant that was not durably recorded.
+- Design approved products so valid purchases can always be delivered (for example, overflow handling) and maintain a support path for stuck receipts.
+- Game passes, subscriptions and Developer Products are separate ownership/receipt models.
+
+## 26. Schema versioning and migration safety
+
+- Every profile has an integer schema version; migrations run in a fixed order and advance the version only after successful completion.
+- Each migration is deterministic, non-yielding, idempotent and total over every historical shape that may exist.
+- Missing nested fields, malformed arrays, old abandoned features and partial historical records are expected inputs; migrations must safely handle them.
+- A newer-than-supported schema is refused, not silently downgraded.
+- Never destroy old data before the new representation is copied and verified. Destructive cleanup occurs in a later release after backup/verification.
+- Any removed, merged or converted value leaves a bounded audit record. Paid value must not shrink silently.
+- Test fixtures from every known schema era; verify migration idempotence and rollback compatibility.
+
+## 27. Data loss prevention and recovery
+
+- Development tests use a separate experience/store or isolated keys, and every secondary store (leaderboards, receipts, counters) obeys the same isolation boundary.
+- Never use real player profiles as test fixtures. Never clear a profile to debug a load/save problem.
+- Backups/snapshots are confirmed before bulk migrations or repair. Recovery is rehearsed on copies before any live key is changed.
+- A restore must stop active writers first; an online session can overwrite an offline repair on its next save.
+- Recovery records the exact environment, store, key, reason, operator and verification result. Never infer identity from a display name.
+- DataStore version history, snapshots and OrderedDataStores have different recovery semantics; rebuild sorted projections from canonical profiles rather than treating them as authoritative backups.
+
+## 28. Leaderboards and ephemeral cross-server state
+
+- Player profile values are canonical; OrderedDataStores are rebuildable sorted projections.
+- Write only on meaningful changes and a budgeted cadence; stagger reads/writes across servers and keep the last known-good display during outages.
+- Define score meaning, tie-breaks, privacy, correction/rebuild procedure and handling for very large values before implementation.
+- MemoryStore is temporary and TTL-bound; it is suitable for coordination, queues and short-lived rankings, never permanent player value.
+- MessagingService is best-effort notification, not a database. Messages may be lost, duplicated, delayed or reordered; consumers must be idempotent and recover from missed events.
+
+## 29. Privacy and data deletion readiness
+
+Maintain an inventory of every store/key pattern that can contain UserIds or player-linked data, including old schema versions, ordered boards, limited-item records, logs and external systems. Deletion must cover all applicable locations and be testable with a dummy account. Collect the minimum data required and protect any external deletion trigger with authentication and audit logging.
+
+## 30. Global configuration and external service controls
+
+- Separate static defaults, owner-approved live configuration and mutable global state. Validate all loaded config values against a schema and safe bounds.
+- Risky systems need a reversible kill switch and an explicit refresh policy. Messaging notifications alone cannot guarantee every server received a change.
+- External HTTP/API credentials are server-only secrets with least privilege and rotation; never embed keys/webhook URLs in client-visible code or public assets.
+- Batch external requests, handle 429/retry-after and transient failures, and keep external outages from blocking core gameplay.
+- Open Cloud actions that affect live data or configuration require explicit owner approval and a verified backup/recovery path.
