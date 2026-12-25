@@ -1183,3 +1183,34 @@ The owner confirmed PR #68 was merged. PR #69 was also subsequently merged into 
 The merged PR includes the project-specific standards and navigation updates listed in its description. Earlier draft wording in the PR description saying it remained a draft is stale; the actual GitHub metadata confirms it was merged.
 
 This records documentation integration only. It does not mean all Dropbox content was mirrored, all source claims independently verified, or any Roblox implementation was performed.
+
+
+### Final agent-tooling / open-questions source review — 2026-12-25
+
+The remaining high-value AI Agent Vault and Complete Agent Optimization references were inspected:
+
+**AI Agent Vault**
+- Read the full `Open Questions - Whole Vault.md` (27,527 characters, 225 lines), including its documented platform changes, doc-vs-doc conflicts, reference-project discrepancies, compliance risks, unresolved items and rounds of additions through modelling.
+- The note explicitly warns that many API names, defaults, quotas and policy statements are dated October 2026; some topics conflict between official docs, DevForum posts, measurements and the reference project.
+- Important unresolved areas include DataStore/MemoryStore details, chat changes, texture and rendering limits, streaming semantics, physics/network ownership, UI behaviour, Blender import/export, and policy edge cases. Its "not verified anywhere" list is not a set of facts; it is a list of gaps.
+- Read the AI Skills Start Here index again. It defines ten skills and says executable `SKILL.md` files live under the plugin's `skills/<name>/` folders. Those executable files were not present in the supplied Dropbox AI Agent Skills root folders; only the ten human-readable companion descriptions in AI Agent Vault were available and reviewed.
+
+**Complete Agent Optimization: code-check hook**
+- Read `hooks.json`, `hooks/README.md`, `rules.tsv`, the POSIX shell wrapper, the AWK engine, and the PowerShell engine at source level. The hook is a Claude Code PostToolUse checker for 17 known Luau/Roblox mistake families, with matching rules shared between two platform engines.
+- It is a heuristic scanner, not a Luau parser, type checker, compiler, test runner, or security proof. It does not resolve required modules; it infers client/server from paths; multi-line constructs can be missed; edit-scope matching is text-based; and the two engines must remain in parity.
+- A PostToolUse `decision: block` does not undo the already-completed write/edit; the README explains that it supplies a strong finding to the agent after the tool result. The hook itself exits successfully even when it finds errors or cannot run.
+- Rules such as unvalidated remotes, DataStore wrapping, receipt idempotency, paid-random policy, and connection leaks are useful review prompts, but a finding or absence of a finding is not proof. Human review and actual tests remain required.
+- The scripts were **not executed**. No hook was installed in Claude Code, ChatGPT, Rustudio or the repo. The source's parity/test claims were not independently reproduced.
+
+**Complete Agent Optimization: benchmark**
+- Read the benchmark README, DESIGN, grading rules and v2.5 held-out summary. The report claims results across held-out sets C-F; C/D/E each used two runs per arm and three graders, while F was smaller (two current-plugin runs, one plain run and two graders).
+- The benchmark author discloses that question writers and graders are Claude models, the same model family as the system being tested; main-agent token counts exclude lookup sub-agent tokens; and the sets are small. The benchmark also tests a retrieval/plugin package in its intended Claude Code environment, not ChatGPT's current tool setup or the Chop A Tree workflow.
+- Treat every reported score as a **source-reported benchmark result**, not an independently reproduced performance guarantee. It cannot establish that ChatGPT or regular Claude will achieve the same improvement.
+- The aggregation script was read statically but not run; raw JSON runs and grades were not exhaustively re-analysed.
+
+**Current integration**
+- PR #68 was merged (owner confirmed).
+- PR #69 was also merged: merge commit `7110fc326a9bcbb3bd5b98b841c0c334975b4bfe`, 12 files changed, 2,834 additions, 0 deletions. The audit log now records the merged state.
+- The current `main` audit record includes later owner/agent additions beyond the initial PR summary; this review did not rewrite or remove those entries.
+
+This completes the high-priority source-reading pass for the agent instructions, unresolved-questions index, hook architecture and benchmark methodology. It does **not** complete a line-by-line read of all 1,457 AI Agent Knowledge notes, every vault/index entry, every raw benchmark record or every binary asset.
