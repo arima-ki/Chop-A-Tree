@@ -145,3 +145,7 @@ See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]]
 
 - [[00 Admin/Animation and Rig Integration Standard|Animation and Rig Integration Standard]] — rig selection, R15/creature conventions, Blender export, marker boundaries, Animator replication, interruption cleanup and animation mobile budgets.
 - [[00 Admin/VFX and Audio Production Standard|VFX and Audio Production Standard]] — server-confirmed effect timing, client-side presentation, VFX/audio budgets, pooling, sound ownership and asset-permission checks.
+
+
+- [[00 Admin/Animation and Rig Integration Standard|Animation and Rig Integration Standard]] — rig selection, Blender export, marker boundaries, Animator replication, interruption cleanup and mobile animation budgets.
+- [[00 Admin/VFX and Audio Production Standard|VFX and Audio Production Standard]] — server-confirmed effect timing, client-side presentation, effect budgets, sound mix and asset-permission checks.
