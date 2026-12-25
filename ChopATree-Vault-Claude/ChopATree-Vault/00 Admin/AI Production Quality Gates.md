@@ -130,3 +130,27 @@ Before a feature that can affect live players is accepted for release:
 - Post-release review records errors, save outcomes, purchase outcomes, mobile performance and player impact, then assigns preventive actions.
 
 This gate does not authorize live configuration changes, publication, data recovery or player compensation. Those remain owner-approved operational actions.
+
+
+## Gate H — Objective checks before subjective review
+
+Separate measurable technical checks from visual/experience judgement.
+
+**Objective gates** must have a method, threshold and recorded result. Examples include:
+- Mesh triangle/vertex count, symmetry and alignment tolerances.
+- Applied transforms, dimensions, scale, pivot and export axis.
+- UV/material/texture count and texture memory.
+- Rig/bone names, hierarchy, influence counts, weight normalisation and required attachment presence.
+- Animation duration, marker names/counts, root-motion constraints and bounded track/connection count.
+- VFX particle count/lifetime, effect cleanup, screen coverage and maximum concurrent instances.
+- SFX asset permission, load success, loudness measurement and concurrency cap.
+- UI viewport overlap, safe-area fit, minimum tap size and text-size floor.
+- Script compile/static analysis, server/client boundary checks, profile invariants and test coverage.
+
+A failed hard gate cannot be offset by an attractive render or a high subjective score. Correct the asset or system and re-run the gate.
+
+**Judgement review** is for qualities that need human/agent observation: silhouette, readability, motion feel, impact, clarity, style fit, sound quality and usability. Reviewers should receive the artifact and evidence, acceptance rubric and calibration examples—not the author's desired score or persuasive rationale. Keep the original evidence with each score.
+
+For important visual deliverables, use an independent second review. When using multiple reviewers, report the median per criterion and record large disagreements rather than averaging away dissent. Recompute any total from the criterion evidence rather than trusting typed arithmetic.
+
+When a generator has proven stable across a representative batch, routine checks may use automated gates plus documented spot checks. Any generator, style or rubric change resets that confidence and requires renewed review. Do not copy an external numerical pass threshold as a universal project rule; set thresholds from the specific asset/system class and owner-approved visual direction.
