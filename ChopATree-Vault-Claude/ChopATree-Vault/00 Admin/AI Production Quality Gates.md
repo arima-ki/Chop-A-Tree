@@ -192,3 +192,21 @@ Before any agent interacts with an open Rustudio/Studio place:
 - Test harnesses, bypasses, debug commands and temporary seeds must be environment-gated and verified absent/disabled in the release state.
 
 Every Studio operation is reported as one of: inspected, written, compiled, Play-tested, saved locally, synchronized, published or LIVE-verified. Never collapse these into the word "done".
+
+
+## Gate A2 — Core-loop clarity and player trust
+
+Before approving the design of a player-facing feature, check:
+
+- The core gameplay loop can be written as real player verbs with a clear feedback chain. A list of features is not a loop.
+- The repeated action is satisfying and understandable before relying on rewards, pop-ups or progression numbers to make it feel worthwhile.
+- Spending changes something the player can notice; hidden statistical changes are not presented as meaningful rewards without clear explanation.
+- The next goal is visible, achievable and grounded in the player's actual progression state.
+- The first session teaches the core loop with contextual actions, not a long text wall or an unskippable cutscene.
+- Automatic pop-ups do not stack and do not interrupt onboarding, combat, death, a reveal, a cutscene or another open panel.
+- No fake scarcity, resetting timers, guilt/confirm-shaming, purchase prompts at moments of frustration, accidental purchase placements or misleading comparisons.
+- Missed daily claims do not create a punitive trap or require payment to restore progress. Return hooks invite; they do not punish a player for being absent.
+- Free progression remains a reasonable way to enjoy the game. A player is not deliberately made miserable to sell a skip or multiplier.
+- Random reward outcomes are accurately represented by the actual server-side roll data. Do not add real-money random reward systems through AI initiative; any such proposal would require separate owner review and current Roblox policy/safety verification.
+
+This gate does not add new retention, daily reward, social, purchase or random-reward features to Chop A Tree. It evaluates only features already approved for the current project.
