@@ -1,0 +1,436 @@
+[Server] [Phase0] PASS [STUDIO] Safety: Data selected the in-memory ProfileStore mock  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Safety: ProfileStore live DataStore access is disabled for this candidate  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Loader] FixtureA.init ok (0 ms)  —  ServerScriptService.Server.Loader:26
+[Server] [Loader] FixtureB.init ok (0 ms)  —  ServerScriptService.Server.Loader:26
+[Server] [Loader] FixtureA.start ok (0 ms)  —  ServerScriptService.Server.Loader:26
+[Server] [Loader] FixtureB.start ok (0 ms)  —  ServerScriptService.Server.Loader:26
+[Server] [Phase0] PASS [MOCK] Core: Loader runs every init before any start, in list order  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: Loader.get returns the started service  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: Loader.get errors for an unknown service  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: a failing init stops the boot with the service name in the error  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: after a failed init no later init or any start has run  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] ServerScriptService.Server.Tests.FixtureFailRequire:2: require boom
+[Server] ⁣Stack Begin
+[Server] ⁣Script 'ServerScriptService.Server.Tests.FixtureFailRequire', Line 2  —  ServerScriptService.Server.Tests.FixtureFailRequire:2
+[Server] ⁣Stack End
+[Server] [Phase0] PASS [MOCK] Core: a module that errors on require stops the boot with its name  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Core: the real boot started Net, PlotService, Data, Analytics and ReceiptService as the same module instances  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Loader] FixtureA.init ok (0 ms)  —  ServerScriptService.Server.Loader:26
+[Server] [Loader] FixtureA.start ok (0 ms)  —  ServerScriptService.Server.Loader:26
+[Server] [Phase0] PASS [MOCK] Core: a successful boot kicks nobody  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Loader] FixtureFailInit.init failed: ServerScriptService.Server.Tests.FixtureFailInit:3: init boom
+[Server] [Phase0] PASS [MOCK] Core: a failed boot kicks players already there and everyone who joins later  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Core: no totem remote exists while its rules are OPEN (BuyTotem has no handler; PlaceTotem is gone)  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: a Trove connection runs while the trove is alive  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: Clean disposes items in reverse order of adding  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Core: Clean destroys owned instances  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: Clean disconnects owned connections  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: Clean is idempotent  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: an item added after Clean is disposed immediately (no leak after the owner left)  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Trove] cleanup error: ServerScriptService.Server.Tests.CoreTests:92: disposer boom (expected in this test)  —  ServerScriptService.Server.Trove:51
+[Server] [Phase0] PASS [MOCK] Core: an error in one disposer does not stop the others  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: Config and its sections are frozen  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: writing to Config fails  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: rate limits match the Hub (Data & Remotes section 3) exactly, no extras  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: speed and luck prices match Master Guide v1.4: 20/50/100/200 and 50  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: coin packs use the five requested prices and set no payout while the formula is OPEN  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: only TEST is testOnly; every real product id is still the 0 placeholder  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: Data config: profile version 2, mock store in Studio, v1.4 start values  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: Data and receipt stores are development names, never the production store  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: Net config: 25 strikes within 60 s and rate strikes only above 3x  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Core: custom analytics event allowlist matches Master Guide v1.4 exactly  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Core: Loader behaviour when a real service fails during a live server boot - Studio cannot reproduce a production boot failure; the fixtures above cover the logic  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: valid call is accepted  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestEcho from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [STUDIO] Net: wrong type is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestEcho from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [STUDIO] Net: out-of-range is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestEcho from TestPlayer: too many arguments  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [STUDIO] Net: extra argument is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestEcho from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [STUDIO] Net: NaN is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestEcho from TestPlayer: argument 2 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [STUDIO] Net: missing argument is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestEcho from TestPlayer: argument 2 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [STUDIO] Net: over-long string is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: handler ran only for the valid call  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: handler receives the sender and the validated arguments  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] dropped TestRate from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Phase0] PASS [STUDIO] Net: third call inside the window is rate limited  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: duplicate remote name is refused  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: integer(1,10) accepts the boundaries 1, 5, 10  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: integer(1,10) rejects 0, 11, 5.5, -1, NaN and infinity  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: integer rejects strings, booleans, tables, functions and vectors  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: range(0,1) accepts 0, 0.5, 1 and rejects outside values, NaN, infinity  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: string(5) accepts '' and 5 characters, rejects 6 and non-strings  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: string() default limit is Config.Net.MaxStringLength  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: boolean accepts true/false only  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: vector3 accepts finite vectors, rejects NaN/infinite components and other types  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: instance('Part') accepts a Part, rejects other instances and types  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: optional accepts nil and valid values, rejects invalid ones  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: oneOf accepts listed values only  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: a nil, table, string, number or non-Player instance sender is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: spoofed senders never reach the handler  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: spoofed senders do not add strikes to the real player  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestProtectedA from TestPlayer: too many arguments  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [STUDIO] Net: no invalid argument combination reaches the protected handler  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: a valid call after the invalid ones does  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] dropped TestProtectedB from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Phase0] PASS [STUDIO] Net: a rate-limited call never reaches the protected handler  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] handler TestThrow errored: ServerScriptService.Server.Tests.NetTests:110: handler boom (expected in this test)  —  ServerScriptService.Server.Net:164
+[Server] [Net] handler TestThrow errored: ServerScriptService.Server.Tests.NetTests:110: handler boom (expected in this test)  —  ServerScriptService.Server.Net:164
+[Server] [Phase0] PASS [STUDIO] Net: a throwing handler is contained and the remote keeps working  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: a yielding handler does not block the caller  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: a yielding handler still completes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestOptional from TestPlayer: argument 2 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [STUDIO] Net: an omitted optional argument is accepted, an invalid one is not  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] dropped TestRefill from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Phase0] PASS [MOCK] Net: a burst up to the bucket size is accepted, the next call is limited  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: 0.6 refilled tokens are not enough for a call  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: a token has refilled after 0.4 s  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: and the refilled token is consumed  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] dropped TestRefill from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Phase0] PASS [MOCK] Net: refill is capped at the bucket size  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [MOCK] Net: one fewer strike than the limit does not kick  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [MOCK] Net: reaching the strike limit kicks the player  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: strikes reset after a kick  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected TestStrike from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Phase0] PASS [MOCK] Net: strikes older than the window expire instead of adding up  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: steady swinging at the weapon cooldown is never limited  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] dropped TestSwingAxe from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Phase0] INFO  Net: a 2.4 s lag stall delivering 4 queued swings: 2 accepted, 0 rate-limit strikes; ordinary bursts are dropped without strikes  —  ServerScriptService.Server.Tests.TestKit:44
+[Server] [Phase0] PASS [MOCK] Net: a single lag burst cannot kick a legitimate player  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: per-player state exists before cleanup  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: PlayerRemoving cleanup clears strikes, buckets and rate windows  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: cleanup ignores a missing or non-Player argument  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Net: a queued call from a player who already left is dropped - this Studio cannot create a detached Player; the guard is checked by reading only  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: a registered remote exists as a RemoteEvent in ReplicatedStorage.Remotes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: a remote without any rate limit is refused  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: a duplicate client event is refused  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: a client event cannot reuse a client-to-server remote name  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: a client-to-server remote cannot reuse a client event name  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: sending an unknown client event errors  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Net: sending a defined client event to a real player works  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Net: simulating an unknown remote errors  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Net: real RemoteEvent.OnServerEvent path from a client - needs a client FireServer; no client script was added. Next safe step: fire the remote from the client context or a second device  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Net: rate limits and kicks under real network latency - Studio cannot reproduce mobile latency or reordering  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Data: profile loaded for the test player  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Data: Data.get still returns that same profile table half a second later  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Data: Data._test.getProfile returns the active owner Profile  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Data: this Studio run uses the in-memory mock store, never the live DataStore  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Data: Data.saveConfirmed confirms a save of the real player's profile  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: test session starts  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: saved data comes back after a reload  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: ProfileStore:GetAsync reads the held profile without replacing its active session  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: a held profile cannot be loaded twice in one server  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: newTemplate returns independent tables each call  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: the v2 template has all v1.4 fields and none of the superseded ones  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: starting values: axe 1 owned and equipped, no speed upgrades, coins 0  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: migrating a current-version profile succeeds  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: migrating a profile newer than this server fails  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: profile version zero fails closed  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: v1 migration creates Tree/Pet Index tables and preserves legacy Encyclopedia records  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: v2 migration is idempotent and preserves existing Index table identities  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: v1 migration never overwrites already-present Index records  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: malformed legacy schema fails closed without partial field writes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: v1 progress carries over: owned axes, speed level, and old fields kept  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: an impossible or wrongly typed old value fails closed without partial writes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: an impossible or wrongly typed old value fails closed without partial writes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: an impossible or wrongly typed old value fails closed without partial writes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: an impossible or wrongly typed old value fails closed without partial writes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: an impossible or wrongly typed old value fails closed without partial writes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: a current-version profile with a damaged table field is refused for that field  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: live servers load profiles only in the designated test place; Studio is allowed  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: missing profile version fails closed  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: ProfileStore migration fixture session starts  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: migration-before-Reconcile preserves legacy data and existing Index records  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: all 45 old speed combinations convert to half their upgrade steps, rounded up, keeping sp, coins and old fields  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: more old upgrades never give a lower new level  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: conversion examples: new player 0, one station upgrade 1, max station 2, max multiplier 4, both max 6  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: version 1 stationTier: negative, out-of-range and wrong-type values are rejected untouched, limits accepted  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: version 1 runMultiplierLevel: negative, out-of-range and wrong-type values are rejected untouched, limits accepted  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: version 1 axeTier: negative, out-of-range and wrong-type values are rejected untouched, limits accepted  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: version 1 sp: negative, out-of-range and wrong-type values are rejected untouched, limits accepted  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: version 1 coins: negative, out-of-range and wrong-type values are rejected untouched, limits accepted  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: a version 1 profile missing progress is rejected, never filled with defaults  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: old axe tier 6 means axes 1 to 6 owned, tier 6 equipped  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: 33 kinds of damaged version 2 profile are all rejected and left untouched  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: valid limit values, skipped axes, unknown extra fields and 2026-12-23 profiles still load  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: an old save without the newer fields converts, keeping what it had  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: conversion is deterministic and repeating it changes nothing  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: the converted save is what got stored when the player left (ProfileStore.Mock)  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: old save converts on join and is identical after leaving and rejoining (ProfileStore.Mock)  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Data] migration failed for FakeDamagedSave: profile field stationTier is missing or invalid; refusing to load or overwrite it  —  ServerScriptService.Server.Data:81
+[Server] [Phase0] PASS [MOCK] Data: a damaged old save kicks the player and the stored data is left as it was  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: load registers a migrated profile for the player  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: load calls AddUserId and Reconcile and uses the Player_<userId> key  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: load creates a trove for the player  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: a duplicate load request is ignored (one session start)  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: release ends the session once, clears profile and trove, and does not kick  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: releasing twice is safe and ends the session only once  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: ordinary PlayerRemoving waits one Heartbeat then ends the profile and clears Data/Trove state  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: shutdown begins during PlayerRemoving Heartbeat handoff; Data/Trove clear without Manual EndSession  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: load migrates v1 profile before Reconcile and preserves legacy data  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Data] migration failed for FakeMissingVersion: profile has a missing or invalid schema version  —  ServerScriptService.Server.Data:81
+[Server] [Phase0] PASS [MOCK] Data: load refuses a profile with no version before Reconcile can mask it  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: a load that returns no profile kicks the player and leaves no state  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Data] failed to start session for FakeErrorLoad: ServerScriptService.Server.Tests.Fakes:114: DataStore unavailable  —  ServerScriptService.Server.Data:61
+[Server] [Phase0] PASS [MOCK] Data: a store that throws kicks the player and leaves no state  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Data] migration failed for FakeNewer: profile version 99 is newer than this server (2)  —  ServerScriptService.Server.Data:81
+[Server] [Phase0] PASS [MOCK] Data: a profile newer than this server is refused: session ended, player kicked, no state  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Data] migration failed for FakeNoMigration: profile has a missing or invalid schema version  —  ServerScriptService.Server.Data:81
+[Server] [Phase0] PASS [MOCK] Data: a version-zero profile is refused the same way  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: while waiting on the session lock the player holds a trove  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: waitFor returns nil when the player leaves before the profile loads  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: leaving while waiting for the lock leaves no profile, trove or kick  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: a profile that arrives after the player left is ended and never registered  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: waitFor returns the profile data once it loads  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: a lost session removes the profile and kicks the player  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: and the player's trove is cleaned once they are gone  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: saveConfirmed is true when the saved snapshot satisfies the check  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: an old snapshot is reported first, the fresh one second: confirmed on the fresh one  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Data] profile save errored: ServerScriptService.Server.Tests.DataTests:519: save boom (expected in this test)  —  ServerScriptService.Server.Data:183
+[Server] [Phase0] PASS [MOCK] Data: a throwing Profile:Save returns false without escaping  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: saveConfirmed still works after a throwing Profile:Save  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: a save that never reports returns false after the timeout  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Data] saveConfirmed check errored: ServerScriptService.Server.Tests.DataTests:541: check bug (expected in this test)  —  ServerScriptService.Server.Data:167
+[Server] [Phase0] PASS [MOCK] Data: a throwing check fails fast instead of waiting for the timeout  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: a session that ends while waiting returns false promptly  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Data: saveConfirmed is false at once for a player without a profile  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Data: a second server cannot load a held profile (cross-server session lock) - needs two live servers on a published place; Studio shares one process and the mock store  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Data: profile persistence across real server restarts - the mock store is in memory; needs the live DataStore, which these tests must never touch  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Data: real DataStore failures, throttling and save retries - only fake stores can simulate them here; the real behaviour belongs to ProfileStore and needs a live test  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Data: session end on server shutdown (ProfileStore.IsClosing) - IsClosing is set only by BindToClose when a live server closes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Analytics: custom event is logged  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] unknown custom event NotInConfig  —  ServerScriptService.Server.Analytics:88
+[Server] [Phase0] PASS [STUDIO] Analytics: unknown custom event is refused  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] unknown custom event EncyclopediaDiscovery  —  ServerScriptService.Server.Analytics:88
+[Server] [Phase0] PASS [STUDIO] Analytics: the superseded Encyclopedia event name is refused  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] unknown custom event SpecimenUprooted  —  ServerScriptService.Server.Analytics:88
+[Server] [Phase0] PASS [STUDIO] Analytics: the unapproved SpecimenUprooted event name is refused  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Analytics: a funnel step is logged only once  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: an omitted custom event value is sent as the AnalyticsService default of 1  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] invalid custom event value for TreeFelled  —  ServerScriptService.Server.Analytics:94
+[Server] [Analytics] invalid custom event value for TreeFelled  —  ServerScriptService.Server.Analytics:94
+[Server] [Analytics] invalid custom event value for TreeFelled  —  ServerScriptService.Server.Analytics:94
+[Server] [Phase0] PASS [MOCK] Analytics: NaN and infinite custom event values are rejected without sending  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Analytics: an economy Source event is accepted by AnalyticsService  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Analytics: an economy Sink event is accepted by AnalyticsService  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] economy Coins failed: Bogus is not a valid member of "Enum.AnalyticsEconomyFlowType"  —  ServerScriptService.Server.Analytics:53
+[Server] [Phase0] PASS [STUDIO] Analytics: an invalid economy flow is refused without throwing  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] economy Coins failed: Bogus is not a valid member of "Enum.AnalyticsEconomyTransactionType"  —  ServerScriptService.Server.Analytics:53
+[Server] [Phase0] PASS [STUDIO] Analytics: an invalid economy transaction type is refused without throwing  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Analytics: a progression Begin event is accepted by AnalyticsService  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Analytics: a progression Complete event is accepted by AnalyticsService  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] progression AxeTier failed: ServerScriptService.Server.Analytics:139: invalid progression status Nope  —  ServerScriptService.Server.Analytics:53
+[Server] [Phase0] PASS [STUDIO] Analytics: an invalid progression status is refused without throwing  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: economy sends the amount before the ending balance, as AnalyticsService documents  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: economy sends the flow enum, the transaction type name and the SKU  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] economy Coins failed: ServerScriptService.Server.Tests.AnalyticsTests:23: fake LogEconomyEvent failure (expected in this test)  —  ServerScriptService.Server.Analytics:53
+[Server] [Phase0] PASS [MOCK] Analytics: an economy event whose send fails returns false  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: progression Begin is sent as AnalyticsProgressionType.Start with the level and a level name  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: progression Complete is sent as AnalyticsProgressionType.Complete  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: progression Fail is sent as AnalyticsProgressionType.Fail  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: progression defaults the level to 1 and passes an explicit level name through  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] progression AxeTier failed: ServerScriptService.Server.Analytics:139: invalid progression status Nope  —  ServerScriptService.Server.Analytics:53
+[Server] [Phase0] PASS [MOCK] Analytics: an invalid progression status is refused and nothing is sent  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] progression AxeTier failed: ServerScriptService.Server.Tests.AnalyticsTests:23: fake LogProgressionEvent failure (expected in this test)  —  ServerScriptService.Server.Analytics:53
+[Server] [Phase0] PASS [MOCK] Analytics: a progression event whose send fails returns false  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Analytics: a logged funnel step is in the profile and in the next saved snapshot  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] funnel FakeStep failed: ServerScriptService.Server.Tests.AnalyticsTests:23: fake LogOnboardingFunnelStepEvent failure (expected in this test)  —  ServerScriptService.Server.Analytics:53
+[Server] [Phase0] PASS [MOCK] Analytics: a funnel step whose send fails returns false  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: and is not marked done, so it can be retried  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: and a failed send is not recorded as sent  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: the retry succeeds and marks the step done  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: a step that is already done is not sent again  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Analytics: a funnel step for a player without a profile returns false  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Analytics: the per-minute budget caps accepted events and counts the dropped ones  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Analytics: a new one-minute window restores the budget  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Analytics: events appearing on the Creator Hub analytics dashboard - Studio does not report to the dashboard; verify on a published live server  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Analytics: budget scaling with real concurrent users - Studio runs one player; the formula is checked with the player count that exists  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: a non-table receipt is rejected without throwing  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: a string PlayerId is rejected before player lookup  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] malformed receipt metadata; leaving receipt unresolved.  —  ServerScriptService.Server.ReceiptService:306
+[Server] [Phase0] PASS [MOCK] Receipt: a missing PurchaseId is rejected before grant  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] malformed receipt metadata; leaving receipt unresolved.  —  ServerScriptService.Server.ReceiptService:306
+[Server] [Phase0] PASS [MOCK] Receipt: the zero placeholder ProductId is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] no grant registered for TEST  —  ServerScriptService.Server.ReceiptService:362
+[Server] [Phase0] PASS [MOCK] Receipt: a mapped product with no registered grant is not processed and nothing is recorded  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: a grant for an unknown product key is refused  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: a second grant for the same product is refused  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: a repeated receipt grants once  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: an unconfirmed save is retried and never double granted  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: player not in the server is not processed  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] unknown product id 12345  —  ServerScriptService.Server.ReceiptService:325
+[Server] [Phase0] PASS [MOCK] Receipt: unknown product is not processed  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] grant TEST failed: ServerScriptService.Server.Tests.ReceiptTests:63: grant bug (expected in this test)  —  ServerScriptService.Server.ReceiptService:368
+[Server] [Phase0] PASS [MOCK] Receipt: a throwing grant is not processed, not recorded and grants nothing  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: the same receipt succeeds once the grant works, with exactly one grant  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] grant TEST failed: ServerScriptService.Server.Tests.ReceiptTests:74: grant bug after changing data (expected in this test)  —  ServerScriptService.Server.ReceiptService:368
+[Server] [Phase0] PASS [MOCK] Receipt: a grant that changes data then errors is rolled back completely  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: the retry after a rolled-back error grant gives it exactly once  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] grant TEST failed: grant yielded; grants must be synchronous  —  ServerScriptService.Server.ReceiptService:368
+[Server] [Phase0] PASS [MOCK] Receipt: a grant that changes data then yields is rolled back completely  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: the retry after a rolled-back yield grant gives it exactly once  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] grant TEST failed: profile field coins is missing or invalid; refusing to load or overwrite it  —  ServerScriptService.Server.ReceiptService:368
+[Server] [Phase0] PASS [MOCK] Receipt: a grant that changes data then leaves it invalid is rolled back completely  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: the retry after a rolled-back invalid grant gives it exactly once  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: three concurrent deliveries of one receipt all report granted but grant once  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: a player whose UserId does not match the receipt is refused  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Receipt: in Studio the receipt ledger is in memory, never a real DataStore  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: a very old receipt is still recognised and not granted again; no markers pile up  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] profile purchase history is damaged; leaving receipt unresolved.  —  ServerScriptService.Server.ReceiptService:320
+[Server] [Phase0] PASS [MOCK] Receipt: damaged purchases leaves the receipt unresolved and untouched  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] profile purchase history is damaged; leaving receipt unresolved.  —  ServerScriptService.Server.ReceiptService:320
+[Server] [Phase0] PASS [MOCK] Receipt: damaged pendingPurchases leaves the receipt unresolved and untouched  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: when the save never completes the receipt is not processed after the timeout, with the grant applied once in memory  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: the retry once saves work is granted without a second grant  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: the ProcessReceipt handler returns NotProcessedYet for malformed receipt info without throwing  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: the handler returns NotProcessedYet for a player who is not in the server  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: init registers the receipt handler exactly once: a second init is refused  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: missingGrants flags live products that have no grant  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Receipt: the shipped Config has no live product without a grant  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Receipt: Roblox calling ProcessReceipt for a real Developer Product purchase - the real product IDs are still placeholders; needs a test purchase once they exist  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] SKIP [LIVE-ONLY] Receipt: receipt retries by Roblox after NotProcessedYet - only Roblox's servers retry receipts  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Net] dropped P1A4_RatePolicy_Burst from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Net] dropped P1A4_RatePolicy_Burst from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Net] rejected P1A4_RatePolicy_Burst from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected P1A4_RatePolicy_Burst from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] dropped P1A4_RatePolicy_Burst from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Net] rejected P1A4_RatePolicy_Burst from TestPlayer: too many arguments  —  ServerScriptService.Server.Net:99
+[Server] [Net] rejected P1A4_RatePolicy_Burst from TestPlayer: argument 1 invalid  —  ServerScriptService.Server.Net:99
+[Server] [Net] dropped P1A4_RatePolicy_Threshold from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Net] dropped P1A4_RatePolicy_Threshold from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Net] dropped P1A4_RatePolicy_Kick from TestPlayer: rate limited  —  ServerScriptService.Server.Net:152
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: ordinary 10-call SwingAxe burst accepts 2 and drops 8  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: ordinary burst adds no rate-limit strikes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: only accepted requests reach the handler  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: malformed payload is validated before rate-limit handling  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: malformed payload still adds one strike  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: valid over-limit request is dropped without an ordinary-burst strike  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: invalid request is rejected and struck  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: invalid request does not consume a valid-call token  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: extra argument is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: missing argument is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: both argument-count errors add strikes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: calls at 2x and 3x allowance are dropped without strikes  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: first rate-limited call above 3x allowance adds one strike  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: exact 60-second boundary remains inside the strike window  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: rate-attempt window resets after more than 60 seconds  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: new window requires exceeding 3x again and expired strikes reset  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: 25 over-3x strikes reach the configured kick threshold once  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] NetRateStrikePolicy: player cleanup clears token buckets and rate windows  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Analytics] unknown custom event NotInConfig  —  ServerScriptService.Server.Analytics:88
+[Server] [Analytics] custom TreeFelled failed: ServerScriptService.Server.Tests.AnalyticsMockTests:33: intentional fake analytics failure  —  ServerScriptService.Server.Analytics:53
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: configured custom event is accepted  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: successful custom event is recorded  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: unconfigured custom event is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: economy Source wrapper succeeds  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: economy arguments use amount before ending balance  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: progression Begin wrapper succeeds  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: progression Begin maps to AnalyticsProgressionType.Start  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: service exception returns false  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: failed event is not recorded as sent  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: per-minute budget admits exactly the configured allowance  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: events beyond the budget are dropped and counted  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: recent event ring remains capped at 50  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] AnalyticsMock: new time window restores the budget  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Receipt] ledger completion UpdateAsync failed: ServerScriptService.Server.Tests.ReceiptLedgerTests:56: intentional fake ledger completion outage  —  ServerScriptService.Server._ReceiptLedgerTestA:217
+[Server] [Receipt] grant TEST failed: ServerScriptService.Server.Tests.ReceiptLedgerTests:103: intentional grant failure before mutation  —  ServerScriptService.Server._ReceiptLedgerTestA:368
+[Server] [Receipt] malformed receipt metadata; leaving receipt unresolved.  —  ServerScriptService.Server._ReceiptLedgerTestA:306
+[Server] [Receipt] ledger claim UpdateAsync failed: ServerScriptService.Server.Tests.ReceiptLedgerTests:50: intentional fake ledger outage  —  ServerScriptService.Server._ReceiptLedgerTestA:132
+[Server] [Receipt] ledger claim release failed: ServerScriptService.Server.Tests.ReceiptLedgerTests:50: intentional fake ledger outage  —  ServerScriptService.Server._ReceiptLedgerTestA:175
+[Server] [Receipt] malformed receipt metadata; leaving receipt unresolved.  —  ServerScriptService.Server._ReceiptLedgerTestA:306
+[Server] [Receipt] unknown product id 999999  —  ServerScriptService.Server._ReceiptLedgerTestA:325
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: profile template includes pending receipt markers  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: same-server duplicate is acknowledged once  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: 205 receipts remain idempotent beyond the former 200-ID history limit  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: failed profile save remains retryable without a second grant  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: profile marker recovers an interrupted ledger completion without regrant  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: separate service instances cannot grant an active receipt twice  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: active claim is exclusive and expired claim can be recovered  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: PurchaseId metadata collision is rejected  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: legacy profile receipt is migrated without a second grant  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: grant exception is deferred and retry succeeds once  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: product with no grant is never acknowledged  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: missing player and missing profile remain retryable  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: ledger outage defers receipt without granting  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: malformed, overlong, and unknown-product receipts are deferred  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] ReceiptLedger: successful transactions leave no pending profile markers  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Plot: world config has six unique plot IDs and a six-player target  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [STUDIO] Plot: actual Players.MaxPlayers is six and matches the configured target  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Plot: world config contains exactly the six approved biome names  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Plot: six players receive one unique plot each in fixed order  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Plot: duplicate assignment does not give one player a second plot  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [PlotService] no plot available for PlotTester7; server has reached the six-player plot limit  —  ServerScriptService.Server.PlotService:61
+[Server] [Phase0] PASS [MOCK] Plot: seventh player is refused when all six plots are occupied  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Plot: leaving player releases the plot for the next player  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] PASS [MOCK] Plot: players cannot claim another player's plot  —  ServerScriptService.Server.Tests.TestKit:27
+[Server] [Phase0] runtime 19.4 s  —  ServerScriptService.Server.Phase0Tests:84
+[Server] [Phase0] MODULE Safety     pass 2  fail 0  skip 0  —  ServerScriptService.Server.Tests.TestKit:50
+[Server] [Phase0] MODULE Core       pass 27  fail 0  skip 1  —  ServerScriptService.Server.Tests.TestKit:50
+[Server] [Phase0] MODULE Net        pass 54  fail 0  skip 3  —  ServerScriptService.Server.Tests.TestKit:50
+[Server] [Phase0] MODULE Data       pass 76  fail 0  skip 4  —  ServerScriptService.Server.Tests.TestKit:50
+[Server] [Phase0] MODULE Analytics  pass 32  fail 0  skip 2  —  ServerScriptService.Server.Tests.TestKit:50
+[Server] [Phase0] MODULE Receipt    pass 32  fail 0  skip 2  —  ServerScriptService.Server.Tests.TestKit:50
+[Server] [Phase0] MODULE NetRateStrikePolicy pass 18  fail 0  skip 0  —  ServerScriptService.Server.Tests.TestKit:50
+[Server] [Phase0] MODULE AnalyticsMock pass 13  fail 0  skip 0  —  ServerScriptService.Server.Tests.TestKit:50
+[Server] [Phase0] MODULE ReceiptLedger pass 15  fail 0  skip 0  —  ServerScriptService.Server.Tests.TestKit:50
+[Server] [Phase0] MODULE Plot       pass 8  fail 0  skip 0  —  ServerScriptService.Server.Tests.TestKit:50
+[Server] [Phase0] DONE  277 passed, 0 failed, 12 skipped  —  ServerScriptService.Server.Tests.TestKit:52

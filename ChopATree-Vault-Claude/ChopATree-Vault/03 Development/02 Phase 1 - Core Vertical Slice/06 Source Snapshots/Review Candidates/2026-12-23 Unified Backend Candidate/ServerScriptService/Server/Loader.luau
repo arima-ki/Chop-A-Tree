@@ -29,6 +29,24 @@ function Loader.start(order: { ModuleScript })
 	end
 end
 
+-- Runs start(); if any service fails, no one is allowed to play on this server.
+function Loader.boot(order: { ModuleScript }, players: any): boolean
+	local ok, err = pcall(Loader.start, order)
+	if ok then
+		return true
+	end
+	-- Reported on its own thread so it still reaches Output and the Error Report.
+	task.spawn(error, tostring(err), 0)
+	local function refuse(player: any)
+		player:Kick("This server failed to start. Please join another server.")
+	end
+	players.PlayerAdded:Connect(refuse)
+	for _, player in ipairs(players:GetPlayers()) do
+		refuse(player)
+	end
+	return false
+end
+
 function Loader.get(name: string): any
 	local service = services[name]
 	if service == nil then

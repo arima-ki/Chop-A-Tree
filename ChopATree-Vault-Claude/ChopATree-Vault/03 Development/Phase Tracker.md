@@ -10,6 +10,9 @@ updated: 2026-12-25
 
 # Phase Tracker
 
+> [!important] 2026-12-26 — Backend corrected; economy values decided on paper
+> Backend candidate: Studio 277 PASS / 0 FAIL / 12 LIVE-ONLY SKIP; not published, live behaviour unverified. Economy values are filled in under the owner's delegation (documents and simulation only). Waiting on ChatGPT review and owner acceptance. See Dev Log 2026-12-26.
+
 > [!important] 2026-12-25 — Economy Engineering before remaining gameplay implementation
 > **Owner work-order priority:** build and review the game's formulas, calculations, progression tables and economy simulations before implementing the remaining gameplay systems. This is a calculation/documentation/simulation phase only; it does not change the Master Guide's design authority, phase definitions or visual-asset ownership.
 >

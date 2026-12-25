@@ -18,6 +18,23 @@ local function deepCopy(value: any): any
 end
 Fakes.deepCopy = deepCopy
 
+-- A complete profile as version 1 saved it. overrides replaces fields; missing removes them.
+function Fakes.v1Profile(overrides: { [string]: any }?, missing: string?): any
+	local profile: any = {
+		version = 1, coins = 0, lastCreditedAt = 0, axeTier = 1, stationTier = 1, runMultiplierLevel = 0, sp = 0,
+		speedBoost = { tier = 0, remaining = 0 }, purchases = {}, stumps = {}, seeds = {}, specimens = {},
+		plot = { expansion = 0, planted = {}, totems = {}, pedestals = {} }, encyclopedia = {}, goals = {},
+		season = { id = 0, points = 0 }, queue = {}, onboarding = { done = {} }, stats = {},
+	}
+	for key, value in pairs(overrides or {}) do
+		profile[key] = value
+	end
+	if missing ~= nil then
+		profile[missing] = nil
+	end
+	return profile
+end
+
 local nextUserId = -1000
 
 -- A plain table with the members Data uses. Kick behaves like a real one: the player leaves, then PlayerRemoving

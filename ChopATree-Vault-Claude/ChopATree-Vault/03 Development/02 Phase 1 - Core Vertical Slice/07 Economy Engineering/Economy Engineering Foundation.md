@@ -260,11 +260,11 @@ Do not start economy gameplay implementation until all of the following are true
 | Date | Status | Evidence |
 |---|---|---|
 | 2026-12-25 | WORK ORDER ESTABLISHED | Owner set Economy Engineering ahead of remaining gameplay implementation. Documentation-only PR; no game code or assets authorized. |
-| Pending | BACKEND REVIEW CLOSEOUT | Claude's independent review was shown as in progress in the owner's screenshot; completion report not yet recorded here. |
-| Pending | FORMULA INVENTORY | Claude to map all approved numerical inputs, formulas and open decisions to the source documents. |
-| Pending | CALCULATIONS AND SIMULATIONS | Derived values, examples, edge checks and progression scenarios not yet recorded. |
-| Pending | INDEPENDENT REVIEW | ChatGPT review not yet performed. |
-| Pending | OWNER ACCEPTANCE | No economy implementation is authorized by this work order. |
+| 2026-12-25 | BACKEND REVIEW CLOSEOUT | Done: Studio 277 / 0 / 12 and an independent Claude review. See Backend Correction Record. |
+| 2026-12-25 | OWNER DELEGATION | Owner gave Claude authority to make the economy formulas, calculations and values, including weather strikes. This replaces the rule above that open values wait for the owner. The no-implementation boundary stays. |
+| 2026-12-26 | FORMULA INVENTORY, CALCULATIONS AND SIMULATIONS | [[Economy Values]], `economy_model.py`, [[Economy Simulation Results]], [[Economy Implementation Handoff]]. Egg and pet content not invented. |
+| 2026-12-26 | INDEPENDENT REVIEW | A second Claude agent reviewed the maths; findings fixed. ChatGPT review still pending. |
+| Pending | OWNER ACCEPTANCE | No economy implementation is authorized yet. |
 
 ## 12. Source hierarchy
 
