@@ -170,3 +170,19 @@ Before accepting a system, ask:
 ## Source note
 
 These principles were synthesized from owner-supplied Roblox engineering references, especially the sections on architecture/networking, Luau, DataStore persistence, anti-exploit, economy transactions, debugging, multiplayer lifecycle and QA. Dated API names, quotas and policy claims must be checked against current Roblox documentation before implementation.
+
+
+## 11. Player communication, moderation and staff authority
+
+If the experience ever uses player chat, reports, staff tools or user-generated content:
+
+- Use Roblox's supported TextChatService and current filtering/moderation pathways. Do not pass raw player chat through custom RemoteEvents or private server logs.
+- Do not make gameplay depend on reading, classifying or trusting free-form player chat. Commands should be explicit, narrow, server-validated and auditable.
+- Any custom player text shown to another player must follow Roblox's current text filtering and applicable safety rules. Never assume text safe because it came from a client UI.
+- A report interface should use bounded categories and server-attached context where practical. Do not request unnecessary sensitive information or keep report data indefinitely.
+- Staff capabilities use least privilege, stable user IDs and server-side authorization. Never authorize staff based on a client-supplied rank, username string or hidden client button.
+- Log consequential staff actions with actor, target, action, reason code, timestamp and build context. Protect logs from normal clients and define retention/access.
+- Provide an escalation path to Roblox platform reporting for safety issues; an in-game report flow is not a replacement for Roblox moderation.
+- Review age-related eligibility and platform requirements from current official documentation before granting any staff permission or enabling communication feature.
+
+These are conditional safety requirements. They do not authorize new chat channels, voice features, external communities, staff tools or moderation roles for Chop A Tree.
