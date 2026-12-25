@@ -1991,3 +1991,28 @@ Transferable safety lessons include named checkpoints before risky edits, scratc
 Most of the reference's operational steps assume desktop Studio, local files, keyboard shortcuts, Command Bar, Rojo/Wally or desktop plugin workflows. They are not directly actionable in the owner's mobile Rustudio environment. A new original `00 Admin/Mobile Rustudio Change Safety Standard.md` was added and linked from AI Start Here and the AI Engineering Retrieval Map. It requires capability checks, read-before-write, one active writer, explicit save/publish/live distinctions, isolated test data and fresh runtime evidence.
 
 No desktop-only tools were assumed available or executed. No unknown plugins, Toolbox scripts or source-library hooks were run.
+
+
+### API and Concept Atlas — second targeted pass
+
+Twenty additional Atlas cards were fetched and inspected, selected for Chop A Tree's purchases, persistence, multiplayer, mobile, rig, animation, VFX and asset pipeline:
+- ProcessReceipt; Developer Products; DataStore; RemoteFunction.
+- MeshPart; glTF and GLB; Texture Memory; Level of Detail.
+- CollectionService; MessagingService; StreamingEnabled.
+- PlayerRemoving; BindToClose; Tween; CharacterAdded; UserInputService.
+- Raycast; Touched; MaterialVariant; EditableImage.
+- Animator; AnimationClipProvider; Motor6D; R15; HumanoidDescription; ApplyDescriptionAsync; CreateHumanoidModelFromDescriptionAsync; CurveAnimation; Dynamic Heads.
+- Beam; Emit; Sound; SoundGroup; Spatial Audio; Atmosphere; Post-Processing.
+- Hitboxes; Quaternions; Slerp; WorldPivot.
+
+The Atlas acts as a cross-reference/index and often points to deeper source notes; it is not a complete API specification. It also contains claims tied to an October 2026 API snapshot and some measured observations from other projects. Those facts are not accepted as current without Creator Hub/runtime verification.
+
+Notable cross-checks:
+- CharacterAdded may precede appearance completion, and setup must account for existing players/characters after initialization yields.
+- Touched can fire repeatedly and should not directly grant rewards without server validation and idempotency.
+- Client input and camera touches overlap; processed-input and active-context checks matter.
+- Model pivots/PrimaryPart ownership must be explicit; a property write that appears to succeed may not control the effective pivot.
+- Animator, Motor6D/AnimationConstraint compatibility and rig ownership must be checked against the actual rig.
+- Particle bursts and audio should be routed through shared quality/mix controls; source per-emitter particle counts are not adopted as Chop A Tree budgets.
+
+This is still a targeted selection, not a full review of the 57 Atlas corpus.
