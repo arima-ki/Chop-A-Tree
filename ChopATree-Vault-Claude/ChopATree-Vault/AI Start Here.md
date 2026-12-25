@@ -177,3 +177,5 @@ These are original Chop A Tree references informed by the owner's external libra
 - [[00 Admin/3D Asset VFX Audio and Mobile Integration Standard|3D Asset, VFX, Audio and Mobile Integration Standard]] — production gates for modelling, export/import, reuse, rigs, effects, sound and mobile performance.
 
 - [[00 Admin/Luau Architecture and Runtime Reliability Standard|Luau Architecture and Runtime Reliability Standard]] — strict typing, module boundaries, scheduling, event cleanup, error handling and performance.
+
+- [[00 Admin/Six Biome Worldbuilding and Art Direction Workflow|Six Biome Worldbuilding and Art Direction Workflow]] — plans the six approved biome environments without inventing themes; covers composition, collision, materials, streaming and mobile validation.
