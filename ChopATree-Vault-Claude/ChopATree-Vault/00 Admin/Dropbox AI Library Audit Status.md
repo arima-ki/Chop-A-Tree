@@ -2042,3 +2042,24 @@ Practical takeaways:
 - World-space UI needs visibility distance and streaming-safe lookup.
 
 These are index-card reminders, not complete API references. Version-sensitive behavior remains subject to current official documentation and runtime tests.
+
+
+### API and Concept Atlas — fourth targeted pass
+
+Twenty more Atlas entries were fetched and inspected:
+- PathfindingService; Behaviour Trees; Quests; FTUE; Cooldowns; Entity Component System.
+- Thumbnails; ViewportDisplaySize; AnchorPoint; AbsoluteSize; DisplayOrder; ZIndex; AlwaysOnTop; FaceCamera.
+- PromptPurchaseFinished; GetProductInfoAsync; ProximityPrompt; MaxVelocity; Team; GetUserBadgesAsync.
+
+Transferable lessons:
+- Use a small state machine when it is sufficient; do not introduce ECS or behavior trees without a measured/architectural need.
+- Quest/tutorial progress should be stored by stable IDs, not mutable list indices, and completion should be based on trusted gameplay events.
+- Cooldowns that affect rewards or actions are server-timestamped; client prediction is only responsiveness.
+- UI layering is split between ScreenGui DisplayOrder and within-GUI ZIndex; a large ZIndex cannot move a ScreenGui above another.
+- AlwaysOnTop is a gameplay information decision, not just decoration; through-wall indicators can reveal information.
+- ProximityPrompt provides device-aware interaction, but the server still validates distance, ownership and state.
+- Purchase prompt completion events are not the authority for developer-product grants; ProcessReceipt remains the durable grant path.
+- Character rig/presentation APIs may yield and need lifecycle checks; never assume the character remains alive through a yielding appearance operation.
+- Pathfinding, constraints and other simulation systems need bounded update rates; do not calculate paths every frame per agent.
+
+Some Atlas cards refer to APIs that may be renamed, deprecated or changed after their October 2026 snapshot. These cards are navigational hints only.
