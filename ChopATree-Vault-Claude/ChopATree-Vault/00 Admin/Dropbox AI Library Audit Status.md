@@ -831,3 +831,37 @@ The **56 Field Notes section (22/22)** has been reviewed at TL;DR plus key mista
 - No third-party material or texture pack was imported.
 
 These findings are covered by the existing World and Biome Asset Production Standard and Animation/VFX/Audio Standard; no new production asset has been created or integrated.
+
+
+### Additional community, narrative, 3D modelling, UGC and game-case-study review — 2026-12-25
+
+Further selected material read at TL;DR plus checklist level:
+
+- **14 3D Modeling:** remaining Procedural Model Kits and Mesh Gates for Generated Models notes. Together with the earlier 25/27 review, all 27/27 root notes have now been reviewed at summary/checklist level. The guides emphasise topology/scale consistency, modelling for camera distance, export filters, centring/seating/symmetry checks, geometry budget and review close-ups.
+- **26 Community and Moderation:** all 7/7 documents including the index. Relevant safeguards: platform TextChatService and filtering, no custom raw-chat remotes, no chat-dependent gameplay, narrow server-authorised staff commands, least-privilege access, auditable moderation and use of Roblox's safety/reporting channels. The guides contain dated and age-sensitive platform claims; verify current rules before enabling any communication/staff feature.
+- **27 Marketing and Growth:** all 13/13 documents read at summary level. This is research only. Reusable safe lessons: accurate title/description, mobile-readable icon and thumbnails, footage that reflects live gameplay, avoid exposing player names, record consent for footage, do not claim features that are not shipped, and evaluate changes with adequate sample sizes and guardrails. No paid ad spend, paid creator deal or campaign is proposed.
+- **32 Case Studies of Top Roblox Games:** all 19/19 documents read at TL;DR level. Transferable design observations include fast access to the core loop, clear progress feedback, collection goals, counterplay, server-authoritative item ownership/purchases and honest store-page representation. Case studies are observations, not proof of causal success and not a reason to copy another game's monetization, scarcity or competitive mechanics.
+- **36 Narrative and Worldbuilding:** 9 substantive guides plus the start hub reviewed. Useful methods: stable registered flag IDs, store facts rather than derived conclusions, make quest objective verbs match what is counted, keep critical instructions visible outside dialogue, server-own reward-bearing choices, and design cutscenes from server time so late joiners can reconstruct state. Narrative systems are not automatically part of current Chop A Tree scope.
+- **37 Avatars and UGC:** all 7/7 notes read at summary level. For Chop A Tree, relevant principles are to measure character dimensions instead of hard-coding assumptions and keep gameplay hitboxes independent of accessories/cosmetics. Avatar editors, paid UGC, Limiteds, emote packs and avatar-commerce systems are outside current approved scope and are not being proposed.
+- **46 Resource Library:** all 18/18 official-document reference maps inspected for coverage and URLs. They point to official Creator Docs/API references for Luau/security, networking, DataStores, performance, assets/animation, world/lighting, UI, monetization, physics, input, studio/MCP, analytics, moderation and audio. These are navigation lists; their links have not all been opened and verified in this audit. For implementation, use the official page itself and confirm its current revision.
+
+### Original project documentation updates on the current PR branch
+
+- Roblox Runtime and Data Safety Standard now includes conditional communication/moderation safeguards: use platform chat/filtering, keep player text out of arbitrary remotes/logs, least-privilege staff capabilities and auditable actions. This does not approve chat, voice or moderator features.
+- AI Production Quality Gates already includes source/build/asset-pipeline and live-ops/rollback gates.
+- Mobile UI standard includes settings schema, notifications, localization and large inventories.
+- World/Biome Asset Production Standard covers the approved lobby/six-biome scope.
+
+### Coverage clarification
+
+- 14 3D Modeling: 27/27 root notes reviewed at summary/checklist level.
+- 26 Community and Moderation: 7/7 notes reviewed at summary/checklist level.
+- 27 Marketing and Growth: 13/13 notes reviewed at TL;DR level; no campaign spend/actions.
+- 32 Case Studies of Top Roblox Games: 19/19 notes reviewed at TL;DR level.
+- 36 Narrative and Worldbuilding: 9 substantive notes plus hub reviewed.
+- 37 Avatars and UGC: 7/7 notes reviewed at summary level; commerce-specific content excluded from project implementation scope.
+- 46 Resource Library: 18/18 reference maps inspected as navigation material; official links not all independently opened.
+- 07 Lighting VFX and Audio: 6/6 notes had already been reviewed.
+- 18 Rigs and Skeletons: nine rig families inventoried; selected reference sheets previewed, but no rig was imported or tested.
+
+Audit status remains **PARTIAL**. Main reason: the full 1,457-document knowledge library is not fully read at line level, asset binaries have not been exhaustively inspected/validated, and source tools/benchmarks have not all been executed. The user asked to preserve what is useful and necessary, not to copy unrelated systems into the game.
