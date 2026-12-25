@@ -154,3 +154,44 @@ All transitions need an explicit owner and cancellation path:
 - If ContextActionService remains in use, audit bound action priority and unbind on every teardown path.
 - Never run both systems as competing owners for the same physical input.
 - Show device-appropriate prompts, but treat displayed bindings as hints; server validation remains unchanged.
+
+
+## 17. HUD arbitration and notification channels
+
+- Define screen zones and DisplayOrder bands before adding panels; every HUD element has an owner, priority and placement rule.
+- Only one modal panel owns input at a time. Closing a modal restores focus/selection and input to the prior context.
+- Popups use a central queue/arbitrator so celebrations, warnings, tutorial prompts and death/respawn screens do not overlap.
+- Errors should appear inline beside the control that failed where possible; transient toasts are for short-lived information, not actions that must be completed later.
+- Server messages send a stable notification kind plus parameters; the client localises and formats the visible text.
+- Buy/claim controls have explicit pending, success, already-owned, locked and failure states to prevent duplicate requests.
+
+## 18. Touch-first responsive layout
+
+- Classify layout family separately from input capability; TouchEnabled does not prove the device is a phone.
+- Test phone portrait/landscape, tablet, desktop and gamepad where supported; test a notched/safe-area device.
+- Use explicit ScreenInsets/safe-area policy. Do not hard-code top-bar dimensions or cache TopbarInset at startup.
+- Every interactive control has a generous hit target and visible pressed/disabled/selected states. Important actions must not depend on hover.
+- UI text and spacing must remain readable at the largest supported text preference; avoid TextScaled as a universal layout fix.
+- Support reduced motion, preferred transparency and text-size preferences without removing essential gameplay feedback.
+
+## 19. Inventory and large-list UI
+
+- Inventory data is keyed by stable item UID; UI cell state is keyed by UID, not by recycled cell index.
+- Separate filtering/sorting from rendering; use deterministic tie-breakers.
+- Rebind only changed visible cells. Connect cell events once and update the bound item reference when recycled.
+- A simple scrolling layout is acceptable for small lists; virtualization is justified only when list size and profiling warrant it.
+- Locked/busy items visibly disable actions; drag/drop sends an intent and the server validates ownership, slot, capacity and current item state.
+
+## 20. Localization and player text
+
+- Do not concatenate translated sentence fragments around numbers; use keyed format strings with named parameters.
+- Re-resolve translation when player locale changes. Dynamic numeric/name labels should not be auto-localized as whole sentences.
+- Player-generated text shown to others is server-filtered before display. Rich text must escape untrusted strings.
+- Keep number/time formatting centralised and consistent across HUD, inventory, shops and leaderboards.
+
+## 21. UI animation ownership
+
+- UI tweens use shared named motion tokens and one controller per property.
+- Every transition is interruptible; completion callbacks verify the tween actually completed and that the current intent still matches.
+- Input remains available as soon as the control is visibly active; entrance animation should not create invisible dead time.
+- Reduced-motion mode must preserve state clarity and access to controls.
