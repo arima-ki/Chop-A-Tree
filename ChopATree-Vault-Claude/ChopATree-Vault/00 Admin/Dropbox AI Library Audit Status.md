@@ -1370,3 +1370,20 @@ Chop A Tree-relevant lessons:
 - Spawn/round systems are state machines, but the current Chop A Tree world is not a round-based game.
 
 Coverage for 09 Gameplay Systems is now 20/41 notes in this continued pass; remaining 21 are not yet reviewed in this pass.
+
+
+### Gameplay Systems targeted review — batch 3 of 4 — 2026-12-25
+
+The next 10 of 41 notes in 09 Gameplay Systems were reviewed at TL;DR/checklist level:
+- Ranged Enemy Tactics; Quests and Objectives; Camera Systems; Grabs/Carries/Throws; Custom Character Controllers; Status Effects; Progression Levels/Unlocks; Mover Constraints; Economies/Currencies; Pathfinding.
+
+Directly useful lessons:
+- Carrying is a guarded state transition: server validates distance/state/zone/immunity and every exit path funnels through one idempotent release/cleanup routine.
+- Timed effects should use server timestamps and explicit stacking rules; contested properties such as WalkSpeed have one owner that recomputes from modifiers.
+- Progression costs should derive from one income model and be enforced from saved server state, not client-visible unlock UI.
+- Camera effects remain client-only presentation with one owner per FOV/camera property and guaranteed restoration.
+- Player movement may use client responsiveness, but the server validates results conservatively and corrects; do not trust client WalkSpeed or cooldown values.
+- NPC pathfinding needs per-size agent parameters, floor-projected goals, waypoint timeouts, progress-based stuck detection and bounded recomputes.
+- Currency transactions remain server-owned, validated, non-yielding during mutation and logged after commit.
+
+Coverage for 09 Gameplay Systems is now 30/41 notes reviewed in the continued pass; 11 remain.
