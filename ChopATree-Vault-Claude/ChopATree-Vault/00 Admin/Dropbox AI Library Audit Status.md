@@ -2220,3 +2220,27 @@ Lessons captured:
 - Surface/texture atlases require padding and pixel-alignment tests to avoid bleed.
 
 No offline earnings formula, social feature, analytics pipeline, terrain modification or sponsored advertising activity was introduced.
+
+
+### API and Concept Atlas — twelfth targeted pass
+
+Twenty more entries were fetched and inspected:
+- SetCore; Script; WaitForChild; AudioPlayer; UIScale.
+- Trim Sheets; ShadowSoftness; ParticleEmitter; StepAnimations; SmoothTime.
+- AnimationPriority; Animation; OnIncomingMessage; Clouds; LocalTransparencyModifier.
+- Tool; GetImageForKeyCode; Rebirth; GlobalShadows; Greyboxing.
+
+Lessons captured:
+- WaitForChild should have a deliberate timeout where an object may never appear; a wait is not proof that a streamed folder is complete.
+- Module and script entry points should be explicit; keep server and client responsibilities separate.
+- UIScale must be controlled and clamped; multiple competing scale controllers cause layout defects.
+- Use shared trim sheets/materials where they preserve art quality; evaluate texture memory and visual readability on phone.
+- ParticleEmitter defaults differ between code-created and Studio-created instances; set relevant properties explicitly and use shared quality caps.
+- Cache animation tracks per Animator/clip and clean up marker/event connections; do not reload every play.
+- Animation priority and marker events coordinate presentation but cannot authorize gameplay.
+- Tool instances are equipped representations, not the canonical inventory; inventory ownership remains in server profile data.
+- Gamepad glyphs should match the connected controller where supported; mobile touch remains the primary tested input.
+- Greybox and playtest the map at real scale before final art.
+- Lighting settings are global and platform-dependent; no art-direction or lighting values were changed.
+
+The Audio API and newer UI/animation members are subject to current engine compatibility checks. No code or assets were changed in this source review.
