@@ -674,3 +674,51 @@ Additional lessons:
 - QoL priorities should be ranked by player frequency and pain, adjusted for device mix, not by novelty or developer interest.
 - Use the platform's built-in features where suitable rather than recreating them.
 - Touch support may require more forgiving input/tolerance, but any gameplay result remains bounded and server-validated; any aim assist, combat system or related UI needs separate game-design approval.
+
+
+### Gameplay systems section — focused review, not complete — 2026-12-25
+
+The 41-document **09 Gameplay Systems** section has now had an expanded pass focused on Chop A Tree's core mechanics. Reviewed at summary/checklist level (plus deeper relevant mistake/checklist sections) were:
+- Characters and Humanoids.
+- Zone Detection.
+- Raycasts, Shapecasts and Spatial Queries.
+- Pathfinding and Pathfinding Edge Cases.
+- Physics Assemblies and Constraints.
+- Mover Constraints and Physics Controllers.
+- Custom Character Controllers.
+- NPC AI and Behaviour.
+- Behaviour Trees, Utility AI and State Machines.
+- Spawn Director.
+- Tools and Inventory Systems.
+- Progression Levels and Unlocks.
+- Economies and Currencies.
+- RNG Drops and Luck Systems.
+- Clickable/Interactive Parts, ProximityPrompt, ClickDetector and Touched.
+- Grabs, Carries and Throws.
+- Hitboxes and Hit Detection.
+- Quests/Objectives.
+- Status Effects/Buffs.
+- Weather That Changes Gameplay.
+- Wildlife and Ambient Creature AI.
+- Spawning Teams and Rounds.
+- Camera Systems.
+- Character Select/Class Systems.
+
+This is a relevant subset of the gameplay section, not all 41 documents. Several combat, vehicle, round-game and game-mode notes remain unread or were not selected because they do not map to Chop A Tree's approved scope.
+
+Key transferable points:
+- Zone membership should use authoritative point-in-volume/spatial resolution with hysteresis, not only Touched/TouchEnded.
+- Use server spatial queries and broad/narrow phase checks for important interactions; do not treat physics contact events as proof of a reward.
+- Prompts are input affordances, not authority; server validates range, line of sight, state, ownership and cooldown.
+- Carrying uses explicit object states and a single guarded attach/release path for death, leave, timeout, lobby transition and other approved exits.
+- Inventory lives in the profile with stable UIDs; every consumption/destruction path honours the same locks/protection list and uses atomic transactions.
+- NPC logic is server-authoritative only where it affects gameplay, tick-bounded/distance-gated/staggered; ambient wildlife and cosmetic followers should avoid unnecessary server physics/AI.
+- Movement/zone membership, cooldowns and effects use server state and absolute timestamps; clients present current state but do not decide outcomes.
+- Character connections/state must be cleaned/rebound on spawn, respawn, death, teleport and leave.
+- Every important interaction needs duplicate, race, disconnect, stale-client-view and persistence-failure tests.
+
+A new original project document was added:
+- 00 Admin/Gameplay Interaction and World-State Standard.md
+
+It is linked from AI Start Here. It preserves the existing approved stump states (Standing, Dropped, Held, Stored) rather than redefining them and does not add new mechanics.
+
