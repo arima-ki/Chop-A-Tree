@@ -280,3 +280,61 @@ Do not add fake remotes merely to increase the number of detection signals. The 
 - Any new dependency needs maintenance, licence, API, security, integration and mobile-cost review.
 - ECS is limited to a subsystem whose entity/behavior complexity justifies it; profile and document explicit system order and replication ownership.
 - No architecture migration is approved by this standard alone.
+
+
+## 18. Remote contract and validation pipeline
+
+Every remote must have a written contract: caller, purpose, direction, payload schema, rate budget, authoritative owner, expected response and failure behavior.
+
+Server handler order:
+1. Per-player rate limit before expensive parsing/lookups.
+2. Shallow payload type/shape check.
+3. Bounds: finite numbers, integer rules, string length/UTF-8, table depth/size and allowed IDs.
+4. Permission and ownership from server profile/state.
+5. Context: alive, correct plot/biome, distance, cooldown and current action state.
+6. Re-entrancy/busy guard if any yield or multi-step mutation is possible.
+7. Plan and apply the mutation; respond with authoritative result.
+
+The Player supplied by OnServerEvent is the caller identity. Never accept UserId, price, balance, item stats, reward, damage, cooldown completion or ownership from the payload.
+
+Use IDs rather than client-supplied Instances. An Instance argument must be checked for class, ancestry/location, ownership, distance and current state. Type annotations do not replace these runtime checks.
+
+## 19. Transport selection
+
+- RemoteEvent: reliable action requests and important state changes.
+- UnreliableRemoteEvent: replaceable high-frequency presentation/state samples only; include sequence numbers and ignore stale samples.
+- RemoteFunction InvokeServer: only for bounded request/response flows where yielding UI is acceptable and the server response is safe to expose.
+- Never use InvokeClient for critical server decisions; a client can error, disconnect or never return.
+- Persistent state should usually be represented by server-written replicated properties/attributes so late joiners receive current state. Use remotes for events, requests and per-player messages.
+- A table crossing a remote is a copy; metatables/functions/Instance identity do not survive. Avoid mixed arrays/dictionaries and nil holes.
+
+## 20. Concurrency and idempotency
+
+Remote handlers may overlap. Validation followed by a yield and then mutation is vulnerable to races.
+
+- Compute a complete mutation plan, validate it, then apply it in one non-yielding section whenever possible.
+- If a workflow must yield, use a per-player/per-resource lock with timeout, cleanup and recovery.
+- Use server-generated stable IDs for unique inventory items.
+- Use idempotency tokens for client retries; repeated tokens return the same result and never grant twice.
+- Treat purchase receipts and reward claims as durable idempotent operations, not just in-memory flags.
+- Make cross-system locks explicit: an item locked for one operation cannot be sold, equipped, fused or consumed by another.
+
+## 21. Physics ownership and interaction trust
+
+Network ownership is physics simulation delegation, not gameplay authority. Client-owned characters and assemblies can report implausible positions/velocities and trigger touch events. Therefore:
+- Never grant a reward solely from Touched, ClickDetector, ProximityPrompt or client-reported contact.
+- Validate server-observed distance, zone, line of sight where relevant, ownership, current state and rate.
+- Use server ownership for gameplay-critical unanchored assemblies only where necessary; avoid repeated ownership flips and restore automatic ownership when appropriate.
+- A bounding-box spatial query is broad-phase evidence, not proof of a valid hit.
+
+## 22. Streaming and late-join correctness
+
+- Keep Workspace streaming enabled for large worlds unless measured evidence proves a different configuration is required.
+- Use Atomic for models that must arrive as a coherent interactable unit; Persistent only for a small, justified set of essentials.
+- Client code must handle Workspace objects streaming in/out; do not cache assumptions that every map object is always present.
+- Late joiners need a complete state snapshot or server-replicated state, not only one-off events sent before they arrived.
+- Client tags/attributes and local presentation state must tolerate repeated stream cycles.
+
+## 23. Cross-server messages are notifications, not a database
+
+MessagingService messages can be delayed, duplicated, dropped or arrive out of order. Store canonical state in an appropriate persistent service; publish compact notifications with IDs/version/timestamp. Consumers must be idempotent and able to rebuild state after missed messages. Do not make a global economy or leaderboard depend on a single ephemeral message.
