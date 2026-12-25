@@ -158,3 +158,5 @@ See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]]
 
 - [[00 Admin/Data Security and Multiplayer Verification Standard|Data Security and Multiplayer Verification Standard]] — profile lifecycle, session locking, idempotent rewards, migrations, remote validation, abuse tests and multiplayer acceptance evidence.
 - [[00 Admin/Mobile UI and Player Experience Standard|Mobile UI and Player Experience Standard]] — touch-first layouts, safe areas, accessibility, HUD feedback, shop/inventory interactions and onboarding verification.
+
+- [[00 Admin/Chop A Tree Roblox Engineering Field Manual|Chop A Tree Roblox Engineering Field Manual]] — cross-cutting Luau/runtime, security, persistence, economy, gameplay state, mobile performance, assets, QA and AI-agent workflow reference distilled into original project guidance. See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]] for source-review coverage and remaining gaps.
