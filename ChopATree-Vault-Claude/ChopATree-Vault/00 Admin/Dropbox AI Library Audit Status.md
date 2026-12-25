@@ -390,3 +390,18 @@ These are visual previews only. No Blend/FBX/GLB was opened in Blender, no rig w
 - 40 Game Math: high-value numeric/probability/curve subset reviewed; 3 lower-priority general geometry notes remain.
 
 These counts refer to summary-level reading, not full line-by-line comprehension or execution of every code sample.
+
+### Blender asset-generator source inspection — 2026-12-25
+
+All 11 Python files in 45 Procedural Blender Assets/scripts/ were fetched and structurally inspected (imports, function inventory, scene mutations, transform handling, file writes and export calls). They were **not executed**.
+
+- The generators use Blender's bpy, bmesh and mathutils; several depend on NumPy. build_log_cabin.py imports project-local helpers (lihfolk_bpy, lihfolk_curves) from an expected local skills/repository path, so it is not self-contained in the Dropbox scripts folder.
+- Several scripts create preview lights/cameras/floors and presentation objects as well as target meshes. Those must be separated from production geometry before exporting into a game.
+- Output is generally written to a sibling out/ directory; blend files and renders are saved, and some scripts export GLB/FBX. Output formats and settings vary between scripts.
+- build_dash.py opens a separate rig .blend as an input. This dependency must be checked and resolved before a deterministic build can run.
+- Some generators call bpy.ops and depend on current selection/active-object context. They need headless/Blender-version compatibility checks; a script that runs interactively may behave differently in headless mode.
+- build_cosmic_sword.py, build_mesh_vfx_pack.py, build_void_owl.py and other scripts import NumPy, which may not be present in a clean Blender Python environment unless bundled/installed.
+- No script was allowed to run in this audit. There is no evidence of output correctness, repeatability, Blender 5.2 compatibility or successful Roblox import.
+- Treat outputs as source-generated candidate assets. Review object hierarchy, mesh count, triangle count, materials, texture sizes, rig/bone structure, transforms, scale, pivot, collision, export settings and mobile cost before any integration.
+
+This inspection is static source review only. It does not count as model creation, Blender execution, export verification or Roblox asset validation.
