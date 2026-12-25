@@ -2529,3 +2529,21 @@ Security standards were extended to require:
 - Server-side fail-closed admin permissions, least privilege and auditable privileged operations.
 
 No anti-cheat detector, ban system, admin command, fuzz harness or account setting was deployed or run. These are defensive standards only.
+
+
+### Performance and Debugging — complete category fetch
+
+The remaining 10 files were fetched, completing all 30 notes in 12 Performance Testing and Debugging. The complete category includes performance fundamentals, mobile/low-end optimization, MicroProfiler, script/network/render/physics performance, memory/leak diagnosis, multi-client/live testing, streaming QA, soak testing, TestEZ/Jest, migration fixtures, remote/dupe tests, telemetry, debug tooling and release checklists.
+
+Performance and Verification Standard was extended with deterministic clock/RNG seams, multiplayer and persistence verification, physics/asset performance gates, gated tester tooling and evidence requirements.
+
+Additional rules:
+- Inject clocks and seeded RNG into pure logic so expiry, reset, pity and reward boundaries can be tested deterministically.
+- Fake services must simulate failure and unknown outcomes, not only success.
+- Test multiplayer features with two clients in both join orders, including latency and leave/rejoin.
+- Verify persisted data after tests; in-memory state is not proof of durable save.
+- Imported visual meshes need collision review; decorative geometry should not remain queryable/touchable by default.
+- Debug commands and fuzz tools are test-gated and server-authorized per command.
+- A clean static-analysis hook is not proof of runtime behavior or security.
+
+The 41 Gameplay Systems category remains PARTIAL at 21/41 notes fetched in the current review sequence.
