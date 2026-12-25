@@ -2601,3 +2601,13 @@ High-impact findings were integrated into Animation and Rig Integration Standard
 - Animation asset ownership/permissions and published IDs are release gates.
 
 08 Animation remains PARTIAL: 04 Procedural (15), 06 Pipelines and Tooling (19), 07 Gotchas (7), 08 Snippets (9) and the root navigation/open-question notes still require review. No animation was generated, uploaded, imported or played in Roblox during this source-review pass.
+
+
+### Animation — procedural subfolder complete; pipeline review started
+
+- 04 Procedural: 15/15 notes fetched at TL;DR/outline level, covering IK, procedural motion, spring smoothing, ground fitting, ragdolls and joint limits.
+- 06 Pipelines and Tooling: 3/19 notes fetched so far (new animated weapon, ground fitting and million-instance case study); remaining pipeline notes are pending.
+
+Animation and Rig Integration Standard now includes safeguards for IK numerical stability, joint/pole continuity, frame-rate-independent springs, procedural transform composition, import/build idempotency and source-asset preservation.
+
+No IK solver, procedural animation, rig import, asset build script or bulk asset cleanup was executed. Pipeline examples remain reference material pending deeper review and compatibility verification.
