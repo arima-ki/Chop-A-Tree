@@ -113,3 +113,20 @@ For repeatable code, models, rigs, UI, VFX, SFX and environment content:
 - Pin and record tool versions where repeatability matters.
 
 A passing pipeline gate proves repeatability and provenance only. It does not prove that the installed game behaviour is correct or that an asset looks and performs well on a real phone.
+
+
+## Gate G — Operational and live-operations readiness
+
+Before a feature that can affect live players is accepted for release:
+
+- Dev, isolated test and production environments are clearly separated. Test builds cannot accidentally use production DataStore keys, product IDs or live configuration.
+- Risky new behaviour has a server-evaluated feature flag with an explicit safe default. A kill switch is independently available and has been tested; a flag is not a substitute for validation.
+- Live configuration is typed and schema-validated, clamped server-side, revisioned monotonically and backed up before pushing. Stale revisions cannot overwrite newer ones.
+- Old and new server builds are assumed to coexist during rollout. Data changes use an expand-then-contract migration where needed; old servers must not erase fields they do not understand.
+- Release plans identify rollout stages, metrics to watch, abort thresholds, the responsible operator and the rollback target before release.
+- Incident response starts by containing further damage (for example, disable the affected action or freeze affected transactions) before investigating. Preserve the timeline and evidence.
+- Rollback distinguishes code/place/assets/configuration from player data. Restoring a place does not restore DataStores, uploaded assets, product settings or external config. Each needs its own verified recovery path.
+- Data recovery is never based on guessed timestamps or broad resets. Inspect the exact player/key/version and use a documented, owner-approved recovery procedure.
+- Post-release review records errors, save outcomes, purchase outcomes, mobile performance and player impact, then assigns preventive actions.
+
+This gate does not authorize live configuration changes, publication, data recovery or player compensation. Those remain owner-approved operational actions.
