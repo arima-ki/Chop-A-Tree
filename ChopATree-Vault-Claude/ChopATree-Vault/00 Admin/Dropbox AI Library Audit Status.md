@@ -2456,3 +2456,21 @@ Project-specific engineering rules integrated into the original repository stand
 - Player-generated text visible to others is filtered server-side; on failure, raw text is never displayed.
 
 No source script was run, no remote was fuzzed against the live place, and no Roblox configuration was changed. Category fetch coverage does not mean all 38 documents were read word-for-word; the audit distinguishes full fetch, targeted deep review and implementation verification.
+
+
+### Data and Persistence — complete category fetch and targeted deep review
+
+All 15 notes in 04 Data and Persistence were fetched. Targeted deep sections were inspected for session leases/fencing, failed-load handling, purchase receipts, schema migration, recovery, trading transaction safety and OrderedDataStore leaderboards.
+
+Key engineering lessons integrated into Data Security and Multiplayer Verification Standard:
+- Explicit profile load states; only a successful nil read creates a new profile.
+- One profile writer; session lease plus fencing token; no save after ownership loss.
+- Per-player save serialization and coordinated autosave/leave/shutdown.
+- Exactly one ProcessReceipt dispatcher; PurchaseId and grant durable together; duplicate receipt delivery is idempotent.
+- Pure, deterministic, non-yielding, total schema migrations; refuse newer schemas; preserve paid value and migration audit trails.
+- Never test against production profiles; isolate every secondary store; stop active writers before recovery.
+- OrderedDataStores are projections, MemoryStore is ephemeral, MessagingService is best-effort notification.
+- Privacy deletion must cover all historical key patterns and linked external stores.
+- Live configuration requires schema validation, kill switches, least privilege and owner approval for live changes.
+
+No real profile, DataStore key, receipt, product, live configuration, Open Cloud credential or production economy was accessed or modified. Current Roblox quotas/API details in the source are dated and are not copied as timeless facts.
