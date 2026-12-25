@@ -2547,3 +2547,21 @@ Additional rules:
 - A clean static-analysis hook is not proof of runtime behavior or security.
 
 The 41 Gameplay Systems category remains PARTIAL at 21/41 notes fetched in the current review sequence.
+
+
+### Gameplay Systems — complete category fetch
+
+The two remaining notes (Camera Systems and Custom Character Controllers) were fetched, completing all 41 notes in 09 Gameplay Systems. Coverage spans zones/spatial queries, tools/inventory, carries/physics, economy/progression, RNG, interactions, combat, NPC AI/pathfinding, camera/movement, status effects and spawning.
+
+Gameplay Systems and Economy Engineering Standard was extended with movement/camera ownership, NPC scheduling and shared server-clock rules.
+
+Additional lessons:
+- Player movement can be client-responsive while server validates consequences and plausibility; never trust client-reported rewards/hits.
+- Camera effects need one property owner and reversible additive offsets; server cannot directly own the camera.
+- A movement-modifier stack prevents sprint/carry/debuff systems from overwriting each other.
+- Zone state should be deterministic, prioritized and hysteresis-aware; client zone state is presentation only.
+- Carry/physics systems must restore every changed property on every exit path.
+- AI work is scheduled and distance-gated; pathfinding needs bounded cadence and fallback behavior.
+- Timed systems use a shared injectable server clock and absolute expiry; client clocks never decide claims.
+
+All 41 gameplay notes have been fetched at least at TL;DR/outline level. Selected high-impact notes were inspected more deeply. This is not equivalent to line-by-line reading of every note or implementing/testing every example.
