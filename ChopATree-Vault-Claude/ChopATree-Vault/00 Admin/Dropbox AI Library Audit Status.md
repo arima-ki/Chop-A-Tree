@@ -2309,3 +2309,28 @@ Key lessons:
 - Metatables and Instances are not durable serialized profile data; convert to validated primitive data and reconstruct runtime objects after loading.
 
 This completes another targeted Atlas slice, not the full 310-entry Atlas. Remaining unreviewed entries and Atlas pagination are still to be checked.
+
+
+### API and Concept Atlas — thirteenth targeted pass
+
+Twenty entries were fetched and inspected:
+- Honeypots; Item Duplication; FACS; Retargeting; Player.
+- TintColor; Model Context Protocol; TimePosition; IncrementAsync; StudsPerTile.
+- GetUserSubscriptionStatusAsync; Stamina; AdjustSpeed; Edge Flow; AudioEmitter.
+- ComputeAsync; RegisterKeyframeSequence; LocalScript; BindToRenderStep; DataStoreService.
+
+Deeper source inspection was performed for Honeypots, Item Duplication, Player, Model Context Protocol, IncrementAsync, DataStoreService, LocalScript, AudioEmitter and ComputeAsync.
+
+Important source-derived points:
+- Honeypots can reveal probing, but one movement anomaly is weak evidence; false-positive-aware enforcement remains required.
+- Item duplication often hides in failure/latency paths. Stable unique item IDs make duplication detectable; test undo, sell/buy, retries, drops, trades and rejoins rather than only successful flows.
+- A player profile reset while a player remains online can be overwritten by the active session; recovery requires safe session ownership handling.
+- Per-player cooldown tables should key by Player/UserId and be cleaned up on leave; do not key by mutable display names.
+- IncrementAsync is atomic per key for integer values, but cannot combine a supply cap and metadata in one operation. It is not a substitute for an atomic limited-item/profile transaction.
+- DataStoreService request budgets and write cadence should be observed; source-specific backup/limit statements are dated and must be checked against current official documentation.
+- LocalScripts are client-side presentation/input code; they must not award items or currency. Client requests go through validated server remotes.
+- Newer audio graph references describe AudioPlayer/AudioEmitter/Wire/listener topology; pool emitters only when profiling shows repeated allocation is costly. Do not introduce a new audio architecture without checking current project usage and API status.
+- Path ComputeAsync yields and may fail; schedule it at a bounded cadence, handle errors/status, and never run it every frame.
+- Rig retargeting and FACS are optional art pipeline concerns; they are not assumptions about current Chop A Tree pet rigs.
+
+The source's API snapshot is dated 2026-10-27. All version-sensitive members, quotas, service behavior and monetization policy must be checked against current Roblox documentation before implementation.
