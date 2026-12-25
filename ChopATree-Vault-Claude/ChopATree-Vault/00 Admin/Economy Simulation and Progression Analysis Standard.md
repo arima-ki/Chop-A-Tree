@@ -181,3 +181,70 @@ Chop A Tree's documented currency ceiling is close to Luau's exact-integer bound
 - If a future design genuinely requires values above the exact integer range, it needs a reviewed representation (for example, split integer components or a decimal/string encoding) and a migration plan. Do not silently switch numeric types mid-production.
 
 The current maximum is not permission to raise the cap. Any change to it is a design/economy decision requiring explicit owner approval and a full migration/leaderboard/analytics review.
+
+
+## 12. Upgrade payback and competing progression tracks
+
+For every upgrade track, record both the cost curve and benefit curve. A cost table by itself cannot show whether an upgrade is worth buying.
+
+Classify the benefit:
+- **Income:** coins/sec, coins/minute or another resource source. Evaluate payback time.
+- **Power:** damage, chopping speed, harvest time or another effect that reduces time to complete current content. Convert the time saved into an equivalent progression benefit.
+- **Capacity/convenience:** inventory capacity, extra slots or another benefit that may not map cleanly to income. State the intended player value and test whether it is actually used.
+
+For income upgrades, calculate:
+`payback time = upgrade cost / incremental income per second`
+Use the incremental income after all applicable approved modifiers, not the full post-upgrade income.
+
+For power upgrades, estimate the real content-time change at the intended stage. For example, a damage increase that reduces tree-chop time by 4% is not automatically worth 4% of all passive income; it is worth the time/income that the saved active play creates under the model's assumptions.
+
+At each simulated purchase step, compare all currently affordable upgrades using a common measure such as benefit per coin or payback time. This produces a greedy purchase path. Inspect whether one track dominates and leaves other approved progression tracks almost unused. Do not fix an imbalance by inventing extra prerequisite gates unless that is an owner-approved design change.
+
+For Chop A Tree, model only approved tracks and approved formulas. The six-level permanent Speed/hauling progression, axes, plot expansions and passive-income systems must be evaluated with the current approved rules; unresolved egg/pet/totem/paid-Speed values remain explicit unknowns.
+
+## 13. Rounding and monotonicity
+
+Rounding is part of the economy, not just text formatting.
+
+- Keep unrounded formula outputs in the analysis table.
+- Produce final configured prices using one documented rounding policy.
+- Verify each ladder remains monotonic after rounding and that adjacent levels do not accidentally become equal or decrease.
+- Use enough significant figures for the growth rate; coarse “nice-number” rounding can silently steepen an exponential curve.
+- Test the first, middle, final and boundary levels, especially where suffix units change.
+- Do not round the authoritative balance to the display value; display formatting must never be written back to the profile.
+
+## 14. Economy telemetry and cohort analysis
+
+If/when economy telemetry is approved and implemented, log each real transaction from the authoritative wallet/profile mutation point, after the mutation is accepted. Do not log a failed purchase as a sink or a client-only UI event as a real source.
+
+Keep event identifiers stable. Suggested dimensions, where supported and privacy-appropriate:
+- transaction type and stable SKU/source ID;
+- progress band or biome/tier;
+- economy configuration version;
+- test/experiment variant;
+- server build/version.
+
+Measure distributions by progress cohort:
+- income per minute/second by stage;
+- hours of income held (p10, p50, p90);
+- median and p90 time-to-afford;
+- spend/faucet ratio and spend by category;
+- progression funnel conversion;
+- rare item supply by versioned reward table.
+
+Do not interpret a whole-population balance average without accounting for player mix. An influx of new players can lower the average balance even if every cohort is inflating; churn can make the average rise when low-progress players leave. Compare like progress bands and join cohorts.
+
+Do not build a custom external telemetry backend or change production analytics merely because a reference note describes one. First establish whether the built-in platform analytics answers the question, then seek separate approval for any extra data collection/storage. Follow the project's privacy and release rules.
+
+## 15. Currency architecture and trading scope
+
+The current project design has one approved gameplay coin economy. Do not add hard currency, event currency, shard currencies, trade-value tokens or conversion shops because external examples use them.
+
+Before any future currency proposal, require a written table showing that the new currency has:
+- a distinct purpose that the existing currency cannot fulfil;
+- its own justified sources and sinks;
+- explicit earn/spend/expiry/conversion rules;
+- protection against circular conversion/arbitrage;
+- a profile migration and UI/analytics impact analysis.
+
+Player-to-player trading and a player market are not part of the current approved Chop A Tree scope. Keep them out of implementation plans unless the owner explicitly approves a separate design task. If trading is ever proposed, it requires a new threat model, escrow/transaction protocol, item-binding rules, scam/RMT moderation capacity, supply model and recovery plan. Progression-critical items should not casually become tradeable.
