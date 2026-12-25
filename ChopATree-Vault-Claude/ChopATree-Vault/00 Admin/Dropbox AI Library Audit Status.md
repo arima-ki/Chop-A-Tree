@@ -2644,3 +2644,32 @@ Important transfer rules:
 The following categories are now recorded as fetched at least at TL;DR/outline level in the current review sequence: 01 Studio and Workflow (14), 02 Luau Scripting (20), 03 Architecture and Networking (18), 04 Data and Persistence (15), 05 UI and UX (31), 08 Animation (128; three notes need retry), 09 Gameplay Systems (41), 12 Performance Testing and Debugging (30), 22 Anti-Exploit and Security (12), and 41 Multiplayer Services (7). Counts are note totals, not proof of deep reading.
 
 The 57 API and Concept Atlas batch previously recorded at 310/310 Markdown notes fetched remains mostly index/TL;DR level. Other previously reviewed art, asset, worldbuilding, concept and engine-reference groups retain their earlier documented depth. The full Dropbox library remains PARTIAL: binary assets, visual concept references, remaining knowledge groups, the AI Agent Vault corpus and Complete Agent Optimization benchmark artifacts still need deeper inspection.
+
+
+### AI Agent Vault — second deep audit pass
+
+The full Open Questions - Whole Vault document (27.5 KB) and SYMPTOMS index (67.9 KB) were fetched and structurally reviewed. The Open Questions file contains dated conflicts, platform-change notes, reference-project discrepancies and unresolved items across the vault. The SYMPTOMS index is organized by user-visible symptom across camera, rendering, UI/mobile, input, animation, VFX, audio, physics, combat, networking, persistence, monetization, performance, scripts, tooling, imports, streaming, security and publishing.
+
+The router and glossary were re-read. INDEX.md (340.8 KB) and INDEX_SLIM.md (216.3 KB) were fetched and their section coverage checked. They are generated retrieval indexes, not independent evidence that every indexed note is current or correct. The Start Here index claims 118 animation notes, but the current Dropbox folder listing has 128. The current folder listing is the stronger inventory signal; record this as a stale index/count discrepancy.
+
+All 10 human-readable skill companion documents are represented in the root inventory. AI Skills Start Here explains the executable SKILL.md packages are stored in the LihFolk plugin's skills directory, not as the companion notes. The inspected AI Agent Skills root still returned six empty folders and no executable SKILL.md package files. No skill installation is claimed.
+
+#### _tools code and evidence artifacts
+
+The _tools folder contains 12 top-level files plus eval/ and reports/ folders. All top-level Python tools/configuration files were fetched and structurally inspected: vault.py, build_index.py, link_builder.py, localise_connected.py, eval.py, consistency.py, snippets.py, api_check.py, API overrides/allowlists, and the tool README. No Python, shell or hook code was executed.
+
+The stored reports claim:
+- Retrieval evaluation uses 90 hand-written tasks and separates dev/test sets; the task corpus was fetched (19,964 bytes), but scores were not reproduced in this audit.
+- Snippet report: 1,842 Luau blocks, 1,831 compile, 11 allowlisted intentional fragments, zero failures. This is a stored report, not a run performed by ChatGPT.
+- API report: 944 classes, 656 enums and 885 globals from the October 27, 2026 snapshot; zero unallowlisted findings, 154 deprecated-name examples with nearby caveats, 26 allowlisted findings. This is a dated static snapshot, not current verification.
+- Consistency report claims 39 tracked facts, zero contradictions and zero stale stamps. Some tracked fact categories visibly include multiple values (for example WalkSpeed, JumpHeight and several limits), so the zero-contradiction summary should not be interpreted as proving every value is unambiguous. Context and source dates must be checked per fact.
+
+The tool architecture is useful: local BM25F retrieval, symptom matching, one-section reads, generated indexes, API snapshot scanning, Luau snippet compilation, consistency checks and held-out retrieval evaluation. It is a local Python workflow and is not automatically available in ChatGPT or regular Claude on mobile. Its API snapshot and benchmark reports must not be treated as current Roblox authority.
+
+#### Rigs and Concept Sheets — inventory and preview state
+
+- Skeleton Library documentation describes nine rig families: R6_Blocky (7 bones), R15_Blocky (16), Quadruped_Wolf (26), Bird_Winged (19), Spider_8Leg (30), Serpent_Chain (16), Weapon_Sword (6), Weapon_Bow (9), Weapon_Flail (8).
+- All nine folders contain one .blend, one .fbx and one .glb file (27 binary files total). File sizes and GLB hashes are recorded in Animation and Rig Integration Standard.
+- Ten PNG rig-sheet/overview images were found in 19 Concept Sheets/Rig Sheets and previewed through Dropbox. This confirms preview availability and inventory only; the image content has not been independently interpreted at pixel level in this pass.
+- No GLB/FBX/Blend binary was parsed, opened in Blender, imported into Roblox, or runtime-tested. The source's own Skeleton Library note also says the rigs had not been imported in its build. All nine families remain inventory-only / UNVERIFIED for Chop A Tree.
+
