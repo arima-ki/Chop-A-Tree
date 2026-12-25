@@ -908,3 +908,21 @@ Static code observations (not runtime-tested):
 - Held attacks, input buffers, stun/freeze and camera effects need explicit interruption/reset paths; frame-step math clamps large dt and guards NaN; UI and sound assets need stable IDs and measurable timing.
 
 The AI Agent Task and Handoff Protocol was updated with shared-place ownership, stale-edit protection, Play-mode locking, external backups and safe player-data reset requirements.
+
+
+### AI Agent Vault support-tool and benchmark-file audit — 2026-12-25
+
+The remaining support files were inventoried and selectively inspected:
+
+- _tools/README.md describes a Python-standard-library toolchain: vault.py (BM25F search), build_index.py, api_check.py, snippets.py, consistency.py, eval.py, link_builder.py and localise_connected.py.
+- _tools/roblox_api.json is a 362 KB committed API snapshot; the tool README describes it as 944 classes, 656 enums and 885 globals. It is a dated snapshot, not a live API endpoint.
+- _tools/api_overrides.json contains manual API/deprecation overrides. _tools/api_allow.txt contains explicitly justified exceptions, including examples which intentionally show deprecated API names in migration tables.
+- _tools/snippet_allow.txt lists deliberately incomplete code excerpts that are excluded from standalone compilation. This distinction matters: an all-snippets pass is not the same as every code example being complete, typed and tested.
+- _tools/eval/tasks.jsonl contains 90 curated search tasks; the README reports 60 development and 30 held-out tasks, with a held-out hit@3 score of 93%. This is the source's recorded result, not an independent benchmark run by ChatGPT.
+- _tools/localise_connected.py rewrites Markdown connected-note links, retaining same-section links and one cross-section bridge; it has a dry-run flag. It was inspected but not executed. It is a bulk documentation rewrite and would require backup/diff/review if ever adapted.
+- Tool reports and code were inspected selectively. No script, index rebuild, Luau compiler, API checker, retrieval evaluator or consistency pass was executed in this audit.
+
+### Vault tooling applicability
+
+The toolchain assumes Python, a local filesystem, a Luau compiler binary and GitHub CI. It is not installed in ChatGPT, regular Claude or Android Rustudio by virtue of being present in Dropbox. Its concepts (small topic retrieval, dated API metadata, compile checks, allowlisted fragments, drift/conflict checks and held-out retrieval evaluation) are useful design references for a future project-owned knowledge workflow. Direct reuse or porting requires a separate tool/architecture review and review of the actual scripts and dependencies.
+
