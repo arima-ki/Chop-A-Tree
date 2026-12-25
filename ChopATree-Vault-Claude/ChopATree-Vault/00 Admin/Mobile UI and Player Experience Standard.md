@@ -136,3 +136,21 @@ All transitions need an explicit owner and cancellation path:
 - Do not rebuild every visible card for a one-item change; update the affected cells.
 - Virtualize only when the actual inventory size and profiling justify it; test recycled-cell rebinding and selection state.
 
+
+
+## 15. Reduced motion and visual comfort
+
+- Treat reduced-motion preference as a runtime input; do not read it once and assume it never changes.
+- Provide a clear policy for following the Roblox preference versus an in-game override.
+- Reduce or remove camera shake, large zoom/pan transitions and decorative motion when requested.
+- Keep flashes as a separate comfort setting; reduced motion alone does not cover every photosensitivity concern.
+- Essential feedback must remain understandable without animation.
+- Test all UI states with motion enabled and reduced.
+
+## 16. InputAction and ContextActionService coexistence
+
+- Use one stable action identity per gameplay mechanic (for example Chop, Interact, Sprint) rather than separate ad hoc handlers per screen.
+- If the newer Input Action System is adopted, verify API availability, touch binding, gamepad glyph selection and compatibility with current controls before migrating.
+- If ContextActionService remains in use, audit bound action priority and unbind on every teardown path.
+- Never run both systems as competing owners for the same physical input.
+- Show device-appropriate prompts, but treat displayed bindings as hints; server validation remains unchanged.
