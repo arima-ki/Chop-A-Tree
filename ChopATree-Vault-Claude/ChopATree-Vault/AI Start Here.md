@@ -132,3 +132,6 @@ Use these project-specific standards when a task touches the corresponding disci
 - [[00 Admin/Mobile UI and Release Verification Standard|Mobile UI and Release Verification Standard]] — mobile layout, safe areas, accessibility, UI behaviour, performance measurements and evidence-based release checks.
 
 See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]] for reviewed coverage and outstanding work. The external library is a reference source; this repo and the Master Guide remain authoritative for Chop A Tree.
+
+
+- [[00 Admin/World and Biome Asset Production Standard|World and Biome Asset Production Standard]] — approved-scope lobby/six-biome construction, modular environment assets, terrain safety, collision, foliage, streaming and mobile asset budgets.
