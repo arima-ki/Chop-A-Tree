@@ -138,3 +138,20 @@ Use MOCK, STUDIO or LIVE and PASS, FAIL, PARTIAL, SKIP or UNVERIFIED. A local co
 ## Source note
 
 This is an original project-specific synthesis of the owner-supplied references on UI/UX, accessibility, motion design, mobile optimization, testing, performance and release QA. Verify current Roblox UI properties and platform APIs against official documentation before implementation.
+
+
+## 11. Shared settings and player QoL foundation
+
+Build the settings foundation before adding many individual toggles.
+
+- Define one typed settings schema: stable key, type, default, minimum/maximum, step, platform scope and whether the setting is saved.
+- Keep platform-owned preferences separate. Read and respect Roblox accessibility and input preferences; do not create a conflicting duplicate where the platform already provides the setting.
+- Save only values that differ from defaults. Apply a shared server-side sanitizer to every submitted patch; reject unknown keys, incorrect types, NaN/infinity, out-of-range values and oversized patches.
+- Debounce client changes and batch updates. Do not write to DataStore on every slider tick; use the approved profile persistence/autosave path.
+- Apply saved settings before showing the main HUD to avoid a visible default-to-saved layout jump.
+- Keep per-device display preferences separate where appropriate. Do not assume a single phone/tablet/desktop layout is enough.
+- All gameplay actions affected by settings remain server validated. A local WalkSpeed, cooldown, purchase or ownership override is never authoritative.
+
+QoL requirements to consider during future design approval include a single notification queue with priority and limits, clear server-driven saving/retrying/failure indicators, camera FOV/shake controls, reduced motion and flash controls, optional damage-number density, audio category controls, mobile button placement, hold/toggle controls, and stable inventory sort/filter/lock behaviour.
+
+These are architecture recommendations, not a decision that every listed setting or menu is part of Chop A Tree's approved UI scope. Owner-approved design and current phase work orders still control what is built.
