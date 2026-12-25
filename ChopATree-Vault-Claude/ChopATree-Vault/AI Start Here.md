@@ -175,3 +175,5 @@ These are original Chop A Tree references informed by the owner's external libra
 - [[00 Admin/AI Engineering Retrieval Map|AI Engineering Retrieval Map]] — task-to-source routing so agents find the relevant project decisions, current code, engineering standards, tests and handoff requirements before editing.
 
 - [[00 Admin/3D Asset VFX Audio and Mobile Integration Standard|3D Asset, VFX, Audio and Mobile Integration Standard]] — production gates for modelling, export/import, reuse, rigs, effects, sound and mobile performance.
+
+- [[00 Admin/Luau Architecture and Runtime Reliability Standard|Luau Architecture and Runtime Reliability Standard]] — strict typing, module boundaries, scheduling, event cleanup, error handling and performance.
