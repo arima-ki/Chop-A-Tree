@@ -86,3 +86,28 @@ Every result is PASS, FAIL, PARTIAL, SKIP or UNVERIFIED with evidence. Compilati
 ## 9. Scope guard
 
 Reference examples are engineering patterns, not automatic feature approvals. This standard does not authorize trading, paid randomness, battle passes, daily rewards, new currencies, new progression layers or any other unapproved feature.
+
+
+## 10. Server/client movement and camera responsibilities
+
+- Client movement and camera presentation should remain responsive; server validates consequences such as rewards, interaction eligibility and cooldowns.
+- Do not fork the default PlayerModule without a demonstrated requirement; preserve Roblox touch/gamepad improvements where possible.
+- Movement states use explicit transitions and a single Locked/disabled ownership state for cutscenes, stun, carry or other external control.
+- A single movement-modifier service owns contested properties such as WalkSpeed and recomputes them from named modifiers.
+- Camera is client-only. Camera effects use one owner per property, are additive/reversible and restore base FOV/CFrame exactly.
+- Server-initiated teleports/moves are routed through one helper that records a temporary validation exemption; ordinary client movement is still checked for plausibility.
+
+## 11. AI and scheduled gameplay work
+
+- NPC brains use explicit state machines/behavior models and bounded update cadence; stagger work and reduce update rate with distance.
+- Every NPC state/action releases acquired resources on exit, death, despawn or zone change.
+- Pathfinding is rate-limited, status-checked and has waypoint timeouts/stuck fallback; never recompute every frame.
+- Gameplay-relevant NPCs are server-owned; decorative ambient creatures can be client-only if they have no gameplay effect.
+- Spawn systems use explicit alive caps and active-player counts; avoid one timer/loop per spawn pad.
+
+## 12. Gameplay clock and temporary effects
+
+- One server clock abstraction is used for timed claims, cooldowns, expiry and offline calculations; clients only display time.
+- Store absolute server expiry timestamps and clamp extreme/negative durations.
+- Timed effects declare stacking and pause/replace behavior; expiry is processed by a shared scheduler or bounded service loop.
+- Every state transition that changes movement, carry, immunity or access is checked on the server at action time, not only when the UI is displayed.
