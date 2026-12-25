@@ -186,3 +186,21 @@ If the experience ever uses player chat, reports, staff tools or user-generated 
 - Review age-related eligibility and platform requirements from current official documentation before granting any staff permission or enabling communication feature.
 
 These are conditional safety requirements. They do not authorize new chat channels, voice features, external communities, staff tools or moderation roles for Chop A Tree.
+
+
+## 12. Inventory and item identity
+
+Treat inventory ownership as saved data, not as a folder full of visible Roblox instances.
+
+- Store persistent items as plain, versioned profile records. Do not store Instances, Tools, Models, metatables, connections or runtime object references in the profile.
+- Give each owned copy a stable UID when copies can have different state. Use the catalogue ID for shared definition (stats, display data, model key, rarity); use UID for that particular owned copy. Stack only genuinely interchangeable consumables with a validated count.
+- Keep saved arrays dense. Do not create holes with index = nil; use table.remove or a deliberate swap-remove.
+- The server owns the item catalogue and all item stats. The client may display stats but may not send or determine them.
+- A Tool or Model is an equipped/world representation created from the persistent record. Its presence in Backpack, Character or Workspace does not by itself prove ownership.
+- Every item operation uses the same server-side validation and mutation service: equip, unequip, store, retrieve, split, merge, consume, sell, trade or any future bulk action.
+- Any protected-item rule must be centralised, not separately reimplemented by each button. If future design supports locked/favourite/equipped/special items, every bulk operation must respect the same protection rules.
+- Inventory mutations validate ownership, UID, catalogue ID, count, destination capacity and current player/session state; duplicate or retried requests must not consume or create an item twice.
+- Client inventory views receive only the data that client needs. Do not publish all players' private inventories in public Player attributes, leaderstats or ReplicatedStorage. Choose an owner-only replication channel and verify its current Roblox behaviour.
+- Content removal/renaming is a schema migration decision. Do not drop an unknown item or invent a flat refund; use an explicit old-ID mapping or documented compensation based on the prior authoritative value.
+
+This standard applies to Chop A Tree axes, pets, seeds, stored stumps and any future persistent items, while the exact item schema remains defined by the Master Guide and the current backend.
