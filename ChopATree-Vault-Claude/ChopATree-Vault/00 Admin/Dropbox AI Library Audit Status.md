@@ -2197,3 +2197,26 @@ Key lessons:
 - Color3 conversion between Roblox and DCC tools must account for color-space differences.
 
 No battle pass, paid random item, teleport, private server, team mode or new input architecture was introduced.
+
+
+### API and Concept Atlas — eleventh targeted pass
+
+Twenty additional entries were fetched and inspected:
+- Flipbooks; WeightCurrent; RopeConstraint; KeyframeMarker; UpdateAsync.
+- Landmarks; BindableEvent; Camera; Exponential Backoff; Weighted Normals.
+- SocialService; Offline Earnings; Sponsored Ads; HipHeight; ApplyImpulse.
+- AnalyticsService; Pose; Terrain; ImageRectOffset; ProfileStore.
+
+Lessons captured:
+- UpdateAsync transforms must be deterministic, non-yielding and side-effect-free because Roblox may retry them.
+- Retry transient failures with bounded exponential backoff and jitter; do not hammer the same service.
+- BindableEvents are local to one side of the client/server boundary and do not replace RemoteEvents.
+- Animation markers are suitable for syncing VFX/SFX, but the server still owns gameplay outcomes.
+- Pose names, Bone/Motor6D hierarchy, rest transforms and pivots must match the actual imported rig.
+- Terrain edits are broad and difficult to reverse; take a verified snapshot and obtain approval before bulk terrain changes.
+- Offline earnings and social invites are separate product systems; the references do not approve adding either to current scope.
+- Analytics should measure approved events and funnels, but no telemetry schema or live analytics configuration was changed.
+- Camera effects are client-only presentation and need cleanup/restoration across respawn and interruption.
+- Surface/texture atlases require padding and pixel-alignment tests to avoid bleed.
+
+No offline earnings formula, social feature, analytics pipeline, terrain modification or sponsored advertising activity was introduced.
