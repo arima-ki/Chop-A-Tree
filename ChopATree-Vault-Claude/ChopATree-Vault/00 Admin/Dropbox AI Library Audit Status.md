@@ -1214,3 +1214,23 @@ The remaining high-value AI Agent Vault and Complete Agent Optimization referenc
 - The current `main` audit record includes later owner/agent additions beyond the initial PR summary; this review did not rewrite or remove those entries.
 
 This completes the high-priority source-reading pass for the agent instructions, unresolved-questions index, hook architecture and benchmark methodology. It does **not** complete a line-by-line read of all 1,457 AI Agent Knowledge notes, every vault/index entry, every raw benchmark record or every binary asset.
+
+
+### AI Agent Vault retrieval-index review — 2026-12-25
+
+The complete `SYMPTOMS.md` (67,882 characters, 370 lines) was reviewed by section. It contains 250+ symptom → likely cause → fix → linked-note entries across 19 categories: camera, lighting/rendering, UI/mobile, input, animation/rigs, VFX, audio, physics/network ownership, combat, remotes/replication, DataStores/dupes, monetization/receipts, performance, script errors/load order, Studio/tooling/MCP, modelling/import, streaming/loading, security/exploits and publishing/live issues.
+
+For Chop A Tree, the highest-value symptom clusters are:
+- repeated pickup/coin awards from multi-part `Touched` events; use a server-side claimed/debounce state before awarding;
+- zone exits missed by `TouchEnded`; use server spatial queries/region checks;
+- client-owned physics or unowned props used as reward evidence; validate on the server and set deliberate network ownership;
+- duplicate or lost purchases, receipt retry, player profile not loaded, and odds/display mismatch;
+- default data replacing a failed load, Studio writing to live DataStores, and session/leave-save races;
+- remotes hanging through `InvokeClient`, private state replicated to the wrong players, and unbounded effect fanout;
+- memory/connection leaks, mobile foliage/rendering costs, and measuring frame spikes on the actual device;
+- imported Blender assets at incorrect scale, wrong pivots/grips, blurry inconsistent textures, and scripts that work in Studio but fail live.
+
+The file itself says each line is only a short summary and instructs the reader to open the linked note before changing code. It is a retrieval index, not sufficient implementation evidence by itself.
+
+The complete `INDEX.md` (340,752 characters, 1,505 lines) and `INDEX_SLIM.md` (216,299 characters, 1,504 lines) were fetched and structurally inspected. They provide machine-readable note inventories and approximate token counts for 62 sections; asset folders 20 and 30 are explicitly not indexed. These indexes were not treated as a substitute for reading the underlying notes.
+
