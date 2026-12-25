@@ -19,7 +19,7 @@ updated: 2026-12-25
 > [!warning] Current checkpoint — 2026-12-21 owner design revision
 > R4 live attempt is **PARTIAL and consumed** in the isolated test place (published PlaceVersion 58): B1 and B4 PASS; B6, B7 and B10 remain UNVERIFIED. Exact R4 cleanup state is UNKNOWN; do not replay the R4 marker/key or manually delete it. Another attempt requires a fresh namespace, marker, plan and explicit approval.
 >
-> Owner-approved design revisions D39–D55 are recorded in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]], [[Decisions]] and [[Conflicts and Superseded]]. This is design documentation, not Roblox implementation. Current reconciliation work is on a separate GitHub review branch; it has not been merged into `main`.
+> Owner-approved design revisions D39–D55 are recorded in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]], [[Decisions]] and [[Conflicts and Superseded]]. This is design documentation, not Roblox implementation. At the time this historical checkpoint was written, the reconciliation branch was still under review. PR #65 later merged into `main` on 2026-12-21; see the 2026-12-25 checkpoint and Phase Tracker for the verified merge record.
 
 
 > [!important] 2026-12-24 — Unified backend candidate in the test place
