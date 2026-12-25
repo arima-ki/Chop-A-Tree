@@ -173,3 +173,5 @@ For gameplay, data, security, persistence, performance and test design, use:
 These are original Chop A Tree references informed by the owner's external library. They do not replace Master Guide v1.4 or current code evidence. For any implementation, inspect the relevant current system and verify version-sensitive Roblox APIs against current official documentation.
 
 - [[00 Admin/AI Engineering Retrieval Map|AI Engineering Retrieval Map]] — task-to-source routing so agents find the relevant project decisions, current code, engineering standards, tests and handoff requirements before editing.
+
+- [[00 Admin/3D Asset VFX Audio and Mobile Integration Standard|3D Asset, VFX, Audio and Mobile Integration Standard]] — production gates for modelling, export/import, reuse, rigs, effects, sound and mobile performance.
