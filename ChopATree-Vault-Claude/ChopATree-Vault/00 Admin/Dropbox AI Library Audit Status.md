@@ -279,3 +279,46 @@ The LihFolk UI Design System and its spec were inspected, as were Studio plugin 
 - Key cross-cutting practices: stable string UIDs for owned items; do not store Instances in profile data; one player-data writer; one receipt handler; server-observed progress and claims; no yield between a critical eligibility check and mutation; all-or-nothing crafting/gathering; deterministic sorted inventory; bounded physics/network ownership; no duplicate grants; client-only pet/ambient presentation where possible; and cleanup on leave/death/respawn.
 - These are example architecture patterns, not production-ready modules for Chop A Tree. Their service names, profiles, remotes, folder hierarchies and configuration must be mapped to the current unified backend before reuse.
 
+
+
+### Production, accessibility, multiplayer and core-concept completion pass — 2026-12-25
+
+Further material reviewed at TL;DR plus checklist/key-section level:
+
+- **13 Production and Case Studies:** Team Roles and Workflows; Scoping and Roles for Small Teams; Asset Pipelines; fast-join/deferred-loading case study; phone UI overhaul; instance cleanup/place-size case study; planning/scoping; safe shared-place edits; release/rollback; incident response; disaster recovery; documentation/knowledge bases; AI assistant collaboration; enemy roster rebuild; AI-agent production case study; melee game post-mortem; template reskin; solo 30-day schedule.
+- **38 Live Ops Deep Dive:** all seven notes, including Feature Flags and Staged Rollouts, Economy Resets and Seasonal Wipes, Patch Notes/Player Communication, Event Calendars, Limited-Time Offers - Design and Ethics, Battle Pass and Season Design, and the section hub.
+- **41 Multiplayer Services:** all seven notes, including cross-place session state, shutdowns/soft updates/migration, reserved/private servers, parties/group teleports, server lists and matchmaking queues, plus section hub.
+- **42 Accessibility and Inclusive Design:** all eight notes, including colour-blind design, readable text, motion sensitivity, captions/audio, input remapping/one-handed play, onboarding prompts, difficulty/cognitive load and section hub.
+- **50 Team Collaboration and Project Management:** all seven notes, including permissions, code review, scope/roadmaps, onboarding, contractors/revenue splits, packages/shared assets and section hub.
+- **52 Core Concepts:** all 37 substantive short concept notes, including frame budgets, rate limits, faucets/sinks, expected value, variance, power curves, idempotency, session locks, server authority, replication boundaries, dependency injection, deterministic simulation, schema versioning, feature flags, streaming, object pooling, draw calls, triangles, instance count, telemetry, safe area, accessibility contrast, input buffering, hit-stop and others. The section hub is navigation only.
+
+### Additional technical lessons worth preserving
+
+- **Team and asset sharing:** private asset permissions/packages are effectively permanent across experiences; keep dev and stable package tracks separate, record versions, and do not grant an asset to a temporary sandbox universe unless that grant is intended to be permanent.
+- **Asset provenance:** one source/exporter/installer/placer/verifier per asset family; manifest every asset ID and source; do not manually repair each import; install into a library before placing into the world.
+- **Join performance:** measure loaded → ready → playable on target devices. Keep ReplicatedFirst small; do not preload every future asset; stream world content deliberately and tolerate missing instances at any distance.
+- **Feature flags:** deterministic user bucketing; one flag per named behaviour; clients receive evaluated booleans rather than raw secret config; release flags safe-default off, kill switches safe-default on; version-gate and test both paths; remove stale flags after rollout.
+- **Cross-place transitions:** persist rewards and authoritative state before teleport; carry only a nonce/hints, not currency or ownership claims; destination validates source and consumes transfer records atomically; implement a recoverable path for teleport failure.
+- **Server migration:** persisted records/payloads need versions; old code must not drop newer fields; use expand-then-contract schema changes and account for old/new servers coexisting.
+- **Accessibility:** information must not rely on hue alone; captions need prioritisation and adequate reading time; reduced motion must stop loops even when toggled mid-session; remapped controls and device-specific prompts need stable action IDs and live re-rendering.
+- **Team processes:** owner authority and file/area ownership should be written down; changes use small contracts, reviewable PRs and explicit verification evidence; shared-place Play/undo/bulk-edit operations need human coordination.
+- **Core systems:** deterministic and seeded random streams support reproducible tests; stable item/schema IDs survive content changes; telemetry should be server-authored and schema-versioned; idempotency and one-writer rules apply to all reward and persistence paths.
+
+### Monetization and player-trust boundary
+
+The monetization/live-ops notes were reviewed for compliance and player protection. They discuss purchase receipt integrity, accurate prices and odds, refunds/support logs, cohort analytics, feature timing and offers. General safeguards are appropriate; manipulative scarcity, failure-triggered offers, aggressive monetization optimisation and paid random reward design are not being adopted as production recommendations. For a teen-led project, prioritise transparent, non-deceptive systems, no pressure-based monetization, and verified current platform policy. The current approved Chop A Tree decisions continue to govern the game; these external examples do not create any new product or purchase approval.
+
+### Status by section after this pass
+
+- 38 Live Ops Deep Dive: all 7/7 notes reviewed at summary/checklist level.
+- 41 Multiplayer Services: all 7/7 notes reviewed at summary/checklist level.
+- 42 Accessibility and Inclusive Design: all 8/8 notes reviewed at summary/checklist level.
+- 50 Team Collaboration and Project Management: all 7/7 notes reviewed at summary/checklist level.
+- 52 Core Concepts: 37/37 substantive notes reviewed at short-note level; hub inspected.
+- 13 Production and Case Studies: key high-value subset reviewed; not all 19 notes read.
+- 11 Monetization Publishing and Live Ops: substantial subset reviewed; not all 19 notes read.
+- 12 Performance Testing and Debugging: substantial subset reviewed; not all 30 notes read.
+- 57 API and Concept Atlas: selected entries only; not all 310.
+- 62 Engine Reference Cards: all 33 root cards at summary level; deeper six topic folders not exhaustively reviewed.
+
+Audit status remains **PARTIAL**. No source code, benchmark execution, Blender asset, Roblox place import, live configuration or production data was modified as part of this Dropbox study.
