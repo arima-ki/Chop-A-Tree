@@ -135,3 +135,6 @@ See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]]
 
 
 - [[00 Admin/World and Biome Asset Production Standard|World and Biome Asset Production Standard]] — approved-scope lobby/six-biome construction, modular environment assets, terrain safety, collision, foliage, streaming and mobile asset budgets.
+
+
+- [[00 Admin/Animation VFX and Audio Production Standard|Animation VFX and Audio Production Standard]] — rig/clip standards, gameplay marker authority, VFX readability and budgets, audio ownership, weather presentation and acceptance checks.
