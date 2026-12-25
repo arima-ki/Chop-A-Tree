@@ -188,3 +188,50 @@ This table records the source assets visible in the owner's Dropbox share. Sizes
 - **Scale, pivot, bone roll, skin weights and mobile cost:** UNVERIFIED.
 
 The source Skeleton Library states that the rigs have not been imported into Roblox Studio. Do not mark any of these assets production-ready from their filenames, file sizes, concept sheets or hashes. Before use, confirm the specific asset-use permission in writing, preserve the source, inspect it in Blender, export a calibration clip where relevant, and test in a private scratch place.
+
+
+## 14. Animation timing and frame ownership
+
+- Define gameplay timing separately from clip duration. The server's approved cadence and action state determine outcomes; clips are authored to communicate those beats.
+- Use stable markers for presentation events (trail on/off, impact sound, footstep, camera impulse). A marker on the client is never authority for damage, reward, purchase or inventory mutation.
+- If an animation marker represents a gameplay beat, maintain a server-owned timing/config table and validate it against the authored clip during QA.
+- Marker listeners connect once per track and disconnect on Ended/stop/rig teardown. Avoid duplicate listeners from repeated equip/respawn.
+- Keyframe/Pose names must match the target Motor6D Part1 or Bone name; root pose conventions and zero-weight placeholders must be verified for the actual rig.
+- Use Animator under the intended Humanoid/AnimationController. Cache tracks per Animator/clip and avoid loading on every play.
+- Validate track length after load; a zero length means the asset has not loaded or is invalid, not that the clip is a zero-duration action.
+
+## 15. Procedural animation and engine frame order
+
+- Procedural joint offsets should use the correct RunService phase; physics-facing Transform updates belong in PreSimulation, not arbitrary render callbacks.
+- Establish one owner for each joint/property and compose from a known base transform; do not accumulate offsets frame after frame.
+- Avoid writing Motor6D C0/C1 continuously for player-facing aim or procedural layers when Transform is the intended mechanism.
+- Treat animation throttling and LOD as presentation-only; server gameplay state and timers continue regardless of visual pose updates.
+- Do not add procedural IK, spring chains, ragdolls or AnimationConstraint to a rig until the rig type and actual need are confirmed and measured.
+
+## 16. Rig and export calibration
+
+- Apply object/armature transforms and preserve a documented origin, forward axis, up axis and ground plane.
+- Keep root translation on the intended child/root-motion joint rather than assuming the top-level pose is applied.
+- Use consistent bone roll and rest-pose conventions across a rig family; changing rest pose after clips exist requires re-authoring/re-baking and regression review.
+- Limit and normalize skin weights; inspect deformation at extreme poses, not only the neutral stance.
+- FBX and GLB require separate calibration because importer axis/scale/animation behavior can differ. Never stack multiple unverified axis or scale corrections.
+- Start with a small calibration clip and scratch import; preserve the pristine source and disable automatic upload during validation.
+- Keep imported visual assets staged until hierarchy, names, scale, pivots, collision, textures, permissions and playback are verified.
+
+## 17. Animation quality and responsiveness
+
+- The first visible response to player input should happen immediately; do not wait for a server round trip to begin local feedback.
+- Author anticipation, contact, follow-through and recovery around the actual gameplay action timing and camera, not cinematic timing alone.
+- Match locomotion clip ground speed to the actual movement speed or use a measured playback-rate plan; verify foot sliding at the game's real character scale.
+- Review key poses from the real gameplay camera and silhouette; weapon/prop should remain readable and not disappear inside the body outline.
+- Hit-stop, trails and camera effects are presentation layers triggered by confirmed outcomes; do not bake gameplay pauses into the clip.
+- Reduced-motion and low-quality settings must not remove essential state information.
+
+## 18. Animation release verification
+
+- Test on the actual target rig and real asset scale, with the intended Animator, priority, blend and simultaneous locomotion/action tracks.
+- Test first load, cached replay, interruption, stop, respawn, character replacement, unequip, target invalidation and remote-viewer replication.
+- Verify markers fire once and remain aligned after any clip retiming; regenerate dependent timing tables after changes.
+- Confirm the experience-owning group/user owns or has permission for every animation asset ID.
+- Inspect every moving prop's Motor6D/attachment, mass, collision and query flags.
+- Measure track count, procedural work and effect count on a low-end phone with multiple players/pets in view.
