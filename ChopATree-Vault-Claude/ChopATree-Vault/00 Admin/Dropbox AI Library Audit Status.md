@@ -1016,3 +1016,20 @@ The cross-cutting observations:
 - Damage/status-effect math needs a single documented order of operations and one owner per affected stat. Do not allow multiple systems to write WalkSpeed/Health independently.
 
 This 41/41 mark refers to summary-level review, not implementation or verification of all examples.
+
+
+### Economy Design Deep Dive — complete 7/7 summary and selected deep review — 2026-12-25
+
+All seven notes in 48 Economy Design Deep Dive have now been inventoried and reviewed at summary level. Four core documents were also read in detail: Pricing Curves and Upgrade Costs; Economy Telemetry and Balancing Live; Currency Architecture - Soft Hard and Event Currencies; Player-Driven Trading Economies. Earlier passes read the detailed simulation and drop-table/pity guides.
+
+Key additions from the deep review:
+- Every upgrade track needs a cost curve and a benefit curve. Compare income upgrades by payback time and power upgrades by time saved on content. Compute a greedy purchase path across all affordable tracks to identify one track dominating the rest.
+- Coarse price rounding can unintentionally steepen an exponential curve. Keep unrounded values in analysis, apply one documented rounding rule, then test monotonicity after rounding.
+- Economy telemetry should be logged once from the authoritative transaction/wallet point, after the actual state change succeeds. Keep stable transaction type/SKU identifiers.
+- Track hours of income held, median/p90 time-to-afford, sink/faucet ratio, item supply, and conversion funnels by progress cohort rather than whole-population averages. Player mix changes can create Simpson's-paradox-like misleading trends.
+- A custom telemetry backend is not automatically necessary. Check whether built-in analytics can answer the question before building extra data collection/storage.
+- Each currency should have a distinct purpose. The current Chop A Tree design has one approved gameplay coin economy; do not add event/hard/secondary currencies or conversions without a new owner-approved design.
+- Currency conversion can create arbitrage loops when the product of best-case conversion rates around a cycle exceeds 1. Test conversion graphs before approving any multi-currency system.
+- Player trading changes the economy: item copies accumulate, price manipulation and scams become operational burdens. The reference itself advises against player markets for power-progression games and small teams without moderation capacity. Trading is not in current Chop A Tree scope; do not implement or plan it without explicit approval.
+- The Economy Simulation and Progression Analysis Standard was expanded with upgrade payback/competing tracks, price rounding/monotonicity, cohort telemetry and currency/trading scope safeguards.
+
