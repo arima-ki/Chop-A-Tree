@@ -242,3 +242,41 @@ Do not add fake remotes merely to increase the number of detection signals. The 
 - Runtime cooldown/temporary state should be keyed by Player or UserId and cleaned up when the player leaves.
 - Identity-verification flags are not a substitute for gameplay validation or moderation evidence.
 
+
+
+## 18. Remote transport and replication contracts
+
+- Create remotes from one server-owned registry/bootstrap path; document direction, payload schema, frequency and owner for each.
+- Treat every incoming payload as unknown. Apply rate limit first, then shape/type, finite/range/length, ownership/state/distance checks, then mutate.
+- Do not use RemoteFunction:InvokeClient for critical server workflows. A client may never answer; use an event/reply protocol with timeout only when a response is genuinely needed.
+- UnreliableRemoteEvent is only for replaceable, loss-tolerant presentation updates. Spawns, despawns, inventory changes, rewards and other state transitions require reliable/canonical state.
+- Every state value has one primary replication channel. Avoid sending the same state through attributes, remotes and value objects independently.
+- Attributes can make persistent state available to late joiners, but the server writes them; clients never set an attribute expecting the server to accept it.
+- Late joiners need a full current snapshot or a reliable state source, not only events that happened before they joined.
+
+## 19. Streaming and per-player relevance
+
+- Keep Workspace streaming enabled unless an approved technical reason demonstrates otherwise.
+- Use atomic streaming for models that must arrive as a complete gameplay unit; persistent streaming is reserved for small, essential objects.
+- Client code must handle instances that have not streamed in, stream out, or are replaced after a yield.
+- Do not put every map/biome asset in ReplicatedStorage merely for convenient lookup; client memory and join cost matter.
+- If replicated entity counts grow, measure bandwidth and memory before building custom interest management.
+- For custom per-player relevance, use enter/leave hysteresis, reliable lifecycle messages and a fresh snapshot on entry; recompute after teleport/respawn.
+- Never rely on an unreliable despawn to remove canonical state.
+
+## 20. Prediction and reconciliation boundary
+
+- The client may predict immediate presentation (swing animation, sound, local hit spark) to hide latency.
+- The server remains authoritative for hit confirmation, damage, cooldown, currency, inventory and progression.
+- Give predicted requests sequence IDs where reconciliation is needed; acknowledge the last processed request and reconcile displayed values against server state.
+- Rejected predictions must roll back cleanly and be measured; do not hide repeated server rejection.
+- Never predict a purchase grant or irreversible inventory change as if it were confirmed.
+- Avoid importing a combat prediction architecture into unrelated chopping/carrying systems without a demonstrated latency problem.
+
+## 21. Framework and ECS adoption gate
+
+- Prefer the existing project structure and small modules unless a measured problem justifies a framework.
+- Do not introduce Knit, Matter, ECS, custom replication or Parallel Luau merely because a reference build uses it.
+- Any new dependency needs maintenance, licence, API, security, integration and mobile-cost review.
+- ECS is limited to a subsystem whose entity/behavior complexity justifies it; profile and document explicit system order and replication ownership.
+- No architecture migration is approved by this standard alone.
