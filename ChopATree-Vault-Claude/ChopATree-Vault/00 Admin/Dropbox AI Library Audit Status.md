@@ -1691,3 +1691,47 @@ These files are original project documentation informed by the source material. 
 7. Reconcile the resulting standards with the current Chop A Tree implementation and decisions. Documentation integration does not itself fix or verify the game.
 
 **Status remains PARTIAL.** This pass adds concrete original documentation and a retrieval map, but the complete four-folder audit is not yet finished.
+
+
+### 3D modelling, rigging and animation review — continuation 2026-12-25
+
+A fresh inventory pass listed the 14 3D Modeling root notes, nine rig-family folders, animation fundamentals/rigging/authoring/systems/pipeline/gotcha/snippet sections and the 19 Concept Sheets rig-sheet directory.
+
+Selected full-text notes reviewed at section/checklist level:
+- Modeling Fundamentals for Games; Low-Poly and Stylized Modeling; Modular Environment Kits; Exporting and Validating Models for Roblox; Mesh Optimization for Mobile; UV Unwrapping; Blender Workflow for Roblox Creators.
+- Skeleton Library.
+- Animator Deep Dive; Markers and Events; Rigging in Blender; Exporting FBX vs GLB; Weight Painting and Skinning for Roblox; Animation Quality Standard; VFX Timing with Animation; Performance and Memory.
+- Blender 5 Python Gotchas for Headless Builds.
+
+Additional project-relevant findings:
+- Budget triangles, unique meshes, material variety, texture memory, transparency overdraw, instance count, collision and culling together. Triangle count alone is not a mobile performance estimate.
+- Establish final scale, a character proxy, a documented forward/up axis and a pivot/origin convention before modelling a production asset.
+- Repeated assets should reuse one imported mesh and shared materials; split geometry where culling, collision or material behavior needs independent control.
+- Use modular grid/pivot rules for environment kits; keep contact edges clean and hide seams with deliberate trim/overlap.
+- Treat UVs and textures as an explicit pipeline: one validated UV set where applicable, no accidental UV stretch, shared atlases/trim sheets and texture resolution justified by actual camera distance.
+- For rigs, preserve stable hierarchy, joint/bone names, rest pose, orientation and bone roll. Test a small calibration export before producing many clips.
+- Keep transforms applied and use one consistent scale/axis correction method. Do not stack export/import corrections to hide a source-scene problem.
+- Skin weights need normalization and a deliberate influence limit; rigid props should attach to the rig rather than be unnecessarily skinned.
+- Animation markers coordinate local presentation only. Gameplay timing/rewards remain server-owned; marker listeners and tracks need bounded lifecycle cleanup.
+- Animation LOD may reduce cosmetic pose/effect work, never authoritative gameplay state.
+- Blender headless scripts are version-sensitive and context-sensitive. A static code review does not prove they execute successfully.
+
+### Concept-sheet and binary asset limits
+
+- The Dropbox file-preview service returned preview entries for five rig-sheet PNGs: Skeleton Library overview, R15_Blocky, Quadruped_Wolf, Bird_Winged and Spider_8Leg. This confirms the preview assets are present; it does not establish full visual/technical review of every concept sheet.
+- A separate attempt to obtain the actual binary payloads was not completed. The nine rig families' .blend/.fbx/.glb inventory and metadata remain recorded in the Animation and Rig Integration Standard, but the binary files were not parsed/opened.
+- No Blender script was run. No model/rig was imported into Roblox. No animation was played in a test place. Scale, pivots, bone weights, mesh integrity, animation tracks and mobile performance remain UNVERIFIED.
+
+### API/engine reference follow-up
+
+Selected Atlas entries reviewed in this pass: DataStore, UpdateAsync, RemoteEvent, RemoteFunction, ProximityPrompt, Animator, GetPartBoundsInBox, Heartbeat and ProcessReceipt. They reinforce the existing project standards:
+- Use UpdateAsync/session ownership for shared profile state; transform callbacks must be deterministic, non-yielding and safe to re-run.
+- Use RemoteEvents for asynchronous action/state messages; use RemoteFunctions only where a synchronous response is truly needed and a yielding/timeout design is understood.
+- ProximityPrompt is useful for deliberate cross-device player actions, but server-side range/state/ownership checks remain mandatory.
+- Bounding-box spatial queries can produce broad/false overlap candidates; use exact geometry/line-of-sight checks where the gameplay rule requires precision.
+- Animator setup, animation replication and frame-phase behavior are version-sensitive; verify current official docs before changing implementation.
+- ProcessReceipt must have one authoritative assignment and a durable idempotent grant path.
+
+The API Atlas and Engine Reference Cards remain large collections. This was a targeted retrieval pass, not a claim that every entry has been read. Static API snapshots are dated and are not a substitute for current Creator documentation.
+
+Coverage remains **PARTIAL**. Text review, metadata inventory, image preview, binary parsing, Blender execution, Roblox import and runtime/mobile testing are separate evidence categories.
