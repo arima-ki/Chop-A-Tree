@@ -645,3 +645,21 @@ Key transferable lessons:
 
 The AI Production Quality Gates document was expanded with an original project-specific objective-gates-before-subjective-review standard.
 
+
+
+### MCP/pipeline and production section completion — 2026-12-25
+
+Additional cross-check confirms:
+- **16 MCP and Agents: 15/15** root documents reviewed at summary/checklist level, including MCP, Studio/Blender workflows, multi-agent coordination, shared-place safety, guardrails, repo layouts, custom bridges and case study.
+- **17 Pipelines: 15/15** documents reviewed at summary/checklist level, including code CI, asset uploads, art/character, environment, data/config, UI, localization, audio, live content and release.
+- **13 Production and Case Studies: 19/19** documents reviewed at summary/index level, including the Lessons Learned Index. Some case studies were summarized rather than deeply re-executed.
+
+Production lessons most relevant to Chop A Tree:
+- Never use shared-place Undo as agent rollback; take narrow snapshots and maintain independent version history.
+- Schedule playtests and explicitly distinguish Edit-verified/compile-verified from Play-tested/Live-verified.
+- Keep backups, imported sources and generated archives out of the shipped place.
+- Measure loaded → ready → playable and replicated content/instance count from the first published test.
+- Set progression/pacing targets in player minutes before rebuilding the map.
+- One owner/path boundary per workstream; written contracts and handoffs before parallel work.
+- Asset build pipelines must preserve source, deterministic exports, idempotent installs, manifests, per-success upload IDs and rollback.
+
