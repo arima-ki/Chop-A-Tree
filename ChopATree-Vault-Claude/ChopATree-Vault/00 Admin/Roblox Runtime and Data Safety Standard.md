@@ -204,3 +204,21 @@ Treat inventory ownership as saved data, not as a folder full of visible Roblox 
 - Content removal/renaming is a schema migration decision. Do not drop an unknown item or invent a flat refund; use an explicit old-ID mapping or documented compensation based on the prior authoritative value.
 
 This standard applies to Chop A Tree axes, pets, seeds, stored stumps and any future persistent items, while the exact item schema remains defined by the Master Guide and the current backend.
+
+
+## 13. Multi-resource transactions must be all-or-nothing
+
+When one action changes more than one kind of player data (for example, selling an item for currency, hatching an egg for currency into a pet, converting a stump into a seed, or granting a product containing coins and items):
+
+1. Validate all inputs, ownership, quantities, capacity, current state and numeric bounds.
+2. Calculate the complete result without mutating the profile.
+3. Decide the exact fallback before applying anything. For example, if an item grant cannot fit, define an approved deterministic alternative; do not improvise a fallback halfway through the grant.
+4. Apply all profile mutations synchronously through the authoritative profile service, with no yielding between the final check and state change.
+5. Record an idempotency/transaction key in the same durable profile mutation where the platform flow requires one.
+6. Only then publish success to the client or acknowledge an external purchase.
+
+Never remove/sell an item and then ignore a failed currency-credit return. Never grant the first item in a bundle, fail on the second, and return a retry decision unless the first grant is itself idempotently recorded. A retry must not duplicate any earlier part of the transaction.
+
+For a sale, use a transaction result that reports the actual amount credited (including cap/overflow handling); consume the item only when the credit policy has been satisfied. For a multi-item reward, pre-validate every item and either commit the full result or use an explicit, deterministic alternative for every item that cannot fit.
+
+These rules complement the one-writer profile architecture. A synchronous Lua function is not automatically an atomic durable transaction: it prevents other Luau tasks from interleaving before a yield, but the profile save and external acknowledgement still need their own failure/retry protocol.
