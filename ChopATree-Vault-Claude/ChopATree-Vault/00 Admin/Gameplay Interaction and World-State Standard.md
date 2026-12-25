@@ -168,3 +168,26 @@ Any generic recommendation in this document must yield to the active design auth
 ## Source note
 
 Original Chop A Tree-specific synthesis of the owner-supplied Gameplay Systems, Architecture/Networking, Data/Persistence, Physics, Anti-Exploit and AI-agent references. All version-sensitive API claims require current official Roblox documentation checks before implementation.
+
+
+## 11. Carrying world objects is not player-to-player carrying
+
+A stump or tool attached to a character is a world-object carry, not a player-grab mechanic.
+
+- Keep the server as the owner of logical state (which player holds which object, object UID, legal state transitions and any theft/drop outcome).
+- Do not import player-grab escape systems, victim controls or long-lived player-to-player weld behaviour into the stump system.
+- If a physical model is attached to a character, use an intentional grip/attachment and configure mass/collision/touch/query behaviour so it cannot push, snag or damage other players.
+- A decorative carried model may be a client-side visual driven by the server-confirmed Held state, provided it cannot change object ownership or position used for rewards.
+- If the shared world model is physically attached, network ownership and replication must be tested with two or more clients. Never let the holder's client-owned physics position decide item ownership or value.
+- On drop/store/death/disconnect, one server transition releases the item, restores its intended physics flags and sets the authoritative world position/state.
+
+## 12. Destruction and debris
+
+For tree chopping and other approved breakable world objects, decide whether fragments affect gameplay.
+
+- If fragments are cosmetic, the server makes one authoritative state change (for example, the tree reaches a broken/removed state); clients create short-lived pooled debris locally.
+- If fragments affect paths, collision, ownership or rewards, the server must own those results and use a tightly bounded object count.
+- Do not replicate dozens of free physics fragments for a common tree chop when the same feedback can be represented with a short client-only burst.
+- Debris has a hard lifetime, active-count cap, collision/query/touch settings and cleanup owner.
+- The actual tree removal/stump creation/coin reward remains one server-owned transaction and must not depend on the debris simulation.
+
