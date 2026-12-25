@@ -1842,3 +1842,34 @@ The source material adds important distinctions: static type annotations do not 
 An original project-specific companion, `00 Admin/Luau Architecture and Runtime Reliability Standard.md`, was added and linked from AI Start Here and the AI Engineering Retrieval Map. It preserves the project's existing architecture and does not introduce a new framework/dependency.
 
 **Count correction:** The prior Engine Reference Cards pass listed 24 cards; the Luau folder pass adds eight more, for 32 targeted full-card fetches/inspections recorded across this continuation. The total 148-card corpus is still not fully reviewed.
+
+
+### Architecture and networking source review — additional pass
+
+The following ten full notes in 62 Engine Reference Cards / 03 Architecture and Networking were fetched and inspected:
+- Client-Server Model.
+- Server Authority and Validation.
+- RemoteEvents RemoteFunctions and Unreliable Remotes.
+- Remote Abuse Patterns and Rate Limiting in Practice.
+- Server Lifecycle and Shutdown.
+- Network Ownership.
+- Instance Streaming.
+- Replication Rules.
+- Cross-Server Messaging.
+- Teleporting and Multi-Place Games.
+
+The source material reinforces several important distinctions now reflected in the project standards:
+- The server and each client run separate DataModels; module state is not shared across the boundary.
+- Server authority must include runtime validation, not merely type annotations.
+- Remote type should match delivery needs; reliable state changes must not be sent through a lossy channel.
+- Rate limiting should occur before expensive work; numeric and instance payloads need finite/range/ownership/location checks.
+- PlayerRemoving and BindToClose can overlap; saves must be serialized/idempotent and shutdown needs a deadline.
+- Client-owned physics can be manipulated; critical interactions must be independently validated on the server.
+- Instance Streaming changes client visibility, not security; client code must handle stream-out and late arrival.
+- Replication is not an instantaneous transaction; late joiners need a canonical state path.
+- MessagingService is best-effort notification; MemoryStore is temporary coordination; neither replaces durable profile state.
+- Teleport data from the client is not trusted for currency, rewards or authority; server-side validation and durable state must carry the transaction.
+
+The existing Data Security and Multiplayer Verification Standard was extended with original project rules for network ownership, streaming-safe clients, replication and cross-server coordination. No new cross-server gameplay feature or teleport architecture is approved by this documentation update.
+
+No cross-server, teleport or LIVE service test was run.
