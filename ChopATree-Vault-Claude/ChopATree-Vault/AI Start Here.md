@@ -158,3 +158,26 @@ See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]]
 
 - [[00 Admin/Data Security and Multiplayer Verification Standard|Data Security and Multiplayer Verification Standard]] — profile lifecycle, session locking, idempotent rewards, migrations, remote validation, abuse tests and multiplayer acceptance evidence.
 - [[00 Admin/Mobile UI and Player Experience Standard|Mobile UI and Player Experience Standard]] — touch-first layouts, safe areas, accessibility, HUD feedback, shop/inventory interactions and onboarding verification.
+
+- [[00 Admin/Chop A Tree Roblox Engineering Field Manual|Chop A Tree Roblox Engineering Field Manual]] — cross-cutting Luau/runtime, security, persistence, economy, gameplay state, mobile performance, assets, QA and AI-agent workflow reference distilled into original project guidance. See [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]] for source-review coverage and remaining gaps.
+
+
+## Dropbox-derived engineering references — 2026-12-25
+
+For gameplay, data, security, persistence, performance and test design, use:
+- [[00 Admin/Roblox Engineering Field Manual - Gameplay Data Security and Testing|Roblox Engineering Field Manual]] — project-specific engineering rules and implementation checks.
+- [[00 Admin/AI Engineering Retrieval Map|AI Engineering Retrieval Map]] — routes tasks and symptoms to the correct standards and source files.
+- [[00 Admin/Dropbox AI Library Audit Status|Dropbox AI Library Audit Status]] — records what source material was reviewed, what was integrated and what remains incomplete.
+- [[00 Admin/Pet and Egg System Engineering Readiness|Pet and Egg System Engineering Readiness]] — technical readiness requirements for the approved Egg Shop without inventing missing pet design.
+
+These are original Chop A Tree references informed by the owner's external library. They do not replace Master Guide v1.4 or current code evidence. For any implementation, inspect the relevant current system and verify version-sensitive Roblox APIs against current official documentation.
+
+- [[00 Admin/AI Engineering Retrieval Map|AI Engineering Retrieval Map]] — task-to-source routing so agents find the relevant project decisions, current code, engineering standards, tests and handoff requirements before editing.
+
+- [[00 Admin/3D Asset VFX Audio and Mobile Integration Standard|3D Asset, VFX, Audio and Mobile Integration Standard]] — production gates for modelling, export/import, reuse, rigs, effects, sound and mobile performance.
+
+- [[00 Admin/Luau Architecture and Runtime Reliability Standard|Luau Architecture and Runtime Reliability Standard]] — strict typing, module boundaries, scheduling, event cleanup, error handling and performance.
+
+- [[00 Admin/Six Biome Worldbuilding and Art Direction Workflow|Six Biome Worldbuilding and Art Direction Workflow]] — plans the six approved biome environments without inventing themes; covers composition, collision, materials, streaming and mobile validation.
+
+- [[00 Admin/Mobile Rustudio Change Safety Standard|Mobile Rustudio Change Safety Standard]] — safe inspect/edit/save/test handoffs for the mobile-only Studio workflow.

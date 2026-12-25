@@ -1585,3 +1585,1091 @@ The four Dropbox root folders are inventoried, but the full source library is no
 - No Roblox place/scripts/assets/DataStores/live configuration were changed as part of this knowledge audit.
 
 The correct status remains **PARTIAL — high-value production principles have been extracted and integrated, but exhaustive source-by-source and asset-by-asset verification is not complete**. Do not mark this audit complete until every remaining source is either reviewed or explicitly excluded with a documented reason, all relevant asset payloads are inspected/tested, and the final standards are reconciled against current Chop A Tree code and approved design.
+
+
+### Restarted review and first knowledge-base integration — 2026-12-25
+
+The audit was restarted against the live Dropbox source after the owner requested continuation. This entry records only the new work actually performed in this pass.
+
+#### Live source checks
+
+- Reconnected to the Dropbox account and refreshed folder listings for the four supplied root folders.
+- Reconfirmed that AI Agent Knowledge contains large topic folders including 09 Gameplay Systems (41 root notes), 04 Data and Persistence (15), 22 Anti-Exploit and Security (12), 41 Multiplayer Services (7), 12 Performance Testing and Debugging (30), 62 Engine Reference Cards (39 root entries including six subfolders), 57 API and Concept Atlas, 19 Concept Sheets, 08 Animation and 45 Procedural Blender Assets.
+- The Skills folder still shows six category folders with no files in the recursive listing.
+- Read full extracted text for selected high-value references in gameplay economy, inventory, RNG, carrying/physics, DataStore fundamentals, session locking, autosave/shutdown, purchase receipts, client boundary, economy duplication, remote fuzzing and mobile optimization. Tool output was used to extract section structure, core rules and checklists; this is a focused review batch, not proof that every paragraph in every file has been read.
+- Confirmed the worked inventory/shop/leaderboard example notes explicitly label their code as reviewed but not run. Their example code must not be treated as tested production code.
+
+#### New original project-side knowledge base
+
+Created:
+- `00 Admin/Chop A Tree Roblox Engineering Field Manual.md`
+
+The manual turns transferable findings into original Chop A Tree engineering rules. It covers the server/client boundary, Luau module structure, strict runtime validation, remotes, yielding and atomic transactions, profile persistence/session ownership, migrations, economy/inventory/receipts, server RNG, gameplay state machines, mobile performance, asset integration, UI/animation/VFX/audio separation, debugging, test evidence, AI-agent workflow and a system-by-system application map.
+
+It is an original synthesis and project reference, not an implementation claim. It does not override the Master Guide or approve features. It does not mean any code in the Dropbox examples was imported or tested.
+
+#### Repository state
+
+- Working branch: `docs/dropbox-knowledge-audit-batch-01`
+- The field manual was committed to that branch.
+- No Roblox place, Rustudio script, asset, DataStore, live setting or production economy was changed.
+- No Dropbox source folder was copied or modified.
+- The owner already retains their own Dropbox/local copy; the repository receives the project-specific operational knowledge needed by agents, not a duplicate source archive.
+
+#### Next audit batches
+
+1. Continue full-text review of remaining high-value API/Concept Atlas and Engine Reference Cards, verifying current APIs against official Roblox documentation when a concrete implementation depends on them.
+2. Review remaining 3D modelling, rigging, animation, concept-sheet and Blender materials; inspect binary assets separately from text notes.
+3. Complete the specialised UI, multiplayer, testing, monetization and live-operations source review, prioritising documents not already covered by previous batches.
+4. Review AI Agent Vault index/router/symptom/template sections and the remaining Complete Agent Optimization commands, agents, hooks and benchmark artifacts. Do not execute untrusted scripts or claim benchmark reproduction without a controlled run.
+5. Continue converting useful findings into original, linked Chop A Tree documentation and reconcile them against current project code and approved design.
+
+Status remains **PARTIAL**. The manual is a meaningful first integration, not completion of the four-folder audit.
+
+
+
+## Restarted source review and knowledge integration — 2026-12-25
+
+The owner explicitly requested that the work continue from the source library and that useful knowledge become readily retrievable by both ChatGPT and Claude. The review was restarted against the live Dropbox connection rather than treating prior summaries as proof of completion.
+
+### Fresh source reads in this pass
+
+The following full source documents were fetched and their main sections inspected, beyond their short summaries:
+
+- AI Agent Knowledge / 24 Worked Builds:
+  - Saved Inventory End to End (full document fetched; source explicitly labels code as reviewed but not run).
+  - Shop with Game Passes and Developer Products End to End (full document fetched; code and receipt workflow inspected).
+  - Global Leaderboards End to End (full document fetched; data-budget and monotonic-score patterns inspected).
+- AI Agent Knowledge / 09 Gameplay Systems:
+  - Economies and Currencies.
+  - Tools and Inventory Systems.
+  - Progression Levels and Unlocks.
+  - RNG Drops and Luck Systems.
+- AI Agent Knowledge / 04 Data and Persistence:
+  - DataStore Fundamentals.
+  - Session Locking and Profile Libraries.
+  - Saving Correctly - Autosave and BindToClose.
+- AI Agent Knowledge / 22 Anti-Exploit and Security:
+  - How Exploits Work - The Client Boundary.
+  - Economy Exploits - Dupes Races and Purchase Abuse.
+- AI Agent Knowledge / 12 Performance Testing and Debugging:
+  - Mobile and Low-End Optimization.
+  - Testing Strategies and Frameworks.
+
+The folder-level listings were also refreshed for the 09 Gameplay Systems, 04 Data and Persistence, 22 Anti-Exploit and Security, and 12 Performance Testing and Debugging directories. This confirms the listed note names, but does not mean every note in those directories was read in full.
+
+### New original documentation committed to an audit branch
+
+Branch: `docs/dropbox-knowledge-audit-batch-01`
+
+1. `00 Admin/Roblox Engineering Field Manual - Gameplay Data Security and Testing.md`
+   - Consolidates the transferable technical principles into a Chop A Tree-specific manual: server authority, remote validation, transaction safety, inventory, RNG, session ownership, persistence, receipts, state machines, physics, mobile performance, UI, Luau structure, testing and agent workflow.
+   - Includes a project application map for plots, trees, stumps, hauling, economy, eggs/pets, shops and data.
+2. `00 Admin/AI Engineering Retrieval Map.md`
+   - Routes both agents from common tasks/symptoms to the project standards and source areas they must inspect.
+   - Defines a mandatory task packet, handoff format, stop conditions and evidence discipline.
+
+These files are original project documentation informed by the source material. They do not copy the Dropbox vault or claim that its code samples were tested. The source's own licence is retained as a constraint on redistribution; the owner can still keep and use their downloaded source folder locally while this repository stores the original project-specific application.
+
+### Verification and limits
+
+- Dropbox reads succeeded for the documents listed above.
+- GitHub confirmed the audit branch and both new file commits.
+- No source Python, shell, AWK, PowerShell or hook scripts were executed.
+- No source Luau example was imported into the live game or treated as tested code.
+- No Blend/FBX/GLB binary was imported or runtime-tested in this pass.
+- No Rustudio edits, Roblox place changes, DataStore operations, publishing, production configuration changes or spending occurred.
+
+### Next source-review priorities
+
+1. Continue deep review of the remaining high-value 09 Gameplay Systems, 04 Data and Persistence, 22 Anti-Exploit, 12 Performance and 05 UI/UX documents, especially full implementation sections rather than TL;DR alone.
+2. Review the remaining end-to-end worked builds relevant to Chop A Tree (pets, inventory, shops, progression, leaderboards, rewards and persistence), while treating all code as unrun until independently tested.
+3. Continue targeted review of 57 API and Concept Atlas and 62 Engine Reference Cards; verify current platform facts against official Roblox documentation at implementation time.
+4. Review AI Agent Vault indexes, symptom routing, remaining skill companion notes, templates and open questions.
+5. Finish Complete Agent Optimization review by inspecting remaining agents, hooks, benchmark corpus and missing package components; do not execute untrusted code.
+6. Inspect asset metadata and binary files in a separate controlled asset-review phase; distinguish source inspection, parsing, import, runtime and mobile-performance evidence.
+7. Reconcile the resulting standards with the current Chop A Tree implementation and decisions. Documentation integration does not itself fix or verify the game.
+
+**Status remains PARTIAL.** This pass adds concrete original documentation and a retrieval map, but the complete four-folder audit is not yet finished.
+
+
+### 3D modelling, rigging and animation review — continuation 2026-12-25
+
+A fresh inventory pass listed the 14 3D Modeling root notes, nine rig-family folders, animation fundamentals/rigging/authoring/systems/pipeline/gotcha/snippet sections and the 19 Concept Sheets rig-sheet directory.
+
+Selected full-text notes reviewed at section/checklist level:
+- Modeling Fundamentals for Games; Low-Poly and Stylized Modeling; Modular Environment Kits; Exporting and Validating Models for Roblox; Mesh Optimization for Mobile; UV Unwrapping; Blender Workflow for Roblox Creators.
+- Skeleton Library.
+- Animator Deep Dive; Markers and Events; Rigging in Blender; Exporting FBX vs GLB; Weight Painting and Skinning for Roblox; Animation Quality Standard; VFX Timing with Animation; Performance and Memory.
+- Blender 5 Python Gotchas for Headless Builds.
+
+Additional project-relevant findings:
+- Budget triangles, unique meshes, material variety, texture memory, transparency overdraw, instance count, collision and culling together. Triangle count alone is not a mobile performance estimate.
+- Establish final scale, a character proxy, a documented forward/up axis and a pivot/origin convention before modelling a production asset.
+- Repeated assets should reuse one imported mesh and shared materials; split geometry where culling, collision or material behavior needs independent control.
+- Use modular grid/pivot rules for environment kits; keep contact edges clean and hide seams with deliberate trim/overlap.
+- Treat UVs and textures as an explicit pipeline: one validated UV set where applicable, no accidental UV stretch, shared atlases/trim sheets and texture resolution justified by actual camera distance.
+- For rigs, preserve stable hierarchy, joint/bone names, rest pose, orientation and bone roll. Test a small calibration export before producing many clips.
+- Keep transforms applied and use one consistent scale/axis correction method. Do not stack export/import corrections to hide a source-scene problem.
+- Skin weights need normalization and a deliberate influence limit; rigid props should attach to the rig rather than be unnecessarily skinned.
+- Animation markers coordinate local presentation only. Gameplay timing/rewards remain server-owned; marker listeners and tracks need bounded lifecycle cleanup.
+- Animation LOD may reduce cosmetic pose/effect work, never authoritative gameplay state.
+- Blender headless scripts are version-sensitive and context-sensitive. A static code review does not prove they execute successfully.
+
+### Concept-sheet and binary asset limits
+
+- The Dropbox file-preview service returned preview entries for five rig-sheet PNGs: Skeleton Library overview, R15_Blocky, Quadruped_Wolf, Bird_Winged and Spider_8Leg. This confirms the preview assets are present; it does not establish full visual/technical review of every concept sheet.
+- A separate attempt to obtain the actual binary payloads was not completed. The nine rig families' .blend/.fbx/.glb inventory and metadata remain recorded in the Animation and Rig Integration Standard, but the binary files were not parsed/opened.
+- No Blender script was run. No model/rig was imported into Roblox. No animation was played in a test place. Scale, pivots, bone weights, mesh integrity, animation tracks and mobile performance remain UNVERIFIED.
+
+### API/engine reference follow-up
+
+Selected Atlas entries reviewed in this pass: DataStore, UpdateAsync, RemoteEvent, RemoteFunction, ProximityPrompt, Animator, GetPartBoundsInBox, Heartbeat and ProcessReceipt. They reinforce the existing project standards:
+- Use UpdateAsync/session ownership for shared profile state; transform callbacks must be deterministic, non-yielding and safe to re-run.
+- Use RemoteEvents for asynchronous action/state messages; use RemoteFunctions only where a synchronous response is truly needed and a yielding/timeout design is understood.
+- ProximityPrompt is useful for deliberate cross-device player actions, but server-side range/state/ownership checks remain mandatory.
+- Bounding-box spatial queries can produce broad/false overlap candidates; use exact geometry/line-of-sight checks where the gameplay rule requires precision.
+- Animator setup, animation replication and frame-phase behavior are version-sensitive; verify current official docs before changing implementation.
+- ProcessReceipt must have one authoritative assignment and a durable idempotent grant path.
+
+The API Atlas and Engine Reference Cards remain large collections. This was a targeted retrieval pass, not a claim that every entry has been read. Static API snapshots are dated and are not a substitute for current Creator documentation.
+
+Coverage remains **PARTIAL**. Text review, metadata inventory, image preview, binary parsing, Blender execution, Roblox import and runtime/mobile testing are separate evidence categories.
+
+
+### Additional source review — animation, modelling, VFX, audio and UI
+
+The restarted pass also fetched and inspected these full source notes beyond prior summary-level coverage:
+
+- **14 3D Modeling:** Exporting and Validating Models for Roblox; Mesh Optimization for Mobile; Modeling Fundamentals for Games.
+- **08 Animation:** Animation Start Here hub, including its reading paths, source labels and warning that code snippets require verification.
+- **07 Lighting VFX and Audio:** VFX Design Playbook; Sound Fundamentals.
+- **05 UI and UX:** Safe Areas and Insets; Responsive UI for Phone Tablet Console and PC; Virtualized Lists and Large Inventories.
+- **18 Rigs and Skeletons:** folder-level inventory refreshed; nine rig family folders remain inventory evidence only, not binary validation.
+
+The source notes emphasize that mesh cost is not only triangle count: unique mesh/texture combinations, draw calls, transparency, texture memory, animation and simultaneous copies all matter. They also distinguish asset authoring, export, import, runtime and mobile performance as separate gates. UI references emphasize safe-area-aware layouts, capability-based input handling and avoiding one fixed desktop layout shrunk indefinitely. These principles are adapted into original project guidance, not imported as external numerical budgets.
+
+### Additional original project document committed on this branch
+
+- `00 Admin/3D Asset VFX Audio and Mobile Integration Standard.md`
+  - Defines asset briefs, silhouette/detail hierarchy, Blender export checks, pivot/scale conventions, mesh reuse, mobile rendering, rig checks, VFX readability/cost, audio permissions/mixing, mobile UI, inventory list performance and asset evidence levels.
+  - Explicitly states that the reference game's measured budgets are not automatically Chop A Tree budgets; our own target-device measurements are required.
+
+The AI Engineering Retrieval Map and AI Start Here page were updated to route modelling, animation, VFX, audio and mobile asset work to this standard.
+
+### Pet system source review
+
+The complete Pet Hatching and Following End to End worked-build note was fetched (approximately 43.8 KB) and its design, data, server, client-following, UI, testing and edge-case sections were inspected. The complete LihFolk Systems - Data and Purchase Guarantees note was also fetched and inspected. Their transferable principles are captured in the original Pet and Egg System Engineering Readiness note. Neither worked build was copied into the game or treated as tested.
+
+### Vault retrieval and API-card review
+
+- `ROUTER.md` was fetched in full; it describes task-to-topic retrieval and section-scoped reading.
+- `SYMPTOMS.md` was fetched in full (approximately 67.9 KB); its index spans camera, lighting, UI/mobile, input, animation/rigs, VFX/audio, physics, remotes, data loss/duplication, monetization, performance, scripts, tooling, modelling, streaming, security and publishing.
+- `Open Questions - Whole Vault.md` was fetched in full (approximately 27.5 KB); it documents disputed, dated and unverified platform facts. This supports the rule to preserve uncertainty and verify current APIs.
+- Selected skill companion notes for system building, DataStore safety and secure remotes were fetched and inspected.
+- Selected API atlas cards for `UpdateAsync`, `RemoteEvent`, `SetNetworkOwner` and `ProcessReceipt` were fetched. Their own content references an October 2026 API snapshot; those entries are retrieval hints, not current API authority.
+
+The complete 57 API and Concept Atlas and 62 Engine Reference Cards remain too large to claim exhaustive full-text review. The new retrieval map directs agents to relevant cards by task, and version-sensitive details must be verified against current Creator Hub documentation.
+
+### Current branch and PR status
+
+The documentation batch is included in the existing draft PR #73, branch `docs/dropbox-knowledge-audit-batch-01`. PR #73 is open and unmerged. The branch includes the original engineering manual, retrieval map, pet/egg readiness note, asset/VFX/audio/mobile standard, audit status update and AI Start Here links. Mergeability was not returned by the latest API snapshot (null); do not describe it as mergeable until GitHub confirms.
+
+No source scripts or hooks were executed. No binary rig assets were opened/imported, no Roblox code was changed, and no live place was modified.
+
+
+### Targeted Engine Reference Cards — additional pass
+
+The following 24 Engine Reference Cards were fetched and inspected at full-card level across this and the preceding continuation:
+- DataStoreService
+- Players
+- RemoteEvent
+- MarketplaceService
+- Animator
+- ParticleEmitter
+- SoundService
+- BasePart
+- Model
+- Workspace
+- UserInputService
+- RunService
+- ProximityPrompt
+- TeleportService
+- CollectionService
+- HttpService
+- TweenService
+- PhysicsService
+- BillboardGui
+- ScrollingFrame
+- GuiService
+- MemoryStoreService
+- Terrain
+- Humanoid
+
+High-value engineering reminders from these cards:
+- DataStore transforms can be retried and must not yield or perform external side effects; save ownership and request budgets matter.
+- Player lifecycle setup must handle players already present when initialization finishes, not only future PlayerAdded events.
+- Remote handlers must validate all client arguments; InvokeClient is unsafe for critical server flow.
+- Purchase handling must have one receipt authority and idempotent durable grants.
+- Animation tracks should be reused and cleaned up; load only when the rig is ready.
+- Spatial query types have different precision and overlap behavior; reuse query parameter objects where appropriate.
+- CollectionService systems must process existing, added and removed instances and clean per-instance connections/state.
+- Input capability is not the same as currently preferred input; UI prompts must adapt and respect processed input.
+- Per-frame work belongs in the correct RunService phase, uses delta time and has explicit cleanup.
+- World-space UI needs finite visibility distances and must not create unbounded overhead.
+- MemoryStore is temporary, not durable player-profile storage.
+- HttpService credentials must stay server-side; requests need error handling and backoff.
+
+**Staleness warning:** These cards contain API names, deprecation guidance, numerical limits and platform behaviors tied to an October 2026 snapshot. Some cards reference newer or changed members. They are useful retrieval hints but are not treated as current official API truth. Before using any specific member/signature/limit, verify it against current Creator Hub API documentation and the actual Studio environment.
+
+This is a targeted card pass, not the full 148-card set. The remaining cards and nested category folders still need review or documented exclusion.
+
+
+### Luau architecture and runtime review — additional pass
+
+The following six reference notes in the 62 Engine Reference Cards / 02 Luau Scripting folder were fetched and inspected in full:
+- Luau Language Essentials.
+- Luau Type System and Strict Mode.
+- Module Scripts and Requiring.
+- Task Library Coroutines and Yielding.
+- Error Handling - pcall xpcall and Promise Patterns.
+- Events Signals and Connections.
+- Parallel Luau and Actors.
+- Luau Performance Patterns with Benchmarks.
+
+The source material adds important distinctions: static type annotations do not validate remote payloads at runtime; ModuleScript caches are per Luau VM; module top-level yields and cyclic requires create initialization hazards; spawned tasks are separate error boundaries; long-lived event connections need explicit ownership/cleanup; deferred events require state revalidation; and Parallel Luau should be used only after profiling and thread-safety analysis.
+
+An original project-specific companion, `00 Admin/Luau Architecture and Runtime Reliability Standard.md`, was added and linked from AI Start Here and the AI Engineering Retrieval Map. It preserves the project's existing architecture and does not introduce a new framework/dependency.
+
+**Count correction:** The prior Engine Reference Cards pass listed 24 cards; the Luau folder pass adds eight more, for 32 targeted full-card fetches/inspections recorded across this continuation. The total 148-card corpus is still not fully reviewed.
+
+
+### Architecture and networking source review — additional pass
+
+The following ten full notes in 62 Engine Reference Cards / 03 Architecture and Networking were fetched and inspected:
+- Client-Server Model.
+- Server Authority and Validation.
+- RemoteEvents RemoteFunctions and Unreliable Remotes.
+- Remote Abuse Patterns and Rate Limiting in Practice.
+- Server Lifecycle and Shutdown.
+- Network Ownership.
+- Instance Streaming.
+- Replication Rules.
+- Cross-Server Messaging.
+- Teleporting and Multi-Place Games.
+
+The source material reinforces several important distinctions now reflected in the project standards:
+- The server and each client run separate DataModels; module state is not shared across the boundary.
+- Server authority must include runtime validation, not merely type annotations.
+- Remote type should match delivery needs; reliable state changes must not be sent through a lossy channel.
+- Rate limiting should occur before expensive work; numeric and instance payloads need finite/range/ownership/location checks.
+- PlayerRemoving and BindToClose can overlap; saves must be serialized/idempotent and shutdown needs a deadline.
+- Client-owned physics can be manipulated; critical interactions must be independently validated on the server.
+- Instance Streaming changes client visibility, not security; client code must handle stream-out and late arrival.
+- Replication is not an instantaneous transaction; late joiners need a canonical state path.
+- MessagingService is best-effort notification; MemoryStore is temporary coordination; neither replaces durable profile state.
+- Teleport data from the client is not trusted for currency, rewards or authority; server-side validation and durable state must carry the transaction.
+
+The existing Data Security and Multiplayer Verification Standard was extended with original project rules for network ownership, streaming-safe clients, replication and cross-server coordination. No new cross-server gameplay feature or teleport architecture is approved by this documentation update.
+
+No cross-server, teleport or LIVE service test was run.
+
+
+### Data and persistence Engine Reference Cards — full folder pass
+
+All 15 notes in 62 Engine Reference Cards / 04 Data and Persistence were fetched and inspected:
+- DataStore Fundamentals.
+- Session Locking and Profile Libraries.
+- Saving Correctly - Autosave and BindToClose.
+- Data Schema Design and Migrations.
+- Data Loss Prevention and Recovery.
+- Schema Migrations - Worked Case Studies.
+- Purchase Data and Receipts.
+- OrderedDataStores and Leaderboards.
+- Global State and Live Config.
+- Player Privacy and Data Deletion.
+- HttpService and External APIs.
+- MemoryStore Service.
+- Open Cloud APIs.
+- Serial-Numbered Limited Items - Atomic Counters.
+- Trading Systems Without Duplication.
+
+High-impact lessons captured:
+- A failed load is never a new profile; no save path exists until load success and session ownership are confirmed.
+- Session leases need fencing tokens; stale sessions must stop writing.
+- Autosave, leave, shutdown and purchase saves must share one serialized ownership path; shutdown saves need a deadline and must wait for outstanding leave saves.
+- UpdateAsync transforms can be retried and must be pure, non-yielding and free of external side effects.
+- Schema migrations must be deterministic, ordered, non-yielding, safe for all historical shapes, and refuse unknown newer schemas.
+- PurchaseId and the durable grant must be committed together; one central ProcessReceipt authority; no success response before durable grant.
+- OrderedDataStores are ranking indexes, not canonical player data; update only when changed and rebuild from profiles.
+- MemoryStore is temporary; MessagingService is best-effort; neither is durable profile storage.
+- Global config needs defaults, validation, refresh rules and kill switches.
+- Player-identifier data must be inventoried across profiles, boards and any external services; deletion requests require authenticated and tested handling.
+- Open Cloud keys must be least-privilege and kept outside scripts; external requests need bounded rate/retry/error handling.
+- Two-profile trading is a distributed transaction problem; its reference pattern is not approval to add trading to Chop A Tree.
+
+The Data Security and Multiplayer Verification Standard now includes original Chop A Tree rules for leaderboard projections, global configuration, privacy/data deletion readiness and an explicit note that trading/gifting/auctions/cross-server transfers remain unapproved.
+
+**Version warning:** These source notes quote October 2026 quotas, request budgets, retention behavior and newer platform APIs. Those numerical/platform details were not copied as authoritative project facts; verify current Creator Hub documentation before implementation.
+
+
+### UI and UX Engine Reference Cards — full folder pass
+
+All 31 notes in 62 Engine Reference Cards / 05 UI and UX were fetched and inspected. Coverage includes:
+- HUD layout and overlap arbitration.
+- Shop/settings/reward menu patterns.
+- Onboarding/first-time experience and tutorial step design.
+- Notification/toast systems.
+- Touch gestures and input ownership.
+- Layout scale/offset/constraints and UI layout objects.
+- UI design systems and style tokens.
+- Accessibility, localization and gamepad/console UX.
+- UI motion and interruption handling.
+- Drag/drop inventories and virtualized lists.
+- Nametags, world-space UI and off-screen objective markers.
+- Figma design frames, property mapping and handoff pipeline.
+- Race HUD, minimap/world map, ScreenGui fundamentals, responsive layouts and declarative UI.
+
+The Mobile UI and Player Experience Standard was extended with original guidance for:
+- A single coordinated HUD layout and notification arbitration.
+- Cross-device input ownership, touch gesture conflict avoidance and cleanup.
+- Semantic/localized notifications with pending/failure/retry states.
+- Accessibility, text expansion and localization.
+- Tween interruption/cancellation lifecycle.
+- Stable-UID drag/drop and efficient list rebinding.
+
+A tutorial-specific source note confirms that steps should have one clear verb/target and complete from a server-known event; the client must not declare tutorial completion. Guidance should be contextual, device-aware and cleaned up/rebuilt after respawn. These principles are recorded in the UI standard; no tutorial flow or UI art direction is approved by this audit.
+
+**Caution:** The source notes contain exact pixel/tap-size recommendations and current API member names. Treat these as design references, not hard-coded project budgets. Verify current engine members and measure on the actual target devices. No UI code was implemented or tested in this pass.
+
+
+### World Building and Art Engine Reference Cards — full folder pass
+
+All 17 notes in 62 Engine Reference Cards / 06 World Building and Art were fetched and inspected:
+- Textures/decals and texture memory.
+- Voxel style kits and modular construction workflows.
+- Collision/physics geometry and grid placement.
+- Art budgets (triangles, draw calls, memory).
+- Zone/biome art direction and world composition.
+- Terrain, materials, MaterialVariants and SurfaceAppearance.
+- Procedural world generation.
+- Water, sky and atmosphere.
+- LOD and model streaming.
+- Roads/rivers/curved paths.
+- Blender modelling, Roblox level design, Parts/Unions/MeshParts.
+
+The 3D Asset, VFX, Audio and Mobile Integration Standard was extended with original project guidance for:
+- Macro-to-micro world building and six-biome visual readability.
+- Separation of visual geometry and simple collision geometry.
+- Texture/material reuse and full asset-cost accounting.
+- LOD and streaming decisions with low-end mobile validation.
+- Reproducible seeded generation, explicitly marked as optional and not approved as a new system.
+
+The source contains numerical recommendations from other projects and platform snapshots (including per-object triangle and texture budgets). Those are not adopted as Chop A Tree limits. The repaired GLB and six-biome map still require their own import, hierarchy, collision, streaming and target-device performance evidence. No binary asset was imported or changed during this text review.
+
+
+### Studio and Workflow Engine Reference Cards — full folder pass
+
+All 14 notes in 62 Engine Reference Cards / 01 Studio and Workflow were fetched and inspected:
+- Version History and Backups.
+- Git and Source Control for Roblox.
+- Explorer Properties and Selection.
+- Creator Store and Toolbox Safety.
+- Testing Modes - Play Run and Multi-Client.
+- Command Bar and Studio Scripting.
+- Places, Universes and Experience Settings.
+- External Tooling (Rojo/Wally/Selene/StyLua).
+- Studio Assistant and AI Tools.
+- Studio Interface Tour.
+- Packages and Asset Reuse.
+- Team Create and Collaboration.
+- Plugins - Using and Writing.
+- Studio Settings and Shortcuts.
+
+Transferable safety lessons include named checkpoints before risky edits, scratch-place inspection of unknown assets, reading every inserted script, separate dev/live environments, multi-client testing for multiplayer, careful shared-place concurrency, explicit source-control ownership, and AI-generated code review rather than blind acceptance.
+
+Most of the reference's operational steps assume desktop Studio, local files, keyboard shortcuts, Command Bar, Rojo/Wally or desktop plugin workflows. They are not directly actionable in the owner's mobile Rustudio environment. A new original `00 Admin/Mobile Rustudio Change Safety Standard.md` was added and linked from AI Start Here and the AI Engineering Retrieval Map. It requires capability checks, read-before-write, one active writer, explicit save/publish/live distinctions, isolated test data and fresh runtime evidence.
+
+No desktop-only tools were assumed available or executed. No unknown plugins, Toolbox scripts or source-library hooks were run.
+
+
+### API and Concept Atlas — second targeted pass
+
+Twenty additional Atlas cards were fetched and inspected, selected for Chop A Tree's purchases, persistence, multiplayer, mobile, rig, animation, VFX and asset pipeline:
+- ProcessReceipt; Developer Products; DataStore; RemoteFunction.
+- MeshPart; glTF and GLB; Texture Memory; Level of Detail.
+- CollectionService; MessagingService; StreamingEnabled.
+- PlayerRemoving; BindToClose; Tween; CharacterAdded; UserInputService.
+- Raycast; Touched; MaterialVariant; EditableImage.
+- Animator; AnimationClipProvider; Motor6D; R15; HumanoidDescription; ApplyDescriptionAsync; CreateHumanoidModelFromDescriptionAsync; CurveAnimation; Dynamic Heads.
+- Beam; Emit; Sound; SoundGroup; Spatial Audio; Atmosphere; Post-Processing.
+- Hitboxes; Quaternions; Slerp; WorldPivot.
+
+The Atlas acts as a cross-reference/index and often points to deeper source notes; it is not a complete API specification. It also contains claims tied to an October 2026 API snapshot and some measured observations from other projects. Those facts are not accepted as current without Creator Hub/runtime verification.
+
+Notable cross-checks:
+- CharacterAdded may precede appearance completion, and setup must account for existing players/characters after initialization yields.
+- Touched can fire repeatedly and should not directly grant rewards without server validation and idempotency.
+- Client input and camera touches overlap; processed-input and active-context checks matter.
+- Model pivots/PrimaryPart ownership must be explicit; a property write that appears to succeed may not control the effective pivot.
+- Animator, Motor6D/AnimationConstraint compatibility and rig ownership must be checked against the actual rig.
+- Particle bursts and audio should be routed through shared quality/mix controls; source per-emitter particle counts are not adopted as Chop A Tree budgets.
+
+This is still a targeted selection, not a full review of the 57 Atlas corpus.
+
+
+### API and Concept Atlas — third targeted pass
+
+Twenty additional Atlas entries were fetched and inspected:
+- Random Seeds; MicroProfiler.
+- InputBegan; GetAttributeChangedSignal; GetInstanceAddedSignal.
+- Triggered; MaxActivationDistance; TouchEnded.
+- FloorMaterial; ChangeState; SetStateEnabled.
+- PreRender; PreSimulation.
+- Workspace; Model; Vector3; Part.
+- ViewportFrame; ScrollingFrame; UIStroke.
+
+Practical takeaways:
+- A deterministic seed only reproduces results when generator code, version and input data are also stable.
+- Profile before optimizing; inspect real frame work and memory.
+- CollectionService added signals do not cover already-tagged instances; process existing instances and removals too.
+- ProximityPrompt activation still needs server distance, ownership and state checks.
+- Touched/TouchEnded are not robust zone-state authorities; use a deliberate spatial/zone resolver.
+- Humanoid state changes may be ownership-side-specific and some settings do not replicate; verify before using.
+- Use RunService phases deliberately; keep render callbacks visual-only and lightweight.
+- Do not save Vector3/CFrame directly in player profiles; serialize explicit primitive components and validate.
+- A ViewportFrame per inventory cell can multiply scene rendering cost; prefer pre-rendered icons unless live 3D preview has clear value.
+- World-space UI needs visibility distance and streaming-safe lookup.
+
+These are index-card reminders, not complete API references. Version-sensitive behavior remains subject to current official documentation and runtime tests.
+
+
+### API and Concept Atlas — fourth targeted pass
+
+Twenty more Atlas entries were fetched and inspected:
+- PathfindingService; Behaviour Trees; Quests; FTUE; Cooldowns; Entity Component System.
+- Thumbnails; ViewportDisplaySize; AnchorPoint; AbsoluteSize; DisplayOrder; ZIndex; AlwaysOnTop; FaceCamera.
+- PromptPurchaseFinished; GetProductInfoAsync; ProximityPrompt; MaxVelocity; Team; GetUserBadgesAsync.
+
+Transferable lessons:
+- Use a small state machine when it is sufficient; do not introduce ECS or behavior trees without a measured/architectural need.
+- Quest/tutorial progress should be stored by stable IDs, not mutable list indices, and completion should be based on trusted gameplay events.
+- Cooldowns that affect rewards or actions are server-timestamped; client prediction is only responsiveness.
+- UI layering is split between ScreenGui DisplayOrder and within-GUI ZIndex; a large ZIndex cannot move a ScreenGui above another.
+- AlwaysOnTop is a gameplay information decision, not just decoration; through-wall indicators can reveal information.
+- ProximityPrompt provides device-aware interaction, but the server still validates distance, ownership and state.
+- Purchase prompt completion events are not the authority for developer-product grants; ProcessReceipt remains the durable grant path.
+- Character rig/presentation APIs may yield and need lifecycle checks; never assume the character remains alive through a yielding appearance operation.
+- Pathfinding, constraints and other simulation systems need bounded update rates; do not calculate paths every frame per agent.
+
+Some Atlas cards refer to APIs that may be renamed, deprecated or changed after their October 2026 snapshot. These cards are navigational hints only.
+
+
+### API and Concept Atlas — fifth targeted pass
+
+Twenty further Atlas cards were fetched and inspected:
+- Low Poly; Bevels; Topology; PBR; Normal Maps; Vertex Colours; Pixel Art; Voxels.
+- Blender; Modular Kits; Retopology; Free Models; Sightlines; Silhouette; Lore.
+- Day-N Retention; Funnels; Login Streaks; Creator Rewards; UGC.
+
+Key lessons:
+- Judge geometry and bevels at actual gameplay camera distance; silhouette and focal readability matter more than evenly distributed polygons.
+- Retopology/decimation output still needs shading, deformation and collision review.
+- Material pipelines must be coherent; do not mix flat hand-painted styling and PBR maps without an intentional material brief.
+- Vertex colors, normals and texture import settings can change the appearance of an otherwise valid GLB/FBX.
+- Modular kits need consistent pivots, grid dimensions and material/texture reuse.
+- Free insertion from the Creator Store does not prove code safety, permission to reuse embedded assets or permission to redistribute.
+- Sightlines should be reviewed from player viewpoints and should not expose unfinished or inaccessible areas.
+- Funnel metrics need versioned definitions; a reordered tutorial changes what the funnel measures.
+- Creator Rewards, UGC and platform monetization details are dated platform policy/market facts and are not treated as current project decisions.
+
+These cards are cross-reference notes, not complete art pipeline or monetization policy documentation. No marketing campaign, UGC feature, login streak or monetization change was approved or implemented by this review.
+
+
+### API and Concept Atlas — sixth targeted pass
+
+Nineteen more Atlas entries were fetched and inspected:
+- ColorShift_Bottom; SetSetting; IntValue; RigidConstraint; ScaleTo.
+- TestEZ; Continuous Integration; PluginGui; Wally; Rojo; Lune.
+- CurrentCamera; PrioritizeLightingQuality; TextChatService; Damage Numbers; Cutscenes.
+- Layered Clothing; Coyote Time; Impact Frames.
+
+Lessons relevant to project decisions:
+- A place-level value object such as IntValue is not a safe substitute for a canonical server-owned profile; also consider number precision and the project's large currency values.
+- Test frameworks and CI can test pure logic but cannot replace engine/runtime and mobile tests.
+- Desktop plugin settings and local tool bridges are not part of the mobile Rustudio workflow.
+- Camera objects are client-local and may be replaced; client camera controllers must rebind.
+- Physics constraints and rig scaling depend on pivots, attachments and ownership; test the actual imported rig.
+- Chat must use platform chat systems and safety controls, not custom player-text remotes.
+- Damage numbers, hit-stop and impact frames are presentation; server-computed gameplay outcomes remain authoritative.
+- Screen-wide flashes and intense motion need comfort/accessibility review.
+- Cutscenes need an exit/restore path for camera, HUD and controls, but no cutscene feature is approved by this reference review.
+- R15/layered-clothing/face systems are not assumed for Chop A Tree custom pets; choose rig type from the approved asset brief.
+
+API and policy statements in the Atlas are dated. No package manager, desktop CI runner, plugin or external tooling was installed or executed.
+
+
+### API and Concept Atlas — seventh targeted pass
+
+Twenty additional entries were fetched and inspected:
+- GetRolesInGroupAsync; Anti-Cheat; PolicyService; Live Ops; R6.
+- Coroutines; InvokeClient; MaterialService; ServerStorage; Haptics.
+- Daily Rewards; RunService; Ragdolls; IKControl; AnimationController.
+- SurfaceLight; Kill Switches; FBX; Paid Random Items; AnimationTrack.
+
+Key findings:
+- Do not use RemoteFunction:InvokeClient for critical server flow; a client that never returns can leave the server yielding.
+- Server-side anti-cheat combines authoritative validation, physical plausibility and proportionate/reversible enforcement; one noisy signal is not proof.
+- PolicyService and paid-random-item rules are compliance-critical and must be checked against current Roblox policy before any monetized random mechanic. Egg Shop design does not imply paid random purchase approval.
+- Daily rewards require server-time logic, idempotent mark-before-grant and durable save; no daily reward feature is approved here.
+- Kill switches and live-ops changes require explicit, auditable controls; no live config was changed.
+- ServerStorage is not replicated to clients; sensitive templates and server-only state must stay out of replicated containers.
+- AnimationController is appropriate for non-Humanoid rigs; one Animator per rig and track cleanup matter.
+- Haptics, camera effects and ragdolls add device/simulation cost; only add them when approved and measured.
+- FBX/GLB export scale and leaf-bone settings must be tested against the actual source rig; the reference's default format choices are not universal.
+
+The API Atlas is still being reviewed in targeted batches. No policy setting, purchase product, daily reward, live-ops event, group permission or gameplay feature was changed.
+
+
+### API and Concept Atlas — eighth targeted pass
+
+Twenty further entries were fetched and inspected:
+- KeyframeSequenceProvider; BillboardGui; Actor; AvatarEditorService; VehicleSeat.
+- AssemblyAngularVelocity; Parallax; Replication; Open Cloud; UnreliableRemoteEvent.
+- ChangeHistoryService; Lerp; Strict Type Checking; Instance; TeleportService.
+- Destroying; Maturity Labels; RequestAsync; TopbarInset; FaceControls.
+
+Lessons captured:
+- UnreliableRemoteEvent is for replaceable/loss-tolerant data only; it may drop or reorder messages and must not carry canonical state.
+- Actor messages are within one server/client execution environment, not network remotes; parallelism is not automatic and requires profiling.
+- Replication is approximate and late joiners need explicit state reconstruction.
+- Instance/Destroying and player/character lifecycle connections need cleanup ownership.
+- BillboardGui/SurfaceGui visibility distance and input behavior should be deliberate; world-space UI can become a large mobile cost.
+- TopbarInset/safe-area values can change at runtime; do not cache one startup measurement.
+- ChangeHistoryService is an edit-time plugin workflow, not a runtime rollback mechanism.
+- Open Cloud credentials, HTTP headers and external request retries require server-side secret handling and least privilege.
+- TeleportService testing has platform-specific limitations; no live teleport test is implied.
+- AvatarEditorService, dynamic head and face controls are optional avatar systems, not required by the current pet/game scope.
+
+Dated age-rating, maturity, platform policy and API rename statements are not adopted as current facts without checking Roblox's current official policy/reference pages.
+
+
+### API and Concept Atlas — ninth targeted pass
+
+Twenty more entries were fetched and inspected:
+- TweenService; WalkSpeed; Bone; Lighting; Cross Product.
+- PrimaryPart; GetProductInfo; LightInfluence; TextureID; CFrame.
+- RemoteEvent; Noclip; ReplicatedStorage; Audio API; Combos.
+- Part0; Spatial Queries; GetNetworkPing; RequiresLineOfSight; ServerRestartScheduled.
+
+Important lessons:
+- WalkSpeed is not trusted server truth; validate actual movement against approved modifiers and physical plausibility.
+- Bone.Transform is animation offset layered over rest pose; inspect rest pose, hierarchy and bone coordinate systems.
+- Explicitly set model PrimaryPart/pivot and test all placement/rotation/scaling operations.
+- ReplicatedStorage contributes to join/client memory; keep only content needed by clients and keep secrets/server templates in ServerStorage.
+- Spatial queries only see instances loaded on the side that runs them; server validation must use server-observed state and account for streaming.
+- Use RemoteEvent for requests/state changes, UnreliableRemoteEvent only for replaceable updates, and never depend on a client return for critical server flow.
+- Prompt LOS, range and parent/attachment placement affect usability; the server still validates action range and state.
+- Animation/physics operations should use the correct RunService phase and be measured, not moved to per-frame callbacks casually.
+- Server restart notifications can support early drain/save coordination, but they are not a replacement for BindToClose or session ownership.
+
+Some API Atlas notes combine official facts, reference-project measurements and recommendations. Each category must be kept distinct; platform values and deprecated names require current verification.
+
+
+### API and Concept Atlas — tenth targeted pass
+
+Twenty additional cards were fetched and inspected:
+- Color3; Drop Rates; Team Create; ViewportSize; Tilemaps.
+- GetRequestBudgetForRequestType; Leaderboards; Battle Pass; ResampleMode; ForceField.
+- TeleportAsync; Teams; Fixed Timestep; KeyframeSequence; Heartbeat.
+- GetMarkerReachedSignal; RemoveAsync; BulkMoveTo; Private Servers; InputAction.
+
+Key lessons:
+- Read/write budgets must inform background DataStore jobs; throttle and stagger rather than burst.
+- Leaderboards are public projections; profile data remains canonical and privacy/deletion requirements apply.
+- Drop rates and economy configuration are product decisions; document and review changes, never silently alter them.
+- InputAction and device-aware binding can unify input, but adoption requires checking current API availability and compatibility with the existing mobile controls.
+- A fixed-step loop is not automatically needed for every game system; use it only for simulation that needs stable time steps.
+- Keyframe markers are presentation timing cues; they must not be the only authority for a reward or damage event.
+- BulkMoveTo is an optimization only after profiling confirms many-part movement is a bottleneck.
+- TeleportAsync is server-side and requires error handling, but Studio/private test limitations mean separate approved test evidence is required.
+- Tilemap and private/reserved-server concepts are not relevant to the current six-biome plot foundation unless product scope changes.
+- Color3 conversion between Roblox and DCC tools must account for color-space differences.
+
+No battle pass, paid random item, teleport, private server, team mode or new input architecture was introduced.
+
+
+### API and Concept Atlas — eleventh targeted pass
+
+Twenty additional entries were fetched and inspected:
+- Flipbooks; WeightCurrent; RopeConstraint; KeyframeMarker; UpdateAsync.
+- Landmarks; BindableEvent; Camera; Exponential Backoff; Weighted Normals.
+- SocialService; Offline Earnings; Sponsored Ads; HipHeight; ApplyImpulse.
+- AnalyticsService; Pose; Terrain; ImageRectOffset; ProfileStore.
+
+Lessons captured:
+- UpdateAsync transforms must be deterministic, non-yielding and side-effect-free because Roblox may retry them.
+- Retry transient failures with bounded exponential backoff and jitter; do not hammer the same service.
+- BindableEvents are local to one side of the client/server boundary and do not replace RemoteEvents.
+- Animation markers are suitable for syncing VFX/SFX, but the server still owns gameplay outcomes.
+- Pose names, Bone/Motor6D hierarchy, rest transforms and pivots must match the actual imported rig.
+- Terrain edits are broad and difficult to reverse; take a verified snapshot and obtain approval before bulk terrain changes.
+- Offline earnings and social invites are separate product systems; the references do not approve adding either to current scope.
+- Analytics should measure approved events and funnels, but no telemetry schema or live analytics configuration was changed.
+- Camera effects are client-only presentation and need cleanup/restoration across respawn and interruption.
+- Surface/texture atlases require padding and pixel-alignment tests to avoid bleed.
+
+No offline earnings formula, social feature, analytics pipeline, terrain modification or sponsored advertising activity was introduced.
+
+
+### API and Concept Atlas — twelfth targeted pass
+
+Twenty more entries were fetched and inspected:
+- SetCore; Script; WaitForChild; AudioPlayer; UIScale.
+- Trim Sheets; ShadowSoftness; ParticleEmitter; StepAnimations; SmoothTime.
+- AnimationPriority; Animation; OnIncomingMessage; Clouds; LocalTransparencyModifier.
+- Tool; GetImageForKeyCode; Rebirth; GlobalShadows; Greyboxing.
+
+Lessons captured:
+- WaitForChild should have a deliberate timeout where an object may never appear; a wait is not proof that a streamed folder is complete.
+- Module and script entry points should be explicit; keep server and client responsibilities separate.
+- UIScale must be controlled and clamped; multiple competing scale controllers cause layout defects.
+- Use shared trim sheets/materials where they preserve art quality; evaluate texture memory and visual readability on phone.
+- ParticleEmitter defaults differ between code-created and Studio-created instances; set relevant properties explicitly and use shared quality caps.
+- Cache animation tracks per Animator/clip and clean up marker/event connections; do not reload every play.
+- Animation priority and marker events coordinate presentation but cannot authorize gameplay.
+- Tool instances are equipped representations, not the canonical inventory; inventory ownership remains in server profile data.
+- Gamepad glyphs should match the connected controller where supported; mobile touch remains the primary tested input.
+- Greybox and playtest the map at real scale before final art.
+- Lighting settings are global and platform-dependent; no art-direction or lighting values were changed.
+
+The Audio API and newer UI/animation members are subject to current engine compatibility checks. No code or assets were changed in this source review.
+
+
+### API and Concept Atlas — thirteenth targeted pass
+
+Twenty more entries were fetched and inspected:
+- Honeypots; Item Duplication; FACS; Retargeting; Player.
+- TintColor; Model Context Protocol; TimePosition; IncrementAsync; StudsPerTile.
+- GetUserSubscriptionStatusAsync; Stamina; AdjustSpeed; Edge Flow; AudioEmitter.
+- ComputeAsync; RegisterKeyframeSequence; LocalScript; BindToRenderStep; DataStoreService.
+
+Lessons captured:
+- Honeypots are signals for probing, not proof by themselves; combine with validated evidence and proportionate enforcement.
+- Duplication defects cluster around retries, yielding, concurrency, disconnects and partial commits; test failure paths, not only success.
+- Player lifecycle tables and cooldowns must key by stable player identity and be cleaned on leave.
+- Retargeting depends on compatible skeleton/rest poses; test the actual target rig, not just the source clip.
+- IncrementAsync is atomic per key but not a substitute for a capped/idempotent transaction where metadata and supply limits must be enforced.
+- Pathfinding ComputeAsync yields and can fail; schedule it at bounded intervals and handle failure.
+- BindToRenderStep is for carefully ordered camera/render work, not heavy gameplay logic.
+- Runtime-generated KeyframeSequence registration may produce temporary IDs; do not ship those as permanent animation assets.
+- DataStoreService is durable storage, but all access must remain centralized behind the approved profile/persistence owner.
+- New Audio API objects need explicit routing/pooling; compatibility must be checked before replacing existing sound systems.
+
+Subscription, paid random-item and monetization API notes are not approvals to add subscriptions, passes or random-purchase systems.
+
+
+### API and Concept Atlas — fourteenth targeted pass
+
+Nineteen additional unique entries were fetched and inspected:
+- Roblox Assistant; Bezier Curves; SurfaceGui; UDim2; Part1.
+- NPCs; Telegraphing; Frame; InputBinding; AudioDeviceInput.
+- Text Filtering; Wave Function Collapse; Subscriptions; DevEx; Tower Defense.
+- Discord; MouseButton1Click; CharacterAppearanceLoaded; Texture.
+
+The KeyframeSequenceProvider card was also rechecked; it had already been counted in the earlier animation/rig pass and is not counted twice.
+
+Lessons captured:
+- SurfaceGui rendering resolution affects memory; per-player content belongs in PlayerGui/local presentation, not a shared world surface.
+- UDim2 Scale/Offset semantics differ between screen and world-space UI; validate at actual viewport and camera distance.
+- NPC behavior should use the least complex state machine/pathfinding approach that meets the design.
+- InputBinding and modern InputAction patterns need compatibility checks before replacing the existing input path.
+- AudioDeviceInput is microphone/voice-chat infrastructure; it is unrelated to the current game systems and requires careful platform safety/privacy treatment.
+- Player-created text must use Roblox text filtering before display to other players.
+- Social/community, Discord, subscriptions, DevEx, battle-pass and monetization entries are informational only; no such feature or spend is approved.
+- KeyframeSequence and appearance loading have lifecycle and permission constraints; test actual assets and owner permissions.
+- World-generation algorithms such as Wave Function Collapse are optional research, not a reason to add procedural generation to the six-biome map.
+
+No external community link, subscription, advertising, UGC, voice chat, text-sharing or monetization feature was enabled.
+
+
+### API and Concept Atlas — fifteenth targeted pass
+
+Seven additional entries were fetched and inspected:
+- GetPartsInPart; ApplyDescription; AutoLocalize; FieldOfView; Kick.
+- Reduced Motion; Metatables.
+
+Key lessons:
+- GetPartsInPart is a more precise but more expensive geometry query than bounds-only queries; select it based on required accuracy and profile.
+- Deprecated appearance APIs may still appear in old notes; use current supported APIs only after checking Creator Hub and the actual engine version.
+- AutoLocalize should not rewrite dynamic values such as player names, timers or numeric counters; format/localize those through controlled client code.
+- Camera FOV should have one owner/stack so sprint, camera shake and other effects do not fight or accumulate.
+- Kick is a lifecycle/security action; use clear messages and release profile ownership safely before destructive account/data operations.
+- Reduced-motion and flash controls are separate accessibility concerns.
+- Metatables and Instances are not durable serialized profile data; convert to validated primitive data and reconstruct runtime objects after loading.
+
+This completes another targeted Atlas slice, not the full 310-entry Atlas. Remaining unreviewed entries and Atlas pagination are still to be checked.
+
+
+### API and Concept Atlas — thirteenth targeted pass
+
+Twenty entries were fetched and inspected:
+- Honeypots; Item Duplication; FACS; Retargeting; Player.
+- TintColor; Model Context Protocol; TimePosition; IncrementAsync; StudsPerTile.
+- GetUserSubscriptionStatusAsync; Stamina; AdjustSpeed; Edge Flow; AudioEmitter.
+- ComputeAsync; RegisterKeyframeSequence; LocalScript; BindToRenderStep; DataStoreService.
+
+Deeper source inspection was performed for Honeypots, Item Duplication, Player, Model Context Protocol, IncrementAsync, DataStoreService, LocalScript, AudioEmitter and ComputeAsync.
+
+Important source-derived points:
+- Honeypots can reveal probing, but one movement anomaly is weak evidence; false-positive-aware enforcement remains required.
+- Item duplication often hides in failure/latency paths. Stable unique item IDs make duplication detectable; test undo, sell/buy, retries, drops, trades and rejoins rather than only successful flows.
+- A player profile reset while a player remains online can be overwritten by the active session; recovery requires safe session ownership handling.
+- Per-player cooldown tables should key by Player/UserId and be cleaned up on leave; do not key by mutable display names.
+- IncrementAsync is atomic per key for integer values, but cannot combine a supply cap and metadata in one operation. It is not a substitute for an atomic limited-item/profile transaction.
+- DataStoreService request budgets and write cadence should be observed; source-specific backup/limit statements are dated and must be checked against current official documentation.
+- LocalScripts are client-side presentation/input code; they must not award items or currency. Client requests go through validated server remotes.
+- Newer audio graph references describe AudioPlayer/AudioEmitter/Wire/listener topology; pool emitters only when profiling shows repeated allocation is costly. Do not introduce a new audio architecture without checking current project usage and API status.
+- Path ComputeAsync yields and may fail; schedule it at a bounded cadence, handle errors/status, and never run it every frame.
+- Rig retargeting and FACS are optional art pipeline concerns; they are not assumptions about current Chop A Tree pet rigs.
+
+The source's API snapshot is dated 2026-10-27. All version-sensitive members, quotas, service behavior and monetization policy must be checked against current Roblox documentation before implementation.
+
+
+### API and Concept Atlas — complete inventory pass
+
+The direct-child listing of 62 API and Concept Atlas returned 310 Markdown entries with no further pagination. Every one of the 310 notes was fetched. The earlier 257-note set was completed with the remaining 53 notes. Review depth is primarily TL;DR/key-fact/index-card level, with deeper full-text inspection for selected high-impact notes. This is a complete fetch/coverage pass, not a claim that every linked source document was read in full.
+
+The final 53 entries covered:
+- Bezier curves, metatables, GuiService, SurfaceGui, reduced motion, Motor6D Part1 naming, FaceControls, Humanoid, UDim2, Roblox Assistant, NPCs, HttpService, Wave Function Collapse, subscriptions, DevEx, Parallel Luau, Discord and Blockbench.
+- Telegraphing, Frame, Tower Defense, Texture, CharacterAppearanceLoaded, MouseButton1Click, knockback, tycoon systems, game feel/juice, playtesting, ConfigService, AnimationConstraint, GetChatGroupsAsync, MagicaVoxel, InputBinding, FindFirstChild and Studio plugins.
+- ColorCorrectionEffect, SetNetworkOwner, CanvasGroup, ContextActionService, LoadAnimation, AudioDeviceInput, text filtering, decimation, GetPartBoundsInBox, InputAction, interpolation, SurfaceAppearance, GetPartsInPart, ApplyDescription, AutoLocalize, FieldOfView and Kick.
+
+Additional practical findings:
+- Metatables and runtime objects do not survive DataStore/remote serialization as live objects; persist validated plain data and reconstruct runtime behavior.
+- Use FindFirstChild for optional objects; WaitForChild only for expected replication/creation, with bounded waits and revalidation after yields.
+- GuiService and reduced-motion preferences are client-side presentation inputs; respect changing preferences and keep comfort controls separate for motion and flashes.
+- SurfaceGui canvas resolution is a memory/rendering cost; per-player content should not be exposed as a shared world surface unintentionally.
+- Humanoid is a movement/state controller; custom movement or ragdoll systems must coordinate with its state machine rather than fight it.
+- HttpService is server-side integration; keep secrets server-only, batch requests, respect budgets, and never let external service failure block core gameplay.
+- Parallel Luau and Actors are not a default optimization; profile first and respect DataModel parallel-safety constraints.
+- CharacterAppearanceLoaded and description APIs have lifecycle/yield implications; re-check character identity after async operations.
+- ContextActionService and newer InputAction bindings must not compete for the same physical action.
+- Spatial bounds queries are broad-phase; GetPartsInPart is more geometry-aware within collision fidelity. Neither removes the need for server-side gameplay validation.
+- SetNetworkOwner changes physics simulation ownership, not the game's trust boundary.
+- Text shown to other players must use Roblox text filtering; do not display unfiltered player-generated text.
+- Dynamic character/avatar APIs, subscriptions, DevEx, ads, chat groups and social features are not approved project scope by being present in the Atlas.
+
+**Version warning:** the Atlas includes an API snapshot dated 2026-10-27 and external-project measurements. Verify current Roblox API names, behavior, quotas and policy before implementation. No Studio plugins, parallel scripts, HTTP calls, subscriptions, Developer Exchange actions, purchases or live settings were executed.
+
+### Worked Builds — end-to-end examples reviewed
+
+All 16 files in 24 Worked Builds were fetched and inspected at TL;DR, section-outline and selected deep-section level. Priority deep reads included Pet Hatching and Following, Saved Inventory, Shop with Game Passes and Developer Products, Global Leaderboards, and Quest Chain System.
+
+Key transferable patterns:
+- Pet hatching: server performs the weighted roll; the server independently checks prompt distance, cooldown and spend; pets are stored by stable unique ID; equip validates ownership and cap; cosmetic followers can be client-rendered when they have no server gameplay collision/authority.
+- Inventory: one data writer, one remote creator, one per-player rate limiter, explicit item identity, and no yield between final validation and a state mutation.
+- Developer products: one ProcessReceipt owner; PurchaseId and grant are durably recorded together; acknowledge only after save; NotProcessedYet is the safe outcome when profile ownership or persistence is uncertain. Pass ownership and product receipts are different models.
+- Leaderboards: canonical scores remain in player profiles; OrderedDataStores are rebuildable projections; write only on change and on a budgeted schedule; monotonic boards should not be lowered by stale servers.
+- Quests: the server owns progress; the client can request a claim but cannot report progress; quest IDs remain stable and are not array positions; completion and reward grant must be idempotent.
+- Gathering/crafting/placement examples validate range, ownership, recipe and costs on the server, and avoid yielding between checking and consuming ingredients.
+- Daily reward examples use a server time/day index and explicit missed-day policy; client time is display-only.
+- Rebirth/progression examples use one shared math/config source, reject NaN/infinity/fractions/out-of-range counts and avoid yields between affordability validation and reset.
+- Combat examples send intent, not claimed damage/hit outcome; server performs its own validation and hit resolution.
+- Codes examples keep active code lists server-side, normalize input and rate-limit attempts.
+
+**Important limitation:** the worked-build source explicitly labels its code as reviewed, not run, and bases API details on an October 2026 snapshot. It is a teaching/reference implementation, not a ready-made production module set. It must not be copied into Chop A Tree without architecture comparison, API verification, tests and owner approval for scope changes.
+
+
+### Luau Cookbook — all 7 notes fetched and inspected
+
+Reviewed:
+- Tables, strings and time.
+- Math, CFrame and vectors.
+- Remotes and networking.
+- Data and saving.
+- UI.
+- Players and characters.
+- Cookbook Start Here.
+
+The recipes are explicitly labelled reviewed, not run. Useful patterns reinforced:
+- Use deep copy only when nested values require it; freeze shared config and clone before mutation.
+- Weighted random picks and gameplay outcomes run on the server.
+- Guard zero-length vectors, clamp inverse-trig inputs and use delta-time-based smoothing.
+- Remote arguments are unknown until runtime-validated; rate-limit before expensive work.
+- DataStore calls need bounded retries/backoff, explicit load outcomes, versioned migrations and a single ownership-aware writer.
+- UI buttons use cross-input activation; menu state and tweens have one owner; safe areas and respawn behavior are explicit.
+- PlayerAdded/CharacterAdded handlers cover already-present players/characters and clean up state on removal/respawn.
+- Choose clocks by purpose; client wall-clock is presentation, not reward authority.
+
+### Luau Scripting — all 20 notes fetched and inspected
+
+Coverage:
+- Events/signals/connections; ModuleScripts/requiring; language essentials; task/coroutines/yielding.
+- Instances/attributes/tags; strings/patterns/formatting; buffers/binary data; vectors/CFrames.
+- Performance benchmarks; metatables/OOP; error handling/retries; Parallel Luau/Actors.
+- CollectionService patterns; strict typing; native code generation; functions/closures/upvalues.
+- TextService filtering; tables/metatables/OOP; Script types and RunContext.
+
+The Luau Architecture and Runtime Reliability Standard was extended with original rules for plain-data serialization, lifecycle-safe lookups, yielding API boundaries, server-observed physics, spatial query precision and parallelism adoption. The source repeatedly warns that its snippets are reviewed, not executed; none were imported or run.
+
+### Architecture and Networking — all 18 notes fetched and inspected
+
+Coverage:
+- Network ownership; frameworks; replication rules; teleport/multi-place.
+- Interest management/per-player replication; RemoteEvents/RemoteFunctions/UnreliableRemoteEvents.
+- Remote abuse/rate limiting; Instance Streaming; server authority/validation.
+- Client prediction/reconciliation; project structure/bootstrap; server lifecycle/shutdown.
+- Client-server model; ECS; snapshot interpolation; cross-server messaging; exploits/anti-cheat.
+
+The Data Security and Multiplayer Verification Standard was extended with remote transport contracts, replication ownership, streaming safety, late-join snapshots, prediction/reconciliation boundaries and framework/ECS adoption gates.
+
+Key source lessons:
+- Physics ownership is not gameplay authority; client-owned physics cannot prove a reward or interaction.
+- One state has one canonical replication channel; late joiners need current state, not old events.
+- Remote validation should rate-limit before expensive parsing/lookups and validate finite numbers, lengths, identity, state, range and ownership.
+- Reliable messages carry lifecycle/state transitions; unreliable messages are only for replaceable presentation data.
+- MessagingService is best-effort notification; durable state lives elsewhere and must recover missed/duplicate/late messages.
+- Teleport data is not a trusted place for currency or rewards; use validated server state and appropriate stores.
+- Streaming is not a security boundary; clients must handle absent/streamed-out instances.
+- Client prediction may improve feel, but the server confirms all consequential outcomes.
+- Frameworks, ECS, parallelism and custom replication are not default upgrades; require a measured need and architecture approval.
+
+**Important source limitation:** The external worked builds and cookbooks explicitly say code was reviewed, not run, and API details are from an October 2026 snapshot. No numerical remote, DataStore or bandwidth limits are adopted without current official verification.
+
+
+### Luau Scripting and Architecture/Networking — full category fetch and targeted deep review
+
+- All 20 notes in 02 Luau Scripting were fetched. Key sections were deeply inspected for signal lifecycle, module loading/cycles, typed remote validation, error/retry policy, CollectionService streaming binders and server-side text filtering.
+- All 18 notes in 03 Architecture and Networking were fetched. Targeted deep sections were inspected for remote transport semantics, argument serialization, remote abuse ordering, server-authority validation, re-entrancy races, purchase grants, replication, network ownership and streaming.
+
+Project-specific engineering rules integrated into the original repository standards:
+- Luau strict typing is a static-analysis aid, not runtime input validation. Remote payloads are treated as unknown and narrowed at runtime.
+- One explicit server/client entry point, deterministic init/start phases, no yielding module top-level code, no cyclic dependencies.
+- Every connection, loop, per-player table and per-character resource has an owner and cleanup path.
+- Expected external/service failures are handled narrowly; programmer bugs are not hidden by broad pcall. Retries are capped, jittered, idempotent and revalidated.
+- Every remote has a documented contract and validation order; rate-limit first, validate shape/bounds/ownership/context, then guard races and apply state.
+- Never rely on InvokeClient for server-critical decisions. Unreliable remotes are only for replaceable data and need sequence handling.
+- Client-owned physics is not trusted proof of hits, pickups, proximity or rewards.
+- Streaming-safe clients must handle stream-in/out and late joiners; tags/binders are idempotent and cleaned up.
+- MessagingService is notification transport, not canonical persistence.
+- Player-generated text visible to others is filtered server-side; on failure, raw text is never displayed.
+
+No source script was run, no remote was fuzzed against the live place, and no Roblox configuration was changed. Category fetch coverage does not mean all 38 documents were read word-for-word; the audit distinguishes full fetch, targeted deep review and implementation verification.
+
+
+### Data and Persistence — complete category fetch and targeted deep review
+
+All 15 notes in 04 Data and Persistence were fetched. Targeted deep sections were inspected for session leases/fencing, failed-load handling, purchase receipts, schema migration, recovery, trading transaction safety and OrderedDataStore leaderboards.
+
+Key engineering lessons integrated into Data Security and Multiplayer Verification Standard:
+- Explicit profile load states; only a successful nil read creates a new profile.
+- One profile writer; session lease plus fencing token; no save after ownership loss.
+- Per-player save serialization and coordinated autosave/leave/shutdown.
+- Exactly one ProcessReceipt dispatcher; PurchaseId and grant durable together; duplicate receipt delivery is idempotent.
+- Pure, deterministic, non-yielding, total schema migrations; refuse newer schemas; preserve paid value and migration audit trails.
+- Never test against production profiles; isolate every secondary store; stop active writers before recovery.
+- OrderedDataStores are projections, MemoryStore is ephemeral, MessagingService is best-effort notification.
+- Privacy deletion must cover all historical key patterns and linked external stores.
+- Live configuration requires schema validation, kill switches, least privilege and owner approval for live changes.
+
+No real profile, DataStore key, receipt, product, live configuration, Open Cloud credential or production economy was accessed or modified. Current Roblox quotas/API details in the source are dated and are not copied as timeless facts.
+
+
+### Gameplay Systems and Performance — targeted high-impact review
+
+- 09 Gameplay Systems: 21 of 41 notes fetched in this batch, prioritizing zone detection, spatial queries, tools/inventory, physics assemblies, carries, status effects, progression, economy, prompts/interactions, combat architecture, RNG, NPC behavior, character movement and hit detection. This category is PARTIAL; remaining notes still need review.
+- 12 Performance Testing and Debugging: 20 of 30 notes fetched in this batch, prioritizing release QA, developer console, memory/leaks, multi-client/device testing, dupe hunting, MicroProfiler, soak tests, streaming QA, network budgets, migration fixtures, telemetry, rendering and mobile optimization. This category is PARTIAL; remaining notes still need review.
+
+Two original project documents were created:
+- Gameplay Systems and Economy Engineering Standard.md
+- Performance and Verification Standard.md
+
+Transferable rules recorded:
+- Profile inventory is canonical; Tool/Backpack instances are equipped representations.
+- Unique inventory entries need server-generated stable IDs and one shared mutation layer.
+- Currency requires explicit faucets/sinks and one income model; all transactions are server-side and atomic at the gameplay mutation boundary.
+- RNG is server-owned; displayed odds must match the actual algorithm; luck needs a documented formula and cap.
+- Zones use server-authoritative membership for gameplay; point-in-volume checks and hysteresis avoid touch-event flicker.
+- Prompts and touch events are interaction signals, not proof; validate server distance, ownership and state.
+- Carry/physics systems require explicit ownership, mass/collision behavior and one idempotent release path.
+- Performance work starts with profiling and reproducible baselines on target mobile hardware; test memory slopes, stream-out/in, multi-client load and churn.
+- PASS requires evidence; mock, Studio and live-test evidence are not interchangeable.
+
+No new gameplay feature, economy value, drop odds, movement mechanic or production configuration was approved or implemented by this documentation review.
+
+
+### UI/UX and Multiplayer Services — category fetch completed
+
+- All 31 notes in 05 UI and UX were fetched at TL;DR/outline level. High-impact coverage includes HUD design, screen/modal behavior, touch gestures, responsive layouts, safe areas, accessibility, notifications, inventory lists, localization, input and drag/drop.
+- All 7 notes in 41 Multiplayer Services were fetched at TL;DR/outline level: private/reserved servers, server browsers, cross-place session state, parties/group teleports, MemoryStore matchmaking, and soft shutdown/migration.
+- Mobile UI and Player Experience Standard was extended with HUD arbitration, touch-first responsive layout, inventory list virtualization criteria, localization/player text and animation ownership.
+
+Key lessons:
+- Keep one modal/input owner; queue popups and avoid overlapping critical UI.
+- Send notification kinds/parameters from server and format/localize on client.
+- Use touch-sized controls and safe-area-aware layout; don't infer phone solely from TouchEnabled.
+- Inventory UI state follows stable item IDs, not recycled cell indices; virtualization is driven by measured list size.
+- Localization uses keyed format strings; dynamic numbers/names are formatted intentionally.
+- Cross-place state must be classified as durable profile state, short-lived transit state or harmless hint; teleport data is not a currency/reward authority.
+- Party/queue/reserved-server systems require server-owned records, leases, TTLs, idempotency and recovery from partial arrival/failure.
+- Soft updates need versioned profile/payload contracts and expand-then-contract schema changes.
+
+No new UI design, private server product, party system, matchmaking queue, cross-place teleport or multi-place feature was implemented or approved. These are reference patterns only.
+
+
+### Anti-Exploit and Security — complete category fetch
+
+All 12 notes in 22 Anti-Exploit and Security were fetched at TL;DR/outline level, including false positives/fair enforcement, macro detection, admin permissions, account recovery, movement/combat detection, economy duplication, threat modeling, bans/appeals and remote fuzzing.
+
+Security standards were extended to require:
+- Feature-level threat models spanning remotes, prompts, touch, physics, persistence, receipts, admin, HTTP and third-party assets.
+- Shadow-mode evaluation and independent evidence before enforcement; no punishment from one noisy signal.
+- MOCK/STUDIO-only fuzzing with isolated profiles, invariant assertions and post-save verification.
+- Server-side fail-closed admin permissions, least privilege and auditable privileged operations.
+
+No anti-cheat detector, ban system, admin command, fuzz harness or account setting was deployed or run. These are defensive standards only.
+
+
+### Performance and Debugging — complete category fetch
+
+The remaining 10 files were fetched, completing all 30 notes in 12 Performance Testing and Debugging. The complete category includes performance fundamentals, mobile/low-end optimization, MicroProfiler, script/network/render/physics performance, memory/leak diagnosis, multi-client/live testing, streaming QA, soak testing, TestEZ/Jest, migration fixtures, remote/dupe tests, telemetry, debug tooling and release checklists.
+
+Performance and Verification Standard was extended with deterministic clock/RNG seams, multiplayer and persistence verification, physics/asset performance gates, gated tester tooling and evidence requirements.
+
+Additional rules:
+- Inject clocks and seeded RNG into pure logic so expiry, reset, pity and reward boundaries can be tested deterministically.
+- Fake services must simulate failure and unknown outcomes, not only success.
+- Test multiplayer features with two clients in both join orders, including latency and leave/rejoin.
+- Verify persisted data after tests; in-memory state is not proof of durable save.
+- Imported visual meshes need collision review; decorative geometry should not remain queryable/touchable by default.
+- Debug commands and fuzz tools are test-gated and server-authorized per command.
+- A clean static-analysis hook is not proof of runtime behavior or security.
+
+The 41 Gameplay Systems category remains PARTIAL at 21/41 notes fetched in the current review sequence.
+
+
+### Gameplay Systems — complete category fetch
+
+The two remaining notes (Camera Systems and Custom Character Controllers) were fetched, completing all 41 notes in 09 Gameplay Systems. Coverage spans zones/spatial queries, tools/inventory, carries/physics, economy/progression, RNG, interactions, combat, NPC AI/pathfinding, camera/movement, status effects and spawning.
+
+Gameplay Systems and Economy Engineering Standard was extended with movement/camera ownership, NPC scheduling and shared server-clock rules.
+
+Additional lessons:
+- Player movement can be client-responsive while server validates consequences and plausibility; never trust client-reported rewards/hits.
+- Camera effects need one property owner and reversible additive offsets; server cannot directly own the camera.
+- A movement-modifier stack prevents sprint/carry/debuff systems from overwriting each other.
+- Zone state should be deterministic, prioritized and hysteresis-aware; client zone state is presentation only.
+- Carry/physics systems must restore every changed property on every exit path.
+- AI work is scheduled and distance-gated; pathfinding needs bounded cadence and fallback behavior.
+- Timed systems use a shared injectable server clock and absolute expiry; client clocks never decide claims.
+
+All 41 gameplay notes have been fetched at least at TL;DR/outline level. Selected high-impact notes were inspected more deeply. This is not equivalent to line-by-line reading of every note or implementing/testing every example.
+
+
+### Studio and Workflow — complete category fetch
+
+All 14 notes in 01 Studio and Workflow were fetched at TL;DR/outline level. Coverage includes package reuse, Studio interface/settings, Team Create, places/universes, AI tooling, version history/backups, Command Bar, Creator Store safety, plugins, test modes, external tooling, Explorer and Git source control.
+
+Project-specific takeaways reinforced in the Mobile Rustudio Change Safety Standard and AI Agent Knowledge Integration Standard:
+- Verify tool capability before use; desktop workflows such as Command Bar, Rojo, Wally, local filesystem and plugins are not assumed available in mobile Rustudio.
+- Read before write; inspect full relevant source, callers and dependencies; keep changes focused.
+- One active writer per shared script/place; never overwrite another agent's unsaved work.
+- Keep test and production places/data isolated; publishing/saving are distinct and require approval where specified.
+- AI-generated changes require review, test evidence and a reversible recovery path; static checks do not prove runtime correctness.
+- Third-party assets and Toolbox models require full hierarchy/script/dependency and licence inspection before insertion.
+
+No desktop Studio, Command Bar, Rojo, Wally, plugins or external scripts were executed during this audit. No Rustudio changes were made.
+
+
+### Animation — first four technical subfolders fetched
+
+In 08 Animation, the following 78 notes were fetched at TL;DR/outline level:
+- 01 Fundamentals: 19/19.
+- 02 Rigging and Importing: 15/15.
+- 03 Authoring: 25/25.
+- 05 Systems: 19/19.
+
+High-impact findings were integrated into Animation and Rig Integration Standard:
+- Gameplay timing remains server-owned; client markers are for presentation only.
+- Marker listeners and tracks require lifecycle cleanup and duplicate-listener protection.
+- Animator replication depends on correct Animator location and ownership; tracks should be cached.
+- Pose names, Motor6D/Bone names, root pose conventions, rest pose, bone roll and axis mapping must match the actual rig.
+- Procedural joint writes must use correct frame timing and one transform owner; visual LOD cannot pause gameplay state.
+- Blender exports need calibration clips, applied transforms, normalized weights and separate FBX/GLB validation.
+- Clip timing, hit/contact markers, playback speed and locomotion ground speed must be reviewed at actual game scale.
+- Animation asset ownership/permissions and published IDs are release gates.
+
+08 Animation remains PARTIAL: 04 Procedural (15), 06 Pipelines and Tooling (19), 07 Gotchas (7), 08 Snippets (9) and the root navigation/open-question notes still require review. No animation was generated, uploaded, imported or played in Roblox during this source-review pass.
+
+
+### Animation — procedural subfolder complete; pipeline review started
+
+- 04 Procedural: 15/15 notes fetched at TL;DR/outline level, covering IK, procedural motion, spring smoothing, ground fitting, ragdolls and joint limits.
+- 06 Pipelines and Tooling: 3/19 notes fetched so far (new animated weapon, ground fitting and million-instance case study); remaining pipeline notes are pending.
+
+Animation and Rig Integration Standard now includes safeguards for IK numerical stability, joint/pole continuity, frame-rate-independent springs, procedural transform composition, import/build idempotency and source-asset preservation.
+
+No IK solver, procedural animation, rig import, asset build script or bulk asset cleanup was executed. Pipeline examples remain reference material pending deeper review and compatibility verification.
+
+
+### Animation — all 128 notes fetched in this continuation
+
+All eight Animation subfolders were enumerated and their 128 Markdown notes fetched:
+- 01 Fundamentals: 19/19
+- 02 Rigging and Importing: 15/15
+- 03 Authoring: 25/25
+- 04 Procedural: 15/15
+- 05 Systems: 19/19 (three fetch attempts returned connector errors and need retry)
+- 06 Pipelines and Tooling: 19/19
+- 07 Gotchas: 7/7
+- 08 Snippets: 9/9
+
+Review depth: all fetched notes received TL;DR/outline review. Selected high-impact notes were examined more deeply for Animator behavior, frame scheduling, replication, marker trust boundaries, asset permissions, rig compatibility, import staging, runtime controller ownership, IK, procedural motion, animation LOD, and test/debug procedures. This is not a claim that all 128 notes were read line-by-line or that any supplied code was executed.
+
+Animation and Rig Integration Standard was extended with runtime controller architecture, procedural scheduling, joint compatibility, keyframe/curve quality gates, marker trust boundaries, Blender export acceptance, reversible import steps, debugging protocol, LOD rules and a proposed small first animation batch.
+
+Important transfer rules:
+- One animation controller owns each rig's tracks and state arbitration; cache tracks instead of loading on every action.
+- Markers coordinate presentation only; server-side gameplay timing and validation remain authoritative.
+- Procedural joint writes must use a verified frame phase and stable base pose; avoid cumulative transform drift and multiple writers.
+- Support the actual joint types used by the selected rig; do not assume every joint is Motor6D.
+- Rig rest pose, bone roll, names, scale and axes are a versioned contract. Changing them requires clip revalidation.
+- FBX and GLB are separate pipelines; a calibration clip must prove the exact export/import chain.
+- Preserve source files and stage imports reversibly; verify idempotency and runtime behavior before any production insertion.
+- Animation LOD can reduce cosmetic work only; it cannot pause gameplay time or suppress authoritative events.
+
+### Current category coverage snapshot
+
+The following categories are now recorded as fetched at least at TL;DR/outline level in the current review sequence: 01 Studio and Workflow (14), 02 Luau Scripting (20), 03 Architecture and Networking (18), 04 Data and Persistence (15), 05 UI and UX (31), 08 Animation (128; three notes need retry), 09 Gameplay Systems (41), 12 Performance Testing and Debugging (30), 22 Anti-Exploit and Security (12), and 41 Multiplayer Services (7). Counts are note totals, not proof of deep reading.
+
+The 57 API and Concept Atlas batch previously recorded at 310/310 Markdown notes fetched remains mostly index/TL;DR level. Other previously reviewed art, asset, worldbuilding, concept and engine-reference groups retain their earlier documented depth. The full Dropbox library remains PARTIAL: binary assets, visual concept references, remaining knowledge groups, the AI Agent Vault corpus and Complete Agent Optimization benchmark artifacts still need deeper inspection.
+
+
+### AI Agent Vault — second deep audit pass
+
+The full Open Questions - Whole Vault document (27.5 KB) and SYMPTOMS index (67.9 KB) were fetched and structurally reviewed. The Open Questions file contains dated conflicts, platform-change notes, reference-project discrepancies and unresolved items across the vault. The SYMPTOMS index is organized by user-visible symptom across camera, rendering, UI/mobile, input, animation, VFX, audio, physics, combat, networking, persistence, monetization, performance, scripts, tooling, imports, streaming, security and publishing.
+
+The router and glossary were re-read. INDEX.md (340.8 KB) and INDEX_SLIM.md (216.3 KB) were fetched and their section coverage checked. They are generated retrieval indexes, not independent evidence that every indexed note is current or correct. The Start Here index claims 118 animation notes, but the current Dropbox folder listing has 128. The current folder listing is the stronger inventory signal; record this as a stale index/count discrepancy.
+
+All 10 human-readable skill companion documents are represented in the root inventory. AI Skills Start Here explains the executable SKILL.md packages are stored in the LihFolk plugin's skills directory, not as the companion notes. The inspected AI Agent Skills root still returned six empty folders and no executable SKILL.md package files. No skill installation is claimed.
+
+#### _tools code and evidence artifacts
+
+The _tools folder contains 12 top-level files plus eval/ and reports/ folders. All top-level Python tools/configuration files were fetched and structurally inspected: vault.py, build_index.py, link_builder.py, localise_connected.py, eval.py, consistency.py, snippets.py, api_check.py, API overrides/allowlists, and the tool README. No Python, shell or hook code was executed.
+
+The stored reports claim:
+- Retrieval evaluation uses 90 hand-written tasks and separates dev/test sets; the task corpus was fetched (19,964 bytes), but scores were not reproduced in this audit.
+- Snippet report: 1,842 Luau blocks, 1,831 compile, 11 allowlisted intentional fragments, zero failures. This is a stored report, not a run performed by ChatGPT.
+- API report: 944 classes, 656 enums and 885 globals from the October 27, 2026 snapshot; zero unallowlisted findings, 154 deprecated-name examples with nearby caveats, 26 allowlisted findings. This is a dated static snapshot, not current verification.
+- Consistency report claims 39 tracked facts, zero contradictions and zero stale stamps. Some tracked fact categories visibly include multiple values (for example WalkSpeed, JumpHeight and several limits), so the zero-contradiction summary should not be interpreted as proving every value is unambiguous. Context and source dates must be checked per fact.
+
+The tool architecture is useful: local BM25F retrieval, symptom matching, one-section reads, generated indexes, API snapshot scanning, Luau snippet compilation, consistency checks and held-out retrieval evaluation. It is a local Python workflow and is not automatically available in ChatGPT or regular Claude on mobile. Its API snapshot and benchmark reports must not be treated as current Roblox authority.
+
+#### Rigs and Concept Sheets — inventory and preview state
+
+- Skeleton Library documentation describes nine rig families: R6_Blocky (7 bones), R15_Blocky (16), Quadruped_Wolf (26), Bird_Winged (19), Spider_8Leg (30), Serpent_Chain (16), Weapon_Sword (6), Weapon_Bow (9), Weapon_Flail (8).
+- All nine folders contain one .blend, one .fbx and one .glb file (27 binary files total). File sizes and GLB hashes are recorded in Animation and Rig Integration Standard.
+- Ten PNG rig-sheet/overview images were found in 19 Concept Sheets/Rig Sheets and previewed through Dropbox. This confirms preview availability and inventory only; the image content has not been independently interpreted at pixel level in this pass.
+- No GLB/FBX/Blend binary was parsed, opened in Blender, imported into Roblox, or runtime-tested. The source's own Skeleton Library note also says the rigs had not been imported in its build. All nine families remain inventory-only / UNVERIFIED for Chop A Tree.
+
