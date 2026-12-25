@@ -513,3 +513,12 @@ Additional **11 Monetization Publishing and Live Ops** notes reviewed:
 - 40 Game Math: seven high-value probability/precision/curve/collision/vector notes plus hub reviewed; three other geometry notes remain lower priority.
 - 25 Physics and Vehicles: selected applicable ownership/platform/rope/vehicle docs reviewed; most vehicle-specific docs are out of current game scope.
 - The four-folder audit remains **PARTIAL**, not because the useful high-level practices are absent, but because the largest knowledge corpus and many binaries/assets have not been individually examined or tested.
+
+
+### Coverage correction — 2026-12-25
+
+A final cross-check against the recursive file inventories confirms:
+- **12 Performance Testing and Debugging: 30/30** notes read at summary/checklist level.
+- **11 Monetization Publishing and Live Ops: 20/20** notes read at summary/checklist level.
+
+This is document-level review only. It is not execution of all testing protocols, current platform-policy verification, or adoption of the monetization/offer recommendations.
