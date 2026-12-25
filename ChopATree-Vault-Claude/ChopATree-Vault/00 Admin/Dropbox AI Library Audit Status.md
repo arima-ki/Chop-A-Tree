@@ -2497,3 +2497,22 @@ Transferable rules recorded:
 - PASS requires evidence; mock, Studio and live-test evidence are not interchangeable.
 
 No new gameplay feature, economy value, drop odds, movement mechanic or production configuration was approved or implemented by this documentation review.
+
+
+### UI/UX and Multiplayer Services — category fetch completed
+
+- All 31 notes in 05 UI and UX were fetched at TL;DR/outline level. High-impact coverage includes HUD design, screen/modal behavior, touch gestures, responsive layouts, safe areas, accessibility, notifications, inventory lists, localization, input and drag/drop.
+- All 7 notes in 41 Multiplayer Services were fetched at TL;DR/outline level: private/reserved servers, server browsers, cross-place session state, parties/group teleports, MemoryStore matchmaking, and soft shutdown/migration.
+- Mobile UI and Player Experience Standard was extended with HUD arbitration, touch-first responsive layout, inventory list virtualization criteria, localization/player text and animation ownership.
+
+Key lessons:
+- Keep one modal/input owner; queue popups and avoid overlapping critical UI.
+- Send notification kinds/parameters from server and format/localize on client.
+- Use touch-sized controls and safe-area-aware layout; don't infer phone solely from TouchEnabled.
+- Inventory UI state follows stable item IDs, not recycled cell indices; virtualization is driven by measured list size.
+- Localization uses keyed format strings; dynamic numbers/names are formatted intentionally.
+- Cross-place state must be classified as durable profile state, short-lived transit state or harmless hint; teleport data is not a currency/reward authority.
+- Party/queue/reserved-server systems require server-owned records, leases, TTLs, idempotency and recovery from partial arrival/failure.
+- Soft updates need versioned profile/payload contracts and expand-then-contract schema changes.
+
+No new UI design, private server product, party system, matchmaking queue, cross-place teleport or multi-place feature was implemented or approved. These are reference patterns only.
