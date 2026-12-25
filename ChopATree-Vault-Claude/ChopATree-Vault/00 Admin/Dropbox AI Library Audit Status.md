@@ -663,3 +663,14 @@ Production lessons most relevant to Chop A Tree:
 - One owner/path boundary per workstream; written contracts and handoffs before parallel work.
 - Asset build pipelines must preserve source, deterministic exports, idempotent installs, manifests, per-success upload IDs and rollback.
 
+
+
+### Player QoL section completion — 2026-12-25
+
+All **29/29** documents in 58 Player QoL and Game Tweaks have now been reviewed at summary/checklist level, including platform block/mute interactions, the QoL effort ranking and assist/hitbox design.
+
+Additional lessons:
+- Custom interactions must respect platform block/mute settings server-side and reject blocked interactions quietly; do not rely on client-only ignore lists.
+- QoL priorities should be ranked by player frequency and pain, adjusted for device mix, not by novelty or developer interest.
+- Use the platform's built-in features where suitable rather than recreating them.
+- Touch support may require more forgiving input/tolerance, but any gameplay result remains bounded and server-validated; any aim assist, combat system or related UI needs separate game-design approval.
