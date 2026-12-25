@@ -541,3 +541,24 @@ Cross-cutting principles:
 - Avoid custom snapshot replication/ECS unless profiling and requirements justify them; it adds complexity that the current six-biome simulator may not need.
 
 Several docs contain dated API rename/deprecation and quota claims from October 2026. These claims are preserved as source references; verify current official Roblox Creator documentation before changing APIs or architecture.
+
+
+### Primary UI/UX section completion — 2026-12-25
+
+All **31/31** notes in 05 UI and UX have now been reviewed at TL;DR plus relevant common-mistake/checklist level. This includes notifications/toasts, layout objects, gamepad/console UX, Figma handoff/property mapping, off-screen markers, tutorials/onboarding, race HUD, accessibility, menus, ScreenGui, touch gestures, world-space UI, HUD, fonts/rich text, virtualized inventories, localization, responsive UI, settings, nametags, style directions, declarative UI libraries, safe areas, UI design systems, input contexts, minimaps and drag/drop.
+
+Key reusable lessons:
+- One notification presenter with bounded queues, priority/merge/expiry rules; inline errors for failed actions and persistent treatment for important notices.
+- Stable, unique LayoutOrder values; do not animate the position of layout-owned slots—animate inner visual content.
+- Every menu has a deterministic initial selection, trapped focus, close/back behaviour and restored focus; gamepad is not a late add-on.
+- Keep prompts and markers inside safe areas and out of thumb/HUD exclusion zones.
+- World-space labels need a deliberate MaxDistance, limited update rate, pooling/caps and server-filtered visibility.
+- Fonts, text scale, automatic sizing and RichText must be deliberate; untrusted text is escaped/filtered and numeric formatting tested at extreme values.
+- Onboarding teaches by action, waits for server-observed completion, resumes by stable step ID, pays any approved reward once, and offers a non-purchase progression path.
+- Localization relies on stable keys/parameters, locale-change updates, no text baked into images, and flexible layouts for longer strings.
+- Inventory rows use stable item UIDs, virtualized/poolable visuals, deterministic sorting and preserved selection/scroll. Drag is optional; tap-to-move alternatives remain.
+- A declarative UI framework can be used only if its exact version is pinned and cleanup/property ownership are explicit. Current project does not require adopting one.
+- Figma exports are a build input; do not hand-edit generated output. Theme variables should map to one code token module, and every input state (disabled/selected/pressed/focus) must be created.
+- Every feature still needs real-phone checks; design screenshots or device emulation alone do not prove real touch behaviour or performance.
+
+The original Mobile UI and Release Verification Standard has been expanded with notification, localization and large-inventory requirements. The section is considered reviewed at summary/checklist depth, not proof that each suggested API or UI pattern is already implemented in Chop A Tree.
