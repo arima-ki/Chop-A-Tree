@@ -2084,3 +2084,26 @@ Key lessons:
 - Creator Rewards, UGC and platform monetization details are dated platform policy/market facts and are not treated as current project decisions.
 
 These cards are cross-reference notes, not complete art pipeline or monetization policy documentation. No marketing campaign, UGC feature, login streak or monetization change was approved or implemented by this review.
+
+
+### API and Concept Atlas — sixth targeted pass
+
+Nineteen more Atlas entries were fetched and inspected:
+- ColorShift_Bottom; SetSetting; IntValue; RigidConstraint; ScaleTo.
+- TestEZ; Continuous Integration; PluginGui; Wally; Rojo; Lune.
+- CurrentCamera; PrioritizeLightingQuality; TextChatService; Damage Numbers; Cutscenes.
+- Layered Clothing; Coyote Time; Impact Frames.
+
+Lessons relevant to project decisions:
+- A place-level value object such as IntValue is not a safe substitute for a canonical server-owned profile; also consider number precision and the project's large currency values.
+- Test frameworks and CI can test pure logic but cannot replace engine/runtime and mobile tests.
+- Desktop plugin settings and local tool bridges are not part of the mobile Rustudio workflow.
+- Camera objects are client-local and may be replaced; client camera controllers must rebind.
+- Physics constraints and rig scaling depend on pivots, attachments and ownership; test the actual imported rig.
+- Chat must use platform chat systems and safety controls, not custom player-text remotes.
+- Damage numbers, hit-stop and impact frames are presentation; server-computed gameplay outcomes remain authoritative.
+- Screen-wide flashes and intense motion need comfort/accessibility review.
+- Cutscenes need an exit/restore path for camera, HUD and controls, but no cutscene feature is approved by this reference review.
+- R15/layered-clothing/face systems are not assumed for Chop A Tree custom pets; choose rig type from the approved asset brief.
+
+API and policy statements in the Atlas are dated. No package manager, desktop CI runner, plugin or external tooling was installed or executed.
