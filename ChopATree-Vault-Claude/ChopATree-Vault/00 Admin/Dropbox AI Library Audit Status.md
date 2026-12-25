@@ -166,3 +166,51 @@ Status remains **PARTIAL**. No claim is made that every file, asset, script, ben
 The engine cards and atlas are dated reference material, not a live Roblox API service. Their limits and current/deprecated API claims must be verified against official Roblox Creator documentation when a future implementation depends on them. A reference card's existence or a static check passing does not prove the API behaves the same in the current engine build.
 
 Cross-cutting points reinforced by the cards include: use UpdateAsync/session ownership for shared player data, do not yield or perform side effects inside retryable transforms, validate client requests, choose the correct RunService phase, keep lifecycle connections cleaned up, treat network ownership as a trust boundary, use model pivots deliberately, and separate gameplay authority from animation/effect presentation.
+
+
+### Agent/tooling and production-pipeline review — 2026-12-25
+
+Additional notes reviewed at TL;DR plus core mistakes/checklist level in **16 MCP and Agents**:
+
+- What Is MCP; built-in Studio MCP migration; Roblox Studio MCP Server; scripting/debugging MCP workflows; world-building workflows; Blender MCP; multiple agents in one Studio; MCP client setup; AI-ready repo layout; agent case study; local HTTP bridges and custom MCP server basics.
+- Earlier review had already covered Safety Rules for AI Agents in Studio, Agent Review Loops and Guardrails in Practice, and Agent Handoff Notes.
+- Transferable rules: inspect a tool's actual permissions and side effects; MCP is a transport/protocol, not a security guarantee; tools should be narrowly scoped; local HTTP bridges need localhost binding, authentication, body limits, timeouts and backoff; no secrets in tool output; use short, paginated calls and numeric verification; define ownership areas for concurrent agents.
+
+Additional notes reviewed in **17 Pipelines**:
+
+- Pipeline Design Principles; Code Pipeline - Rojo Git and CI; Build Test and Release Pipeline; Character and Creature Pipeline; Blender Automation with Python; Art Pipeline - Concept to In-Game Asset; Environment and Level Pipeline; Data and Config Pipeline - Spreadsheets to Game; Asset Upload Automation with Open Cloud; Audio Pipeline; Live Content Pipeline; Batch Processing Tools in Studio; Localization Pipeline; UI Asset Pipeline; Icon and Thumbnail Rendering Pipeline.
+- Transferable rules: one source of truth per content type; stable identifiers separate from display names; deterministic builds; idempotent installs; dry-run destructive operations; validate data before it enters the game; use asset manifests and persistent ID maps; write each successful upload ID immediately; stage, diff, review and roll back; pin tool versions; keep source asset and generated output distinct.
+
+Additional notes reviewed in **49 Roblox Platform Features**:
+
+- API Renames and Deprecations; Engine Limits/Quotas; Data and Cloud Changes; Engine/API Changes; Policy and Age Rules; Regional Paid-Random Item Compliance; Server Authority and Input Migration; Roblox Changes 2025-2026; Discovery/Monetization Changes; Commerce/Physical Goods; Console/VR Checklist; Badges/Achievements; Experience Notifications; Subscriptions; Photo Capture; Invites and referrals.
+- These are version-sensitive and were treated as dated source claims. No Roblox policy, API, quota or commercial rule has been treated as current verified fact solely because it appears here. Check current official creator documentation and platform settings for any real release decision.
+
+Additional notes reviewed in **58 Player QoL and Game Tweaks**:
+
+- QoL Audit Checklist; colour-blind palettes/text/tooltips; camera settings; comfort toggles; spawn/respawn; HUD scaling/hide/compact; accessibility links; settings persistence; purchase history UI; mobile button layout editor; notification queues; AFK rules; cooldown/input buffering; confirmation/undo; autosave/error feedback; tutorials; graphics/performance toggles; audio mixer; controller QoL; hold/toggle controls; key rebinding; server hop/rejoin; loading and first-session goals; inventory QoL; joining friends/parties/private servers.
+- Transferable rules: establish one settings schema before individual settings; persist only changed overrides; server-sanitize settings and rate-limit patches; apply settings before revealing HUD; one notification queue with priority/caps; preserve inventory selection and scroll position; stable item IDs for inventory sort/filter/lock; do not hide gameplay-critical telegraphs in low-graphics mode; use device-aware inputs and safe-area layouts; server owns cooldowns and respawn eligibility; use a truthful server-driven save indicator and clear error results.
+- Some UI/QoL entries remain unread because Dropbox fetch was rate-limited during the last batch.
+
+## Asset and configuration pipeline lessons now prioritised
+
+1. The modelling/animation source remains authoritative; imported or generated Roblox instances are outputs, not the only copy.
+2. Every asset batch needs a manifest: stable asset key, source path, source version/hash, export format/settings, intended rig/scale/pivot, upload owner, returned asset ID, status and review evidence.
+3. Upload IDs are captured as soon as each upload succeeds. A retry checks the manifest/hash and existing ID instead of creating duplicates.
+4. Export and installation are deterministic and idempotent. An installer rerun must not duplicate models, UI or sounds.
+5. Every destructive replacement has a dry-run inventory, backup and tested rollback path. Never use shared Studio undo as an agent's rollback strategy.
+6. Validate geometry, triangles, materials, texture size, rig/bone names, pivots, scale, collision and placement before an asset is accepted.
+7. Live configuration uses schema validation, clamps, forward-only revisions and a kill switch; a message bus is a notification hint, not the source of truth.
+8. Audio is not production-ready until its rights/source, upload ID, loudness, category, owner and live-phone playback are recorded.
+
+These have been incorporated as recommendations in the existing project quality/pipeline standards; no external scripts or assets have been copied or executed.
+
+## Remaining gaps after this pass
+
+- AI Agent Knowledge still has many documents not individually read. Key remaining groups include other gameplay systems, long-form worked builds, the full animation and Blender sections, remaining world/material/physics notes, and many sections not yet audited.
+- 57 API and Concept Atlas (310 entries) has only selected high-relevance entries reviewed.
+- 62 Engine Reference Cards (148 total entries counting subfolder documents) has all 33 root cards reviewed, but not the six subfolders' full notes.
+- AI Agent Vault index and symptom database are not fully reviewed line by line; its tools have not been executed.
+- Complete Agent Optimization PowerShell checker, full benchmark data and any absent plugin skill/rubric files remain unexecuted/unavailable in the Dropbox share.
+- The asset library's Blend/FBX/GLB/PNG files have not all been visually inspected, imported or tested.
+- The 58 QoL folder's final documents were only partly fetched due to Dropbox rate limiting.
