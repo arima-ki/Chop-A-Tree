@@ -271,3 +271,22 @@ If procedural generation is approved later:
 - Record generator version and seed with any saved generated layout.
 
 Procedural generation is not required or approved by this standard; do not introduce it just because the reference library contains a generator workflow.
+
+
+## 17. Spatial queries and collision fidelity
+
+- Choose query method by required precision: bounding-box queries are broad and may report false overlaps for rotated/irregular meshes; geometry-aware overlap queries are more precise within the configured collision fidelity.
+- Filter queries by collision group, include/exclude lists and gameplay tags so decorative geometry does not become a target.
+- Validate query results again on the server before a reward, hit, theft or placement is committed.
+- Do not treat Touched as a reliable one-shot event; it can fire repeatedly and physics ownership can affect observations.
+- Keep visual meshes and gameplay collision proxies separate where this improves performance and reliability.
+- Test collision fidelity on imported GLB/FBX assets; a pretty mesh may have poor gameplay collision.
+
+## 18. Rig and material compatibility
+
+- Confirm whether the rig uses Motor6D, Bone, AnimationConstraint or a non-Humanoid AnimationController before writing animation integration.
+- Pose/keyframe names must match the target joint/bone naming and rest pose; retargeting across different rest poses requires calibration.
+- Keep animation tracks cached per Animator/clip where appropriate; clean up markers and track connections on teardown.
+- SurfaceAppearance requires a MeshPart and its maps/UVs must be inspected in Roblox after import.
+- Texture filtering, compression, resampling and tiling must be checked at player scale on a phone.
+- Do not assume every API or avatar rig supports every animation method; verify current engine support and the actual asset.
