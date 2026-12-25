@@ -256,3 +256,115 @@ The source Skeleton Library states that the rigs have not been imported into Rob
 - Prepare/build steps must be safe to run twice and report missing clips, missing joints, invalid markers, bad scale/axis and duplicate IDs.
 - Keep source clip archives and a mapping from each runtime clip to its original source and version.
 - Large scripted asset batches require an inventory, backup and owner approval; inspect readers/references before removing anything.
+
+
+## 14. Runtime animation controller architecture
+
+Use one controller to arbitrate animation state for each character/rig. Do not let unrelated scripts independently call Play/Stop on the same tracks.
+
+The controller owns the track cache for one Animator and rig lifetime; defines named priorities and track ownership; selects locomotion, action, carry/hold, stun, emote and transition layers from explicit state; uses hysteresis for gait thresholds; preserves locomotion phase when swapping compatible gaits; and releases tracks, marker listeners, tasks and temporary state on rig destruction or respawn.
+
+Load a clip once per Animator/clip and reuse its track. Do not load a new track on every button press. Verify successful load and nonzero length before relying on timing. Set priority and loop behavior before playback. Treat asset-load failure as a recoverable state.
+
+## 15. Animation frame scheduling and procedural layers
+
+- Read the current animated pose after the Animator has evaluated it.
+- Compute procedural offsets from a stable base pose; do not repeatedly multiply last frame's offset into itself.
+- Write procedural joint transforms at the correct simulation phase, after verifying current Roblox scheduling guidance for the exact API.
+- Avoid competing writes to C0, Transform, camera CFrame or other shared properties.
+- Use frame-rate-independent smoothing or a properly integrated spring. A fixed per-frame lerp factor changes behavior across refresh rates.
+- Clamp large delta time after stalls and use bounded substeps or a stable damped-spring update.
+- Scale cosmetic update frequency for distant rigs, but preserve elapsed time and process gameplay-relevant events correctly.
+
+The reference library contains measurements and API behavior that may be version-sensitive. Verify exact RunService phase and joint API behavior against current official documentation before shipping.
+
+## 16. Rig compatibility and joint resolution
+
+Joint resolution must not assume every animated joint is a Motor6D. Where the selected rig pipeline supports it, handle Motor6D, AnimationConstraint and Bone deliberately.
+
+- Pose/key names must match the target rig's expected joint/Part1/Bone naming convention.
+- Keep a stable rig-family manifest: names, hierarchy, rest pose, bone roll, scale, forward/up axes and expected attachments.
+- Do not change rest pose, joint frame or bone roll after clips exist without re-exporting/revalidating affected clips.
+- For skinned rigs, use the correct transformed bone world frame for animated pose queries.
+- Test at actual avatar scale and after any model/body scaling path.
+- Validate deformation at extreme poses and on every supported family member, not just the proxy mesh.
+
+## 17. Keyframe, curve and interpolation quality gates
+
+- Maintain a canonical clip manifest with duration, loop flag, priority, rig family, markers and source version.
+- Validate root pose/key naming and weight conventions against the chosen rig type.
+- Confirm easing is attached to the intended segment/key according to current Roblox semantics; legacy Cubic conversions require explicit review.
+- Check large rotations for ambiguous shortest-path interpolation; insert intermediate keys and inspect the full motion.
+- Preserve marker keyframes when optimizing/thinning animation data.
+- Treat CurveAnimation/curve channels as a separate authoring/runtime path; do not mutate curves during a read-only inspection pass.
+- Test a clip at native playback speed and every approved speed multiplier; inspect contacts, foot slide, joint extremes and transition poses.
+- Review from the actual gameplay camera with the actual weapon/tool, not only an isolated side view.
+
+## 18. Gameplay timing and animation markers
+
+Markers are presentation events. For Chop A Tree:
+- The client may use markers for local trail visibility, swing sound, camera feedback and particles.
+- The server independently validates and applies the chop request using approved server-side cadence and damage logic.
+- If a hit/contact needs synchronization, use an explicit server-owned timing/configuration table; compare the marker to that data during QA, never use the marker as the authority.
+- Stable marker names come from a central registry and are checked during import/build.
+- Connect marker listeners once, disconnect on track end/rig teardown, and guard against duplicate full-body/upper-body listeners.
+- Test marker behavior at different playback speeds, loop boundaries, interruption and remote-viewer latency.
+
+## 19. Blender rig and export acceptance
+
+For Blender-authored rigs:
+- Keep transforms applied and documented; mesh and armature scale should be predictable.
+- Use one scripted bone-roll convention per rig family.
+- Preserve root at the agreed origin and put intended root travel on the correct joint for the chosen Roblox rig convention.
+- Keep weight influences within verified importer/platform constraints; normalize weights and inspect zero-weight vertices.
+- Keep a calibration clip that exposes axis, scale, root motion, bone naming and roll.
+- Test FBX and GLB separately. A calibration asset must prove the exact exporter/importer chain before batch export.
+- Keep source .blend, textures, export settings and clip manifest. Do not replace the only editable source with an imported result.
+
+Specific numeric limits and exporter presets in the Dropbox notes belong to that reference pipeline. Treat them as candidate checks, not Chop A Tree constants, until validated against current Roblox importer behavior and our target rigs.
+
+## 20. Import is a staged, reversible operation
+
+1. Inventory and hash the source.
+2. Import into an isolated scratch location with automatic upload disabled where supported.
+3. Verify hierarchy, root, names, scale, orientation, pivot, materials, weights and clip list.
+4. Run preparation/build steps in dry-run mode first.
+5. Require a second run to be idempotent.
+6. Keep the pristine import outside the live hierarchy until checks pass.
+7. Compare runtime playback in a private test place and a second client.
+8. Record asset IDs/permissions only after the owner approves upload.
+9. Preserve a rollback source and prior manifest.
+
+Never delete or overwrite original animation/rig data because a tool reports a successful save. Read back and verify the saved result first.
+
+## 21. Animation debugging protocol
+
+When a clip fails, record rig, place/version, execution mode, viewer (owner/remote), clip ID, track state, time, priority, speed, asset owner/permission and exact symptom.
+
+Then isolate in order:
+1. Confirm the rig and Animator exist in the expected hierarchy.
+2. Confirm the asset can load and track length becomes nonzero.
+3. Inspect playing tracks and priority/weight conflicts.
+4. Play the clip alone on a known-good matching rig.
+5. Compare owner client, server and second client.
+6. Check axis, root pose, joint names, rest pose, scale and permissions.
+7. Inspect marker connection count and cleanup.
+8. Re-test in a published/private test experience when Studio-only IDs or behavior may be involved.
+
+A clip that works in Studio is not automatically verified in a published experience.
+
+## 22. Animation LOD and mobile budget
+
+Animation LOD may reduce cosmetic pose writes, secondary motion, distant footstep effects and nonessential particles. It must not pause server gameplay state, skip authoritative hit/cooldown/expiry processing, change NPC attack/collision timing or cause remote viewers to miss state transitions.
+
+Use staggered LOD tier updates and hysteresis to avoid synchronized spikes and boundary flicker. Accumulate elapsed time across skipped cosmetic frames. Profile simultaneous players, pets and creatures on the low-end Android target.
+
+## 23. Project-specific first animation batch
+
+Before producing a large animation set for Chop A Tree, validate one small representative batch:
+- Player idle/locomotion transition.
+- One axe equip/hold pose.
+- One chopping swing with presentation markers.
+- One pet idle/locomotion clip on the chosen pet rig family.
+
+This is a proposed validation sequence, not permission to alter approved mechanics or publish assets. Use it to prove rig, axis, scale, Animator ownership, replication, marker cleanup and mobile cost before scaling up.
