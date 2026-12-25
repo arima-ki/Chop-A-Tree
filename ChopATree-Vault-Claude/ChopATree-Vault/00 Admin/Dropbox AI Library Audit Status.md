@@ -2063,3 +2063,24 @@ Transferable lessons:
 - Pathfinding, constraints and other simulation systems need bounded update rates; do not calculate paths every frame per agent.
 
 Some Atlas cards refer to APIs that may be renamed, deprecated or changed after their October 2026 snapshot. These cards are navigational hints only.
+
+
+### API and Concept Atlas — fifth targeted pass
+
+Twenty further Atlas cards were fetched and inspected:
+- Low Poly; Bevels; Topology; PBR; Normal Maps; Vertex Colours; Pixel Art; Voxels.
+- Blender; Modular Kits; Retopology; Free Models; Sightlines; Silhouette; Lore.
+- Day-N Retention; Funnels; Login Streaks; Creator Rewards; UGC.
+
+Key lessons:
+- Judge geometry and bevels at actual gameplay camera distance; silhouette and focal readability matter more than evenly distributed polygons.
+- Retopology/decimation output still needs shading, deformation and collision review.
+- Material pipelines must be coherent; do not mix flat hand-painted styling and PBR maps without an intentional material brief.
+- Vertex colors, normals and texture import settings can change the appearance of an otherwise valid GLB/FBX.
+- Modular kits need consistent pivots, grid dimensions and material/texture reuse.
+- Free insertion from the Creator Store does not prove code safety, permission to reuse embedded assets or permission to redistribute.
+- Sightlines should be reviewed from player viewpoints and should not expose unfinished or inaccessible areas.
+- Funnel metrics need versioned definitions; a reordered tutorial changes what the funnel measures.
+- Creator Rewards, UGC and platform monetization details are dated platform policy/market facts and are not treated as current project decisions.
+
+These cards are cross-reference notes, not complete art pipeline or monetization policy documentation. No marketing campaign, UGC feature, login streak or monetization change was approved or implemented by this review.
