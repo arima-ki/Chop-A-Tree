@@ -95,3 +95,21 @@ Release requires separate owner approval. Before recommending release, inspect:
 - Rollback and post-release monitoring.
 
 Only the owner authorizes publishing, production configuration/data changes, external spending or live economy activation.
+
+
+## Gate B2 — Source, build and asset pipeline integrity
+
+For repeatable code, models, rigs, UI, VFX, SFX and environment content:
+
+- Name the authoritative source for each content type. Do not hand-edit generated outputs.
+- Use stable IDs separate from display names. A renamed tree, pet, axe or sound must not orphan saved data or ID maps.
+- Record source file/version, export settings, tool version, owner, returned asset ID and review status in a manifest.
+- Generate deterministic outputs and compare them before replacing existing content.
+- Installers must be idempotent: rerunning them cannot create duplicate models, UI, sounds, attachments or connections.
+- Record each successful upload immediately, including its content hash and returned ID. Never hand-invent asset IDs.
+- Validate schema and cross-table references before configuration enters the game.
+- Destructive bulk operations default to dry-run, produce an itemised plan and have a tested rollback path.
+- Heavy build computation should run outside the shared live Rustudio session where a compatible tool is available. Studio operations must be short, scoped and ownership-coordinated.
+- Pin and record tool versions where repeatability matters.
+
+A passing pipeline gate proves repeatability and provenance only. It does not prove that the installed game behaviour is correct or that an asset looks and performs well on a real phone.
