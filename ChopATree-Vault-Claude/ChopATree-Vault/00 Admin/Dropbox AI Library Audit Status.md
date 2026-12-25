@@ -1104,3 +1104,20 @@ All **19/19** notes in 13 Production and Case Studies were inventoried and revie
 
 The Mobile UI and Release Verification Standard was expanded with join-time/deferred-loading requirements: measure loaded/ready/playable stages by real device, audit all-client replicated content, keep ReplicatedFirst small, defer nonessential assets and make streamed Workspace references safe. No Roblox project or place was changed.
 
+
+
+### Physics and physical-world interaction review — 2026-12-25
+
+The 25 Physics and Vehicles folder contains 20 documents. Selected notes were read in more depth where they overlap with Chop A Tree: Physics Assemblies and Constraints; Mover Constraints and Physics Controllers; Grabs, Carries and Throws; Ropes/Chains; Destruction/Fracture; and Moving Platforms. Earlier passes sampled Network Ownership, physics performance, and vehicle ownership/spawning.
+
+Relevant findings:
+- Roblox physics operates on assemblies, not Models/folders. A rigid weld/Motor6D can merge parts into an assembly; an anchored part makes the assembly anchored; root selection and massless settings affect the result.
+- Network ownership determines which computer simulates an unanchored assembly. A client-owned physics position or Touched event is never proof of legitimate ownership or a reward.
+- Mover constraints need deliberate attachments, finite force/torque limits and cleanup. Infinite/rigid settings can cause jitter, tunnelling or force conflicts.
+- For a carry/drop object, use one guarded server transition and explicitly restore collision/touch/query/mass/attachment/ownership flags on release. Test with multiple clients and network latency.
+- Player-to-player grabs are a distinct, high-risk mechanic because two client-owned character assemblies can merge. That tutorial's escape/victim control logic is not applicable to a stump. Do not import it into the stump system.
+- Cosmetic destruction should normally be a server state change plus client-side pooled debris. Server physics fragments are reserved for cases where the fragments actually affect gameplay.
+- RopeConstraint is a maximum-distance tether, not a flexible rope with collisions or wrap-around. This is useful only if a future approved mechanic needs a tether; not a reason to add ropes.
+- Most vehicle suspension/steering/gearbox content is outside Chop A Tree's current scope.
+
+The Gameplay Interaction and World-State Standard now explicitly distinguishes world-object carrying from player-to-player carrying and documents server-owned tree/object state with client-only debris for cosmetic destruction.
