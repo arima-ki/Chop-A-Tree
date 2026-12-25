@@ -196,3 +196,31 @@ For any model, rig, animation, VFX, SFX, texture, code library or environment as
 - Preserve the source and delivery manifest so the asset can be rebuilt or replaced later.
 
 For any paid work, revenue share, licence agreement, ownership transfer or external purchase, use a written agreement and involve the owner's parent/guardian and a qualified professional as appropriate to local law. This is a production safeguard, not legal advice.
+
+
+## 14. Material pipeline and surface budget
+
+Choose the project's material approach before importing large asset batches. The intended style should remain consistent across lobby, six biomes, trees, pets, axes and props.
+
+- Prefer a coherent stylised/flat or selectively stylised-PBR approach that matches the approved art direction. Do not switch to realistic PBR solely because an external asset pack uses it.
+- Create one shared material/variant library. New variants require an identifiable visual need; do not create one unique material for every prop.
+- A useful initial target is a small library (roughly 15–30 shared variants), then measure unique material count and actual rendering cost in-game. This is an initial planning target, not an engine limit.
+- Choose the base Roblox material for its gameplay physics and sound behaviour before applying a visual MaterialVariant. Changing the visual material must not silently change footstep or collision behaviour.
+- Use only the maps an asset needs. A small stylised prop may need flat colour/vertex colour only; do not add normal/metal/roughness maps without a visible benefit at game camera distance.
+- Reuse trim sheets, atlases and tileable material sets for repeated surfaces. Every map in a tiling set must tile, and tiling needs to be checked over a larger repeated area.
+- As an initial mobile budget, evaluate terrain/material maps around 512px and object maps around 1024px or lower, then reduce when the camera cannot reveal the extra detail. These are workflow starting points, not universal platform limits.
+- Keep patterns and surface detail large enough to read on a phone. Remove details that collapse into visual noise at normal gameplay distance.
+- Baked AO and lighting can improve stylised assets, but strong baked shadows will fight dynamic lighting. Use moderate AO only after testing in the real game lighting; bake directional light only in fully controlled/static conditions.
+- Use a neutral look-dev scene that matches Roblox's colour and lighting pipeline, but the final sign-off must happen in the actual experience. Blender/viewport beauty renders do not prove correct Roblox appearance.
+- Maintain a material manifest with name, base Roblox material, map list, tile scale, colour profile, usage class, source/licence and asset references.
+
+Acceptance checks:
+- [ ] Material approach matches the approved visual style.
+- [ ] Shared material library is used; unnecessary unique variants removed.
+- [ ] Terrain and props use only necessary maps and measured texture sizes.
+- [ ] Material base physics/sound behaviour is intentional.
+- [ ] Trim/tiling seams and colour transitions checked over repeated surfaces.
+- [ ] Baked AO/light does not fight the game's actual Lighting.
+- [ ] All six biome palettes are distinguishable but still belong to one coherent game.
+- [ ] Mobile camera check completed at low graphics quality.
+
