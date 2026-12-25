@@ -2267,3 +2267,27 @@ Lessons captured:
 - New Audio API objects need explicit routing/pooling; compatibility must be checked before replacing existing sound systems.
 
 Subscription, paid random-item and monetization API notes are not approvals to add subscriptions, passes or random-purchase systems.
+
+
+### API and Concept Atlas — fourteenth targeted pass
+
+Nineteen additional unique entries were fetched and inspected:
+- Roblox Assistant; Bezier Curves; SurfaceGui; UDim2; Part1.
+- NPCs; Telegraphing; Frame; InputBinding; AudioDeviceInput.
+- Text Filtering; Wave Function Collapse; Subscriptions; DevEx; Tower Defense.
+- Discord; MouseButton1Click; CharacterAppearanceLoaded; Texture.
+
+The KeyframeSequenceProvider card was also rechecked; it had already been counted in the earlier animation/rig pass and is not counted twice.
+
+Lessons captured:
+- SurfaceGui rendering resolution affects memory; per-player content belongs in PlayerGui/local presentation, not a shared world surface.
+- UDim2 Scale/Offset semantics differ between screen and world-space UI; validate at actual viewport and camera distance.
+- NPC behavior should use the least complex state machine/pathfinding approach that meets the design.
+- InputBinding and modern InputAction patterns need compatibility checks before replacing the existing input path.
+- AudioDeviceInput is microphone/voice-chat infrastructure; it is unrelated to the current game systems and requires careful platform safety/privacy treatment.
+- Player-created text must use Roblox text filtering before display to other players.
+- Social/community, Discord, subscriptions, DevEx, battle-pass and monetization entries are informational only; no such feature or spend is approved.
+- KeyframeSequence and appearance loading have lifecycle and permission constraints; test actual assets and owner permissions.
+- World-generation algorithms such as Wave Function Collapse are optional research, not a reason to add procedural generation to the six-biome map.
+
+No external community link, subscription, advertising, UGC, voice chat, text-sharing or monetization feature was enabled.
