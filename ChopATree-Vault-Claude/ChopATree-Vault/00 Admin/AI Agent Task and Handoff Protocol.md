@@ -150,3 +150,30 @@ A data reset is a destructive operation and requires a separate owner-approved r
 - Log exactly which stores/keys were touched and verify a fresh join.
 
 No production or live test data is to be reset as a debugging shortcut. Use isolated mock/development test data for routine tests.
+
+
+## 12. Bug reproduction and debugging evidence
+
+Before changing code for a bug, create a compact reproduction record:
+
+- Test environment: MOCK, STUDIO or LIVE; exact place/universe and version where relevant.
+- Starting state: profile fixture, character state, plot/biome, device, player count, network latency, streaming and relevant flags.
+- Steps: numbered actions that another tester can repeat.
+- Expected result and actual result.
+- Frequency: attempts versus failures (for example, 3 failures in 10 attempts), not just “sometimes”.
+- First incorrect value/state found; distinguish the visible symptom from the earliest known cause.
+- Side: SERVER, CLIENT or BOTH. Inspect both views when replication or UI state is involved.
+- Evidence: Output/stack trace, screenshots, runtime state, relevant profile fixture and build/commit.
+
+Debugging sequence:
+
+1. Reproduce on an isolated copy or test place; do not bisect or disable systems in the active shared place.
+2. Read the first relevant error and trace. Identify the nil/invalid expression and the caller that supplied it.
+3. Trace backward from the symptom to the first wrong value or state transition.
+4. List every yield, remote, deferred signal, streaming dependency and lifecycle transition between cause and symptom.
+5. Increase reproduction frequency safely with controlled latency, additional test clients, seeded RNG, bounded injected delays or mock service failures.
+6. Reduce the code/data scope only in a copy, preserving dependencies and recording each change.
+7. Implement the smallest fix, then rerun the original repro conditions and a regression test.
+8. Inspect fresh Output on both server and client. Report any skipped or unverified conditions.
+
+Do not “fix” load order with arbitrary sleeps. Connect lifecycle signals before enumerating existing objects, add an idempotent initialization guard, and re-check Player/Character identity after any yield. Do not use real player data, production keys or unapproved live diagnostics to make a repro faster.
