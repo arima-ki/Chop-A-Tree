@@ -163,3 +163,17 @@ This integration document is a project-specific synthesis, not a completion cert
 ## Source attribution
 
 Primary external reference: **LihFolk Vault V2**, supplied by the owner through Dropbox under its included LICENSE.md. The owner-provided Dropbox folder is the source location linked above. This document contains original Chop A Tree process rules and paraphrased engineering lessons; it does not reproduce the external vault or plugin.
+
+
+## Static-analysis and agent-hook limits
+
+A source scanner or AI post-edit hook is a review aid, not a security gate or correctness proof. Record which events trigger it, whether it runs before/after edits, whether it can prevent or only report changes, its rule coverage, parser vs regex basis, platform parity, false-positive handling and which tests were actually run.
+
+The supplied Complete Agent Optimization hook:
+- Is registered as PostToolUse for Write/Edit/MultiEdit.
+- Its README says a decision:block result does not undo the successful write; it sends findings back to the agent for correction.
+- Uses 17 heuristic rules (for example deprecated scheduler calls, remote argument checks, DataStore protection, receipt patterns, client currency writes, unbounded loops and connection leaks).
+- Has POSIX AWK and PowerShell engines intended to match, but they were not executed in this audit.
+- Is not a complete Luau parser/type checker, security verifier, unit test or runtime test. It can miss validation hidden in helpers and can flag safe code.
+
+Investigate findings through the full call path before changing code. A clean scan never replaces review, isolated tests or runtime evidence.
