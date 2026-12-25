@@ -1625,3 +1625,69 @@ It is an original synthesis and project reference, not an implementation claim. 
 5. Continue converting useful findings into original, linked Chop A Tree documentation and reconcile them against current project code and approved design.
 
 Status remains **PARTIAL**. The manual is a meaningful first integration, not completion of the four-folder audit.
+
+
+
+## Restarted source review and knowledge integration — 2026-12-25
+
+The owner explicitly requested that the work continue from the source library and that useful knowledge become readily retrievable by both ChatGPT and Claude. The review was restarted against the live Dropbox connection rather than treating prior summaries as proof of completion.
+
+### Fresh source reads in this pass
+
+The following full source documents were fetched and their main sections inspected, beyond their short summaries:
+
+- AI Agent Knowledge / 24 Worked Builds:
+  - Saved Inventory End to End (full document fetched; source explicitly labels code as reviewed but not run).
+  - Shop with Game Passes and Developer Products End to End (full document fetched; code and receipt workflow inspected).
+  - Global Leaderboards End to End (full document fetched; data-budget and monotonic-score patterns inspected).
+- AI Agent Knowledge / 09 Gameplay Systems:
+  - Economies and Currencies.
+  - Tools and Inventory Systems.
+  - Progression Levels and Unlocks.
+  - RNG Drops and Luck Systems.
+- AI Agent Knowledge / 04 Data and Persistence:
+  - DataStore Fundamentals.
+  - Session Locking and Profile Libraries.
+  - Saving Correctly - Autosave and BindToClose.
+- AI Agent Knowledge / 22 Anti-Exploit and Security:
+  - How Exploits Work - The Client Boundary.
+  - Economy Exploits - Dupes Races and Purchase Abuse.
+- AI Agent Knowledge / 12 Performance Testing and Debugging:
+  - Mobile and Low-End Optimization.
+  - Testing Strategies and Frameworks.
+
+The folder-level listings were also refreshed for the 09 Gameplay Systems, 04 Data and Persistence, 22 Anti-Exploit and Security, and 12 Performance Testing and Debugging directories. This confirms the listed note names, but does not mean every note in those directories was read in full.
+
+### New original documentation committed to an audit branch
+
+Branch: `docs/dropbox-knowledge-audit-batch-01`
+
+1. `00 Admin/Roblox Engineering Field Manual - Gameplay Data Security and Testing.md`
+   - Consolidates the transferable technical principles into a Chop A Tree-specific manual: server authority, remote validation, transaction safety, inventory, RNG, session ownership, persistence, receipts, state machines, physics, mobile performance, UI, Luau structure, testing and agent workflow.
+   - Includes a project application map for plots, trees, stumps, hauling, economy, eggs/pets, shops and data.
+2. `00 Admin/AI Engineering Retrieval Map.md`
+   - Routes both agents from common tasks/symptoms to the project standards and source areas they must inspect.
+   - Defines a mandatory task packet, handoff format, stop conditions and evidence discipline.
+
+These files are original project documentation informed by the source material. They do not copy the Dropbox vault or claim that its code samples were tested. The source's own licence is retained as a constraint on redistribution; the owner can still keep and use their downloaded source folder locally while this repository stores the original project-specific application.
+
+### Verification and limits
+
+- Dropbox reads succeeded for the documents listed above.
+- GitHub confirmed the audit branch and both new file commits.
+- No source Python, shell, AWK, PowerShell or hook scripts were executed.
+- No source Luau example was imported into the live game or treated as tested code.
+- No Blend/FBX/GLB binary was imported or runtime-tested in this pass.
+- No Rustudio edits, Roblox place changes, DataStore operations, publishing, production configuration changes or spending occurred.
+
+### Next source-review priorities
+
+1. Continue deep review of the remaining high-value 09 Gameplay Systems, 04 Data and Persistence, 22 Anti-Exploit, 12 Performance and 05 UI/UX documents, especially full implementation sections rather than TL;DR alone.
+2. Review the remaining end-to-end worked builds relevant to Chop A Tree (pets, inventory, shops, progression, leaderboards, rewards and persistence), while treating all code as unrun until independently tested.
+3. Continue targeted review of 57 API and Concept Atlas and 62 Engine Reference Cards; verify current platform facts against official Roblox documentation at implementation time.
+4. Review AI Agent Vault indexes, symptom routing, remaining skill companion notes, templates and open questions.
+5. Finish Complete Agent Optimization review by inspecting remaining agents, hooks, benchmark corpus and missing package components; do not execute untrusted code.
+6. Inspect asset metadata and binary files in a separate controlled asset-review phase; distinguish source inspection, parsing, import, runtime and mobile-performance evidence.
+7. Reconcile the resulting standards with the current Chop A Tree implementation and decisions. Documentation integration does not itself fix or verify the game.
+
+**Status remains PARTIAL.** This pass adds concrete original documentation and a retrieval map, but the complete four-folder audit is not yet finished.
