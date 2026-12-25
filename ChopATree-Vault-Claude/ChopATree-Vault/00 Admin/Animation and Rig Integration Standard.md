@@ -160,3 +160,31 @@ Animation LOD may reduce pose-writing and cosmetic procedural layers at distance
 ## Source note
 
 Original Chop A Tree-specific synthesis of owner-supplied animation, rigging, Blender export, marker, replication, animation asset permission, LOD and performance references. Many source API details are dated October 2026 and must be independently checked against current Roblox documentation.
+
+
+## 13. Supplied rig-source inventory (Dropbox snapshot 2026-12-25)
+
+This table records the source assets visible in the owner's Dropbox share. Sizes are Dropbox metadata. GLB hashes are the provider-reported content hashes; they identify the exact source snapshot but do not prove that the files are valid, compatible or importable.
+
+| Rig family | .blend size | .fbx size | .glb size | GLB content hash |
+|---|---:|---:|---:|---|
+| R6_Blocky | 71,375 B | 84,396 B | 13,496 B | d78c811b955d8104d32e3bc3da278d7762ce4e419a812eed313b536b660f6a38 |
+| R15_Blocky | 84,781 B | 319,116 B | 33,496 B | ddda9deefc8655c55f517a42288d7d446595a28ee72722892bb0346a409a1641 |
+| Quadruped_Wolf | 101,915 B | 762,892 B | 62,016 B | f24babcd20829ed5766cbbe449ac49210fdad287085f3bbfb59ca4de90710129 |
+| Bird_Winged | 91,592 B | 433,260 B | 45,696 B | e72623000c86c4dfb652287416e4b0b20cec9cbab8d00f69e4cf40e5ceae3317 |
+| Spider_8Leg | 107,323 B | 993,180 B | 75,104 B | b41a3328116928f53cef0954222bf27d43ae6841ef85213745211157b5907929 |
+| Serpent_Chain | 85,177 B | 317,836 B | 34,316 B | c641a69c71b21c0d1392123d68d7f49625b1695c23937fcff12c16b4d1079d59 |
+| Weapon_Sword | 71,905 B | 77,916 B | 13,892 B | 117b164a1ad9c22ff27850a793d41313b7532975335fa4a9d2fcd311e3d1b1ae |
+| Weapon_Bow | 76,744 B | 137,212 B | 21,772 B | 5263d44faa4de4717a9e5cdb95aa76a7fa24c52651cf62db784cd93b81b46a2a |
+| Weapon_Flail | 74,537 B | 114,636 B | 18,320 B | 55736dba775932919127231b75350a9e147e3afc6c1d04611bc421e21c0fa05b |
+
+### Verification status
+
+- **Inventory:** PASS — all nine families and their supplied formats are visible in Dropbox metadata.
+- **File-content inspection:** UNVERIFIED — this pass did not read the binary GLB/FBX/Blend payloads.
+- **Blender open/structure check:** SKIP — not executed.
+- **Roblox import:** SKIP — not imported.
+- **Rig/clip playback:** SKIP — not tested.
+- **Scale, pivot, bone roll, skin weights and mobile cost:** UNVERIFIED.
+
+The source Skeleton Library states that the rigs have not been imported into Roblox Studio. Do not mark any of these assets production-ready from their filenames, file sizes, concept sheets or hashes. Before use, confirm the specific asset-use permission in writing, preserve the source, inspect it in Blender, export a calibration clip where relevant, and test in a private scratch place.
