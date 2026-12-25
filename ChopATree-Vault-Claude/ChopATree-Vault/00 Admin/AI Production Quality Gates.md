@@ -1,0 +1,97 @@
+---
+title: AI Production Quality Gates
+tags: [ai, qa, assets, performance, release]
+created: 2026-12-25
+updated: 2026-12-25
+status: active-guidance
+---
+
+# AI Production Quality Gates
+
+These gates apply to AI-assisted systems, models, rigs, animations, UI, VFX, SFX and world assets. Passing one gate does not imply that later gates passed.
+
+## Gate A — Design fit
+
+- Does the work satisfy the current Master Guide and explicit owner decisions?
+- Is its gameplay purpose clear?
+- Are open values and assumptions labelled rather than silently invented?
+- Does it fit the six-plot, lobby and six-biome scope?
+- Does it preserve the approved visual direction and mobile-first requirements?
+
+Reject work that introduces unapproved mechanics, monetization, scope or visual direction.
+
+## Gate B — Technical construction
+
+For code:
+- Modular structure and clear ownership.
+- Server-authoritative state and validated client intent.
+- Safe yielding, concurrency, lifecycle and error handling.
+- Profile writes and purchase/reward grants are controlled and retry-safe.
+- Cleanup and connection ownership are explicit.
+
+For 3D assets:
+- Appropriate geometry and topology for camera distance and deformation.
+- Consistent scale, orientation, origin and pivot.
+- Materials and textures within an intentional budget.
+- Collision is simple and purposeful.
+- Rig hierarchy and naming match the intended animation workflow.
+- Source files and export settings are retained.
+
+For animation:
+- Correct rig and animation ownership.
+- Readable anticipation, action and recovery at gameplay camera distance.
+- No gameplay-critical reward or hit decision is delegated to a client animation marker.
+- Interruptions, state changes and replication are handled.
+
+For VFX/SFX:
+- Effects communicate the event clearly without obscuring gameplay.
+- Layering, duration, spatial placement and audio mix are deliberate.
+- Repeated effects are pooled/batched where appropriate.
+- Licensed/owned source assets and upload ownership are documented.
+- Presentation can fail or be disabled without breaking gameplay.
+
+For UI:
+- Touch-friendly controls, safe areas, readable hierarchy and clear states.
+- Responsive sizing and no critical information conveyed only by colour.
+- UI reflects server-owned state and cannot authorize purchases or rewards.
+
+## Gate C — Integration
+
+- Correct hierarchy, paths, dependencies and ownership.
+- No duplicate services, writers, remotes or controllers.
+- Asset import settings, pivots, scale, collision and materials verified.
+- Streaming and placement behave correctly.
+- Client/server boundary remains intact.
+- Existing systems and lifecycle behaviour are not broken.
+
+## Gate D — Verification
+
+- Reproducible test plan and acceptance criteria.
+- MOCK, STUDIO or LIVE explicitly identified.
+- Regression tests cover the defect or feature.
+- Fresh Output inspected.
+- Mobile target tested for performance and usability where relevant.
+- Before/after measurements captured for optimization claims.
+- Skips and unverified behaviours remain visible.
+
+A compile success is not a gameplay pass. A successful import is not an asset-quality pass. A screenshot of a feature is not proof of persistence or server security.
+
+## Gate E — Independent review
+
+The reviewer should not merely approve the author's summary. Inspect the diff or asset, test evidence, assumptions and known limitations. For high-risk work, review security, data integrity, performance and rollback separately.
+
+Numerical quality scores may be used as an internal aid only if the rubric, hard-fail conditions, reviewer identity and evidence are recorded. No score overrides a failed hard gate or owner decision.
+
+## Gate F — Release authorization
+
+Release requires separate owner approval. Before recommending release, inspect:
+- Gameplay and progression.
+- Data saving, migration and recovery.
+- Remotes and exploit resistance.
+- Purchases, receipts and policy compliance.
+- Mobile performance and usability.
+- UI, assets, animation, VFX and audio integration.
+- Error telemetry and operational recovery.
+- Rollback and post-release monitoring.
+
+Only the owner authorizes publishing, production configuration/data changes, external spending or live economy activation.
