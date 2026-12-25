@@ -171,3 +171,5 @@ For gameplay, data, security, persistence, performance and test design, use:
 - [[00 Admin/Pet and Egg System Engineering Readiness|Pet and Egg System Engineering Readiness]] — technical readiness requirements for the approved Egg Shop without inventing missing pet design.
 
 These are original Chop A Tree references informed by the owner's external library. They do not replace Master Guide v1.4 or current code evidence. For any implementation, inspect the relevant current system and verify version-sensitive Roblox APIs against current official documentation.
+
+- [[00 Admin/AI Engineering Retrieval Map|AI Engineering Retrieval Map]] — task-to-source routing so agents find the relevant project decisions, current code, engineering standards, tests and handoff requirements before editing.
