@@ -1344,3 +1344,13 @@ The current project standards already cover task handoffs, quality gates, asset 
 - **40 Game Math:** all 8/8 root files reviewed at TL;DR/checklist level across probability/statistics, curves, collision/intersection, vectors, big-number precision, rotations/quaternions and interpolation/easing. Numeric representations must be selected for the actual value range; avoid lossy float32 transport for large currency/time values and use percentiles/distributions for rare outcomes rather than averages alone.
 
 No procedural map generator, heatmap collection or new analytics feature was implemented.
+
+
+### Gameplay Systems targeted review — batch 1 of 4 — 2026-12-25
+
+The first 10 of 41 notes in 09 Gameplay Systems were re-read at TL;DR/checklist level:
+- Zone Detection; Character Select/Class Systems; Squad AI Attack Tokens; Raycasts/Shapecasts/Spatial Queries; Downed/Revive States; Pathfinding Edge Cases; Gun Feel; Police Chases/Wanted Levels; Spawn Director; Explosions.
+- Directly applicable: data-driven zones with explicit priority and hysteresis; spatial queries rather than relying on Touched/TouchEnded; one server-owned damage/state pipeline; validated prompt interactions; bounded NPC/AI attack tokens with release on every exit path; pathfinding goal projection and stuck detection; and deduplicated, cover-aware radius damage.
+- Most combat, police, round-spawn and gun-specific mechanics are not part of Chop A Tree's approved scope. Their architecture patterns are reference-only.
+
+Coverage for 09 Gameplay Systems remains in progress; this batch is not a complete review of the 41-note section.
