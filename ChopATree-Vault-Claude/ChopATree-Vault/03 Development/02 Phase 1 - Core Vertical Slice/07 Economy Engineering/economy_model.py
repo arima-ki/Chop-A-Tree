@@ -41,6 +41,8 @@ WALK_BASE, WALK_CAP, SP_HALF = 16, 48, 40_000
 PACKS_ROBUX = [50, 100, 300, 500, 1000]
 
 # ------------------------------------------------------------------ delegated numerical candidates [CANDIDATE, not all owner-approved]
+# Master Guide v1.4 §5.6 leaves exact rarity odds, HP and income multipliers OPEN.
+# These values are working numerical candidates only, not approved production values.
 #            name        spawn%  income  hp
 RARITY = [("Common",     61.0,   1.00,   1.00),
           ("Uncommon",   25.0,   1.25,   1.25),
@@ -544,6 +546,8 @@ def simulate(profile, seed, *, full=True, rule="ungated", days=60,
                     worst = min(range(len(plot)), key=lambda i: (tree_value(plot[i], axe), plot[i][0]))
                     if (tree_value(tr, axe), tr[0]) > (tree_value(plot[worst], axe), plot[worst][0]):
                         plot[worst] = tr
+            # [ASM] Model strategy buys the next stronger axe when affordable. D50 allows skipping axes;
+            # this loop represents one modeled spend strategy, not a purchase/unlock restriction.
             # buying: axe first; other things only if at most 25% of the next axe price
             while axe < 6 and coins >= AXE_PRICE[axe]:
                 coins -= AXE_PRICE[axe]; axe += 1
