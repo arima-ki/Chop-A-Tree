@@ -32,7 +32,7 @@ This is a successful one-player Studio regression run using the in-memory Profil
 The in-place `ServerScriptService.Server.Tests.DataTests` regression example used:
 
 - `stationTier = 4`
-- `runMultiplierLevel = 2)
+- `runMultiplierLevel = 2`
 
 The legacy output formula is:
 
