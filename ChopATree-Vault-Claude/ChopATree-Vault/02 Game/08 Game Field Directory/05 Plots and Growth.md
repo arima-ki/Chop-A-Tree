@@ -1,37 +1,151 @@
 ---
-title: Field - Plots and Growth
-tags: [game, field, plots, growth]
+title: Field Specification - Plots and Growth
+tags: [game, field, plots, planting, growth, income, seeds]
 updated: 2026-12-26
+authority: Master Guide v1.4; Decisions D27-D28, D36, D56, D58; owner clarifications
 ---
 
 # Field 05 — Plots and Growth
 
-## Scope
-Plot ownership, tree placement, shovel behavior, seed conversion, planted tree slots, tree growth, passive income and offline earnings.
+> [!important] Purpose
+> This page defines plot capacity, free-placement planting, seed conversion, size locking, tree growth presentation rules, shovel behavior, income generation and offline credit. The values are the design specification; the implementation and actual map connections must be verified separately.
 
-## Current design baseline
-- Exactly six fixed plots, one per player.
-- Planting is free on clear ground within the player's own plot and is server-validated.
-- Size is rolled once when planting and remains locked for that specimen.
-- Shovel destroys a planted tree and returns nothing; storage is removed.
-- Plot begins with four tree slots; ten expansions add two each, reaching 24.
-- Passive income is the sum of planted trees' server-calculated income per second.
-- Planted specimen effective tier is limited by the lower of its own tree tier and the player's highest owned axe tier (D56).
-- Base offline credit is 8 hours, with approved totem extensions; currency accrual is server-owned.
+## 1. Plot ownership and starting capacity
 
-## Seed machine
-The seed-machine conversion concept is a separate later production system. Existing design references specify a three-second conversion and background queue; paid skips remain rejected. Physical machine placement is deferred from the current world batch unless the owner changes the schedule.
+- There are exactly six fixed plots, one per player.
+- Each plot starts with room for **4 planted trees**.
+- There are **10 expansions**.
+- Every expansion adds room for **2 more trees**.
+- Maximum capacity is therefore **24 trees per plot**.
 
-## Growth visual
-The intended tree growth is bottom-to-top in layered slices per chunk. The visual asset/animation is supplied and implemented by owner/modelers; engineering can connect growth state to the agreed model structure.
+| Plot state | Tree capacity |
+|---|---:|
+| Starting plot | 4 |
+| After 1 expansion | 6 |
+| After 2 expansions | 8 |
+| After 3 expansions | 10 |
+| After 4 expansions | 12 |
+| After 5 expansions | 14 |
+| After 6 expansions | 16 |
+| After 7 expansions | 18 |
+| After 8 expansions | 20 |
+| After 9 expansions | 22 |
+| After 10 expansions | **24** |
 
-## OPEN / verification needs
-- Verify planted-tree slot allocation, ownership checks, overlap checks and income recalculation in code.
-- Verify offline credit uses the correct timestamps and caps; mock tests do not prove live DataStore behavior.
-- Verify that destroying a specimen does not erase its Tree Index discovery history.
+Expansion n uses zero-based indexing from n = 0 through n = 9:
 
-## Sources
-- [[../00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§4, 5, 10.
-- [[../06 Decisions and Governance/Decisions|Decisions]] D27, D34, D36, D56.
-- [[../03 Economy and Progression/Economy|Economy]].
-- [[../../Design/Tree Growth Vision — Bottom-to-Top Layered Growth|Tree Growth Vision]].
+**ExpansionCost(n) = 3,000,000 × 1.9^n coins**
+
+The guide does not define whether each calculated expansion cost is rounded before display or purchase. Implementation must choose a consistent integer handling rule only after that detail is reconciled; do not silently alter the formula.
+
+## 2. Planting rules
+
+- Planting is **free placement** on clear ground within the player's own plot.
+- The server validates that the player owns the plot, owns the seed, is within valid reach and is placing it on clear valid ground.
+- No planting on another player's plot.
+- Size is rolled exactly once when the seed is planted.
+- That size is locked to the specimen and cannot be rerolled.
+- Mutation records can coexist on one tree when the distinct mutation types are valid; duplicate copies of the same mutation type count once.
+- A planted specimen's effective income tier depends on the player's highest owned axe tier (D56; see Section 6).
+
+The mobile planting interaction is tap-to-plant with a ghost preview that shows valid or invalid ground. This is a UX requirement, not proof that the client preview or server checks are implemented.
+
+## 3. Seed machine and specimen conversion
+
+The original approved seed-machine rule (D4) specifies:
+- one seed machine in front of each base/plot;
+- a stump-to-seed conversion duration of **3 seconds per stump**;
+- conversion works in the background.
+
+Current map-batch scope (D36) defers seed machines from the lobby/six-biome/six-plot map batch. The feature is not cancelled; physical asset placement and the system implementation belong to a later scheduled batch.
+
+Conversion must preserve specimen provenance. The stump is not duplicated: the server moves the same specimen identity through the conversion and inventory states. Paid processing skips remain rejected unless an explicit new owner decision reverses that restriction.
+
+The exact conversion queue, batch-size behavior, and UI are not further specified here. Do not create extra queue behavior from assumptions.
+
+## 4. Tree growth presentation
+
+Approved growth presentation rule: tree growth is built **from the bottom upward in literal layered slices**. Each tree chunk grows according to its growth amount; growth is not a single trunk-to-leaves animation or a whole-tree scale effect.
+
+Design intent:
+- represent the tree as ordered growth slices/layers;
+- reveal or extend the layers from the bottom upward;
+- apply growth amount to the relevant chunk/layers;
+- preserve the tree's species, size and mutation identity while it grows.
+
+The exact number of slices, slice height, growth duration, chunk layout, easing and asset hierarchy are not specified in this design field. Those are technical/asset integration details to define against the owner's supplied tree models. Do not invent a universal slice count or author the models/animations; owner/modelers provide the assets under D38.
+
+## 5. Shovel and planted-tree removal
+
+- The shovel destroys a planted tree.
+- Destroying a tree returns **nothing**: no seed, stump, coins or storage entry.
+- Specimen discovery history remains in the Tree Index even after a planted tree is destroyed.
+- Stump storage is removed from the design.
+- Mobile UX requires one confirmation tap before destroying a planted tree.
+
+The server validates tree ownership, shovel eligibility and confirmation before destruction. The client cannot ask to destroy another player's tree.
+
+## 6. Passive income and effective income tier
+
+Each planted tree generates coins per second. Plot income is the sum of the current income rates of all planted trees in that plot.
+
+For a tree:
+- its biome tier determines the base income rate;
+- its ordinary rarity determines the rarity multiplier;
+- its locked size determines the size multiplier;
+- each distinct mutation applies its own rarity-specific multiplier;
+- applicable matching-tier totem income bonus is applied;
+- the combined modifier is capped at ×40.
+
+**TreeIncomePerSecond = TierBaseRate × min(40, Rarity × Size × MutationProduct × (1 + TotemBonus))**
+
+See [[03 Trees and Specimens]] for every rarity, size and mutation value, and [[08 Totems]] for the bonus by biome.
+
+### D56 effective tier rule
+
+A planted specimen earns using the lower of:
+- the specimen's own biome/tree tier; and
+- the player's highest owned axe tier.
+
+**PayingTier = min(TreeTier, HighestOwnedAxeTier)**
+
+This affects the tier base income rate. It does not reroll or replace the planted specimen.
+
+Example: a player owns the Arcane axe (Tier 3) and plants a Tier 4 tree. It initially earns using Tier 3 base rate. When the player later buys the Obsidian axe (Tier 4), the existing planted tree begins earning at Tier 4 base rate. The tree's species, size and mutations are not rerolled or lost.
+
+Buying a higher axe can therefore raise income from existing trees whose own tier was previously above the player's axe tier.
+
+### Plot income
+
+**PlotIncomePerSecond = sum(TreeIncomePerSecond for every active planted tree in the plot)**
+
+EconomyService must recalculate the plot's rate when the plot changes, rather than running an unnecessary per-frame recalculation. Currency is credited from elapsed time using server-owned timestamps.
+
+## 7. Offline income
+
+Base offline credit is **8 hours**. Approved totems can extend this to a maximum of **10 hours**.
+
+**OfflineWindow = min(TimeAway, 8 hours + HighestOwnedTotemExtension)**
+
+**OfflineCoins = TotalApprovedTreeIncomePerSecond × OfflineWindowInSeconds**
+
+- Offline extensions do not stack; the highest owned extension applies.
+- The server computes the away time with server UTC timestamps.
+- Offline credit is clipped to the available space beneath the 9-quadrillion coin cap.
+- Accrual stops at the balance cap.
+- Offline extensions apply to passive tree income, not to Developer Product coin-pack income-hours.
+
+## 8. Coin balance and display limits
+
+- Balance cap: **9,000,000,000,000,000 coins (9 quadrillion)**.
+- Stored as a double.
+- When the balance reaches the cap, display **MAX**.
+- Large coin amounts use short notation: K, M, B, T and Qa.
+- Prices must never exceed **5 quadrillion coins**.
+- Passive accrual and free rewards are clipped to available balance space. Paid coin products use a separate PurchaseId-keyed remainder queue; see [[10 Monetization]].
+
+## 9. Sources and dependencies
+
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] S7–S10; §§5.1–5.5, 5.14, 7.2.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D27, D28, D36 and D56.
+- [[03 Trees and Specimens]], [[06 Hauling and Speed]], [[08 Totems]], [[09 Shops and Coin Economy]], [[10 Monetization]], [[14 Data, Remotes, Persistence and Security]].
