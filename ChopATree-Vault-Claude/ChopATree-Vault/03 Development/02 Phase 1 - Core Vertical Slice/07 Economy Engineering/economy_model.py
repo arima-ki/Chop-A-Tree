@@ -75,6 +75,15 @@ TOTEM_MAX_COPIES = 2          # [MG D45] maximum permanent copies per biome tote
 TOTEM_TREES = 6               # [MG D45] maximum matching-tier trees per copy; radius remains unverified
 OFFLINE_EXT_H = {5: 1, 6: 2}  # [MG] greatest owned extension applies; extensions do not add
 PACK_MIN_PER_ROBUX = 600     # [MG D52] minimum coin grant per Robux
+PACK_EXAMPLE_INCOME_PER_S = 322_000
+GOAL_DAILY_MIN, GOAL_DAILY_COUNT, GOAL_WEEKLY_MIN = 10, 3, 60
+INDEX_MILESTONES = (25, 50, 75, 100)
+INDEX_REWARD_MIN = {25: 30, 50: 60, 75: 120, 100: 240}  # [MG D46]
+TREE_CONTRIBUTION_SHARE = 0.10  # [MG D43]
+THEFT_PAIR_COOLDOWN_S = 30 * 60 # [MG D57]
+NOTORIOUS_THEFTS_REQUIRED = 2   # [MG D49/D57]
+COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.10
+CARRY_SLOW_PER_TIER = 0.04     # [MG D51]
 
 # ------------------------------------------------------------------ formulas
 def plot_income(plot, axe, owned, gated=True):
@@ -83,7 +92,7 @@ def plot_income(plot, axe, owned, gated=True):
         t, ri, sm, muts = tr
         return base_rate(paying_tier(t, axe) if gated else t) * tree_multiplier(ri, sm, muts, bonus)
     rows = sorted(plot, key=lambda tr: parts(tr, 0.0), reverse=True)
-    left = {t: TOTEM_TREES * owned[t] for t in TIERS}   # each totem covers up to 6 trees of its tier
+    left = {t: TOTEM_TREES * owned[t] for t in TIERS}   # upper-bound assumption: distinct trees per copy; map overlap not validated
     total = 0.0
     for tr in rows:
         t = tr[0]
@@ -93,7 +102,17 @@ def plot_income(plot, axe, owned, gated=True):
     return total
 
 def chop_allowed(axe_tier, tree_t):
+    """D56: an ordinary tree accepts an axe of its tier or one tier below."""
+    axe_tier = _tier(axe_tier, "axe tier")
+    tree_t = _tier(tree_t, "tree tier")
     return axe_tier >= tree_t - 1
+
+def paying_tier(tree_t, owner_axe):
+    """D56: planted trees pay at the lower of specimen tier and highest owned axe tier."""
+    tree_t = _tier(tree_t, "tree tier")
+    owner_axe = _tier(owner_axe, "highest owned axe tier")
+    return min(tree_t, owner_axe)
+
 def paying_tier(tree_t, owner_axe):
     return min(tree_t, owner_axe)
 def _finite_nonnegative(value, label):
@@ -184,7 +203,9 @@ def haul_points(level, paid_mult=1):
     if isinstance(level, bool) or not isinstance(level, int) or not 0 <= level < len(SPEED):
         raise ValueError("speed level must be an integer from 0 to 6")
     paid_mult = _finite_nonnegative(paid_mult, "paid speed multiplier")
-    points = SPEED[level][1] * max(1.0, paid_mult)
+    if paid_mult not in (1, 2, 4, 6, 8):
+        raise ValueError("paid speed multiplier must be 1, 2, 4, 6 or 8")
+    points = SPEED[level][1] * paid_mult
     if not math.isfinite(points):
         raise ValueError("haul points must remain finite")
     return points
@@ -315,7 +336,7 @@ def format_short(n):
     return f"{n:.3g}"
 
 def sensitivity_values():
-    """Deterministic sensitivity examples using explicit candidate assumptions."""
+    """Deterministic sensitivity examples using finalized rules and labeled model assumptions."""
     rarity_avg = sum(row[1] / 100 * row[2] for row in RARITY)
     size_avg = sum(probability * size[1]
                    for probability, size in zip(size_odds(), SIZES))
@@ -336,7 +357,7 @@ def sensitivity_values():
     late_22_one_mutation = late_22 + base_rate(6) * (windborne_avg - combined_avg)
 
     # One top-tier totem affects one Tier 6 tree only in this illustration.
-    # Actual totem ownership, radius, coverage and copy limits remain OPEN.
+    # D45 ownership/copy caps are final; this assumes distinct coverage up to six matching trees per copy.
     top_totem_avg = sum(
         row[1] / 100 * size_avg
         * tree_multiplier(i, 1.0, (), TOTEM_BONUS[-1])
@@ -504,7 +525,7 @@ PROFILES = {   # efficiency, stumps lost, minutes day 1, minutes later, play eve
 }
 LOOP_S = [26, 36, 46, 56, 67, 77]          # seconds per tree before efficiency [MG range]
 HAUL_SHARE = 0.10                          # share of play time spent hauling [ASM]
-FARM_CHOP_LIMIT_S = 90.0                   # [ASM] ungated baseline selects highest biome Common Small chop <= 90 s
+FARM_CHOP_LIMIT_S = 90.0                   # [ASM] optional farm-choice strategy: highest eligible biome with Common Small chop <= 90 s
 
 def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", days=60,
              totems=False, weather=True, rarity=True, size=True, goals=True, lost=None):
@@ -541,7 +562,7 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
         if last_end is not None:
             ext = max([OFFLINE_EXT_H.get(t, 0) for t in TIERS if owned[t]] or [0])
             coins = add_coins(coins, offline_coins(income(), (day - 1) * 86400 - last_end, OFFLINE_BASE_H + ext))
-        # [ASM] When enabled, the candidate run assumes all available daily/weekly goals are claimed.
+        # [ASM] When enabled, the model assumes all available daily/weekly goals are claimed.
         # This is not a measured player completion rate; compare with goals=False.
         if full and goals:
             coins = add_coins(coins, reward_coins(GOAL_DAILY_MIN * GOAL_DAILY_COUNT, income(), axe) if income() else 0)
@@ -588,7 +609,7 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
                     m = []
                     if struck and now <= struck[1]:
                         m.append(struck[0]); luck = WEATHER_LUCK[struck[0]]; struck = None
-                    # Notorious is excluded until theft provenance is modelled from an approved rule.
+                    # D57 theft-pair and same-specimen provenance are not sampled in this no-theft baseline.
                     if size:
                         sm = SIZES[rng.choices(range(4), size_odds(luck))[0]][1]
                     muts = tuple(m)
