@@ -272,6 +272,48 @@ class NonCombatEconomyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             model.index_reward_coins(10, 100, 3)
 
+    def test_tree_rarity_table_matches_d58_delegated_probabilities_and_multipliers(self):
+        self.assertEqual([row[1] for row in model.RARITY], [61, 25, 10, 3, 0.9, 0.1])
+        self.assertEqual([row[2] for row in model.RARITY], [1, 1.25, 1.75, 2.5, 3.5, 5])
+        self.assertEqual([row[3] for row in model.RARITY], [1, 1.25, 1.5, 2, 3, 4])
+
+    def test_base_size_distribution_matches_d58(self):
+        observed = [round(probability * 100, 1) for probability in model.size_odds(1)]
+        self.assertEqual(observed, [80.0, 15.0, 4.5, 0.5])
+
+    def test_d43_contribution_threshold_is_ten_percent_rounded_up(self):
+        self.assertEqual(model.tree_contribution_threshold(100), 10)
+        self.assertEqual(model.tree_contribution_threshold(101), 11)
+        with self.assertRaises(ValueError):
+            model.tree_contribution_threshold(0)
+
+    def test_d43_only_server_applied_damage_counts_toward_eligibility(self):
+        self.assertTrue(model.stump_contributor_eligible(10, 100))
+        self.assertFalse(model.stump_contributor_eligible(9, 100))
+
+    def test_d43_stump_award_winner_uses_damage_and_deterministic_tie_break(self):
+        contributors = [
+            (101, 60, 2, True),
+            (202, 60, 1, True),
+            (303, 100, 0, False),
+            (404, 9, 0, True),
+        ]
+        self.assertEqual(model.stump_award_winner(contributors, 100), 202)
+
+    def test_d43_has_no_eligible_winner_if_all_qualifiers_disconnect(self):
+        self.assertIsNone(model.stump_award_winner([(101, 100, 1, False)], 100))
+
+    def test_d56_chopping_gate_allows_same_tier_or_one_tier_below(self):
+        self.assertTrue(model.chop_allowed(1, 1))
+        self.assertTrue(model.chop_allowed(1, 2))
+        self.assertTrue(model.chop_allowed(5, 6))
+        self.assertFalse(model.chop_allowed(1, 3))
+        self.assertFalse(model.chop_allowed(3, 6))
+
+    def test_d56_planted_tree_income_uses_lower_of_tree_and_owned_axe(self):
+        self.assertEqual(model.paying_tier(6, 3), 3)
+        self.assertEqual(model.paying_tier(3, 6), 3)
+
     def test_sensitivity_scenarios_cover_required_plot_and_progression_inputs(self):
         values = model.sensitivity_values()
         self.assertGreater(values["midgame_seven_t3_trees"], values["midgame_six_t3_trees"])
