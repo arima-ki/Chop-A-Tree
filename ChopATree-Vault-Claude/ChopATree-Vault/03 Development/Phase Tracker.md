@@ -10,12 +10,14 @@ updated: 2026-12-25
 
 # Phase Tracker
 
-> [!important] 2026-12-26 — Independent backend follow-up applied; focused MOCK checks pass
-> ChatGPT independently reviewed Claude's merged PR #75 candidate and applied a focused follow-up on branch `fix/profile-serialization-and-rate-preserving-migration-2026-12-26`. In the isolated `ChopATree_Phase0_Test` editor, `Config`, `ProfileSchema`, `DataTests` and `CoreTests` were updated. The six-level hauling table was copied into development Config; v1 speed migration now preserves previous SP-per-haul output by selecting the lowest matching new level; ProfileSchema recursively rejects malformed/non-serializable nested profile values.
+> [!important] 2026-12-26 — Independent backend follow-up; focused MOCK pass, full Play rerun pending
+> ChatGPT independently reviewed Claude's merged PR #75 candidate and applied a focused follow-up on branch `fix/profile-serialization-and-rate-preserving-migration-2026-12-26`. The isolated test candidate updates `Config`, `ProfileSchema`, `DataTests` and `CoreTests`: integrated six-level hauling values, rate-preserving v1 speed migration and recursive profile serializability validation (including valid buffer fields).
 >
-> **Verification:** all four modified scripts compiled; focused Edit-DataModel MOCK harness **17 PASS / 0 FAIL**, including all 45 old speed combinations. This does not equal the full Phase 0 Studio Play suite. The Play attempt was interrupted by a Rustudio session disconnect. Current Rustudio reports `unsaved_changes=true`; cloud save/re-open is **UNVERIFIED**. No production place, production key, real purchase or Roblox publish was used. Full Studio Play verification and confirmed test-place persistence remain next.
+> **Focused verification:** all four modules compile; Edit-DataModel MOCK **17 PASS / 0 FAIL**, including all 45 legacy combinations.
 >
-> **Coordination:** Claude has a read-only AI Agent Optimization vault research assignment; ChatGPT is leading backend QA and implementation. See the 2026-12-26 Dev Log entry.
+> **Full Studio Play:** **278 PASS / 1 FAIL / 12 SKIP**. The only failure was an obsolete DataTests assertion expecting level 3 for a legacy profile whose actual old haul output maps to level 4. The assertion was corrected and compiled, but the full suite has not yet been rerun. Rustudio disconnected/backgrounded during a later backup step; current saved-state confirmation is UNVERIFIED. A local backup copy was created before this final assertion correction.
+>
+> No production place, production key, real purchase or Roblox publish was used. Claude has a read-only AI Agent Optimization vault research assignment; ChatGPT is leading backend QA and implementation. See the 2026-12-26 Dev Log.
 
 > [!important] 2026-12-25 — Economy Engineering before remaining gameplay implementation
 > **Owner work-order priority:** build and review the game's formulas, calculations, progression tables and economy simulations before implementing the remaining gameplay systems. This is a calculation/documentation/simulation phase only; it does not change the Master Guide's design authority, phase definitions or visual-asset ownership.
