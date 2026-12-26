@@ -10,7 +10,7 @@ authority: Nugget Concept Master Guide v1.4; Economy Engineering Foundation work
 
 ## Verdict
 
-**PARTIAL — E-01 and E-02 have been corrected at the model-structure level; E-05 is explicitly excluded until its missing design inputs are supplied; E-09's required mathematical scenarios and sensitivity examples have been added. The corrected model branch passed Python compilation, 52 model integrity checks, and a deterministic 200-seed candidate progression report. The latest formatting follow-up also passed compilation, 52 integrity checks and 50 repository unit tests; its replay of the unchanged 200-seed model report was still running at the time of this update. The Economy Engineering Foundation remains NOT ACCEPTED.**
+**PARTIAL — E-01 and E-02 have been corrected at the model-structure level; E-05 is explicitly excluded until its missing design inputs are supplied; E-09's required mathematical scenarios and sensitivity examples have been added. The corrected model branch passed Python compilation, 52 model integrity checks, and a deterministic 200-seed candidate progression report. The latest formatting follow-up completed successfully: compilation PASS, 52 integrity checks, 50 repository unit tests, and the unchanged 200-seed model report PASS. The Economy Engineering Foundation remains NOT ACCEPTED.**
 
 This is a calculation/model correction only. It does not authorize changes to Roblox Config, Luau gameplay, purchases, products, live economy, DataStores, or production.
 
@@ -161,19 +161,26 @@ Other comparisons from the same run:
 
 ## Direct verification evidence
 
-GitHub Actions run **#51897548195**, commit \`ca3c8f387357238029a639de06180f7d8234f1da\`:
+### Original corrected-model run
 
+GitHub Actions run [#51897548195](https://github.com/arima-ki/Chop-A-Tree/actions/runs/51897548195), commit `ca3c8f387357238029a639de06180f7d8234f1da`:
 - Python 3.12 compilation: PASS.
-- \`python economy_model.py --no-sim\`: **52 PASS / 0 FAIL**.
-- \`python -m unittest -v test_economy_noncombat.py\`: **49 tests passed / 0 failed**.
-- \`python economy_model.py --runs 200\`: completed successfully and generated the report above.
-- Actions: \`actions/checkout@v7\` and \`actions/setup-python@v7\`.
+- `python economy_model.py --no-sim`: **52 PASS / 0 FAIL**.
+- `python -m unittest -v test_economy_noncombat.py`: **49 tests passed / 0 failed**.
+- `python economy_model.py --runs 200`: completed successfully and generated the progression report above.
 
-Run link: https://github.com/arima-ki/Chop-A-Tree/actions/runs/51897548195
+### Stacked PR-head runs
 
-Additional PR-head evidence: run #51898188060 repeated the complete 200-seed report successfully. The later formatting-only follow-up added a 50th unit test; run #51898537664 passed compilation, 52 checks and all 50 tests, with its report replay still in progress at the time of this update. The new formatter renders internal `999` sentinel values as `>60` to mean not reached within the 60-day horizon.
+- Run [#51898188060](https://github.com/arima-ki/Chop-A-Tree/actions/runs/51898188060) repeated compilation, 52 integrity checks, 49 tests, and the full 200-seed progression report successfully on the first stacked PR head.
+- The reporting-only correction changed the display of unreached milestones from the internal `999` sentinel to `>60` and added the 50th regression test.
+- Final exact PR-head run [#51898537664](https://github.com/arima-ki/Chop-A-Tree/actions/runs/51898537664), commit `911fb1a213f9adb7884b88df8f561a66b8da54a8`:
+  - Python 3.12 compilation: PASS.
+  - `python economy_model.py --no-sim`: **52 PASS / 0 FAIL**.
+  - `python -m unittest -v test_economy_noncombat.py`: **50 tests passed / 0 failed**.
+  - `python economy_model.py --runs 200`: completed successfully.
+  - Confirmed Option B Slow-profile Amber output: `57 (53–>60)`, meaning the 90th percentile did not reach Amber within the 60-day horizon.
 
-The test suite ran against the actual imported repository module. The 200-seed report executed the model's full progression simulation; it is still a mathematical model, not a Studio or LIVE gameplay test.
+The 200-seed output is still MODEL OUTPUT, not playtest evidence. It validates the calculation candidate's deterministic execution, not real player behavior, Studio integration, persistence, or multiplayer gameplay.
 
 ## Remaining findings and limits
 
