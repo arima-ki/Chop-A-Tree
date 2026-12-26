@@ -1,6 +1,6 @@
 ---
 title: Noncombat Economy Helper Correction and Verification 2026-12-26
-tags: [economy, verification, noncombat, qa, simulation]
+tagt: [economy, verification, noncombat, qa, timulation]
 created: 2026-12-26
 status: partial correction pass; isolated formula harness passed; repository test execution and full simulation pending
 authority: Nugget Concept Master Guide v1.4; Economy Engineering Foundation work order
@@ -10,7 +10,7 @@ authority: Nugget Concept Master Guide v1.4; Economy Engineering Foundation work
 
 ## Verdict
 
-**PARTIAL — non-combat helper formulas corrected as candidates and an independent formula harness passed 31/31. The revised repository model and its new 37-case unittest file have not yet been executed directly. The Economy Engineering Foundation remains NOT ACCEPTED.**
+**PARTIAL — non-combat helper formulas remain candidates. The isolated formula harness passed 31/31; direct GitHub Actions verification then passed Python compilation, 47/47 model integrity checks, and the actual 37-case repository unittest suite. The full progression/report simulation and owner acceptance remain pending; the Economy Engineering Foundation is still NOT ACCEPTED.**
 
 This pass focuses on currency boundaries, tree income multipliers, size odds, passive-income calculations, offline credit, coin-pack arithmetic, weather-rate arithmetic and totem-payback assumptions. It does not make new game-design decisions.
 
@@ -42,9 +42,7 @@ Branch: `fix/economy-model-review-findings-2026-12-26`
 
 Added a reusable **37-case** standard-library `unittest` suite for non-combat helpers. It covers the weighted multipliers, odds normalization, 5,376 multiplier combinations, x40 cap ordering, mutation input validation, coin cap and pack-fit boundaries, both pack interpretations, offline caps, Colossal zero-top-damage guard, Bloodmoon event rate, hauling candidate price total, and totem payback under the six-tree assumption.
 
-The test file is committed on the branch, but **the repository unittest file has not yet been executed against an imported `economy_model.py` module**. It is ready for direct execution from its folder using:
-
-`python -m unittest -v test_economy_noncombat.py`
+The repository suite was executed against the actual imported `economy_model.py` module by GitHub Actions run **#51896336760** on Python **3.12.16**. Result: **37 tests, all passed**. The workflow used the repository checkout, compiled both source files, and ran the suite with `python -m unittest -v test_economy_noncombat.py`.
 
 ### Follow-up source-review fixes — 2026-12-26
 
@@ -53,7 +51,7 @@ A second source-level review found two extreme-input overflow paths in the same 
 - `haul_points()` now rejects a non-finite result if a finite but excessively large paid multiplier overflows the points calculation.
 - Added two regression cases covering extreme finite speed points and overflowing paid multipliers. The repository suite now contains **37 test methods**.
 
-**Verification limitation:** these latest edits were inspected statically in the branch source. The 37-case repository test module still has not been executed against the actual module; no test pass is claimed for these changes.
+**Verification result:** the later CI run passed the updated speed-helper edge cases as part of the 37-test actual-module suite. This upgrades those two source-level fixes from static-only review to direct unit-test evidence.
 
 ## Independent isolated formula harness
 
@@ -76,7 +74,7 @@ Passed checks covered:
 - Six-level hauling candidate price total of 113.136 billion.
 - Totem candidate payback formula within 3% when assuming six covered same-tier trees.
 
-**Evidence limitation:** this 31/31 run validates an isolated formula harness. It does not compile or execute the full repository `economy_model.py`, does not execute the 37-case repository unittest file, and does not validate the full progression simulation.
+**Evidence limitation:** the 31/31 standalone harness remains separate from repository execution. A separate GitHub Actions run now provides direct evidence for compilation and all 37 repository unit tests. Neither this suite nor `--no-sim` validates full progression balance, Roblox runtime behavior, DataStore persistence, multiplayer behavior, or real purchases.
 
 ## Previous results are superseded
 
@@ -98,7 +96,7 @@ No new full progression table has been generated.
 | D51 — carrying slowdown and temporary paid Speed interaction | OPEN; 4%/tier carry slowdown is marked assumption only. |
 | D52 — coin-pack grant formula, floor, overflow/remainder and offer eligibility | OPEN; both interpretations are shown for arithmetic comparison only. |
 
-The current model still includes the legacy full progression/report path. **Do not interpret its axe-progression rows as accepted balance results.** The full model entry point, existing `run_checks()`, `tables()` and `report()` were not run in this correction pass.
+The current model still includes the legacy full progression/report path. **Do not interpret its axe-progression rows as accepted balance results.** `run_checks()` and `tables()` have now executed through `python economy_model.py --no-sim` and produced 47 PASS / 0 FAIL. The full `report()` and progression simulation were deliberately not run because E-01/E-02/E-05/E-09 remain open.
 
 ## Implementation and production boundary
 
@@ -113,7 +111,7 @@ No Studio or LIVE gameplay test was performed for these economy calculations.
 
 ## Next acceptance work
 
-1. Execute the repository's 37-case unittest file against the actual module and resolve any import/runtime issues.
+1. Resolve E-01/E-02/E-05/E-09 and complete the missing progression/sensitivity model coverage without promoting unresolved gameplay rules to approved values.
 2. Run a syntax/compile check of the full `economy_model.py`.
 3. Correct or explicitly isolate E-01 and E-02 before relying on progression output.
 4. Add the remaining required non-combat sensitivities and disclose every simulation assumption.
