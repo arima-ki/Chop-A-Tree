@@ -11,6 +11,7 @@ on:
   pull_request:
     branches:
       - main
+      - fix/economy-model-review-findings-2026-12-26
     paths:
       - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/economy_model.py'
       - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/test_economy_noncombat.py'
