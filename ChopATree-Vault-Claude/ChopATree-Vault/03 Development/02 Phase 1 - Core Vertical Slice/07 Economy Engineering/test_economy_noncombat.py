@@ -234,6 +234,12 @@ class NonCombatEconomyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             model.simulate("Average", 1, rule="invented")
 
+    def test_simulation_can_disable_unmeasured_goal_completion_assumption(self):
+        result = model.simulate("Average", 1234, full=True, goals=False, days=1)
+        self.assertIn("got", result)
+        with self.assertRaises(ValueError):
+            model.simulate("Average", 1234, goals="always")
+
     def test_index_has_approved_milestone_markers_but_no_reward_amounts(self):
         self.assertEqual(model.INDEX_MILESTONES, (25, 50, 75, 100))
         self.assertFalse(hasattr(model, "INDEX_REWARD_MIN"))
