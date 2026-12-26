@@ -1,3 +1,16 @@
+# 2026-12-26 — Direct economy model and repository test verification (GitHub Actions)
+
+- Added `.github/workflows/economy-noncombat-tests.yml` on the post-merge follow-up branch; it checks out the repository, sets up Python 3.12, compiles the model/tests, runs `economy_model.py --no-sim`, then runs `python -m unittest -v test_economy_noncombat.py`. Workflow is path-filtered to the economy model/tests and itself; it uses read-only repository contents permission.
+- GitHub Actions run #51896336760 on commit `68a9a62c6a8009d12db4f035742fd89107f4cb9a` completed successfully with `actions/checkout@v7` and `actions/setup-python@v7`.
+- PR #86 head check run #51896512354 on commit `9009ea9aefbbdd681c3168daada5c7229c00c581` also completed successfully; the exact draft PR head reconfirmed 47/47 integrity checks and 37/37 repository tests with both workflow actions at v7.
+- `python -m py_compile economy_model.py test_economy_noncombat.py`: PASS.
+- `python economy_model.py --no-sim`: **47 PASS / 0 FAIL**; `run_checks()` and `tables()` executed. The `--no-sim` flag prevented the legacy progression report/simulation from running.
+- `python -m unittest -v test_economy_noncombat.py`: **37 tests passed / 0 failed** against the actual imported repository module. Run log reported `Ran 37 tests` and `OK`.
+- This is calculation/unit-test evidence only. Full progression timing/report, E-01/E-02/E-05/E-09, Studio/gameplay, persistence, multiplayer and purchases remain unverified. Economy acceptance and gameplay implementation hold remain unchanged.
+- Follow-up PR #86 will carry the workflow and these evidence-record updates; PR #85 was already merged before the workflow file was added.
+
+---
+
 # 2026-12-26 — Non-combat economy helper correction pass (ChatGPT / GitHub + Python)
 
 - Verified PR #84 is merged to main at `1fae43a29499272670e6b9c19d1daedac129efb7`; started follow-up branch `fix/economy-model-review-findings-2026-12-26`.
