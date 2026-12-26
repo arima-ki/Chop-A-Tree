@@ -1,3 +1,13 @@
+# 2026-12-26 — Rustudio stale FINAL3 plugin reload confirmed after restart (ChatGPT / Rustudio)
+
+- A later Rustudio session readback showed a new process session (pid 22371) with the old local FINAL3 candidate plugin loaded again as running plugin ID 12. Its recorded errors again referenced missing ReplicatedStorage.Shared and a failed Server.Net require.
+- This confirms the plugin file automatically loads again after a Rustudio restart/session restart; the prior unload was session-only.
+- Unloaded plugin ID 12 again. Fresh plugin-list readback no longer included the FINAL3 plugin. The local .rbxm file was not deleted and remains at the Rustudio Plugins path; future restarts may load it again.
+- The test place remains ChopATree_Phase0_Test PlaceId 122381743902063, version 69, Edit mode, 1,336 instances and unsaved_changes=false. Phase0Tests.Disabled remains true. No game place/script was changed or saved in this follow-up.
+- To permanently prevent recurrence, the stale local plugin file needs a separate owner-approved cleanup decision; no deletion was performed.
+
+---
+
 # 2026-12-26 — Independent Economy Engineering review (ChatGPT)
 
 - Completed a source-led independent review of Master Guide v1.4, D39–D55, Economy.md, the Economy Engineering work order, Economy Values, economy_model.py, Simulation Results and Implementation Handoff.
