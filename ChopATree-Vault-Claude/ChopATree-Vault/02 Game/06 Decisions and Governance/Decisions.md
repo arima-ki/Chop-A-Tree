@@ -4,13 +4,13 @@ tags:
   - game
   - decisions
 created: 2026-12-12
-source: owner decisions D1-D55; delegated decision additions D56-D57 and 2026-12-26 finalizations recorded in Master Guide v1.4
+source: owner decisions D1-D55; delegated decisions D56-D58 and 2026-12-26 finalizations recorded in Master Guide v1.4
 ---
 
 # Decisions
 
- > [!important] Current decision authority
- > Master Guide v1.4 is the sole active design authority. On 2026-12-26 the owner explicitly approved the 10% chopping contribution threshold and delegated the remaining economy/gameplay decisions in the Economy Owner Decision Review to ChatGPT. D43 and D45-D52 below record the resulting final decisions; D56-D57 add supporting safeguards. This delegation does not authorize live Config, product, purchase, DataStore or publishing changes.
+> [!important] Current decision authority
+Master Guide v1.4 is the sole active design authority. On 2026-12-26 the owner explicitly approved the 10% chopping contribution threshold and delegated the remaining economy/gameplay decisions in the Economy Owner Decision Review to ChatGPT. D43 and D45-D52 below record the resulting final decisions; D56-D58 add supporting gameplay/economy values. This delegation does not authorize live Config, product, purchase, DataStore or publishing changes.
 
 
 ## Original approvals (D1–D15; superseded rows are marked)
@@ -157,6 +157,7 @@ D32–D33 supersede only the former Encyclopedia naming/presentation and the abs
 | D55 | Nugget Concept Master Guide v1.4 is the sole active design authority. Earlier separate Master Guide snapshots are removed from the current repository workflow. | APPROVED. The v1.0 snapshot file is deleted in the current change branch. Git history is retained; no force-push/history rewrite is authorized or performed. |
 | D56 | Ordinary tree chopping requires an equipped axe tier at least one below the tree tier. A planted specimen earns using the lower of its own tier and the player's highest owned axe tier; buying a higher axe raises eligible existing specimens' income tier without rerolling or losing the specimen. | DELEGATED DECISION 2026-12-26. |
 | D57 | A counted theft requires a successful bat-hit transfer and successful lobby delivery. Each unordered player pair may contribute at most one counted theft in a rolling 30-minute window, in either direction. Physical theft remains possible during the window; only Notorious and stolen-board progression credit are suppressed. | DELEGATED DECISION 2026-12-26. |
+| D58 | Ordinary tree spawn probabilities are Common 61%, Uncommon 25%, Rare 10%, Legendary 3%, Mythical 0.9%, Secret 0.1%. Tree HP multipliers are 1.00/1.25/1.50/2.00/3.00/4.00; base-income multipliers are 1.00/1.25/1.75/2.50/3.50/5.00. Size multipliers remain 1/1.5/2.5/5 with base odds 80/15/4.5/0.5%; Luck ×2 odds are 66.7/25/7.5/0.8%. Pet probabilities and benefits remain OPEN. | DELEGATED DECISION 2026-12-26. |
 
 ### Explicit supersessions
 
