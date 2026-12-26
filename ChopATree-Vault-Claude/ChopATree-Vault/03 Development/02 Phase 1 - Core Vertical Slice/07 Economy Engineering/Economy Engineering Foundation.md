@@ -7,7 +7,7 @@ tags:
   - simulation
 created: 2026-12-25
 updated: 2026-12-26
-status: independent review complete; non-combat correction pass partial; full validation and owner acceptance pending
+status: non-combat and progression model corrections directly verified; economy acceptance and gameplay implementation remain pending
 authority: Nugget Concept Master Guide v1.4; owner work-order override 2026-12-25
 ---
 
@@ -266,6 +266,8 @@ Do not start economy gameplay implementation until all of the following are true
 | 2026-12-26 | INDEPENDENT REVIEW — CLAUDE | A second Claude agent reviewed the maths; findings fixed above. ChatGPT review was subsequently completed separately. |
 | 2026-12-26 | INDEPENDENT REVIEW — CHATGPT | Complete; see [[ChatGPT Independent Economy Review 2026-12-26]]. Material model defects, missing boundary/sensitivity coverage and unresolved owner decisions remain; the economy foundation is NOT ACCEPTED and needs correction/re-run. |
 | 2026-12-26 | NON-COMBAT CORRECTION PASS — PARTIAL | Candidate helper corrections on `fix/economy-model-review-findings-2026-12-26`; direct CI verification: `py_compile` PASS, `--no-sim` integrity checks 47 PASS / 0 FAIL, repository unit tests 37 PASS / 0 FAIL (GitHub Actions run #51896512354, Python 3.12.16). Full progression report/simulation and E-01/E-02/E-05/E-09 remain OPEN. See [[Noncombat Economy Helper Correction and Verification 2026-12-26]]. |
+| 2026-12-26 | PROGRESSION BASELINE / SENSITIVITY CORRECTION — VERIFIED CANDIDATE | Separate ungated income rule from farm strategy; apply candidate rarity HP before chop-time calculation; keep D46 Index rewards excluded; add required scenario/sensitivity coverage. GitHub Actions run #51897548195: `py_compile` PASS, 52 integrity checks PASS, 49 unit tests PASS, full 200-seed candidate report PASS. E-05 reward inputs and D43/D45/D47–D52 design boundaries remain OPEN. See [[Progression Baseline and Sensitivity Correction 2026-12-26]]. Economy foundation remains NOT ACCEPTED. |
+| 2026-12-26 | PROGRESSION REPORT FORMATTING FOLLOW-UP | Added a regression test so any milestone not reached within 60 simulated days prints `>60` instead of the internal `999` sentinel. Latest PR-head run #51898537664 completed successfully: compilation PASS, 52 integrity checks PASS, 50 unit tests PASS, and the 200-seed report replay PASS. Unreached milestones now display `>60` rather than the internal `999` sentinel. Earlier full report runs #51897548195 and #51898188060 completed successfully. See [[Progression Baseline and Sensitivity Correction 2026-12-26]]. |
 | Pending | OWNER ACCEPTANCE | No economy implementation is authorized yet. |
 
 ## 12. Source hierarchy
