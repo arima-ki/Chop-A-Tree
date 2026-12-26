@@ -639,49 +639,34 @@ def fmt(c, day_limit=60):
     )
 
 def report(runs=200):
-    print("## Day each axe is reached: median (10th-90th percentile)\n")
-    print("Full candidate rows assume all available daily/weekly goals are claimed unless explicitly labelled otherwise.")
-    print("Index rewards (D46 amounts/denominator OPEN), Colossal rewards (D48 numeric inputs OPEN), and theft-derived Notorious income are excluded.")
-    print("| Scenario | Stone | Arcane | Obsidian | Supreme | Amber |\n|---|---|---|---|---|---|")
+    print("## Axe progression: median (10th-90th percentile) day reached")
+    print("Primary scenarios use finalized D56 chopping and planted-tree income rules.")
+    print("All results are deterministic model outputs, not Studio or LIVE player evidence.")
+    print("D46 Index reward timing, D48 Colossal event scheduling and D57 theft-derived Notorious are not sampled by this baseline.")
+    print("| Scenario | Stone | Arcane | Obsidian | Supreme | Amber |")
+    print("|---|---|---|---|---|---|")
     def row(label, profile, **kw):
         print(f"| {label} | {fmt(summary(profile, runs, **kw))} |", flush=True)
-    for p in PROFILES:
-        row(
-            f"{p}, ungated Common Small reference (axe-tier farm strategy [ASM], no income gate)",
-            p, full=False, rule="ungated", farm_policy="axe_tier"
-        )
-    for p in PROFILES:
-        row(
-            f"{p}, ungated full specimen candidate (axe-tier farm strategy; rarity/size/weather; goals claimed [ASM])",
-            p, rule="ungated", farm_policy="axe_tier", goals=True
-        )
-    for p in PROFILES:
-        row(
-            f"{p}, ungated higher-biome strategy (<=90 s Common chop; [ASM])",
-            p, rule="ungated", farm_policy="highest_under_chop_limit"
-        )
-    for p in PROFILES:
-        row(
-            f"{p}, proposed axe-tier income gate with same higher-biome strategy (NOT APPROVED)",
-            p, rule="axe_income_gate", farm_policy="highest_under_chop_limit"
-        )
-    row("Average, ungated full candidate without daily/weekly goal rewards", "Average", rule="ungated", farm_policy="axe_tier", goals=False)
-    row("Average, with proposed totem cap/coverage assumptions", "Average", totems=True, rule="ungated", farm_policy="axe_tier", goals=True)
-    final = list(AXE_PRICE)
-    AXE_PRICE[:] = AXE_PRICE_OPTION_B
-    for p in PROFILES:
-        row(f"{p}, ungated axe-tier farm candidate with OPTION B prices (not active)", p, rule="ungated", farm_policy="axe_tier")
-    AXE_PRICE[:] = final
-    print("\n## Sensitivity (Average player)\n")
-    print("| Change | Stone | Arcane | Obsidian | Supreme | Amber |\n|---|---|---|---|---|---|")
+    for profile in PROFILES:
+        row(f"{profile}, D56 gated Common Small reference", profile, full=False, rule="gated", farm_policy="axe_tier")
+    for profile in PROFILES:
+        row(f"{profile}, D56 gated full model; goals claimed [ASM]", profile, rule="gated", farm_policy="axe_tier", goals=True)
+    for profile in PROFILES:
+        row(f"{profile}, D56 gated highest biome under 90-second Common chop [ASM]", profile, rule="gated", farm_policy="highest_under_chop_limit")
+    row("Average, D56 gated without daily/weekly goal rewards", "Average", rule="gated", farm_policy="axe_tier", goals=False)
+    row("Average, D56 gated with totem maximum-coverage assumption", "Average", totems=True, rule="gated", farm_policy="axe_tier", goals=True)
+    row("Average, ungated historical counterfactual", "Average", rule="ungated", farm_policy="highest_under_chop_limit")
+    print("\n## Sensitivity (Average profile)")
+    print("| Change | Stone | Arcane | Obsidian | Supreme | Amber |")
+    print("|---|---|---|---|---|---|")
     row("No rarity multipliers", "Average", rarity=False)
     row("No size roll", "Average", size=False)
     row("No weather or mutations", "Average", weather=False)
     row("No totems", "Average", totems=False)
-    row("No daily/weekly goal rewards", "Average", goals=False, rule="ungated", farm_policy="axe_tier")
+    row("No daily/weekly goal rewards", "Average", goals=False, rule="gated", farm_policy="axe_tier")
     row("Loses 40% of stumps", "Average", lost=0.40)
     row("Loses no stumps", "Average", lost=0.0)
-    print("\nPaid coin packs are excluded from progression simulation: D52 has no approved grant schedule.\n")
+    print("\nPaid coin packs are calculated separately under D52; actual purchases are not assumed in progression simulation.")
 
 def tables():
     print("\n## Derived tables\n")
