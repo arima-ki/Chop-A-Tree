@@ -1,3 +1,19 @@
+# 2026-12-26 — Non-combat economy helper correction pass (ChatGPT / GitHub + Python)
+
+- Verified PR #84 is merged to main at `1fae43a29499272670e6b9c19d1daedac129efb7`; started follow-up branch `fix/economy-model-review-findings-2026-12-26`.
+- Updated `economy_model.py`: replaced the single assumed coin-pack schedule with both D52 interpretations as candidates; removed the unverified 30,000 floor; parameterized pack calculations; added complete-grant cap-fit checking; strengthened finite/non-negative boundaries; rejected zero-size multipliers and duplicate/unknown mutation inputs; made the x40/totem test discriminating; guarded zero top damage in the Colossal helper; removed synthetic random Notorious and synthetic Colossal rewards from progression; removed coin-pack purchase injections from progression; disabled totems by default and labelled the two-copy/six-tree coverage as assumptions; marked carry slowdown as assumption; added the focused test command/source-status notes.
+- Added `test_economy_noncombat.py` with 37 standard-library unittest cases. It is committed on the branch and uses `economy_model` import; it has **not yet been executed directly** against the repository module.
+- Follow-up static source review found overflow in the operation order inside `walk_speed()` for extreme finite speed-point inputs and a possible non-finite `haul_points()` product for extreme paid multipliers. Reordered the walk-speed ratio calculation, clamped its result strictly below 48 to preserve the existing model invariant, added a finite-result guard to haul points, and added two regression tests (37 total). The repository test module remains unexecuted; this is a source-level correction, not a test PASS.
+- Ran a standalone isolated Python formula harness from the same helper formulas/candidate constants: **31 PASS / 0 FAIL / 0 ERROR**. The harness was not an import of the GitHub module and did not execute the repository's 37-case unittest file.
+- Verified candidate arithmetic through that harness: both pack schedules remain visibly distinct; 50R=9h implies 1000R=180h; 300R=9h implies 1000R=30h; at 322,000 coins/s the grants for those 1000R cases are 208,656,000,000 and 34,776,000,000 coins respectively. D52 still leaves the active payout schedule OPEN.
+- The old 42 PASS / 0 FAIL output is now documented as historical/superseded for this correction branch. The full model `run_checks()`, `tables()`, `report()` and progression simulation have not been run. No new progression balance result is claimed.
+- Remaining model findings: E-01 baseline still has axe-tier-gate uncertainty; E-02 rarity HP is still not included in progression chop timing; E-05 Index rewards remain excluded; E-09 sensitivity/scenario coverage is incomplete. D45/D47–D52 open design boundaries remain open.
+- Updated Economy Values, Simulation Results, Implementation Handoff and work-order status to preserve the implementation hold and distinguish isolated formula evidence from direct module testing. Added [[Noncombat Economy Helper Correction and Verification 2026-12-26]].
+- No Roblox Luau, Config, Rustudio place, DataStore, player profile, product ID, purchase, Robux, production setting, asset, map, animation, VFX or published version was changed. No Studio or LIVE gameplay test was performed.
+- **Verdict:** PARTIAL NON-COMBAT CORRECTION / FULL ECONOMY FOUNDATION NOT ACCEPTED / IMPLEMENTATION HOLD REMAINS.
+
+---
+
 # 2026-12-26 — Rustudio stale FINAL3 plugin reload confirmed after restart (ChatGPT / Rustudio)
 
 - A later Rustudio session readback showed a new process session (pid 22371) with the old local FINAL3 candidate plugin loaded again as running plugin ID 12. Its recorded errors again referenced missing ReplicatedStorage.Shared and a failed Server.Net require.

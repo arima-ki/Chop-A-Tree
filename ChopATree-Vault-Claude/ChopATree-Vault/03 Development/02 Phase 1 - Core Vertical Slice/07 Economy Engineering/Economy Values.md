@@ -16,6 +16,9 @@ authority: Master Guide v1.4; owner economy delegation of 2026-12-25
 >
 > [!warning] ChatGPT independent review — 2026-12-26
 > This document is a calculation candidate, not an implementation approval. The independent review found material model defects and several SET entries that introduce game rules or product/reward behavior not settled by Master Guide v1.4 / D39–D52. Read [[ChatGPT Independent Economy Review 2026-12-26]] before using any value. Keep the six-level speed numbers and other delegated numerical values as candidates; keep the universal chop gate, axe-tier income gate, 30-minute theft rule, duplicate-mutation rule, totem ownership/coverage, paid Speed behavior, Colossal threshold, exact leaderboard metrics and coin-pack grant formula out of implementation until resolved. No game code or Config changes are authorized by this review.
+>
+> [!warning] Follow-up correction pass — 2026-12-26
+> The non-combat helper correction branch preserves both coin-pack schedules as candidates, adds currency/offline/size/multiplier validation, and disables speculative totem effects by default in the progression simulation. An isolated formula harness passed 31/31 checks; the new 37-case repository unittest file and full model have not yet been executed directly. The detailed status and remaining findings are in [[Noncombat Economy Helper Correction and Verification 2026-12-26]]. These changes do not promote coin-pack, totem-ownership, paid Speed, Colossal, leaderboard or duplicate-mutation rules to approved status.
 
 Labels: **APPROVED** = already in Master Guide v1.4, unchanged. **SET** = decided under the delegation. **OPEN** = deliberately left for the owner.
 

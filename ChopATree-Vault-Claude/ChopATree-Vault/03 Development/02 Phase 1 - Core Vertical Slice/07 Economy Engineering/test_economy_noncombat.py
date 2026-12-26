@@ -1,0 +1,204 @@
+"""Focused non-combat checks for economy_model.py.
+
+Run from this folder:
+    python -m unittest -v test_economy_noncombat.py
+
+This file deliberately avoids the model's axe/chop progression simulation and
+does not select any OPEN coin-pack, totem-ownership, Colossal, or paid-product rule.
+It tests arithmetic helpers and numerical boundaries only.
+"""
+import itertools
+import math
+import unittest
+
+import economy_model as model
+
+
+class NonCombatEconomyTests(unittest.TestCase):
+    def test_rarity_weights_total_100_percent(self):
+        self.assertAlmostEqual(sum(row[1] for row in model.RARITY), 100.0)
+
+    def test_size_weights_total_100_percent(self):
+        self.assertAlmostEqual(sum(row[2] for row in model.SIZES), 100.0)
+
+    def test_size_odds_normalize_for_supported_luck_examples(self):
+        for luck in (1.0, 1.5, 2.0, 4.0, 7.0):
+            with self.subTest(luck=luck):
+                self.assertAlmostEqual(sum(model.size_odds(luck)), 1.0, places=12)
+
+    def test_x2_size_odds_match_existing_disclosure(self):
+        observed = [round(probability * 100, 1) for probability in model.size_odds(2.0)]
+        self.assertEqual(observed, [66.7, 25.0, 7.5, 0.8])
+
+    def test_weighted_rarity_income_multiplier(self):
+        average = sum(row[1] / 100 * row[2] for row in model.RARITY)
+        self.assertAlmostEqual(average, 1.209, places=12)
+
+    def test_weighted_legacy_size_multiplier(self):
+        average = sum(probability * size[1]
+                      for probability, size in zip(model.size_odds(), model.SIZES))
+        self.assertAlmostEqual(average, 1.1625, places=12)
+
+    def test_combined_average_rarity_and_size_multiplier(self):
+        rarity_average = sum(row[1] / 100 * row[2] for row in model.RARITY)
+        size_average = sum(probability * size[1]
+                           for probability, size in zip(model.size_odds(), model.SIZES))
+        self.assertAlmostEqual(rarity_average * size_average, 1.4054625, places=12)
+
+    def test_mutation_multipliers_stack_multiplicatively(self):
+        self.assertAlmostEqual(
+            model.tree_multiplier(0, 1.0, ("Windborne", "Gilded")),
+            3.0,
+        )
+
+    def test_totem_modifier_is_applied_before_x40_cap(self):
+        # Secret x Gigantic = 25; +100% totem would be 50, capped to 40.
+        self.assertEqual(model.tree_multiplier(5, 5.0, (), 0.0), 25.0)
+        self.assertEqual(model.tree_multiplier(5, 5.0, (), 1.0), 40.0)
+
+    def test_all_5376_multiplier_combinations_remain_finite_and_capped(self):
+        names = list(model.MUTATION)
+        combinations_checked = 0
+        for rarity_index, (_, size_multiplier, _), mutation_count, totem_bonus in itertools.product(
+            range(6),
+            model.SIZES,
+            range(len(names) + 1),
+            [0.0] + model.TOTEM_BONUS,
+        ):
+            for mutations in itertools.combinations(names, mutation_count):
+                result = model.tree_multiplier(
+                    rarity_index, size_multiplier, mutations, totem_bonus
+                )
+                self.assertTrue(math.isfinite(result))
+                self.assertGreaterEqual(result, 1.0)
+                self.assertLessEqual(result, model.INCOME_CEILING)
+                combinations_checked += 1
+        self.assertEqual(combinations_checked, 5376)
+
+    def test_duplicate_mutation_input_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.tree_multiplier(0, 1.0, ("Gilded", "Gilded"))
+
+    def test_unknown_mutation_input_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.tree_multiplier(0, 1.0, ("NotARealMutation",))
+
+    def test_zero_size_multiplier_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.tree_multiplier(0, 0.0)
+
+    def test_negative_size_multiplier_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.tree_multiplier(0, -1.0)
+
+    def test_nonfinite_size_luck_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.size_odds(math.inf)
+
+    def test_negative_coin_amount_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.add_coins(100, -1)
+
+    def test_nan_coin_amount_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.add_coins(100, math.nan)
+
+    def test_coin_balance_is_capped_at_nine_quadrillion(self):
+        self.assertEqual(
+            model.add_coins(model.COIN_CAP - 1, 10**20),
+            model.COIN_CAP,
+        )
+
+    def test_coin_pack_exact_fit_is_allowed(self):
+        self.assertTrue(model.pack_fits(model.COIN_CAP - 100, 100))
+
+    def test_coin_pack_one_coin_over_cap_is_refused(self):
+        self.assertFalse(model.pack_fits(model.COIN_CAP - 100, 101))
+
+    def test_both_coin_pack_schedules_remain_candidates_not_a_selection(self):
+        guide = model.PACK_HOURS_CANDIDATES["Master Guide proposal (50 R = 9 h)"]
+        prior = model.PACK_HOURS_CANDIDATES["Previous model proposal (300 R = 9 h)"]
+        self.assertEqual(guide[50], 9.0)
+        self.assertEqual(guide[1000], 180.0)
+        self.assertEqual(prior[300], 9.0)
+        self.assertEqual(prior[1000], 30.0)
+
+    def test_coin_pack_arithmetic_at_322000_coins_per_second(self):
+        self.assertEqual(model.pack_coins(322_000, 9), 10_432_800_000)
+        self.assertEqual(model.pack_coins(322_000, 180), 208_656_000_000)
+        self.assertEqual(model.pack_coins(322_000, 30), 34_776_000_000)
+
+    def test_negative_coin_pack_income_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.pack_coins(-1, 9)
+
+    def test_negative_offline_time_pays_zero(self):
+        self.assertEqual(model.offline_coins(100, -5), 0)
+
+    def test_offline_base_cap_is_eight_hours(self):
+        self.assertEqual(model.offline_coins(1, 10**9), 8 * 3600)
+
+    def test_top_totem_extension_reaches_ten_hours(self):
+        self.assertEqual(model.offline_coins(1, 10**9, 10), 10 * 3600)
+
+    def test_nonfinite_offline_income_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.offline_coins(math.inf, 3600)
+
+    def test_oversized_integer_time_input_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.offline_coins(1, 10**1000)
+
+    def test_zero_colossal_top_damage_does_not_divide_by_zero(self):
+        # The eligibility threshold itself remains provisional under D48.
+        self.assertEqual(model.colossal_coins(100, 3, 5, 0, 100), 0)
+
+    def test_bloodmoon_probability_compounds_to_twenty_percent_per_hour(self):
+        per_roll = model.WEATHER[0][1]
+        self.assertAlmostEqual(1 - (1 - per_roll) ** 12, 0.20, places=12)
+
+    def test_totem_prices_match_candidate_payback_formula_under_six_tree_assumption(self):
+        for index in range(6):
+            with self.subTest(totem=index + 1):
+                expected = (
+                    model.TOTEM_PAYBACK_H[index]
+                    * 3600
+                    * model.TOTEM_TREES
+                    * model.base_rate(index + 1)
+                    * model.TOTEM_BONUS[index]
+                )
+                self.assertLessEqual(abs(model.TOTEM_PRICE[index] / expected - 1), 0.03)
+
+    def test_totem_payback_is_explicitly_only_a_six_tree_assumption(self):
+        self.assertEqual(model.TOTEM_TREES, 6)
+        # D45 still leaves the physical radius and ownership/copy caps OPEN.
+
+    def test_weather_priority_model_yields_expected_event_rate(self):
+        miss_probability = 1.0
+        events_per_hour = []
+        for _, probability in model.WEATHER:
+            events_per_hour.append(12 * miss_probability * probability)
+            miss_probability *= 1 - probability
+        total_events = sum(events_per_hour)
+        self.assertAlmostEqual(total_events, 4.69236, places=5)
+        self.assertAlmostEqual(total_events * model.STRIKE_CHANCE, 1.17309, places=5)
+
+    def test_extreme_speed_points_keep_walk_speed_finite_and_bounded(self):
+        result = model.walk_speed(0, 1e308)
+        self.assertTrue(math.isfinite(result))
+        self.assertGreaterEqual(result, model.SPEED[0][2])
+        self.assertLess(result, model.WALK_CAP)
+
+    def test_overflowing_paid_speed_multiplier_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.haul_points(6, 1e308)
+
+    def test_integrated_hauling_candidate_price_total(self):
+        self.assertEqual(sum(row[0] for row in model.SPEED), 113_136_000_000)
+
+    def test_coin_pack_has_no_unapproved_minimum_floor(self):
+        self.assertEqual(model.pack_coins(0, 9), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
