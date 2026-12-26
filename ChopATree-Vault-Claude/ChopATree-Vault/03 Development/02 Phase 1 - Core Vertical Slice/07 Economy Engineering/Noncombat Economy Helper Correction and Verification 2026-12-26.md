@@ -10,7 +10,7 @@ authority: Nugget Concept Master Guide v1.4; Economy Engineering Foundation work
 
 ## Verdict
 
-**PARTIAL — non-combat helper formulas corrected as candidates and an independent formula harness passed 31/31. The revised repository model and its new 35-case unittest file have not yet been executed directly. The Economy Engineering Foundation remains NOT ACCEPTED.**
+**PARTIAL — non-combat helper formulas corrected as candidates and an independent formula harness passed 31/31. The revised repository model and its new 37-case unittest file have not yet been executed directly. The Economy Engineering Foundation remains NOT ACCEPTED.**
 
 This pass focuses on currency boundaries, tree income multipliers, size odds, passive-income calculations, offline credit, coin-pack arithmetic, weather-rate arithmetic and totem-payback assumptions. It does not make new game-design decisions.
 
@@ -45,6 +45,15 @@ Added a reusable **35-case** standard-library `unittest` suite for non-combat he
 The test file is committed on the branch, but **the repository unittest file has not yet been executed against an imported `economy_model.py` module**. It is ready for direct execution from its folder using:
 
 `python -m unittest -v test_economy_noncombat.py`
+
+### Follow-up source-review fixes — 2026-12-26
+
+A second source-level review found two extreme-input overflow paths in the same non-combat helpers:
+- `walk_speed()` previously multiplied a very large finite speed-point input by the speed range before dividing, allowing an intermediate infinity. It now computes the bounded ratio first, avoiding that overflow.
+- `haul_points()` now rejects a non-finite result if a finite but excessively large paid multiplier overflows the points calculation.
+- Added two regression cases covering extreme finite speed points and overflowing paid multipliers. The repository suite now contains **37 test methods**.
+
+**Verification limitation:** these latest edits were inspected statically in the branch source. The 37-case repository test module still has not been executed against the actual module; no test pass is claimed for these changes.
 
 ## Independent isolated formula harness
 
