@@ -75,22 +75,6 @@ TOTEM_MAX_COPIES = 2          # [MG D45] maximum permanent copies per biome tote
 TOTEM_TREES = 6               # [MG D45] maximum matching-tier trees per copy; radius remains unverified
 OFFLINE_EXT_H = {5: 1, 6: 2}  # [MG] greatest owned extension applies; extensions do not add
 PACK_MIN_PER_ROBUX = 600     # [MG D52] minimum coin grant per Robux
-PACK_EXAMPLE_INCOME_PER_S = 322_000
-GOAL_DAILY_MIN, GOAL_DAILY_COUNT, GOAL_WEEKLY_MIN = 10, 3, 60      # minutes of own income
-INDEX_MILESTONES = (25, 50, 75, 100)
-INDEX_REWARD_MIN = {25: 30, 50: 60, 75: 120, 100: 240}  # [MG D46]
-TREE_CONTRIBUTION_SHARE = 0.10  # [MG D43] of maximum tree HP
-THEFT_PAIR_COOLDOWN_S = 30 * 60 # [MG D57] counted progression credit only
-NOTORIOUS_THEFTS_REQUIRED = 2   # [MG D49/D57] same specimen
-COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.10
-CARRY_SLOW_PER_TIER = 0.04     # [MG D51]
-PACK_EXAMPLE_INCOME_PER_S = 322_000
-GOAL_DAILY_MIN, GOAL_DAILY_COUNT, GOAL_WEEKLY_MIN = 10, 3, 60      # minutes of own income
-# D46: milestone thresholds are approved; reward amounts and denominator are OPEN.
-# These are markers only. Index rewards are deliberately excluded from progression simulation.
-INDEX_MILESTONES = (25, 50, 75, 100)
-COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.05
-CARRY_SLOW_PER_TIER = 0.04   # [ASM] candidate only; D51 carry formula remains OPEN
 
 # ------------------------------------------------------------------ formulas
 def plot_income(plot, axe, owned, gated=True):
@@ -221,6 +205,24 @@ def pack_fits(balance, grant):
         raise ValueError("coin balance is above the approved cap")
     return balance + grant <= COIN_CAP
 
+def coin_pack_grant(income_per_s, pack_robux):
+    """D52: 300 Robux = 9 hours, using the server receipt-time income snapshot."""
+    income_per_s = _finite_nonnegative(income_per_s, "passive income")
+    if isinstance(pack_robux, bool) or not isinstance(pack_robux, int) or pack_robux not in PACKS_ROBUX:
+        raise ValueError("pack price must be one of the approved Robux price points")
+    income_grant = math.floor(income_per_s * 32_400 * pack_robux / 300)
+    return max(PACK_MIN_PER_ROBUX * pack_robux, income_grant)
+
+def split_paid_grant(balance, grant):
+    """Return (coins to credit now, paid remainder to persist by PurchaseId)."""
+    for value, label in ((balance, "coin balance"), (grant, "paid coin grant")):
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ValueError(f"{label} must be a non-negative whole-coin integer")
+    if balance > COIN_CAP:
+        raise ValueError("coin balance is above the approved cap")
+    immediate = min(grant, COIN_CAP - balance)
+    return immediate, grant - immediate
+
 def offline_coins(income_per_s, seconds_away, cap_h=OFFLINE_BASE_H):
     income_per_s = _finite_nonnegative(income_per_s, "offline income")
     if isinstance(seconds_away, bool) or not isinstance(seconds_away, (int, float)):
@@ -247,6 +249,45 @@ def add_coins(balance, amount):
     if not math.isfinite(total):
         return COIN_CAP
     return min(COIN_CAP, total)
+
+def tree_contribution_threshold(maximum_hp):
+    """D43: 10% of maximum tree HP, rounded upward to a whole damage point."""
+    maximum_hp = _finite_nonnegative(maximum_hp, "maximum tree HP")
+    if maximum_hp <= 0:
+        raise ValueError("maximum tree HP must be positive")
+    return math.ceil(maximum_hp * TREE_CONTRIBUTION_SHARE)
+
+def stump_contributor_eligible(applied_damage, maximum_hp):
+    """Only server-applied damage counts toward D43 eligibility."""
+    applied_damage = _finite_nonnegative(applied_damage, "server-applied damage")
+    return applied_damage >= tree_contribution_threshold(maximum_hp)
+
+def stump_award_winner(contributors, maximum_hp):
+    """Pick highest-damage connected qualifier; ties use first threshold-crossing sequence.
+
+    Each record: (user_id, server_applied_damage, first_threshold_sequence, connected).
+    """
+    threshold = tree_contribution_threshold(maximum_hp)
+    eligible = []
+    for user_id, damage, sequence, connected in contributors:
+        damage = _finite_nonnegative(damage, "server-applied damage")
+        if isinstance(sequence, bool) or not isinstance(sequence, int) or sequence < 0:
+            raise ValueError("first threshold sequence must be a non-negative integer")
+        if not isinstance(connected, bool):
+            raise ValueError("connected must be a boolean")
+        if connected and damage >= threshold:
+            eligible.append((user_id, damage, sequence))
+    if not eligible:
+        return None
+    highest = max(row[1] for row in eligible)
+    tied = [row for row in eligible if row[1] == highest]
+    return min(tied, key=lambda row: row[2])[0]
+
+def index_reward_coins(milestone, income_per_s, axe_tier):
+    """D46: one reward for each combined Tree Index milestone."""
+    if isinstance(milestone, bool) or not isinstance(milestone, int) or milestone not in INDEX_REWARD_MIN:
+        raise ValueError("Index milestone must be 25, 50, 75 or 100")
+    return reward_coins(INDEX_REWARD_MIN[milestone], income_per_s, axe_tier)
 
 def reward_coins(minutes, income_per_s, axe_tier):
     minutes = _finite_nonnegative(minutes, "reward minutes")
