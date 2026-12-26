@@ -19,9 +19,9 @@ Dropbox recursive listings completed for all four roots on 2026-12-26. Counts de
 | AI Agent Knowledge | 1,524 | 91 | 52,061,121 | 1,457 MD; 29 PNG; 11 PY; 9 FBX; 9 BLEND; 9 GLB |
 | AI Agent Skills | 0 | 6 | 0 | Six empty category folders |
 | AI Agent Vault | 40 | 6 | 3,162,214 | 24 MD; 3 JSON; 8 PY; 1 JSONL; 2 TXT; 1 CANVAS; 1 PNG |
-| Complete Agent Optimization | 213 | 18 | 5,219,084 | 34 MD; 174 JSON; 1 TSV; 1 AWK; 1 SH; 1 PS1; 1 PY |
+| Complete Agent Optimization | 212 | 18 | 5,215,385 | 33 MD; 174 JSON; 1 TSV; 1 AWK; 1 SH; 1 PS1; 1 PY |
 
-**Combined source inventory:** 1,777 files, 121 folders and 60,442,419 bytes.
+**Combined source inventory:** 1,776 files, 121 folders and 60,438,720 bytes.
 
 These are listing counts and reported file sizes. They are not byte-level integrity proof.
 
@@ -29,9 +29,9 @@ These are listing counts and reported file sizes. They are not byte-level integr
 
 ### AI Agent Knowledge — PARTIAL
 
-**19 of 1,524 source files mirrored (path match verified against the recursive Dropbox listing).** The 19 include gameplay/inventory/progression/economy/RNG/pet/shop/buff notes; data recovery, autosave and migration; remotes and remote fuzzing; testing and MicroProfiler; Blender modelling; AI-tool evaluation; and automated Luau audit guidance.
+**27 of 1,524 source files mirrored (path match verified against the recursive Dropbox listing).** The 27 include gameplay/inventory/progression/economy/RNG/pet/shop/buff notes; data recovery, autosave and migration; remotes and remote fuzzing; testing and MicroProfiler; Blender modelling/export; animation authoring; VFX; sound; collision geometry; mobile optimization; AI-tool evaluation; and automated Luau audit guidance.
 
-**1,505 files remain:** 1,438 Markdown notes and 67 non-Markdown assets (29 PNG, 11 PY, 9 FBX, 9 BLEND, 9 GLB). Binary/source-asset transfer still needs a separate binary-safe route and integrity verification. No model, blend file, FBX, GLB, image or script asset is claimed to be imported or tested.
+**1,497 files remain:** 1,430 Markdown notes and 67 non-Markdown assets (29 PNG, 11 PY, 9 FBX, 9 BLEND, 9 GLB). Binary/source-asset transfer still needs a separate binary-safe route and integrity verification. No model, blend file, FBX, GLB, image or script asset is claimed to be imported or tested.
 
 ### AI Agent Skills — EMPTY SOURCE
 
