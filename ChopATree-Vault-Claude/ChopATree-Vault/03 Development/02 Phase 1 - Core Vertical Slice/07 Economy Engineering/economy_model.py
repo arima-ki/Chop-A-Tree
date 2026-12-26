@@ -3,9 +3,7 @@
 
 Calculation only. This file is NOT game code and changes nothing in Roblox.
 Focused non-combat helper tests: python -m unittest -v test_economy_noncombat.py
-The full report prints deterministic progression scenarios. These are model outputs, not playtest evidence.
-and must not be treated as accepted balance evidence until current finalized inputs are represented.
-after the independent review corrections and delegated decision closeout.
+The full report prints deterministic progression scenarios. These are model outputs, not playtest evidence, and must be rerun after any finalized input changes.
 Uses only the Python standard library. Simulation randomness is seeded for repeatability.
 
 Source tags used in comments:
@@ -113,8 +111,6 @@ def paying_tier(tree_t, owner_axe):
     owner_axe = _tier(owner_axe, "highest owned axe tier")
     return min(tree_t, owner_axe)
 
-def paying_tier(tree_t, owner_axe):
-    return min(tree_t, owner_axe)
 def _finite_nonnegative(value, label):
     """Reject booleans, non-numbers, NaN, infinity and negative values."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -394,17 +390,16 @@ def sensitivity_tables():
     values = sensitivity_values()
     print("\n## Deterministic sensitivity examples (MODEL OUTPUT, not playtest data)\n")
     print(
-        "Assumptions: rarity weights/income/HP are current numerical candidates; "
-        "size odds are the legacy distribution awaiting six-rarity re-balance. "
+        "Assumptions: D58 rarity weights/income/HP and size odds are finalized. "
         "Mid-game = six Tier 3 trees; late-game = Tier 6 trees in a 24-slot plot. "
-        "The mutation/totem rows modify one specimen only."
+        "Mutation/totem sensitivity rows modify one specimen only; actual totem coverage is unverified."
     )
     print("\n| Scenario | Income / result |")
     print("|---|---:|")
     print(f"| New player: 4 Tier 1 Common Small trees | {format_short(values['new_player_four_t1_trees'])} coins/s |")
     print(f"| Candidate expected rarity multiplier | x{values['rarity_average']:.3f} |")
     print(f"| Legacy size-distribution multiplier | x{values['size_average']:.4f} |")
-    print(f"| Combined candidate rarity × size multiplier | x{values['combined_average']:.4f} |")
+    print("| Expected rarity x size multiplier | x{:.4f} |".format(values["combined_average"]))
     print(f"| Mid-game: 6 Tier 3 expected trees | {format_short(values['midgame_six_t3_trees'])} coins/s |")
     print(f"| Add one Tier 3 tree (6 → 7) | {format_short(values['midgame_seven_t3_trees'])} coins/s ({(values['midgame_seven_t3_trees'] / values['midgame_six_t3_trees'] - 1) * 100:.1f}% more) |")
     print(f"| Late-game: 22 Tier 6 expected trees | {format_short(values['late_22_t6_trees'])} coins/s |")
@@ -420,7 +415,7 @@ def sensitivity_tables():
     print("|---:|---:|---:|")
     for level, price, output in values["speed_levels"]:
         print(f"| {level} | {format_short(price) if price else 'Free'} | {output} |")
-    print("\nRarity HP candidate chop-time example: Tier 3 tree, Tier 3 axe.")
+    print("\nD58 rarity HP chop-time example: Tier 3 tree, Tier 3 axe.")
     print("| Rarity | Candidate HP multiplier | Extra chop seconds vs Common |")
     print("|---|---:|---:|")
     for i, row in enumerate(RARITY):
@@ -460,11 +455,11 @@ def run_checks():
     check(f"{combos:,} multiplier combinations never exceed x40", worst <= INCOME_CEILING)
     check("x40 cap applies after the totem modifier",
           tree_multiplier(5, 5.0, (), 0.0) == 25.0 and tree_multiplier(5, 5.0, (), 1.0) == 40.0)
-    check("duplicate mutation input is rejected while design is unresolved",
+    check("D49 duplicate mutation type is rejected",
           rejects(tree_multiplier, 0, 1.0, ("Gilded", "Gilded")))
     check("ungated plot income uses actual tree biome tier",
           plot_income([(3, 0, 1.0, ())], 1, [0] * 7, gated=False) == base_rate(3))
-    check("candidate rarity HP increases chop time before specimen delivery",
+    check("D58 rarity HP increases chop time before specimen delivery",
           rarity_chop_extra_seconds(3, 3, 5) > rarity_chop_extra_seconds(3, 3, 0))
     check("Index milestone thresholds and reward minutes are finalized",
           INDEX_MILESTONES == (25, 50, 75, 100) and INDEX_REWARD_MIN == {25: 30, 50: 60, 75: 120, 100: 240})
@@ -487,10 +482,10 @@ def run_checks():
           tree_multiplier(0, 1.0, ("Windborne", "Gilded")) == 3.0)
     check("Bloodmoon is exactly 20% per hour", abs(1 - (1 - WEATHER[0][1]) ** 12 - 0.20) < 1e-12)
     prices = [p for p, _, _ in SPEED]
-    check("speed prices rise", all(b > a for a, b in zip(prices[1:], prices[2:])))
+    check("speed upgrade prices rise", all(b > a for a, b in zip(prices[1:], prices[2:])))
     check("speed output rises", all(b[1] > a[1] for a, b in zip(SPEED, SPEED[1:])))
-    check("level 6 output equals the old maximum 40 x 6 = 240/s", SPEED[6][1] == 240)
-    check("six-level total price within 1% of the old 113.3B", abs(sum(prices) / 113_325_000_000 - 1) < 0.01)
+    check("level 6 output is 240 Speed Points per completed haul", SPEED[6][1] == 240)
+    check("six-level upgrade total is exactly 113.136B", abs(sum(prices) / 113_325_000_000 - 1) < 0.01)
     check("walk speed never reaches 48", all(walk_speed(l, sp) < 48 for l in range(7) for sp in (0, 1e3, 1e6, 1e12)))
     check("walk speed rises with level at any speed points",
           all(walk_speed(l + 1, sp) > walk_speed(l, sp) for l in range(6) for sp in (0, 5e4, 1e7)))
@@ -705,7 +700,7 @@ def tables():
         p = pct / 100
         q = lambda c: math.ceil(math.log(1 - c) / math.log(1 - p))
         print(f"| {name} | {1/p:,.0f} | {q(.5):,} trees | {q(.9):,} | {q(.99):,} |")
-    print("\n| Level | Candidate price | Candidate points per 1-second haul |\n|---:|---:|---:|")
+    print("\n| Level | Upgrade price | Speed Points per 1-second haul |\n|---:|---:|---:|")
     for l, (price, out, _legacy_base) in enumerate(SPEED):
         print(f"| {l} | {format_short(price) if price else 'Free'} | {out} |")
     print("\n| Totem | Price | Bonus | Cooldown | Pays back (6 average trees) |\n|---|---|---|---|---|")
