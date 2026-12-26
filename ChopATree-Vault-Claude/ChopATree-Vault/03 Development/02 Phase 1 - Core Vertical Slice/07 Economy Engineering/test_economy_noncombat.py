@@ -200,5 +200,49 @@ class NonCombatEconomyTests(unittest.TestCase):
         self.assertEqual(model.pack_coins(0, 9), 0)
 
 
+    def test_ungated_plot_income_uses_tree_tier_without_axe_income_gate(self):
+        plot = [(3, 0, 1.0, ())]
+        owned = [0] * 7
+        self.assertEqual(model.plot_income(plot, 1, owned, gated=False), model.base_rate(3))
+        self.assertEqual(model.plot_income(plot, 1, owned, gated=True), model.base_rate(1))
+
+    def test_candidate_rarity_hp_adds_chop_time_before_delivery(self):
+        self.assertEqual(model.rarity_chop_extra_seconds(3, 3, 0), 0)
+        self.assertGreater(model.rarity_chop_extra_seconds(3, 3, 1), 0)
+        self.assertGreater(
+            model.rarity_chop_extra_seconds(3, 3, 5),
+            model.rarity_chop_extra_seconds(3, 3, 1),
+        )
+
+    def test_rarity_chop_time_rejects_invalid_tiers_and_rarity(self):
+        for args in ((0, 1, 0), (1, 7, 0), (1, 1, -1), (1, 1, 6)):
+            with self.subTest(args=args):
+                with self.assertRaises(ValueError):
+                    model.rarity_chop_extra_seconds(*args)
+
+    def test_simulation_rejects_unknown_progression_rule(self):
+        with self.assertRaises(ValueError):
+            model.simulate("Average", 1, rule="invented")
+
+    def test_index_has_approved_milestone_markers_but_no_reward_amounts(self):
+        self.assertEqual(model.INDEX_MILESTONES, (25, 50, 75, 100))
+        self.assertFalse(hasattr(model, "INDEX_REWARD_MIN"))
+
+    def test_sensitivity_scenarios_cover_required_plot_and_progression_inputs(self):
+        values = model.sensitivity_values()
+        self.assertGreater(values["midgame_seven_t3_trees"], values["midgame_six_t3_trees"])
+        self.assertGreater(values["late_24_t6_trees"], values["late_22_t6_trees"])
+        self.assertGreater(values["late_22_one_extra_windborne"], values["late_22_t6_trees"])
+        self.assertGreater(values["late_22_one_top_totem"], values["late_22_t6_trees"])
+        self.assertGreater(values["offline_10h_per_coin_s"], values["offline_8h_per_coin_s"])
+        self.assertEqual(values["near_cap_end"], model.COIN_CAP)
+
+    def test_sensitivity_speed_table_contains_base_plus_six_permanent_levels(self):
+        values = model.sensitivity_values()
+        self.assertEqual(len(values["speed_levels"]), 7)
+        outputs = [row[2] for row in values["speed_levels"]]
+        self.assertEqual(outputs, sorted(outputs))
+        self.assertEqual(outputs[-1], 240)
+
 if __name__ == "__main__":
     unittest.main()
