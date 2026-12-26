@@ -1,3 +1,14 @@
+# 2026-12-26 — Rustudio stale local plugin isolated and unloaded (ChatGPT / Rustudio)
+
+- Follow-up investigation of the client-labelled `[Loader] Data.init failed: DataStore can't be accessed from client` line found no client scripts under `StarterPlayerScripts`, `StarterCharacterScripts`, `StarterGui` or `ReplicatedFirst`; script-source searches found `Data.init()` only in the server Data module and the Phase 0 runner's wait/assertion.
+- `mcp__Rustudio__list_plugins` identified an actively running local plugin: `user_ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl.rbxm` (plugin ID 12; stored at `/data/user/0/io.github.rippelz.rustudio/files/data/rustudio/Plugins/ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl.rbxm`). Rustudio recorded plugin errors for missing `ReplicatedStorage.Shared` and `[Loader] could not require Net`, consistent with stale-candidate startup messages observed earlier.
+- Unloaded plugin ID 12 using Rustudio. It disappeared from the loaded-plugin list. The plugin file was **not deleted**; it remains on device and may load again after a Rustudio restart.
+- Performed a separate short Studio Play startup with `Phase0Tests.Disabled=true` (no Phase 0 suites rerun). Current server Loader reported Net, PlotService, Data, Analytics and ReceiptService init/start success (Output seq518–523). The fresh error-level Output filter was empty (seq512 onward), and the client-labelled DataStore error did not recur.
+- This before/after check strongly identifies the stale local plugin as the source of the previous client-labelled error for this session. Recheck after Rustudio restart because the plugin file remains installed in its plugin folder. No server/client code boundary or game script was changed to suppress the symptom.
+- After stopping this short Play check, Rustudio returned to Edit mode with test-place version 69, 1,336 instances and `unsaved_changes=false`. The Phase 0 runner remains disabled.
+
+---
+
 # 2026-12-26 — Corrected Phase 0 Studio rerun and saved test-place v69 (ChatGPT / Rustudio)
 
 - Resumed the isolated Android Rustudio place `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`, version 68. Read-only preflight confirmed Edit mode, 1,336 instances, no Team Create, no File Sync project attached and no initial unsaved changes.
