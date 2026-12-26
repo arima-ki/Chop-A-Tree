@@ -5,19 +5,25 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Phase Tracker
 
-> [!important] 2026-12-26 — Independent backend follow-up; focused MOCK pass, full Play rerun pending
-> ChatGPT independently reviewed Claude's merged PR #75 candidate and applied a focused follow-up on branch `fix/profile-serialization-and-rate-preserving-migration-2026-12-26`. The isolated test candidate updates `Config`, `ProfileSchema`, `DataTests` and `CoreTests`: integrated six-level hauling values, rate-preserving v1 speed migration and recursive profile serializability validation (including valid buffer fields).
+> [!important] 2026-12-26 — Phase 0 regression rerun PASS; isolated test place saved as v69
+> ChatGPT resumed the isolated `ChopATree_Phase0_Test` in Android Rustudio (PlaceId `122381743902063`, UniverseId `10787052135`), opened at version 68. Read-only inspection confirmed no Team Create session, no attached File Sync project, and no initial unsaved changes.
 >
-> **Focused verification:** all four modules compile; Edit-DataModel MOCK **17 PASS / 0 FAIL**, including all 45 legacy combinations.
+> **Focused correction:** the in-place `ServerScriptService.Server.Tests.DataTests` legacy migration assertion was stale. The test fixture's old haul output is `15 × 1.5 = 22.5` SP/haul; the lowest current integrated rate that does not reduce it is 30 SP/haul, corresponding to speed level 4. The repository candidate already expected 4. The in-place assertion and description were aligned to that existing candidate; gameplay logic was not changed. The updated DataTests compiled successfully.
 >
-> **Full Studio Play:** **278 PASS / 1 FAIL / 12 SKIP**. The only failure was an obsolete DataTests assertion expecting level 3 for a legacy profile whose actual old haul output maps to level 4. The assertion was corrected and compiled, but the full suite has not yet been rerun. Rustudio disconnected/backgrounded during a later backup step; current saved-state confirmation is UNVERIFIED. A local backup copy was created before this final assertion correction.
+> **Safety gate:** Studio mode and the designated test PlaceId were confirmed; `Config.Data.UseLiveStoreInStudio=false`; ProfileStore's `SkipStudioDataStoreProbe=true`; ProfileStore `DataStoreState=NoAccess`. The server-side runner asserted that the in-memory ProfileStore mock was selected and that live DataStore access was disabled.
 >
-> No production place, production key, real purchase or Roblox publish was used. Claude has a read-only AI Agent Optimization vault research assignment; ChatGPT is leading backend QA and implementation. See the 2026-12-26 Dev Log.
+> **Full Studio Play:** **279 PASS / 0 FAIL / 12 LIVE-ONLY SKIP**. All ten groups completed. No `[Phase0] FAIL` lines were emitted. Module counts and all 12 skipped live-only cases are recorded in [[01 Phase 0 - Foundation/08 Evidence and Results/Phase 0 Studio Regression Rerun 2026-12-26|the dated evidence report]].
+>
+> Play was stopped; `Phase0Tests.Disabled=true` was restored and verified. A local `.rbxl` backup was created. The isolated Roblox test place was saved as **version 69** with `unsaved_changes=false`; this was a save, **not a publish**.
+>
+> **Runtime anomaly follow-up:** the original run's client-labelled `Data.init failed: DataStore can't be accessed from client` (seq 51) was traced to a stale FINAL3 local plugin. Rustudio listed `user_ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl.rbxm` as running with matching startup errors. It was unloaded, not deleted. A new Play startup with the test runner disabled had no error-level Output and no recurrence of the client error. The plugin file remains on device and may auto-load after a Rustudio restart; recheck it after restart. No game server/client boundary was altered. Expected fixture-failure logs in the test run are intentional and covered by passing assertions.
+>
+> **Acceptance boundary:** this Studio rerun does not test live DataStore persistence, a second server contending for a held profile, real shutdown save, Creator Hub analytics delivery, concurrent-user analytics budget, real purchase receipts/retries, actual client `FireServer`, or real mobile latency. Phase 0 remains **NOT FULLY ACCEPTED** until its five original acceptance criteria have sufficient evidence. No main/production place, production data, purchases, product IDs, Robux, or visual assets were changed. See the 2026-12-26 Dev Log and dated evidence report.
 
 > [!important] 2026-12-25 — Economy Engineering before remaining gameplay implementation
 > **Owner work-order priority:** build and review the game's formulas, calculations, progression tables and economy simulations before implementing the remaining gameplay systems. This is a calculation/documentation/simulation phase only; it does not change the Master Guide's design authority, phase definitions or visual-asset ownership.
