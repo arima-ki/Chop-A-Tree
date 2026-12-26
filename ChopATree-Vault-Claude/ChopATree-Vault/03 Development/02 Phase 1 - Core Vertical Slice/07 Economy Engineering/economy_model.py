@@ -462,15 +462,17 @@ LOOP_S = [26, 36, 46, 56, 67, 77]          # seconds per tree before efficiency 
 HAUL_SHARE = 0.10                          # share of play time spent hauling [ASM]
 FARM_CHOP_LIMIT_S = 90.0                   # [ASM] ungated baseline selects highest biome Common Small chop <= 90 s
 
-def simulate(profile, seed, *, full=True, rule="ungated", days=60,
+def simulate(profile, seed, *, full=True, rule="ungated", farm_policy="axe_tier", days=60,
              totems=False, weather=True, rarity=True, size=True, goals=True, lost=None):
     if profile not in PROFILES:
         raise ValueError(f"unknown simulation profile: {profile}")
-    if rule not in ("ungated", "none", "ahead", "gates"):
+    if rule not in ("ungated", "none", "axe_income_gate", "gates"):
         raise ValueError(f"unknown progression rule: {rule}")
+    gate_income = rule in ("axe_income_gate", "gates")  # "gates" is retained as a legacy alias.
+    if farm_policy not in ("axe_tier", "one_biome_ahead", "highest_under_chop_limit"):
+        raise ValueError(f"unknown farm policy: {farm_policy}")
     if not isinstance(goals, bool):
         raise ValueError("goals must be a boolean")
-    ungated = rule in ("ungated", "none")  # "none" is retained as a legacy alias.
     eff, lost_p, first, later, every = PROFILES[profile]
     if lost is not None: lost_p = lost
     rng = random.Random(seed)
@@ -480,11 +482,11 @@ def simulate(profile, seed, *, full=True, rule="ungated", days=60,
 
     def tree_value(tr, axe_now):
         t, ri, sm, muts = tr
-        income_tier = t if ungated else paying_tier(t, axe_now)
+        income_tier = paying_tier(t, axe_now) if gate_income else t
         return base_rate(income_tier) * tree_multiplier(ri, sm, muts)
 
     def income():
-        return plot_income(plot, axe, owned, gated=not ungated)
+        return plot_income(plot, axe, owned, gated=gate_income)
 
     day = 0
     while day < days and 6 not in got:
@@ -502,18 +504,18 @@ def simulate(profile, seed, *, full=True, rule="ungated", days=60,
         t_in = 0.0
         while t_in < length and 6 not in got:
             # which biome to farm
-            if ungated:
-                # No axe-tier chop/income gate is approved. This is a player-choice heuristic,
-                # not a game rule: farm the highest biome whose Common Small chop estimate
+            # Farm choice is a player-strategy assumption, separate from eligibility/payment rules.
+            if farm_policy == "axe_tier":
+                farm = axe
+            elif farm_policy == "one_biome_ahead":
+                farm = min(6, axe + 1)  # candidate strategy only
+            else:
+                # Candidate strategy only: highest biome whose Common Small chop estimate
                 # using the current axe is within FARM_CHOP_LIMIT_S.
                 farm = max(
                     t for t in TIERS
                     if tree_hp(t) / axe_damage(axe) * SWING <= FARM_CHOP_LIMIT_S
                 )
-            elif rule == "ahead":
-                farm = min(6, axe + 1)  # proposed scenario only
-            else:
-                farm = axe  # proposed axe-tier scenario only
 
             # A spawned ordinary tree has a rarity before it is chopped. Use that
             # specimen's candidate HP multiplier in its chop time; do not roll rarity
@@ -591,25 +593,30 @@ def report(runs=200):
         print(f"| {label} | {fmt(summary(profile, runs, **kw))} |", flush=True)
     for p in PROFILES:
         row(
-            f"{p}, ungated Common Small reference (highest biome under <=90 s Common chop assumption)",
-            p, full=False, rule="ungated"
+            f"{p}, ungated Common Small reference (axe-tier farm strategy [ASM], no income gate)",
+            p, full=False, rule="ungated", farm_policy="axe_tier"
         )
     for p in PROFILES:
         row(
-            f"{p}, ungated full specimen candidate (rarity/size/weather; all goals claimed [ASM])",
-            p, rule="ungated", goals=True
+            f"{p}, ungated full specimen candidate (axe-tier farm strategy; rarity/size/weather; goals claimed [ASM])",
+            p, rule="ungated", farm_policy="axe_tier", goals=True
         )
     for p in PROFILES:
         row(
-            f"{p}, proposed axe-tier income gate (NOT APPROVED; comparison only)",
-            p, rule="gates"
+            f"{p}, ungated higher-biome strategy (<=90 s Common chop; [ASM])",
+            p, rule="ungated", farm_policy="highest_under_chop_limit"
         )
-    row("Average, ungated full candidate without daily/weekly goal rewards", "Average", rule="ungated", goals=False)
-    row("Average, with proposed totem cap/coverage assumptions", "Average", totems=True, rule="ungated", goals=True)
+    for p in PROFILES:
+        row(
+            f"{p}, proposed axe-tier income gate with same higher-biome strategy (NOT APPROVED)",
+            p, rule="axe_income_gate", farm_policy="highest_under_chop_limit"
+        )
+    row("Average, ungated full candidate without daily/weekly goal rewards", "Average", rule="ungated", farm_policy="axe_tier", goals=False)
+    row("Average, with proposed totem cap/coverage assumptions", "Average", totems=True, rule="ungated", farm_policy="axe_tier", goals=True)
     final = list(AXE_PRICE)
     AXE_PRICE[:] = AXE_PRICE_OPTION_B
     for p in PROFILES:
-        row(f"{p}, ungated full candidate with OPTION B prices (not active)", p, rule="ungated")
+        row(f"{p}, ungated axe-tier farm candidate with OPTION B prices (not active)", p, rule="ungated", farm_policy="axe_tier")
     AXE_PRICE[:] = final
     print("\n## Sensitivity (Average player)\n")
     print("| Change | Stone | Arcane | Obsidian | Supreme | Amber |\n|---|---|---|---|---|---|")
@@ -617,7 +624,7 @@ def report(runs=200):
     row("No size roll", "Average", size=False)
     row("No weather or mutations", "Average", weather=False)
     row("No totems", "Average", totems=False)
-    row("No daily/weekly goal rewards", "Average", goals=False, rule="ungated")
+    row("No daily/weekly goal rewards", "Average", goals=False, rule="ungated", farm_policy="axe_tier")
     row("Loses 40% of stumps", "Average", lost=0.40)
     row("Loses no stumps", "Average", lost=0.0)
     print("\nPaid coin packs are excluded from progression simulation: D52 has no approved grant schedule.\n")
