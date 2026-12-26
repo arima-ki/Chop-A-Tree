@@ -2,10 +2,14 @@
 title: Economy Implementation Handoff
 tags: [economy, handoff, config]
 created: 2026-12-26
-status: partial development-candidate implementation; integrated speed values and profile migration are present in the isolated test candidate; hauling gameplay service not implemented
+status: not approved for implementation; independent review corrections and owner decisions remain open; hauling gameplay service not implemented
 ---
 
 # Economy Implementation Handoff
+
+> [!warning] Implementation hold — 2026-12-26
+> This is a candidate mapping, not an implementation authorization. ChatGPT's independent review found defects in the model and OPEN decisions in D43, D45, D47–D52. Do not implement the universal chopping gate, axe-tier income gate, theft-pair cooldown, totem cap/coverage, paid Speed effect, Colossal threshold, Index payouts, leaderboard metrics or coin-pack formula from this handoff until each is resolved in the active design authority. The six-level table matching the isolated candidate Config is a numerical candidate only; this handoff does not approve a new schema or gameplay service.
+
 
 This is the implementation map for the SET economy model. The owner has delegated formula, calculation and numerical-value decisions. The six-level speed table is now copied into Config.Hauling in the isolated Phase 0 candidate, and the v1 profile migration preserves old SP-per-haul output. The remaining economy systems are not implemented. No production Config, production place, live purchase or production profile was changed.
 
@@ -34,17 +38,17 @@ Copy values from `economy_model.py`; do not retype them from a document.
 2. Damage is rejected when `axeTier < treeTier - 1`.
 3. Income uses `min(treeTier, best owned axe tier)`; recompute a plot when an axe is bought.
 4. The x40 ceiling is applied per tree, totem bonus included.
-5. Coins never pass 9e15. A pack that would not fit is not offered.
-6. Theft count: one per player pair per 30 minutes.
-7. Rewards are granted when earned, once, with a saved marker.
+5. The 9e15 balance cap is approved. Coin-pack fit checks must be tested separately; the grant schedule, floor, overflow/remainder behavior and offer eligibility remain OPEN under D52.
+6. **PROPOSED / OWNER DECISION REQUIRED:** one counted theft per unordered player pair per 30 minutes is a new anti-farming rule.
+7. Server-side reward grants must be validated and idempotent, but exact eligibility, timing, overflow and marker rules must follow the relevant approved reward design; Index and Colossal details remain OPEN.
 
 ## Save fields this would need (new schema version and migration)
 
 - Legacy `sp` becomes the hauling speed points (value unchanged).
-- Totems owned per tier and each purchase time.
-- Reward markers for goals and Index milestones.
-- Unpaid remainder of a paid coin grant.
-- Per specimen: rarity, size, mutations, theft count.
+- Proposed totem ownership/count and purchase-time fields — D45 ownership/cap rules remain OPEN; do not add these fields before a separately approved schema/migration task.
+- Proposed goal/Index reward markers — exact reward conditions, Index denominator and persistence behavior need design review.
+- Proposed paid coin remainder field — coin-pack grant/overflow behavior is not approved under D52.
+- Per-specimen rarity/size/mutation data as required by the approved specimen schema; theft count/provenance shape must follow an approved D47 metric definition.
 
 ## Dependencies and order
 
