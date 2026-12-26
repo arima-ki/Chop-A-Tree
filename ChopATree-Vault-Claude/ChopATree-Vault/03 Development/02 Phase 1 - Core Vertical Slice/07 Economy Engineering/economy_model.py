@@ -65,8 +65,8 @@ SPEED = [(0, 1, 16), (36_000_000, 2, 17), (200_000_000, 5, 18), (900_000_000, 12
 TOTEM_PAYBACK_H = [2, 3, 4, 5, 6, 6]
 TOTEM_PRICE = [8_600, 2_400_000, 610_000_000, 130_000_000_000, 25_000_000_000_000, 4_000_000_000_000_000]
 TOTEM_COOLDOWN_H = [2, 3, 4, 6, 8, 12]
-TOTEM_MAX_COPIES = 2
-TOTEM_TREES = 6               # trees one totem is priced against [ASM for coverage]
+TOTEM_MAX_COPIES = 2          # [ASM] candidate cap; D45 ownership/copy cap is OPEN
+TOTEM_TREES = 6               # [ASM] payback/coverage assumption; actual radius is unverified
 OFFLINE_EXT_H = {5: 1, 6: 2}  # [MG] largest one counts, they do not add [SET]
 # Coin-pack grant schedule is OPEN under D52. Preserve both competing schedules as candidates.
 PACK_HOURS_CANDIDATES = {
@@ -77,7 +77,7 @@ PACK_EXAMPLE_INCOME_PER_S = 322_000
 GOAL_DAILY_MIN, GOAL_DAILY_COUNT, GOAL_WEEKLY_MIN = 10, 3, 60      # minutes of own income
 INDEX_REWARD_MIN = {25: 30, 50: 60, 75: 120, 100: 240}
 COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.05
-CARRY_SLOW_PER_TIER = 0.04
+CARRY_SLOW_PER_TIER = 0.04   # [ASM] candidate only; D51 carry formula remains OPEN
 
 # ------------------------------------------------------------------ formulas
 def plot_income(plot, axe, owned, gated=False):
@@ -103,7 +103,11 @@ def _finite_nonnegative(value, label):
     """Reject booleans, non-numbers, NaN, infinity and negative values."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise ValueError(f"{label} must be a finite non-negative number")
-    if not math.isfinite(value) or value < 0:
+    try:
+        finite = math.isfinite(value)
+    except OverflowError:
+        finite = False
+    if not finite or value < 0:
         raise ValueError(f"{label} must be a finite non-negative number")
     return float(value)
 
@@ -127,7 +131,10 @@ def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
     m = RARITY[rarity_i][2] * size_m
     for name in names:
         m *= MUTATION[name][rarity_i]
-    return min(INCOME_CEILING, m * (1 + totem_bonus))
+    combined = m * (1 + totem_bonus)
+    if not math.isfinite(combined):
+        raise ValueError("combined multiplier must remain finite")
+    return min(INCOME_CEILING, combined)
 
 def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0, *, gated=False):
     _tier(tree_t, "tree tier")
@@ -165,7 +172,10 @@ def haul_points(level, paid_mult=1):
 def pack_coins(income_per_s, hours):
     income_per_s = _finite_nonnegative(income_per_s, "passive income")
     hours = _finite_nonnegative(hours, "pack income hours")
-    return math.floor(income_per_s * hours * 3600)
+    grant = income_per_s * hours * 3600
+    if not math.isfinite(grant):
+        raise ValueError("coin-pack grant must remain finite")
+    return math.floor(grant)
 
 def pack_fits(balance, grant):
     """True only when the full grant fits; never silently clip a paid grant."""
@@ -181,20 +191,29 @@ def offline_coins(income_per_s, seconds_away, cap_h=OFFLINE_BASE_H):
         raise ValueError("time away must be finite")
     seconds_away = max(0.0, float(seconds_away))
     cap_h = _finite_nonnegative(cap_h, "offline cap hours")
-    return math.floor(income_per_s * min(seconds_away, cap_h * 3600))
+    credit = income_per_s * min(seconds_away, cap_h * 3600)
+    if not math.isfinite(credit):
+        raise ValueError("offline credit must remain finite")
+    return math.floor(credit)
 
 def add_coins(balance, amount):
     balance = _finite_nonnegative(balance, "coin balance")
     amount = _finite_nonnegative(amount, "coin amount")
     if balance > COIN_CAP:
         raise ValueError("coin balance is above the approved cap")
-    return min(COIN_CAP, balance + amount)
+    total = balance + amount
+    if not math.isfinite(total):
+        return COIN_CAP
+    return min(COIN_CAP, total)
 
 def reward_coins(minutes, income_per_s, axe_tier):
     minutes = _finite_nonnegative(minutes, "reward minutes")
     income_per_s = _finite_nonnegative(income_per_s, "passive income")
     _tier(axe_tier, "axe tier")
-    return math.floor(minutes * 60 * max(income_per_s, base_rate(axe_tier)))
+    reward = minutes * 60 * max(income_per_s, base_rate(axe_tier))
+    if not math.isfinite(reward):
+        raise ValueError("reward must remain finite")
+    return math.floor(reward)
 
 def colossal_coins(income_per_s, axe_tier, my_damage, top_damage, event_hp):
     income_per_s = _finite_nonnegative(income_per_s, "passive income")
