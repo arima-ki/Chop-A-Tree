@@ -1,5 +1,5 @@
 ---
-title: Field Specification - Index and Showcase
+title: Field Specification - Index and Leaderboards
 tags: [game, field, index, collection, leaderboards]
 updated: 2026-12-26
 authority: Master Guide v1.4; Decisions D32-D33, D46-D47; later owner clarifications
