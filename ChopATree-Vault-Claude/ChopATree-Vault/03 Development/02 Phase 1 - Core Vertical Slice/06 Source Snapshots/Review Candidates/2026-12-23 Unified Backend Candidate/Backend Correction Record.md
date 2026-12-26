@@ -50,15 +50,15 @@ The six-level output table is the SET table in [[Economy Values]] and is present
 
 - A version 1 save missing `coins`, `axeTier`, `stationTier`, `runMultiplierLevel` or `sp` is refused (the player is removed; the save is untouched). **Check the published game's template has all five before adoption.**
 - An old server cannot read a version 2 save. It removes the player.
-- ProfileStore expects serializable data. ProfileSchema.validate now recursively rejects unsupported nested values (Instances, userdata, functions/threads), non-finite numbers, invalid UTF-8 strings/keys, unsupported key types, mixed array/dictionary tables, sparse or invalid numeric indices, metatables, cyclic references, and nesting deeper than 100 levels. The depth value is a project safety bound, not a claim about a DataStore platform limit.
-- Field-specific validation still runs after the serializability pass. Unknown future fields are allowed only when their nested values are serializable; they are not silently discarded.
+- ProfileStore expects serializable data. ProfileSchema.validate now recursively rejects unsupported nested values (Instances, userdata, functions/threads), non-finite numbers, invalid UTF-8 strings/keys, unsupported key types, mixed array/dictionary tables, sparse or invalid numeric indices, metatables, cyclic references, and nesting deeper than 100 levels. It explicitly accepts Roblox buffer values. The depth value is a project safety bound, not a claim about a DataStore platform limit.
+- Field-specific validation still runs after the serializability pass. Unknown future fields are allowed only when their nested values are serializable (including supported buffer values); they are not silently discarded.
 - Focused Edit-MOCK tests demonstrated acceptance of normal nested dictionaries/arrays and rejection of the listed malformed cases. A full profile-size measurement and a 4 MB boundary test remain outstanding; do not claim a profile-size guard exists.
 
 ## 4. Tests
 
 **Claude-reported historical run (2026-12-25):** 277 PASS, 0 FAIL, 12 SKIP (208 MOCK, 69 STUDIO; 12 LIVE-ONLY). ChatGPT did not fully reproduce that report.
 
-**ChatGPT focused independent verification (2026-12-26):** four changed Luau modules compiled successfully (Config, ProfileSchema, DataTests, CoreTests). A separate Edit-DataModel MOCK harness executed the current Config and ProfileSchema: **17 PASS, 0 FAIL**, covering the seven hauling rows, deep freezing, all 45 legacy migrations, monotonic/rate-preserving mapping, normal nested values, and rejection of 11 malformed serialization cases. This is focused MOCK evidence, not a complete Phase 0 suite.
+**ChatGPT focused independent verification (2026-12-26):** four changed Luau modules compiled successfully (Config, ProfileSchema, DataTests, CoreTests). A separate Edit-DataModel MOCK harness executed the current Config and ProfileSchema: **17 PASS, 0 FAIL**, covering the seven hauling rows, deep freezing, all 45 legacy migrations, monotonic/rate-preserving mapping, normal nested values, acceptance of nested buffers, and rejection of 11 malformed serialization cases. This is focused MOCK evidence, not a complete Phase 0 suite.
 
 The attempted Play run was interrupted by a Rustudio web-session disconnect and reopened the older saved place. The updated Play-mode Phase 0 harness has not been verified. The latest Rustudio session reports `unsaved_changes=true`; treat the cloud save/re-open state as UNVERIFIED.
 
