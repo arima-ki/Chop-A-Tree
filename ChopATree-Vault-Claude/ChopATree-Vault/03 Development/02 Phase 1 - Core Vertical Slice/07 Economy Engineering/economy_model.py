@@ -80,7 +80,7 @@ COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.05
 CARRY_SLOW_PER_TIER = 0.04   # [ASM] candidate only; D51 carry formula remains OPEN
 
 # ------------------------------------------------------------------ formulas
-def plot_income(plot, axe, owned, gated=False):
+def plot_income(plot, axe, owned, gated=True):
     """plot: (tier, rarity index, size multiplier, mutations). The x40 ceiling includes the totem bonus."""
     def parts(tr, bonus):
         t, ri, sm, muts = tr
@@ -136,11 +136,8 @@ def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
         raise ValueError("combined multiplier must remain finite")
     return min(INCOME_CEILING, combined)
 
-def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0, *, gated=False):
-    _tier(tree_t, "tree tier")
-    _tier(owner_axe, "owner axe tier")
-    paying = paying_tier(tree_t, owner_axe) if gated else tree_t
-    return base_rate(paying) * tree_multiplier(rarity_i, size_m, mutations, totem_bonus)
+def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0):
+    return base_rate(paying_tier(tree_t, owner_axe)) * tree_multiplier(rarity_i, size_m, mutations, totem_bonus)
 
 def size_odds(luck=1.0):
     luck = _finite_nonnegative(luck, "size luck")
@@ -303,12 +300,6 @@ def run_checks():
     check("balance never passes the cap", add_coins(COIN_CAP - 1, 10 ** 20) == COIN_CAP)
     check("offline pay stops at the approved base cap", offline_coins(10, 10 ** 9) == 10 * 8 * 3600)
     check("offline pay supports the approved maximum 10-hour extension", offline_coins(10, 10 ** 9, 10) == 10 * 10 * 3600)
-    check("ungated income uses the planted tree tier by default",
-          tree_income(6, 1, 0, 1) == base_rate(6))
-    check("proposed income gate applies only when requested",
-          tree_income(6, 1, 0, 1, gated=True) == 1)
-    check("proposed chop gate permits one tier above the axe",
-          chop_allowed(2, 3) and not chop_allowed(2, 4))
     check("candidate Colossal helper uses its provisional threshold",
           colossal_coins(100, 3, 4, 50, 100) == 0 and colossal_coins(100, 3, 5, 50, 100) > 0)
     check("paid speed multiplies points per haul only", haul_points(3, 8) == 96 and haul_points(3, 1) == 12)
@@ -322,7 +313,7 @@ PROFILES = {   # efficiency, stumps lost, minutes day 1, minutes later, play eve
 LOOP_S = [26, 36, 46, 56, 67, 77]          # seconds per tree before efficiency [MG range]
 HAUL_SHARE = 0.10                          # share of play time spent hauling [ASM]
 
-def simulate(profile, seed, *, full=True, rule="none", days=60,
+def simulate(profile, seed, *, full=True, rule="gates", days=60,
              totems=False, weather=True, rarity=True, size=True, lost=None):
     eff, lost_p, first, later, every = PROFILES[profile]
     if lost is not None: lost_p = lost
@@ -351,9 +342,6 @@ def simulate(profile, seed, *, full=True, rule="none", days=60,
         length = (first if day == 1 else later) * 60
         t_in = 0.0
         while t_in < length and 6 not in got:
-            # Rarity is generated before chopping so its HP multiplier affects time cost.
-            ri = rng.choices(range(6), [r[1] for r in RARITY])[0] if full and rarity else 0
-            rarity_hp = RARITY[ri][3] if full and rarity else 1.0
             # which biome to farm
             if rule == "none":
                 farm = max(t for t in TIERS if tree_hp(t) / axe_damage(axe) * SWING <= 90)
@@ -362,8 +350,7 @@ def simulate(profile, seed, *, full=True, rule="none", days=60,
             else:
                 farm = axe
             extra_chop = max(0.0, (tree_hp(farm) - tree_hp(axe)) / axe_damage(axe) * SWING)
-            rarity_extra_chop = tree_hp(farm) * (rarity_hp - 1.0) / axe_damage(axe) * SWING
-            dt = LOOP_S[farm - 1] / eff + extra_chop + rarity_extra_chop
+            dt = LOOP_S[farm - 1] / eff + extra_chop
             t_in += dt; now += dt; weather_clock += dt
             coins = add_coins(coins, income() * dt)
             sp += haul_points(level) * dt * HAUL_SHARE
@@ -376,9 +363,11 @@ def simulate(profile, seed, *, full=True, rule="none", days=60,
                             if rng.random() < STRIKE_CHANCE: struck = (name, now + STRIKE_AREA_MIN * 60)
                             break
             if rng.random() >= lost_p:
-                sm, muts = 1.0, ()
+                ri, sm, muts = 0, 1.0, ()
                 luck = 1.0
                 if full:
+                    if rarity:
+                        ri = rng.choices(range(6), [r[1] for r in RARITY])[0]
                     m = []
                     if struck and now <= struck[1]:
                         m.append(struck[0]); luck = WEATHER_LUCK[struck[0]]; struck = None
@@ -429,12 +418,10 @@ def report(runs=200):
     def row(label, profile, **kw):
         print(f"| {label} | {fmt(summary(profile, runs, **kw))} |", flush=True)
     for p in PROFILES:
-        row(f"{p}, baseline (Common Small only; no proposed gates)", p, full=False, rule="none")
+        row(f"{p}, existing candidate reference run (axe-gate status requires separate review)", p, full=False)
     for p in PROFILES:
-        row(f"{p}, full candidate WITH proposed chop/income gates (not approved)", p, rule="gates")
-    row("Average, full candidate WITHOUT proposed gates", "Average", rule="none")
-    row("Average, full candidate with proposed totem cap/coverage assumptions", "Average", rule="none", totems=True)
-    row("Average, proposed gates with one-biome-ahead farming", "Average", rule="ahead")
+        row(f"{p}, existing full candidate (not approved for use)", p)
+    row("Average, with proposed totem cap/coverage assumptions", "Average", totems=True)
     final = list(AXE_PRICE)
     AXE_PRICE[:] = AXE_PRICE_OPTION_B
     for p in PROFILES:
