@@ -8,12 +8,12 @@ version: 1.4
 created: 2026-12-15
 updated: 2026-12-26
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner-approved D1-D55 plus owner-delegated decisions D56-D57 through 2026-12-26
+source: owner-approved D1-D55 plus owner-delegated decisions D56-D58 through 2026-12-26
 ---
 
 # Chop A Tree: Master Guide v1.4
 
-Version 1.4 is the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and delegated decisions D43/D45-D52 plus D56-D57 through 2026-12-26, including the finalized chopping participation rule, integrated six-level progression, hidden totems, Tree Index milestones, global leaderboards, Colossal rewards, mutation matrix and coin-pack formula. Earlier guide snapshots remain retired from the active vault workflow. Unprovided pet/egg content and unresolved visual/map geometry are not invented.
+Version 1.4 is the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and delegated decisions D43/D45-D52 plus D56-D58 through 2026-12-26, including finalized ordinary-tree rarity and size probabilities, chopping participation, the integrated six-level progression, hidden totems, Tree Index milestones, global leaderboards, Colossal rewards, mutation matrix and coin-pack formula. Earlier guide snapshots remain retired from the active vault workflow. Pet/egg content and unverified map geometry remain open.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -212,35 +212,36 @@ Start with room for 4 trees. Ten expansions, each adds room for 2 trees (4 to 24
 | 5 | Moonwhisper Grove | 4,050 | 244 million |
 | 6 | Seraph Haven | 12,150 | 30.5 billion |
 
-### 5.6 Tree and pet rarity tiers, sizes
+### 5.6 Tree and pet rarity tiers, sizes (D39, D58)
 
 The approved rarity order for both trees and pets is:
 
 **Common → Uncommon → Rare → Legendary → Mythical → Secret**
 
-Secret is a distinct rarity above Mythical and is the highest ordinary rarity. The owner gave 0.01% as an example Secret probability; it is not a finalized spawn/hatch rate. Exact weights and tree/pet rarity-specific multipliers must be provided in their respective content tables.
+Secret is the highest ordinary rarity. The following tree spawn, health and base-income values are finalized under the owner's 2026-12-26 delegation. The six tree spawn probabilities sum to 100%.
 
-| Rarity | Tree spawn / pet hatch probability | HP multiplier | Base-income / pet-benefit multiplier |
-|---|---|---|---|
-| Common | OPEN | OPEN | OPEN |
-| Uncommon | OPEN | OPEN | OPEN |
-| Rare | OPEN | OPEN | OPEN |
-| Legendary | OPEN | OPEN | OPEN |
-| Mythical | OPEN | OPEN | OPEN |
-| Secret | OPEN (0.01% was an example only) | OPEN | OPEN |
+| Rarity | Tree spawn probability | Tree HP multiplier | Base-income multiplier |
+|---|---:|---:|---:|
+| Common | 61% | ×1.00 | ×1.00 |
+| Uncommon | 25% | ×1.25 | ×1.25 |
+| Rare | 10% | ×1.50 | ×1.75 |
+| Legendary | 3% | ×2.00 | ×2.50 |
+| Mythical | 0.9% | ×3.00 | ×3.50 |
+| Secret | 0.1% | ×4.00 | ×5.00 |
 
-The former four-tier Common/Uncommon/Rare/Secret percentage table is superseded and must not be used to drive spawn or hatch rolls. Event trees, including Colossal Trees, are separate from ordinary rarity classifications.
+These are tree values only. Pet hatch probabilities, species, pet-benefit multipliers and pet content remain owner-led OPEN production; no pet odds or benefits are inferred from tree rarity values.
 
-| Size | Income | Base chance |
-|---|---|---|
-| Small | x1 | 80% (legacy base awaiting six-tier re-balance) |
-| Medium | x1.5 | 15% (legacy base awaiting six-tier re-balance) |
-| Large | x2.5 | 4.5% (legacy base awaiting six-tier re-balance) |
-| Gigantic | x5 | 0.5% (legacy base awaiting six-tier re-balance) |
+| Size | Income multiplier | Base probability (Luck ×1) | Luck ×2 probability |
+|---|---:|---:|---:|
+| Small | ×1.00 | 80.0% | 66.7% |
+| Medium | ×1.50 | 15.0% | 25.0% |
+| Large | ×2.50 | 4.5% | 7.5% |
+| Gigantic | ×5.00 | 0.5% | 0.8% |
 
-Size odds and luck redistribution must be rechecked against the new rarity tables before being used as final production probabilities.
+Base size probabilities and the ×2 Luck distribution are finalized for tree size rolls. Luck sources use the highest applicable luck value rather than multiplying together. The paid Luck product changes only the size roll of fresh seeds planted while active; it does not change mutation chances, spawn rates, movement or combat. Displayed odds must be truthful and derived from the actual server tables.
 
-Displayed odds must be truthful and derived from the real server tables.
+Legendary and Mythical ordinary tree species names remain OPEN for owner-led content production. Event trees, including Colossal Trees, are separate from ordinary rarity classifications.
+
 
 ### 5.7 Mutations and income stacking (D24, D49)
 
@@ -632,7 +633,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 
 ### 12.1 Approved decisions
 
-Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. D39–D55 are the 2026-12-21 owner decisions; D43 and D45–D52 were finalized on 2026-12-26 under the owner's direct approval and delegated authority. D56–D57 record additional economy safeguards authorized by that delegation:
+Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. D39–D55 are the 2026-12-21 owner decisions; D43 and D45–D52 were finalized on 2026-12-26 under the owner's direct approval and delegated authority. D56–D58 record additional economy and gameplay safeguards authorized by that delegation:
 
 | ID | Owner-approved rule |
 |---|---|
@@ -655,6 +656,7 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | D55 | Master Guide v1.4 is the single active design authority. Earlier separate guide snapshots are retired from the current repository workflow; the v1.0 snapshot file is removed. Git commit history is retained and is not rewritten. |
 | D56 | Ordinary tree chopping requires an equipped axe tier at least one below the tree tier. A planted specimen earns using the lower of its own tier and the player's highest owned axe tier; buying a higher axe raises eligible existing specimens' income tier without rerolling or losing the specimen. |
 | D57 | A counted theft requires a successful bat-hit transfer and successful lobby delivery. Each unordered player pair may contribute at most one counted theft in a rolling 30-minute window, in either direction. Physical theft remains possible during the window; only Notorious and stolen-board progression credit are suppressed. |
+| D58 | Ordinary tree spawn probabilities are Common 61%, Uncommon 25%, Rare 10%, Legendary 3%, Mythical 0.9%, Secret 0.1%. Tree HP multipliers are 1.00/1.25/1.50/2.00/3.00/4.00; base-income multipliers are 1.00/1.25/1.75/2.50/3.50/5.00. Size multipliers remain 1/1.5/2.5/5 with base odds 80/15/4.5/0.5%; paid Luck ×2 odds are 66.7/25/7.5/0.8%. Pet probabilities and benefits remain OPEN. | DELEGATED DECISION 2026-12-26. |
 
 D34–D38 remain active unless explicitly superseded: six fixed plots, six-player server target, repaired map-source authority, and owner/modeler asset ownership. **D36 is partially superseded by D53:** the earlier deferral of shops from the map work batch is lifted only for the four approved shop building placements; seed machines and hauling stations remain deferred, and shop interfaces are still not approved. D38 continues to assign visual asset creation/placement to the owner and appointed modelers. D21's egg/pet deferral is superseded by D40 only to the extent that Egg Shop is reopened and content is now OPEN for owner-led production; no egg/pet contents, pricing or acquisition method are invented here.
 
