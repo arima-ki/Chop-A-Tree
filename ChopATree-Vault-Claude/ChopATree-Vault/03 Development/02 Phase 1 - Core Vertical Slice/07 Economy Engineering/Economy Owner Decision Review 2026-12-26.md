@@ -138,7 +138,7 @@ These are not all established by D45. The six-tree coverage assumption must also
 
 **Recommendation for discussion**
 - Make the coin reward shared among all eligible contributors, then add a capped contribution bonus based on valid server-recorded damage.
-- Treat the physical stump as a single physical object: award it to the highest eligible contributor, while all eligible participants receive the shared coin reward and event participation/Index credit. This best preserves the physical carry-and-secure loop without cloning the same physical stump into many inventories.
+- Treat the physical stump as a single physical object: award it to the highest eligible contributor, while all eligible participants receive the shared coin reward and event participation credit. This best preserves the physical carry-and-secure loop without cloning the same physical stump into many inventories.
 - Keep the Celestial mutation attached to the single physical specimen unless the owner explicitly wants every participant to receive a separate specimen.
 - Reuse D43's contributor rules where possible instead of creating a second unrelated eligibility system.
 
