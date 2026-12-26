@@ -2,7 +2,7 @@
 title: Game Field Specifications
 tags: [game, specifications, systems, mechanics, economy, content]
 updated: 2026-12-26
-authority: Nugget Concept Master Guide v1.4; Decisions D1-D58; later explicit owner instructions
+authority: Nugget Concept Master Guide v1.4; Decisions D1-D59; later explicit owner instructions
 ---
 
 # Chop A Tree — Game Field Specifications
