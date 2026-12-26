@@ -8,12 +8,12 @@ version: 1.4
 created: 2026-12-15
 updated: 2026-12-26
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner-approved D1-D55 plus owner-delegated decisions D56-D58 through 2026-12-26
+source: owner decisions D1-D55 and D59, plus owner-delegated decisions D56-D58 through 2026-12-26
 ---
 
 # Chop A Tree: Master Guide v1.4
 
-Version 1.4 is the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and delegated decisions D43/D45-D52 plus D56-D58 through 2026-12-26, including finalized ordinary-tree rarity and size probabilities, chopping participation, the integrated six-level progression, hidden totems, Tree Index milestones, global leaderboards, Colossal rewards, mutation matrix and coin-pack formula. Earlier guide snapshots remain retired from the active vault workflow. Pet/egg content and unverified map geometry remain open.
+Version 1.4 is the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and delegated decisions D43/D45-D52 plus D56-D58 through 2026-12-26, including finalized ordinary-tree rarity and size probabilities, chopping participation, the integrated six-level progression, hidden totems, Tree Index milestones, global leaderboards, Colossal rewards, mutation matrix and coin-pack formula. D59 rejects and removes the proposed base pedestal/showcase system. Earlier guide snapshots remain retired from the active vault workflow. Pet/egg content and unverified map geometry remain open.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -42,11 +42,11 @@ Only this guide is the current design authority. Do not use older Master Guide v
 
 **Placeholder title:** Chop A Tree. Roblox, PC and mobile, 6 players per server (D35).
 
-**The hook.** Race the server to rare trees, fight other players for the stump with bats, carry it home to grow it, and show off the rarest trees on the map. Colossal trees are a bonus spectacle, not the headline (decision D25).
+**The hook.** Race the server to rare trees, fight other players for the stump with bats, carry it home to grow it, and complete the Tree Index. Colossal trees are a bonus spectacle, not the headline (decision D25).
 
 **Identity rule.** The physical extraction and stump-theft loop is the product. Tree income, totems and weather exist to give the stump a reason to matter. A system that competes with extraction for attention is cut or deferred.
 
-**The loop.** SEE, WANT, RACE, COMPETE, EXTRACT, SECURE, GROW, DISPLAY, UPGRADE, DISCOVER MORE.
+**The loop.** SEE, WANT, RACE, COMPETE, EXTRACT, SECURE, GROW, UPGRADE, DISCOVER MORE.
 
 | Step | Player moment | System |
 |---|---|---|
@@ -57,11 +57,11 @@ Only this guide is the current design authority. Do not use older Master Guide v
 | EXTRACT | The tree falls and the stump drops | S3, S4 |
 | SECURE | Carry the stump through the lobby gate | S4, S6 |
 | GROW | Seed machine, plant, income per second | S7, S8, S10 |
-| DISPLAY | Pedestals, Index, boards | S9, S16, S17 |
+| DISCOVER | Index entries and global boards | S16, S17 |
 | UPGRADE | Axes, training, totems, expansion | S11, S13, S14 |
 | DISCOVER MORE | Mutations, species, events, seasons | S15, S18 |
 
-**Loop lengths.** Core loop: chop, fight, carry, deliver, convert, plant, then the tree pays every second; about 45 to 130 s per tree for an average player (model estimate). Session loop: hunt rare trees, train, buy the next axe, answer a weather strike. Meta loop: fill the Index, build a showcase, climb boards (days to weeks). Return loop: offline earnings (cap 8 h), daily goals, seasons.
+**Loop lengths.** Core loop: chop, fight, carry, deliver, convert, plant, then the tree pays every second; about 45 to 130 s per tree for an average player (model estimate). Session loop: hunt rare trees, train, buy the next axe, answer a weather strike. Meta loop: fill the Index and climb the global boards (days to weeks). Return loop: offline earnings (cap 8 h), daily goals, seasons.
 
 **Pillars**
 1. See it, want it, race for it.
@@ -133,8 +133,6 @@ When a stump expires, the stump is destroyed and the source tree that produced i
 **S7 Seed machine.** The seed-machine design remains a later production system; its existing three-second conversion rule and provenance behavior remain subject to the phase plan and current authority. Paid processing skips remain rejected unless separately changed.
 
 **S8 Plots, planting and shovel.** Six fixed plots, one owner per plot. Planting is free placement on clear ground in the player's own plot, validated by the server. Size is rolled once on planting and then locked. Mutation records can coexist on a tree as defined in S15. The shovel destroys a planted tree and returns nothing. Tree Index discovery history is persistent and is not erased when a specimen is destroyed. Storage remains removed.
-
-**S9 Base showcase.** Pedestals show non-producing trophy replicas of the player's best Index-recorded specimens. They unlock through approved Index milestones and are never sold. Exact pedestal unlock/reward presentation follows the Index specification.
 
 **S10 Tree income (D56).** Each planted tree produces coins per second. A plot's passive income is the sum of its planted trees. Income accrual and offline credit are server-authoritative. A planted specimen earns using the lower of its own tree tier and the player's highest owned axe tier. Buying a higher axe automatically raises the income tier of already-planted specimens whose own tier is now eligible; the specimen is not rerolled or lost. Mutation multipliers stack multiplicatively as defined in §5.7. Index base-income display remains a reference value, not the player's effective income.
 
@@ -404,7 +402,7 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | purchases | Recent PurchaseIds, saved with each grant |
 | stumps, seeds | Counts per species |
 | specimens | Records for special items |
-| plot | Expansion level, planted specimens, totems, pedestals |
+| plot | Expansion level, planted specimens and totems |
 | treeIndex | Per-tree discovery state and first-unlocked UTC timestamp; lifetime collection history |
 | petIndex | Logical placeholder for owner-defined pet discovery/equipment records; species/content/passives are OPEN owner-led production, so no fabricated entries or migration assumptions |
 | goals, season | Progress, season id and points |
@@ -424,7 +422,6 @@ Every remote goes through Net: check sender, types, ranges, then rate limit. The
 | ConvertAll | has stumps, at own machine | 1 per s |
 | PlantSeed | owns it, inside own plot, clear ground, in reach | 4 per s |
 | DestroyTree | own tree, shovel, confirm flag | 2 per s |
-| PlacePedestal, RemovePedestal | owns both, pedestal unlocked | 4 per s |
 | StartTraining, StopTraining | own station, inside lobby | 1 per s |
 | Buy | known owner-approved item, server Config price, eligibility/funds; axe purchases have no sequential unlock gate; previously owned axes may be re-equipped without charge | 2 per s |
 | BuyTotem | discovered hidden biome totem location, correct biome, server price, cooldown and ownership/cap rules | 1 per server-configured cooldown |
@@ -491,7 +488,7 @@ The owner has not supplied Legendary or Mythical tree names. Leave those cells O
 Common: shared kit mesh per biome and low-cost ambient effects. Uncommon: shared base mesh with distinct canopy material and one small particle. Rare: unique silhouette and restrained glow/fall effects. Legendary and Mythical: visual/attribute/effect standards OPEN until owner content is supplied. Secret: the highest distinct rarity, with the strongest unique visual design, attributes/passive treatment and overall VFX package; exact species-specific design remains open. Colossal event trees use their separate approved event-hero model/stage treatment and are not Secret rarity.
 
 ### 8.3 Items and progression
-Axes: Basic, Stone, Arcane, Obsidian, Supreme, Amber (final coin-only prices in §5.8). Hauling/speed: one integrated permanent six-level upgrade path; fixed 1-second haul interval; no separate Run Multiplier track. Exact six-level cost/output table is not yet present in the vault. Totems: six biome-specific hidden purchase points, not Equipment Shop stock. Four approved building placements: Axe Shop, Egg Shop, Speed Multiplier Shop, Equipment Shop. Shop UI is not approved. Starter bat and shovel remain free; plot includes fence, planting ground, Expand Plot signboard and pedestals. Seed machines and hauling stations remain deferred from the current map batch.
+Axes: Basic, Stone, Arcane, Obsidian, Supreme, Amber (final coin-only prices in §5.8). Hauling/speed: one integrated permanent six-level upgrade path; fixed 1-second haul interval; no separate Run Multiplier track. Exact six-level cost/output table is not yet present in the vault. Totems: six biome-specific hidden purchase points, not Equipment Shop stock. Four approved building placements: Axe Shop, Egg Shop, Speed Multiplier Shop, Equipment Shop. Shop UI is not approved. Starter bat and shovel remain free; plot includes fence, planting ground and Expand Plot signboard. Seed machines and hauling stations remain deferred from the current map batch.
 
 ### 8.4 Mutation looks
 Thunderstorm / Stormbark: blue storm, lightning, electric veins. Bloodmoon / Crimson: red sky and moon, red foliage. Midas Rain / Gilded: golden rain, metallic leaves. Galewind / Windborne: swirling wind, drifting leaves. Stolen twice or more / Notorious: chain wraps and scarred bark. Colossal stump / Celestial: stars and a luminous canopy.
@@ -554,7 +551,7 @@ Daily/weekly goals and event-calendar framework are separate from the removed se
 | 2 | Competitive stability | Stump recovery and anti-grief hold in six-player tests; saves survive | Not started |
 | 3 | Progression and economy | Six coin-only axes; integrated six-level permanent hauling/speed progression; plot expansion; hidden biome totems; approved Speed, Coin and Luck products work; economy re-run | Not started |
 | 4 | Signature spectacle | Rare trees, the mutation showcase and one Colossal Tree Event work on the baseline phone | Not started |
-| 5 | Collection and social | Tree Index, Pet Index presentation, showcase and four global leaderboards work | Not started; server challenges are not included for now |
+| 5 | Collection and social | Tree Index, Pet Index presentation and four global leaderboards work | Not started; server challenges are not included for now |
 | 6 | Expansion and live operations | More species, World Tree Siege, Golden Tree Rush, seasons | Not started |
 
 Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every phase passes a baseline-phone check before exit. The repaired launch map's six visual biome groups are included in the owner-prioritized world foundation. Full gameplay behavior and polish in every biome remain separate work and are not proven by map integration.
@@ -564,11 +561,11 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 - **Phase 2:** S4 and S5 edge cases, disconnect handling, entrance strip, rejoin saves, up to six concurrent players. No duplication or loss across all cases; griefing reports reviewed.
 - **Phase 3:** Six coin-only axes; integrated six-level permanent hauling/speed progression with fixed one-second haul interval; plot expansion; hidden biome totems; full biome gameplay kits; approved paid Speed/Coin/Luck products after D51 interaction and coin-pack grant rules are resolved; isolated test purchases; and economy re-run on measured data.
 - **Phase 4:** S1 Director, signature trees, chop echo, Greedmark beacon, weather and the launch mutations including Notorious; the Colossal Tree Event last (Should), with the Celestial mutation and the Tree of Life.
-- **Phase 5:** Tree Index, Pet Index presentation, showcase, four global leaderboards, approved goals, offline toast, closed playtest and release checklist. Server challenges are not included.
+- **Phase 5:** Tree Index, Pet Index presentation, four global leaderboards, approved goals, offline toast, closed playtest and release checklist. Server challenges are not included.
 
 **Cut order if behind:** 1 Colossal Tree Event, 2 chop echo, 3 tap-chop timing, 4 totem tiers 4 to 6, 5 daily and weekly goals. Server challenges are not in the current scope. Cannot cut: the extraction loop, saving, receipts, mobile controls, the first-session flow, server authority over coins, stumps and speed.
 
-**Scope.** Must: extraction loop with Greedmark rules, six fixed plots with free placement, six axes, integrated six-level hauling/speed progression, six-biome map foundation, six functional biome kits, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, base showcase, four global leaderboards, all three approved Robux product categories with compliant receipt handling, analytics, saving, anti-exploit basics, mobile controls and first-session flow. The current map foundation contains the lobby, six plots and six biome groups; four shop building placements are now approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred from the current map batch; shop UI is not approved. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, scripted rival. Could: tap-chop timing, species behaviors. Not in current scope: server challenges, World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, additional biomes, any other Robux products, prestige and newcomer shield. Egg/pet contents and gameplay timing remain OPEN for owner-led production; do not infer launch inclusion or exclusion from the shop placement decision.
+**Scope.** Must: extraction loop with Greedmark rules, six fixed plots with free placement, six axes, integrated six-level hauling/speed progression, six-biome map foundation, six functional biome kits, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, four global leaderboards, all three approved Robux product categories with compliant receipt handling, analytics, saving, anti-exploit basics, mobile controls and first-session flow. The current map foundation contains the lobby, six plots and six biome groups; four shop building placements are now approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred from the current map batch; shop UI is not approved. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, scripted rival. Could: tap-chop timing, species behaviors. Not in current scope: server challenges, World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, additional biomes, any other Robux products, prestige and newcomer shield. Egg/pet contents and gameplay timing remain OPEN for owner-led production; do not infer launch inclusion or exclusion from the shop placement decision.
 
 **Definition of done (every feature).** Works on PC and phone, and with 2 or more clients (up to 6) for anything that replicates. Server authority kept; every remote validated and rate limited. Saved data round-trips on leave and rejoin. Feedback on two channels; no popup that appears by itself. Ten minutes on the Infinix Smart 9 with no FPS decay and flat memory. Analytics events added; no number outside Config. No duplicate system; names follow the registry.
 
@@ -740,3 +737,8 @@ CR1–CR19 below record earlier reconciliations from v1.3 and remain historical.
 ## Historical Phase 0 Batch B guard correction — 2026-12-16
 
 The isolated test-place Batch B guarded Main and server-only probe now require `game.PlaceVersion >= 46`, in addition to exact PlaceId, UniverseId, Studio and dedicated namespace checks. This blocks the older version-45 publication carrying retired R1 code. The corrected R2 build is saved as version 47 but remains unpublished; live Batch B is still unrun. No production place or data is in scope.
+
+
+## D59 — REJECTED / REMOVED (owner decision, 2026-12-26)
+
+The proposed base pedestal/showcase system is not part of Chop A Tree. Remove its gameplay rules, Index milestone unlocks, plot placement, saved state, remotes, models, UI and implementation requirements. Do not reintroduce it without a new explicit owner decision. The Tree Index, discovery history, Index milestone rewards and specimen information cards remain separate and are not rejected by D59.
