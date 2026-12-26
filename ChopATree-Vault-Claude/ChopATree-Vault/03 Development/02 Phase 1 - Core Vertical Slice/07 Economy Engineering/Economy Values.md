@@ -2,8 +2,8 @@
 title: Economy Values
 tags: [economy, decisions, formulas]
 created: 2026-12-25
-updated: 2026-12-25
-status: decided on paper; not in the game
+updated: 2026-12-26
+status: candidate values under independent review; not in the game
 authority: Master Guide v1.4; owner economy delegation of 2026-12-25
 ---
 
@@ -13,6 +13,9 @@ authority: Master Guide v1.4; owner economy delegation of 2026-12-25
 > On 2026-12-25 the owner wrote: *"You have the authority to make the formulas, calculations, and values for the game's economy and multiplier strikes."* Under that, the OPEN numbers below are now filled in. **Nothing here is in the game.** No Config, script, product or live data was changed. The owner can overrule any line.
 >
 > "Multiplier strikes" is read as **weather strikes** (the events that give a tree an income multiplier).
+>
+> [!warning] ChatGPT independent review — 2026-12-26
+> This document is a calculation candidate, not an implementation approval. The independent review found material model defects and several SET entries that introduce game rules or product/reward behavior not settled by Master Guide v1.4 / D39–D52. Read [[ChatGPT Independent Economy Review 2026-12-26]] before using any value. Keep the six-level speed numbers and other delegated numerical values as candidates; keep the universal chop gate, axe-tier income gate, 30-minute theft rule, duplicate-mutation rule, totem ownership/coverage, paid Speed behavior, Colossal threshold, exact leaderboard metrics and coin-pack grant formula out of implementation until resolved. No game code or Config changes are authorized by this review.
 
 Labels: **APPROVED** = already in Master Guide v1.4, unchanged. **SET** = decided under the delegation. **OPEN** = deliberately left for the owner.
 

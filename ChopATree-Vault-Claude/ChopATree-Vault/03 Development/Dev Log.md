@@ -1,3 +1,28 @@
+# 2026-12-26 — Rustudio stale FINAL3 plugin reload confirmed after restart (ChatGPT / Rustudio)
+
+- A later Rustudio session readback showed a new process session (pid 22371) with the old local FINAL3 candidate plugin loaded again as running plugin ID 12. Its recorded errors again referenced missing ReplicatedStorage.Shared and a failed Server.Net require.
+- This confirms the plugin file automatically loads again after a Rustudio restart/session restart; the prior unload was session-only.
+- Unloaded plugin ID 12 again. Fresh plugin-list readback no longer included the FINAL3 plugin. The local .rbxm file was not deleted and remains at the Rustudio Plugins path; future restarts may load it again.
+- The test place remains ChopATree_Phase0_Test PlaceId 122381743902063, version 69, Edit mode, 1,336 instances and unsaved_changes=false. Phase0Tests.Disabled remains true. No game place/script was changed or saved in this follow-up.
+- To permanently prevent recurrence, the stale local plugin file needs a separate owner-approved cleanup decision; no deletion was performed.
+
+---
+
+# 2026-12-26 — Independent Economy Engineering review (ChatGPT)
+
+- Completed a source-led independent review of Master Guide v1.4, D39–D55, Economy.md, the Economy Engineering work order, Economy Values, economy_model.py, Simulation Results and Implementation Handoff.
+- Confirmed several calculations: base tier rates/HP and axe damage match the Master Guide; proposed rarity weights sum to 100%; rarity/size weighted arithmetic is consistent; the six-level hauling table matches the isolated candidate Config exactly and totals 113.136B; the Bloodmoon five-minute probability yields 20% per hour; the 5,376 multiplier-combination count is correct; totem prices are within 3% of their stated base-payback derivation under the unverified six-covered-trees assumption.
+- Marked entries for owner decision rather than silently accepting them as numeric-only decisions: universal axe-vs-tree chopping gate, axe-tier income cap, duplicate mutation stacking behavior, 30-minute theft-pair anti-farming rule, totem ownership/coverage cap, paid Speed effect, Colossal eligibility threshold, reward timing/overflow and leaderboard metrics. D45/D47/D48/D51/D52 leave important related parts OPEN.
+- Identified coin-pack conflict: the model uses 300 Robux = 9 hours; Master Guide §6.1 proposes 50 Robux = 9 hours; D52 leaves the actual grant schedule/floor/overflow for approval. At 322,000 coins/s these imply 30h vs 180h for the 1,000 Robux pack. Owner's example payouts correspond to seconds, not hours. No pack grant is final.
+- Model defects recorded in the review: reference progression still activates the new axe-tier income gate; rarity HP multipliers do not affect simulated chop time; pack simulation ignores pack_fits and silently clips at the balance cap; Colossal simulation does not exercise the helper/eligibility and zero top damage divides by zero; Index rewards are not simulated; Notorious is a flat 3% rather than arising from theft; negative/NaN coin and offline inputs can produce invalid outcomes; x40/totem test is not discriminating; required speed/tree-count/offline/late-game sensitivities are missing.
+- Current simulation's Average profile reaching Amber around day 11 (versus the Master Guide target near day 24) is a warning, not a final balance conclusion: baseline and rarity HP defects make the comparisons incomplete. Keep final axe prices unchanged pending a corrected model and real playtest data.
+- Created [[ChatGPT Independent Economy Review 2026-12-26]] with findings, exact coin-pack comparison, validated calculations, owner decision map, test defects and correction plan.
+- Updated Economy Values, Simulation Results, Implementation Handoff and the work-order status to make the review hold and unresolved approvals explicit. No formula constant was silently promoted to a live value.
+- This work changed GitHub documentation only. No economy_model.py source, Roblox scripts, Config, place, DataStore, player profile, product ID, purchase, Robux setting, UI or visual asset was changed. No live or Studio game tests were run for economy math.
+- **Verdict: ChatGPT independent review is complete; Economy Engineering Foundation is NOT ACCEPTED yet.** Correct the model and regenerate simulation results, then re-review; owner review remains pending and no economy implementation is authorized by this work.
+
+---
+
 # 2026-12-26 — Rustudio stale local plugin isolated and unloaded (ChatGPT / Rustudio)
 
 - Follow-up investigation of the client-labelled `[Loader] Data.init failed: DataStore can't be accessed from client` line found no client scripts under `StarterPlayerScripts`, `StarterCharacterScripts`, `StarterGui` or `ReplicatedFirst`; script-source searches found `Data.init()` only in the server Data module and the Phase 0 runner's wait/assertion.
