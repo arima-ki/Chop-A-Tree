@@ -3,15 +3,15 @@
 
 Calculation only. This file is NOT game code and changes nothing in Roblox.
 Focused non-combat helper tests: python -m unittest -v test_economy_noncombat.py
-The legacy full report path also prints axe-progression scenarios; those results remain provisional
-and must not be treated as accepted balance evidence. Its full entry point has not been rerun
-after the independent review corrections.
+The full report prints deterministic progression scenarios. These are model outputs, not playtest evidence.
+and must not be treated as accepted balance evidence until current finalized inputs are represented.
+after the independent review corrections and delegated decision closeout.
 Uses only the Python standard library. Simulation randomness is seeded for repeatability.
 
 Source tags used in comments:
   [MG]        approved in Master Guide v1.4 / owner decisions
-  [CANDIDATE] numerical candidate under the owner's 2026-12-25 formula/value delegation;
-              not all candidates are approved gameplay values
+  [DELEGATED] finalized design/economy value recorded in Master Guide v1.4 / Decisions;
+              this calculation model is not Roblox runtime implementation
   [ASM]       assumption used only by the simulation, never a game value
 """
 import itertools, math, random, statistics, sys
@@ -40,9 +40,9 @@ TOTEM_NAMES = ["Mossroot Idol", "Emberleaf Pillar", "Sunscar Obelisk", "Glimmerv
 WALK_BASE, WALK_CAP, SP_HALF = 16, 48, 40_000
 PACKS_ROBUX = [50, 100, 300, 500, 1000]
 
-# ------------------------------------------------------------------ delegated numerical candidates [CANDIDATE, not all owner-approved]
-# Master Guide v1.4 §5.6 leaves exact rarity odds, HP and income multipliers OPEN.
-# These values are working numerical candidates only, not approved production values.
+# ------------------------------------------------------------------ delegated design/economy values [D43-D58]
+# D58 finalizes tree spawn weights, rarity HP/income multipliers and size odds.
+# D49 finalizes mutation values; D45/D51/D52 finalize totems, speed and coin packs.
 #            name        spawn%  income  hp
 RARITY = [("Common",     61.0,   1.00,   1.00),
           ("Uncommon",   25.0,   1.25,   1.25),
@@ -71,14 +71,19 @@ SPEED = [(0, 1, 16), (36_000_000, 2, 17), (200_000_000, 5, 18), (900_000_000, 12
 TOTEM_PAYBACK_H = [2, 3, 4, 5, 6, 6]
 TOTEM_PRICE = [8_600, 2_400_000, 610_000_000, 130_000_000_000, 25_000_000_000_000, 4_000_000_000_000_000]
 TOTEM_COOLDOWN_H = [2, 3, 4, 6, 8, 12]
-TOTEM_MAX_COPIES = 2          # [ASM] candidate cap; D45 ownership/copy cap is OPEN
-TOTEM_TREES = 6               # [ASM] payback/coverage assumption; actual radius is unverified
-OFFLINE_EXT_H = {5: 1, 6: 2}  # [MG] largest one counts, they do not add [SET]
-# Coin-pack grant schedule is OPEN under D52. Preserve both competing schedules as candidates.
-PACK_HOURS_CANDIDATES = {
-    "Master Guide proposal (50 R = 9 h)": {r: 9.0 * r / 50 for r in PACKS_ROBUX},
-    "Previous model proposal (300 R = 9 h)": {r: 9.0 * r / 300 for r in PACKS_ROBUX},
-}
+TOTEM_MAX_COPIES = 2          # [MG D45] maximum permanent copies per biome totem, per player
+TOTEM_TREES = 6               # [MG D45] maximum matching-tier trees per copy; radius remains unverified
+OFFLINE_EXT_H = {5: 1, 6: 2}  # [MG] greatest owned extension applies; extensions do not add
+PACK_MIN_PER_ROBUX = 600     # [MG D52] minimum coin grant per Robux
+PACK_EXAMPLE_INCOME_PER_S = 322_000
+GOAL_DAILY_MIN, GOAL_DAILY_COUNT, GOAL_WEEKLY_MIN = 10, 3, 60      # minutes of own income
+INDEX_MILESTONES = (25, 50, 75, 100)
+INDEX_REWARD_MIN = {25: 30, 50: 60, 75: 120, 100: 240}  # [MG D46]
+TREE_CONTRIBUTION_SHARE = 0.10  # [MG D43] of maximum tree HP
+THEFT_PAIR_COOLDOWN_S = 30 * 60 # [MG D57] counted progression credit only
+NOTORIOUS_THEFTS_REQUIRED = 2   # [MG D49/D57] same specimen
+COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.10
+CARRY_SLOW_PER_TIER = 0.04     # [MG D51]
 PACK_EXAMPLE_INCOME_PER_S = 322_000
 GOAL_DAILY_MIN, GOAL_DAILY_COUNT, GOAL_WEEKLY_MIN = 10, 3, 60      # minutes of own income
 # D46: milestone thresholds are approved; reward amounts and denominator are OPEN.
@@ -88,8 +93,8 @@ COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.05
 CARRY_SLOW_PER_TIER = 0.04   # [ASM] candidate only; D51 carry formula remains OPEN
 
 # ------------------------------------------------------------------ formulas
-def plot_income(plot, axe, owned, gated=False):
-    """plot: (tier, rarity index, size multiplier, mutations). The x40 ceiling includes the totem bonus."""
+def plot_income(plot, axe, owned, gated=True):
+    """Plot tuples are (tree tier, rarity index, size multiplier, mutations). Applies D56 by default."""
     def parts(tr, bonus):
         t, ri, sm, muts = tr
         return base_rate(paying_tier(t, axe) if gated else t) * tree_multiplier(ri, sm, muts, bonus)
@@ -103,9 +108,9 @@ def plot_income(plot, axe, owned, gated=False):
         total += parts(tr, TOTEM_BONUS[t - 1] if covered else 0.0)
     return total
 
-def chop_allowed(axe_tier, tree_t):            # PROPOSED: universal chop gate; owner decision required
+def chop_allowed(axe_tier, tree_t):
     return axe_tier >= tree_t - 1
-def paying_tier(tree_t, owner_axe):            # PROPOSED: axe-tier income gate; owner decision required
+def paying_tier(tree_t, owner_axe):
     return min(tree_t, owner_axe)
 def _finite_nonnegative(value, label):
     """Reject booleans, non-numbers, NaN, infinity and negative values."""
@@ -125,11 +130,7 @@ def _tier(value, label):
     return value
 
 def rarity_chop_extra_seconds(tree_tier, axe_tier, rarity_index):
-    """Extra chop time from candidate rarity HP, relative to an axe-tier Common tree.
-
-    Rarity HP multipliers remain OPEN in Master Guide v1.4 §5.6. This helper
-    uses the model's explicit numerical candidates for balance analysis only.
-    """
+    """Extra chop time from the finalized D58 rarity HP multiplier."""
     tree_tier = _tier(tree_tier, "tree tier")
     axe_tier = _tier(axe_tier, "axe tier")
     if isinstance(rarity_index, bool) or not isinstance(rarity_index, int) or not 0 <= rarity_index < len(RARITY):
@@ -156,7 +157,7 @@ def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
     if any(not isinstance(name, str) or name not in MUTATION for name in names):
         raise ValueError("unknown mutation name")
     if len(names) != len(set(names)):
-        raise ValueError("duplicate-mutation stacking is unresolved; do not silently deduplicate")
+        raise ValueError("D49 allows each distinct mutation type only once per specimen")
     m = RARITY[rarity_i][2] * size_m
     for name in names:
         m *= MUTATION[name][rarity_i]
@@ -165,7 +166,7 @@ def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
         raise ValueError("combined multiplier must remain finite")
     return min(INCOME_CEILING, combined)
 
-def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0, *, gated=False):
+def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0, *, gated=True):
     income_tier = paying_tier(tree_t, owner_axe) if gated else _tier(tree_t, "tree tier")
     return base_rate(income_tier) * tree_multiplier(rarity_i, size_m, mutations, totem_bonus)
 
@@ -213,7 +214,7 @@ def pack_coins(income_per_s, hours):
     return math.floor(grant)
 
 def pack_fits(balance, grant):
-    """True only when the full grant fits; never silently clip a paid grant."""
+    """True when a whole grant fits immediately; paid overflow is queued separately."""
     balance = _finite_nonnegative(balance, "coin balance")
     grant = _finite_nonnegative(grant, "coin grant")
     if balance > COIN_CAP:
