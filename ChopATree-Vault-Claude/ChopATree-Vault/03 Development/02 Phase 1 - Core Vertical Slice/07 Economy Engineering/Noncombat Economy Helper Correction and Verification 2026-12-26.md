@@ -40,7 +40,7 @@ Branch: `fix/economy-model-review-findings-2026-12-26`
 
 ### `test_economy_noncombat.py`
 
-Added a reusable **35-case** standard-library `unittest` suite for non-combat helpers. It covers the weighted multipliers, odds normalization, 5,376 multiplier combinations, x40 cap ordering, mutation input validation, coin cap and pack-fit boundaries, both pack interpretations, offline caps, Colossal zero-top-damage guard, Bloodmoon event rate, hauling candidate price total, and totem payback under the six-tree assumption.
+Added a reusable **37-case** standard-library `unittest` suite for non-combat helpers. It covers the weighted multipliers, odds normalization, 5,376 multiplier combinations, x40 cap ordering, mutation input validation, coin cap and pack-fit boundaries, both pack interpretations, offline caps, Colossal zero-top-damage guard, Bloodmoon event rate, hauling candidate price total, and totem payback under the six-tree assumption.
 
 The test file is committed on the branch, but **the repository unittest file has not yet been executed against an imported `economy_model.py` module**. It is ready for direct execution from its folder using:
 
@@ -76,7 +76,7 @@ Passed checks covered:
 - Six-level hauling candidate price total of 113.136 billion.
 - Totem candidate payback formula within 3% when assuming six covered same-tier trees.
 
-**Evidence limitation:** this 31/31 run validates an isolated formula harness. It does not compile or execute the full repository `economy_model.py`, does not execute the 35-case repository unittest file, and does not validate the full progression simulation.
+**Evidence limitation:** this 31/31 run validates an isolated formula harness. It does not compile or execute the full repository `economy_model.py`, does not execute the 37-case repository unittest file, and does not validate the full progression simulation.
 
 ## Previous results are superseded
 
@@ -113,7 +113,7 @@ No Studio or LIVE gameplay test was performed for these economy calculations.
 
 ## Next acceptance work
 
-1. Execute the repository's 35-case unittest file against the actual module and resolve any import/runtime issues.
+1. Execute the repository's 37-case unittest file against the actual module and resolve any import/runtime issues.
 2. Run a syntax/compile check of the full `economy_model.py`.
 3. Correct or explicitly isolate E-01 and E-02 before relying on progression output.
 4. Add the remaining required non-combat sensitivities and disclose every simulation assumption.
