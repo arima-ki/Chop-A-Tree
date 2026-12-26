@@ -39,3 +39,5 @@ jobs:
         run: python economy_model.py --no-sim
       - name: Run focused repository unit tests
         run: python -m unittest -v test_economy_noncombat.py
+      - name: Run 200-seed corrected progression candidate report (MODEL OUTPUT)
+        run: python economy_model.py --runs 200
