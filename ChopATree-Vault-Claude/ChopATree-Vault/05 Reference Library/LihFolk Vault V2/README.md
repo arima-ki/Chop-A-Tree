@@ -29,23 +29,23 @@ These are listing counts and reported file sizes. They are not byte-level integr
 
 ### AI Agent Knowledge — PARTIAL
 
-**9 of 1,524 source files mirrored.** The first content batch includes the notes for inventory systems, progression, currencies/economy, drop tables/rarity/pity, RNG, pet hatching/following, shop purchase patterns, and status-effect stacking.
+**19 of 1,524 source files mirrored (path match verified against the recursive Dropbox listing).** The 19 include gameplay/inventory/progression/economy/RNG/pet/shop/buff notes; data recovery, autosave and migration; remotes and remote fuzzing; testing and MicroProfiler; Blender modelling; AI-tool evaluation; and automated Luau audit guidance.
 
-**1,515 files remain**, including the other 1,448 Markdown files and 67 non-Markdown files (29 PNG, 11 PY, 9 FBX, 9 BLEND, 9 GLB). All binary/source-asset content still requires a separate transfer route and verification. No model, blend file, FBX, GLB, image or script asset is claimed to be imported or tested.
+**1,505 files remain:** 1,438 Markdown notes and 67 non-Markdown assets (29 PNG, 11 PY, 9 FBX, 9 BLEND, 9 GLB). Binary/source-asset transfer still needs a separate binary-safe route and integrity verification. No model, blend file, FBX, GLB, image or script asset is claimed to be imported or tested.
 
 ### AI Agent Skills — EMPTY SOURCE
 
 **0 source files mirrored because the six category folders were empty** in the inspected Dropbox snapshot (UI, Roblox Debugging, Quality Score, VFX, Worldbuilding, Figma). Do not treat these folders as installed executable skills. The readable Roblox specialist skill companion documents are in AI Agent Vault and have been mirrored separately.
 
-### AI Agent Vault — TEXT CONTENT MIRRORED
+### AI Agent Vault — 39 OF 40 SOURCE FILES MIRRORED
 
-The 40-file recursive snapshot has been mirrored as extracted text/source content, including the navigation pages and indexes, all ten Roblox specialist skill companion documents, glossary and symptom guide, Python retrieval/index/API tools, JSON fact/API datasets, templates, canvas file, reports, and the source LICENSE.md.
+The 40-file recursive snapshot was compared against the GitHub tree by relative path. **39 source paths are present; one source file is missing:** `_assets/lihfolk_banner.png`. The mirror includes navigation pages and indexes, all ten Roblox specialist skill companion documents, glossary and symptom guide, Python retrieval/index/API tools, JSON fact/API datasets, templates, canvas file, and tool reports. The GitHub folder also contains the preserved `LICENSE.md` notice, which is an additional file not present in the current recursive Dropbox listing.
 
-The banner PNG under `_assets/` is not yet mirrored. A shallow folder listing also returned an `Open Questions - Whole Vault.md` entry, but a later recursive listing omitted it and the fetch endpoint reported that the path was not a file. Treat that item as a source-listing discrepancy, not as successfully mirrored.
+The banner PNG remains pending because the current GitHub text-file write path does not safely transfer binary bytes. No corrupt text/base64 substitution has been made.
 
-### Complete Agent Optimization — TEXT/SOURCE FILES MIRRORED
+### Complete Agent Optimization — ALL 212 SOURCE FILE PATHS MIRRORED
 
-**213 of 213 files mirrored** according to the recursive source snapshot: its Markdown documentation, six commands, six agent-role files, hook configuration and checker scripts, TSV rules, benchmark question sets, benchmark runs and grading/results data. This is a source mirror, not an installed runtime.
+The recursive Dropbox listing contains **212 files**. A path comparison verified that all 212 source file paths are present in GitHub. The GitHub folder has 213 files because it also contains the preserved `LICENSE.md` notice, an additional record not listed in the current recursive Dropbox snapshot. The mirror includes Markdown documentation, six commands, six agent-role files, hook configuration/checker scripts, TSV rules, benchmark question sets, benchmark runs and grading/results data. This is a source mirror, not an installed runtime.
 
 The source describes this as a Claude Code plugin. ChatGPT, regular Claude, and Android Rustudio do not automatically execute its commands or hooks. Its hook is a heuristic static scan, not a Luau type checker or security verifier. Benchmark claims remain source-reported; no benchmark was reproduced in this batch.
 
@@ -68,7 +68,7 @@ The source describes this as a Claude Code plugin. ChatGPT, regular Claude, and 
 
 ## Remaining work
 
-1. Mirror the remaining 1,515 AI Agent Knowledge files in bounded topic batches, preserving relative paths.
+1. Mirror the remaining 1,505 AI Agent Knowledge files in bounded topic batches, preserving relative paths.
 2. Find a binary-safe transfer method for the 67 Knowledge assets and Vault banner, record hashes and verify uploaded sizes.
 3. Reconcile the `Open Questions - Whole Vault.md` listing discrepancy.
 4. Produce a final source-to-GitHub manifest with per-file status: mirrored, failed, skipped, binary-pending or source-missing.
