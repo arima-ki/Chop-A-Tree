@@ -439,17 +439,14 @@ def run_checks():
     check(f"{combos:,} multiplier combinations never exceed x40", worst <= INCOME_CEILING)
     check("x40 cap applies after the totem modifier",
           tree_multiplier(5, 5.0, (), 0.0) == 25.0 and tree_multiplier(5, 5.0, (), 1.0) == 40.0)
-    check("both 9-hour coin-pack interpretations remain visible candidates",
-          PACK_HOURS_CANDIDATES["Master Guide proposal (50 R = 9 h)"][50] == 9.0
-          and PACK_HOURS_CANDIDATES["Previous model proposal (300 R = 9 h)"][300] == 9.0)
     check("duplicate mutation input is rejected while design is unresolved",
           rejects(tree_multiplier, 0, 1.0, ("Gilded", "Gilded")))
     check("ungated plot income uses actual tree biome tier",
           plot_income([(3, 0, 1.0, ())], 1, [0] * 7, gated=False) == base_rate(3))
     check("candidate rarity HP increases chop time before specimen delivery",
           rarity_chop_extra_seconds(3, 3, 5) > rarity_chop_extra_seconds(3, 3, 0))
-    check("Index markers remain present without inventing reward amounts",
-          INDEX_MILESTONES == (25, 50, 75, 100) and not hasattr(sys.modules[__name__], "INDEX_REWARD_MIN"))
+    check("Index milestone thresholds and reward minutes are finalized",
+          INDEX_MILESTONES == (25, 50, 75, 100) and INDEX_REWARD_MIN == {25: 30, 50: 60, 75: 120, 100: 240})
     sensitivity = sensitivity_values()
     check("deterministic sensitivity includes additional tree and near-full plot",
           sensitivity["midgame_seven_t3_trees"] > sensitivity["midgame_six_t3_trees"]
@@ -457,8 +454,8 @@ def run_checks():
     check("deterministic sensitivity includes cap and 10-hour offline boundary",
           sensitivity["near_cap_end"] == COIN_CAP
           and sensitivity["offline_10h_per_coin_s"] > sensitivity["offline_8h_per_coin_s"])
-    check("coin grant exactly at cap is offered", pack_fits(COIN_CAP - 100, 100))
-    check("coin grant one coin over cap is not offered", not pack_fits(COIN_CAP - 100, 101))
+    check("coin grant exact fit is identified correctly", pack_fits(COIN_CAP - 100, 100))
+    check("coin grant overflow is queued rather than discarded", split_paid_grant(COIN_CAP - 100, 101) == (100, 1))
     check("zero top damage cannot divide by zero", colossal_coins(100, 3, 5, 0, 100) == 0)
     check("negative coin amount is rejected", rejects(add_coins, 100, -1))
     check("NaN coin amount is rejected", rejects(add_coins, 100, math.nan))
@@ -482,17 +479,22 @@ def run_checks():
     for i in range(6):
         exact = TOTEM_PAYBACK_H[i] * 3600 * TOTEM_TREES * base_rate(i + 1) * TOTEM_BONUS[i]
         check(f"totem {i+1} price within 3% of its payback formula", abs(TOTEM_PRICE[i] / exact - 1) < 0.03)
-    for schedule_name, hours in PACK_HOURS_CANDIDATES.items():
-        check(f"{schedule_name} rises with pack price",
-              all(hours[a] < hours[b] for a, b in zip(PACKS_ROBUX, PACKS_ROBUX[1:])))
-        check(f"{schedule_name} has constant hours per Robux",
-              len({round(hours[r] / r, 9) for r in PACKS_ROBUX}) == 1)
     check("balance never passes the cap", add_coins(COIN_CAP - 1, 10 ** 20) == COIN_CAP)
     check("offline pay stops at the approved base cap", offline_coins(10, 10 ** 9) == 10 * 8 * 3600)
     check("offline pay supports the approved maximum 10-hour extension", offline_coins(10, 10 ** 9, 10) == 10 * 10 * 3600)
-    check("candidate Colossal helper uses its provisional threshold",
-          colossal_coins(100, 3, 4, 50, 100) == 0 and colossal_coins(100, 3, 5, 50, 100) > 0)
-    check("paid speed multiplies points per haul only", haul_points(3, 8) == 96 and haul_points(3, 1) == 12)
+    check("Colossal eligibility uses the finalized 10% threshold",
+          colossal_coins(100, 3, 9, 50, 100) == 0 and colossal_coins(100, 3, 10, 50, 100) > 0)
+    check("paid Speed multiplies points per haul only", haul_points(3, 8) == 96 and haul_points(3, 1) == 12)
+    check("unsupported paid Speed multipliers are rejected", rejects(haul_points, 3, 3))
+    check("D52 300 Robux equals 9 income-hours", coin_pack_grant(322_000, 300) == 10_432_800_000)
+    check("D52 payout minimum is 600 coins per Robux", coin_pack_grant(0, 100) == 60_000)
+    check("D52 pack prices map to 1.5/3/9/15/30 income-hours", [coin_pack_grant(1, r) for r in PACKS_ROBUX] == [5_400, 10_800, 32_400, 54_000, 108_000])
+    check("D43 contributor threshold rounds upward", tree_contribution_threshold(101) == 11)
+    check("D43 connected highest-damage contributor wins, then earliest threshold sequence", stump_award_winner([("A", 60, 2, True), ("B", 60, 1, True), ("C", 100, 0, False)], 100) == "B")
+    check("D46 Index milestone helper uses 30/60/120/240 reward minutes", index_reward_coins(25, 0, 3) == reward_coins(30, 0, 3))
+    check("D48 Colossal reaches 30 minutes at maximum relative contribution", colossal_coins(100, 3, 50, 50, 100) == reward_coins(30, 100, 3))
+    check("D56 income gate is the default for tree income", tree_income(3, 1, 0, 1.0) == base_rate(1))
+    check("D56 ordinary chop eligibility allows only same-tier or one-below", chop_allowed(1, 2) and not chop_allowed(1, 3))
 
 # ------------------------------------------------------------------ simulation [ASM]
 PROFILES = {   # efficiency, stumps lost, minutes day 1, minutes later, play every N days  [MG 5.11]
