@@ -215,3 +215,16 @@ Rules for the future purchase code: the server reads income at the moment of gra
 - Index rewards and competition for rare trees are not simulated.
 - Eggs, pets and paid products other than coin packs are not modelled.
 - A second Claude reviewed the maths on 2026-12-26: the arithmetic held, and its findings are fixed above. ChatGPT's review and your acceptance are still open.
+
+
+
+## 13. Post-merge workflow revalidation — 2026-12-26
+
+PR #88 was merged into `main` at `900f827631aca81148f53edce6f70fdd3729dc5e`. The workflow's corrected push-branch filter was then exercised by [GitHub Actions run #51900396261](https://github.com/arima-ki/Chop-A-Tree/actions/runs/51900396261) on the exact PR #88 head. The complete job succeeded:
+
+- Python 3.12 compilation: PASS.
+- Model integrity checks: 52/52 PASS.
+- Repository unit tests: 50/50 PASS.
+- Corrected 200-seed candidate progression report: PASS.
+
+This is repository/model verification only. It does not prove Roblox Studio or LIVE gameplay, approve any candidate values, resolve owner decisions, or authorize Config/gameplay implementation. See [[Economy Owner Decision Review 2026-12-26]] for the remaining decision register.
