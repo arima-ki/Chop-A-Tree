@@ -2,13 +2,17 @@
 """Chop A Tree economy model: the one source of every value, plus checks and simulation.
 
 Calculation only. This file is NOT game code and changes nothing in Roblox.
-Run:  python3 economy_model.py            (prints the report tables, exits non-zero on a failed check)
-Uses only the Python standard library. All randomness is seeded, so results repeat exactly.
+Focused non-combat helper tests: python -m unittest -v test_economy_noncombat.py
+The legacy full report path also prints axe-progression scenarios; those results remain provisional
+and must not be treated as accepted balance evidence. Its full entry point has not been rerun
+after the independent review corrections.
+Uses only the Python standard library. Simulation randomness is seeded for repeatability.
 
 Source tags used in comments:
-  [MG]   approved in Master Guide v1.4 / owner decisions
-  [SET]  decided on 2026-12-25 under the owner's economy-value delegation
-  [ASM]  assumption used only by the simulation, never a game value
+  [MG]        approved in Master Guide v1.4 / owner decisions
+  [CANDIDATE] numerical candidate under the owner's 2026-12-25 formula/value delegation;
+              not all candidates are approved gameplay values
+  [ASM]       assumption used only by the simulation, never a game value
 """
 import itertools, math, random, statistics, sys
 
