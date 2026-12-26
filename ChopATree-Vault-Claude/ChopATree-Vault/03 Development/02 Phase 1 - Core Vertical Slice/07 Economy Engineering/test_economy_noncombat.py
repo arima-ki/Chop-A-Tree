@@ -234,6 +234,15 @@ class NonCombatEconomyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             model.simulate("Average", 1, rule="invented")
 
+    def test_simulation_rejects_unknown_farm_policy(self):
+        with self.assertRaises(ValueError):
+            model.simulate("Average", 1, farm_policy="invented")
+
+    def test_simulation_farm_policy_is_independent_from_income_gate(self):
+        default = model.simulate("Average", 4321, full=False, days=1)
+        explicit = model.simulate("Average", 4321, full=False, rule="ungated", farm_policy="axe_tier", days=1)
+        self.assertEqual(default, explicit)
+
     def test_simulation_can_disable_unmeasured_goal_completion_assumption(self):
         result = model.simulate("Average", 1234, full=True, goals=False, days=1)
         self.assertIn("got", result)
