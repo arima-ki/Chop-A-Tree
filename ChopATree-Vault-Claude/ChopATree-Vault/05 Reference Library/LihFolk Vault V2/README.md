@@ -33,9 +33,15 @@ These are listing counts and reported file sizes. They are not byte-level integr
 
 **1,468 files remain:** 1,401 Markdown notes and 67 non-Markdown assets (29 PNG, 11 PY, 9 FBX, 9 BLEND, 9 GLB). Binary/source-asset transfer still needs a separate binary-safe route and integrity verification. No model, blend file, FBX, GLB, image or script asset is claimed to be imported or tested.
 
-### AI Agent Skills — RESYNCED SOURCE, NOT YET MIRRORED
+### AI Agent Skills — CURATED COMPATIBILITY REVIEW
 
-The previously empty category folders were populated after the project director resynced Dropbox. The latest recursive listing on 2026-12-26 returned **306 files across 104 folders, totalling 3,117,062 bytes**: 90 Markdown, 184 Luau, 10 CSV, 12 Python, 8 JSON and 2 JSONL files. **0 of the 306 files are mirrored yet.** Counts changed across successive scans while the resync was being observed (115, then 161, then 306); re-inventory this root before beginning and again before marking the mirror complete. Preserve all original relative paths, including case-variant/duplicate folder trees; do not silently collapse them. The folder contains actual SKILL.md instructions, source modules, examples, rubrics, recipes and utilities. A mirrored skill is still only reference material; it is not automatically installed or executable in ChatGPT or Android Rustudio.
+The complete recursive Dropbox listing on 2026-12-26 returned **306 files across 104 folders, totalling 3,117,062 bytes**: 90 Markdown, 184 Luau, 10 CSV, 12 Python, 8 JSON and 2 JSONL files. The tree contains **44 SKILL.md documents**.
+
+The transfer strategy has changed from wholesale mirroring to **curated, compatibility-first use**. **Zero raw Skills files have been copied into GitHub.** Eight high-impact SKILL.md documents were reviewed and an original project-specific compatibility register was added at `Chop A Tree Skills Compatibility Register.md`. It classifies active engineering practices, conditional references, mobile/architecture incompatibilities, policy-sensitive details and remaining review limits.
+
+Six case-variant pairs of core SKILL.md documents were fetched and text-compared; each pair was identical. They are not duplicated in the project library. Other similarly named folders or example files have not been assumed identical.
+
+The 184 Luau examples/modules, Python utilities, UI/Figma/asset tools, rubrics and remaining 36 skill documents are not installed or approved for direct use. Preserve the complete Dropbox source as the archive; bring individual material into the repository only when a specific project need and compatibility review justify it. A source skill is not automatically executable in ChatGPT or Android Rustudio.
 
 ### AI Agent Vault — 39 OF 40 SOURCE FILES MIRRORED
 
@@ -69,9 +75,9 @@ The source describes this as a Claude Code plugin. ChatGPT, regular Claude, and 
 
 ## Remaining work
 
-1. Mirror the remaining 1,468 AI Agent Knowledge files in bounded topic batches, preserving relative paths.
-2. Re-inventory and mirror the resynced AI Agent Skills files in bounded, path-preserving batches (latest listing: 306 files / 104 folders; counts may still be changing).
+1. Review the remaining AI Agent Skills only when a relevant development task needs them; do not pursue a full raw Skills mirror by default.
+2. Continue the remaining 1,468 AI Agent Knowledge files only in priority-driven topic batches, preserving paths and source notices.
 3. Find a binary-safe transfer method for the 67 Knowledge assets and Vault banner, record hashes and verify uploaded sizes.
 4. Reconcile the `Open Questions - Whole Vault.md` listing discrepancy.
-5. Produce a final source-to-GitHub manifest with per-file status: mirrored, failed, skipped, binary-pending or source-missing.
-6. Keep source mirror completion separate from project-specific application, Roblox implementation and gameplay verification.
+5. Produce a final source-to-GitHub manifest with per-file status: mirrored, curated, failed, skipped, binary-pending or source-missing.
+6. Keep source preservation, project-specific application, Roblox implementation and gameplay verification as separate statuses.
