@@ -187,7 +187,7 @@ class NonCombatEconomyTests(unittest.TestCase):
         result = model.walk_speed(0, 1e308)
         self.assertTrue(math.isfinite(result))
         self.assertGreaterEqual(result, model.SPEED[0][2])
-        self.assertLessEqual(result, model.WALK_CAP)
+        self.assertLess(result, model.WALK_CAP)
 
     def test_overflowing_paid_speed_multiplier_is_rejected(self):
         with self.assertRaises(ValueError):
