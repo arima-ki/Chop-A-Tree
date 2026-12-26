@@ -79,7 +79,9 @@ PACK_HOURS_CANDIDATES = {
 }
 PACK_EXAMPLE_INCOME_PER_S = 322_000
 GOAL_DAILY_MIN, GOAL_DAILY_COUNT, GOAL_WEEKLY_MIN = 10, 3, 60      # minutes of own income
-INDEX_REWARD_MIN = {25: 30, 50: 60, 75: 120, 100: 240}
+# D46: milestone thresholds are approved; reward amounts and denominator are OPEN.
+# These are markers only. Index rewards are deliberately excluded from progression simulation.
+INDEX_MILESTONES = (25, 50, 75, 100)
 COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.05
 CARRY_SLOW_PER_TIER = 0.04   # [ASM] candidate only; D51 carry formula remains OPEN
 
@@ -119,6 +121,25 @@ def _tier(value, label):
     if isinstance(value, bool) or not isinstance(value, int) or value not in TIERS:
         raise ValueError(f"{label} must be an integer tier from 1 to 6")
     return value
+
+def rarity_chop_extra_seconds(tree_tier, axe_tier, rarity_index):
+    """Extra chop time from candidate rarity HP, relative to an axe-tier Common tree.
+
+    Rarity HP multipliers remain OPEN in Master Guide v1.4 §5.6. This helper
+    uses the model's explicit numerical candidates for balance analysis only.
+    """
+    tree_tier = _tier(tree_tier, "tree tier")
+    axe_tier = _tier(axe_tier, "axe tier")
+    if isinstance(rarity_index, bool) or not isinstance(rarity_index, int) or not 0 <= rarity_index < len(RARITY):
+        raise ValueError("rarity index must be an integer from 0 to 5")
+    rarity_hp = _finite_nonnegative(RARITY[rarity_index][3], "rarity HP multiplier")
+    if rarity_hp <= 0:
+        raise ValueError("rarity HP multiplier must be positive")
+    effective_hp = tree_hp(tree_tier) * rarity_hp
+    extra = max(0.0, (effective_hp - tree_hp(axe_tier)) / axe_damage(axe_tier) * SWING)
+    if not math.isfinite(extra):
+        raise ValueError("extra chop time must remain finite")
+    return extra
 
 def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
     if isinstance(rarity_i, bool) or not isinstance(rarity_i, int) or not 0 <= rarity_i < len(RARITY):
@@ -248,6 +269,97 @@ def format_short(n):
         if n >= v: return f"{n / v:.3g}{s}"
     return f"{n:.3g}"
 
+def sensitivity_values():
+    """Deterministic sensitivity examples using explicit candidate assumptions."""
+    rarity_avg = sum(row[1] / 100 * row[2] for row in RARITY)
+    size_avg = sum(probability * size[1]
+                   for probability, size in zip(size_odds(), SIZES))
+    combined_avg = rarity_avg * size_avg
+
+    mid_tree = base_rate(3) * combined_avg
+    late_tree = base_rate(6) * combined_avg
+    mid_six = 6 * mid_tree
+    mid_seven = 7 * mid_tree
+    late_22 = 22 * late_tree
+    late_24 = 24 * late_tree
+
+    # One Windborne mutation on one otherwise average Tier 6 specimen.
+    windborne_avg = sum(
+        row[1] / 100 * row[2] * MUTATION["Windborne"][i]
+        for i, row in enumerate(RARITY)
+    ) * size_avg
+    late_22_one_mutation = late_22 + base_rate(6) * (windborne_avg - combined_avg)
+
+    # One top-tier totem affects one Tier 6 tree only in this illustration.
+    # Actual totem ownership, radius, coverage and copy limits remain OPEN.
+    top_totem_avg = sum(
+        row[1] / 100 * size_avg
+        * tree_multiplier(i, 1.0, (), TOTEM_BONUS[-1])
+        for i, row in enumerate(RARITY)
+    )
+    late_22_one_totem = late_22 + base_rate(6) * (top_totem_avg - combined_avg)
+
+    high_balance_start = COIN_CAP - 1_000_000_000_000
+    high_balance_requested = 1_000_000_000 * 3600
+    high_balance_end = add_coins(high_balance_start, high_balance_requested)
+
+    return {
+        "rarity_average": rarity_avg,
+        "size_average": size_avg,
+        "combined_average": combined_avg,
+        "new_player_four_t1_trees": PLOT_START * base_rate(1),
+        "midgame_six_t3_trees": mid_six,
+        "midgame_seven_t3_trees": mid_seven,
+        "late_22_t6_trees": late_22,
+        "late_24_t6_trees": late_24,
+        "late_22_one_extra_windborne": late_22_one_mutation,
+        "late_22_one_top_totem": late_22_one_totem,
+        "offline_8h_per_coin_s": offline_coins(1, 10 * 3600, 8),
+        "offline_10h_per_coin_s": offline_coins(1, 10 * 3600, 10),
+        "near_cap_start": high_balance_start,
+        "near_cap_requested": high_balance_requested,
+        "near_cap_end": high_balance_end,
+        "speed_levels": tuple((i, row[0], row[1]) for i, row in enumerate(SPEED)),
+        "midgame_tree_income": mid_tree,
+        "late_tree_income": late_tree,
+    }
+
+def sensitivity_tables():
+    values = sensitivity_values()
+    print("\\n## Deterministic sensitivity examples (MODEL OUTPUT, not playtest data)\\n")
+    print(
+        "Assumptions: rarity weights/income/HP are current numerical candidates; "
+        "size odds are the legacy distribution awaiting six-rarity re-balance. "
+        "Mid-game = six Tier 3 trees; late-game = Tier 6 trees in a 24-slot plot. "
+        "The mutation/totem rows modify one specimen only."
+    )
+    print("\\n| Scenario | Income / result |")
+    print("|---|---:|")
+    print(f"| New player: 4 Tier 1 Common Small trees | {format_short(values['new_player_four_t1_trees'])} coins/s |")
+    print(f"| Candidate expected rarity multiplier | x{values['rarity_average']:.3f} |")
+    print(f"| Legacy size-distribution multiplier | x{values['size_average']:.4f} |")
+    print(f"| Combined candidate rarity × size multiplier | x{values['combined_average']:.4f} |")
+    print(f"| Mid-game: 6 Tier 3 expected trees | {format_short(values['midgame_six_t3_trees'])} coins/s |")
+    print(f"| Add one Tier 3 tree (6 → 7) | {format_short(values['midgame_seven_t3_trees'])} coins/s ({(values['midgame_seven_t3_trees'] / values['midgame_six_t3_trees'] - 1) * 100:.1f}% more) |")
+    print(f"| Late-game: 22 Tier 6 expected trees | {format_short(values['late_22_t6_trees'])} coins/s |")
+    print(f"| Near-full plot: 24 Tier 6 expected trees | {format_short(values['late_24_t6_trees'])} coins/s ({(values['late_24_t6_trees'] / values['late_22_t6_trees'] - 1) * 100:.1f}% more than 22) |")
+    print(f"| One Windborne mutation added to one Tier 6 specimen | {format_short(values['late_22_one_extra_windborne'])} coins/s |")
+    print(f"| One top-tier totem applied to one Tier 6 specimen | {format_short(values['late_22_one_top_totem'])} coins/s |")
+    print(f"| Offline return: 8-hour base, per 1 coin/s | {format_short(values['offline_8h_per_coin_s'])} coins |")
+    print(f"| Offline return: 10-hour extended cap, per 1 coin/s | {format_short(values['offline_10h_per_coin_s'])} coins |")
+    print(f"| Near-cap balance start | {format_short(values['near_cap_start'])} coins |")
+    print(f"| 1-hour accrual requested at 1B coins/s | {format_short(values['near_cap_requested'])} coins |")
+    print(f"| Balance after cap safety | {format_short(values['near_cap_end'])} coins (cap {format_short(COIN_CAP)}) |")
+    print("\\n| Speed level | Candidate price | Candidate output per 1-second haul |")
+    print("|---:|---:|---:|")
+    for level, price, output in values["speed_levels"]:
+        print(f"| {level} | {format_short(price) if price else 'Free'} | {output} |")
+    print("\\nRarity HP candidate chop-time example: Tier 3 tree, Tier 3 axe.")
+    print("| Rarity | Candidate HP multiplier | Extra chop seconds vs Common |")
+    print("|---|---:|---:|")
+    for i, row in enumerate(RARITY):
+        print(f"| {row[0]} | x{row[3]:.2f} | {rarity_chop_extra_seconds(3, 3, i):.2f} |")
+
 # ------------------------------------------------------------------ integrity checks
 CHECKS = []
 def check(name, ok):
@@ -332,9 +444,15 @@ PROFILES = {   # efficiency, stumps lost, minutes day 1, minutes later, play eve
 }
 LOOP_S = [26, 36, 46, 56, 67, 77]          # seconds per tree before efficiency [MG range]
 HAUL_SHARE = 0.10                          # share of play time spent hauling [ASM]
+FARM_CHOP_LIMIT_S = 90.0                   # [ASM] ungated baseline selects highest biome Common Small chop <= 90 s
 
 def simulate(profile, seed, *, full=True, rule="gates", days=60,
              totems=False, weather=True, rarity=True, size=True, lost=None):
+    if profile not in PROFILES:
+        raise ValueError(f"unknown simulation profile: {profile}")
+    if rule not in ("ungated", "none", "ahead", "gates"):
+        raise ValueError(f"unknown progression rule: {rule}")
+    ungated = rule in ("ungated", "none")  # "none" is retained as a legacy alias.
     eff, lost_p, first, later, every = PROFILES[profile]
     if lost is not None: lost_p = lost
     rng = random.Random(seed)
@@ -344,10 +462,11 @@ def simulate(profile, seed, *, full=True, rule="gates", days=60,
 
     def tree_value(tr, axe_now):
         t, ri, sm, muts = tr
-        return base_rate(paying_tier(t, axe_now) if rule != "none" else t) * tree_multiplier(ri, sm, muts)
+        income_tier = t if ungated else paying_tier(t, axe_now)
+        return base_rate(income_tier) * tree_multiplier(ri, sm, muts)
 
     def income():
-        return plot_income(plot, axe, owned, gated=(rule != "none"))
+        return plot_income(plot, axe, owned, gated=not ungated)
 
     day = 0
     while day < days and 6 not in got:
@@ -363,13 +482,24 @@ def simulate(profile, seed, *, full=True, rule="gates", days=60,
         t_in = 0.0
         while t_in < length and 6 not in got:
             # which biome to farm
-            if rule == "none":
-                farm = max(t for t in TIERS if tree_hp(t) / axe_damage(axe) * SWING <= 90)
+            if ungated:
+                # No axe-tier chop/income gate is approved. This is a player-choice heuristic,
+                # not a game rule: farm the highest biome whose Common Small chop estimate
+                # using the current axe is within FARM_CHOP_LIMIT_S.
+                farm = max(
+                    t for t in TIERS
+                    if tree_hp(t) / axe_damage(axe) * SWING <= FARM_CHOP_LIMIT_S
+                )
             elif rule == "ahead":
-                farm = min(6, axe + 1)
+                farm = min(6, axe + 1)  # proposed scenario only
             else:
-                farm = axe
-            extra_chop = max(0.0, (tree_hp(farm) - tree_hp(axe)) / axe_damage(axe) * SWING)
+                farm = axe  # proposed axe-tier scenario only
+
+            # A spawned ordinary tree has a rarity before it is chopped. Use that
+            # specimen's candidate HP multiplier in its chop time; do not roll rarity
+            # after the chopping time has already been calculated.
+            ri = rng.choices(range(6), [r[1] for r in RARITY])[0] if full and rarity else 0
+            extra_chop = rarity_chop_extra_seconds(farm, axe, ri)
             dt = LOOP_S[farm - 1] / eff + extra_chop
             t_in += dt; now += dt; weather_clock += dt
             coins = add_coins(coins, income() * dt)
@@ -383,11 +513,9 @@ def simulate(profile, seed, *, full=True, rule="gates", days=60,
                             if rng.random() < STRIKE_CHANCE: struck = (name, now + STRIKE_AREA_MIN * 60)
                             break
             if rng.random() >= lost_p:
-                ri, sm, muts = 0, 1.0, ()
+                sm, muts = 1.0, ()
                 luck = 1.0
                 if full:
-                    if rarity:
-                        ri = rng.choices(range(6), [r[1] for r in RARITY])[0]
                     m = []
                     if struck and now <= struck[1]:
                         m.append(struck[0]); luck = WEATHER_LUCK[struck[0]]; struck = None
@@ -438,9 +566,20 @@ def report(runs=200):
     def row(label, profile, **kw):
         print(f"| {label} | {fmt(summary(profile, runs, **kw))} |", flush=True)
     for p in PROFILES:
-        row(f"{p}, existing candidate reference run (axe-gate status requires separate review)", p, full=False)
+        row(
+            f"{p}, ungated Common Small reference (highest biome under <=90 s Common chop assumption)",
+            p, full=False, rule="ungated"
+        )
     for p in PROFILES:
-        row(f"{p}, existing full candidate (not approved for use)", p)
+        row(
+            f"{p}, ungated full specimen candidate (rarity/size/weather; no axe-tier income gate)",
+            p, rule="ungated"
+        )
+    for p in PROFILES:
+        row(
+            f"{p}, proposed axe-tier income gate (NOT APPROVED; comparison only)",
+            p, rule="gates"
+        )
     row("Average, with proposed totem cap/coverage assumptions", "Average", totems=True)
     final = list(AXE_PRICE)
     AXE_PRICE[:] = AXE_PRICE_OPTION_B
@@ -494,6 +633,7 @@ def tables():
     for hours in (8, 9, 10):
         print(f"| {hours} hours | {offline_coins(1, hours * 3600, hours):,} |")
     print("\nThe 9-hour row is shown only to keep it visually separate from the approved 8-hour base and 10-hour maximum with the top totem extension.")
+    sensitivity_tables()
 
 if __name__ == "__main__":
     run_checks()
