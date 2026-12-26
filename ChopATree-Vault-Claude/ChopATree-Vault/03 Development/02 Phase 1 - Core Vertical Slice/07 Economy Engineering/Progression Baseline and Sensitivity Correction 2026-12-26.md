@@ -30,22 +30,22 @@ Numerical rarity, mutation, size and speed values in the model are candidates wh
 
 ## E-01 — Baseline separated from income-gate proposals
 
-The previous simulator used the same \`rule\` switch to decide both which biome the modeled player farms and whether income is capped by axe tier. That made the purported reference row silently include the proposed axe-tier income gate.
+The previous simulator used the same `rule` switch to decide both which biome the modeled player farms and whether income is capped by axe tier. That made the purported reference row silently include the proposed axe-tier income gate.
 
 The corrected model separates two independent inputs:
 
-- \`rule\` controls whether tree income is ungated or uses the proposed axe-tier income cap.
-- \`farm_policy\` controls the modeled player's biome choice.
+- `rule` controls whether tree income is ungated or uses the proposed axe-tier income cap.
+- `farm_policy` controls the modeled player's biome choice.
 
-The default reference uses \`rule="ungated"\` and \`farm_policy="axe_tier"\`. Farming at the biome matching the current axe is an explicit **player-strategy assumption [ASM]**, not a chopping restriction, unlock condition or income gate. The model also has separate candidate strategies for farming one biome ahead and farming the highest biome whose Common Small chop estimate is at most 90 seconds.
+The default reference uses `rule="ungated"` and `farm_policy="axe_tier"`. Farming at the biome matching the current axe is an explicit **player-strategy assumption [ASM]**, not a chopping restriction, unlock condition or income gate. The model also has separate candidate strategies for farming one biome ahead and farming the highest biome whose Common Small chop estimate is at most 90 seconds.
 
-The proposed income-gate comparator is explicitly named \`axe_income_gate\`. It is NOT APPROVED and is not used by the ungated reference.
+The proposed income-gate comparator is explicitly named `axe_income_gate`. It is NOT APPROVED and is not used by the ungated reference.
 
 The model's automatic purchase loop buys the next stronger axe when affordable. This represents one spending strategy [ASM]; it does not remove the approved ability to skip axes and buy any affordable axe.
 
 ## E-02 — Candidate rarity HP is applied before chop-time calculation
 
-The simulator now samples the ordinary tree's rarity before calculating that specimen's chop duration. It then applies the matching \`RARITY[rarity_index][3]\` candidate HP multiplier through \`rarity_chop_extra_seconds()\`.
+The simulator now samples the ordinary tree's rarity before calculating that specimen's chop duration. It then applies the matching `RARITY[rarity_index][3]` candidate HP multiplier through `rarity_chop_extra_seconds()`.
 
 The helper calculates additional chop time relative to the Common tree HP for the player's current axe tier. The selected rarity is reused for the delivered specimen; the simulator no longer adds the specimen's income benefit after having calculated its chop time as Common.
 
@@ -64,9 +64,9 @@ Candidate chop-time example for a Tier 3 tree and Tier 3 axe:
 
 ## E-05 — Index rewards remain excluded, not guessed
 
-The model no longer contains the old \`INDEX_REWARD_MIN\` coin values. It retains only the approved milestone markers:
+The model no longer contains the old `INDEX_REWARD_MIN` coin values. It retains only the approved milestone markers:
 
-\`INDEX_MILESTONES = (25, 50, 75, 100)\`
+`INDEX_MILESTONES = (25, 50, 75, 100)`
 
 No reward is granted in the progression simulation because D46 leaves reward values and the completion denominator OPEN. Once those inputs are approved, the model can add explicit milestone events and once-only behavior. Until then, omission is more accurate than inventing payouts.
 
@@ -113,7 +113,7 @@ The totem example assumes one totem modifies one specimen. Actual totem ownershi
 
 ### Progression results — 200 seeded runs per row
 
-Command: \`python economy_model.py --runs 200\`
+Command: `python economy_model.py --runs 200`
 
 Each result is median day (10th–90th percentile) across 200 deterministic seeds. These are MODEL OUTPUT, not playtest data.
 
