@@ -181,6 +181,69 @@ When a player requests a deterministic coin purchase, the server:
 
 Reject unknown, draft or unapproved catalog keys. Do not implement unapproved Equipment Shop stock, egg prices, egg odds, egg currency or shop UI.
 
+## 10. Progression pacing targets and economy simulation
+
+These figures are from the Master Guide's economy model. They are **simulation outputs, not measured player behavior or playtest evidence**.
+
+### Approved pacing targets
+
+The intended average-player milestones are:
+- Obsidian axe near Day 3.
+- Supreme axe near Day 10.
+- Amber axe near Day 24.
+
+The simulation's rounded purchase timings place the Average profile near Day 4 for Obsidian, Day 11 for Supreme and Day 24 for Amber. These differences are retained as model output; do not rewrite the target based on the model alone. The old statement “Amber after 24 hours of play” is retired.
+
+### Simulation profile assumptions
+
+| Profile | Efficiency | Stumps lost | Day 1 playtime | Later playtime |
+|---|---:|---:|---:|---:|
+| Slow | 50% | 25% | 25 minutes | 20 minutes every other day |
+| Average | 70% | 15% | 45 minutes | 30 minutes daily |
+| Active | 90% | 10% | 90 minutes | 60 minutes daily |
+
+Shared assumptions:
+- Biome distances: **60–410 studs**.
+- Modelled loop duration before efficiency: **26–77 seconds**.
+- Plot capacity: 4 trees initially, expanding to 24.
+- Offline credit: capped at 8 hours in this simulation baseline.
+- Purchase order: axe first, then training and plot expansion, with expansion spending limited to up to 25% of the next axe price.
+- The model used Common Small trees only; it did not model the full rarity/size/mutation distribution.
+
+### Modelled axe purchase times
+
+| Axe | Slow profile | Average profile | Active profile |
+|---|---|---|---|
+| Stone | 11 minutes, Day 1 | 10 minutes, Day 1 | 10 minutes, Day 1 |
+| Arcane | 25 minutes, Day 2 | 45 minutes, Day 1 | 44 minutes, Day 1 |
+| Obsidian | 45 minutes, Day 4 | 105 minutes, Day 4 | 90 minutes, Day 2 |
+| Supreme | 145 minutes, Day 14 | 315 minutes, Day 11 | 510 minutes, Day 9 |
+| Amber | 305 minutes, Day 30 | 705 minutes, Day 24 | 1,290 minutes, Day 22 |
+
+### Average-profile model outputs
+
+| Time point | Modelled passive income |
+|---|---:|
+| Day 1 | 500 coins/second |
+| Day 3 | 375,000 coins/second |
+| Day 7 | 46.9 million coins/second |
+| Day 14 | 5.9 billion coins/second |
+| Day 30 | 732 billion coins/second |
+
+Other Average-profile outputs:
+- Plot capacity reaches 4 trees on Day 1 and 24 trees from Day 3.
+- Modelled WalkSpeed at the corresponding checkpoints: **16.9, 22.5, 46.2, 47.4 and 47.8**.
+
+### Interpretation and limitations
+
+- Progression is calendar-bound in this model. The Active profile plays about **1.8 times** as many minutes as the Average profile yet reaches Amber only about two days earlier.
+- Active play is therefore expected to pay through better specimens, spectacles and goals, not simply through more minutes played.
+- The offline cap is a major pacing lever.
+- The model assumes only Common Small trees. The guide estimates real specimens add about **×1.34** on average, which would make real progression faster.
+- Prices are to be re-solved after the first measured specimen distribution at the Phase 3 exit.
+
+Do not treat any simulated date, income rate or playtime as a guarantee. Re-run the model against actual, isolated playtest evidence before changing approved prices.
+
 ## 11. Sources and dependencies
 
 - Master Guide v1.4 §§3, 5.1–5.5, 5.8–5.14, 7.3–7.5.
