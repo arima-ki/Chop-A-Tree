@@ -17,11 +17,11 @@ Dropbox recursive listings completed for all four roots on 2026-12-26. Counts de
 | Dropbox root | Files | Folders | File bytes | Types |
 |---|---:|---:|---:|---|
 | AI Agent Knowledge | 1,524 | 91 | 52,061,121 | 1,457 MD; 29 PNG; 11 PY; 9 FBX; 9 BLEND; 9 GLB |
-| AI Agent Skills | 0 | 6 | 0 | Six empty category folders |
+| AI Agent Skills | 306 | 104 | 3,117,062 | 90 MD; 184 LUAU; 10 CSV; 12 PY; 8 JSON; 2 JSONL |
 | AI Agent Vault | 40 | 6 | 3,162,214 | 24 MD; 3 JSON; 8 PY; 1 JSONL; 2 TXT; 1 CANVAS; 1 PNG |
 | Complete Agent Optimization | 212 | 18 | 5,215,385 | 33 MD; 174 JSON; 1 TSV; 1 AWK; 1 SH; 1 PS1; 1 PY |
 
-**Combined source inventory:** 1,776 files, 121 folders and 60,438,720 bytes.
+**Combined source inventory:** 2,082 files, 219 folders and 63,555,782 bytes.
 
 These are listing counts and reported file sizes. They are not byte-level integrity proof.
 
@@ -29,13 +29,13 @@ These are listing counts and reported file sizes. They are not byte-level integr
 
 ### AI Agent Knowledge — PARTIAL
 
-**44 of 1,524 source files mirrored (path match verified against the recursive Dropbox listing).** The 27 include gameplay/inventory/progression/economy/RNG/pet/shop/buff notes; data recovery, autosave and migration; remotes and remote fuzzing; testing and MicroProfiler; Blender modelling/export; animation authoring; VFX; sound; collision geometry; mobile optimization; AI-tool evaluation; and automated Luau audit guidance. The full 18-note **03 Architecture and Networking** section is now mirrored, covering client/server authority, remotes, replication, network ownership, streaming, lifecycle, frameworks, ECS, cross-server messaging and anti-cheat.
+**56 of 1,524 source files mirrored (path match verified against the recursive Dropbox listing).** The transferred set covers gameplay/inventory/progression/economy/RNG/pet/shop/buff notes; data recovery, schema design, autosave, receipts, session locking, migrations, leaderboards and persistence; remotes and remote fuzzing; testing and MicroProfiler; Blender modelling/export; animation authoring; VFX; sound; collision geometry; mobile optimization; AI-tool evaluation; and automated Luau audit guidance. The full 18-note **03 Architecture and Networking** section and full 15-note **04 Data and Persistence** section are mirrored.
 
-**1,480 files remain:** 1,413 Markdown notes and 67 non-Markdown assets (29 PNG, 11 PY, 9 FBX, 9 BLEND, 9 GLB). Binary/source-asset transfer still needs a separate binary-safe route and integrity verification. No model, blend file, FBX, GLB, image or script asset is claimed to be imported or tested.
+**1,468 files remain:** 1,401 Markdown notes and 67 non-Markdown assets (29 PNG, 11 PY, 9 FBX, 9 BLEND, 9 GLB). Binary/source-asset transfer still needs a separate binary-safe route and integrity verification. No model, blend file, FBX, GLB, image or script asset is claimed to be imported or tested.
 
-### AI Agent Skills — EMPTY SOURCE
+### AI Agent Skills — RESYNCED SOURCE, NOT YET MIRRORED
 
-**0 source files mirrored because the six category folders were empty** in the inspected Dropbox snapshot (UI, Roblox Debugging, Quality Score, VFX, Worldbuilding, Figma). Do not treat these folders as installed executable skills. The readable Roblox specialist skill companion documents are in AI Agent Vault and have been mirrored separately.
+The previously empty category folders were populated after the project director resynced Dropbox. The latest recursive listing on 2026-12-26 returned **306 files across 104 folders, totalling 3,117,062 bytes**: 90 Markdown, 184 Luau, 10 CSV, 12 Python, 8 JSON and 2 JSONL files. **0 of the 306 files are mirrored yet.** Counts changed across successive scans while the resync was being observed (115, then 161, then 306); re-inventory this root before beginning and again before marking the mirror complete. Preserve all original relative paths, including case-variant/duplicate folder trees; do not silently collapse them. The folder contains actual SKILL.md instructions, source modules, examples, rubrics, recipes and utilities. A mirrored skill is still only reference material; it is not automatically installed or executable in ChatGPT or Android Rustudio.
 
 ### AI Agent Vault — 39 OF 40 SOURCE FILES MIRRORED
 
@@ -52,6 +52,7 @@ The source describes this as a Claude Code plugin. ChatGPT, regular Claude, and 
 ## Transfer and verification meaning
 
 - The Dropbox fetch endpoint returned extracted text for the mirrored files, and GitHub reported successful file commits.
+- In the Data and Persistence batch, five representative source files were fetched back from GitHub and compared with Dropbox text; all five were identical.
 - Text content was copied into matching relative folder paths. Exact byte-for-byte equivalence, original line-ending preservation, binary hashes and all Dropbox metadata have not been independently verified.
 - A successful GitHub text commit does not prove that an executable tool is compatible with this Android/ChatGPT workflow.
 - Source scripts, hooks, and benchmarks must not be described as executed unless a separate test demonstrates it.
@@ -68,8 +69,9 @@ The source describes this as a Claude Code plugin. ChatGPT, regular Claude, and 
 
 ## Remaining work
 
-1. Mirror the remaining 1,480 AI Agent Knowledge files in bounded topic batches, preserving relative paths.
-2. Find a binary-safe transfer method for the 67 Knowledge assets and Vault banner, record hashes and verify uploaded sizes.
-3. Reconcile the `Open Questions - Whole Vault.md` listing discrepancy.
-4. Produce a final source-to-GitHub manifest with per-file status: mirrored, failed, skipped, binary-pending or source-missing.
-5. Keep source mirror completion separate from project-specific application, Roblox implementation and gameplay verification.
+1. Mirror the remaining 1,468 AI Agent Knowledge files in bounded topic batches, preserving relative paths.
+2. Re-inventory and mirror the resynced AI Agent Skills files in bounded, path-preserving batches (latest listing: 306 files / 104 folders; counts may still be changing).
+3. Find a binary-safe transfer method for the 67 Knowledge assets and Vault banner, record hashes and verify uploaded sizes.
+4. Reconcile the `Open Questions - Whole Vault.md` listing discrepancy.
+5. Produce a final source-to-GitHub manifest with per-file status: mirrored, failed, skipped, binary-pending or source-missing.
+6. Keep source mirror completion separate from project-specific application, Roblox implementation and gameplay verification.
