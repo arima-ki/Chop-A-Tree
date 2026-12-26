@@ -44,6 +44,8 @@ Added a reusable **37-case** standard-library `unittest` suite for non-combat he
 
 The repository suite was executed against the actual imported `economy_model.py` module by GitHub Actions run **#51896336760** on Python **3.12.16**. Result: **37 tests, all passed**. The workflow used the repository checkout, compiled both source files, and ran the suite with `python -m unittest -v test_economy_noncombat.py`.
 
+The same workflow then ran on the exact PR #86 head in pull-request check run **#51896512354** (commit `9009ea9aefbbdd681c3168daada5c7229c00c581`) and passed again. Its log reconfirmed `47 passed, 0 failed` from `--no-sim` and `Ran 37 tests ... OK`, using the updated v7 actions.
+
 ### Follow-up source-review fixes — 2026-12-26
 
 A second source-level review found two extreme-input overflow paths in the same non-combat helpers:
