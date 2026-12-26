@@ -162,7 +162,10 @@ def walk_speed(level, sp):
     base = SPEED[level][2]
     # Divide first: multiplying a huge but finite `sp` by the speed range can overflow.
     fraction = sp / (sp + SP_HALF)
-    return base + (WALK_CAP - base) * fraction
+    speed = base + (WALK_CAP - base) * fraction
+    # Preserve the model's strict-below-cap invariant despite float rounding at extreme inputs.
+    strict_cap = WALK_CAP - WALK_CAP * sys.float_info.epsilon
+    return min(speed, strict_cap)
 
 def carry_speed(level, sp, stump_tier):
     _tier(stump_tier, "stump tier")
