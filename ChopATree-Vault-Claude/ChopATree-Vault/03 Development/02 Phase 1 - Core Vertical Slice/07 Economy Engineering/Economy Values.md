@@ -22,7 +22,7 @@ authority: Master Guide v1.4; owner economy delegation of 2026-12-25
 
 Labels: **APPROVED** = already in Master Guide v1.4, unchanged. **SET** = decided under the delegation. **OPEN** = deliberately left for the owner.
 
-Source of every number: `economy_model.py` in this folder. Test output: [[Economy Simulation Results]].
+Source of every calculation candidate: `economy_model.py` in this folder. Current corrected progression results: [[Progression Baseline and Sensitivity Correction 2026-12-26]]. Historical pre-correction results: [[Economy Simulation Results]].
 
 ## 0. Read these first
 
