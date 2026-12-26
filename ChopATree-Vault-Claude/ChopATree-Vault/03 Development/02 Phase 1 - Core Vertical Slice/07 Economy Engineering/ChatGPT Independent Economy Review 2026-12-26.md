@@ -2,7 +2,7 @@
 title: ChatGPT Independent Economy Review 2026-12-26
 tags: [economy, independent-review, simulation, qa]
 created: 2026-12-26
-status: review complete; material corrections required; owner decisions remain open
+status: independent review completed; E-01/E-02/E-09 model corrections directly verified; E-05 remains excluded pending design inputs; economy acceptance and owner decisions remain open
 authority: Nugget Concept Master Guide v1.4; Economy Engineering Foundation work order
 ---
 
@@ -127,10 +127,14 @@ simulate(profile, full=False) leaves the default rule="gates" active. The income
 
 **Correction required:** make the baseline rule explicit and model the approved v1.4 behavior separately from every proposed gate. The report must name exactly which gates are active in each scenario.
 
+**Correction status 2026-12-26:** the simulator now separates `rule` (income eligibility) from `farm_policy` (player biome choice). The default reference is ungated, with axe-tier farming explicitly marked as a player-strategy assumption [ASM]. The 90-second higher-biome strategy and its proposed income-gated comparison are separate rows. The Average Common Small reference reached Obsidian day 3, Supreme day 11 and Amber day 25 in 200 seeded runs. This is MODEL OUTPUT, not proof of actual player behavior.
+
 ### E-02 — Rarity HP is not used by the progression simulation
 The model defines six rarity HP multipliers and checks their ordering, but simulated chopping time uses only tree_hp(farm) and does not multiply by the generated tree's rarity HP multiplier. Rarity is sampled after the loop time is calculated. Higher-rarity trees therefore add income without adding their proposed extra chopping time.
 
 **Correction required:** calculate chop time from the actual specimen's rarity-adjusted HP, or label and isolate the simulation as a simplification that does not model rarity-related HP. Do not use its present progression-day outputs as a complete six-rarity balance result.
+
+**Correction status 2026-12-26:** rarity is sampled before chop-time calculation and its candidate HP multiplier is applied through `rarity_chop_extra_seconds()`. The values remain numerical candidates because Master Guide v1.4 §5.6 leaves the actual rarity HP multipliers OPEN.
 
 ### E-03 — The coin-pack simulation ignores its own fit guard
 pack_fits() exists, but the simulation calls add_coins(coins, pack_coins(...)) directly. add_coins() clips the grant at the 9 quadrillion cap. This contradicts the handoff rule that an unfit pack is not offered and makes the model silently truncate a purchase rather than test its eligibility.
@@ -146,6 +150,8 @@ The model has colossal_coins() with a 5% eligibility check, but the simulation g
 INDEX_REWARD_MIN exists, but the simulation does not grant or model Index completion milestones. The report therefore does not establish the effect of the Index reward schedule on progression.
 
 **Correction required:** add explicit milestone events and once-only behavior after the reward amounts and denominator rules are settled; otherwise mark Index rewards as excluded from the simulation.
+
+**Correction status 2026-12-26:** the obsolete unapproved `INDEX_REWARD_MIN` values were removed. The model retains only `INDEX_MILESTONES = (25, 50, 75, 100)` and excludes Index payouts until D46 reward contents, amounts and denominator are supplied. E-05 is intentionally not modeled with invented values.
 
 ### E-06 — Notorious mutation is disconnected from actual theft
 The simulation adds Notorious at a flat 3% chance to delivered stumps. The separate 30-minute player-pair theft helper is only covered by isolated checks; the simulation does not derive Notorious from theft events or enforce its anti-farming rule. The displayed Notorious results therefore do not measure the proposed anti-farming behavior.
@@ -171,6 +177,8 @@ The current plot test builds trees whose rarity × size × mutation multiplier a
 The current sensitivity table omits one extra planted tree, one additional mutation, each speed level, offline return at cap, high-income balance near cap and a near-full late-game plot. The current simulation also automatically grants all daily/weekly goals on full runs, assumes a fixed Colossal frequency/contribution fraction, uses fixed stump-loss rates, and does not model real player decision variability.
 
 **Correction required:** add the required named scenarios and disclose goal completion and event participation assumptions. Keep all outputs labelled MODEL OUTPUT, never PLAYTEST DATA.
+
+**Correction status 2026-12-26:** deterministic sensitivities now cover extra planted trees, a near-full plot, an added mutation, a totem applied to one specimen, each of the six haul progression levels, offline caps, high balance near the coin cap, goal rewards on/off, and stump-loss cases. The report includes Slow/Average/Active player profiles and discloses all-goals-claimed as an assumption. GitHub Actions run #51897548195 passed the 200-seed report. These are still model scenarios, not measured player decisions or live playtest data.
 
 ## 5. Progression results — useful warning, not a balance verdict
 
@@ -219,4 +227,6 @@ The model's separate Option B price table is not active and must remain labelled
 | Independent ChatGPT review | PASS — this review is complete; material findings remain unresolved |
 | Owner review / next implementation authorization | PENDING |
 
-**Overall status: REVIEW COMPLETE / ECONOMY FOUNDATION NOT ACCEPTED / CORRECTIONS REQUIRED / OWNER DECISIONS PENDING.**
+**Overall status: INDEPENDENT REVIEW COMPLETE / E-01 AND E-02 MODEL STRUCTURE CORRECTED / E-05 REWARDS EXCLUDED PENDING D46 INPUTS / E-09 SCENARIO COVERAGE ADDED / ECONOMY FOUNDATION NOT ACCEPTED / OWNER DECISIONS PENDING.**
+
+See [[Progression Baseline and Sensitivity Correction 2026-12-26]] for the corrected 200-seed outputs and exact CI evidence. A passing calculation model does not authorize production gameplay implementation.

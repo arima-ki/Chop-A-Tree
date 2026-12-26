@@ -1,0 +1,44 @@
+name: Economy progression model validation
+
+on:
+  push:
+    branches:
+      - fix/economy-progression-baseline-and-sensitivity-2026-12-26
+    paths:
+      - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/economy_model.py'
+      - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/test_economy_noncombat.py'
+      - '.github/workflows/economy-progression-validation.yml'
+  pull_request:
+    branches:
+      - main
+      - fix/economy-model-review-findings-2026-12-26
+    paths:
+      - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/economy_model.py'
+      - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/test_economy_noncombat.py'
+      - '.github/workflows/economy-progression-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Python 3.12 · compile, model checks and unit tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Compile model and tests
+        run: python -m py_compile economy_model.py test_economy_noncombat.py
+      - name: Run model integrity checks and deterministic sensitivity tables (skip progression simulation)
+        run: python economy_model.py --no-sim
+      - name: Run focused repository unit tests
+        run: python -m unittest -v test_economy_noncombat.py
+      - name: Run 200-seed corrected progression candidate report (MODEL OUTPUT)
+        run: python economy_model.py --runs 200

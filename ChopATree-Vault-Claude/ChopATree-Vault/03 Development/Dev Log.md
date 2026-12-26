@@ -1,3 +1,26 @@
+# 2026-12-26 — Progression report output-boundary fix (ChatGPT / GitHub Actions)
+
+- Updated `fmt()` so a milestone that is not reached inside the 60-day simulation horizon prints `>60`, not the internal `999` sentinel.
+- Added a 50th repository regression test verifying the output contains `>60` and not `999` for unreached milestones.
+- PR #87 head run #51898537664 completed successfully: Python compilation PASS, **52 model integrity checks**, **50 repository unit tests**, and the 200-seed progression report PASS. The Option B Slow-profile Amber result now renders as `57 (53–>60)` instead of exposing the internal `999` sentinel.
+- The unmodified progression simulation completed successfully in prior runs #51897548195 and #51898188060. No underlying progression calculations or model values changed in this display-only fix.
+
+---
+# 2026-12-26 — Progression baseline and sensitivity correction (ChatGPT / GitHub + GitHub Actions)
+
+- Created the stacked follow-up branch `fix/economy-progression-baseline-sensitivity-stacked-2026-12-26` from the open draft PR #86 branch so the progression corrections can be reviewed after PR #86.
+- Applied the verified progression model and 49-case repository test suite from `fix/economy-progression-baseline-and-sensitivity-2026-12-26`; added `.github/workflows/economy-progression-validation.yml`.
+- Corrected E-01 structure: `rule` now controls income gating separately from `farm_policy`, which models the player's biome choice. The default reference is ungated and uses axe-tier farming only as a disclosed player-strategy assumption [ASM]. Higher-biome farming under the 90-second Common chop heuristic is a separate candidate strategy, with its proposed income-gate comparator clearly marked NOT APPROVED.
+- Corrected E-02 structure: sample specimen rarity before chop-time calculation and apply the matching candidate rarity HP multiplier through `rarity_chop_extra_seconds()`. The six rarity HP values remain OPEN/CANDIDATE under Master Guide v1.4 §5.6.
+- E-05: removed unapproved Index reward amounts, retaining only milestones (25/50/75/100); Index payouts remain excluded because D46 reward contents, amount and denominator are OPEN.
+- E-09: added deterministic sensitivity outputs for extra tree, near-full plot, mutation, totem, six haul levels, offline caps, high balance near cap, goal rewards on/off and stump-loss cases. Goal completion is exposed as an explicit [ASM] input.
+- GitHub Actions run #51897548195 on commit `ca3c8f387357238029a639de06180f7d8234f1da` completed successfully with Python 3.12: compilation PASS; `economy_model.py --no-sim` **52 PASS / 0 FAIL**; repository `unittest` **49 PASS / 0 FAIL**; `economy_model.py --runs 200` completed successfully.
+- Average Common Small ungated reference: Obsidian day 3 (3–4), Supreme day 11 (10–11), Amber day 25 (24–25). Average full specimen candidate with all daily/weekly goals claimed [ASM]: Obsidian day 2 (2–3), Supreme day 6 (6–7), Amber day 13 (12–14). See [[Progression Baseline and Sensitivity Correction 2026-12-26]] for all profiles and scenario tables.
+- The 90-second higher-biome farm strategy reaches axes much faster, so it is kept as a separate sensitivity scenario, not used as baseline. The proposed axe-tier income gate remains NOT APPROVED.
+- No Roblox Luau, Config, Rustudio place, DataStore/player data, products, purchase grants, Robux settings, production settings, assets or published versions were changed. No Studio or LIVE gameplay tests were performed.
+- **Verdict:** E-01/E-02 model structure corrected; E-05 intentionally excluded pending D46 inputs; E-09 mathematical coverage added. Economy Foundation remains NOT ACCEPTED; gameplay implementation remains on hold pending owner review and unresolved design inputs.
+---
+
 # 2026-12-26 — Direct economy model and repository test verification (GitHub Actions)
 
 - Added `.github/workflows/economy-noncombat-tests.yml` on the post-merge follow-up branch; it checks out the repository, sets up Python 3.12, compiles the model/tests, runs `economy_model.py --no-sim`, then runs `python -m unittest -v test_economy_noncombat.py`. Workflow is path-filtered to the economy model/tests and itself; it uses read-only repository contents permission.
