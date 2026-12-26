@@ -87,8 +87,27 @@ local Config = {
 		MaxPlotExpansions = 10, -- D27
 		MaxSpeedBoostTier = 8,
 		MaxLuckBoostTier = 2,
-		-- Version 1 ranges, used only to read old profiles.
-		Legacy = { MaxStationTier = 5, MaxRunMultiplierLevel = 8 },
+		-- Version 1 values, used only to preserve old profile progression during migration.
+		Legacy = {
+			MaxStationTier = 5,
+			MaxRunMultiplierLevel = 8,
+			StationSPPerHaul = { 1, 2.5, 6, 15, 40 },
+			RunMultiplierByLevel = { 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6 },
+		},
+	},
+
+	-- Current owner-delegated six-level progression. Level 0 is the free starting rate.
+	Hauling = {
+		HaulIntervalSeconds = 1,
+		Levels = {
+			{ priceCoins = 0, spPerHaul = 1, walkSpeedAtZeroSP = 16 },
+			{ priceCoins = 36000000, spPerHaul = 2, walkSpeedAtZeroSP = 17 },
+			{ priceCoins = 200000000, spPerHaul = 5, walkSpeedAtZeroSP = 18 },
+			{ priceCoins = 900000000, spPerHaul = 12, walkSpeedAtZeroSP = 19 },
+			{ priceCoins = 4000000000, spPerHaul = 30, walkSpeedAtZeroSP = 20 },
+			{ priceCoins = 18000000000, spPerHaul = 80, walkSpeedAtZeroSP = 21 },
+			{ priceCoins = 90000000000, spPerHaul = 240, walkSpeedAtZeroSP = 22 },
+		},
 	},
 
 	-- One permanent record per PurchaseId, kept apart from player profiles so it is never trimmed.
