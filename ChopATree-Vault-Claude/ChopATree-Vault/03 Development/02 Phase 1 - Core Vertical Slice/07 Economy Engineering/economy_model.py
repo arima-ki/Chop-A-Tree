@@ -86,7 +86,7 @@ COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.05
 CARRY_SLOW_PER_TIER = 0.04   # [ASM] candidate only; D51 carry formula remains OPEN
 
 # ------------------------------------------------------------------ formulas
-def plot_income(plot, axe, owned, gated=True):
+def plot_income(plot, axe, owned, gated=False):
     """plot: (tier, rarity index, size multiplier, mutations). The x40 ceiling includes the totem bonus."""
     def parts(tr, bonus):
         t, ri, sm, muts = tr
@@ -163,8 +163,9 @@ def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
         raise ValueError("combined multiplier must remain finite")
     return min(INCOME_CEILING, combined)
 
-def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0):
-    return base_rate(paying_tier(tree_t, owner_axe)) * tree_multiplier(rarity_i, size_m, mutations, totem_bonus)
+def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0, *, gated=False):
+    income_tier = paying_tier(tree_t, owner_axe) if gated else _tier(tree_t, "tree tier")
+    return base_rate(income_tier) * tree_multiplier(rarity_i, size_m, mutations, totem_bonus)
 
 def size_odds(luck=1.0):
     luck = _finite_nonnegative(luck, "size luck")
@@ -326,14 +327,14 @@ def sensitivity_values():
 
 def sensitivity_tables():
     values = sensitivity_values()
-    print("\\n## Deterministic sensitivity examples (MODEL OUTPUT, not playtest data)\\n")
+    print("\n## Deterministic sensitivity examples (MODEL OUTPUT, not playtest data)\n")
     print(
         "Assumptions: rarity weights/income/HP are current numerical candidates; "
         "size odds are the legacy distribution awaiting six-rarity re-balance. "
         "Mid-game = six Tier 3 trees; late-game = Tier 6 trees in a 24-slot plot. "
         "The mutation/totem rows modify one specimen only."
     )
-    print("\\n| Scenario | Income / result |")
+    print("\n| Scenario | Income / result |")
     print("|---|---:|")
     print(f"| New player: 4 Tier 1 Common Small trees | {format_short(values['new_player_four_t1_trees'])} coins/s |")
     print(f"| Candidate expected rarity multiplier | x{values['rarity_average']:.3f} |")
@@ -350,11 +351,11 @@ def sensitivity_tables():
     print(f"| Near-cap balance start | {format_short(values['near_cap_start'])} coins |")
     print(f"| 1-hour accrual requested at 1B coins/s | {format_short(values['near_cap_requested'])} coins |")
     print(f"| Balance after cap safety | {format_short(values['near_cap_end'])} coins (cap {format_short(COIN_CAP)}) |")
-    print("\\n| Speed level | Candidate price | Candidate output per 1-second haul |")
+    print("\n| Speed level | Candidate price | Candidate output per 1-second haul |")
     print("|---:|---:|---:|")
     for level, price, output in values["speed_levels"]:
         print(f"| {level} | {format_short(price) if price else 'Free'} | {output} |")
-    print("\\nRarity HP candidate chop-time example: Tier 3 tree, Tier 3 axe.")
+    print("\nRarity HP candidate chop-time example: Tier 3 tree, Tier 3 axe.")
     print("| Rarity | Candidate HP multiplier | Extra chop seconds vs Common |")
     print("|---|---:|---:|")
     for i, row in enumerate(RARITY):
@@ -399,6 +400,19 @@ def run_checks():
           and PACK_HOURS_CANDIDATES["Previous model proposal (300 R = 9 h)"][300] == 9.0)
     check("duplicate mutation input is rejected while design is unresolved",
           rejects(tree_multiplier, 0, 1.0, ("Gilded", "Gilded")))
+    check("ungated plot income uses actual tree biome tier",
+          plot_income([(3, 0, 1.0, ())], 1, [0] * 7, gated=False) == base_rate(3))
+    check("candidate rarity HP increases chop time before specimen delivery",
+          rarity_chop_extra_seconds(3, 3, 5) > rarity_chop_extra_seconds(3, 3, 0))
+    check("Index markers remain present without inventing reward amounts",
+          INDEX_MILESTONES == (25, 50, 75, 100) and not hasattr(sys.modules[__name__], "INDEX_REWARD_MIN"))
+    sensitivity = sensitivity_values()
+    check("deterministic sensitivity includes additional tree and near-full plot",
+          sensitivity["midgame_seven_t3_trees"] > sensitivity["midgame_six_t3_trees"]
+          and sensitivity["late_24_t6_trees"] > sensitivity["late_22_t6_trees"])
+    check("deterministic sensitivity includes cap and 10-hour offline boundary",
+          sensitivity["near_cap_end"] == COIN_CAP
+          and sensitivity["offline_10h_per_coin_s"] > sensitivity["offline_8h_per_coin_s"])
     check("coin grant exactly at cap is offered", pack_fits(COIN_CAP - 100, 100))
     check("coin grant one coin over cap is not offered", not pack_fits(COIN_CAP - 100, 101))
     check("zero top damage cannot divide by zero", colossal_coins(100, 3, 5, 0, 100) == 0)
@@ -446,7 +460,7 @@ LOOP_S = [26, 36, 46, 56, 67, 77]          # seconds per tree before efficiency 
 HAUL_SHARE = 0.10                          # share of play time spent hauling [ASM]
 FARM_CHOP_LIMIT_S = 90.0                   # [ASM] ungated baseline selects highest biome Common Small chop <= 90 s
 
-def simulate(profile, seed, *, full=True, rule="gates", days=60,
+def simulate(profile, seed, *, full=True, rule="ungated", days=60,
              totems=False, weather=True, rarity=True, size=True, lost=None):
     if profile not in PROFILES:
         raise ValueError(f"unknown simulation profile: {profile}")
@@ -580,11 +594,11 @@ def report(runs=200):
             f"{p}, proposed axe-tier income gate (NOT APPROVED; comparison only)",
             p, rule="gates"
         )
-    row("Average, with proposed totem cap/coverage assumptions", "Average", totems=True)
+    row("Average, with proposed totem cap/coverage assumptions", "Average", totems=True, rule="ungated")
     final = list(AXE_PRICE)
     AXE_PRICE[:] = AXE_PRICE_OPTION_B
     for p in PROFILES:
-        row(f"{p}, FULL values with OPTION B prices (not active)", p)
+        row(f"{p}, ungated full candidate with OPTION B prices (not active)", p, rule="ungated")
     AXE_PRICE[:] = final
     print("\n## Sensitivity (Average player)\n")
     print("| Change | Stone | Arcane | Obsidian | Supreme | Amber |\n|---|---|---|---|---|---|")
@@ -612,10 +626,9 @@ def tables():
         p = pct / 100
         q = lambda c: math.ceil(math.log(1 - c) / math.log(1 - p))
         print(f"| {name} | {1/p:,.0f} | {q(.5):,} trees | {q(.9):,} | {q(.99):,} |")
-    print("\n| Level | Price | Points per haul | Walk at 0 pts | Minutes of hauling to walk 36 | with 8x boost |\n|---|---|---|---|---|---|")
-    for l, (price, out, base) in enumerate(SPEED):
-        need = SP_HALF * (36 - base) / (48 - 36)
-        print(f"| {l} | {format_short(price) if price else 'Free'} | {out} | {base} | {need/out/60:,.0f} | {need/out/8/60:,.1f} |")
+    print("\n| Level | Candidate price | Candidate points per 1-second haul |\n|---:|---:|---:|")
+    for l, (price, out, _legacy_base) in enumerate(SPEED):
+        print(f"| {l} | {format_short(price) if price else 'Free'} | {out} |")
     print("\n| Totem | Price | Bonus | Cooldown | Pays back (6 average trees) |\n|---|---|---|---|---|")
     for i in range(6):
         pay = TOTEM_PRICE[i] / (TOTEM_TREES * base_rate(i + 1) * avg_r * avg_s * TOTEM_BONUS[i]) / 3600
