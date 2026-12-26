@@ -1,48 +1,73 @@
 ---
-title: Field - Biomes
-tags: [game, field, biomes]
+title: Field Specification - Biomes
+tags: [game, field, biomes, progression, trees]
 updated: 2026-12-26
+authority: Master Guide v1.4; Decisions D34-D38 and D58; later explicit owner instructions
 ---
 
 # Field 02 — Biomes
 
-## Scope
-The six biome identities and order, tier-specific ordinary content, tree spawn zones, combat boundaries, and biome-linked features such as hidden totems and weather presentation.
+> [!important] Purpose
+> The six-biome order, tier values, ordinary-tree species roster, combat boundaries and biome-linked totem locations are recorded here. Values are design specifications, not proof of imported geometry or live spawns.
 
-## Approved biome order
+## 1. Approved biome order and tier data
 
-| Tier | Biome |
-|---:|---|
-| 1 | Mossroot Glade |
-| 2 | Emberleaf Woods |
-| 3 | Sunscar Dunes |
-| 4 | Glimmervault |
-| 5 | Moonwhisper Grove |
-| 6 | Seraph Haven |
+| Tier | Biome | Tree HP | Common Small base income / second | Hidden biome totem |
+|---:|---|---:|---:|---|
+| 1 | Mossroot Glade | 50 | 1 | Mossroot Idol |
+| 2 | Emberleaf Woods | 150 | 125 | Emberleaf Pillar |
+| 3 | Sunscar Dunes | 450 | 15,625 | Sunscar Obelisk |
+| 4 | Glimmervault | 1,350 | 1.95 million | Glimmervault Spire |
+| 5 | Moonwhisper Grove | 4,050 | 244 million | Moonwhisper Shrine |
+| 6 | Seraph Haven | 12,150 | 30.5 billion | Seraph Crown |
 
-## Rules and dependencies
-- Biomes are ordered progression areas beyond the lobby entrance strip.
-- The lobby and entrance strip are excluded from bat combat; biome areas are valid combat regions subject to server validation and line of sight.
-- Ordinary trees use the six-rarity ladder Common → Uncommon → Rare → Legendary → Mythical → Secret.
-- Totems are hidden in their corresponding biome; see [[08 Totems]].
-- Weather can affect fresh seed size rolls; see [[07 Weather and Events]] and [[03 Trees and Specimens]].
-- The repaired six-biome map is the authoritative map asset source for current world work.
+The route is Lobby → TO THE WOODS arch → entrance strip → Tier 1 through Tier 6 in the order shown. No different biome order is approved.
 
-## Content registry
-Existing ordinary species names are maintained in [[../01 World and Content/Content Registry|Content Registry]] and the Master Guide. Keep species naming and rarity assignment there; this page tracks biome ownership and spatial responsibilities.
+## 2. Ordinary tree species roster
 
-## OPEN / verification needs
-- Verify exact biome region bounds against the repaired map in Studio.
-- Verify each spawn point and totem location against real geometry before code uses coordinates.
-- Do not invent legendary/mythical species names or assign them to a biome without an approved content decision.
-- Event-specific Bloodmoon content is tracked separately and must not be mixed into ordinary biome rarity tables without approval.
+| Tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret |
+|---:|---|---|---|---|---|---|---|
+| 1 | Mossroot Glade | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | Elder Mossroot |
+| 2 | Emberleaf Woods | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | Phoenix Bough |
+| 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab |
+| 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus |
+| 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew |
+| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Tree of Life |
 
-## Implementation / verification
-- Design: six biomes and order APPROVED.
-- Implementation: inspect current map and spawn code.
-- Verification: geometry and combat boundaries require Studio evidence.
+**Legendary and Mythical species names remain OPEN owner-led content.** Do not invent replacements or fill these cells with guesses. Colossal event trees are a separate event classification and are not additional ordinary rarity names.
 
-## Sources
-- [[../00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §3 and §8.
-- [[../01 World and Content/Content Registry|Content Registry]].
-- [[../06 Decisions and Governance/Decisions|Decisions]] D34-D38, D39, D45.
+## 3. Tier scaling formulas
+
+For biome tier t, where t is 1 through 6:
+
+- Tree HP: **50 × 3^(t − 1)**.
+- Tier 1 Common Small base income: **1 coin/second**.
+- Common Small base income by tier: **125^(t − 1) coins/second**.
+
+Rarity, size, mutations, effective axe tier and totem bonuses are applied separately in [[03 Trees and Specimens]] and [[05 Plots and Growth]].
+
+## 4. Biome combat boundaries
+
+- **Lobby:** safe; bat targets are invalid.
+- **Entrance strip:** safe; bat targets are invalid.
+- **Biome areas:** valid bat-combat regions, subject to server checks for area membership, range/cone, line of sight, cooldown and target immunity.
+- Entering a valid biome ends lobby immunity immediately.
+
+The physical map's exact zone boundaries must be validated against the repaired GLB in Studio. Do not make up coordinates from the archived map.
+
+## 5. Hidden biome totems
+
+Each biome has a hidden purchase location corresponding to the totem named in the table. A player discovers the location and purchases that biome's totem there with coins. Totems are not Equipment Shop stock.
+
+Totem price, income bonus, cooldown, personal ownership cap and offline extension are in [[08 Totems]]. Their exact world coordinates and coverage radius must be tested against the repaired map; the approved maximum of six matching-tier trees per copy is a design cap, not proof that the current geometry fits six trees inside the radius.
+
+## 6. Weather and events in biome context
+
+Weather may affect the size roll of a fresh seed. This is not the same as a tree's mutation income multiplier. Bloodmoon is no longer ordinary weather: the owner redirected it on 2026-12-26 into its own recurring limited-time event, scheduled to begin exactly once per hour. Its separate pattern, appearance, event eggs, pets and player/remote behavior belong in [[07 Weather and Events]] and [[13 Eggs and Pets]]; those event details are intentionally deferred for late production.
+
+## 7. Sources and dependencies
+
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§3, 5.5, 8.1.
+- [[02 Game/01 World and Content/Content Registry|Content Registry]] — species names and content status.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38 and D58.
+- [[01 World Foundation]], [[03 Trees and Specimens]], [[07 Weather and Events]], [[08 Totems]].

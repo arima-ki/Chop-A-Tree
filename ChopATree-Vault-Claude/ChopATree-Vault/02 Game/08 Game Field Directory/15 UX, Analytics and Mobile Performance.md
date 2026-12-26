@@ -1,0 +1,282 @@
+---
+title: Field Specification - UX, Analytics and Mobile Performance
+tags: [game, field, ux, mobile, performance, analytics, accessibility]
+updated: 2026-12-26
+authority: Master Guide v1.4; Decisions D13, D32-D33, D44; supporting UX and Economy Values records
+---
+
+# Field 15 — UX, Analytics and Mobile Performance
+
+> [!important] Purpose
+> This page contains the mobile interaction rules, HUD content, feedback/audio inventory, performance targets, accessibility requirements, and analytics event contract. These are design and engineering requirements; visual assets and actual runtime performance still require owner/modeler work and tests.
+
+## 1. Mobile-first target
+
+- Design for phone first, then check PC.
+- Baseline test phone: **Infinix Smart 9**.
+- Target at least **30 FPS** on supported devices.
+- Use large touch targets and a minimum text size of **14 px**.
+- Respect device safe areas.
+- Provide one contextual mobile action rather than crowding the screen with several simultaneous buttons.
+- Use a single-line toast at the top, one at a time.
+- Do not use color as the only way to communicate a status.
+
+The target phone and 30 FPS are design targets, not proof that current map/assets meet the target.
+
+## 2. HUD and screens
+
+Approved HUD direction:
+- Shop entry point on the left.
+- Index entry point on the left.
+- Currency and passive-income rate at bottom-left.
+- Carry indicator.
+- Bat action.
+- Spectacle objective.
+- Contextual mobile action.
+- Compact right-side area reserved for equipped-pet cards when real pet content and ownership/equip state exist.
+
+The Pet Index and equipped-pet presentation are approved as UI directions. Pet content, passive values and equip capacity remain OPEN. Do not populate the HUD with invented pets.
+
+### Shop UI restriction
+
+The four physical shop building placements are approved:
+- Axe Shop;
+- Egg Shop;
+- Speed Multiplier Shop;
+- Equipment Shop.
+
+Their shop interfaces/windows/layouts are **NOT APPROVED**. Building placement approval does not authorize implementation of a shop screen or purchase catalog UI. The purchase-processing capability is approved separately.
+
+## 3. Planting, destruction and delivery interaction
+
+- Planting uses tap-to-plant.
+- A ghost preview shows valid versus invalid ground.
+- Destroying a planted tree requires one confirmation tap.
+- Lobby entry automatically stores the stump currently carried.
+- No extra delivery button or prompt is required.
+- The mobile interface should make a stump drop, bat hit and delivery transition clear without covering the central play area.
+
+The server remains authoritative for plot ownership, placement legality, tree destruction and stump delivery. A client ghost is only a preview; it cannot authorize planting.
+
+## 4. Index and player display
+
+Tree Index:
+- shows every defined tree type;
+- locked entries show a silhouette or obscured model;
+- unlocked entries reveal the correct species image/model;
+- selecting an unlocked entry shows name, description, first-discovery UTC timestamp, rarity and general base passive income per second;
+- the displayed rate excludes mutations, totems, player-specific bonuses and temporary multipliers.
+
+Pet Index appears below Tree Index and uses left-side navigation. Pet HUD cards appear only when approved pet content and actual ownership/equip state exist.
+
+Specimen cards, Tree Index detail cards and physical pedestals are separate concepts. See [[03 Trees and Specimens]] and [[11 Index and Showcase]].
+
+## 5. Bat combat readability and safety
+
+- Players may target any valid player they can see while inside a biome, even if the target is not carrying a stump.
+- Lobby and entrance strip are safe.
+- Server line-of-sight validation is mandatory.
+- Hit victim receives 3 seconds of immunity; thief receives 2 seconds.
+- The interface should clearly communicate a hit, ragdoll/knockback and stump drop when one occurs.
+- Client feedback cannot claim a successful bat hit until the server confirms it.
+
+## 6. Audio cue inventory
+
+The owner approved the following inventory for asset production. This approval does not mean files, IDs, licenses, mixes or integrations are complete.
+
+- chop hit;
+- tree fall;
+- stump pickup;
+- bat swing;
+- bat hit;
+- fling;
+- lobby entry / automatic stump storage;
+- seed conversion tick;
+- planting;
+- income tick;
+- purchase;
+- four weather stings;
+- spectacle horn;
+- Colossal event stage sounds;
+- discovery chime;
+- HUD taps;
+- map background audio.
+
+### Chop echo — local-only draft
+
+- Playback is **local-only** for the player whose accepted chop triggers it; it must not replicate to other players.
+- Suggested trigger: every fifth server-accepted swing against a Tier 5–6 biome tree by the same player.
+- Suggested sound: short low woody resonance, approximately **0.4–0.7 seconds**, with a subtle airy echo tail, quieter than the ordinary chop impact.
+- Exact sound, trigger rule and asset remain DRAFT. The proposal does not authorize asset creation or implementation.
+
+## 7. Visual and animation asset requirements
+
+Owner/modelers create and place the assets under D38. This list describes requirements only.
+
+### Animations
+
+- axe swing;
+- bat swing;
+- stump carry idle and walk;
+- hauling animation;
+- ragdoll/fling;
+- planting;
+- Colossal event stages and collapse.
+
+### Visual effects
+
+- hit/fall effects;
+- Greedmark beacon;
+- fling trail;
+- weather/struck area;
+- totem indicator;
+- Colossal pillar, tremor and stage effects;
+- mutation transformations.
+
+### Models and environment kits
+
+- six biome kits;
+- ordinary trees by species and rarity;
+- stumps and seeds;
+- axes, bat and shovel;
+- hauling station and seed machine;
+- four shop buildings;
+- hidden biome totems;
+- pedestals;
+- Colossal hero tree and shared event kit.
+
+Do not create, redesign, animate, import, move or position these assets on the owner's behalf. Engineering may inspect supplied assets and connect code after they have been placed.
+
+## 8. Effects and performance budgets
+
+Three effect classes:
+- **Hero:** once per major event.
+- **Standard:** ordinary swings and hits.
+- **Ambient:** leaf drift, glow and background effects.
+
+Quality levels:
+- High;
+- Medium;
+- Low.
+
+Low quality must preserve:
+- important silhouettes;
+- event beams/pillars;
+- essential sounds and gameplay information.
+
+Low quality may reduce:
+- secondary particles;
+- nonessential screen effects;
+- ambient visual detail.
+
+Use StreamingEnabled and bounded particle counts where appropriate. Avoid unbounded emitters, too many active effects and expensive per-frame work.
+
+### Baseline phone test
+
+Run a **10-minute session** on the Infinix Smart 9:
+- no meaningful FPS decay;
+- memory remains flat/stable;
+- player can traverse the world, chop, carry and interact without performance collapse.
+
+Exact memory, texture, mesh and particle budgets must be measured against the actual device and current imported map/assets. A model file's triangle count alone does not establish runtime performance.
+
+## 9. Accessibility
+
+- Color is never the only signal.
+- Every important sound has a visual counterpart.
+- Screen shake can be turned off.
+- The smooth-rendering option in Settings remains approved.
+- Important actions and warnings must remain readable on smaller screens.
+
+## 10. Server-side analytics event contract
+
+Analytics uses **one server-side wrapper**. The Master Guide records a platform request budget of **120 + 20 × CCU requests per minute**. This is a budget reference; verify the current Roblox API/limits at implementation time.
+
+Log transactions and aggregated state changes, not per-second income ticks or every swing. Do not create excessive event traffic.
+
+### Onboarding funnel
+
+| Step | Event meaning |
+|---:|---|
+| 1 | Player joined |
+| 2 | First axe swing |
+| 3 | First tree felled |
+| 4 | First stump picked up |
+| 5 | First lobby delivery |
+| 6 | First seed converted |
+| 7 | First tree planted |
+| 8 | First Stone axe purchased |
+| 9 | First training session |
+| 10 | First spectacle participation |
+| 11 | First stump stolen or lost |
+
+### Economy event categories
+
+Sources:
+- TreeIncome (aggregated);
+- OfflineEarnings;
+- GoalReward;
+- CoinProduct.
+
+Sinks:
+- AxeShop;
+- Station;
+- Totem;
+- Expansion.
+
+The Master Guide also contains the legacy RunMultiplier analytics sink label. The separate Run Multiplier system itself is superseded by the integrated six-level progression; do not recreate it just because the historic label appears in an analytics category list.
+
+### Progression
+
+- AxeTier.
+- Permanent progression levels 1 through 6.
+
+### Custom event allowlist (maximum 100 names)
+
+- TreeFelled
+- StumpDropped
+- StumpStolen
+- StumpDelivered
+- BatHit
+- Flung
+- SpectacleSpawned
+- SpectacleFelled
+- WeatherStruck
+- WeatherPlanted
+- SpecimenPlanted
+- IndexTreeDiscovery
+- IndexPetDiscovery
+- ShopOpened
+- ProductPrompted
+- ProductGranted
+- BoostActivated
+- BoostExpired
+- GoalClaimed
+
+The list is an approved design allowlist. Pet events must not be emitted for invented pet content. Goal and shop events must correspond to actually approved and implemented systems.
+
+### Health reporting
+
+- Record a sampled server-memory event.
+- Check the Roblox Error Report one hour after every publication.
+- Record whether the check was performed; do not mark it passed without evidence.
+
+## 11. UX and analytics verification checklist
+
+| Requirement | Evidence needed |
+|---|---|
+| One contextual mobile action / touch-target readability | On-device or mobile-runtime test |
+| Minimum 14 px text and safe-area handling | Screenshot/layout inspection on target aspect ratios |
+| At least 30 FPS target | Recorded 10-minute baseline-phone session |
+| Stable memory | Before/after memory measurements during the same session |
+| Low-quality effect fallback | Runtime check that silhouettes/beams/essential sound remain |
+| Accessibility | Verify sound-visual counterpart, screen-shake option and smooth-rendering option |
+| Analytics event payloads | Mock tests for event names/shape/limits |
+| Analytics delivery | Separate LIVE dashboard evidence; mocks do not prove delivery |
+| Post-publish health | Error Report checked one hour after actual publication |
+
+## 12. Sources and dependencies
+
+- Master Guide v1.4 §§7.6, 8.6, 9.
+- Decisions D13, D32-D33 and D44.
+- [[02 Game/04 Collection and Player UI/UX and Feel|UX and Feel]], [[02 Game/04 Collection and Player UI/Tree Index, Pet Index and HUD Specification|Tree Index, Pet Index and HUD Specification]], [[14 Data, Remotes, Persistence and Security]], and the relevant gameplay fields.

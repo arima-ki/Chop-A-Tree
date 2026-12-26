@@ -1,40 +1,136 @@
 ---
-title: Field - World Foundation
-tags: [game, field, world]
+title: Field Specification - World Foundation
+tags: [game, field, world, map, lobby, plots]
 updated: 2026-12-26
+authority: Master Guide v1.4; Decisions D34-D38 and D53; later explicit owner instructions
 ---
 
 # Field 01 — World Foundation
 
-## Scope
-The shared physical world and its structural rules: lobby, spawn, six plots, player-to-plot assignment, map source, safe areas, entrance track, and approved building placements.
+> [!important] Purpose
+> This is the actual world/layout specification: player experience, world order, safe zones, plot assignment, map-source rules and asset ownership. It is not just a link list.
+>
+> **Design status is not implementation evidence.** The six-player target and six-plot design are approved. Map import, placement, collision, performance and gameplay connections must be verified separately.
 
-## Current design baseline
-- Six-player server target and exactly six fixed plots: `Plot_01`–`Plot_06`, one player per plot (D34-D35).
-- Lobby is a bat-safe zone. The entrance strip is also not a valid bat-combat area.
-- Six biome groups follow the entrance strip in the approved order; see [[02 Biomes]].
-- The repaired six-biome map GLB is the sole current map source; original GLB remains archived (D37).
-- Four physical shop placements are approved: Axe, Egg, Speed Multiplier and Equipment. Shop interfaces/layouts are not approved (D53).
-- Owner/modelers create and place map geometry, buildings and all visual assets. Engineering may inspect compatibility and connect code after placement (D38).
+## 1. Game identity and core loop
 
-## Boundaries
-This page does not define each biome's tree catalog, totem stats, shop inventories, UI, or server implementation. Those belong to their dedicated fields.
+**Game:** Chop A Tree  
+**Platform:** Roblox, PC and mobile  
+**Target server size:** 6 concurrent players (D35), one player per fixed plot.
 
-## OPEN / verification needs
-- Verify map scale, pivots, collision, clearances, spawn routing, biome boundaries and mobile performance in the target place.
-- Shop building placement approval does not approve shop UI or product catalogs.
-- Physical assets being present does not prove scripts recognize them.
+**Core hook:** Players race through the world to find rare trees, compete for the tree's stump, use bats to contest dropped stumps, carry a stump home, grow it for passive income, and display valuable discoveries.
 
-## Implementation / verification
-- Design: APPROVED baseline above.
-- Implementation: consult current place and Phase Tracker; do not infer from map approval.
-- Verification: UNVERIFIED unless a specific Studio/LIVE evidence record is linked.
+**Product identity:** Physical extraction and stump theft are the core product. Tree income, totems and weather serve the stump loop. A system that competes with extraction for attention should be cut or deferred.
 
-## Change log
-- 2026-12-26: Created modular tracker.
-- New map changes require owner/modeler asset work; do not create, import, move or position models from this workflow.
+### Main player loop
 
-## Sources
-- [[../00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §3, D34-D38, D53.
-- [[../06 Decisions and Governance/Decisions|Decisions]] D34-D38, D53.
-- [[../03 Development/Phase Tracker|Phase Tracker]].
+| Step | Player experience | Related field |
+|---|---|---|
+| SEE | Notice a rare-tree beam and a single toast | Trees and Events |
+| WANT | See a valuable stump, an Index gap or a rival's rank | Trees and Index |
+| RACE | Run the track; permanent speed matters | Hauling and Speed |
+| COMPETE | Contribute damage, then contest the dropped stump | Stump Extraction and Combat |
+| EXTRACT | Fell the tree and release the stump | Stump Extraction and Combat |
+| SECURE | Carry the stump through the lobby boundary | Stump Extraction and Combat |
+| GROW | Convert to a seed, plant it and earn coins per second | Plots and Growth |
+| DISPLAY | Show discoveries through Index, pedestals and boards | Index and Showcase |
+| UPGRADE | Buy axes, train permanent speed, obtain totems and expand | Economy and Totems |
+| DISCOVER MORE | Find species, mutations, events and collection progress | Trees, Events and Index |
+
+The guide's model estimate for an average player is approximately **45–130 seconds per tree loop**. This is an estimate, not a measured playtest result.
+
+### Design pillars
+
+1. See it, want it, race for it.
+2. The stump contest should be competitive, readable and fair, never harassment.
+3. Secure, grow and show off: a stump matters when the player brings it home.
+4. Spectacle must remain usable on a phone. Effects may scale down, but essential gameplay information remains visible.
+
+## 2. Physical world layout
+
+### Lobby and spawn
+
+- The lobby is the checkered-grass island and is a **bat-safe zone**.
+- The CHOP A TREE sign and plaza are the spawn and trail start.
+- The round planter is decoration.
+- A player inside the lobby cannot be hit by a bat.
+- Entering a valid biome area ends lobby immunity immediately.
+- Lobby entry is also the automatic stump-delivery boundary: a carrier entering the lobby has the stump stored by the server without another button or prompt.
+
+### Route from lobby to biomes
+
+The approved route order is:
+
+1. Lobby and spawn plaza.
+2. Wooden arch marked **TO THE WOODS**.
+3. Clearly defined entrance strip.
+4. Six biome areas in the approved order (see [[02 Biomes]]).
+
+The entrance strip is **not** a valid bat-combat area. Bat attacks can target players only within valid biome areas.
+
+### Plot layout
+
+- Exactly **six fixed plots** exist: Plot_01 through Plot_06.
+- One player owns each plot.
+- No seventh or eighth plot may be added without a new owner decision.
+- Six plots align with the six-player server target.
+- Physical assignment and repaired-map placement must use the repaired map's actual names and hierarchy, not inferred coordinates from the archived map.
+
+## 3. Approved shop building placements
+
+Four in-world building placements are approved:
+
+1. Axe Shop.
+2. Egg Shop.
+3. Speed Multiplier Shop.
+4. Equipment Shop.
+
+Only the physical placements are approved. Their interfaces, layouts, windows, screens and interaction presentation are **NOT APPROVED** by placement approval. The separate Robux Developer Product catalog is not automatically a fifth physical shop; its physical location and presentation remain open.
+
+Totems are not Equipment Shop stock. They are hidden in the matching biome and purchased at their discovered locations (see [[08 Totems]]).
+
+## 4. Map source and asset responsibilities
+
+### Sole current map source
+
+Use only:
+
+**ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb**
+
+The original GLB remains an unchanged archive. Do not combine source geometry, placement or coordinates from the original with the repaired candidate (D37).
+
+Before relying on map coordinates for gameplay, verify in Studio:
+- scale and orientation;
+- plot and lobby boundaries;
+- player clearance and walkable surfaces;
+- collision and anchoring;
+- biome and entrance-strip boundaries;
+- streaming behavior;
+- device performance, especially on the baseline phone.
+
+### Asset ownership boundary (D38)
+
+The owner and appointed modelers own creation and in-Studio placement of:
+- 3D models and environment/map geometry;
+- buildings and shop models;
+- seed machines and hauling stations;
+- visual design, animations and VFX.
+
+Engineering may inspect owner-provided assets for technical compatibility and connect code to their agreed names, attributes and hierarchy after the owner/modelers place them. Engineering must not create, redesign, animate, author VFX, import, move or position those assets.
+
+## 5. Implementation and verification checklist
+
+| Requirement | Design status | Implementation / verification required |
+|---|---|---|
+| Six fixed plot identities | APPROVED | Check repaired map hierarchy and current PlotService |
+| Six-player server target | APPROVED target | Verify actual place setting and real server behavior |
+| Lobby and entrance-strip safe zones | APPROVED | Test server combat-boundary checks |
+| Six-biome route order | APPROVED | Inspect actual map placement and traversal |
+| Four shop building placements | APPROVED | Owner/modeler asset work; no shop UI approval |
+| Repaired GLB as sole map source | APPROVED | Verify imported hierarchy, scale and collision |
+
+## 6. Sources and dependencies
+
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§1, 3, 8, 9, 11.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38 and D53.
+- [[02 Biomes]], [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[14 Data, Remotes, Persistence and Security]], [[15 UX, Analytics and Mobile Performance]].

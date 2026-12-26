@@ -1,40 +1,209 @@
 ---
-title: Field - Monetization
-tags: [game, field, monetization, developer-products]
+title: Field Specification - Monetization
+tags: [game, field, monetization, developer-products, robux]
 updated: 2026-12-26
+authority: Master Guide v1.4; Decisions D10, D19, D22, D28, D52; later owner clarification
 ---
 
 # Field 10 — Monetization
 
-## Scope
-The permitted monetization catalog, Gamepasses policy, Developer Products, purchase receipts, temporary effects, coin grants, restrictions, caps and abuse prevention.
+> [!important] Purpose and restrictions
+> This page contains the approved paid-product categories, tiers, prices, duration rules, coin formula, Luck policy gate and receipt safeguards. It does not authorize Product IDs, purchase UI, live product activation, purchases, receipt tests or changes to production economy configuration.
 
-## Gamepasses
-**Gamepasses are rejected under the current approved monetization policy.** Do not add or sell gamepasses unless the owner explicitly reverses this decision and the policy is reviewed.
+## 1. Approved monetization catalog
 
-## Developer Products
-The current approved catalog has exactly three product categories:
+Exactly **three paid categories** are approved, all as Developer Products:
 1. Speed.
 2. Coin.
 3. Luck.
 
-No subscriptions or additional Developer Product categories are approved. Paid combat advantage, paid growth, paid processing skips, paid event beacons, paid mutation chance and other rejected products must not be reintroduced.
+**Gamepasses are rejected** under the current approved policy. Subscriptions and all other Developer Product categories are also not approved. Do not add more categories without an explicit owner decision.
 
-## Existing product behavior
-- Speed products: 2×, 4×, 6× and 8× tiers; current approved price/duration/storage/effect rules are in Master Guide §6.2. They affect haul Speed Points only.
-- Coin products: five price points (50/100/300/500/1,000 Robux); current formula and cap remainder handling are in Master Guide §6.1. The 300 Robux pack is the 9-hour income anchor.
-- Luck product: 2× size luck, 50 Robux, 30 active minutes, subject to required odds disclosure and restricted-account protections. It affects only fresh seed size rolls.
+The in-world four-shop list is separate. A physical Robux product location is not automatically approved as a fifth shop, and purchase UI remains NOT APPROVED.
 
-## Cap and receipt safety
-- Coin balance maximum is 9 quadrillion.
-- Coin receipt grants must be server-derived, idempotent by PurchaseId and must not silently lose value when the cap is reached; consult the Master Guide's durable remainder rule.
-- Product grants must be processed on the server and follow Roblox receipt retry/idempotency requirements.
-- Do not create live product IDs, activate live purchases, test real receipts or spend Robux without explicit separate authorization.
+## 2. Speed Developer Products
 
-## Owner wording needing clarification
-The owner referenced approval of "2x speed, 2x coin, and 2x luck multiplier hour cap." The precise intended hour caps and whether "2x coin" is a new product/effect or a reference to the coin product are unclear. Existing Speed and Luck duration/storage caps remain unchanged until this is clarified and recorded in the Master Guide/Decisions. Do not create a 2× Coin timed product based on this phrase.
+| Product key | Multiplier | Price | Active time per purchase |
+|---|---:|---:|---:|
+| SPEED_2X | ×2 | 20 Robux | 60 minutes |
+| SPEED_4X | ×4 | 50 Robux | 60 minutes |
+| SPEED_6X | ×6 | 100 Robux | 60 minutes |
+| SPEED_8X | ×8 | 200 Robux | 60 minutes |
 
-## Sources
-- [[../00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §6.
-- [[../06 Decisions and Governance/Decisions|Decisions]] D10, D19, D22, D23, D28.
-- [[../03 Economy and Progression/Economy|Economy]].
+Duration behavior:
+- Time is **active server time**; it pauses while the player is away.
+- A same-tier purchase extends the stored time for that tier.
+- A higher-tier purchase replaces a lower active tier while retaining its remaining time.
+- Stored Speed time is capped at **8 hours**.
+- Death, server-hop and rejoin do not erase stored time.
+- A purchase already initiated must still be granted even if the effective tier changes before the receipt completes.
+
+### Effect boundary
+
+The paid multiplier applies only to **Speed Points earned per completed one-second haul**. Points earned during paid time are permanent progression.
+
+It does **not** directly multiply:
+- current WalkSpeed;
+- carrying speed;
+- passive tree income;
+- axe damage;
+- bat damage or combat outcomes.
+
+See [[06 Hauling and Speed]] for the integrated permanent six-level progression. The paid product is not a separate permanent upgrade track.
+
+## 3. Luck Developer Product
+
+| Product key | Effect | Price | Active time |
+|---|---|---:|---:|
+| LUCK_2X | ×2 size luck for fresh seed size rolls | 50 Robux | 30 active minutes |
+
+Duration behavior:
+- The timer counts active time and pauses while the player is away.
+- Buying the same product extends its stored time.
+- Stored Luck time is capped at **4 hours**.
+
+Effect:
+- Changes only the size roll for fresh seeds planted while the boost is active.
+- Does not change tree spawn probability, mutation chance, movement, combat or damage.
+- Effective size luck is the larger of the active Luck product and the current weather luck. The sources never multiply.
+- It is the only currently approved paid probability modifier.
+
+### Required odds disclosure
+
+Before purchase, show the numeric size odds without and with the boost:
+
+| Size | Luck ×1 | Luck ×2 |
+|---|---:|---:|
+| Small | 80.0% | 66.7% |
+| Medium | 15.0% | 25.0% |
+| Large | 4.5% | 7.5% |
+| Gigantic | 0.5% | 0.8% |
+
+While active:
+- HUD shows **Luck ×2 active**.
+- The planting card shows the current odds and updates dynamically.
+- Odds must match the actual server size table.
+
+### Restricted-account policy gate
+
+The server checks **PolicyService:GetPolicyInfoForPlayerAsync()**. If **ArePaidRandomItemsRestricted** is true:
+- hide the Luck product from that player's shop view;
+- refuse any Luck purchase request;
+- return a clear restriction message.
+
+Speed and Coin products are unaffected by this Luck-specific restriction check.
+
+### Effect size
+
+The approved average size multiplier is approximately:
+- Luck ×1: **1.16**.
+- Luck ×2: **1.27**.
+
+That is about **9.5% more average income** on trees planted during the Luck boost, before other modifiers.
+
+## 4. Coin Developer Products (D52)
+
+Five Robux price points are approved:
+**50, 100, 300, 500 and 1,000 Robux.**
+
+The **300 Robux pack = 9 hours** of current total passive income. Therefore every 100 Robux represents three income-hours.
+
+### Authoritative grant formula
+
+**grantCoins = max(600 × packRobux, floor(currentTotalPassiveIncomePerSecond × 32,400 × packRobux / 300))**
+
+Where:
+- current income is sampled from server-owned planted-tree state when the receipt is processed;
+- 32,400 is the number of seconds in nine hours;
+- the result is rounded down to whole coins;
+- the minimum is 600 coins per Robux;
+- client-supplied income and grant amounts are never accepted.
+
+### Worked example at 322,000 coins/second
+
+| Price | Income basis | Grant at 322,000 coins/s | Minimum grant |
+|---:|---:|---:|---:|
+| 50 Robux | 1.5 hours | 1,738,800,000 | 30,000 |
+| 100 Robux | 3 hours | 3,477,600,000 | 60,000 |
+| 300 Robux | 9 hours | 10,432,800,000 | 180,000 |
+| 500 Robux | 15 hours | 17,388,000,000 | 300,000 |
+| 1,000 Robux | 30 hours | 34,776,000,000 | 600,000 |
+
+The 50-Robux pack is 1.5 income-hours, not nine hours. The 1,000-Robux pack is 30 income-hours, not 180.
+
+### Balance cap and paid remainder
+
+Coin balance is capped at **9 quadrillion**. When a paid grant is larger than the available balance space:
+1. credit the amount that fits;
+2. store the remaining paid entitlement in a durable pending queue keyed by Roblox PurchaseId;
+3. process the remainder as later spending creates balance capacity;
+4. acknowledge the receipt only after the granted amount and pending remainder are durably recorded.
+
+Never silently discard paid value. Never grant the same PurchaseId twice. Paid coin remainder handling differs from free goals/Index rewards, which are clipped and not queued.
+
+## 5. Purchase receipt security
+
+- Use exactly one server receipt handler, registered once with the currently supported Roblox receipt API (verify the API at implementation time).
+- The server resolves product key and grant value.
+- Store the PurchaseId with the entitlement in the same durable profile update as the grant/remainder record.
+- Acknowledge as granted only after the profile save is confirmed.
+- If the player is absent, profile is not loaded or save fails, return not processed so Roblox can retry.
+- A client purchase-finished message is for UI/analytics only. It never grants value.
+- Receipt processing must be idempotent.
+- A product already initiated must still be granted after a tier changes.
+
+## 6. Rejected, deferred and prohibited product categories
+
+Do not introduce without a new explicit owner decision:
+- Gamepasses.
+- Subscriptions.
+- paid combat or bat advantages;
+- paid mutation chance;
+- paid growth items;
+- paid seed-processing skips;
+- paid event beacons;
+- paid display capacity;
+- additional Developer Product categories;
+- paid-random egg outcomes or direct Robux egg purchases;
+- unapproved paid movement-speed direct multiplier.
+
+Also rejected/removed from earlier designs:
+- Robux plot-steal;
+- treadmills;
+- tree-heart reveal;
+- direct movement-speed boost model.
+
+Deferred:
+- Axe cosmetics.
+- Purchasable Premium Hauler.
+
+The Egg Shop is approved, but its currency, prices, contents, odds and acquisition path remain OPEN. Because Coin Products can supply Robux-purchased currency, any future randomized egg outcome funded by those coins needs explicit owner approval and a current Roblox paid-random-item policy review before implementation.
+
+## 7. Ambiguous later “2× multiplier hour cap” wording
+
+On 2026-12-26 the owner mentioned a possible “2× speed, 2× coin, and 2× luck multiplier hour cap” change. Its intended meaning was ambiguous. Do not:
+- change the current Speed 8-hour stored-time cap;
+- change the current Luck 4-hour stored-time cap;
+- invent a Coin time-multiplier product;
+- alter approved prices or durations;
+- treat this phrase as a completed new product approval.
+
+This stays OPEN for exact clarification.
+
+## 8. What this document does not authorize
+
+Documentation of an approved product is not permission to:
+- create or activate Product IDs;
+- build the Robux product UI;
+- change live product configuration;
+- test actual purchases or spend Robux;
+- alter production player data;
+- publish a place.
+
+Those are separately gated actions requiring the relevant explicit approval.
+
+## 9. Sources and dependencies
+
+- Master Guide v1.4 §§6.1–6.5, 7.4 and 7.5.
+- Decisions D10, D19, D22, D28 and D52.
+- [[06 Hauling and Speed]], [[09 Shops and Coin Economy]], [[14 Data, Remotes, Persistence and Security]].

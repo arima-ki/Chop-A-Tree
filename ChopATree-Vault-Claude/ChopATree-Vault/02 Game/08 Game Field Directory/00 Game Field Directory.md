@@ -1,90 +1,142 @@
 ---
-title: Game Field Directory
-tags: [game, directory, field-tracking]
+title: Game Field Specifications
+tags: [game, specifications, systems, mechanics, economy, content]
 updated: 2026-12-26
-authority: Nugget Concept Master Guide v1.4 and Decisions D1-D58, subject to newer owner instructions
+authority: Nugget Concept Master Guide v1.4; Decisions D1-D58; later explicit owner instructions
 ---
 
-# Game Field Directory
+# Chop A Tree — Game Field Specifications
 
-> [!important] Purpose
-> This directory separates Chop A Tree into independently maintainable design fields. Each field has its own page, scope, linked source documents, open questions, and change log. Use it to find where a change belongs and track its status without searching the entire Master Guide.
+> [!important] What this folder is
+> These are the **expanded field specifications** for Chop A Tree. Each page contains the actual mechanics, calculations, values, tables, content identities, rules, dependencies and unresolved questions for its subject. This is not merely an index that sends the reader back to the Master Guide.
+>
+> The folder extracts and reorganizes the active design material so each game area can be investigated, balanced, implemented and tested independently.
 
-## How this directory works
+## 1. How to use these specifications
 
-- **This is an index and field tracker, not a replacement Master Guide.**
-- The **Nugget Concept Master Guide v1.4** remains the active design authority. **Decisions.md** records decision history and supersessions.
-- Each field page summarizes its area and points to the authoritative details. If a field page and the Master Guide conflict, the Master Guide and latest explicit owner instruction win; update the field page afterward.
-- Never interpret a field page's planned work as proof that it is implemented or tested.
-- Every change should identify: design decision, affected field, dependencies, implementation state, verification evidence, and documentation updates.
+- Start with the field page for the system you are working on.
+- Use its tables, formulas, values and mechanics as the working specification for that subject.
+- Follow the linked dependency pages when one system affects another. For example, tree income depends on tree rarity/size/mutations, planted-tree effective tier, and totem bonuses.
+- Keep each page updated when a decision changes. Do not leave a change only in a chat or a single system file.
+- Record implementation and test evidence separately. A written design rule does not prove code exists or works.
 
-## Status vocabulary
+### Authority and conflict handling
 
-| Status | Meaning |
+1. Latest explicit owner instruction or approval governs where it clearly conflicts.
+2. **Nugget Concept Master Guide v1.4** remains the consolidated active design authority.
+3. **Decisions.md** preserves the owner decision history and supersessions.
+4. These field specifications hold the detailed, reorganized working content and must mirror the sources above.
+5. Supporting notes, calculations and code snapshots provide evidence or detail but cannot silently override the design authority.
+6. Current code and runtime evidence establish implementation/verification, not design intent.
+
+The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The repository's Markdown **Master Guide v1.4**, updated 2026-12-26, is the active source used for this extraction.
+
+## 2. Field specification map
+
+| File | What is actually specified inside |
 |---|---|
-| APPROVED | Design rule is approved. It may still be unimplemented. |
-| OPEN | Owner decision or required detail is missing. |
-| DEFERRED | Intentionally postponed. |
-| REJECTED | Do not reintroduce. |
-| IMPLEMENTED | Present in the current place/code; cite inspected evidence. |
-| VERIFIED | Behavior passed the stated test type; cite evidence. |
-| PENDING SYNC | Owner gave a newer instruction, but the Master Guide/Decisions have not yet been formally reconciled. |
+| [[01 World Foundation]] | Game loop, six-player target, lobby, safe zones, world route, six fixed plots, shop building placement, repaired map source and asset ownership |
+| [[02 Biomes]] | Six-biome order, tier HP/base income, ordinary species roster, biome boundaries and totem relationship |
+| [[03 Trees and Specimens]] | Six-rarity spawn/HP/income table, size odds, full mutation-by-rarity matrix, formulas, specimen identity and specimen-card fields |
+| [[04 Stump Extraction and Combat]] | Chop validation, 10% contributor threshold, stump state machine, all stump timers, bat combat/immunity, theft credit, delivery and Colossal contest drop |
+| [[05 Plots and Growth]] | Four-to-24 plot capacity, expansion price formula, free planting, 3-second seed conversion, bottom-up layered growth, shovel, tree income and offline credit |
+| [[06 Hauling and Speed]] | Fixed one-second haul, all seven progression rows, 113.136B total upgrade cost, permanent WalkSpeed formula, carry slowdown and paid Speed interaction |
+| [[07 Weather and Events]] | Weather-to-mutation/luck mapping, ordinary strike behavior, hourly Bloodmoon event direction, Colossal stages, HP and reward formulas |
+| [[08 Totems]] | All six totem names, prices, income bonuses, purchase cooldowns, ownership caps, six-tree coverage and offline extensions |
+| [[09 Shops and Coin Economy]] | Approved physical shops, final axe catalog, permanent speed catalog, totem/expansion prices, income formula, coin sources/sinks, cap and purchase validation |
+| [[10 Monetization]] | Rejected Gamepasses, approved Speed/Coin/Luck products, prices, durations, coin grant formula, examples, cap remainder and receipt safeguards |
+| [[11 Index and Showcase]] | Tree/Pet Index, discovery/denominator rules, milestone reward formula, pedestals and four permanent global leaderboard metrics |
+| [[12 Goals and Live Operations]] | Seasons vs limited-time events vs daily/weekly goals, approval audit, event operation requirements and removed challenge leaderboards |
+| [[13 Eggs and Pets]] | Approved six egg names/mappings, pet rarity and Index/UI direction, owner-led content gaps and Bloodmoon-only egg/pet scope |
+| [[14 Data, Remotes, Persistence and Security]] | Server/client ownership, service build order, ProfileStore v2 logical data, v1→v2 migration contract, every remote/rate limit, receipts and exploit matrix |
+| [[15 UX, Analytics and Mobile Performance]] | Mobile HUD/interaction, audio and visual asset requirements, performance/accessibility rules and analytics funnel/event allowlist |
 
-## Field map
+## 3. Source material distributed into the fields
 
-| Field | Covers | Tracker |
-|---|---|---|
-| 01 World Foundation | Lobby, plots, map, spawn, safe zones, shops/buildings placement | [[01 World Foundation]] |
-| 02 Biomes | Six biome identities, tier boundaries, spawn areas, biome content | [[02 Biomes]] |
-| 03 Trees and Specimens | Tree tiers, species, sizes, mutations, growth and specimen rules | [[03 Trees and Specimens]] |
-| 04 Stump Extraction and Combat | Chopping, contributor eligibility, stump lifecycle, carrying, bats, theft, delivery | [[04 Stump Extraction and Combat]] |
-| 05 Plots and Growth | Plot ownership, planting, shovel, seed conversion, slots, passive tree production | [[05 Plots and Growth]] |
-| 06 Hauling and Speed | Hauling station, permanent movement progression, paid Speed interaction | [[06 Hauling and Speed]] |
-| 07 Weather and Events | Weather schedule/effects, Bloodmoon, Colossal and future event frameworks | [[07 Weather and Events]] |
-| 08 Totems | Discovery, purchase, ownership, effects, cooldowns and plot targeting | [[08 Totems]] |
-| 09 Shops and Coin Economy | Axe/Egg/Speed/Equipment shops, coin balances, prices, purchases | [[09 Shops and Coin Economy]] |
-| 10 Monetization | Gamepasses policy, Developer Products, receipts, caps, restrictions | [[10 Monetization]] |
-| 11 Index and Showcase | Tree/Pet Index, discovery records, specimen cards, pedestals, leaderboards | [[11 Index and Showcase]] |
-| 12 Goals and Live Operations | Daily/weekly goals, seasons, recurring/limited events and operations | [[12 Goals and Live Operations]] |
-| 13 Eggs and Pets | Egg catalog, hatch rules, pet roster, abilities, equip capacity | [[13 Eggs and Pets]] |
+The pages are organized around the active Master Guide sections:
 
-## Primary source documents
+| Master Guide material | Primary field destination |
+|---|---|
+| Game identity, player loop, world and shop placement | 01 World Foundation |
+| Six biome names, tier data, tree species | 02 Biomes |
+| Ordinary rarity, size, mutations, specimen card and species data | 03 Trees and Specimens |
+| S3–S6 chopping, stump lifecycle, bats and delivery | 04 Stump Extraction and Combat |
+| S7–S10 seed machine, plots, growth, income | 05 Plots and Growth |
+| S11–S12 permanent speed and paid Speed effect | 06 Hauling and Speed |
+| S1, S15, S18 weather/mutation/event rules and Colossal | 07 Weather and Events |
+| S14 totems | 08 Totems |
+| Economy values, deterministic purchases and coin cap | 09 Shops and Coin Economy |
+| Monetization and receipt product behavior | 10 Monetization |
+| S9, S16, S17 pedestal/index/leaderboards | 11 Index and Showcase |
+| Season, goal and live-ops framework | 12 Goals and Live Operations |
+| S19 egg and pet system | 13 Eggs and Pets |
+| S3–S20 implementation contracts, §7 data/remotes/security | 14 Data, Remotes, Persistence and Security |
+| §9 UX/performance and §7.6 analytics | 15 UX, Analytics and Mobile Performance |
 
-- [[../00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] — sole active design authority.
-- [[../06 Decisions and Governance/Decisions|Decisions]] — D1-D58 and later decision records.
-- [[../06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] — known conflicts and retired rules.
-- [[../01 World and Content/Content Registry|Content Registry]] — names and content registry.
-- [[../02 Gameplay Systems/Systems|Systems]] — system-level behavior and engineering notes.
-- [[../03 Economy and Progression/Economy|Economy]] — economy tables and calculations.
-- [[../04 Collection and Player UI/Tree Index, Pet Index and HUD Specification|Tree Index, Pet Index and HUD Specification]] — collection UI and showcase references.
-- [[../05 Technical Architecture/Data and Remotes|Data and Remotes]] — persistence and network contracts.
-- [[../07 Live Operations and Commercial|Live Operations and Commercial]] — consult current folder contents when planning operations/commercial work.
+The field documents also use the relevant existing focused specifications, especially the Tree Index/HUD specification, Content Registry, Economy Values, Decisions and Data/Remotes notes. Where a supporting file is older than v1.4 or conflicts with it, the v1.4 source and latest owner instruction win.
 
-## New owner instructions awaiting formal source synchronization — 2026-12-26
+## 4. Status vocabulary
 
-These are direct owner instructions newer than the current Master Guide/Decisions snapshot. They are recorded here so they are not lost, but the source authority must be reconciled before implementation:
+Every field should clearly separate:
 
-1. **Legendary stump lifetime:** 30 seconds after every drop.
-2. **Spawn-slot refill:** after a stump expires, the original tree does not respawn, but a different tree may later occupy that biome spawn slot.
-3. **Weather luck mapping:** owner approves the existing mapping of weather luck multipliers.
-4. **Coin balance cap:** 9 quadrillion coins is confirmed.
-5. **Bloodmoon redesign:** Bloodmoon is to become a limited-time recurring event that occurs exactly once every hour. It will have its own event content, including a separate egg-shop list, event pattern/appearance and pets. Full content is intentionally left open for late-production design. A dedicated event field is maintained in [[07 Weather and Events]].
-6. **Paid multiplier hour caps:** the owner's phrase approving "2x speed, 2x coin, and 2x luck multiplier hour cap" needs exact interpretation against existing product duration/storage rules. Do not silently change any cap or create a new product from this phrase.
+- **APPROVED** — the owner has approved the design rule/value.
+- **OPEN** — required content or a decision has not been supplied.
+- **DRAFT** — a proposal, not a final rule.
+- **DEFERRED** — intentionally scheduled for later; not cancelled.
+- **REJECTED / SUPERSEDED** — must not be reintroduced without a new owner decision.
+- **IMPLEMENTED** — exists in the current code/place; must cite the actual code/source.
+- **VERIFIED** — tested and demonstrated with recorded evidence.
 
-The Bloodmoon direction conflicts with D26's older ordinary-weather rule. The new owner instruction takes precedence, but D26 and the Master Guide must be formally amended in the source-of-truth documents.
+Do not use APPROVED as a synonym for implemented or tested.
 
-## Change workflow
+## 5. Important latest owner clarifications already included
 
-1. Open the field page that owns the requested change.
-2. Identify linked systems and dependencies.
-3. Check the Master Guide and Decisions for current authority.
-4. Record the owner decision or delegated technical decision in Decisions.
-5. Update the Master Guide if the active rule changes.
-6. Update the affected field page and any cross-field references.
-7. Implement only when authorized; record code paths/commit/PR.
-8. Test and record MOCK/STUDIO/LIVE evidence separately.
-9. Update this index if fields or dependencies change.
+The field pages include the following later instructions where they supersede v1.4 wording:
 
-## Field-page template
+1. **Legendary stump lifetime:** 30 seconds after every drop, regardless of biome tier.
+2. **Expired tree slot:** the source tree does not respawn, but a different tree may later occupy the vacant biome slot.
+3. **Weather mapping:** the existing weather luck mapping is approved and preserved; Bloodmoon is handled as an event rather than ordinary weather.
+4. **Coin cap:** 9 quadrillion.
+5. **Bloodmoon:** a limited-time event that starts exactly once every hour and has its own event egg list, pets, appearance/pattern and player/remote systems. Full details are deferred to late production.
+6. **Colossal specimen:** the highest-damage eligible contributor determines the drop location. The single specimen drops approximately 1–2 meters in front of them and can be contested; it is not automatically granted into their inventory. Coin reward rules remain separate.
+7. **Speed/Coin/Luck hour-cap wording:** the later “2× speed, 2× coin, 2× luck multiplier hour cap” message is not clear enough to change existing product rules. No new Coin time product or cap changes are inferred.
 
-Each page should maintain: purpose, boundaries, current approved rules, OPEN/DEFERRED items, dependencies, implementation state, verification state, change log, and authoritative links.
+## 6. Current known OPEN items
+
+These remain visible in the individual pages:
+- Legendary and Mythical ordinary tree species names.
+- Ordinary egg contents, pet species, pet abilities/passives, hatch odds, prices, acquisition and equipped capacity.
+- Bloodmoon event duration, synchronization, phases, event egg/pet contents, remote details and event reward rules.
+- Whether Seasons and daily/weekly goals are desired launch features; objectives, reset timing and final reward catalogue.
+- Full probability tables for weather luck multipliers beyond the base/Luck ×2 tree-size tables, before displaying odds for ×1.5/×4/×7.
+- Exact map coordinates and actual totem coverage radii.
+- Detailed growth-slice count/dimensions and asset-specific implementation.
+- Shop interfaces and layouts.
+- Runtime implementation and verification for every system; these are tracked in development/evidence records rather than claimed here.
+
+## 7. Recommended field work order
+
+When selecting the next system to implement, use dependencies rather than treating each file as isolated:
+
+1. **Content and world contracts:** biome/plot/map asset hierarchy and tree/specimen identities.
+2. **Core extraction loop:** tree spawn, chop/contribution, stump state, bat combat, lobby delivery.
+3. **Specimen and planting loop:** inventory/provenance, conversion, planting, growth and passive income.
+4. **Progression and economy:** axe ownership, six-level hauling progression, plot expansion, totems and safe balance calculations.
+5. **Collection/showcase:** Index discoveries, milestones, pedestals and leaderboards.
+6. **Weather and spectacles:** ordinary weather, Colossal and late-production Bloodmoon.
+7. **Monetization:** only after the product/data/receipt and current Roblox policy checks are ready.
+8. **Live operations and goals:** only after owner approval of the still-open season/goal scope.
+
+This is an engineering dependency order, not a change to the approved phase plan or release priorities.
+
+## 8. Scope boundary
+
+These files are design specifications and technical contracts. They do not authorize:
+- Roblox Luau or Config changes;
+- production player data or DataStore operations;
+- Product IDs, live purchase activation or Robux spending;
+- live economy/configuration changes;
+- asset creation, import or placement;
+- publishing or release.
+
+Those actions follow the project's existing approval, implementation and test workflow.

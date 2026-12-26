@@ -1,33 +1,116 @@
 ---
-title: Field - Totems
-tags: [game, field, totems]
+title: Field Specification - Totems
+tags: [game, field, totems, income, offline]
 updated: 2026-12-26
+authority: Master Guide v1.4; Decisions D20 and D45; Economy Values; owner 2026-12-26 approval
 ---
 
 # Field 08 — Totems
 
-## Scope
-Hidden biome discoveries, purchase rules, permanent ownership, per-player cooldowns, plot targeting, income modifiers and offline-cap extensions.
+> [!important] Purpose
+> Totems are hidden biome purchases that permanently improve the owner's matching-tier planted trees and, for the top two tiers, extend offline income. They are not Equipment Shop stock and do not affect other players' plots.
 
-## Current approved baseline
-- Totems are hidden within their corresponding biome, not sold in the Equipment Shop.
-- Ownership is per-player and permanent.
-- Maximum two copies per biome totem type per player.
-- Each copy can affect up to six matching-tier trees in the owner's plot within its configured radius.
-- Same-tier copies do not stack on the same tree.
-- The effect is personal to the owner; it does not buff other players' plots.
-- The top two totems extend offline credit; extensions do not stack, and the highest applicable extension controls, within the approved maximum.
+## 1. Discovery and purchase loop
 
-## Data and placement
-Totem names/effects/prices/cooldowns are in Master Guide v1.4 §5.12. Exact locations and radii still require spatial validation against the repaired map. Do not invent coordinates or place visual assets.
+1. A player enters the corresponding biome.
+2. The player finds that biome's hidden totem location.
+3. The server verifies that the player has discovered/reached the correct totem location and is in the correct biome.
+4. The player requests a purchase.
+5. The server checks the price, personal cooldown, ownership cap and available coins.
+6. On success, the totem copy is permanently recorded for that player.
 
-## OPEN / verification needs
-- Confirm each totem location and radius against in-Studio geometry.
-- Confirm purchase cooldown and ownership persistence are per-player/per-totem.
-- Verify targeting excludes other players' plots and prevents duplicate same-tier stacking.
-- Verify offline extension cap and non-stacking behavior.
+Totems are purchased with coins. The location is hidden in the corresponding biome; totems are not sold at the Equipment Shop.
 
-## Sources
-- [[../00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §5.12, S14.
-- [[../06 Decisions and Governance/Decisions|Decisions]] D20, D45.
-- [[../03 Economy and Progression/Economy|Economy]].
+## 2. Final totem values (D45)
+
+| Biome tier | Totem | Price | Matching-tree income bonus | Purchase cooldown | Offline extension |
+|---:|---|---:|---:|---:|---:|
+| 1 | Mossroot Idol | 8,600 | +20% | 2 hours | — |
+| 2 | Emberleaf Pillar | 2.4 million | +30% | 3 hours | — |
+| 3 | Sunscar Obelisk | 610 million | +45% | 4 hours | — |
+| 4 | Glimmervault Spire | 130 billion | +60% | 6 hours | — |
+| 5 | Moonwhisper Shrine | 25 trillion | +80% | 8 hours | +1 hour |
+| 6 | Seraph Crown | 4 quadrillion | +100% | 12 hours | +2 hours |
+
+These are the finalized documentation values in Master Guide §5.12 and the Economy Values calculation record. The payback estimates in Economy Values assume each copy actually affects six matching-tier planted trees; those estimates are not guaranteed player outcomes.
+
+## 3. Ownership, cap and cooldown
+
+- Ownership is **per-player** and permanent.
+- A player may own up to **two copies of each biome totem type**.
+- Cooldowns are personal per player and per totem type.
+- The purchase cooldown starts after a successful purchase.
+- A purchase by one player does not block another player from buying their own copy.
+- The same player's cooldown and ownership count are checked on the server.
+- Totem effects do not transfer to other players.
+
+A totem's permanent ownership is separate from whether a tree currently lies inside its radius.
+
+## 4. Coverage and stacking
+
+- Each totem copy can affect up to **six matching-tier planted trees** in its owner's plot, within its configured coverage radius.
+- Only matching-biome-tier trees receive that totem's bonus.
+- If two same-tier copies overlap the same tree, that tree receives the bonus only once; the same-tier bonus does not stack.
+- The six-tree limit is a maximum coverage cap, not a claim that the current map geometry necessarily places six trees inside the radius.
+- Exact world locations, radius measurements and actual coverage require spatial validation against the repaired map in Rustudio.
+
+## 5. Income calculation
+
+A matching-tier totem adds its approved income bonus to the tree's totem modifier:
+
+**TotemModifier = 1 + applicableIncomeBonus**
+
+The full tree income modifier is:
+
+**min(40, rarityMultiplier × sizeMultiplier × mutationProduct × TotemModifier)**
+
+Example structure: a matching Tier 3 tree with a +45% applicable totem bonus uses a TotemModifier of **1.45**. Its full multiplier is still subject to the overall ×40 cap after rarity, size, mutations and totem are multiplied.
+
+A tree must not receive two copies of the same tier's bonus because two same-tier coverage radii overlap.
+
+## 6. Offline credit extension
+
+Only the top two totems extend the offline window:
+- Moonwhisper Shrine: +1 hour.
+- Seraph Crown: +2 hours.
+
+Extensions **do not add together**. The highest owned extension applies.
+
+**OfflineWindowMaximum = 8 hours + HighestOwnedOfflineExtension**
+
+The maximum is therefore **10 hours**, not 11 hours. The server computes credit from approved planted-tree income and elapsed UTC time, clipped at the 9-quadrillion balance cap.
+
+Offline extensions are not multipliers on coins per second; they extend the allowed away-time interval.
+
+## 7. Removed totem effects
+
+The following are removed and must not be reintroduced as totem benefits:
+- size luck;
+- mutation chance.
+
+Weather and the paid Luck Developer Product are handled separately in [[07 Weather and Events]] and [[10 Monetization]].
+
+## 8. Implementation requirements and open verification
+
+Server-side purchase checks:
+- player identity and totem ownership;
+- correct biome and discovered location;
+- personal cooldown;
+- two-copy ownership cap;
+- approved server-side coin price and sufficient balance;
+- atomic coin deduction and ownership grant;
+- no client-supplied price, bonus, cooldown or ownership count.
+
+Still requires evidence:
+- each totem's actual placed location;
+- radius dimensions;
+- number of eligible matching-tier trees covered by real plot geometry;
+- overlap behavior in actual map placement;
+- persisted per-player ownership and cooldown timestamps.
+
+## 9. Sources and dependencies
+
+- Master Guide v1.4 S14 and §5.12.
+- Decisions D20 and D45.
+- Economy Values §§4 and 6 for model assumptions/payback notes; use current owner-approved mapping/status.
+- [[02 Biomes]], [[05 Plots and Growth]], [[09 Shops and Coin Economy]], [[14 Data, Remotes, Persistence and Security]].
