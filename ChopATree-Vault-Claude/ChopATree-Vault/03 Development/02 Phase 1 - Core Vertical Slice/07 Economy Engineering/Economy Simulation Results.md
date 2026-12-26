@@ -2,10 +2,13 @@
 title: Economy Simulation Results
 tags: [economy, simulation]
 created: 2026-12-25
-status: provisional model output; independent review corrections required
+status: historical pre-correction output; superseded for the current model branch
 ---
 
 # Economy Simulation Results
+
+> [!danger] Current status after correction branch — 2026-12-26
+> The old **42 PASS / 0 FAIL** output and all progression tables below are historical results from the pre-correction model. They are **not current verification** for the corrected branch. The revised full model, its `run_checks()`, `tables()`, and `report()` have not been executed. A separate isolated non-combat formula harness passed 31/31 checks, but it did not import the GitHub source module. The new 35-case repository test file is present but has not yet been run directly. See [[Noncombat Economy Helper Correction and Verification 2026-12-26]].
 
 > [!warning] Independent review status — 2026-12-26
 > The 42 existing checks are internal consistency checks, not full Economy Engineering acceptance. The independent review identified defects in the reference baseline, rarity-adjusted chop timing, pack-fit simulation, Colossal/Index/Notorious pathways, numerical boundary validation and the x40/totem test. The progression outputs below are **PROVISIONAL MODEL OUTPUT** and must be regenerated after corrections. See [[ChatGPT Independent Economy Review 2026-12-26]].
