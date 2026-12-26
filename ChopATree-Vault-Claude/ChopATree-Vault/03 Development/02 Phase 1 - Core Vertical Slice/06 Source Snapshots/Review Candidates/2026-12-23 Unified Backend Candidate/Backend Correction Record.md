@@ -58,11 +58,13 @@ The six-level output table is the SET table in [[Economy Values]] and is present
 
 **Claude-reported historical run (2026-12-25):** 277 PASS, 0 FAIL, 12 SKIP (208 MOCK, 69 STUDIO; 12 LIVE-ONLY). ChatGPT did not fully reproduce that report.
 
-**ChatGPT focused independent verification (2026-12-26):** four changed Luau modules compiled successfully (Config, ProfileSchema, DataTests, CoreTests). A separate Edit-DataModel MOCK harness executed the current Config and ProfileSchema: **17 PASS, 0 FAIL**, covering the seven hauling rows, deep freezing, all 45 legacy migrations, monotonic/rate-preserving mapping, normal nested values, acceptance of nested buffers, and rejection of 11 malformed serialization cases. This is focused MOCK evidence, not a complete Phase 0 suite.
+**ChatGPT focused independent verification (2026-12-26):** four changed Luau modules compiled successfully (Config, ProfileSchema, DataTests, CoreTests); DataTests also compiled after correcting its legacy expectation. A separate Edit-DataModel MOCK harness executed the current Config and a fresh ProfileSchema module: **17 PASS, 0 FAIL**, covering the seven hauling rows, deep freezing, all 45 legacy migrations, monotonic/rate-preserving mapping, normal nested values, acceptance of nested buffers, and rejection of 11 malformed serialization cases. This is focused MOCK evidence, not a complete Phase 0 suite.
 
-The attempted Play run was interrupted by a Rustudio web-session disconnect and reopened the older saved place. The updated Play-mode Phase 0 harness has not been verified. The latest Rustudio session reports `unsaved_changes=true`; treat the cloud save/re-open state as UNVERIFIED.
+The full Studio Play Phase 0 harness did run in the isolated test place after the source updates. Result: **278 PASS, 1 FAIL, 12 SKIP**. The only failure was the old DataTests fixture `v1 progress carries over...`, which still expected the retired count-based migration to produce level 3. For that fixture (stationTier 4, Run Multiplier level 2), the legacy output is 15 × 1.5 = 22.5 SP/haul, so the lowest preserving current level is level 4 (30 SP/haul). The fixture expectation and description were corrected to level 4 in Rustudio and synchronized to this branch. **The full Studio Play harness has not yet been rerun after that test correction.**
 
-**UNVERIFIED:** full Studio Play suite on this exact source, confirmed saved-state re-open, real persistence, two servers on one save, shutdown saves, analytics delivery, real receipts, real remote traffic, six players and phone frame rate. No live profile or purchase test was performed.
+Rustudio disconnected/backgrounded during the subsequent backup step. The latest readable session before disconnection was Edit mode, place version 67, `unsaved_changes=true`; a local copy had already been created before the stale assertion was fixed, so it does not contain the final DataTests correction. Confirmed cloud save/re-open of the current final state remains UNVERIFIED.
+
+**UNVERIFIED:** rerun of full Studio Play after the test correction, confirmed saved-state re-open, real persistence, two servers on one save, shutdown saves, analytics delivery, real receipts, real remote traffic, six players and phone frame rate. No live profile or purchase test was performed.
 
 ## 5. Changed files (against `main`)
 
