@@ -49,7 +49,7 @@ The test file is committed on the branch, but **the repository unittest file has
 ### Follow-up source-review fixes — 2026-12-26
 
 A second source-level review found two extreme-input overflow paths in the same non-combat helpers:
-- `walk_speed()` previously multiplied a very large finite speed-point input by the speed range before dividing, allowing an intermediate infinity. It now computes the bounded ratio first, avoiding that overflow.
+- `walk_speed()` previously multiplied a very large finite speed-point input by the speed range before dividing, allowing an intermediate infinity. It now computes the bounded ratio first and clamps just below 48 so extreme floating-point rounding cannot violate the existing strict-below-cap invariant.
 - `haul_points()` now rejects a non-finite result if a finite but excessively large paid multiplier overflows the points calculation.
 - Added two regression cases covering extreme finite speed points and overflowing paid multipliers. The repository suite now contains **37 test methods**.
 
