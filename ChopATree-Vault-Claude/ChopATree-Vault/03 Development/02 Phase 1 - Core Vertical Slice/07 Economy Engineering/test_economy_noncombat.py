@@ -169,6 +169,26 @@ class NonCombatEconomyTests(unittest.TestCase):
                 )
                 self.assertLessEqual(abs(model.TOTEM_PRICE[index] / expected - 1), 0.03)
 
+    def test_totem_payback_is_explicitly_only_a_six_tree_assumption(self):
+        self.assertEqual(model.TOTEM_TREES, 6)
+        # D45 still leaves the physical radius and ownership/copy caps OPEN.
+
+    def test_weather_priority_model_yields_expected_event_rate(self):
+        miss_probability = 1.0
+        events_per_hour = []
+        for _, probability in model.WEATHER:
+            events_per_hour.append(12 * miss_probability * probability)
+            miss_probability *= 1 - probability
+        total_events = sum(events_per_hour)
+        self.assertAlmostEqual(total_events, 4.69236, places=5)
+        self.assertAlmostEqual(total_events * model.STRIKE_CHANCE, 1.17309, places=5)
+
+    def test_integrated_hauling_candidate_price_total(self):
+        self.assertEqual(sum(row[0] for row in model.SPEED), 113_136_000_000)
+
+    def test_coin_pack_has_no_unapproved_minimum_floor(self):
+        self.assertEqual(model.pack_coins(0, 9), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
