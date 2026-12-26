@@ -2,7 +2,7 @@
 
 - Updated `fmt()` so a milestone that is not reached inside the 60-day simulation horizon prints `>60`, not the internal `999` sentinel.
 - Added a 50th repository regression test verifying the output contains `>60` and not `999` for unreached milestones.
-- PR #87 head run #51898537664 passed Python compilation, **52 model integrity checks**, and **50 repository unit tests**. The formatting-only replay of the 200-seed report was still in progress at the time of this note.
+- PR #87 head run #51898537664 completed successfully: Python compilation PASS, **52 model integrity checks**, **50 repository unit tests**, and the 200-seed progression report PASS. The Option B Slow-profile Amber result now renders as `57 (53–>60)` instead of exposing the internal `999` sentinel.
 - The unmodified progression simulation completed successfully in prior runs #51897548195 and #51898188060. No underlying progression calculations or model values changed in this display-only fix.
 
 ---
