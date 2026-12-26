@@ -265,7 +265,7 @@ Do not start economy gameplay implementation until all of the following are true
 | 2026-12-26 | FORMULA INVENTORY, CALCULATIONS AND SIMULATIONS | [[Economy Values]], `economy_model.py`, [[Economy Simulation Results]], [[Economy Implementation Handoff]]. Egg and pet content not invented. |
 | 2026-12-26 | INDEPENDENT REVIEW — CLAUDE | A second Claude agent reviewed the maths; findings fixed above. ChatGPT review was subsequently completed separately. |
 | 2026-12-26 | INDEPENDENT REVIEW — CHATGPT | Complete; see [[ChatGPT Independent Economy Review 2026-12-26]]. Material model defects, missing boundary/sensitivity coverage and unresolved owner decisions remain; the economy foundation is NOT ACCEPTED and needs correction/re-run. |
-| 2026-12-26 | NON-COMBAT CORRECTION PASS — PARTIAL | Candidate helper corrections and 37-case test file on `fix/economy-model-review-findings-2026-12-26`; isolated formula harness 31 PASS / 0 FAIL / 0 ERROR. Full module and repository unittest remain unexecuted; E-01/E-02/E-05/E-09 remain OPEN. See [[Noncombat Economy Helper Correction and Verification 2026-12-26]]. |
+| 2026-12-26 | NON-COMBAT CORRECTION PASS — PARTIAL | Candidate helper corrections on `fix/economy-model-review-findings-2026-12-26`; direct CI verification: `py_compile` PASS, `--no-sim` integrity checks 47 PASS / 0 FAIL, repository unit tests 37 PASS / 0 FAIL (GitHub Actions run #51896336760, Python 3.12.16). Full progression report/simulation and E-01/E-02/E-05/E-09 remain OPEN. See [[Noncombat Economy Helper Correction and Verification 2026-12-26]]. |
 | Pending | OWNER ACCEPTANCE | No economy implementation is authorized yet. |
 
 ## 12. Source hierarchy
