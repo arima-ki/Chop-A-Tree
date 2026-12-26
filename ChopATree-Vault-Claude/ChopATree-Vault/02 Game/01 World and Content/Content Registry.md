@@ -137,6 +137,6 @@ The owner approved the audio cue inventory below. Asset files, sound IDs, rights
 - **Animations:** swing axe, swing bat, stump carry idle/walk, hauling pose/loop, ragdoll/fling, plant, Colossal event stages/collapse.
 - **UI assets:** HUD, toasts, specimen/tree cards, Index screens, leaderboard display, future shop interfaces (NOT APPROVED yet), Pet Index/equipped-pet presentation (design approved; content open).
 - **VFX:** hit/fall effects, Greedmark beacon, fling trail, weather/struck area, totem cues, Colossal event pillar/tremor/stages, mutation transformations.
-- **Models:** biome kits, ordinary trees by rarity, stumps, seeds, axes, bat, shovel, hauling station, seed machine, four shop buildings, hidden totems, pedestals, Colossal event hero assets.
+- **Models:** biome kits, ordinary trees by rarity, stumps, seeds, axes, bat, shovel, hauling station, seed machine, four shop buildings, hidden totems, Colossal event hero assets.
 
 Visual models, placement, animation and VFX remain owner/modeler work under D38. Use the appropriate asset review and approval workflow before importing, uploading or saving assets.
