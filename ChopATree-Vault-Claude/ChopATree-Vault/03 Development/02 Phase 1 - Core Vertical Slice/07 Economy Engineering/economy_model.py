@@ -160,7 +160,9 @@ def walk_speed(level, sp):
         raise ValueError("speed level must be an integer from 0 to 6")
     sp = _finite_nonnegative(sp, "speed points")
     base = SPEED[level][2]
-    return base + (WALK_CAP - base) * sp / (sp + SP_HALF)
+    # Divide first: multiplying a huge but finite `sp` by the speed range can overflow.
+    fraction = sp / (sp + SP_HALF)
+    return base + (WALK_CAP - base) * fraction
 
 def carry_speed(level, sp, stump_tier):
     _tier(stump_tier, "stump tier")
@@ -170,7 +172,10 @@ def haul_points(level, paid_mult=1):
     if isinstance(level, bool) or not isinstance(level, int) or not 0 <= level < len(SPEED):
         raise ValueError("speed level must be an integer from 0 to 6")
     paid_mult = _finite_nonnegative(paid_mult, "paid speed multiplier")
-    return SPEED[level][1] * max(1.0, paid_mult)
+    points = SPEED[level][1] * max(1.0, paid_mult)
+    if not math.isfinite(points):
+        raise ValueError("haul points must remain finite")
+    return points
 
 def pack_coins(income_per_s, hours):
     income_per_s = _finite_nonnegative(income_per_s, "passive income")
