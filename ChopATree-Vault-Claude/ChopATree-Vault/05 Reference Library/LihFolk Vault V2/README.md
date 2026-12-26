@@ -29,9 +29,9 @@ These are listing counts and reported file sizes. They are not byte-level integr
 
 ### AI Agent Knowledge — PARTIAL
 
-**27 of 1,524 source files mirrored (path match verified against the recursive Dropbox listing).** The 27 include gameplay/inventory/progression/economy/RNG/pet/shop/buff notes; data recovery, autosave and migration; remotes and remote fuzzing; testing and MicroProfiler; Blender modelling/export; animation authoring; VFX; sound; collision geometry; mobile optimization; AI-tool evaluation; and automated Luau audit guidance.
+**35 of 1,524 source files mirrored (path match verified against the recursive Dropbox listing).** The 35 include gameplay/inventory/progression/economy/RNG/pet/shop/buff notes; data recovery, autosave and migration; remotes and remote fuzzing; testing and MicroProfiler; Blender modelling/export; animation authoring; VFX; sound; collision geometry; mobile optimization; leaderboards; analytics; pricing curves; policy/compliance; onboarding; weather; live operations; AI-tool evaluation; and automated Luau audit guidance.
 
-**1,497 files remain:** 1,430 Markdown notes and 67 non-Markdown assets (29 PNG, 11 PY, 9 FBX, 9 BLEND, 9 GLB). Binary/source-asset transfer still needs a separate binary-safe route and integrity verification. No model, blend file, FBX, GLB, image or script asset is claimed to be imported or tested.
+**1,489 files remain:** 1,422 Markdown notes and 67 non-Markdown assets (29 PNG, 11 PY, 9 FBX, 9 BLEND, 9 GLB). Binary/source-asset transfer still needs a separate binary-safe route and integrity verification. No model, blend file, FBX, GLB, image or script asset is claimed to be imported or tested.
 
 ### AI Agent Skills — EMPTY SOURCE
 
