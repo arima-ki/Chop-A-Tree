@@ -582,7 +582,14 @@ def summary(profile, runs=200, **kw):
         out[axe] = (d[len(d) // 10], int(statistics.median(d)), d[(9 * len(d)) // 10])
     return out
 
-def fmt(c): return " | ".join(f"{m} ({lo}-{hi})" for lo, m, hi in (c[a] for a in (2, 3, 4, 5, 6)))
+def fmt(c, day_limit=60):
+    def show_day(day):
+        return f">{day_limit}" if day >= 999 else str(day)
+
+    return " | ".join(
+        f"{show_day(m)} ({show_day(lo)}–{show_day(hi)})"
+        for lo, m, hi in (c[a] for a in (2, 3, 4, 5, 6))
+    )
 
 def report(runs=200):
     print("## Day each axe is reached: median (10th-90th percentile)\n")
