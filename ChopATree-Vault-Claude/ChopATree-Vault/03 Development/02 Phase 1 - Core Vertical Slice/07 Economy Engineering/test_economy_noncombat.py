@@ -314,6 +314,16 @@ class NonCombatEconomyTests(unittest.TestCase):
         self.assertEqual(model.paying_tier(6, 3), 3)
         self.assertEqual(model.paying_tier(3, 6), 3)
 
+    def test_d57_pair_cooldown_blocks_repeat_progression_credit_within_30_minutes(self):
+        self.assertTrue(model.theft_pair_credit_allowed(None, 1000))
+        self.assertFalse(model.theft_pair_credit_allowed(1000, 2799))
+        self.assertTrue(model.theft_pair_credit_allowed(1000, 2800))
+
+    def test_d57_notorious_requires_two_completed_qualifying_thefts(self):
+        self.assertFalse(model.notorious_eligible(0))
+        self.assertFalse(model.notorious_eligible(1))
+        self.assertTrue(model.notorious_eligible(2))
+
     def test_sensitivity_scenarios_cover_required_plot_and_progression_inputs(self):
         values = model.sensitivity_values()
         self.assertGreater(values["midgame_seven_t3_trees"], values["midgame_six_t3_trees"])
