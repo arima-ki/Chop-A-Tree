@@ -61,9 +61,6 @@ Future conversion system: preserve approved stump-to-seed provenance and current
 ## S8 — Plots, planting and shovel
 Six fixed plots, one owner per plot. Server validates planting ownership, clear ground and placement. The shovel destroys a planted tree and returns nothing. No storage. Discovery history is independent of inventory and planted specimens.
 
-## S9 — Base showcase
-Pedestals display non-producing replicas of Index-recorded specimens. Their unlock/reward behavior follows the Tree Index milestone specification. They are not inventory items and cannot be sold.
-
 ## S10 — Tree income
 Trees produce passive coins per second. Server calculates total plot income and saved/offline accrual. Mutation multipliers stack multiplicatively on the affected tree's base income. The complete rarity-by-mutation matrix is still required before Config implementation.
 

@@ -1,16 +1,14 @@
 ---
-title: Field Specification - Index and Showcase
-tags: [game, field, index, collection, showcase, leaderboards, pedestals]
+title: Field Specification - Index and Leaderboards
+tags: [game, field, index, collection, leaderboards]
 updated: 2026-12-26
 authority: Master Guide v1.4; Decisions D32-D33, D46-D47; later owner clarifications
 ---
 
-# Field 11 — Index and Showcase
+# Field 11 — Index and Leaderboards
 
 > [!important] Purpose
-> This page separates three different things: the specimen card, the Index collection interface and a physical pedestal. They are not interchangeable.
->
-> This is the full design specification. UI, rewards, persistent records and leaderboard behavior must still be verified in implementation.
+> This page specifies the specimen information card, Index collection interfaces, discovery/milestone rules and global leaderboards. These are design requirements; implementation and verification remain separate.
 
 ## 1. Terminology
 
@@ -19,7 +17,6 @@ authority: Master Guide v1.4; Decisions D32-D33, D46-D47; later owner clarificat
 | **Specimen card** | Compact UI card summarizing one current specimen | Not a physical stand, inventory slot or planted tree |
 | **Tree Index** | Persistent collection record of species and mutation discoveries | Not the current stump/seed inventory |
 | **Pet Index** | Collection presentation for owner-supplied pet content | Not permission to invent pets |
-| **Pedestal** | Physical plot display stand showing a non-producing trophy replica of a best Index-recorded specimen | Not a functional tree, income source or inventory item |
 | **Leaderboard** | Global ranked display of approved player metrics | Not a seasonal/server challenge board |
 
 ## 2. Tree Index — discovery rules
@@ -124,22 +121,7 @@ A compact right-side panel is reserved for equipped pets, not the full collectio
 
 Pet state and benefits are server-owned. No pet should be shown until the owner has supplied actual content and the player has a real approved ownership/equip state. Maximum equipped-pet capacity remains OPEN.
 
-## 7. Pedestals — physical trophy showcase
-
-Pedestals are physical display stands placed on the player's plot.
-
-They:
-- show a **non-producing trophy replica** of the player's best Index-recorded specimen;
-- unlock through approved Index milestones;
-- are never sold;
-- do not produce coins;
-- are not functional planted trees;
-- are not inventory items;
-- do not create a duplicate usable specimen.
-
-The actual specimen remains governed by inventory/plot state. The pedestal shows a trophy representation for visitors and the owner. Exact pedestal count, model dimensions, display slot layout and the detailed “best specimen” ranking/tie rules must be taken from the current approved UI/asset specification if supplied; do not infer them from the display concept.
-
-## 8. Four permanent global leaderboards (D47)
+## 7. Four permanent global leaderboards (D47)
 
 The boards are permanent global boards, across servers. There are no weekly, seasonal or server-specific challenge resets.
 
@@ -159,7 +141,7 @@ Rules:
 - The server computes the metric; clients cannot submit or alter board scores.
 - Cross-server persistence/recovery and OrderedDataStore budgets require real technical testing.
 
-## 9. Presentation references and UX constraints
+## 8. Presentation references and UX constraints
 
 Approved Index direction:
 - locked silhouette and unlocked proper tree image/model;
@@ -175,8 +157,8 @@ Approved HUD direction:
 
 Do not build shop interfaces from this Index approval. Shop UI remains separately NOT APPROVED.
 
-## 10. Sources and dependencies
+## 9. Sources and dependencies
 
-- Master Guide v1.4 S9, S16, S17; §§5.6, 5.13 and 8.5–8.7.
+- Master Guide v1.4 S16–S17; §§5.6 and 8.5–8.7.
 - Decisions D32, D33, D46 and D47.
 - [[03 Trees and Specimens]], [[04 Stump Extraction and Combat]], [[09 Shops and Coin Economy]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]], [[15 UX, Analytics and Mobile Performance]].

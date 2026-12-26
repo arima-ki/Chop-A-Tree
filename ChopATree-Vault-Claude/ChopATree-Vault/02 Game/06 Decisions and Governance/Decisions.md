@@ -4,7 +4,7 @@ tags:
   - game
   - decisions
 created: 2026-12-12
-source: owner decisions D1-D55; delegated decisions D56-D58 and 2026-12-26 finalizations recorded in Master Guide v1.4
+source: owner decisions D1-D55 and D59; delegated decisions D56-D58 and 2026-12-26 finalizations recorded in Master Guide v1.4
 ---
 
 # Decisions
@@ -171,3 +171,10 @@ D32–D33 supersede only the former Encyclopedia naming/presentation and the abs
 - Previous two-pack / 2-hour-small / 9-hour-large coin-pack schedule is superseded by D52's five requested price points and 9-hour income basis, pending final grant approval.
 - Earlier separate Claude/ChatGPT role split is revised by D54's combined Codex task scope, without removing the one-writer and one-Studio-editor safeguards.
 - D36's earlier deferral of shops from the current map batch is partially superseded by D53: the four shop building placements are approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred; shop interfaces remain unapproved. D38 visual-asset ownership remains in force.
+
+
+## Owner rejection — 2026-12-26
+
+| ID | Owner decision | Status / boundary |
+|---|---|---|
+| D59 | The proposed base pedestal/showcase system is rejected and removed from Chop A Tree. It must not be part of gameplay, Index rewards, plot contents, saved data, remotes, models, UI or implementation requirements. | REJECTED / REMOVED. Do not reintroduce without a new explicit owner decision. This does not reject the Tree Index, its discovery/milestone rewards, or specimen information cards. |
