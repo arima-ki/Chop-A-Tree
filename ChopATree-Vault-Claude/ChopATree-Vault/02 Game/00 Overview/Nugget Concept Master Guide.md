@@ -71,7 +71,7 @@ Only this guide is the current design authority. Do not use older Master Guide v
 5. Clear value: three Robux product types, each disclosed and fair, and a satisfying free game.
 6. One game, two platforms: same rules, speed and fairness on PC and mobile.
 
-**Originality.** Borrowed conventions: carry-and-steal bases and garden plots. Differentiators: physical extraction, stump provenance (the Notorious mutation), the stump-to-specimen pipeline, the base showcase, rare-tree spectacles. Avoided: another game's mutation names and the rejected tree heart mechanic.
+**Originality.** Borrowed conventions: carry-and-steal bases and garden plots. Differentiators: physical extraction, stump provenance (the Notorious mutation), the stump-to-specimen pipeline, the Tree Index, rare-tree spectacles. Avoided: another game's mutation names and the rejected tree heart mechanic.
 
 ## 2. What changed in v1.0
 
@@ -409,7 +409,7 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | queue | Seed machine queue |
 | onboarding, stats | Step reached, counters |
 
-**Version 2 compatibility rule (2026-12-17):** v1→v2 creates missing `treeIndex` and `petIndex` tables without replacing existing Index records. If a v1 profile contains the legacy `encyclopedia` field, migration preserves it unchanged; new v2 profiles do not create that field and new systems must write to `treeIndex`. The exact legacy persisted record shape is not verified, so no conversion is attempted until a representative non-production fixture exists. `petIndex` is a schema placeholder only; pet content, acquisition and equipment contracts remain OPEN for owner-led production. Do not infer an implementation schema or create pet ownership fields until the owner supplies the pet/equipment rules. The migration runs before ProfileStore `Reconcile()` so a missing version cannot be silently replaced by the current template version.
+**Version 2 compatibility rule (2026-12-17; D59 rejection):** v1→v2 creates missing `treeIndex` and `petIndex` tables without replacing existing Index records. If a v1 profile contains the legacy `encyclopedia` field, migration preserves it unchanged; new v2 profiles do not create that field and new systems must write to `treeIndex`. The exact legacy persisted record shape is not verified, so no conversion is attempted until a representative non-production fixture exists. Any old `plot.pedestals` key is now obsolete, ignored by gameplay, omitted from new profile templates and not validated as a required field. Do not delete or rewrite that legacy field in existing player saves as part of this documentation/code cleanup; a separate tested, versioned data migration would be required if physical removal from stored profiles is ever necessary. `petIndex` is a schema placeholder only; pet content, acquisition and equipment contracts remain OPEN for owner-led production. Do not infer an implementation schema or create pet ownership fields until the owner supplies the pet/equipment rules. The migration runs before ProfileStore `Reconcile()` so a missing version cannot be silently replaced by the current template version.
 
 ### 7.3 Remotes
 Every remote goes through Net: check sender, types, ranges, then rate limit. The server re-checks everything.
@@ -499,7 +499,7 @@ Rarity label, then the name (mutation, size, species), then income per second, t
 ### 8.6 Asset checklists
 **Approved audio cue inventory (assets not yet created/verified):** chop hit, tree fall, stump pickup, bat swing, bat hit, fling, lobby entry, conversion tick, plant, income tick, purchase, four weather stings, spectacle horn, Colossal stage sounds, discovery chime, HUD taps and map background audio. Chop echo is local-only and its sound-design details remain DRAFT.
 
-**Visual/animation asset requirements:** swing axe, swing bat, carry (idle/walk), hauling animation, ragdoll/fling, plant, Colossal event stages/collapse; hit/fall effects, weather, totem indicators, Colossal pillar/tremor, mutation transformations; biome kits, ordinary trees, stumps, seeds, axes, bat, shovel, hauling station, seed machine, four shop buildings, totems, pedestals and Colossal hero kit.
+**Visual/animation asset requirements:** swing axe, swing bat, carry (idle/walk), hauling animation, ragdoll/fling, plant, Colossal event stages/collapse; hit/fall effects, weather, totem indicators, Colossal pillar/tremor, mutation transformations; biome kits, ordinary trees, stumps, seeds, axes, bat, shovel, hauling station, seed machine, four shop buildings, totems and Colossal hero kit.
 
 **UI inventory:** HUD, toasts, specimen/tree cards, Tree Index, Pet Index presentation, equipped-pet display, leaderboards, goals and offline earnings display. Shop interfaces/windows and any Robux catalog screen require separate owner approval; the four shop building placements do not approve their UI.
 
@@ -550,7 +550,7 @@ Daily/weekly goals and event-calendar framework are separate from the removed se
 | 1 | Core vertical slice | Lobby, six fixed plots and six-biome map foundation, followed by the complete extraction loop | World foundation started 2026-12-18; local six-plot allocator implemented; repaired GLB import and physical map remain unverified |
 | 2 | Competitive stability | Stump recovery and anti-grief hold in six-player tests; saves survive | Not started |
 | 3 | Progression and economy | Six coin-only axes; integrated six-level permanent hauling/speed progression; plot expansion; hidden biome totems; approved Speed, Coin and Luck products work; economy re-run | Not started |
-| 4 | Signature spectacle | Rare trees, the mutation showcase and one Colossal Tree Event work on the baseline phone | Not started |
+| 4 | Signature spectacle | Rare trees and one Colossal Tree Event work on the baseline phone | Not started |
 | 5 | Collection and social | Tree Index, Pet Index presentation and four global leaderboards work | Not started; server challenges are not included for now |
 | 6 | Expansion and live operations | More species, World Tree Siege, Golden Tree Rush, seasons | Not started |
 
