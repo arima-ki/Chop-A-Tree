@@ -3,9 +3,9 @@
 Run from this folder:
     python -m unittest -v test_economy_noncombat.py
 
-This file deliberately avoids the model's axe/chop progression simulation and
-does not select any OPEN coin-pack, totem-ownership, Colossal, or paid-product rule.
-It tests arithmetic helpers and numerical boundaries only.
+This file tests deterministic economy helpers and numerical boundaries. It includes the
+finalized D43-D58 design decisions but does not claim Roblox Studio, DataStore, purchase,
+global leaderboard, multiplayer or LIVE verification.
 """
 import itertools
 import math
@@ -109,24 +109,29 @@ class NonCombatEconomyTests(unittest.TestCase):
             model.COIN_CAP,
         )
 
-    def test_coin_pack_exact_fit_is_allowed(self):
+    def test_coin_pack_exact_fit_is_identified(self):
         self.assertTrue(model.pack_fits(model.COIN_CAP - 100, 100))
 
-    def test_coin_pack_one_coin_over_cap_is_refused(self):
-        self.assertFalse(model.pack_fits(model.COIN_CAP - 100, 101))
+    def test_paid_coin_pack_overflow_is_preserved_as_pending_remainder(self):
+        self.assertEqual(model.split_paid_grant(model.COIN_CAP - 100, 250), (100, 150))
 
-    def test_both_coin_pack_schedules_remain_candidates_not_a_selection(self):
-        guide = model.PACK_HOURS_CANDIDATES["Master Guide proposal (50 R = 9 h)"]
-        prior = model.PACK_HOURS_CANDIDATES["Previous model proposal (300 R = 9 h)"]
-        self.assertEqual(guide[50], 9.0)
-        self.assertEqual(guide[1000], 180.0)
-        self.assertEqual(prior[300], 9.0)
-        self.assertEqual(prior[1000], 30.0)
+    def test_paid_coin_pack_that_fits_has_no_remainder(self):
+        self.assertEqual(model.split_paid_grant(1_000, 250), (250, 0))
 
-    def test_coin_pack_arithmetic_at_322000_coins_per_second(self):
-        self.assertEqual(model.pack_coins(322_000, 9), 10_432_800_000)
-        self.assertEqual(model.pack_coins(322_000, 180), 208_656_000_000)
-        self.assertEqual(model.pack_coins(322_000, 30), 34_776_000_000)
+    def test_coin_pack_300_robux_is_the_nine_hour_anchor(self):
+        self.assertEqual(model.coin_pack_grant(322_000, 300), 10_432_800_000)
+
+    def test_coin_pack_payouts_follow_approved_robux_scaling(self):
+        grants = [model.coin_pack_grant(322_000, price) for price in model.PACKS_ROBUX]
+        self.assertEqual(grants, [1_738_800_000, 3_477_600_000, 10_432_800_000, 17_388_000_000, 34_776_000_000])
+
+    def test_coin_pack_minimum_is_600_coins_per_robux(self):
+        grants = [model.coin_pack_grant(0, price) for price in model.PACKS_ROBUX]
+        self.assertEqual(grants, [30_000, 60_000, 180_000, 300_000, 600_000])
+
+    def test_coin_pack_rejects_unapproved_price(self):
+        with self.assertRaises(ValueError):
+            model.coin_pack_grant(100, 75)
 
     def test_negative_coin_pack_income_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -150,14 +155,20 @@ class NonCombatEconomyTests(unittest.TestCase):
             model.offline_coins(1, 10**1000)
 
     def test_zero_colossal_top_damage_does_not_divide_by_zero(self):
-        # The eligibility threshold itself remains provisional under D48.
-        self.assertEqual(model.colossal_coins(100, 3, 5, 0, 100), 0)
+        self.assertEqual(model.colossal_coins(100, 3, 10, 0, 100), 0)
+
+    def test_colossal_requires_ten_percent_of_maximum_event_hp(self):
+        self.assertEqual(model.colossal_coins(100, 3, 9, 50, 100), 0)
+        self.assertGreater(model.colossal_coins(100, 3, 10, 50, 100), 0)
+
+    def test_colossal_top_contributor_receives_thirty_income_minutes(self):
+        self.assertEqual(model.colossal_coins(100, 3, 50, 50, 100), model.reward_coins(30, 100, 3))
 
     def test_bloodmoon_probability_compounds_to_twenty_percent_per_hour(self):
         per_roll = model.WEATHER[0][1]
         self.assertAlmostEqual(1 - (1 - per_roll) ** 12, 0.20, places=12)
 
-    def test_totem_prices_match_candidate_payback_formula_under_six_tree_assumption(self):
+    def test_totem_prices_match_delegated_payback_formula_under_six_tree_assumption(self):
         for index in range(6):
             with self.subTest(totem=index + 1):
                 expected = (
@@ -171,7 +182,8 @@ class NonCombatEconomyTests(unittest.TestCase):
 
     def test_totem_payback_is_explicitly_only_a_six_tree_assumption(self):
         self.assertEqual(model.TOTEM_TREES, 6)
-        # D45 still leaves the physical radius and ownership/copy caps OPEN.
+        self.assertEqual(model.TOTEM_MAX_COPIES, 2)
+        # D45 ownership and copy caps are final; map radius and actual coverage remain unverified.
 
     def test_weather_priority_model_yields_expected_event_rate(self):
         miss_probability = 1.0
@@ -193,30 +205,30 @@ class NonCombatEconomyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             model.haul_points(6, 1e308)
 
-    def test_integrated_hauling_candidate_price_total(self):
+    def test_integrated_hauling_final_price_total(self):
         self.assertEqual(sum(row[0] for row in model.SPEED), 113_136_000_000)
 
-    def test_coin_pack_has_no_unapproved_minimum_floor(self):
+    def test_raw_income_hours_helper_has_no_product_floor(self):
         self.assertEqual(model.pack_coins(0, 9), 0)
 
 
     def test_ungated_plot_income_uses_tree_tier_without_axe_income_gate(self):
         plot = [(3, 0, 1.0, ())]
         owned = [0] * 7
-        self.assertEqual(model.plot_income(plot, 1, owned), model.base_rate(3))
+        self.assertEqual(model.plot_income(plot, 1, owned), model.base_rate(1))
         self.assertEqual(model.plot_income(plot, 1, owned, gated=False), model.base_rate(3))
         self.assertEqual(model.plot_income(plot, 1, owned, gated=True), model.base_rate(1))
 
-    def test_tree_income_defaults_to_ungated_v1_4_baseline(self):
-        self.assertEqual(model.tree_income(3, 1, 0, 1.0), model.base_rate(3))
-        self.assertEqual(model.tree_income(3, 1, 0, 1.0, gated=True), model.base_rate(1))
+    def test_tree_income_defaults_to_d56_owned_axe_tier(self):
+        self.assertEqual(model.tree_income(3, 1, 0, 1.0), model.base_rate(1))
+        self.assertEqual(model.tree_income(3, 1, 0, 1.0, gated=False), model.base_rate(3))
 
-    def test_simulation_defaults_to_ungated_reference_rule(self):
+    def test_simulation_defaults_to_finalized_d56_gated_rule(self):
         default = model.simulate("Average", 1234, full=False, days=1)
-        explicit = model.simulate("Average", 1234, full=False, rule="ungated", days=1)
+        explicit = model.simulate("Average", 1234, full=False, rule="gated", days=1)
         self.assertEqual(default, explicit)
 
-    def test_candidate_rarity_hp_adds_chop_time_before_delivery(self):
+    def test_finalized_d58_rarity_hp_adds_chop_time_before_delivery(self):
         self.assertEqual(model.rarity_chop_extra_seconds(3, 3, 0), 0)
         self.assertGreater(model.rarity_chop_extra_seconds(3, 3, 1), 0)
         self.assertGreater(
@@ -240,7 +252,7 @@ class NonCombatEconomyTests(unittest.TestCase):
 
     def test_simulation_farm_policy_is_independent_from_income_gate(self):
         default = model.simulate("Average", 4321, full=False, days=1)
-        explicit = model.simulate("Average", 4321, full=False, rule="ungated", farm_policy="axe_tier", days=1)
+        explicit = model.simulate("Average", 4321, full=False, rule="gated", farm_policy="axe_tier", days=1)
         self.assertEqual(default, explicit)
 
     def test_simulation_can_disable_unmeasured_goal_completion_assumption(self):
@@ -249,9 +261,16 @@ class NonCombatEconomyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             model.simulate("Average", 1234, goals="always")
 
-    def test_index_has_approved_milestone_markers_but_no_reward_amounts(self):
+    def test_index_has_approved_milestone_markers_and_reward_minutes(self):
         self.assertEqual(model.INDEX_MILESTONES, (25, 50, 75, 100))
-        self.assertFalse(hasattr(model, "INDEX_REWARD_MIN"))
+        self.assertEqual(model.INDEX_REWARD_MIN, {25: 30, 50: 60, 75: 120, 100: 240})
+
+    def test_index_reward_helper_uses_income_basis_and_milestone_minutes(self):
+        self.assertEqual(model.index_reward_coins(25, 0, 3), model.reward_coins(30, 0, 3))
+
+    def test_index_reward_rejects_unknown_milestone(self):
+        with self.assertRaises(ValueError):
+            model.index_reward_coins(10, 100, 3)
 
     def test_sensitivity_scenarios_cover_required_plot_and_progression_inputs(self):
         values = model.sensitivity_values()
