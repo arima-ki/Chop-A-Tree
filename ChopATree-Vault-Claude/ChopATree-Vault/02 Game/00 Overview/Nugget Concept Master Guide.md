@@ -6,13 +6,14 @@ tags:
   - design
 version: 1.4
 created: 2026-12-15
+updated: 2026-12-26
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner-approved decisions D1-D55 and explicit owner instructions through 2026-12-21
+source: owner-approved D1-D55 plus owner-delegated decisions D56-D57 through 2026-12-26
 ---
 
 # Chop A Tree: Master Guide v1.4
 
-Version 1.4 is the sole active readable design authority for Chop A Tree. It incorporates owner-approved design changes through 2026-12-21, including the six-tier tree/pet rarity ladder, stump expiry rules, open-world biome bat targeting, the reopened Egg Shop, the hidden-biome totem model, the revised Index and global leaderboards, the Colossal Tree Event reward model, mutation stacking, axe and hauling progression decisions, and the Codex role assignment. Earlier guide snapshots are retired from the active vault workflow. The separate v1.0 snapshot file is removed from the current repository; Git commit history remains available for audit and is not rewritten. The previous guide's unprovided prices, probabilities and other numeric data are not guessed; unresolved values are explicitly OPEN or PROPOSED.
+Version 1.4 is the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and delegated decisions D43/D45-D52 plus D56-D57 through 2026-12-26, including the finalized chopping participation rule, integrated six-level progression, hidden totems, Tree Index milestones, global leaderboards, Colossal rewards, mutation matrix and coin-pack formula. Earlier guide snapshots remain retired from the active vault workflow. Unprovided pet/egg content and unresolved visual/map geometry are not invented.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -117,7 +118,7 @@ The server owns game outcomes, economy, inventory, progression and persistence. 
 
 **S2 Ordinary tree spawning.** Server. Trees spawn on timers, never by client request. Every ordinary tree and pet rarity uses this ordered ladder: **Common → Uncommon → Rare → Legendary → Mythical → Secret**. The exact spawn probabilities, HP multipliers and base-income multipliers for all six tiers require a complete six-tier table and must not be inferred from the old four-tier table. Secret is the distinct highest rarity. A 0.01% Secret chance was given only as an example, not an approved final probability. Event trees are excluded from this ladder.
 
-**S3 Chopping and participation — DRAFT / owner review pending.** The client sends swing intent only. The server validates axe ownership/equipped state, cooldown, range, line of sight where applicable, tree-alive state and payload integrity before applying damage. The owner is reopening S3 for later review. A player becomes a contributor only after reaching a specific threshold of the tree's health/damage total; the exact threshold is OPEN. A contributor who disconnects before reward resolution is removed entirely from that tree's reward and participation-credit eligibility. The owner-selection tie-break, damage threshold and all remaining participation rules must be finalized before implementation. **Chop echo — DRAFT suggestion:** for Tier 5–6 trees, after every fifth server-accepted swing by a player, notify only that attacking player's client and locally play a short (approximately 0.4–0.7 s) low woody resonance with a subtle airy echo tail, quieter than the normal chop impact. Do not create a replicated Workspace sound or broadcast it to other players. This is a sound-design proposal, not a final asset specification. The old fall-stage requirements for event trees remain separate from ordinary tree presentation.
+**S3 Chopping and participation — APPROVED rules (D43, D56).** The client sends swing intent only. The server validates equipped axe ownership/tier, cooldown, range, line of sight where applicable, tree-alive state, biome/event eligibility and payload integrity. For ordinary trees, the equipped axe must be at least one tier below the tree tier (`axeTier >= treeTier - 1`). The server derives damage from Config and applies no more than the tree's remaining HP; client-reported damage and overkill never count. A contributor qualifies at 10% of maximum tree HP, using `ceil(maximumHP × 0.10)` as the integer threshold. Only contributors still connected at reward resolution are eligible. The single initial stump award goes to the eligible connected contributor with the most server-applied damage. An exact tie goes to the contributor who first crossed the 10% threshold; a per-tree server action sequence resolves same-tick ties. A disconnected contributor receives no reward or participation credit. If no eligible connected contributor remains, the stump drops unassigned and follows normal carry/theft/expiry rules. Event-tree eligibility remains governed by its event-specific axe/biome rule. Chop echo remains DRAFT and is outside this economy decision.
 
 **S4 Stump lifecycle.** Stump states remain Standing, Dropped, Held and Stored; one stump per player. All stump rarities remain stealable. A stump's uncarried/despawn timer starts immediately when it first becomes Dropped/un-carried. Picking it up stops the timer. Every subsequent drop starts a fresh full timer; time while carried does not count. Current approved lifetimes:
 - Common, Uncommon and Rare stumps: 60 seconds.
@@ -135,21 +136,21 @@ When a stump expires, the stump is destroyed and the source tree that produced i
 
 **S9 Base showcase.** Pedestals show non-producing trophy replicas of the player's best Index-recorded specimens. They unlock through approved Index milestones and are never sold. Exact pedestal unlock/reward presentation follows the Index specification.
 
-**S10 Tree income.** Each planted tree produces coins per second. A plot's passive income is the sum of its planted trees. Income accrual and offline credit are server-authoritative. Mutation multipliers stack multiplicatively as defined in section 5.7. Index base-income display remains a reference value, not the player's effective income.
+**S10 Tree income (D56).** Each planted tree produces coins per second. A plot's passive income is the sum of its planted trees. Income accrual and offline credit are server-authoritative. A planted specimen earns using the lower of its own tree tier and the player's highest owned axe tier. Buying a higher axe automatically raises the income tier of already-planted specimens whose own tier is now eligible; the specimen is not rerolled or lost. Mutation multipliers stack multiplicatively as defined in §5.7. Index base-income display remains a reference value, not the player's effective income.
 
-**S11 Hauling Station and permanent speed progression.** One player-owned station. One completed haul interval is exactly 1.0 second and is fixed; upgrades never shorten it. The integrated hauling/speed progression has a maximum of **6 upgrade levels**. Permanent Speed Points/Run Multiplier progression is not a separate upgrade track from the hauling-station speed upgrades. Upgrades affect the player's normal in-game movement speed, training/progression rate, and hauling output. The resulting speed also influences carrying movement, while the stump's carry slow-down remains active. Exact six-level output/price table, speed curve, carry-speed formula and how the existing paid speed product interacts with the permanent progression need a reconciled Config table before implementation; the former five station tiers plus eight Run Multiplier levels are superseded.
+**S11 Hauling Station and permanent speed progression (D51).** One player-owned station. One completed haul interval is exactly 1.0 second and is fixed; upgrades never shorten it. The integrated progression has six upgrade levels. The final price/output/base-speed table is in §5.9. Upgrades affect normal movement, permanent progression and haul output. Carrying movement uses the permanent WalkSpeed curve with the approved tier-based slowdown in §5.9. Run Multiplier and Speed Points are not a separate upgrade track.
 
-**S12 Speed products.** Paid speed-product rules must be reconciled with the new permanent speed progression before any purchase UI or live product is implemented. Existing receipt/security safeguards remain active. No paid product may bypass server validation.
+**S12 Speed products (D22/D51).** Existing tiers, prices, 60-active-minute duration and stored-time behavior remain unchanged. A paid 2×/4×/6×/8× tier multiplies Speed Points earned on each completed one-second haul only. It does not directly multiply current WalkSpeed, carrying speed, income, damage or combat outcomes. Points earned during paid time become permanent progression. The server calculates all points; the client cannot choose or grant a multiplier. Purchase UI and live activation remain separately gated.
 
 **S13 Shops and purchases.** Four in-world shop placements are approved: Axe Shop, Egg Shop, Speed Multiplier Shop, Equipment Shop. Shop interfaces are not approved. The server-side purchase capability is approved: server resolves the item and price, checks eligibility and funds, deducts and grants atomically without trusting client-supplied amounts. Only the axe prices and hauling progression prices are declared final by the owner; other item lists/prices remain pending owner review. Totems are not Equipment Shop stock; they are found in biome locations.
 
-**S14 Totems.** Totems are hidden within their corresponding biomes and purchased at their discovered location for a fixed coin cost. Cooldown begins after purchase; Tier 1 starts at 2 hours and higher biome tiers have longer cooldowns. Higher biomes provide better totems. Existing approved income/offline-cap effects remain the starting effect reference; size luck and mutation chance remain removed. Exact location, price, higher-tier cooldown, ownership/cap and effect progression details remain OPEN. Totem price rows from the old Equipment Shop model are not current prices.
+**S14 Totems (D45).** Totems remain hidden in their matching biomes and are purchased there with coins. Ownership and purchase cooldowns are per-player. A purchased copy is permanent; each player may own up to two copies of each biome totem. The cooldown starts after purchase and is personal per totem. Final prices, income bonuses and cooldowns are in §5.12. Each copy can affect up to six matching-tier trees in the owner's plot when those trees are within its configured coverage radius. Same-tier overlap counts once per tree. Totem bonuses are personal and do not affect another player's plot. Offline extensions do not add; only the highest owned extension applies, for a maximum 10-hour offline-credit window. Size luck and mutation chance remain removed. Exact world positions and radius dimensions require later spatial validation against the repaired map.
 
-**S15 Mutations and weather.** A tree may hold multiple mutations. Each mutation's income multiplier multiplies that tree's base income; multiple mutations on one tree stack multiplicatively with each other, not additively. Formula: base tree income × tree rarity multiplier × size multiplier × the product of all mutation multipliers × applicable approved totem modifier. The mutation multiplier values are approved, but the current source lacks the complete per-rarity matrix; values are not identical across all tree rarities. Do not reuse one universal multiplier table as if it covered every rarity. The full rarity-by-mutation matrix is an OPEN documentation dependency. Weather luck remains separate from mutation income multipliers.
+**S15 Mutations and weather (D24, D49, D57).** A tree may have different mutation types; each type applies once per specimen and distinct types multiply. The complete rarity-specific matrix is in §5.7. The combined ordinary mutation product is capped at 40× before rarity, size and totem modifiers. A Celestial Colossal specimen is event-exclusive and uses the fixed combined Colossal-base × locked Gigantic-size × Celestial factor of 37.5×; ordinary weather mutations do not also apply to that specimen. Notorious is assigned after two qualifying completed thefts of the same specimen. A qualifying theft requires a successful bat-hit transfer followed by successful lobby delivery. Each unordered player pair contributes at most one counted theft per rolling 30-minute period, in either direction; physical theft remains possible during the cooldown, but Notorious and leaderboard progression credit do not increase. Weather luck remains separate from mutation income.
 
-**S16 Tree Index and Pet Index.** The Index contains Tree Index and Pet Index. Tree Index discovery tracking, species records, mutation records and persistent first-discovery UTC timestamps are APPROVED. Discovery is permanent and separate from current inventory/planted specimens. Collection completion rewards and Index milestone rewards are APPROVED at 25%, 50%, 75% and 100%. Exact reward contents/values and the denominator rules must be recorded in the reward table before implementation. The Pet Index presentation remains approved; pet content, species, abilities, passive values, hatch contents and designs remain OPEN for production. Do not add draft pet concepts to the open production section; the owner will provide content.
+**S16 Tree Index and Pet Index (D46).** The Tree Index records species and mutation types separately when a player successfully secures a stump through lobby delivery. A stolen specimen counts for the player who delivers it. First-discovery UTC timestamps persist and are never overwritten. Overall Tree Index completion counts each distinct launch species once and each distinct launch mutation type once; it does not count every species × mutation combination. The UI may show separate species and mutation sub-progress, but the 25%, 50%, 75% and 100% rewards use one combined overall percentage. The launch denominator is frozen. Later additions use a new versioned collection and do not reduce prior completion or reset earned claims. Milestone rewards equal 30, 60, 120 and 240 minutes of reward-income basis respectively; `rewardCoins = floor(rewardIncomeBasisPerSecond × 60 × rewardMinutes)`, where reward-income basis is the greater of current total passive income and base income for the player's highest owned axe tier. Free rewards are clipped to available room under the 9-quadrillion balance cap and are not queued. Pet Index presentation remains approved; pet content, species, abilities, passive values, hatch contents and designs remain owner-led OPEN production.
 
-**S17 Global leaderboard rankings.** Replace the former ranking/challenge package with global leaderboards. Approved boards: highest speed, most stumps carried, most stumps stolen, and highest total passive income (coins per second across the player's trees). Rankings are global, not server-local, weekly or seasonal. Server challenges are not included for now. Exact ranking metric definitions, tie-breaking, update cadence, retention and OrderedDataStore design are OPEN. Keep unrelated daily/weekly goal rules separate unless explicitly changed.
+**S17 Global leaderboards (D47).** Four permanent global boards remain: highest permanent WalkSpeed, most stumps carried, most stumps stolen and highest current passive income (coins/second). Speed uses the D51 permanent WalkSpeed curve, excluding temporary paid-time multiplier and carrying slowdown; points permanently earned during paid time remain part of the player's actual progression. Carried count increases once per player per unique stump ID after successful lobby delivery. Stolen count increases only after a valid bat-hit transfer and successful lobby delivery, subject to D57. Passive income is the current server-calculated total of planted-tree income, including rarity, size, mutation and applicable totem modifiers, but excluding offline extensions. Equal scores share rank. Permanent counters update only on increase; current income is refreshed after relevant plot changes and throttled to at most one write per player per 60 seconds, plus join/leave reconciliation. Use server-owned global OrderedDataStores. No server challenges or seasonal reset.
 
 **S18 Event types.**
 
@@ -162,9 +163,9 @@ When a stump expires, the stump is destroyed and the source tree that produced i
 - Event HP is calculated at spawn from eligible players' combined damage rate, target time and engagement factor using §5.13. Eligibility follows the event's approved axe-tier/biome rule.
 - Colossal event content is not assigned a Common, Uncommon, Rare, Legendary, Mythical or Secret ordinary rarity.
 
-**Colossal rewards — owner update 2026-12-21.** All event rewards are shared among participants. Individual contribution bonuses are also awarded according to each participant's contribution relative to less-contributing participants. Repeated completions can reward the same player again; claims are not one-time-only. Numerical rewards must be rebalanced against the latest progression and recorded before implementation.
+**Colossal rewards (D48).** A participant qualifies at 10% of maximum event HP in server-applied damage and must remain connected at reward resolution. Each eligible participant receives a shared base reward equal to 10 minutes of reward-income basis, plus a personal contribution bonus of up to 20 minutes: `bonusMinutes = 20 × participantAppliedDamage / highestEligibleAppliedDamage`. Coins are `floor(rewardIncomeBasisPerSecond × 60 × (10 + bonusMinutes))`; reward-income basis is the greater of current total passive income and base income for the player's highest owned axe tier. One physical Colossal stump/specimen is awarded to the highest-damage eligible connected contributor using the D43 tie-break. The single specimen carries Celestial and is not cloned to every participant. Other eligible participants receive the shared coin reward and event participation credit. Each unique event grants at most once per player; later events may reward the same player again.
 
-**Reward-distribution clarification remains OPEN:** the older event rule said the single Colossal stump/specimen went to the winner, while the new owner instruction says all rewards are shared. The precise meaning of shared rewards must state whether the Colossal stump/specimen and Celestial mutation are granted to every eligible participant or whether only the event reward pool is shared while the physical stump remains winner-owned. Do not silently choose one. Reward amounts, contribution bonus curve and eligibility threshold also remain OPEN.
+**Reward distribution is finalized:** the shared reward is the coin reward and participation credit for every eligible contributor; the physical Celestial specimen remains a single object assigned to the highest eligible contributor. No participant receives a duplicate specimen.
 
 Other event types retain their separately marked statuses.
 
@@ -241,13 +242,20 @@ Size odds and luck redistribution must be rechecked against the new rarity table
 
 Displayed odds must be truthful and derived from the real server tables.
 
-### 5.7 Mutations and income stacking
+### 5.7 Mutations and income stacking (D24, D49)
 
-All mutation income multipliers are owner-approved and final in principle. Each multiplier applies to the base income of a tree carrying that mutation. When a tree has more than one mutation, each mutation multiplier is multiplied by the others (multiplicative stacking); do not add mutation bonuses together.
+Ordinary mutation multipliers apply to the tree's base income and stack multiplicatively. Each distinct mutation type may appear only once on a specimen. The combined ordinary mutation product is capped at **×40**; this cap applies to mutation multipliers only, before rarity, size and totem modifiers.
 
-**Formula:** `tree base income × (rarity multiplier) × (size multiplier) × mutationMultiplier₁ × mutationMultiplier₂ … × approved totem modifier`.
+| Mutation | Common | Uncommon | Rare | Legendary | Mythical | Secret |
+|---|---:|---:|---:|---:|---:|---:|
+| Windborne | ×1.50 | ×1.55 | ×1.60 | ×1.65 | ×1.70 | ×1.75 |
+| Gilded | ×2.00 | ×2.10 | ×2.20 | ×2.30 | ×2.40 | ×2.50 |
+| Stormbark | ×3.00 | ×3.20 | ×3.40 | ×3.60 | ×3.80 | ×4.00 |
+| Crimson | ×4.00 | ×4.30 | ×4.60 | ×4.90 | ×5.20 | ×5.50 |
+| Notorious | ×1.25 | ×1.30 | ×1.35 | ×1.40 | ×1.45 | ×1.50 |
 
-The approved values differ by tree rarity. The current v1.3 table stored only one value per mutation and therefore does not contain the required complete rarity-by-mutation matrix. The matrix must be entered from the owner's approved values before Config or implementation work. Do not guess or copy one universal multiplier to every rarity. Weather luck remains an independent size-roll input, not a mutation income multiplier.
+The Common column is already owner-approved under D24. The additional rarity-specific values are finalized under the owner's 2026-12-26 delegation. Notorious is assigned after two qualifying completed thefts of the same specimen, subject to D57. Celestial is not an ordinary matrix row: it is exclusive to the Colossal specimen and has the fixed ×37.5 combined Colossal-base × locked Gigantic-size × Celestial factor described in S15/S18. Weather luck remains an independent size-roll input, not a mutation income multiplier.
+
 
 ### 5.8 Axes
 All six axes are purchased with coins only. There are no additional unlock requirements or mandatory previous-axe purchase gates. Buying a new axe equips/replaces the currently equipped axe. Any axe the player already owns may be re-equipped through the Axe Shop without paying again. Exact ownership/equipped persistence must be checked against the current profile schema before implementation.
@@ -261,19 +269,22 @@ All six axes are purchased with coins only. There are no additional unlock requi
 | 5 Supreme | 810 | 9.7 trillion |
 | 6 Amber | 2,430 | 2.3 quadrillion |
 
-### 5.9 Hauling Station and permanent speed progression
+### 5.9 Hauling Station and permanent speed progression (D51)
 
-The hauling system has one fixed one-second haul interval. The interval is final and never becomes shorter or longer as an upgrade. The integrated permanent speed progression has a maximum of **6 upgrade levels**; Run Multiplier and Speed Points are not a separate upgrade track from the hauling-station speed upgrades.
+The haul interval is fixed at 1.0 second. The integrated permanent system has six upgrade levels; no separate Run Multiplier track exists.
 
-Upgrades affect:
-- normal in-game movement speed;
-- permanent speed/progression gain;
-- hauling output per completed one-second interval;
-- carrying movement, while the stump's carry slow-down still applies.
+| Level | Upgrade price | Speed Points per completed haul | Base WalkSpeed before points |
+|---:|---:|---:|---:|
+| 0 | Free | 1 | 16 |
+| 1 | 36M | 2 | 17 |
+| 2 | 200M | 5 | 18 |
+| 3 | 900M | 12 | 19 |
+| 4 | 4B | 30 | 20 |
+| 5 | 18B | 80 | 21 |
+| 6 | 90B | 240 | 22 |
 
-The owner confirms the six-level upgrade prices are final, but the current vault contains only the old five station-tier prices and eight Run Multiplier levels. Those old tables do not identify the final six prices and must not be copied into Config. The exact six-level table, per-level output, movement-speed curve, carrying-speed formula and interaction with paid speed products must be entered from the owner's final price/value source before implementation.
+Total upgrade price is **113,136,000,000 coins**. `WalkSpeed = (16 + level) + (32 - level) × points / (points + 40,000)`. The result approaches but never reaches 48; implementation must preserve a strict upper bound below 48 for finite inputs. `CarryingSpeed = WalkSpeed × (1 - 0.04 × stumpTier)`, giving a 4% slowdown per stump tier and 24% at Tier 6. Paid Speed multiplies Speed Points earned per completed haul only; see §6.2. This table and these formulas are design authority, not evidence of implementation.
 
-The old WalkSpeed formula and old separate station-tier/Run-Multiplier model are superseded pending the unified six-level table. The former reference-video labels `+2/haul`, `+30/haul`, `+3,000/haul` are visual examples, not approved progression values.
 
 ### 5.10 Pacing targets (APPROVED)
 Average player: Obsidian near day 3, Supreme near day 10, Amber near day 24. The rounded prices land on day 4, day 11 and day 24 in simulation. The old claim "Amber after 24 hours of play" is retired.
@@ -293,21 +304,30 @@ Average player income: day 1 500/s, day 3 375,000/s, day 7 46.9 million/s, day 1
 
 Findings. Progression is calendar-bound: an Active player plays 1.8 times the minutes of an Average player yet reaches Amber only 2 days sooner, so active play pays through better specimens, events and goals, not minutes (R2). The offline cap is the main pacing lever. The model uses only Common Small trees; real specimens add x1.34 on average, so real progression will be faster. Prices are re-solved after the first measured specimen distribution (Phase 3 exit).
 
-### 5.12 Hidden biome totems
+### 5.12 Hidden biome totems (D45)
 
-Totems are no longer sold in the Equipment Shop. Each named totem is hidden at a location inside its corresponding biome. A player who finds it may buy it for a fixed coin amount.
+Totems are hidden in their matching biome and purchased with coins at the discovered location. Ownership and purchase cooldowns are per-player. A purchased copy is permanent. Each player may own up to two copies of each biome totem; the cooldown starts after purchase and applies per player/per totem.
 
-Tier 1 begins with a 2-hour purchase cooldown. Higher biome tiers have longer cooldowns and better totems. Exact coin prices, cooldown duration by tier, purchase ownership/cap rules, and final stat progression are OPEN.
+| Totem | Price | Income bonus | Purchase cooldown | Offline extension |
+|---|---:|---:|---:|---:|
+| Mossroot Idol | 8,600 | +20% | 2 h | — |
+| Emberleaf Pillar | 2.4M | +30% | 3 h | — |
+| Sunscar Obelisk | 610M | +45% | 4 h | — |
+| Glimmervault Spire | 130B | +60% | 6 h | — |
+| Moonwhisper Shrine | 25T | +80% | 8 h | +1 h |
+| Seraph Crown | 4Qa | +100% | 12 h | +2 h |
 
-The existing approved totem attributes remain income bonuses, plus offline-cap extensions on the top two tiers. Size luck and mutation chance stay removed (D20). The previous price formula/table was for the old Equipment Shop placement model and is superseded; do not use those old prices as current values.
+Each copy can affect up to six matching-tier trees in the owner's plot within its configured coverage radius. A tree receives its matching-tier bonus only once even when two same-tier copies overlap. Totem effects are personal and never affect another player's plot. Offline extensions do not stack; only the highest owned extension applies, for a maximum 10-hour offline-credit window. Size luck and mutation chance remain removed. The six-tree figure is a maximum coverage cap, not proof that the repaired map geometry provides six covered trees; exact locations and radius dimensions require Studio spatial validation.
 
-### 5.13 Spectacle, Colossal Event and reward numbers
 
-The existing Colossal event HP model remains: event HP = target time × combined damage per second of eligible players × engagement factor. Target time is 75 seconds and engagement factor is 0.6 unless updated by a measured, owner-approved number. The former example of four players with Obsidian axes (450 damage/s each) produces 81,000 HP.
+### 5.13 Spectacle, Colossal Event and reward numbers (D48)
 
-**Colossal rewards:** eligible participants share the event completion reward. Each participant also receives an individual contribution bonus scaled against the contribution of less-contributing participants. Repeated event completions are allowed and can grant rewards again. Exact reward values, bonus curve, eligibility threshold and contribution formula are OPEN pending the new progression/economy balance. Do not continue using the former 900 s × R(t) × 3 / 10% qualification rule as current reward math without owner reapproval.
+The existing Colossal event HP model remains: `eventHP = targetTime × combinedDamagePerSecondOfEligiblePlayers × engagementFactor`. Target time is 75 seconds and engagement factor is 0.6 unless changed by measured, owner-approved evidence. The former four-player/Obsidian example produces 81,000 HP.
 
-Daily/weekly goal reward numbers remain separate from Colossal event rewards and must not be confused with global leaderboards.
+A participant qualifies at 10% of maximum event HP in server-applied damage and must remain connected at resolution. Each eligible participant receives 10 minutes of reward-income basis as the shared base, plus up to 20 minutes as a contribution bonus: `bonusMinutes = 20 × participantAppliedDamage / highestEligibleAppliedDamage`. `rewardCoins = floor(rewardIncomeBasisPerSecond × 60 × (10 + bonusMinutes))`; reward-income basis is the greater of current total passive income and base income for the player's highest owned axe tier. The base reward is granted in full to each eligible participant; it is not divided from a finite server pool. One physical stump/specimen goes to the highest-damage eligible connected contributor under the D43 tie-break. The single specimen carries Celestial and is not cloned. Each unique event grants at most once per player; later events may reward the same player again.
+
+Daily/weekly goal reward numbers remain separate from Colossal event rewards and global leaderboards.
+
 
 ### 5.14 Number safety (D28)
 Coins are stored as a double. Balance is capped at 9,000,000,000,000,000 (9 quadrillion); accrual stops at the cap and offline credit is clipped to it. The cap is shown as MAX. Prices never exceed 5 quadrillion. Large numbers display in short notation (K, M, B, T, Qa).
@@ -318,43 +338,33 @@ Three paid categories only (D19): Speed, Coin and Luck Developer Products. All p
 
 ### 6.1 Catalog
 
-The approved paid product categories remain **Speed, Coin and Luck Developer Products**. Exact product IDs are not created until the approved isolated Phase 3 workflow. Purchase UI is not approved.
+The approved paid product categories remain **Speed, Coin and Luck Developer Products**. Product IDs are not created until a separately approved isolated workflow. Purchase UI is not approved.
 
 | Product key | Type | Grant / current term | Price |
 |---|---|---|---:|
 | SPEED_2X, SPEED_4X, SPEED_6X, SPEED_8X | Speed | Tier 2, 4, 6, 8; 60 active minutes per purchase | 20 / 50 / 100 / 200 Robux |
 | LUCK_2X | Luck | 2× size luck for 30 active minutes | 50 Robux |
-| COIN packs | Coin | Five proposed prices and income-scaled payouts below | 50 / 100 / 300 / 500 / 1,000 Robux |
+| COIN packs | Coin | Income-scaled grant; 300 Robux equals 9 hours | 50 / 100 / 300 / 500 / 1,000 Robux |
 
-The approved Speed product durations, price points and Luck product terms remain recorded, but the paid Speed effect must be reconciled with D51's integrated permanent six-level progression before implementation. No new product ID or live grant is authorized by this document.
+**Final coin-pack rule (D52):** the 300 Robux pack equals 9 hours of current total passive income. Each 100 Robux therefore represents 3 income-hours. `grantCoins = max(600 × packRobux, floor(currentTotalPassiveIncomePerSecond × 32,400 × packRobux / 300))`. Income is sampled by the server when the receipt is processed, including planted-tree rarity, size, mutation and applicable totem modifiers. The client never supplies income or payout. At 322,000 coins/second, the grants are:
 
-**Coin packs — proposed for owner review, not approved payouts:** the suggested baseline is 9 hours of current total passive income for the 50 Robux pack, scaling linearly by Robux price. Formula: `coinsGranted = currentTotalPassiveIncomePerSecond × 32,400 × (packRobux / 50)`.
+| Price | Income basis | Grant at 322,000 coins/s | Minimum grant |
+|---:|---:|---:|---:|
+| 50 Robux | 1.5 h | 1,738,800,000 | 30,000 |
+| 100 Robux | 3 h | 3,477,600,000 | 60,000 |
+| 300 Robux | 9 h | 10,432,800,000 | 180,000 |
+| 500 Robux | 15 h | 17,388,000,000 | 300,000 |
+| 1,000 Robux | 30 h | 34,776,000,000 | 600,000 |
 
-At 322,000 coins/second, nine hours equals 10,432,800,000 coins.
+Whole-coin payouts round down. Minimum grants are 600 coins per Robux and provide a baseline when current passive income is zero. The 9-quadrillion balance cap remains. If a paid grant exceeds available balance space, credit the available amount and durably queue the remainder by `PurchaseId`. Process the queued remainder when spending creates capacity. The receipt is acknowledged only after the entire entitlement or its pending remainder is durably recorded. Never silently discard or duplicate paid value. No product IDs, UI, live grants or purchase configuration are authorized by this documentation decision.
 
-| Price | Proposed income-hours | Proposed grant at 322,000 coins/s |
-|---:|---:|---:|
-| 50 Robux | 9 h | 10,432,800,000 |
-| 100 Robux | 18 h | 20,865,600,000 |
-| 300 Robux | 54 h | 62,596,800,000 |
-| 500 Robux | 90 h | 104,328,000,000 |
-| 1,000 Robux | 180 h | 208,656,000,000 |
 
-This linear schedule is a recommendation, not an owner-approved final catalog. The owner's separate example values (200,000 at 100 Robux; 600,000 at 300 Robux; 3,000,000 at 1,000 Robux) do not equal nine hours at 322,000 coins/second. Resolve the arithmetic and nine-hour interpretation before creating product IDs, Config values or purchase grants.
+### 6.2 Speed product rules (D22/D51 — finalized integration)
 
-### 6.2 Speed product rules (D22) — integration pending after D51
+The approved product tiers remain 2×, 4×, 6× and 8× at 20, 50, 100 and 200 Robux. Each purchase grants 60 minutes of active server time; time pauses while away. Same-tier purchases extend stored time, a higher tier replaces a lower active tier while retaining its remaining time, stored time is capped at 8 hours, and death/server-hop/rejoin do not erase stored time. A purchase already initiated must still be granted if it completes after the effective tier changes.
 
-The existing approved Speed product price points and time-handling rules remain recorded:
-- Product tiers: 2×, 4×, 6× and 8× at 20, 50, 100 and 200 Robux.
-- 60 minutes of active server time per purchase; time pauses while the player is away.
-- Same tier extends stored time. A higher tier replaces a lower active tier while retaining remaining time.
-- Stored time is capped at 8 hours.
-- Death, server hop and rejoin do not erase the stored time.
-- An already-initiated purchase that completes after the effective tier changes must still be granted as stored paid time.
+The effective multiplier applies only to Speed Points earned per completed one-second haul. It does not directly multiply current WalkSpeed, carrying speed, income or combat. Points earned remain permanent, so the paid period accelerates permanent progression rather than granting a temporary direct movement multiplier. The client cannot determine or grant the multiplier. Shop UI and purchase activation remain unapproved.
 
-**Superseded interaction model:** the old D22 Model 1 said a paid tier raises the effective training multiplier and uses `max(earned, paid)`, with paid speed not directly changing movement. D51 now defines one integrated permanent six-level progression whose upgrades affect movement speed, progression/haul output and carrying movement. The exact interaction between temporary paid Speed tiers and the new six-level progression is not yet specified. Do not implement the old separate multiplier or claim the paid products' final in-game effect until the owner approves the reconciled rule.
-
-The current shop interface is not approved. These terms are product-design records only.
 
 ### 6.3 Luck product and Roblox policy (D19)
 Roblox counts luck boosts as paid probability modifiers. Rules the product must meet:
@@ -367,11 +377,10 @@ Roblox counts luck boosts as paid probability modifiers. Rules the product must 
 
 Effect size: x2 luck lifts the average size multiplier from x1.16 to x1.27, about 9.5% more income on trees planted during the boost. It is a small advantage by design.
 
-### 6.4 Coin packs (owner revision 2026-12-21)
+### 6.4 Coin packs (D52 — finalized 2026-12-26)
 
-The owner requires coin packs to scale from the player's current total passive income and changes the previous large-pack benchmark to 9 hours. The five requested Robux prices are 50, 100, 300, 500 and 1,000. The proposed grant table in section 6.1 uses 9 hours per 50 Robux and scales linearly; it remains PROPOSED until the owner approves the exact amounts and whether the nine-hour base applies to the smallest or every pack.
+The 300 Robux pack is the 9-hour anchor; each 100 Robux represents 3 income-hours. This avoids the 180-hour grant at 1,000 Robux that would result from using 50 Robux as the 9-hour anchor. The formula, minimum grants, worked examples, server receipt-time snapshot and cap/remainder rule are defined in §6.1. Income is sampled from server-owned state at receipt processing. Purchase IDs make grants idempotent. No Config, product ID, UI or live grant is authorized by this documentation decision.
 
-Income must be read from server-owned player progression at the moment of grant. The client never supplies the income rate or resulting coin amount. Exact starting minimums, pack IDs and final grant formula remain OPEN.
 
 ### 6.5 Fairness
 Paid products must not bother free players. Nothing paid affects bats or chases. The Egg Shop is approved as a shop, but its purchase currency/acquisition model is OPEN; do not create direct Robux egg sales or a randomized egg outcome funded by Robux-derived coins until the owner approves the exact model and current Roblox policy is checked. Excluded and REJECTED unless the owner explicitly changes them: gamepasses, subscriptions, undisclosed paid randomness, paid mutation chances, paid growth items, paid processing skips, paid event beacons, paid bat or combat advantages, paid display capacity, and any other Developer Product. Axe cosmetics and a purchasable Premium Hauler are DEFERRED. The tree heart reveal is REJECTED.
@@ -623,7 +632,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 
 ### 12.1 Approved decisions
 
-Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. Current design approvals D39–D55 are the active owner decision set for the 2026-12-21 changes:
+Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. D39–D55 are the 2026-12-21 owner decisions; D43 and D45–D52 were finalized on 2026-12-26 under the owner's direct approval and delegated authority. D56–D57 record additional economy safeguards authorized by that delegation:
 
 | ID | Owner-approved rule |
 |---|---|
@@ -631,19 +640,21 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | D40 | Egg Shop is officially included. Egg names: Wild/Common, Enchanted/Uncommon, Ancient/Rare, Primal/Legendary, Mystic/Mythical, Eternal/Secret. Egg visual designs are not created; egg contents and pet content remain open owner-led production. |
 | D41 | Common/Uncommon/Rare stump lifetime is 60 seconds; valuable and Mythical/Secret stump lifetime is 20 seconds. Timer starts on becoming dropped/un-carried, stops while carried, and resets for a fresh full duration on each new drop. Expiry removes the stump and the source tree does not respawn. Legendary lifetime and biome spawn-slot replacement behavior remain OPEN due wording conflict. |
 | D42 | Bat target eligibility is any visible valid player inside a biome, not only stump carriers. Lobby is safe; immunity ends on entering a biome. Line of sight is required. A hit victim has 3-second immunity; a thief has 2-second immunity. Immunity blocks all incoming bat attacks even when not carrying a stump and applies only to the affected player. |
-| D43 | S3 is reopened as DRAFT for owner review. Contributor eligibility requires reaching a threshold of tree health/damage; exact threshold OPEN. A player who disconnects before reward resolution is excluded entirely from reward and participation credit. |
+| D43 | S3 contribution threshold is 10% of maximum tree HP from server-applied damage only (capped at remaining HP). Highest eligible connected contributor receives the one initial stump award; ties go to the contributor who first crossed threshold, with server action sequence resolving same-tick ties. Disconnect before resolution excludes reward and participation credit. |
 | D44 | Existing audio cue inventory is approved for asset production. Chop echo is heard only by the individual player and is not replicated; sound design remains DRAFT for owner review. |
-| D45 | Totems are removed from the Equipment Shop and hidden within their respective biome areas. Players may find and buy them for fixed coin prices. Tier 1 starts with a 2-hour buy cooldown; higher biomes have better totems, higher prices and longer cooldowns. Exact per-biome prices/cooldowns and acquisition caps OPEN. |
-| D46 | Tree Index tracks species and mutation discoveries, permanent first-discovery UTC timestamps, collection completion rewards and Index rewards at 25%, 50%, 75% and 100%. Exact reward contents/values OPEN. |
-| D47 | Replace the former ranking/challenge package with global leaderboards for most speed, most stumps carried, most stumps stolen and highest passive income (coins/second). No server challenges for now. Exact metric definitions OPEN. |
-| D48 | Colossal Tree Event content is fully APPROVED and final: large hero silhouette, ~20-second tremor/beam arrival warning, five damage stages, dramatic collapse, valuable stump/column beam, Tree of Life hero model and shared Colossal kit. Event trees are separate from ordinary Common-to-Secret rarities. Rewards are shared among participants, with relative contribution bonuses; repeat completions are allowed. | Content APPROVED. Numerical values/eligibility remain OPEN. Whether the physical stump/specimen and Celestial mutation are shared to all eligible participants or remain winner-only conflicts with the earlier winner-stump rule and needs precise owner clarification. |
-| D49 | Mutation income multipliers apply to tree base income and stack multiplicatively when multiple mutations exist on one tree. Values differ by tree rarity; complete per-rarity matrix must be recorded before implementation. |
+| D45 | Hidden biome totems have per-player permanent ownership, max two copies per type, personal cooldowns, no same-tier stacking, and up to six matching-tier trees covered per copy subject to map-radius validation. Prices/bonuses/cooldowns are finalized in §5.12. |
+| D46 | Species and mutation discoveries record on successful lobby delivery. Combined completion counts each distinct launch species and each distinct launch mutation type once; launch denominator is frozen and future content is versioned. Rewards are 30/60/120/240 income-minutes at 25/50/75/100%. |
+| D47 | Four permanent global boards: permanent WalkSpeed, unique secured stump deliveries, qualifying completed theft deliveries and current planted-tree income/second. Equal scores share rank. Server-owned OrderedDataStores; current income writes are throttled to one per player per 60 seconds. |
+| D48 | Colossal eligibility is 10% maximum event HP in server-applied damage. Each eligible connected participant receives 10 shared income-minutes plus up to 20 contribution minutes. One Celestial physical specimen goes to the highest eligible contributor; all eligible participants receive shared coin reward and participation credit. Unique event IDs enforce idempotency; later events may reward again. |
+| D49 | Complete per-rarity mutation matrix is recorded in §5.7. Distinct mutation types stack multiplicatively; duplicate copies count once; ordinary combined mutation product caps at ×40. Celestial remains the exclusive Colossal ×37.5 specimen factor. |
 | D50 | Axe prices are final and coin-only. No additional unlock requirements. Purchasing an axe equips/replaces the current axe; previously purchased axes can be re-equipped through the Axe Shop. |
-| D51 | Hauling uses a fixed one-second haul interval and one integrated permanent speed progression with a maximum of six upgrade levels. Run Multiplier/Speed Points are not a separate progression track. Speed affects normal movement, progression/haul output and carrying movement; the carry slow-down still applies. Owner confirms prices final, but the six-value table is not present in the old vault tables and must be recorded before use. |
-| D52 | Coin packs are progression/income-scaled. The user requested five prices (50, 100, 300, 500, 1,000 Robux) and a nine-hour income basis. The proposed linear table is not final until owner approves the exact grant rule and examples. |
+| D51 | Six-level price/output/base-speed table, permanent WalkSpeed curve, 4%-per-stump-tier carry slowdown and paid-Speed-as-Speed-Points-per-haul interaction are finalized in §§5.9 and 6.2. Fixed one-second interval remains. |
+| D52 | Five coin pack prices remain 50/100/300/500/1,000 Robux; 300 Robux is the 9-hour income anchor. The exact formula, minimum grants and PurchaseId-keyed cap remainder are in §6.1. |
 | D53 | Four shop placements are approved: Axe, Egg, Speed Multiplier and Equipment. Shop interfaces are not approved. Purchase processing functionality is approved; specific item contents/prices require owner approval unless separately marked final. |
 | D54 | Codex is assigned a combined end-to-end engineering role covering code construction, architecture, repository edits, Rustudio operation (when connected), testing, verification and documentation. This records project authority only; actual GitHub/Rustudio account permissions and tool availability must be separately configured and verified. One active writer and one active Studio editor remain mandatory. |
 | D55 | Master Guide v1.4 is the single active design authority. Earlier separate guide snapshots are retired from the current repository workflow; the v1.0 snapshot file is removed. Git commit history is retained and is not rewritten. |
+| D56 | Ordinary tree chopping requires an equipped axe tier at least one below the tree tier. A planted specimen earns using the lower of its own tier and the player's highest owned axe tier; buying a higher axe raises eligible existing specimens' income tier without rerolling or losing the specimen. |
+| D57 | A counted theft requires a successful bat-hit transfer and successful lobby delivery. Each unordered player pair may contribute at most one counted theft in a rolling 30-minute window, in either direction. Physical theft remains possible during the window; only Notorious and stolen-board progression credit are suppressed. |
 
 D34–D38 remain active unless explicitly superseded: six fixed plots, six-player server target, repaired map-source authority, and owner/modeler asset ownership. **D36 is partially superseded by D53:** the earlier deferral of shops from the map work batch is lifted only for the four approved shop building placements; seed machines and hauling stations remain deferred, and shop interfaces are still not approved. D38 continues to assign visual asset creation/placement to the owner and appointed modelers. D21's egg/pet deferral is superseded by D40 only to the extent that Egg Shop is reopened and content is now OPEN for owner-led production; no egg/pet contents, pricing or acquisition method are invented here.
 
