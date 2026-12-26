@@ -463,11 +463,13 @@ HAUL_SHARE = 0.10                          # share of play time spent hauling [A
 FARM_CHOP_LIMIT_S = 90.0                   # [ASM] ungated baseline selects highest biome Common Small chop <= 90 s
 
 def simulate(profile, seed, *, full=True, rule="ungated", days=60,
-             totems=False, weather=True, rarity=True, size=True, lost=None):
+             totems=False, weather=True, rarity=True, size=True, goals=True, lost=None):
     if profile not in PROFILES:
         raise ValueError(f"unknown simulation profile: {profile}")
     if rule not in ("ungated", "none", "ahead", "gates"):
         raise ValueError(f"unknown progression rule: {rule}")
+    if not isinstance(goals, bool):
+        raise ValueError("goals must be a boolean")
     ungated = rule in ("ungated", "none")  # "none" is retained as a legacy alias.
     eff, lost_p, first, later, every = PROFILES[profile]
     if lost is not None: lost_p = lost
@@ -491,7 +493,9 @@ def simulate(profile, seed, *, full=True, rule="ungated", days=60,
         if last_end is not None:
             ext = max([OFFLINE_EXT_H.get(t, 0) for t in TIERS if owned[t]] or [0])
             coins = add_coins(coins, offline_coins(income(), (day - 1) * 86400 - last_end, OFFLINE_BASE_H + ext))
-        if full:
+        # [ASM] When enabled, the candidate run assumes all available daily/weekly goals are claimed.
+        # This is not a measured player completion rate; compare with goals=False.
+        if full and goals:
             coins = add_coins(coins, reward_coins(GOAL_DAILY_MIN * GOAL_DAILY_COUNT, income(), axe) if income() else 0)
             if day % 7 == 0 and income(): coins = add_coins(coins, reward_coins(GOAL_WEEKLY_MIN, income(), axe))
         length = (first if day == 1 else later) * 60
@@ -580,6 +584,8 @@ def fmt(c): return " | ".join(f"{m} ({lo}-{hi})" for lo, m, hi in (c[a] for a in
 
 def report(runs=200):
     print("## Day each axe is reached: median (10th-90th percentile)\n")
+    print("Full candidate rows assume all available daily/weekly goals are claimed unless explicitly labelled otherwise.")
+    print("Index rewards (D46 amounts/denominator OPEN), Colossal rewards (D48 numeric inputs OPEN), and theft-derived Notorious income are excluded.")
     print("| Scenario | Stone | Arcane | Obsidian | Supreme | Amber |\n|---|---|---|---|---|---|")
     def row(label, profile, **kw):
         print(f"| {label} | {fmt(summary(profile, runs, **kw))} |", flush=True)
@@ -590,15 +596,16 @@ def report(runs=200):
         )
     for p in PROFILES:
         row(
-            f"{p}, ungated full specimen candidate (rarity/size/weather; no axe-tier income gate)",
-            p, rule="ungated"
+            f"{p}, ungated full specimen candidate (rarity/size/weather; all goals claimed [ASM])",
+            p, rule="ungated", goals=True
         )
     for p in PROFILES:
         row(
             f"{p}, proposed axe-tier income gate (NOT APPROVED; comparison only)",
             p, rule="gates"
         )
-    row("Average, with proposed totem cap/coverage assumptions", "Average", totems=True, rule="ungated")
+    row("Average, ungated full candidate without daily/weekly goal rewards", "Average", rule="ungated", goals=False)
+    row("Average, with proposed totem cap/coverage assumptions", "Average", totems=True, rule="ungated", goals=True)
     final = list(AXE_PRICE)
     AXE_PRICE[:] = AXE_PRICE_OPTION_B
     for p in PROFILES:
@@ -610,6 +617,7 @@ def report(runs=200):
     row("No size roll", "Average", size=False)
     row("No weather or mutations", "Average", weather=False)
     row("No totems", "Average", totems=False)
+    row("No daily/weekly goal rewards", "Average", goals=False, rule="ungated")
     row("Loses 40% of stumps", "Average", lost=0.40)
     row("Loses no stumps", "Average", lost=0.0)
     print("\nPaid coin packs are excluded from progression simulation: D52 has no approved grant schedule.\n")
