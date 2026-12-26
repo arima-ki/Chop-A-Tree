@@ -18,6 +18,7 @@ This is the consolidated navigation page for evidence. The dated evidence report
 | Batch B historical Studio Mock | H0–H14 15/15 PASS | [[Phase0 BatchB FakeStore Live Evidence]] |
 | Batch B R3 candidate fake-store | H0–H15 16/16 PASS, MOCK/STUDIO | [[R3 Candidate Verification]] |
 | Batch B R3 live run | B1–B5 and B10 PASS in isolated PlaceVersion 55; B2/B3/B5 owner-reported | [[05 R3 Live Evidence and Closeout/Batch B R3 Live Evidence and Closeout 2026-12-18]] and [[Phase0 BatchB Approval Scope]] |
+| Corrected Phase 0 Studio regression rerun (2026-12-26) | STUDIO PASS — 279 PASS / 0 FAIL / 12 LIVE-ONLY SKIP; test place saved as v69; live acceptance remains open | [[Phase 0 Studio Regression Rerun 2026-12-26]] |
 | Batch B R4 shutdown-aware candidate (2026-12-19) | PARTIAL / CANDIDATE VERIFIED: 5/5 compiler PASS; Studio/Mock 52 PASS / 0 FAIL / 4 LIVE-ONLY SKIP; R4 live checks UNVERIFIED; edits unsaved/unpublished. | [[06 Session Log/Batch B R4 Shutdown-Aware Review and MOCK Verification 2026-12-19|R4 shutdown-aware review and Mock verification]], [[03 Development/01 Phase 0 - Foundation/06 Source Snapshots/Batch B/R4 Candidate 2026-12-19 Shutdown-Aware Release/README|R4 shutdown-aware source snapshot]], and [[05 R4 Candidate/Batch B R4 Candidate Verification 2026-12-18]] |
 ## Evidence rules
 
