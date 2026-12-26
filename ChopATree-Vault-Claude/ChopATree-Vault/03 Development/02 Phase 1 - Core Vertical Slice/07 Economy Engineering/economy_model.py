@@ -504,13 +504,15 @@ LOOP_S = [26, 36, 46, 56, 67, 77]          # seconds per tree before efficiency 
 HAUL_SHARE = 0.10                          # share of play time spent hauling [ASM]
 FARM_CHOP_LIMIT_S = 90.0                   # [ASM] ungated baseline selects highest biome Common Small chop <= 90 s
 
-def simulate(profile, seed, *, full=True, rule="ungated", farm_policy="axe_tier", days=60,
+def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", days=60,
              totems=False, weather=True, rarity=True, size=True, goals=True, lost=None):
     if profile not in PROFILES:
         raise ValueError(f"unknown simulation profile: {profile}")
-    if rule not in ("ungated", "none", "axe_income_gate", "gates"):
+    if rule not in ("gated", "gates", "ungated", "none", "axe_income_gate"):
         raise ValueError(f"unknown progression rule: {rule}")
-    gate_income = rule in ("axe_income_gate", "gates")  # "gates" is retained as a legacy alias.
+    # D56 is the default production design. Ungated variants remain comparison baselines only.
+    gate_chop = rule in ("gated", "gates")
+    gate_income = rule in ("gated", "gates", "axe_income_gate")
     if farm_policy not in ("axe_tier", "one_biome_ahead", "highest_under_chop_limit"):
         raise ValueError(f"unknown farm policy: {farm_policy}")
     if not isinstance(goals, bool):
@@ -552,23 +554,24 @@ def simulate(profile, seed, *, full=True, rule="ungated", farm_policy="axe_tier"
             elif farm_policy == "one_biome_ahead":
                 farm = min(6, axe + 1)  # candidate strategy only
             else:
-                # Candidate strategy only: highest biome whose Common Small chop estimate
-                # using the current axe is within FARM_CHOP_LIMIT_S.
-                farm = max(
+                # Strategy assumption: highest biome whose Common Small chop estimate is <= 90 s.
+                # D56's axe-tier rule is still enforced for the normal gated simulation.
+                eligible_biomes = [
                     t for t in TIERS
-                    if tree_hp(t) / axe_damage(axe) * SWING <= FARM_CHOP_LIMIT_S
-                )
+                    if (not gate_chop or chop_allowed(axe, t))
+                    and tree_hp(t) / axe_damage(axe) * SWING <= FARM_CHOP_LIMIT_S
+                ]
+                farm = max(eligible_biomes) if eligible_biomes else axe
 
-            # A spawned ordinary tree has a rarity before it is chopped. Use that
-            # specimen's candidate HP multiplier in its chop time; do not roll rarity
-            # after the chopping time has already been calculated.
+            # D58 rarity and HP are known when the specimen spawns, before its chop-time calculation.
             ri = rng.choices(range(6), [r[1] for r in RARITY])[0] if full and rarity else 0
             extra_chop = rarity_chop_extra_seconds(farm, axe, ri)
             dt = LOOP_S[farm - 1] / eff + extra_chop
             t_in += dt; now += dt; weather_clock += dt
             coins = add_coins(coins, income() * dt)
             sp += haul_points(level) * dt * HAUL_SHARE
-            # Colossal rewards are excluded: D48 leaves event eligibility and reward values open.
+            # Colossal event scheduling is excluded from this baseline loop; D48 reward amounts
+            # are calculated by the dedicated helper but not sampled without an event schedule.
             while weather_clock >= WEATHER_ROLL_MIN * 60:
                 weather_clock -= WEATHER_ROLL_MIN * 60
                 if full and weather:
