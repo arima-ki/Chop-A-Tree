@@ -35,8 +35,8 @@ Copy values from `economy_model.py`; do not retype them from a document.
 ## Server rules the code must keep
 
 1. Server computes every rate, price, roll and grant. The client sends intent only.
-2. Damage is rejected when `axeTier < treeTier - 1`.
-3. Income uses `min(treeTier, best owned axe tier)`; recompute a plot when an axe is bought.
+2. **PROPOSED / OWNER DECISION REQUIRED:** a universal ordinary-tree chopping gate of `axeTier >= treeTier - 1` is new game behavior; the current design source does not establish it for every ordinary tree.
+3. **PROPOSED / OWNER DECISION REQUIRED:** using `min(treeTier, best owned axe tier)` changes the approved income behavior; do not implement without the owner's explicit decision.
 4. The x40 ceiling is applied per tree, totem bonus included.
 5. The 9e15 balance cap is approved. Coin-pack fit checks must be tested separately; the grant schedule, floor, overflow/remainder behavior and offer eligibility remain OPEN under D52.
 6. **PROPOSED / OWNER DECISION REQUIRED:** one counted theft per unordered player pair per 30 minutes is a new anti-farming rule.
