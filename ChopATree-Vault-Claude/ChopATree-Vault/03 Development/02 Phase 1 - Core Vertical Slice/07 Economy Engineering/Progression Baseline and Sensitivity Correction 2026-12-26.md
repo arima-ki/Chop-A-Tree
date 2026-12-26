@@ -10,7 +10,7 @@ authority: Nugget Concept Master Guide v1.4; Economy Engineering Foundation work
 
 ## Verdict
 
-**PARTIAL — E-01 and E-02 have been corrected at the model-structure level; E-05 is explicitly excluded until its missing design inputs are supplied; E-09's required mathematical scenarios and sensitivity examples have been added. The corrected branch passed Python compilation, 52 model integrity checks, 49 repository unit tests, and a deterministic 200-seed candidate progression report. The Economy Engineering Foundation remains NOT ACCEPTED.**
+**PARTIAL — E-01 and E-02 have been corrected at the model-structure level; E-05 is explicitly excluded until its missing design inputs are supplied; E-09's required mathematical scenarios and sensitivity examples have been added. The corrected model branch passed Python compilation, 52 model integrity checks, and a deterministic 200-seed candidate progression report. The latest formatting follow-up also passed compilation, 52 integrity checks and 50 repository unit tests; its replay of the unchanged 200-seed model report was still running at the time of this update. The Economy Engineering Foundation remains NOT ACCEPTED.**
 
 This is a calculation/model correction only. It does not authorize changes to Roblox Config, Luau gameplay, purchases, products, live economy, DataStores, or production.
 
@@ -170,6 +170,8 @@ GitHub Actions run **#51897548195**, commit \`ca3c8f387357238029a639de06180f7d82
 - Actions: \`actions/checkout@v7\` and \`actions/setup-python@v7\`.
 
 Run link: https://github.com/arima-ki/Chop-A-Tree/actions/runs/51897548195
+
+Additional PR-head evidence: run #51898188060 repeated the complete 200-seed report successfully. The later formatting-only follow-up added a 50th unit test; run #51898537664 passed compilation, 52 checks and all 50 tests, with its report replay still in progress at the time of this update. The new formatter renders internal `999` sentinel values as `>60` to mean not reached within the 60-day horizon.
 
 The test suite ran against the actual imported repository module. The 200-seed report executed the model's full progression simulation; it is still a mathematical model, not a Studio or LIVE gameplay test.
 
