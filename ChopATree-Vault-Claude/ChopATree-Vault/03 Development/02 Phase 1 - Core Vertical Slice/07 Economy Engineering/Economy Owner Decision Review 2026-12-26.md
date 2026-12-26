@@ -2,18 +2,18 @@
 title: Economy Owner Decision Review 2026-12-26
 tags: [economy, decisions, review, progression]
 created: 2026-12-26
-status: proposed recommendations; owner decisions not recorded
-authority: Nugget Concept Master Guide v1.4; Decisions D39-D55; Economy Engineering Foundation
+status: CLOSED 2026-12-26; decisions delegated and recorded in Master Guide v1.4
+authority: Master Guide v1.4; Decisions D43-D58; owner delegation 2026-12-26; Economy Engineering Foundation
 ---
 
 # Economy Owner Decision Review — 2026-12-26
 
 > [!important] Status
-> This is a decision brief, not an approval record. It separates already-approved rules, delegated numerical candidates, and gameplay/product choices that remain with the owner. Nothing in this document changes Master Guide v1.4 or authorizes Roblox implementation, Config changes, product IDs, purchases, production data operations, or publishing.
+> This review began as a decision brief. On 2026-12-26 the owner explicitly approved the 10% D43 contribution threshold and delegated the remaining recommendations in this review to ChatGPT. The review is now CLOSED: final decisions are recorded in Master Guide v1.4 and Decisions D43-D58. The original recommendation paragraphs below are retained as historical reasoning, not active OPEN decisions. The Economy Engineering Foundation remains NOT ACCEPTED pending current-model CI and independent review. No Roblox implementation, Config changes, product IDs, purchases, production-data operations or publishing are authorized by this document.
 
 ## 1. Why this review exists
 
-The corrected economy model is now integrated into `main`, but a green automated test does not decide how the game should behave. The remaining blockers are mainly design rules and missing owner source values.
+The corrected economy model integrated into `main` under PR #88 was the starting point for this review. The current PR #90 branch synchronizes the calculation model to the decisions finalized on 2026-12-26; its CI status is tracked separately and must not be confused with the older successful PR #88 run.
 
 The purpose here is to make each blocker understandable, show its effect on players, and recommend a safe default where the evidence is sufficient.
 
@@ -49,7 +49,7 @@ The purpose here is to make each blocker understandable, show its effect on play
 
 **Why this matters:** This decides whether chopping feels cooperative, competitive, or dominated by the final hit. The threshold also affects how many players can qualify.
 
-**Status:** OPEN — recommendation only.
+**Status:** FINALIZED 2026-12-26 — see Master Guide v1.4 S3 and Decisions D43.
 
 ### D45 — Hidden biome totem ownership and coverage
 
@@ -77,7 +77,7 @@ These are not all established by D45. The six-tree coverage assumption must also
 - Keep same-tier overlap non-stacking unless there is a strong reason to make placement optimization a major gameplay system.
 - Do not finalize the two-copy cap or six-tree coverage until the real map geometry and player plot capacity are checked.
 
-**Status:** OPEN — ownership, cap and coverage need owner direction; numerical payback remains conditional on valid coverage.
+**Status:** LOGICAL RULES FINALIZED 2026-12-26 — see Master Guide §5.12 and Decisions D45. Actual map radii/coverage remain UNVERIFIED.
 
 ### D46 — Tree Index denominator and milestone rewards
 
@@ -97,7 +97,7 @@ These are not all established by D45. The six-tree coverage assumption must also
 - Prefer counting species and mutation discoveries as distinct catalog entries, rather than every possible species × mutation combination, unless the owner deliberately wants the much larger completion target.
 - Keep reward claims once-only and server-authoritative.
 
-**Status:** OPEN — the milestone percentages are approved, but the counting method and reward schedule are not.
+**Status:** FINALIZED 2026-12-26 — see Tree Index specification, Master Guide S16 and Decisions D46. Launch catalog count must still be snapshotted.
 
 ### D47 — Global leaderboard definitions
 
@@ -120,7 +120,7 @@ These are not all established by D45. The six-tree coverage assumption must also
 - Passive income: rank the player's current server-calculated total coins/second from planted trees.
 - Use server-owned records and a global OrderedDataStore design; update on meaningful changes with throttling, not every frame. Define ties as equal rank unless the owner wants a deterministic secondary order.
 
-**Status:** OPEN — board categories are approved; exact metric meanings and technical update rules are not.
+**Status:** FINALIZED 2026-12-26 — see Master Guide S17 and Decisions D47. OrderedDataStore budget and real cross-server behavior remain untested.
 
 ### D48 — Colossal Tree Event rewards
 
@@ -142,7 +142,7 @@ These are not all established by D45. The six-tree coverage assumption must also
 - Keep the Celestial mutation attached to the single physical specimen unless the owner explicitly wants every participant to receive a separate specimen.
 - Reuse D43's contributor rules where possible instead of creating a second unrelated eligibility system.
 
-**Status:** OPEN — these are recommendations, not the final reward rule.
+**Status:** FINALIZED 2026-12-26 — see Master Guide S18/§5.13 and Decisions D48.
 
 ### D49 — Mutation stacking and rarity matrix
 
@@ -163,7 +163,7 @@ These are not all established by D45. The six-tree coverage assumption must also
 - For duplicate copies of the same mutation type on one tree, the simplest safe default is one instance per type (duplicates do not multiply again). This is not explicitly settled by D49 and needs owner confirmation.
 - Before any Config work, reconcile the candidate matrix against the owner's source list and add the missing Celestial row.
 
-**Status:** PARTIAL — stacking principle approved; complete source matrix and duplicate-type rule unresolved.
+**Status:** FINALIZED 2026-12-26 — see Master Guide §5.7 and Decisions D49. The full combined income modifier cap remains ×40.
 
 ### D50 — Axe prices and ownership
 
@@ -186,7 +186,7 @@ These are not all established by D45. The six-tree coverage assumption must also
 - Carry slow-down remains active.
 - Old separate Run Multiplier and five-station/eight-level progression are superseded.
 
-**Candidate table in Economy Values**
+**Final delegated table recorded in Master Guide §5.9**
 | Level | Price | Points per 1-second haul | WalkSpeed before points |
 |---:|---:|---:|---:|
 | 0 | Free | 1 | 16 |
@@ -197,7 +197,7 @@ These are not all established by D45. The six-tree coverage assumption must also
 | 5 | 18B | 80 | 21 |
 | 6 | 90B | 240 | 22 |
 
-The guide says the owner has approved the six prices, but the final source table was missing from the older vault tables. This candidate table must be matched to the owner's final source before it is treated as the authoritative approved table.
+The table is now the final delegated six-level table in Master Guide §5.9. Its total price is 113.136B coins. The permanent WalkSpeed curve, 4%-per-stump-tier carrying slowdown and paid-Speed-to-haul-points interaction are also finalized there.
 
 **Still needs an owner rule**
 - Exact interaction between temporary paid Speed products and permanent levels.
@@ -210,7 +210,7 @@ The guide says the owner has approved the six prices, but the final source table
 - Do not restore the old five-tier/eight-level system or old carry formula.
 - Resolve the paid Speed effect before creating product grants or purchase UI.
 
-**Status:** PARTIAL — system direction approved; final table source and two behavior integrations need reconciliation.
+**Status:** FINALIZED 2026-12-26 — see Master Guide §§5.9 and 6.2 and Decisions D51. Runtime product behavior remains unimplemented and untested.
 
 ### D52 — Coin-pack income formula
 
@@ -236,9 +236,9 @@ At 322,000 coins/second:
 - Define what happens if the grant would exceed the 9-quadrillion balance cap. Never silently clip a paid grant; the receipt path must preserve the full entitlement safely and idempotently.
 - Do not create product IDs, UI or live grants until the formula, rounding and cap/remainder rule are approved.
 
-**Status:** OPEN — exact anchor and grant/cap behavior require owner approval.
+**Status:** FINALIZED 2026-12-26 — 300 Robux is the nine-hour anchor; formula/minimum and PurchaseId-keyed paid remainder are in Master Guide §6.1 and Decisions D52. No product IDs or purchase activation are authorized.
 
-## 4. Recommended order to close the remaining decisions
+## 4. Historical recommended order (superseded on 2026-12-26)
 
 1. D43 — contributor threshold and stump winner; this affects the core chopping loop.
 2. D45 — totem ownership/cap/coverage; this affects income multipliers and payback calculations.
@@ -253,6 +253,39 @@ D50 is already approved. D44 is an audio production decision, not an economy blo
 
 ## 5. Implementation gate
 
-No gameplay implementation is authorized by this review. After the owner resolves the design-only items and the delegated numerical candidates are reconciled, the economy foundation must receive its final independent review and owner acceptance. A separate implementation task must then authorize any Roblox code or Config changes.
+No Roblox gameplay implementation is authorized by this review. All decision items in this review are now recorded, but the Economy Engineering Foundation remains **NOT ACCEPTED** until the updated model and tests pass current CI and receive independent review. Any Roblox Luau/Config implementation still requires a separate authorized task and must follow the project safety gates.
 
 No Roblox scripts, Config, Rustudio place, DataStore, player profile, product ID, purchase, Robux setting, asset or published version was changed while preparing this brief.
+
+
+## 6. Owner delegation closeout — 2026-12-26
+
+The owner explicitly approved the recommended **10% of maximum tree HP** ordinary-tree contribution threshold and then delegated the remaining recommendations in this review to ChatGPT. The decisions below are now recorded in Master Guide v1.4 and Decisions:
+
+| Decision | Final outcome |
+|---|---|
+| D43 | 10% maximum-HP contribution from server-applied damage; single initial stump to highest eligible connected contributor; deterministic first-threshold sequence tie-break. |
+| D45 | Personal permanent totem ownership, maximum two copies per biome totem, personal cooldown, six-tree maximum coverage subject to spatial verification, no same-tier stacking; final prices, bonuses and cooldowns. |
+| D46 | Species and mutation types count as distinct combined Index entries; launch denominator frozen/versioned; 30/60/120/240 income-minute rewards. |
+| D47 | Four permanent global boards with finalized metrics, equal-score rank, server-owned persistence design and throttled current-income updates. |
+| D48 | 10% event-HP eligibility; 10 shared income-minutes plus up to 20 contribution minutes; one physical Celestial specimen to the top eligible contributor. |
+| D49 | Full rarity-specific mutation matrix; unique mutation types stack multiplicatively; duplicate types count once; complete income modifier product capped at ×40. |
+| D50 | Already owner-approved; no change made. |
+| D51 | Final six-level price/output/movement table, carry slowdown formula and paid Speed interaction. |
+| D52 | 300 Robux = 9 income-hours; 600 coins/Robux minimum; server receipt-time income snapshot; PurchaseId-keyed pending paid remainder above cap. |
+| D56 | Ordinary-tree chop gate and planted-tree income-tier cap based on highest owned axe. |
+| D57 | Counted theft requires bat-hit transfer plus successful lobby delivery; each unordered player pair counts at most once per rolling 30 minutes for Notorious/leaderboard progression; physical theft remains possible. |
+| D58 | Final ordinary-tree rarity spawn/HP/income values and base/Luck ×2 size probabilities. Pet odds and benefits remain owner-led OPEN content. |
+
+### Remaining non-decision dependencies
+
+- Pet and egg contents, hatch/acquisition odds and pet benefit values remain owner-led OPEN production.
+- Legendary and Mythical ordinary tree species names remain OPEN.
+- Tier 1–3 Legendary stump lifetime and whether an expired source slot can be replaced remain OPEN because the historical owner instructions conflict.
+- Totem world positions, actual radius dimensions and actual matching-tier tree coverage remain UNVERIFIED pending repaired-map spatial inspection in Rustudio.
+- The exact launch Tree Index catalog count must be snapshotted from the approved Content Registry before implementation.
+- Model CI for this finalized decision set and independent model review remain pending. Old PR #88 CI evidence predates these decisions.
+
+### Scope boundary
+
+This closeout authorizes repository documentation and calculation-model work only. It does not authorize Roblox Luau/Config changes, production player-data/profile changes, live product IDs or purchase configuration, actual purchase grants, live economy changes, publishing or Robux spending. No Roblox Studio, multiplayer, DataStore, cross-server leaderboard, purchase or LIVE test is claimed.

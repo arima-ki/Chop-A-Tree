@@ -7,7 +7,7 @@ tags:
   - simulation
 created: 2026-12-25
 updated: 2026-12-26
-status: non-combat and progression model corrections directly verified; economy acceptance and gameplay implementation remain pending
+status: delegated design/economy decisions finalized; model synchronization, re-run and independent acceptance pending; gameplay implementation not authorized
 authority: Nugget Concept Master Guide v1.4; owner work-order override 2026-12-25
 ---
 
@@ -40,9 +40,9 @@ This work order changes the **near-term execution priority**, not the design aut
 - [[02 Game/03 Economy and Progression/Economy|Economy]] remains the supporting economy reference and must stay consistent with the Master Guide.
 - Phase 1–5 feature scope and exit conditions are not silently rewritten. This work prepares economy rules early so later implementation does not invent prices or formulas while building gameplay.
 - The current independent backend review reported by the owner is to be completed and recorded first. Claude should then move directly into the calculation-only Economy Engineering assignment.
-- Claude owns the technical derivation of formulas, conversion mathematics, numerical consistency checks and simulations within the owner's approved design.
-- ChatGPT independently reviews the mathematics, assumptions, source traceability, edge cases and documentation.
-- The owner retains authority over game rules, new mechanics, monetization decisions and any change to an approved design.
+- ChatGPT leads the remaining economy decisions, formula derivation, repository documentation, model synchronization and verification under the owner's explicit 2026-12-26 delegation. Each new design choice is recorded in Master Guide v1.4 and Decisions before it is treated as a rule.
+- ChatGPT independently reviews all mathematics, assumptions, source traceability, edge cases and documentation, including any external-agent proposal. The owner remains the project director.
+- The owner retains ultimate authority over game rules, new mechanics, monetization decisions and any change to an approved design. The 2026-12-26 delegation authorizes ChatGPT to decide the remaining economy items in the current review scope, but does not authorize implementation, publishing or live changes.
 
 ### 2.1 Explicitly allowed now
 
@@ -60,7 +60,7 @@ This work order changes the **near-term execution priority**, not the design aut
 - Do not create or modify models, maps, animations, VFX, sounds, shop interfaces or other visual assets.
 - Do not publish, save to a Roblox cloud place, run live DataStore tests, inspect or alter player profiles, make purchases, create product IDs or spend Robux.
 - Do not activate coin grants, purchases, rewards or any economy configuration.
-- Do not turn OPEN, PROPOSED, example or historical values into final values by assumption.
+- Do not turn OPEN, PROPOSED, example or historical values into final values by assumption. Exception: a clearly scoped owner delegation (including the 2026-12-26 economy delegation) permits a documented delegated decision; it still does not permit gameplay implementation.
 - Do not silently resolve a game-design choice. Record it as an owner decision required.
 
 A later implementation requires a separate, explicit work order. A formula being complete is not permission to implement it.
@@ -71,21 +71,21 @@ Work through these connected areas. Identify each input, formula, output, limits
 
 | Workstream | Mathematical work required | Important dependencies |
 |---|---|---|
-| Tree income | Base income by biome, rarity and size; mutation stacking; totem effects; income cap; per-tree and total-plot income | Six-rarity numerical table, mutation-by-rarity matrix, size odds and income ceiling application |
+| Tree income | Base income by biome, finalized six-rarity tree spawn/HP/income table, size distribution, mutation stacking, totem effects, total income modifier cap and per-tree/plot income | D49/D58 values are documented; D45 totem radius/actual coverage still requires repaired-map spatial validation |
 | Tree growth | Growth progress over time; bottom-to-top layered growth; synchronization across chunks; maturity and income-start rules | Approved growth behavior and any missing duration/threshold values |
-| Tree health and chopping | HP by biome, axe damage, swing cadence, expected swings and modeled chop duration | Approved HP/damage formulas; S3 participation rules remain partly OPEN |
+| Tree health and chopping | HP by biome, rarity, axe damage, swing cadence, expected swings, chop duration and participation award | D43 10% server-applied contribution threshold and D56 ordinary-tree axe-tier gate are finalized; event eligibility remains separately governed |
 | Axe progression | Six axe prices/damage, affordability, purchase/equip/ownership rules and acquisition pacing | Approved axe table; owned/equipped profile contract |
 | Stump and seed loop | Stump-to-seed conversion, inventory counts, tier/rarity continuity and any approved reward/value calculation | Seed-machine behavior; do not invent a coin sale or a stump-to-income conversion |
-| Integrated speed and hauling | Six upgrade costs, movement curve, haul output per fixed interval, permanent progression gain and carrying slow-down | Final six-level price/output table and D51 interaction rules |
+| Integrated speed and hauling | Six-level costs, movement curve, haul output per fixed interval, permanent progression gain and carrying slowdown | D51 table/formula and paid Speed interaction are finalized; model synchronization and regression tests remain |
 | Plot expansion | Capacity by expansion, cumulative cost, affordability and progression pacing | Approved start capacity, ten expansion steps and price formula |
 | Offline income | Total eligible passive income, elapsed away time, cap, totem extension and balance clipping | Master Guide's 8-hour base cap and approved totem extensions; keep separate from coin-pack income-hour proposals |
 | Totems | Income modifiers, offline extensions, price/cooldown progression and cost impact | Hidden-biome model is approved; exact prices, higher cooldowns and ownership rules remain OPEN |
-| Mutations and weather | Rarity-specific mutation income factors, combined mutation behavior, weather/luck separation and truthful displayed odds | Complete owner-approved rarity-by-mutation matrix and actual probability tables |
+| Mutations and weather | Rarity-specific mutation income factors, combined mutation behavior, weather/luck separation and truthful displayed odds | D49 matrix, D58 rarity/size values and D57 Notorious theft condition finalized; verify exact cap application in model |
 | Eggs and pets | Egg cost/acquisition model, hatch probability, rarity, pet benefit and progression impact | Egg contents, currency, prices, odds, acquisition and pet-benefit tables remain OPEN |
-| Coin products | Grant formula, server-side income snapshot, pack scaling, cap interaction and receipt idempotency requirements | Nine-hour basis and example payout arithmetic conflict; all grants remain unapproved until resolved |
-| Paid Speed and Luck | Duration handling, stacking/replacement rules, interaction with permanent six-level speed, probability scope and policy constraints | Existing approved product terms; paid Speed interaction with D51 remains OPEN |
-| Colossal and goal rewards | Shared reward pool, contribution bonus, qualification and expected economy impact | Reward amounts, bonus curve, eligibility and S3 contribution threshold remain OPEN |
-| Leaderboards and long-term sinks | Metric definitions, update cadence and effect on progression/inflation | Metric formulas/storage rules and late-game sink policy need further definition |
+| Coin products | Grant formula, server-side receipt-time income snapshot, minimum grant, cap interaction and receipt idempotency requirements | D52 formula and pending paid remainder rule finalized; product IDs, purchase setup and live grants remain gated |
+| Paid Speed and Luck | Duration handling, stacking/replacement, D51 permanent progression interaction, probability scope and policy constraints | Paid Speed interaction finalized under D51; existing product security and policy checks still require implementation/testing |
+| Colossal and goal rewards | Shared income reward, contribution bonus, qualification, physical specimen award and expected economy impact | D43/D48 eligibility and distribution finalized; model integration and event runtime verification remain |
+| Leaderboards and long-term sinks | Metric definitions, write cadence, global persistence and effect on progression/inflation | D47 metrics/cadence finalized; OrderedDataStore budget and live cross-server behavior require later Studio/LIVE tests |
 
 ## 4. Approved mathematical anchors
 
@@ -98,7 +98,7 @@ These are known inputs from Master Guide v1.4. They are starting points for deri
 | Tree HP | 50 × 3^(t - 1). |
 | Axe damage | 10 × 3^(axeTier - 1). |
 | Swing cadence | 0.6 seconds, subject to the existing approved server validation rules. |
-| Tree income structure | Base biome rate × rarity factor × size factor × each applicable mutation factor × approved totem income modifier. |
+| Tree income structure | Base biome rate × rarity factor × size factor × product of mutation factors × applicable totem income modifier; cap full combined modifier at ×40. |
 | Mutation stacking | Multiplicative, not additive. Apply the approved x40 income ceiling as specified by the active design; do not invent a different cap scope. |
 | Size factors | Small x1; Medium x1.5; Large x2.5; Gigantic x5. Existing base size chances are legacy pending re-balance, not final six-rarity odds. |
 | Axe catalog | Basic 10 damage/free; Stone 30/2,000; Arcane 90/970,000; Obsidian 270/7.3 billion; Supreme 810/9.7 trillion; Amber 2,430/2.3 quadrillion. |
@@ -114,27 +114,24 @@ Some rules have a formula but still lack one or more required input tables. Do n
 
 Examples:
 
-- Tree income has a formula, but rarity multipliers and the full rarity-by-mutation matrix are not populated.
-- The speed progression has a fixed interval and six-level maximum, but the final six price/output/movement rows are absent from the active repository.
-- Size factors are recorded, but the current size probabilities are explicitly legacy and need re-balance against the six-rarity system.
-- Colossal event HP has a formula, but reward distribution values and contribution rules remain open.
+- Tree income now has a complete ordinary-tree rarity/size/mutation matrix; pet probabilities/benefits and real totem radius coverage remain open.
+- The six-level speed table, movement curve and carrying slowdown are now documented under D51; model synchronization and tests remain outstanding.
+- Size factors and Luck ×2 size odds are finalized under D58 and D19; displayed odds must remain tied to actual server tables.
+- Colossal event HP and reward eligibility/distribution are specified under D48; runtime verification remains outstanding.
 
-## 5. Open decisions and conflicts that must stay visible
+## 5. Remaining open inputs and verification dependencies
 
 | Topic | Current repository position | Required handling |
 |---|---|---|
-| Rarity probabilities and multipliers | Six tiers are approved; exact probabilities, HP and income/pet benefit multipliers are OPEN | Derive only where approved data exists. Ask the owner for missing game-design inputs. |
-| Mutation matrix | Multiplicative stacking and rarity-dependent values are approved; complete matrix is missing | Do not reuse a single old multiplier as universal across all rarities. |
-| Six-level hauling table | Six levels and fixed 1-second interval are approved; exact six-row prices/output/movement curve absent | Reconcile old station/Run Multiplier data without copying superseded tables. |
-| Coin packs | Five price points and a proposed 9-hour income basis are recorded; examples conflict arithmetically | Keep the formula PROPOSED. Quantify the discrepancy and present a clear owner decision. No purchase grant implementation. |
-| Offline duration | Master Guide v1.4 uses an 8-hour base cap plus approved totem extensions | Do not silently replace this with the separate 9-hour coin-pack proposal. Record the distinction and flag any later owner override. |
-| Paid Speed | Existing product prices/durations remain recorded; interaction with the integrated permanent progression is OPEN | Model candidate interactions, explain trade-offs, but do not choose a new product/game rule without owner approval. |
-| Totems | Effects/direction partly approved; exact prices, higher cooldowns and ownership rules OPEN | Calculate consequences after valid inputs exist; do not revive old Equipment Shop prices. |
-| Eggs and pets | Shop placement/names approved; contents/acquisition/economy OPEN | Do not assume egg currency, paid-random access, hatch odds or pet benefits. |
-| Colossal rewards and S3 | HP model exists; rewards and contributor rules remain OPEN | Do not resurrect superseded reward thresholds or formulas without approval. |
-| Leaderboards | Four board categories are approved; exact metric definitions and update rules remain OPEN | Define technical measurement options and list the needed design choices. |
+| Pet rarity/content | Tree rarity probabilities are finalized; pet hatch odds, species, abilities and passive benefit multipliers remain owner-led OPEN production | Do not infer pet values from tree rarity tables. Wait for the owner's approved pet content. |
+| Totem placement/coverage | D45 ownership, prices, cooldowns, bonuses, copy cap and non-stacking rules are finalized; exact radii and actual matching-tier tree coverage are not measured | Inspect repaired map and plot geometry in Rustudio before choosing radius dimensions or claiming actual coverage. |
+| Egg acquisition and paid-random boundary | Egg Shop/name scope is approved; contents, currency, acquisition method, odds and prices remain OPEN | Do not invent egg content or randomized coin-funded outcomes. Review current Roblox policy before any future randomized acquisition implementation. |
+| Legendary Tier 1-3 stump lifetime / expired slot | Still OPEN due the conflicting earlier owner wording; spawn-slot replenishment is not decided | Do not infer a timer or respawn behavior. Keep separate from the finalized 10% D43 chopping award rule. |
+| Legendary/Mythical ordinary tree names | OPEN owner-led content | Do not invent names or visual content. |
+| Launch Index denominator count | D46 defines how to count distinct launch species and mutation types; the exact count must be captured from the approved launch Content Registry snapshot | Freeze the versioned denominator before Index implementation; inspect profile schema and migration impact first. |
+| Model alignment and evidence | D43-D58 are documented, but older model CI runs predate these final decisions | Update the model, add regression and boundary tests, run the complete progression report, then request independent review. |
 
-If a missing input is a technical calculation implied by the approved design, Claude should derive it and document the reasoning. If a missing input changes what the game offers, how a player earns/spends, or what a product does, it is an owner design decision.
+If a missing input is a technical calculation implied by the finalized design, derive and document it. If the missing input is owner-led content or unverified world geometry, keep it OPEN. The owner delegated the D43/D45-D52 and D56-D58 decision scope on 2026-12-26; this delegation is recorded and does not authorize Roblox implementation.
 
 ## 6. Required calculation format
 
@@ -270,6 +267,8 @@ Do not start economy gameplay implementation until all of the following are true
 | 2026-12-26 | PROGRESSION REPORT FORMATTING FOLLOW-UP | Added a regression test so any milestone not reached within 60 simulated days prints `>60` instead of the internal `999` sentinel. Latest PR-head run #51898537664 completed successfully: compilation PASS, 52 integrity checks PASS, 50 unit tests PASS, and the 200-seed report replay PASS. Unreached milestones now display `>60` rather than the internal `999` sentinel. Earlier full report runs #51897548195 and #51898188060 completed successfully. See [[Progression Baseline and Sensitivity Correction 2026-12-26]]. |
 | Pending | OWNER ACCEPTANCE | No economy implementation is authorized yet. |
 
+| 2026-12-26 | OWNER DELEGATED DECISION CLOSEOUT | Owner explicitly approved D43 10% ordinary-tree contribution threshold and delegated the remaining economy review recommendations. Master Guide v1.4 and Decisions now record D43/D45-D52 and D56-D58. No Roblox code, Config, product, player data or live economy changed. |
+| Pending | MODEL SYNC AND FINAL ACCEPTANCE | Economy model and tests must be updated to finalized D43-D58, including Index rewards, rarity/size values, totem assumptions, Colossal rewards and D56/D57 rules. Foundation remains NOT ACCEPTED until full checks, simulations and independent review pass. |
 ## 12. Source hierarchy
 
 1. Latest explicit owner instructions and approvals.

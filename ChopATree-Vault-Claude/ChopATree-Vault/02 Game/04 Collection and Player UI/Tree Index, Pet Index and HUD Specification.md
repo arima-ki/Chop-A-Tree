@@ -7,15 +7,15 @@ tags:
   - collection
   - pets
 created: 2026-12-17
-updated: 2026-12-21
+updated: 2026-12-26
 status: owner-approved design specification; implementation not verified
-authority: Owner decisions D32-D33 and D46; Master Guide v1.4
+authority: Master Guide v1.4; Decisions D46-D47 and delegated decisions 2026-12-26
 ---
 
 # Tree Index, Pet Index and HUD Specification
 
 > [!important] Current authority
-> The Index consists of a Tree Index and a Pet Index. Design approval does not prove UI, data persistence or rewards are implemented. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and Decisions D39-D55 govern current behavior.
+> The Index consists of a Tree Index and a Pet Index. Design approval does not prove UI, data persistence or rewards are implemented. Master Guide v1.4 and Decisions D39-D57 govern current behavior.
 
 ## 1. Terminology and rarity
 
@@ -53,14 +53,33 @@ Show:
 5. General base passive income per second (catalogue reference only; exclude mutation, totem, player-specific and temporary multipliers).
 
 ### Mutation discovery
-The Tree Index also records mutation discovery. A tree's species and mutation discovery records must be separate enough to track both species completion and mutation completion without treating the same specimen as multiple species. The final exact schema is an engineering decision after current profile inspection.
+
+Species and mutation discovery are separate records. A species and its mutation types are recorded for a player when that player successfully delivers the stump into the lobby and secures it in inventory. If a stump is stolen, the player who successfully delivers it receives the discovery. Merely damaging a tree, picking up a stump without securing it, or seeing another player's specimen does not unlock the record.
+
+Each species entry and each distinct mutation type is tracked once. A single specimen with several mutations can unlock its species plus each previously undiscovered mutation type, but it never counts as several species.
+
 
 ### Persistence and milestones
-- First-discovery timestamp is persistent and never overwritten by a later rediscovery.
+
+- First-discovery UTC timestamps persist and are never overwritten by a later rediscovery.
 - Destroying/removing a planted specimen does not erase discovery history.
 - Discovery history is separate from current stump/seed inventory and planted specimens.
-- Collection completion rewards and Index rewards at **25%, 50%, 75% and 100%** are APPROVED.
-- Exact reward contents/amounts, denominator rules, whether species and mutation categories have separate completion percentages, and how new future content affects the denominator remain OPEN until specified by the owner.
+- The launch Tree Index completion denominator is frozen to the approved launch species and mutation-type catalog. Each distinct species counts once and each distinct mutation type counts once; the denominator is not every possible species × mutation combination.
+- The UI may show separate species and mutation sub-progress, but milestone rewards use one combined overall percentage.
+- Future additions use a new versioned collection. New content does not lower old completion percentages, revoke already-earned rewards or silently change a player's launch denominator.
+- One reward is claimable once per player per milestone per collection version.
+
+| Combined completion | Reward basis minutes |
+|---:|---:|
+| 25% | 30 |
+| 50% | 60 |
+| 75% | 120 |
+| 100% | 240 |
+
+`rewardIncomeBasisPerSecond = max(currentTotalPassiveIncomePerSecond, baseIncomeForHighestOwnedAxeTier)`.
+`rewardCoins = floor(rewardIncomeBasisPerSecond × 60 × rewardBasisMinutes)`.
+Free Index rewards are clipped to the available balance space under the 9-quadrillion cap; they do not create a pending paid-remainder entry.
+
 
 ## 3. Pet Index
 

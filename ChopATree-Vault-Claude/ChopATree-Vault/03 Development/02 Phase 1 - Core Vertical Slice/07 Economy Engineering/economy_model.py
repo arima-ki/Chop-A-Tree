@@ -3,15 +3,13 @@
 
 Calculation only. This file is NOT game code and changes nothing in Roblox.
 Focused non-combat helper tests: python -m unittest -v test_economy_noncombat.py
-The legacy full report path also prints axe-progression scenarios; those results remain provisional
-and must not be treated as accepted balance evidence. Its full entry point has not been rerun
-after the independent review corrections.
+The full report prints deterministic progression scenarios. These are model outputs, not playtest evidence, and must be rerun after any finalized input changes.
 Uses only the Python standard library. Simulation randomness is seeded for repeatability.
 
 Source tags used in comments:
   [MG]        approved in Master Guide v1.4 / owner decisions
-  [CANDIDATE] numerical candidate under the owner's 2026-12-25 formula/value delegation;
-              not all candidates are approved gameplay values
+  [DELEGATED] finalized design/economy value recorded in Master Guide v1.4 / Decisions;
+              this calculation model is not Roblox runtime implementation
   [ASM]       assumption used only by the simulation, never a game value
 """
 import itertools, math, random, statistics, sys
@@ -40,9 +38,9 @@ TOTEM_NAMES = ["Mossroot Idol", "Emberleaf Pillar", "Sunscar Obelisk", "Glimmerv
 WALK_BASE, WALK_CAP, SP_HALF = 16, 48, 40_000
 PACKS_ROBUX = [50, 100, 300, 500, 1000]
 
-# ------------------------------------------------------------------ delegated numerical candidates [CANDIDATE, not all owner-approved]
-# Master Guide v1.4 §5.6 leaves exact rarity odds, HP and income multipliers OPEN.
-# These values are working numerical candidates only, not approved production values.
+# ------------------------------------------------------------------ delegated design/economy values [D43-D58]
+# D58 finalizes tree spawn weights, rarity HP/income multipliers and size odds.
+# D49 finalizes mutation values; D45/D51/D52 finalize totems, speed and coin packs.
 #            name        spawn%  income  hp
 RARITY = [("Common",     61.0,   1.00,   1.00),
           ("Uncommon",   25.0,   1.25,   1.25),
@@ -71,30 +69,28 @@ SPEED = [(0, 1, 16), (36_000_000, 2, 17), (200_000_000, 5, 18), (900_000_000, 12
 TOTEM_PAYBACK_H = [2, 3, 4, 5, 6, 6]
 TOTEM_PRICE = [8_600, 2_400_000, 610_000_000, 130_000_000_000, 25_000_000_000_000, 4_000_000_000_000_000]
 TOTEM_COOLDOWN_H = [2, 3, 4, 6, 8, 12]
-TOTEM_MAX_COPIES = 2          # [ASM] candidate cap; D45 ownership/copy cap is OPEN
-TOTEM_TREES = 6               # [ASM] payback/coverage assumption; actual radius is unverified
-OFFLINE_EXT_H = {5: 1, 6: 2}  # [MG] largest one counts, they do not add [SET]
-# Coin-pack grant schedule is OPEN under D52. Preserve both competing schedules as candidates.
-PACK_HOURS_CANDIDATES = {
-    "Master Guide proposal (50 R = 9 h)": {r: 9.0 * r / 50 for r in PACKS_ROBUX},
-    "Previous model proposal (300 R = 9 h)": {r: 9.0 * r / 300 for r in PACKS_ROBUX},
-}
+TOTEM_MAX_COPIES = 2          # [MG D45] maximum permanent copies per biome totem, per player
+TOTEM_TREES = 6               # [MG D45] maximum matching-tier trees per copy; radius remains unverified
+OFFLINE_EXT_H = {5: 1, 6: 2}  # [MG] greatest owned extension applies; extensions do not add
+PACK_MIN_PER_ROBUX = 600     # [MG D52] minimum coin grant per Robux
 PACK_EXAMPLE_INCOME_PER_S = 322_000
-GOAL_DAILY_MIN, GOAL_DAILY_COUNT, GOAL_WEEKLY_MIN = 10, 3, 60      # minutes of own income
-# D46: milestone thresholds are approved; reward amounts and denominator are OPEN.
-# These are markers only. Index rewards are deliberately excluded from progression simulation.
+GOAL_DAILY_MIN, GOAL_DAILY_COUNT, GOAL_WEEKLY_MIN = 10, 3, 60
 INDEX_MILESTONES = (25, 50, 75, 100)
-COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.05
-CARRY_SLOW_PER_TIER = 0.04   # [ASM] candidate only; D51 carry formula remains OPEN
+INDEX_REWARD_MIN = {25: 30, 50: 60, 75: 120, 100: 240}  # [MG D46]
+TREE_CONTRIBUTION_SHARE = 0.10  # [MG D43]
+THEFT_PAIR_COOLDOWN_S = 30 * 60 # [MG D57]
+NOTORIOUS_THEFTS_REQUIRED = 2   # [MG D49/D57]
+COLOSSAL_SHARED_MIN, COLOSSAL_BONUS_MIN, COLOSSAL_MIN_SHARE = 10, 20, 0.10
+CARRY_SLOW_PER_TIER = 0.04     # [MG D51]
 
 # ------------------------------------------------------------------ formulas
-def plot_income(plot, axe, owned, gated=False):
-    """plot: (tier, rarity index, size multiplier, mutations). The x40 ceiling includes the totem bonus."""
+def plot_income(plot, axe, owned, gated=True):
+    """Plot tuples are (tree tier, rarity index, size multiplier, mutations). Applies D56 by default."""
     def parts(tr, bonus):
         t, ri, sm, muts = tr
         return base_rate(paying_tier(t, axe) if gated else t) * tree_multiplier(ri, sm, muts, bonus)
     rows = sorted(plot, key=lambda tr: parts(tr, 0.0), reverse=True)
-    left = {t: TOTEM_TREES * owned[t] for t in TIERS}   # each totem covers up to 6 trees of its tier
+    left = {t: TOTEM_TREES * owned[t] for t in TIERS}   # upper-bound assumption: distinct trees per copy; map overlap not validated
     total = 0.0
     for tr in rows:
         t = tr[0]
@@ -103,10 +99,18 @@ def plot_income(plot, axe, owned, gated=False):
         total += parts(tr, TOTEM_BONUS[t - 1] if covered else 0.0)
     return total
 
-def chop_allowed(axe_tier, tree_t):            # PROPOSED: universal chop gate; owner decision required
+def chop_allowed(axe_tier, tree_t):
+    """D56: an ordinary tree accepts an axe of its tier or one tier below."""
+    axe_tier = _tier(axe_tier, "axe tier")
+    tree_t = _tier(tree_t, "tree tier")
     return axe_tier >= tree_t - 1
-def paying_tier(tree_t, owner_axe):            # PROPOSED: axe-tier income gate; owner decision required
+
+def paying_tier(tree_t, owner_axe):
+    """D56: planted trees pay at the lower of specimen tier and highest owned axe tier."""
+    tree_t = _tier(tree_t, "tree tier")
+    owner_axe = _tier(owner_axe, "highest owned axe tier")
     return min(tree_t, owner_axe)
+
 def _finite_nonnegative(value, label):
     """Reject booleans, non-numbers, NaN, infinity and negative values."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -125,11 +129,7 @@ def _tier(value, label):
     return value
 
 def rarity_chop_extra_seconds(tree_tier, axe_tier, rarity_index):
-    """Extra chop time from candidate rarity HP, relative to an axe-tier Common tree.
-
-    Rarity HP multipliers remain OPEN in Master Guide v1.4 §5.6. This helper
-    uses the model's explicit numerical candidates for balance analysis only.
-    """
+    """Extra chop time from the finalized D58 rarity HP multiplier."""
     tree_tier = _tier(tree_tier, "tree tier")
     axe_tier = _tier(axe_tier, "axe tier")
     if isinstance(rarity_index, bool) or not isinstance(rarity_index, int) or not 0 <= rarity_index < len(RARITY):
@@ -156,7 +156,7 @@ def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
     if any(not isinstance(name, str) or name not in MUTATION for name in names):
         raise ValueError("unknown mutation name")
     if len(names) != len(set(names)):
-        raise ValueError("duplicate-mutation stacking is unresolved; do not silently deduplicate")
+        raise ValueError("D49 allows each distinct mutation type only once per specimen")
     m = RARITY[rarity_i][2] * size_m
     for name in names:
         m *= MUTATION[name][rarity_i]
@@ -165,7 +165,7 @@ def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
         raise ValueError("combined multiplier must remain finite")
     return min(INCOME_CEILING, combined)
 
-def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0, *, gated=False):
+def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0, *, gated=True):
     income_tier = paying_tier(tree_t, owner_axe) if gated else _tier(tree_t, "tree tier")
     return base_rate(income_tier) * tree_multiplier(rarity_i, size_m, mutations, totem_bonus)
 
@@ -199,7 +199,9 @@ def haul_points(level, paid_mult=1):
     if isinstance(level, bool) or not isinstance(level, int) or not 0 <= level < len(SPEED):
         raise ValueError("speed level must be an integer from 0 to 6")
     paid_mult = _finite_nonnegative(paid_mult, "paid speed multiplier")
-    points = SPEED[level][1] * max(1.0, paid_mult)
+    if paid_mult not in (1, 2, 4, 6, 8):
+        raise ValueError("paid speed multiplier must be 1, 2, 4, 6 or 8")
+    points = SPEED[level][1] * paid_mult
     if not math.isfinite(points):
         raise ValueError("haul points must remain finite")
     return points
@@ -213,12 +215,30 @@ def pack_coins(income_per_s, hours):
     return math.floor(grant)
 
 def pack_fits(balance, grant):
-    """True only when the full grant fits; never silently clip a paid grant."""
+    """True when a whole grant fits immediately; paid overflow is queued separately."""
     balance = _finite_nonnegative(balance, "coin balance")
     grant = _finite_nonnegative(grant, "coin grant")
     if balance > COIN_CAP:
         raise ValueError("coin balance is above the approved cap")
     return balance + grant <= COIN_CAP
+
+def coin_pack_grant(income_per_s, pack_robux):
+    """D52: 300 Robux = 9 hours, using the server receipt-time income snapshot."""
+    income_per_s = _finite_nonnegative(income_per_s, "passive income")
+    if isinstance(pack_robux, bool) or not isinstance(pack_robux, int) or pack_robux not in PACKS_ROBUX:
+        raise ValueError("pack price must be one of the approved Robux price points")
+    income_grant = math.floor(income_per_s * 32_400 * pack_robux / 300)
+    return max(PACK_MIN_PER_ROBUX * pack_robux, income_grant)
+
+def split_paid_grant(balance, grant):
+    """Return (coins to credit now, paid remainder to persist by PurchaseId)."""
+    for value, label in ((balance, "coin balance"), (grant, "paid coin grant")):
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            raise ValueError(f"{label} must be a non-negative whole-coin integer")
+    if balance > COIN_CAP:
+        raise ValueError("coin balance is above the approved cap")
+    immediate = min(grant, COIN_CAP - balance)
+    return immediate, grant - immediate
 
 def offline_coins(income_per_s, seconds_away, cap_h=OFFLINE_BASE_H):
     income_per_s = _finite_nonnegative(income_per_s, "offline income")
@@ -247,6 +267,59 @@ def add_coins(balance, amount):
         return COIN_CAP
     return min(COIN_CAP, total)
 
+def tree_contribution_threshold(maximum_hp):
+    """D43: 10% of maximum tree HP, rounded upward to a whole damage point."""
+    maximum_hp = _finite_nonnegative(maximum_hp, "maximum tree HP")
+    if maximum_hp <= 0:
+        raise ValueError("maximum tree HP must be positive")
+    return math.ceil(maximum_hp * TREE_CONTRIBUTION_SHARE)
+
+def stump_contributor_eligible(applied_damage, maximum_hp):
+    """Only server-applied damage counts toward D43 eligibility."""
+    applied_damage = _finite_nonnegative(applied_damage, "server-applied damage")
+    return applied_damage >= tree_contribution_threshold(maximum_hp)
+
+def stump_award_winner(contributors, maximum_hp):
+    """Pick highest-damage connected qualifier; ties use first threshold-crossing sequence.
+
+    Each record: (user_id, server_applied_damage, first_threshold_sequence, connected).
+    """
+    threshold = tree_contribution_threshold(maximum_hp)
+    eligible = []
+    for user_id, damage, sequence, connected in contributors:
+        damage = _finite_nonnegative(damage, "server-applied damage")
+        if isinstance(sequence, bool) or not isinstance(sequence, int) or sequence < 0:
+            raise ValueError("first threshold sequence must be a non-negative integer")
+        if not isinstance(connected, bool):
+            raise ValueError("connected must be a boolean")
+        if connected and damage >= threshold:
+            eligible.append((user_id, damage, sequence))
+    if not eligible:
+        return None
+    highest = max(row[1] for row in eligible)
+    tied = [row for row in eligible if row[1] == highest]
+    return min(tied, key=lambda row: row[2])[0]
+
+def index_reward_coins(milestone, income_per_s, axe_tier):
+    """D46: one reward for each combined Tree Index milestone."""
+    if isinstance(milestone, bool) or not isinstance(milestone, int) or milestone not in INDEX_REWARD_MIN:
+        raise ValueError("Index milestone must be 25, 50, 75 or 100")
+    return reward_coins(INDEX_REWARD_MIN[milestone], income_per_s, axe_tier)
+
+def theft_pair_credit_allowed(last_counted_at, now):
+    """D57: pair-based progression credit cooldown; this never blocks physical theft."""
+    now = _finite_nonnegative(now, "current timestamp")
+    if last_counted_at is None:
+        return True
+    last_counted_at = _finite_nonnegative(last_counted_at, "last counted theft timestamp")
+    return now - last_counted_at >= THEFT_PAIR_COOLDOWN_S
+
+def notorious_eligible(completed_qualifying_thefts):
+    """D49/D57: two successfully completed thefts of the same specimen are required."""
+    if isinstance(completed_qualifying_thefts, bool) or not isinstance(completed_qualifying_thefts, int) or completed_qualifying_thefts < 0:
+        raise ValueError("completed theft count must be a non-negative integer")
+    return completed_qualifying_thefts >= NOTORIOUS_THEFTS_REQUIRED
+
 def reward_coins(minutes, income_per_s, axe_tier):
     minutes = _finite_nonnegative(minutes, "reward minutes")
     income_per_s = _finite_nonnegative(income_per_s, "passive income")
@@ -273,7 +346,7 @@ def format_short(n):
     return f"{n:.3g}"
 
 def sensitivity_values():
-    """Deterministic sensitivity examples using explicit candidate assumptions."""
+    """Deterministic sensitivity examples using finalized rules and labeled model assumptions."""
     rarity_avg = sum(row[1] / 100 * row[2] for row in RARITY)
     size_avg = sum(probability * size[1]
                    for probability, size in zip(size_odds(), SIZES))
@@ -294,7 +367,7 @@ def sensitivity_values():
     late_22_one_mutation = late_22 + base_rate(6) * (windborne_avg - combined_avg)
 
     # One top-tier totem affects one Tier 6 tree only in this illustration.
-    # Actual totem ownership, radius, coverage and copy limits remain OPEN.
+    # D45 ownership/copy caps are final; this assumes distinct coverage up to six matching trees per copy.
     top_totem_avg = sum(
         row[1] / 100 * size_avg
         * tree_multiplier(i, 1.0, (), TOTEM_BONUS[-1])
@@ -331,17 +404,16 @@ def sensitivity_tables():
     values = sensitivity_values()
     print("\n## Deterministic sensitivity examples (MODEL OUTPUT, not playtest data)\n")
     print(
-        "Assumptions: rarity weights/income/HP are current numerical candidates; "
-        "size odds are the legacy distribution awaiting six-rarity re-balance. "
+        "Assumptions: D58 rarity weights/income/HP and size odds are finalized. "
         "Mid-game = six Tier 3 trees; late-game = Tier 6 trees in a 24-slot plot. "
-        "The mutation/totem rows modify one specimen only."
+        "Mutation/totem sensitivity rows modify one specimen only; actual totem coverage is unverified."
     )
     print("\n| Scenario | Income / result |")
     print("|---|---:|")
     print(f"| New player: 4 Tier 1 Common Small trees | {format_short(values['new_player_four_t1_trees'])} coins/s |")
-    print(f"| Candidate expected rarity multiplier | x{values['rarity_average']:.3f} |")
-    print(f"| Legacy size-distribution multiplier | x{values['size_average']:.4f} |")
-    print(f"| Combined candidate rarity × size multiplier | x{values['combined_average']:.4f} |")
+    print(f"| Expected rarity multiplier | x{values['rarity_average']:.3f} |")
+    print(f"| Expected size-distribution multiplier | x{values['size_average']:.4f} |")
+    print("| Expected rarity x size multiplier | x{:.4f} |".format(values["combined_average"]))
     print(f"| Mid-game: 6 Tier 3 expected trees | {format_short(values['midgame_six_t3_trees'])} coins/s |")
     print(f"| Add one Tier 3 tree (6 → 7) | {format_short(values['midgame_seven_t3_trees'])} coins/s ({(values['midgame_seven_t3_trees'] / values['midgame_six_t3_trees'] - 1) * 100:.1f}% more) |")
     print(f"| Late-game: 22 Tier 6 expected trees | {format_short(values['late_22_t6_trees'])} coins/s |")
@@ -353,12 +425,12 @@ def sensitivity_tables():
     print(f"| Near-cap balance start | {format_short(values['near_cap_start'])} coins |")
     print(f"| 1-hour accrual requested at 1B coins/s | {format_short(values['near_cap_requested'])} coins |")
     print(f"| Balance after cap safety | {format_short(values['near_cap_end'])} coins (cap {format_short(COIN_CAP)}) |")
-    print("\n| Speed level | Candidate price | Candidate output per 1-second haul |")
+    print("\n| Speed level | Upgrade price | Speed Points per 1-second haul |")
     print("|---:|---:|---:|")
     for level, price, output in values["speed_levels"]:
         print(f"| {level} | {format_short(price) if price else 'Free'} | {output} |")
-    print("\nRarity HP candidate chop-time example: Tier 3 tree, Tier 3 axe.")
-    print("| Rarity | Candidate HP multiplier | Extra chop seconds vs Common |")
+    print("\nD58 rarity HP chop-time example: Tier 3 tree, Tier 3 axe.")
+    print("| Rarity | HP multiplier | Extra chop seconds vs Common |")
     print("|---|---:|---:|")
     for i, row in enumerate(RARITY):
         print(f"| {row[0]} | x{row[3]:.2f} | {rarity_chop_extra_seconds(3, 3, i):.2f} |")
@@ -397,17 +469,14 @@ def run_checks():
     check(f"{combos:,} multiplier combinations never exceed x40", worst <= INCOME_CEILING)
     check("x40 cap applies after the totem modifier",
           tree_multiplier(5, 5.0, (), 0.0) == 25.0 and tree_multiplier(5, 5.0, (), 1.0) == 40.0)
-    check("both 9-hour coin-pack interpretations remain visible candidates",
-          PACK_HOURS_CANDIDATES["Master Guide proposal (50 R = 9 h)"][50] == 9.0
-          and PACK_HOURS_CANDIDATES["Previous model proposal (300 R = 9 h)"][300] == 9.0)
-    check("duplicate mutation input is rejected while design is unresolved",
+    check("D49 duplicate mutation type is rejected",
           rejects(tree_multiplier, 0, 1.0, ("Gilded", "Gilded")))
-    check("ungated plot income uses actual tree biome tier",
+    check("explicit ungated comparison uses actual tree biome tier",
           plot_income([(3, 0, 1.0, ())], 1, [0] * 7, gated=False) == base_rate(3))
-    check("candidate rarity HP increases chop time before specimen delivery",
+    check("D58 rarity HP increases chop time before specimen delivery",
           rarity_chop_extra_seconds(3, 3, 5) > rarity_chop_extra_seconds(3, 3, 0))
-    check("Index markers remain present without inventing reward amounts",
-          INDEX_MILESTONES == (25, 50, 75, 100) and not hasattr(sys.modules[__name__], "INDEX_REWARD_MIN"))
+    check("Index milestone thresholds and reward minutes are finalized",
+          INDEX_MILESTONES == (25, 50, 75, 100) and INDEX_REWARD_MIN == {25: 30, 50: 60, 75: 120, 100: 240})
     sensitivity = sensitivity_values()
     check("deterministic sensitivity includes additional tree and near-full plot",
           sensitivity["midgame_seven_t3_trees"] > sensitivity["midgame_six_t3_trees"]
@@ -415,8 +484,8 @@ def run_checks():
     check("deterministic sensitivity includes cap and 10-hour offline boundary",
           sensitivity["near_cap_end"] == COIN_CAP
           and sensitivity["offline_10h_per_coin_s"] > sensitivity["offline_8h_per_coin_s"])
-    check("coin grant exactly at cap is offered", pack_fits(COIN_CAP - 100, 100))
-    check("coin grant one coin over cap is not offered", not pack_fits(COIN_CAP - 100, 101))
+    check("coin grant exact fit is identified correctly", pack_fits(COIN_CAP - 100, 100))
+    check("coin grant overflow is queued rather than discarded", split_paid_grant(COIN_CAP - 100, 101) == (100, 1))
     check("zero top damage cannot divide by zero", colossal_coins(100, 3, 5, 0, 100) == 0)
     check("negative coin amount is rejected", rejects(add_coins, 100, -1))
     check("NaN coin amount is rejected", rejects(add_coins, 100, math.nan))
@@ -427,10 +496,10 @@ def run_checks():
           tree_multiplier(0, 1.0, ("Windborne", "Gilded")) == 3.0)
     check("Bloodmoon is exactly 20% per hour", abs(1 - (1 - WEATHER[0][1]) ** 12 - 0.20) < 1e-12)
     prices = [p for p, _, _ in SPEED]
-    check("speed prices rise", all(b > a for a, b in zip(prices[1:], prices[2:])))
+    check("speed upgrade prices rise", all(b > a for a, b in zip(prices[1:], prices[2:])))
     check("speed output rises", all(b[1] > a[1] for a, b in zip(SPEED, SPEED[1:])))
-    check("level 6 output equals the old maximum 40 x 6 = 240/s", SPEED[6][1] == 240)
-    check("six-level total price within 1% of the old 113.3B", abs(sum(prices) / 113_325_000_000 - 1) < 0.01)
+    check("level 6 output is 240 Speed Points per completed haul", SPEED[6][1] == 240)
+    check("six-level upgrade total is exactly 113.136B", sum(prices) == 113_136_000_000)
     check("walk speed never reaches 48", all(walk_speed(l, sp) < 48 for l in range(7) for sp in (0, 1e3, 1e6, 1e12)))
     check("walk speed rises with level at any speed points",
           all(walk_speed(l + 1, sp) > walk_speed(l, sp) for l in range(6) for sp in (0, 5e4, 1e7)))
@@ -440,17 +509,22 @@ def run_checks():
     for i in range(6):
         exact = TOTEM_PAYBACK_H[i] * 3600 * TOTEM_TREES * base_rate(i + 1) * TOTEM_BONUS[i]
         check(f"totem {i+1} price within 3% of its payback formula", abs(TOTEM_PRICE[i] / exact - 1) < 0.03)
-    for schedule_name, hours in PACK_HOURS_CANDIDATES.items():
-        check(f"{schedule_name} rises with pack price",
-              all(hours[a] < hours[b] for a, b in zip(PACKS_ROBUX, PACKS_ROBUX[1:])))
-        check(f"{schedule_name} has constant hours per Robux",
-              len({round(hours[r] / r, 9) for r in PACKS_ROBUX}) == 1)
     check("balance never passes the cap", add_coins(COIN_CAP - 1, 10 ** 20) == COIN_CAP)
     check("offline pay stops at the approved base cap", offline_coins(10, 10 ** 9) == 10 * 8 * 3600)
     check("offline pay supports the approved maximum 10-hour extension", offline_coins(10, 10 ** 9, 10) == 10 * 10 * 3600)
-    check("candidate Colossal helper uses its provisional threshold",
-          colossal_coins(100, 3, 4, 50, 100) == 0 and colossal_coins(100, 3, 5, 50, 100) > 0)
-    check("paid speed multiplies points per haul only", haul_points(3, 8) == 96 and haul_points(3, 1) == 12)
+    check("Colossal eligibility uses the finalized 10% threshold",
+          colossal_coins(100, 3, 9, 50, 100) == 0 and colossal_coins(100, 3, 10, 50, 100) > 0)
+    check("paid Speed multiplies points per haul only", haul_points(3, 8) == 96 and haul_points(3, 1) == 12)
+    check("unsupported paid Speed multipliers are rejected", rejects(haul_points, 3, 3))
+    check("D52 300 Robux equals 9 income-hours", coin_pack_grant(322_000, 300) == 10_432_800_000)
+    check("D52 payout minimum is 600 coins per Robux", coin_pack_grant(0, 100) == 60_000)
+    check("D52 pack payouts scale by price at 322,000 coins/s", [coin_pack_grant(322_000, r) for r in PACKS_ROBUX] == [1_738_800_000, 3_477_600_000, 10_432_800_000, 17_388_000_000, 34_776_000_000])
+    check("D43 contributor threshold rounds upward", tree_contribution_threshold(101) == 11)
+    check("D43 connected highest-damage contributor wins, then earliest threshold sequence", stump_award_winner([("A", 60, 2, True), ("B", 60, 1, True), ("C", 100, 0, False)], 100) == "B")
+    check("D46 Index milestone helper uses 30/60/120/240 reward minutes", index_reward_coins(25, 0, 3) == reward_coins(30, 0, 3))
+    check("D48 Colossal reaches 30 minutes at maximum relative contribution", colossal_coins(100, 3, 50, 50, 100) == reward_coins(30, 100, 3))
+    check("D56 income gate is the default for tree income", tree_income(3, 1, 0, 1.0) == base_rate(1))
+    check("D56 ordinary chop eligibility allows only same-tier or one-below", chop_allowed(1, 2) and not chop_allowed(1, 3))
 
 # ------------------------------------------------------------------ simulation [ASM]
 PROFILES = {   # efficiency, stumps lost, minutes day 1, minutes later, play every N days  [MG 5.11]
@@ -460,15 +534,17 @@ PROFILES = {   # efficiency, stumps lost, minutes day 1, minutes later, play eve
 }
 LOOP_S = [26, 36, 46, 56, 67, 77]          # seconds per tree before efficiency [MG range]
 HAUL_SHARE = 0.10                          # share of play time spent hauling [ASM]
-FARM_CHOP_LIMIT_S = 90.0                   # [ASM] ungated baseline selects highest biome Common Small chop <= 90 s
+FARM_CHOP_LIMIT_S = 90.0                   # [ASM] optional farm-choice strategy: highest eligible biome with Common Small chop <= 90 s
 
-def simulate(profile, seed, *, full=True, rule="ungated", farm_policy="axe_tier", days=60,
+def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", days=60,
              totems=False, weather=True, rarity=True, size=True, goals=True, lost=None):
     if profile not in PROFILES:
         raise ValueError(f"unknown simulation profile: {profile}")
-    if rule not in ("ungated", "none", "axe_income_gate", "gates"):
+    if rule not in ("gated", "gates", "ungated", "none", "axe_income_gate"):
         raise ValueError(f"unknown progression rule: {rule}")
-    gate_income = rule in ("axe_income_gate", "gates")  # "gates" is retained as a legacy alias.
+    # D56 is the default production design. Ungated variants remain comparison baselines only.
+    gate_chop = rule in ("gated", "gates")
+    gate_income = rule in ("gated", "gates", "axe_income_gate")
     if farm_policy not in ("axe_tier", "one_biome_ahead", "highest_under_chop_limit"):
         raise ValueError(f"unknown farm policy: {farm_policy}")
     if not isinstance(goals, bool):
@@ -495,7 +571,7 @@ def simulate(profile, seed, *, full=True, rule="ungated", farm_policy="axe_tier"
         if last_end is not None:
             ext = max([OFFLINE_EXT_H.get(t, 0) for t in TIERS if owned[t]] or [0])
             coins = add_coins(coins, offline_coins(income(), (day - 1) * 86400 - last_end, OFFLINE_BASE_H + ext))
-        # [ASM] When enabled, the candidate run assumes all available daily/weekly goals are claimed.
+        # [ASM] When enabled, the model assumes all available daily/weekly goals are claimed.
         # This is not a measured player completion rate; compare with goals=False.
         if full and goals:
             coins = add_coins(coins, reward_coins(GOAL_DAILY_MIN * GOAL_DAILY_COUNT, income(), axe) if income() else 0)
@@ -510,23 +586,24 @@ def simulate(profile, seed, *, full=True, rule="ungated", farm_policy="axe_tier"
             elif farm_policy == "one_biome_ahead":
                 farm = min(6, axe + 1)  # candidate strategy only
             else:
-                # Candidate strategy only: highest biome whose Common Small chop estimate
-                # using the current axe is within FARM_CHOP_LIMIT_S.
-                farm = max(
+                # Strategy assumption: highest biome whose Common Small chop estimate is <= 90 s.
+                # D56's axe-tier rule is still enforced for the normal gated simulation.
+                eligible_biomes = [
                     t for t in TIERS
-                    if tree_hp(t) / axe_damage(axe) * SWING <= FARM_CHOP_LIMIT_S
-                )
+                    if (not gate_chop or chop_allowed(axe, t))
+                    and tree_hp(t) / axe_damage(axe) * SWING <= FARM_CHOP_LIMIT_S
+                ]
+                farm = max(eligible_biomes) if eligible_biomes else axe
 
-            # A spawned ordinary tree has a rarity before it is chopped. Use that
-            # specimen's candidate HP multiplier in its chop time; do not roll rarity
-            # after the chopping time has already been calculated.
+            # D58 rarity and HP are known when the specimen spawns, before its chop-time calculation.
             ri = rng.choices(range(6), [r[1] for r in RARITY])[0] if full and rarity else 0
             extra_chop = rarity_chop_extra_seconds(farm, axe, ri)
             dt = LOOP_S[farm - 1] / eff + extra_chop
             t_in += dt; now += dt; weather_clock += dt
             coins = add_coins(coins, income() * dt)
             sp += haul_points(level) * dt * HAUL_SHARE
-            # Colossal rewards are excluded: D48 leaves event eligibility and reward values open.
+            # Colossal event scheduling is excluded from this baseline loop; D48 reward amounts
+            # are calculated by the dedicated helper but not sampled without an event schedule.
             while weather_clock >= WEATHER_ROLL_MIN * 60:
                 weather_clock -= WEATHER_ROLL_MIN * 60
                 if full and weather:
@@ -541,7 +618,7 @@ def simulate(profile, seed, *, full=True, rule="ungated", farm_policy="axe_tier"
                     m = []
                     if struck and now <= struck[1]:
                         m.append(struck[0]); luck = WEATHER_LUCK[struck[0]]; struck = None
-                    # Notorious is excluded until theft provenance is modelled from an approved rule.
+                    # D57 theft-pair and same-specimen provenance are not sampled in this no-theft baseline.
                     if size:
                         sm = SIZES[rng.choices(range(4), size_odds(luck))[0]][1]
                     muts = tuple(m)
@@ -592,49 +669,34 @@ def fmt(c, day_limit=60):
     )
 
 def report(runs=200):
-    print("## Day each axe is reached: median (10th-90th percentile)\n")
-    print("Full candidate rows assume all available daily/weekly goals are claimed unless explicitly labelled otherwise.")
-    print("Index rewards (D46 amounts/denominator OPEN), Colossal rewards (D48 numeric inputs OPEN), and theft-derived Notorious income are excluded.")
-    print("| Scenario | Stone | Arcane | Obsidian | Supreme | Amber |\n|---|---|---|---|---|---|")
+    print("## Axe progression: median (10th-90th percentile) day reached")
+    print("Primary scenarios use finalized D56 chopping and planted-tree income rules.")
+    print("All results are deterministic model outputs, not Studio or LIVE player evidence.")
+    print("D46 Index reward timing, D48 Colossal event scheduling and D57 theft-derived Notorious are not sampled by this baseline.")
+    print("| Scenario | Stone | Arcane | Obsidian | Supreme | Amber |")
+    print("|---|---|---|---|---|---|")
     def row(label, profile, **kw):
         print(f"| {label} | {fmt(summary(profile, runs, **kw))} |", flush=True)
-    for p in PROFILES:
-        row(
-            f"{p}, ungated Common Small reference (axe-tier farm strategy [ASM], no income gate)",
-            p, full=False, rule="ungated", farm_policy="axe_tier"
-        )
-    for p in PROFILES:
-        row(
-            f"{p}, ungated full specimen candidate (axe-tier farm strategy; rarity/size/weather; goals claimed [ASM])",
-            p, rule="ungated", farm_policy="axe_tier", goals=True
-        )
-    for p in PROFILES:
-        row(
-            f"{p}, ungated higher-biome strategy (<=90 s Common chop; [ASM])",
-            p, rule="ungated", farm_policy="highest_under_chop_limit"
-        )
-    for p in PROFILES:
-        row(
-            f"{p}, proposed axe-tier income gate with same higher-biome strategy (NOT APPROVED)",
-            p, rule="axe_income_gate", farm_policy="highest_under_chop_limit"
-        )
-    row("Average, ungated full candidate without daily/weekly goal rewards", "Average", rule="ungated", farm_policy="axe_tier", goals=False)
-    row("Average, with proposed totem cap/coverage assumptions", "Average", totems=True, rule="ungated", farm_policy="axe_tier", goals=True)
-    final = list(AXE_PRICE)
-    AXE_PRICE[:] = AXE_PRICE_OPTION_B
-    for p in PROFILES:
-        row(f"{p}, ungated axe-tier farm candidate with OPTION B prices (not active)", p, rule="ungated", farm_policy="axe_tier")
-    AXE_PRICE[:] = final
-    print("\n## Sensitivity (Average player)\n")
-    print("| Change | Stone | Arcane | Obsidian | Supreme | Amber |\n|---|---|---|---|---|---|")
+    for profile in PROFILES:
+        row(f"{profile}, D56 gated Common Small reference", profile, full=False, rule="gated", farm_policy="axe_tier")
+    for profile in PROFILES:
+        row(f"{profile}, D56 gated full model; goals claimed [ASM]", profile, rule="gated", farm_policy="axe_tier", goals=True)
+    for profile in PROFILES:
+        row(f"{profile}, D56 gated highest biome under 90-second Common chop [ASM]", profile, rule="gated", farm_policy="highest_under_chop_limit")
+    row("Average, D56 gated without daily/weekly goal rewards", "Average", rule="gated", farm_policy="axe_tier", goals=False)
+    row("Average, D56 gated with totem maximum-coverage assumption", "Average", totems=True, rule="gated", farm_policy="axe_tier", goals=True)
+    row("Average, ungated historical counterfactual", "Average", rule="ungated", farm_policy="highest_under_chop_limit")
+    print("\n## Sensitivity (Average profile)")
+    print("| Change | Stone | Arcane | Obsidian | Supreme | Amber |")
+    print("|---|---|---|---|---|---|")
     row("No rarity multipliers", "Average", rarity=False)
     row("No size roll", "Average", size=False)
     row("No weather or mutations", "Average", weather=False)
     row("No totems", "Average", totems=False)
-    row("No daily/weekly goal rewards", "Average", goals=False, rule="ungated", farm_policy="axe_tier")
+    row("No daily/weekly goal rewards", "Average", goals=False, rule="gated", farm_policy="axe_tier")
     row("Loses 40% of stumps", "Average", lost=0.40)
     row("Loses no stumps", "Average", lost=0.0)
-    print("\nPaid coin packs are excluded from progression simulation: D52 has no approved grant schedule.\n")
+    print("\nPaid coin packs are calculated separately under D52; actual purchases are not assumed in progression simulation.")
 
 def tables():
     print("\n## Derived tables\n")
@@ -652,20 +714,21 @@ def tables():
         p = pct / 100
         q = lambda c: math.ceil(math.log(1 - c) / math.log(1 - p))
         print(f"| {name} | {1/p:,.0f} | {q(.5):,} trees | {q(.9):,} | {q(.99):,} |")
-    print("\n| Level | Candidate price | Candidate points per 1-second haul |\n|---:|---:|---:|")
+    print("\n| Level | Upgrade price | Speed Points per 1-second haul |\n|---:|---:|---:|")
     for l, (price, out, _legacy_base) in enumerate(SPEED):
         print(f"| {l} | {format_short(price) if price else 'Free'} | {out} |")
     print("\n| Totem | Price | Bonus | Cooldown | Pays back (6 average trees) |\n|---|---|---|---|---|")
     for i in range(6):
         pay = TOTEM_PRICE[i] / (TOTEM_TREES * base_rate(i + 1) * avg_r * avg_s * TOTEM_BONUS[i]) / 3600
         print(f"| {TOTEM_NAMES[i]} | {format_short(TOTEM_PRICE[i])} | +{TOTEM_BONUS[i]:.0%} | {TOTEM_COOLDOWN_H[i]} h | {pay:.1f} h |")
-    print("\n## Coin-pack proposal comparison at 322,000 coins/s (no schedule selected)\n")
-    print("| Proposal | 50 R hours | 1,000 R hours | 50 R coins | 1,000 R coins |")
-    print("|---|---:|---:|---:|---:|")
-    example = PACK_EXAMPLE_INCOME_PER_S
-    for name, hours in PACK_HOURS_CANDIDATES.items():
-        print(f"| {name} | {hours[50]:.1f} | {hours[1000]:.1f} | {format_short(pack_coins(example, hours[50]))} | {format_short(pack_coins(example, hours[1000]))} |")
-    print("\nThese are arithmetic comparisons only. D52 leaves the grant schedule, floor, cap/overflow and offer eligibility OPEN. Neither schedule is active.")
+    print("\n## Final D52 coin-pack formula at 322,000 coins/s")
+    print("| Price | Income hours | Minimum grant | Calculated grant |")
+    print("|---:|---:|---:|---:|")
+    for price in PACKS_ROBUX:
+        hours = 9 * price / 300
+        print(f"| {price:,} Robux | {hours:.1f} | {PACK_MIN_PER_ROBUX * price:,} | {coin_pack_grant(PACK_EXAMPLE_INCOME_PER_S, price):,} |")
+    print("\nPaid overflow is split into immediate balance credit plus a PurchaseId-keyed pending remainder above the 9Qa cap.")
+    
     print("\n## Offline cap comparison (coins per 1 coin/s of eligible passive income)\n")
     print("| Away time / cap | Coins credited |")
     print("|---|---:|")
