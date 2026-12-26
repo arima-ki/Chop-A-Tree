@@ -85,7 +85,7 @@ No `[Phase0] FAIL` lines were returned by the Output filter.
 | Plot | 8 | 0 | 0 |
 | **Total** | **279** | **0** | **12** |
 
-Module summaries are Output seq497–506. The additional total compared with the previous 278/1 run includes the two successful explicit safety assertions in the current runner summary.
+Module summaries are Output seq497–506. Compared with the previous 278 PASS / 1 FAIL result, the corrected assertion now passes, producing 279 PASS / 0 FAIL. The two storage-safety assertions are included in the run's Safety group.
 
 ## LIVE-ONLY skipped checks
 
