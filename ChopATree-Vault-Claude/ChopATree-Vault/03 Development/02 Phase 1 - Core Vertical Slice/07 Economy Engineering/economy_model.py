@@ -306,6 +306,20 @@ def index_reward_coins(milestone, income_per_s, axe_tier):
         raise ValueError("Index milestone must be 25, 50, 75 or 100")
     return reward_coins(INDEX_REWARD_MIN[milestone], income_per_s, axe_tier)
 
+def theft_pair_credit_allowed(last_counted_at, now):
+    """D57: pair-based progression credit cooldown; this never blocks physical theft."""
+    now = _finite_nonnegative(now, "current timestamp")
+    if last_counted_at is None:
+        return True
+    last_counted_at = _finite_nonnegative(last_counted_at, "last counted theft timestamp")
+    return now - last_counted_at >= THEFT_PAIR_COOLDOWN_S
+
+def notorious_eligible(completed_qualifying_thefts):
+    """D49/D57: two successfully completed thefts of the same specimen are required."""
+    if isinstance(completed_qualifying_thefts, bool) or not isinstance(completed_qualifying_thefts, int) or completed_qualifying_thefts < 0:
+        raise ValueError("completed theft count must be a non-negative integer")
+    return completed_qualifying_thefts >= NOTORIOUS_THEFTS_REQUIRED
+
 def reward_coins(minutes, income_per_s, axe_tier):
     minutes = _finite_nonnegative(minutes, "reward minutes")
     income_per_s = _finite_nonnegative(income_per_s, "passive income")
@@ -457,7 +471,7 @@ def run_checks():
           tree_multiplier(5, 5.0, (), 0.0) == 25.0 and tree_multiplier(5, 5.0, (), 1.0) == 40.0)
     check("D49 duplicate mutation type is rejected",
           rejects(tree_multiplier, 0, 1.0, ("Gilded", "Gilded")))
-    check("ungated plot income uses actual tree biome tier",
+    check("explicit ungated comparison uses actual tree biome tier",
           plot_income([(3, 0, 1.0, ())], 1, [0] * 7, gated=False) == base_rate(3))
     check("D58 rarity HP increases chop time before specimen delivery",
           rarity_chop_extra_seconds(3, 3, 5) > rarity_chop_extra_seconds(3, 3, 0))
@@ -485,7 +499,7 @@ def run_checks():
     check("speed upgrade prices rise", all(b > a for a, b in zip(prices[1:], prices[2:])))
     check("speed output rises", all(b[1] > a[1] for a, b in zip(SPEED, SPEED[1:])))
     check("level 6 output is 240 Speed Points per completed haul", SPEED[6][1] == 240)
-    check("six-level upgrade total is exactly 113.136B", abs(sum(prices) / 113_325_000_000 - 1) < 0.01)
+    check("six-level upgrade total is exactly 113.136B", sum(prices) == 113_136_000_000)
     check("walk speed never reaches 48", all(walk_speed(l, sp) < 48 for l in range(7) for sp in (0, 1e3, 1e6, 1e12)))
     check("walk speed rises with level at any speed points",
           all(walk_speed(l + 1, sp) > walk_speed(l, sp) for l in range(6) for sp in (0, 5e4, 1e7)))
