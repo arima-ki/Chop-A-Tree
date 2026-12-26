@@ -1,0 +1,258 @@
+---
+title: Economy Owner Decision Review 2026-12-26
+tags: [economy, decisions, review, progression]
+created: 2026-12-26
+status: proposed recommendations; owner decisions not recorded
+authority: Nugget Concept Master Guide v1.4; Decisions D39-D55; Economy Engineering Foundation
+---
+
+# Economy Owner Decision Review — 2026-12-26
+
+> [!important] Status
+> This is a decision brief, not an approval record. It separates already-approved rules, delegated numerical candidates, and gameplay/product choices that remain with the owner. Nothing in this document changes Master Guide v1.4 or authorizes Roblox implementation, Config changes, product IDs, purchases, production data operations, or publishing.
+
+## 1. Why this review exists
+
+The corrected economy model is now integrated into `main`, but a green automated test does not decide how the game should behave. The remaining blockers are mainly design rules and missing owner source values.
+
+The purpose here is to make each blocker understandable, show its effect on players, and recommend a safe default where the evidence is sufficient.
+
+## 2. Current verified engineering state
+
+- PR #86, #87 and #88 are merged.
+- PR #88 merge commit: `900f827631aca81148f53edce6f70fdd3729dc5e`.
+- The corrected branch-filter push run [#51900396261](https://github.com/arima-ki/Chop-A-Tree/actions/runs/51900396261) completed successfully on the exact PR #88 head.
+- That workflow completed Python compilation, all 52 model integrity checks, all 50 repository unit tests, and the 200-seed candidate progression report.
+- The results are model/code verification only. No Roblox Studio, LIVE gameplay, DataStore, purchase, or player-behavior test was performed.
+- Economy Engineering remains **NOT ACCEPTED** until the remaining source/decision gaps are resolved and the owner reviews the complete foundation.
+
+## 3. Decision register
+
+### D43 — Chopping participation and stump winner
+
+**Already decided**
+- S3 is under owner review.
+- A contributor must reach a threshold of the tree's health/damage.
+- A contributor who disconnects before reward resolution is excluded from that tree's reward and participation credit.
+
+**Still needs an owner rule**
+1. Exact contribution threshold.
+2. Who receives the single physical stump when several players contribute.
+3. How an exact tie is resolved.
+4. Any remaining participation/eligibility details before S3 implementation.
+
+**Recommendation for discussion**
+- Track only damage the server actually applied, capped at the tree's remaining HP. Do not count client-reported damage or overkill.
+- Consider a **10% of maximum tree HP** contributor threshold. With the approved HP/damage progression, a same-tier axe swing deals 20% of that tier's tree HP; on a Tier 6 tree, a one-tier-lower axe deals about 6.67%, so two accepted swings reach the proposed 10% threshold. This is inclusive enough for a six-player server while filtering extremely small contributions.
+- Award the one physical stump to the eligible connected player with the highest applied damage. The tie rule remains an owner choice; do not silently use last-hit or random selection.
+- A disconnected contributor's already-applied damage should remain part of the tree's HP history, but that player receives no reward or participation credit, consistent with D43.
+
+**Why this matters:** This decides whether chopping feels cooperative, competitive, or dominated by the final hit. The threshold also affects how many players can qualify.
+
+**Status:** OPEN — recommendation only.
+
+### D45 — Hidden biome totem ownership and coverage
+
+**Already decided**
+- Totems are hidden in their corresponding biomes and purchased with coins at their discovered locations.
+- Tier 1 starts with a two-hour purchase cooldown; higher tiers have better totems, higher prices and longer cooldowns.
+- Totems provide income bonuses; the top two also extend offline credit. Size luck and mutation chance remain removed.
+
+**Still needs an owner rule**
+- Is a purchase personal to the player or shared/world-owned?
+- How many copies can one player own or have active?
+- Can multiple same-tier totems affect the same tree, and do their bonuses stack?
+- Exact hidden locations and the final coverage rule.
+
+**Candidate assumptions found in Economy Values**
+- Up to two copies of each totem per player.
+- Each totem affects same-tier trees within its radius.
+- Overlapping same-tier totems count once, not twice.
+- The payback calculations assume up to six covered trees of the matching tier.
+
+These are not all established by D45. The six-tree coverage assumption must also be checked against the actual placed map and radius; it is not proven by the Python model.
+
+**Recommendation for discussion**
+- Prefer per-player cooldown and ownership so one player's purchase cannot permanently block every other player from the same biome totem.
+- Keep same-tier overlap non-stacking unless there is a strong reason to make placement optimization a major gameplay system.
+- Do not finalize the two-copy cap or six-tree coverage until the real map geometry and player plot capacity are checked.
+
+**Status:** OPEN — ownership, cap and coverage need owner direction; numerical payback remains conditional on valid coverage.
+
+### D46 — Tree Index denominator and milestone rewards
+
+**Already decided**
+- Tree Index tracks species and mutation discoveries.
+- First-discovery timestamps persist.
+- Collection completion rewards and 25%, 50%, 75% and 100% milestones are part of the design.
+
+**Still needs an owner rule**
+- What counts as one completion entry: each species, each mutation type, or each species/mutation combination?
+- Are species and mutations one combined percentage or separate completion tracks?
+- What happens to the denominator when new content is added later?
+- Exact reward contents and amounts.
+
+**Recommendation for discussion**
+- Use a clearly listed launch collection with a versioned denominator. New content should not silently erase previously earned milestone rewards or make a player's displayed percentage unexpectedly fall.
+- Prefer counting species and mutation discoveries as distinct catalog entries, rather than every possible species × mutation combination, unless the owner deliberately wants the much larger completion target.
+- Keep reward claims once-only and server-authoritative.
+
+**Status:** OPEN — the milestone percentages are approved, but the counting method and reward schedule are not.
+
+### D47 — Global leaderboard definitions
+
+**Already decided**
+- Four global boards: highest speed, most stumps carried, most stumps stolen, and highest total passive income (coins per second).
+- No server challenges for now.
+- These are global boards, not weekly/seasonal rankings.
+
+**Still needs an owner rule**
+- Whether speed means permanent progression speed or temporary effective speed including paid boosts.
+- Whether carried means picked up, or successfully delivered to the lobby.
+- Whether stolen means a bat-hit pickup or a stump successfully stolen and delivered.
+- Whether passive income is the current live rate or the highest rate ever recorded.
+- Tie rules, update cadence, retention and global persistence behavior.
+
+**Recommendation for discussion**
+- Speed: rank permanent progression speed only; exclude temporary boosts so the board measures lasting progress.
+- Carried: count each unique stump successfully delivered to the player's inventory/lobby, not every pickup/drop.
+- Stolen: count a theft only after the thief successfully delivers that stump; a hit or temporary pickup alone should not count.
+- Passive income: rank the player's current server-calculated total coins/second from planted trees.
+- Use server-owned records and a global OrderedDataStore design; update on meaningful changes with throttling, not every frame. Define ties as equal rank unless the owner wants a deterministic secondary order.
+
+**Status:** OPEN — board categories are approved; exact metric meanings and technical update rules are not.
+
+### D48 — Colossal Tree Event rewards
+
+**Already decided**
+- Colossal is a separate event classification.
+- Event content and presentation are approved.
+- Event rewards are shared among participants, with individual contribution bonuses.
+- Repeated completions can reward players again.
+
+**Still needs an owner rule**
+- Exact eligibility threshold.
+- Exact shared reward pool and contribution bonus curve.
+- Whether the physical stump/specimen and Celestial mutation go to every eligible participant or only one winner.
+- How D43 contributor eligibility interacts with Colossal eligibility.
+
+**Recommendation for discussion**
+- Make the coin reward shared among all eligible contributors, then add a capped contribution bonus based on valid server-recorded damage.
+- Treat the physical stump as a single physical object: award it to the highest eligible contributor, while all eligible participants receive the shared coin reward and event participation/Index credit. This best preserves the physical carry-and-secure loop without cloning the same physical stump into many inventories.
+- Keep the Celestial mutation attached to the single physical specimen unless the owner explicitly wants every participant to receive a separate specimen.
+- Reuse D43's contributor rules where possible instead of creating a second unrelated eligibility system.
+
+**Status:** OPEN — these are recommendations, not the final reward rule.
+
+### D49 — Mutation stacking and rarity matrix
+
+**Already decided**
+- A tree can have multiple mutations.
+- Each mutation multiplies base income.
+- Different mutations stack multiplicatively, not additively.
+- Values differ by tree rarity.
+
+**Missing source data**
+- The complete rarity-by-mutation matrix is absent from Master Guide v1.4.
+- Economy Values contains a candidate table for Windborne, Gilded, Stormbark, Crimson and Notorious, but no Celestial row.
+- Economy Values also says the owner's own per-rarity list, if available, replaces the candidate table.
+
+**Recommendation for discussion**
+- Do not copy a single multiplier across all rarities.
+- Keep each distinct mutation type multiplicative as approved.
+- For duplicate copies of the same mutation type on one tree, the simplest safe default is one instance per type (duplicates do not multiply again). This is not explicitly settled by D49 and needs owner confirmation.
+- Before any Config work, reconcile the candidate matrix against the owner's source list and add the missing Celestial row.
+
+**Status:** PARTIAL — stacking principle approved; complete source matrix and duplicate-type rule unresolved.
+
+### D50 — Axe prices and ownership
+
+**Already decided**
+- All six axe prices are final and coin-only.
+- No mandatory sequential purchase gate or extra unlock requirement.
+- Buying an axe equips it; previously owned axes can be re-equipped without paying again.
+
+**Remaining work**
+- Engineering must inspect the actual profile schema before implementing owned/equipped axe persistence.
+
+**Status:** APPROVED — no new design decision requested here.
+
+### D51 — Integrated permanent speed and hauling
+
+**Already decided**
+- One integrated permanent progression, maximum six upgrade levels.
+- Haul interval is fixed at exactly one second.
+- Upgrades affect normal movement, progression/haul output and carrying movement.
+- Carry slow-down remains active.
+- Old separate Run Multiplier and five-station/eight-level progression are superseded.
+
+**Candidate table in Economy Values**
+| Level | Price | Points per 1-second haul | WalkSpeed before points |
+|---:|---:|---:|---:|
+| 0 | Free | 1 | 16 |
+| 1 | 36M | 2 | 17 |
+| 2 | 200M | 5 | 18 |
+| 3 | 900M | 12 | 19 |
+| 4 | 4B | 30 | 20 |
+| 5 | 18B | 80 | 21 |
+| 6 | 90B | 240 | 22 |
+
+The guide says the owner has approved the six prices, but the final source table was missing from the older vault tables. This candidate table must be matched to the owner's final source before it is treated as the authoritative approved table.
+
+**Still needs an owner rule**
+- Exact interaction between temporary paid Speed products and permanent levels.
+- Exact carrying-speed slow-down formula.
+- Confirmation that the candidate six-level table is the owner's final source.
+
+**Recommendation for discussion**
+- Keep the one-second haul interval fixed.
+- Keep permanent progression separate from temporary product time in the leaderboard.
+- Do not restore the old five-tier/eight-level system or old carry formula.
+- Resolve the paid Speed effect before creating product grants or purchase UI.
+
+**Status:** PARTIAL — system direction approved; final table source and two behavior integrations need reconciliation.
+
+### D52 — Coin-pack income formula
+
+**Already decided**
+- Five price points: 50, 100, 300, 500 and 1,000 Robux.
+- Payouts scale from the player's current total passive income.
+- A nine-hour income basis was requested.
+
+**Conflicting interpretations**
+- Master Guide §6.1 proposes 50 Robux = 9 hours. That makes 1,000 Robux = 180 hours.
+- The earlier Economy Values candidate uses 300 Robux = 9 hours. That makes 1,000 Robux = 30 hours.
+- The owner's example payouts (200,000 at 100 Robux; 600,000 at 300; 3,000,000 at 1,000) do not match either schedule at 322,000 coins/second. They represent only about 0.62, 1.86 and 9.32 seconds of that income.
+
+At 322,000 coins/second:
+- 9 hours = 10,432,800,000 coins.
+- 1,000 Robux at the 50-Robux/9-hour schedule = 208,656,000,000 coins.
+- 1,000 Robux at the 300-Robux/9-hour schedule = 34,776,000,000 coins.
+
+**Recommendation for discussion**
+- Keep the five price points and server-calculated income snapshot.
+- Do not add an unapproved minimum grant floor.
+- Select one nine-hour anchor explicitly before setting product amounts.
+- Define what happens if the grant would exceed the 9-quadrillion balance cap. Never silently clip a paid grant; the receipt path must preserve the full entitlement safely and idempotently.
+- Do not create product IDs, UI or live grants until the formula, rounding and cap/remainder rule are approved.
+
+**Status:** OPEN — exact anchor and grant/cap behavior require owner approval.
+
+## 4. Recommended order to close the remaining decisions
+
+1. D43 — contributor threshold and stump winner; this affects the core chopping loop.
+2. D45 — totem ownership/cap/coverage; this affects income multipliers and payback calculations.
+3. D46 — Index denominator and rewards; this affects progression simulation.
+4. D48 — Colossal eligibility and physical reward ownership; depends partly on D43.
+5. D47 — leaderboard definitions and global measurement.
+6. D49 — confirm the owner matrix and duplicate-type rule.
+7. D51 — reconcile the six-level source table, carrying formula and temporary Speed interaction.
+8. D52 — resolve the coin-pack anchor and cap behavior.
+
+D50 is already approved. D44 is an audio production decision, not an economy blocker.
+
+## 5. Implementation gate
+
+No gameplay implementation is authorized by this review. After the owner resolves the design-only items and the delegated numerical candidates are reconciled, the economy foundation must receive its final independent review and owner acceptance. A separate implementation task must then authorize any Roblox code or Config changes.
+
+No Roblox scripts, Config, Rustudio place, DataStore, player profile, product ID, purchase, Robux setting, asset or published version was changed while preparing this brief.
