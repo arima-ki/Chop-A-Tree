@@ -269,5 +269,17 @@ class NonCombatEconomyTests(unittest.TestCase):
         self.assertEqual(outputs, sorted(outputs))
         self.assertEqual(outputs[-1], 240)
 
+    def test_progression_report_formats_unreached_axes_as_over_60_days(self):
+        sample = {
+            2: (1, 1, 1),
+            3: (1, 1, 1),
+            4: (53, 57, 999),
+            5: (999, 999, 999),
+            6: (999, 999, 999),
+        }
+        rendered = model.fmt(sample)
+        self.assertIn("57 (53–>60)", rendered)
+        self.assertNotIn("999", rendered)
+
 if __name__ == "__main__":
     unittest.main()
