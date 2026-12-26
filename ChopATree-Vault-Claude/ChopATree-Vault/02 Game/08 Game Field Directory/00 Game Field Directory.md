@@ -45,7 +45,7 @@ The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The re
 | [[08 Totems]] | All six totem names, prices, income bonuses, purchase cooldowns, ownership caps, six-tree coverage and offline extensions |
 | [[09 Shops and Coin Economy]] | Approved physical shops, final axe catalog, permanent speed catalog, totem/expansion prices, income formula, coin sources/sinks, cap and purchase validation |
 | [[10 Monetization]] | Rejected Gamepasses, approved Speed/Coin/Luck products, prices, durations, coin grant formula, examples, cap remainder and receipt safeguards |
-| [[11 Index and Showcase]] | Tree/Pet Index, discovery/denominator rules, milestone reward formula, pedestals and four permanent global leaderboard metrics |
+| [[11 Index and Showcase]] | Tree/Pet Index, discovery/denominator rules, milestone reward formula and four permanent global leaderboard metrics |
 | [[12 Goals and Live Operations]] | Seasons vs limited-time events vs daily/weekly goals, approval audit, event operation requirements and removed challenge leaderboards |
 | [[13 Eggs and Pets]] | Approved six egg names/mappings, pet rarity and Index/UI direction, owner-led content gaps and Bloodmoon-only egg/pet scope |
 | [[14 Data, Remotes, Persistence and Security]] | Server/client ownership, service build order, ProfileStore v2 logical data, v1→v2 migration contract, every remote/rate limit, receipts and exploit matrix |
@@ -67,7 +67,7 @@ The pages are organized around the active Master Guide sections:
 | S14 totems | 08 Totems |
 | Economy values, deterministic purchases and coin cap | 09 Shops and Coin Economy |
 | Monetization and receipt product behavior | 10 Monetization |
-| S9, S16, S17 pedestal/index/leaderboards | 11 Index and Showcase |
+| S16, S17 Index/leaderboards | 11 Index and Showcase |
 | Season, goal and live-ops framework | 12 Goals and Live Operations |
 | S19 egg and pet system | 13 Eggs and Pets |
 | S3–S20 implementation contracts, §7 data/remotes/security | 14 Data, Remotes, Persistence and Security |
@@ -122,7 +122,7 @@ When selecting the next system to implement, use dependencies rather than treati
 2. **Core extraction loop:** tree spawn, chop/contribution, stump state, bat combat, lobby delivery.
 3. **Specimen and planting loop:** inventory/provenance, conversion, planting, growth and passive income.
 4. **Progression and economy:** axe ownership, six-level hauling progression, plot expansion, totems and safe balance calculations.
-5. **Collection/showcase:** Index discoveries, milestones, pedestals and leaderboards.
+5. **Collection:** Index discoveries, milestones and leaderboards.
 6. **Weather and spectacles:** ordinary weather, Colossal and late-production Bloodmoon.
 7. **Monetization:** only after the product/data/receipt and current Roblox policy checks are ready.
 8. **Live operations and goals:** only after owner approval of the still-open season/goal scope.
