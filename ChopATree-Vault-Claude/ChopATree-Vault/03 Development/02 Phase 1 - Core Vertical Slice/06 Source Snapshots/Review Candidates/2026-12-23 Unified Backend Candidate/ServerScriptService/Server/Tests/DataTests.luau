@@ -114,9 +114,9 @@ return function(ctx: { player: Player })
 			and malformed.encyclopedia.LegacySentinel.marker == "preserve-exactly")
 	local progressed = Fakes.v1Profile({ axeTier = 3, stationTier = 4, runMultiplierLevel = 2, sp = 50 })
 	local progressedOk = pcall(Data.migrate, progressed)
-	check("MOCK", "v1 progress carries over: owned axes, speed level, and old fields kept",
+	check("MOCK", "v1 progress carries over: owned axes, rate-preserving speed level, and old fields kept",
 		progressedOk and progressed.ownedAxes["1"] and progressed.ownedAxes["2"] and progressed.ownedAxes["3"] and progressed.ownedAxes["4"] == nil
-			and progressed.speedLevel == 3 and progressed.stationTier == 4 and progressed.runMultiplierLevel == 2 and progressed.sp == 50)
+			and progressed.speedLevel == 4 and progressed.stationTier == 4 and progressed.runMultiplierLevel == 2 and progressed.sp == 50)
 	for _, override in ipairs({ { axeTier = 99 }, { axeTier = "3" }, { stationTier = 0 }, { purchases = "x" }, { speedBoost = 5 } }) do
 		local bad = Fakes.v1Profile(override)
 		local ok = pcall(Data.migrate, bad)
@@ -178,25 +178,31 @@ return function(ctx: { player: Player })
 		return not ok and deepEqual(profile, before)
 	end
 
-	-- Every possible old (station, run multiplier) pair.
+	-- Every old (station, Run Multiplier) pair must retain or improve its previous SP/haul rate.
 	local formulaOk, monotonic = true, true
 	local levels: { [string]: number } = {}
-	for station = 1, 5 do
-		for multiplier = 0, 8 do
+	local legacy = Config.Data.Legacy
+	local currentLevels = Config.Hauling.Levels
+	for station = 1, legacy.MaxStationTier do
+		for multiplier = 0, legacy.MaxRunMultiplierLevel do
 			local old = Fakes.v1Profile({ stationTier = station, runMultiplierLevel = multiplier, sp = 1234.5, coins = 99 })
 			local ok = pcall(Data.migrate, old)
 			local level = old.speedLevel
 			levels[station .. "," .. multiplier] = level
-			formulaOk = formulaOk and ok and level == math.ceil(((station - 1) + multiplier) / 2) and level >= 0 and level <= 6
+			local oldOutput = legacy.StationSPPerHaul[station] * legacy.RunMultiplierByLevel[multiplier + 1]
+			local newOutput = currentLevels[level + 1] and currentLevels[level + 1].spPerHaul or -1
+			local previousOutput = if level > 0 then currentLevels[level].spPerHaul else -1
+			formulaOk = formulaOk and ok and level >= 0 and level <= Config.Data.MaxSpeedLevel
+				and newOutput >= oldOutput and previousOutput < oldOutput
 				and old.sp == 1234.5 and old.coins == 99 and old.stationTier == station and old.runMultiplierLevel == multiplier
 			monotonic = monotonic and (station == 1 or level >= levels[(station - 1) .. "," .. multiplier])
 				and (multiplier == 0 or level >= levels[station .. "," .. (multiplier - 1)])
 		end
 	end
-	check("MOCK", "all 45 old speed combinations convert to half their upgrade steps, rounded up, keeping sp, coins and old fields", formulaOk)
-	check("MOCK", "more old upgrades never give a lower new level", monotonic)
-	check("MOCK", "conversion examples: new player 0, one station upgrade 1, max station 2, max multiplier 4, both max 6",
-		levels["1,0"] == 0 and levels["2,0"] == 1 and levels["5,0"] == 2 and levels["1,8"] == 4 and levels["5,8"] == 6)
+	check("MOCK", "all 45 legacy combinations map to the lowest new level that preserves SP per haul, keeping sp, coins and old fields", formulaOk)
+	check("MOCK", "more legacy upgrades never map to a lower new level", monotonic)
+	check("MOCK", "rate-preservation examples: new player 0, Wooden x1.25 is 1, Iron x1 is 2, Wooden x6 is 3, max legacy output is 6",
+		levels["1,0"] == 0 and levels["1,1"] == 1 and levels["2,0"] == 2 and levels["1,8"] == 3 and levels["5,8"] == 6)
 
 	local nanValue, infValue = 0 / 0, math.huge
 	local boundaries = {
@@ -265,6 +271,13 @@ return function(ctx: { player: Player })
 		{ name = "season points missing", apply = function(p) p.season.points = nil end },
 		{ name = "onboarding steps missing", apply = function(p) p.onboarding.done = nil end },
 		{ name = "season points", apply = function(p) p.season.points = -1 end },
+		{ name = "nested Instance in an open record", apply = function(p) p.plot.totems = { Tier1 = Instance.new("Folder") } end },
+		{ name = "nested function in an open record", apply = function(p) p.goals = { daily = { claim = function() end } } end },
+		{ name = "non-finite nested number", apply = function(p) p.queue = { { progress = math.huge } } end },
+		{ name = "mixed array and dictionary", apply = function(p) p.plot.pedestals = { "first", named = "second" } end },
+		{ name = "sparse numeric array", apply = function(p) p.queue = { [1] = "first", [3] = "third" } end },
+		{ name = "unsupported table key type", apply = function(p) p.stats = { [false] = "invalid" } end },
+		{ name = "invalid UTF-8 nested string", apply = function(p) p.petIndex = { [string.char(255)] = {} } end },
 	}
 	local accepted: { string } = {}
 	for _, case in ipairs(damage) do
@@ -276,15 +289,24 @@ return function(ctx: { player: Player })
 	end
 	check("MOCK", #damage .. " kinds of damaged version 2 profile are all rejected and left untouched", #accepted == 0, table.concat(accepted, ", "))
 
+	local cyclic: any = Data.newTemplate()
+	cyclic.stats.self = cyclic.stats
+	local cyclicOk, cyclicErr = pcall(Data.migrate, cyclic)
+	check("MOCK", "cyclic nested tables are rejected without changing the profile", not cyclicOk and cyclic.stats.self == cyclic.stats and cyclic.version == 2 and string.find(tostring(cyclicErr), "cyclic table reference", 1, true) ~= nil)
+	cyclic.stats.self = nil
+
 	local healthy: any = Data.newTemplate()
 	healthy.coins, healthy.axeTier, healthy.speedLevel = 9e15, 5, 6
 	healthy.ownedAxes = { ["1"] = true, ["5"] = true } -- v1.4 has no buy-in-order rule
 	healthy.specimens = { { id = "A" }, { id = "B" } }
-	healthy.unknownFutureField = { anything = true }
+	healthy.plot.totems = { Tier1 = { active = true, count = 1 } }
+	healthy.queue = { { seed = "Moss Oak", count = 1 } }
+	healthy.unknownFutureField = { anything = true, binary = buffer.create(4) }
 	local previousCandidate: any = Data.newTemplate()
 	previousCandidate.sp = nil -- saved by the 2026-12-23 candidate, which had no sp field
-	check("MOCK", "valid limit values, skipped axes, unknown extra fields and 2026-12-23 profiles still load",
-		pcall(Data.migrate, healthy) and pcall(Data.migrate, previousCandidate) and healthy.unknownFutureField.anything == true)
+	check("MOCK", "valid limit values, skipped axes, nested buffers, unknown extra fields and 2026-12-23 profiles still load",
+		pcall(Data.migrate, healthy) and pcall(Data.migrate, previousCandidate)
+			and healthy.unknownFutureField.anything == true and typeof(healthy.unknownFutureField.binary) == "buffer")
 
 	-- Old saves that predate newer fields (no luckBoost, treeIndex, pendingPurchases; a smaller plot table).
 	local early = Fakes.v1Profile({ plot = { expansion = 3 }, coins = 77 })

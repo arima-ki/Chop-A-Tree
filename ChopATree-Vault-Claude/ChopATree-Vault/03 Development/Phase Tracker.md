@@ -10,8 +10,14 @@ updated: 2026-12-25
 
 # Phase Tracker
 
-> [!important] 2026-12-26 — Backend corrected; economy values decided on paper
-> Backend candidate: Studio 277 PASS / 0 FAIL / 12 LIVE-ONLY SKIP; not published, live behaviour unverified. Economy values are filled in under the owner's delegation (documents and simulation only). Waiting on ChatGPT review and owner acceptance. See Dev Log 2026-12-26.
+> [!important] 2026-12-26 — Independent backend follow-up; focused MOCK pass, full Play rerun pending
+> ChatGPT independently reviewed Claude's merged PR #75 candidate and applied a focused follow-up on branch `fix/profile-serialization-and-rate-preserving-migration-2026-12-26`. The isolated test candidate updates `Config`, `ProfileSchema`, `DataTests` and `CoreTests`: integrated six-level hauling values, rate-preserving v1 speed migration and recursive profile serializability validation (including valid buffer fields).
+>
+> **Focused verification:** all four modules compile; Edit-DataModel MOCK **17 PASS / 0 FAIL**, including all 45 legacy combinations.
+>
+> **Full Studio Play:** **278 PASS / 1 FAIL / 12 SKIP**. The only failure was an obsolete DataTests assertion expecting level 3 for a legacy profile whose actual old haul output maps to level 4. The assertion was corrected and compiled, but the full suite has not yet been rerun. Rustudio disconnected/backgrounded during a later backup step; current saved-state confirmation is UNVERIFIED. A local backup copy was created before this final assertion correction.
+>
+> No production place, production key, real purchase or Roblox publish was used. Claude has a read-only AI Agent Optimization vault research assignment; ChatGPT is leading backend QA and implementation. See the 2026-12-26 Dev Log.
 
 > [!important] 2026-12-25 — Economy Engineering before remaining gameplay implementation
 > **Owner work-order priority:** build and review the game's formulas, calculations, progression tables and economy simulations before implementing the remaining gameplay systems. This is a calculation/documentation/simulation phase only; it does not change the Master Guide's design authority, phase definitions or visual-asset ownership.

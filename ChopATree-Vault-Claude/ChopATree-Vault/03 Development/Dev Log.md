@@ -1,3 +1,19 @@
+# 2026-12-26 — Independent backend follow-up, migration correction and profile validation (ChatGPT)
+
+- Claude's merged PR #75 was independently reviewed read-only. The candidate source compiled, but the old count-based speed migration did not preserve the actual legacy haul-output formula. The old permanent output was station rate × earned Run Multiplier; counting upgrade steps and dividing by two could map a legacy profile to weaker output.
+- Updated the isolated Phase 0 candidate Config with the SET six-level hauling values from Economy Values: a fixed 1-second interval and seven rows (starting level 0 plus six paid upgrades). Legacy station and Run Multiplier rates remain explicitly available for migration only.
+- Replaced `ProfileSchema.convertSpeedLevel` with rate-preserving mapping: choose the lowest integrated level whose SP-per-haul output is at least the previous legacy output. Temporary paid `speedBoost` remains separate and is not converted into permanent progression.
+- Added recursive serializability validation before field-specific profile validation. It rejects nested Instances, unsupported value types, non-finite numbers, invalid UTF-8, unsupported key types, mixed/sparse tables, metatables, cycles and nesting beyond the project safety bound. It accepts valid Roblox buffer values; unknown future fields remain supported when serializable.
+- Added regression coverage to DataTests for all 45 legacy combinations and malformed nested profile cases; CoreTests verifies the seven Config rows and deep freezing.
+- **Compile:** Config, ProfileSchema, DataTests and CoreTests all returned `ok=true`.
+- **Edit-DataModel MOCK:** 17 PASS / 0 FAIL. Coverage included all 45 legacy combinations, lowest-level mapping, monotonicity, the exact hauling table, deep freezing, normal nested tables, buffer acceptance and rejection of 11 malformed cases.
+- **Full Studio Play result:** 278 PASS / 1 FAIL / 12 SKIP. The only failure was a stale DataTests example expecting speed level 3 for a profile whose prior haul output now correctly maps to level 4. The expected level and test description were corrected in the editor and synchronized to this branch; the changed DataTests module compiled.
+- **Rerun still pending:** Rustudio disconnected/backgrounded during a subsequent local-backup operation. The session had unsaved changes; cloud save/re-open of the corrected state is not confirmed. A local `.rbxl` copy was saved before the final assertion correction, so it does not contain that last test edit. No Roblox publish occurred.
+- Stale local plugin `user_ChopATree_Phase1_LocalDev_P1A5_Schema_v2_Candidate_FINAL3_20261217.rbxl.rbxm` was unloaded in the current Rustudio session. It auto-loads after restart; it was not deleted.
+- Four candidate source files were synchronized to this documentation branch. No production place, production keys, player profiles, purchases, product IDs, Robux or visual assets were touched.
+
+---
+
 # 2026-12-26 — Backend corrections finished; economy values decided on paper (Claude)
 
 - Backend: the audit and owner-listed findings are fixed. Studio 277 PASS / 0 FAIL / 12 LIVE-ONLY SKIP (2026-12-25). Details: Backend Correction Record in the candidate folder.

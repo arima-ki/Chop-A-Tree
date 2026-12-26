@@ -7,7 +7,7 @@ status: candidate; not published, not live-tested
 
 # Backend Correction Record (2026-12-24 to 2026-12-26)
 
-Ready for isolated LIVE testing: **yes, after the steps in section 7**. Ready for production: **no**.
+Ready for isolated LIVE testing: **not yet**. The updated candidate has passed focused Edit-MOCK checks and compilation, but the full Studio Play harness and a confirmed saved test-place state are still outstanding. Ready for production: **no**.
 
 ## 1. What was wrong and what was fixed
 
@@ -15,9 +15,9 @@ Ready for isolated LIVE testing: **yes, after the steps in section 7**. Ready fo
 |---|---|---|
 | 1 | Rate list had `PlaceTotem`; v1.4 totems are bought where found | Replaced with `BuyTotem` (1 per second, network anti-spam only). No buy handler: hidden locations and the handler design are not built |
 | 2 | Old `stationTier` accepted 1-7; version 1 only had 1-5 | Old ranges now come from `Data.Legacy` (station 1-5, run multiplier 0-8) |
-| 3 | Speed conversion ignored the run multiplier | New formula, section 2 |
-| 4 | Axe ownership rule unverified | A v1 axe tier N owns axes 1 to N (the design of that time sold them in order) |
-| 5 | Version 2 saves were barely checked | Every field checked; all original v2 fields required; bad data refused and never overwritten |
+| 3 | Speed conversion treated old upgrade counts as equivalent although station rate and earned multiplier multiplied together | Rate-preserving migration chooses the lowest integrated level whose SP-per-haul output is at least the old output; section 2 |
+| 4 | Axe ownership rule unverified | A v1 axe tier N owns axes 1 to N (the v1 design sold them in order) |
+| 5 | Nested fields in open v2 records could contain values ProfileStore cannot safely persist | Recursive serializability validation checks the complete profile before field-specific validation; section 3 |
 | 6 | "Grant everything or nothing" was only a written rule | A failed or yielding grant is rolled back |
 | 7 | Departed players stayed in Net's tables | Calls from departed senders are dropped |
 | 8 | A failed boot could leave a half-working server | Boot now fails closed |
@@ -27,41 +27,48 @@ Ready for isolated LIVE testing: **yes, after the steps in section 7**. Ready fo
 
 Runs once when a version 1 save is loaded. It reads old data, builds the new fields, validates the whole result, then writes. A failure leaves the save exactly as it was. Loading again changes nothing.
 
-`speedLevel = ceil(((stationTier − 1) + runMultiplierLevel) × 6 / 12)`
+`oldOutput = StationSPPerHaul[stationTier] × RunMultiplierByLevel[runMultiplierLevel + 1]`
 
-| Old station, run multiplier | New level |
-|---|---:|
-| 1, 0 (bought nothing) | 0 |
-| 2, 0 | 1 |
-| 3, 0 | 1 |
-| 5, 0 | 2 |
-| 3, 4 | 3 |
-| 1, 8 | 4 |
-| 5, 8 (everything) | 6 |
+`new speedLevel = lowest level L where Hauling.Levels[L + 1].spPerHaul >= oldOutput`
 
-- All 45 old combinations are tested.
-- `axeTier` 4 becomes owned axes 1, 2, 3, 4. Coins and speed points (`sp`) are unchanged. Old fields stay in the save.
-- Version 1 had no way to buy speed upgrades, so real players should all convert to 0. **Unverified against live data.**
-- A better rule may be needed once the six-level output table is adopted: see [[Economy Implementation Handoff]].
+The six-level output table is the SET table in [[Economy Values]] and is present in the isolated test candidate's Config.Hauling. The new level is selected by output, not by counting old purchases. For every legacy profile, the migration preserves or increases permanent SP earned per completed one-second haul, without granting a higher level than necessary.
+
+| Old station, earned multiplier | Old SP / haul | New level | New SP / haul |
+|---|---:|---:|---:|
+| 1, 0 (Wooden ×1) | 1 | 0 | 1 |
+| 1, 1 (Wooden ×1.25) | 1.25 | 1 | 2 |
+| 2, 0 (Iron ×1) | 2.5 | 2 | 5 |
+| 1, 8 (Wooden ×6) | 6 | 3 | 12 |
+| 5, 8 (Celestial ×6) | 240 | 6 | 240 |
+
+- All 45 legacy combinations (5 station tiers × 9 earned multiplier levels) were exercised by the focused Edit-MOCK test. Every result selected the lowest matching new output and the mapping was monotonic across both legacy tracks.
+- `axeTier` 4 becomes owned axes 1, 2, 3, 4. Coins and speed points (`sp`) are unchanged. Legacy fields stay in the save.
+- The temporary paid `speedBoost` is not converted into a permanent `speedLevel`; it remains a separate timed profile field.
+- An isolated LIVE-data inventory is still required before any production adoption. No production profile was read.
 
 ## 3. Data safety and compatibility
 
 - A version 1 save missing `coins`, `axeTier`, `stationTier`, `runMultiplierLevel` or `sp` is refused (the player is removed; the save is untouched). **Check the published game's template has all five before adoption.**
 - An old server cannot read a version 2 save. It removes the player.
-- ProfileStore itself replaces a save whose top-level record is malformed (it warns). Recovery is through DataStore version history.
-- Saves stay small: validation takes 0.05 ms on an empty save and 4 ms with 5,000 items (434 KB, about a tenth of the 4 MB limit). Measured on the phone in Studio. No optimisation was needed. An item limit is advisable in Phase 1.
+- ProfileStore expects serializable data. ProfileSchema.validate now recursively rejects unsupported nested values (Instances, userdata, functions/threads), non-finite numbers, invalid UTF-8 strings/keys, unsupported key types, mixed array/dictionary tables, sparse or invalid numeric indices, metatables, cyclic references, and nesting deeper than 100 levels. It explicitly accepts Roblox buffer values. The depth value is a project safety bound, not a claim about a DataStore platform limit.
+- Field-specific validation still runs after the serializability pass. Unknown future fields are allowed only when their nested values are serializable (including supported buffer values); they are not silently discarded.
+- Focused Edit-MOCK tests demonstrated acceptance of normal nested dictionaries/arrays and rejection of the listed malformed cases. A full profile-size measurement and a 4 MB boundary test remain outstanding; do not claim a profile-size guard exists.
 
 ## 4. Tests
 
-Roblox Studio, 2026-12-25: **277 PASS, 0 FAIL, 12 SKIP** (208 MOCK, 69 STUDIO; skips are LIVE-ONLY). Log: `Test Run 2026-12-25 Studio.log`. The two red lines in the log are deliberate failure fixtures. A Studio smoke test with a real player loaded a valid new v2 save (temporary storage).
+**Claude-reported historical run (2026-12-25):** 277 PASS, 0 FAIL, 12 SKIP (208 MOCK, 69 STUDIO; 12 LIVE-ONLY). ChatGPT did not fully reproduce that report.
 
-**UNVERIFIED:** real persistence, two servers on one save, saving at shutdown, analytics delivery, real receipts, real remote traffic, six players, phone frame rate. A departed sender in Net cannot be faked in Studio and was checked by reading only.
+**ChatGPT focused independent verification (2026-12-26):** four changed Luau modules compiled successfully (Config, ProfileSchema, DataTests, CoreTests); DataTests also compiled after correcting its legacy expectation. A separate Edit-DataModel MOCK harness executed the current Config and a fresh ProfileSchema module: **17 PASS, 0 FAIL**, covering the seven hauling rows, deep freezing, all 45 legacy migrations, monotonic/rate-preserving mapping, normal nested values, acceptance of nested buffers, and rejection of 11 malformed serialization cases. This is focused MOCK evidence, not a complete Phase 0 suite.
 
-An independent Claude reviewer found no way to lose a save or grant twice in normal play.
+The full Studio Play Phase 0 harness did run in the isolated test place after the source updates. Result: **278 PASS, 1 FAIL, 12 SKIP**. The only failure was the old DataTests fixture `v1 progress carries over...`, which still expected the retired count-based migration to produce level 3. For that fixture (stationTier 4, Run Multiplier level 2), the legacy output is 15 × 1.5 = 22.5 SP/haul, so the lowest preserving current level is level 4 (30 SP/haul). The fixture expectation and description were corrected to level 4 in Rustudio and synchronized to this branch. **The full Studio Play harness has not yet been rerun after that test correction.**
+
+Rustudio disconnected/backgrounded during the subsequent backup step. The latest readable session before disconnection was Edit mode, place version 67, `unsaved_changes=true`; a local copy had already been created before the stale assertion was fixed, so it does not contain the final DataTests correction. Confirmed cloud save/re-open of the current final state remains UNVERIFIED.
+
+**UNVERIFIED:** rerun of full Studio Play after the test correction, confirmed saved-state re-open, real persistence, two servers on one save, shutdown saves, analytics delivery, real receipts, real remote traffic, six players and phone frame rate. No live profile or purchase test was performed.
 
 ## 5. Changed files (against `main`)
 
-`Config`, `Data`, `Loader`, `Main`, `Net`, `ProfileSchema` (new), `ReceiptService`, tests `CoreTests`, `DataTests`, `Fakes`, `NetTests`, `ReceiptLedgerTests`, `ReceiptTests`, this record, the README and two test logs.
+`Config`, `Data`, `Loader`, `Main`, `Net`, `ProfileSchema`, `ReceiptService`, tests `CoreTests`, `DataTests`, `Fakes`, `NetTests`, `ReceiptLedgerTests`, `ReceiptTests`, this record, the README and test logs. This follow-up branch updates the candidate snapshot for Config, ProfileSchema, CoreTests and DataTests to match the current inspected Rustudio source.
 
 ## 6. Rollback and recovery
 
@@ -73,7 +80,7 @@ After adoption, **fix forward**: publishing the old game again removes every mig
 
 Test place only: `ChopATree_Phase0_Test`, PlaceId 122381743902063. Development store names only. **Each batch needs the owner's yes.** Never the production place or keys.
 
-Before L1: confirm the test place matches this folder, save to Roblox, turn the test runner off, publish the test place, and build a small temporary server-only probe that prints profile version, coins and save result (not built yet).
+Before L1: sync the four changed candidate source files, confirm the test place exactly matches this folder, verify the candidate has been saved and re-opened, keep the test runner disabled for any save/publish step, and run the full Studio Play harness with UseLiveStoreInStudio=false and the mock-store guards passing. A separate owner-approved test-place publication and a server-only profile probe are still required before LIVE batches. This branch does not authorize production adoption.
 
 | Batch | Test | Pass means | Needs |
 |---|---|---|---|
@@ -103,5 +110,5 @@ Stop on any wrong place, unexpected save, unconfirmed save or unexplained kick.
 |---|---|
 | Implement the `BuyTotem` handler | Contract only. Prices were open then, and locations still are |
 | Economy note: leave open values for the owner | The owner's later delegation replaced that; values are decided on paper only |
-| Its unsaved Studio edits | Not found in Studio; the same checks were written and tested here |
-| Unexplained client error `Data.init failed` | Cause found: the stray plugin `ChopATree_Phase1_LocalDev...rbxm` runs a whole old copy of the game, including on the client. Not game code. Delete the plugin file |
+| Earlier unsaved Studio edits | The 2026-12-26 session recovered the isolated test place at version 66; four focused candidate edits were applied in Rustudio, compiled and exercised through Edit-MOCK. The current session still reports unsaved changes, so cloud persistence is not claimed. |
+| Client errors from the local development plugin | The exact stale `ChopATree_Phase1_LocalDev...rbxm` plugin was confirmed to be a separate old place bundle. It was unloaded from the current Rustudio session; it auto-loads again after restart. Its file has not been deleted. |

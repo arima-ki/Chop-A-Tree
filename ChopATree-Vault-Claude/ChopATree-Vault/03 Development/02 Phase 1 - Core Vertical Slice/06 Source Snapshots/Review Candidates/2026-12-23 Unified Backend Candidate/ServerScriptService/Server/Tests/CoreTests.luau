@@ -95,7 +95,7 @@ return function(_ctx: { player: Player })
 	check("MOCK", "an error in one disposer does not stop the others", sameList(isolated, { "last added", "first added" }))
 
 	-- Config ----------------------------------------------------------------------------------------------
-	check("MOCK", "Config and its sections are frozen", table.isfrozen(Config) and table.isfrozen(Config.Net) and table.isfrozen(Config.RateLimits) and table.isfrozen(Config.RateLimits.SwingAxe) and table.isfrozen(Config.Products.TEST) and table.isfrozen(Config.Data.Start))
+	check("MOCK", "Config and its sections are frozen", table.isfrozen(Config) and table.isfrozen(Config.Net) and table.isfrozen(Config.RateLimits) and table.isfrozen(Config.RateLimits.SwingAxe) and table.isfrozen(Config.Products.TEST) and table.isfrozen(Config.Data.Start) and table.isfrozen(Config.Data.Legacy) and table.isfrozen(Config.Data.Legacy.StationSPPerHaul) and table.isfrozen(Config.Hauling) and table.isfrozen(Config.Hauling.Levels) and table.isfrozen(Config.Hauling.Levels[1]))
 	check("MOCK", "writing to Config fails", not pcall(function() (Config :: any).Net.StrikesBeforeKick = 1 end) and not pcall(function() (Config :: any).RateLimits.SwingAxe.count = 99 end))
 	local expectedRates: { [string]: { number } } = {
 		SwingAxe = { 2, 1 }, SwingBat = { 1, 3 }, PickupStump = { 4, 1 }, ConvertAll = { 1, 1 }, PlantSeed = { 4, 1 },
@@ -127,6 +127,20 @@ return function(_ctx: { player: Player })
 	check("MOCK", "only TEST is testOnly; every real product id is still the 0 placeholder", liveIdsZero and testOnlyCount == 1)
 	check("MOCK", "Data config: profile version 2, mock store in Studio, v1.4 start values", Config.Data.ProfileVersion == 2 and Config.Data.UseLiveStoreInStudio == false and Config.Data.Start.axeTier == 1 and Config.Data.Start.speedLevel == 0 and Config.Data.Start.coins == 0)
 	check("MOCK", "Data and receipt stores are development names, never the production store", Config.Data.StoreName ~= "PlayerData" and Config.Data.KeyPrefix ~= "Player_" and Config.Receipts.LedgerStoreName:find("_Dev_", 1, true) ~= nil)
+	local expectedHauling = {
+		{ 0, 1, 16 }, { 36000000, 2, 17 }, { 200000000, 5, 18 },
+		{ 900000000, 12, 19 }, { 4000000000, 30, 20 },
+		{ 18000000000, 80, 21 }, { 90000000000, 240, 22 },
+	}
+	local haulingMatches = Config.Hauling.HaulIntervalSeconds == 1
+		and #Config.Hauling.Levels == Config.Data.MaxSpeedLevel + 1
+	for index, expected in ipairs(expectedHauling) do
+		local actual = Config.Hauling.Levels[index]
+		haulingMatches = haulingMatches and actual ~= nil
+			and actual.priceCoins == expected[1] and actual.spPerHaul == expected[2]
+			and actual.walkSpeedAtZeroSP == expected[3]
+	end
+	check("MOCK", "the seven Config hauling rows match the delegated six-upgrade progression and fixed 1-second interval", haulingMatches)
 	check("MOCK", "Net config: 25 strikes within 60 s and rate strikes only above 3x", Config.Net.StrikesBeforeKick == 25 and Config.Net.StrikeWindowSeconds == 60 and Config.Net.RateStrikeMultiplier == 3)
 	local seen, unique = {}, true
 	for _, name in ipairs(Config.Analytics.CustomEvents) do

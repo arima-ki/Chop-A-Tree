@@ -95,6 +95,70 @@ local function checkBoost(boost: any, field: string, maxTier: number)
 	end
 end
 
+-- The project profile schema uses string dictionaries or contiguous 1-based numeric arrays.
+-- Roblox DataStores also support buffers. Reject unsupported values, malformed strings/numbers,
+-- and unsafe table shapes in every field, including unknown future fields.
+local MAX_PROFILE_DEPTH = 100
+local function validateSerializable(value: any, path: string, active: { [any]: boolean }, depth: number)
+	local valueType = type(value)
+	if valueType == "boolean" then
+		return
+	elseif valueType == "number" then
+		if value ~= value or value == math.huge or value == -math.huge then
+			invalid(path .. " (non-finite number)")
+		end
+		return
+	elseif valueType == "string" then
+		if utf8.len(value) == nil then
+			invalid(path .. " (invalid UTF-8 string)")
+		end
+		return
+	elseif valueType == "buffer" then
+		return
+	elseif valueType ~= "table" then
+		invalid(path .. " (unsupported value type " .. valueType .. ")")
+	end
+	if depth > MAX_PROFILE_DEPTH then
+		invalid(path .. " (maximum nesting depth exceeded)")
+	end
+	if active[value] then
+		invalid(path .. " (cyclic table reference)")
+	end
+	if getmetatable(value) ~= nil then
+		invalid(path .. " (metatables are not persisted)")
+	end
+	active[value] = true
+	local arrayEntries, dictionaryEntries, maximumArrayIndex = 0, 0, 0
+	for key in pairs(value) do
+		local keyType = type(key)
+		if keyType == "number" then
+			if key ~= key or key == math.huge or key == -math.huge or key % 1 ~= 0 or key < 1 then
+				invalid(path .. " (invalid numeric table index)")
+			end
+			arrayEntries += 1
+			maximumArrayIndex = math.max(maximumArrayIndex, key)
+		elseif keyType == "string" then
+			if utf8.len(key) == nil then
+				invalid(path .. " (invalid UTF-8 table key)")
+			end
+			dictionaryEntries += 1
+		else
+			invalid(path .. " (table keys must be strings or positive integers)")
+		end
+	end
+	if arrayEntries > 0 and dictionaryEntries > 0 then
+		invalid(path .. " (mixed array and dictionary keys)")
+	end
+	if arrayEntries > 0 and maximumArrayIndex ~= arrayEntries then
+		invalid(path .. " (sparse numeric array)")
+	end
+	for key, child in pairs(value) do
+		local childPath = if type(key) == "string" then path .. "." .. key else path .. "[" .. tostring(key) .. "]"
+		validateSerializable(child, childPath, active, depth + 1)
+	end
+	active[value] = nil
+end
+
 local checks: { [string]: (value: any) -> () } = {
 	coins = function(value)
 		if not isNumber(value, 0, Config.Data.MaxCoins) then invalid("coins") end
@@ -209,6 +273,7 @@ local REQUIRED_V2 = {
 -- Checks a current-version profile without changing it. Unknown extra fields are left alone.
 function ProfileSchema.validate(data: any)
 	expectTable(data, "profile")
+	validateSerializable(data, "profile", {}, 1)
 	for _, field in ipairs(REQUIRED_V2) do
 		if data[field] == nil then
 			invalid(field)
@@ -224,14 +289,24 @@ function ProfileSchema.validate(data: any)
 	end
 end
 
--- v1 stored two upgrade tracks: stationTier 1-5 (tier 1 free, so 4 upgrades) and runMultiplierLevel 0-8.
--- Their 12 upgrade steps map onto the 6 new levels: two old steps make one level, rounded up so that
--- anyone who bought something keeps something. Both old fields stay in the profile.
+-- v1 used station rate × earned Run Multiplier to determine SP per one-second haul.
+-- Map that old output to the lowest current level that does not reduce it. The paid temporary
+-- boost stays in speedBoost and is deliberately not converted into a permanent upgrade.
 function ProfileSchema.convertSpeedLevel(stationTier: number, runMultiplierLevel: number): number
 	local legacy = Config.Data.Legacy
-	local oldSteps = (stationTier - 1) + runMultiplierLevel
-	local oldMaxSteps = (legacy.MaxStationTier - 1) + legacy.MaxRunMultiplierLevel
-	return math.ceil(oldSteps * Config.Data.MaxSpeedLevel / oldMaxSteps)
+	local oldStationRate = legacy.StationSPPerHaul[stationTier]
+	local oldMultiplier = legacy.RunMultiplierByLevel[runMultiplierLevel + 1]
+	if oldStationRate == nil or oldMultiplier == nil then
+		invalid("legacy speed progression")
+	end
+	local oldOutput = oldStationRate * oldMultiplier
+	for index, level in ipairs(Config.Hauling.Levels) do
+		if level.spPerHaul >= oldOutput then
+			return index - 1
+		end
+	end
+	invalid("legacy speed output exceeds the current progression")
+	return 0
 end
 
 -- Returns value with any sub-field that only exists in newer templates added, without touching the original.
