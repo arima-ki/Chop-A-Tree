@@ -114,9 +114,9 @@ return function(ctx: { player: Player })
 			and malformed.encyclopedia.LegacySentinel.marker == "preserve-exactly")
 	local progressed = Fakes.v1Profile({ axeTier = 3, stationTier = 4, runMultiplierLevel = 2, sp = 50 })
 	local progressedOk = pcall(Data.migrate, progressed)
-	check("MOCK", "v1 progress carries over: owned axes, speed level, and old fields kept",
+	check("MOCK", "v1 progress carries over: owned axes, rate-preserving speed level, and old fields kept",
 		progressedOk and progressed.ownedAxes["1"] and progressed.ownedAxes["2"] and progressed.ownedAxes["3"] and progressed.ownedAxes["4"] == nil
-			and progressed.speedLevel == 3 and progressed.stationTier == 4 and progressed.runMultiplierLevel == 2 and progressed.sp == 50)
+			and progressed.speedLevel == 4 and progressed.stationTier == 4 and progressed.runMultiplierLevel == 2 and progressed.sp == 50)
 	for _, override in ipairs({ { axeTier = 99 }, { axeTier = "3" }, { stationTier = 0 }, { purchases = "x" }, { speedBoost = 5 } }) do
 		local bad = Fakes.v1Profile(override)
 		local ok = pcall(Data.migrate, bad)
