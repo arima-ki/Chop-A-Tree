@@ -203,8 +203,18 @@ class NonCombatEconomyTests(unittest.TestCase):
     def test_ungated_plot_income_uses_tree_tier_without_axe_income_gate(self):
         plot = [(3, 0, 1.0, ())]
         owned = [0] * 7
+        self.assertEqual(model.plot_income(plot, 1, owned), model.base_rate(3))
         self.assertEqual(model.plot_income(plot, 1, owned, gated=False), model.base_rate(3))
         self.assertEqual(model.plot_income(plot, 1, owned, gated=True), model.base_rate(1))
+
+    def test_tree_income_defaults_to_ungated_v1_4_baseline(self):
+        self.assertEqual(model.tree_income(3, 1, 0, 1.0), model.base_rate(3))
+        self.assertEqual(model.tree_income(3, 1, 0, 1.0, gated=True), model.base_rate(1))
+
+    def test_simulation_defaults_to_ungated_reference_rule(self):
+        default = model.simulate("Average", 1234, full=False, days=1)
+        explicit = model.simulate("Average", 1234, full=False, rule="ungated", days=1)
+        self.assertEqual(default, explicit)
 
     def test_candidate_rarity_hp_adds_chop_time_before_delivery(self):
         self.assertEqual(model.rarity_chop_extra_seconds(3, 3, 0), 0)
