@@ -18,7 +18,7 @@ authority: Master Guide v1.4; owner economy delegation 2026-12-25 and explicit 2
 > This is still a calculation/model specification, not a gameplay implementation. The independent review identified and documented material model defects; the owner then explicitly approved the 10% chopping threshold and delegated the remaining D43/D45-D52 recommendations plus additional D56-D57 safeguards to ChatGPT on 2026-12-26. Those decisions are now recorded in Master Guide v1.4 and Decisions. The model must be synchronized to those decisions, rerun, independently reviewed and accepted before the Economy Foundation can pass. No Roblox Luau, Config, product IDs, purchase configuration, player data or live economy was changed or authorized.
 >
 > [!warning] Follow-up correction pass — 2026-12-26
-> The non-combat helper and progression-model corrections have CI evidence from the earlier model revision. Runs #51897548195 and #51898188060 passed the 200-seed report; latest prior PR-head run #51898537664 passed compilation, 52/52 integrity checks, 50/50 repository tests and the 200-seed report. E-01/E-02/E-09 were corrected. E-05 previously excluded Index rewards because D46 was open; D46 is now finalized and must be added to the next model revision. The new D43/D45-D52 and D56-D57 decisions are not yet covered by those earlier tests. A green historical run does not verify the current decision set.
+> The non-combat helper and progression-model corrections have CI evidence from the earlier model revision. Runs #51897548195 and #51898188060 passed the 200-seed report; latest prior PR-head run #51898537664 passed compilation, 52/52 integrity checks, 50/50 repository tests and the 200-seed report. E-01/E-02/E-09 were corrected. E-05 previously excluded Index rewards because D46 was open; D46 is now finalized and must be added to the next model revision. The new D43/D45-D52 and D56-D58 decisions are not yet covered by those earlier tests. A green historical run does not verify the current decision set.
 
 Labels: **APPROVED** = already in Master Guide v1.4, unchanged. **SET** = decided under the delegation. **OPEN** = deliberately left for the owner.
 
@@ -30,7 +30,7 @@ Source of every calculation candidate: `economy_model.py` in this folder. Curren
 |---|---|---|---|
 D56 now sets the ordinary-tree axe-tier chop gate and the planted-tree income-tier cap.
 | 2 | **Your approved pacing days and your final axe prices no longer agree.** The days were calculated with plain trees only. Rare, big and mutated trees are the main reason an Average player now earns much faster; goals, events and totems add to it. | An Average player reaches Amber about **day 11**, not day 24. A Slow player reaches it about day 29, close to the old Slow figure of 30. | Your final prices are **kept**. Decide again after playtest data (section 9). |
-| 3 | **Late game, coins hit the 9 quadrillion limit in a few hours.** A full Tier 6 plot fills it in about 2.4 hours. | Endgame players have nothing to save for, and large coin packs cannot fit. | Packs that would not fit are not offered. More things to spend on are needed before launch of Tier 6. |
+| 3 | **Late game, coins hit the 9 quadrillion limit in a few hours.** A full Tier 6 plot fills it in about 2.4 hours. | Endgame players have nothing to save for, and large coin packs cannot fit. | A grant that exceeds the current balance capacity is credited as far as possible and its paid remainder is preserved in a PurchaseId-keyed pending queue. Late-game sinks are still needed before Tier 6 launch. |
 | 4 | Coin pack examples of 200k / 600k / 3M coins at 322,000 per second equal only about 1 to 9 **seconds** of income. | They cannot be used. | Replaced by the rule in section 7. |
 
 ## 1. Safety rules (D56)
@@ -212,7 +212,7 @@ The coin balance cap remains 9 quadrillion. If the complete paid grant does not 
 - With plain trees only, the model matches your old days for Average and Active players, but **not for Slow** (Amber day 55 against 30).
 - D46 Index reward values and counting rules are now finalized, but the progression model does not yet simulate Index rewards. Add them to the next model revision and test the effects; competition for rare trees is still not simulated.
 - Eggs, pets and paid products other than coin packs are not modelled.
-- The owner approved the delegated design decisions on 2026-12-26. The Economy Foundation is still NOT ACCEPTED: the model must be synchronized to D43/D45-D52 and D56-D57, rerun, and independently reviewed. These simulation results remain model output, not playtest evidence.
+- The owner approved the delegated design decisions on 2026-12-26. The Economy Foundation is still NOT ACCEPTED: the model must be synchronized to D43/D45-D52 and D56-D58, rerun, and independently reviewed. These simulation results remain model output, not playtest evidence.
 
 
 
