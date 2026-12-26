@@ -691,13 +691,14 @@ def tables():
     for i in range(6):
         pay = TOTEM_PRICE[i] / (TOTEM_TREES * base_rate(i + 1) * avg_r * avg_s * TOTEM_BONUS[i]) / 3600
         print(f"| {TOTEM_NAMES[i]} | {format_short(TOTEM_PRICE[i])} | +{TOTEM_BONUS[i]:.0%} | {TOTEM_COOLDOWN_H[i]} h | {pay:.1f} h |")
-    print("\n## Coin-pack proposal comparison at 322,000 coins/s (no schedule selected)\n")
-    print("| Proposal | 50 R hours | 1,000 R hours | 50 R coins | 1,000 R coins |")
-    print("|---|---:|---:|---:|---:|")
-    example = PACK_EXAMPLE_INCOME_PER_S
-    for name, hours in PACK_HOURS_CANDIDATES.items():
-        print(f"| {name} | {hours[50]:.1f} | {hours[1000]:.1f} | {format_short(pack_coins(example, hours[50]))} | {format_short(pack_coins(example, hours[1000]))} |")
-    print("\nThese are arithmetic comparisons only. D52 leaves the grant schedule, floor, cap/overflow and offer eligibility OPEN. Neither schedule is active.")
+    print("\n## Final D52 coin-pack formula at 322,000 coins/s")
+    print("| Price | Income hours | Minimum grant | Calculated grant |")
+    print("|---:|---:|---:|---:|")
+    for price in PACKS_ROBUX:
+        hours = 9 * price / 300
+        print(f"| {price:,} Robux | {hours:.1f} | {PACK_MIN_PER_ROBUX * price:,} | {coin_pack_grant(PACK_EXAMPLE_INCOME_PER_S, price):,} |")
+    print("\nPaid overflow is split into immediate balance credit plus a PurchaseId-keyed pending remainder above the 9Qa cap.")
+    
     print("\n## Offline cap comparison (coins per 1 coin/s of eligible passive income)\n")
     print("| Away time / cap | Coins credited |")
     print("|---|---:|")
