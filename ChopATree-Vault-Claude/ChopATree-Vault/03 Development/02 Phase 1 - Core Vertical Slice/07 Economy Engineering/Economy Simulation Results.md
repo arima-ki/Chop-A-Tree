@@ -2,10 +2,13 @@
 title: Economy Simulation Results
 tags: [economy, simulation]
 created: 2026-12-25
-status: model output, not playtest data
+status: provisional model output; independent review corrections required
 ---
 
 # Economy Simulation Results
+
+> [!warning] Independent review status — 2026-12-26
+> The 42 existing checks are internal consistency checks, not full Economy Engineering acceptance. The independent review identified defects in the reference baseline, rarity-adjusted chop timing, pack-fit simulation, Colossal/Index/Notorious pathways, numerical boundary validation and the x40-to-temple test. The progression outputs below are **PROVISIONAL MODEL OUTPUT** and must be regenerated after corrections. See [[ChatGPT Independent Economy Review 2026-12-26]].
 
 Made by `python3 -B economy_model.py --runs 200` in this folder. Seeded, so it repeats exactly.
 Days are "median (10th-90th percentile)" across 200 seeded runs per row.
