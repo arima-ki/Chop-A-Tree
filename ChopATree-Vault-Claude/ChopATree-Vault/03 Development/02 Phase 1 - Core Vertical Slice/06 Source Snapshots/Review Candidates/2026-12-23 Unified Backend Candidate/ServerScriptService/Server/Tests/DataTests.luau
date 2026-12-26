@@ -301,11 +301,12 @@ return function(ctx: { player: Player })
 	healthy.specimens = { { id = "A" }, { id = "B" } }
 	healthy.plot.totems = { Tier1 = { active = true, count = 1 } }
 	healthy.queue = { { seed = "Moss Oak", count = 1 } }
-	healthy.unknownFutureField = { anything = true }
+	healthy.unknownFutureField = { anything = true, binary = buffer.create(4) }
 	local previousCandidate: any = Data.newTemplate()
 	previousCandidate.sp = nil -- saved by the 2026-12-23 candidate, which had no sp field
-	check("MOCK", "valid limit values, skipped axes, unknown extra fields and 2026-12-23 profiles still load",
-		pcall(Data.migrate, healthy) and pcall(Data.migrate, previousCandidate) and healthy.unknownFutureField.anything == true)
+	check("MOCK", "valid limit values, skipped axes, nested buffers, unknown extra fields and 2026-12-23 profiles still load",
+		pcall(Data.migrate, healthy) and pcall(Data.migrate, previousCandidate)
+			and healthy.unknownFutureField.anything == true and typeof(healthy.unknownFutureField.binary) == "buffer")
 
 	-- Old saves that predate newer fields (no luckBoost, treeIndex, pendingPurchases; a smaller plot table).
 	local early = Fakes.v1Profile({ plot = { expansion = 3 }, coins = 77 })
