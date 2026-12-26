@@ -67,7 +67,7 @@ The pages are organized around the active Master Guide sections:
 | S14 totems | 08 Totems |
 | Economy values, deterministic purchases and coin cap | 09 Shops and Coin Economy |
 | Monetization and receipt product behavior | 10 Monetization |
-| S16, S17 Index/leaderboards | 11 Index and Showcase |
+| S16, S17 Index/leaderboards | 11 Index and Leaderboards |
 | Season, goal and live-ops framework | 12 Goals and Live Operations |
 | S19 egg and pet system | 13 Eggs and Pets |
 | S3–S20 implementation contracts, §7 data/remotes/security | 14 Data, Remotes, Persistence and Security |
