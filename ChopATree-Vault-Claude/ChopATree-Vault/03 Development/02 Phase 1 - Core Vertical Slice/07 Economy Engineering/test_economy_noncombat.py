@@ -212,7 +212,7 @@ class NonCombatEconomyTests(unittest.TestCase):
         self.assertEqual(model.pack_coins(0, 9), 0)
 
 
-    def test_ungated_plot_income_uses_tree_tier_without_axe_income_gate(self):
+    def test_plot_income_defaults_to_d56_gate_with_explicit_ungated_comparison(self):
         plot = [(3, 0, 1.0, ())]
         owned = [0] * 7
         self.assertEqual(model.plot_income(plot, 1, owned), model.base_rate(1))
