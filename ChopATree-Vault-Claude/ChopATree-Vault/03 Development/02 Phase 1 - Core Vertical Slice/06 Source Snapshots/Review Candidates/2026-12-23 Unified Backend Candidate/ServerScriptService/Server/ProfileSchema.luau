@@ -95,9 +95,9 @@ local function checkBoost(boost: any, field: string, maxTier: number)
 	end
 end
 
--- ProfileStore only persists primitive values and tables with string dictionary keys or
--- contiguous numeric array keys. Mixed/sparse tables and Instances, userdata and functions
--- are not safe profile values. Validate every nested field, including unknown future fields.
+-- The project profile schema uses string dictionaries or contiguous 1-based numeric arrays.
+-- Roblox DataStores also support buffers. Reject unsupported values, malformed strings/numbers,
+-- and unsafe table shapes in every field, including unknown future fields.
 local MAX_PROFILE_DEPTH = 100
 local function validateSerializable(value: any, path: string, active: { [any]: boolean }, depth: number)
 	local valueType = type(value)
@@ -112,6 +112,8 @@ local function validateSerializable(value: any, path: string, active: { [any]: b
 		if utf8.len(value) == nil then
 			invalid(path .. " (invalid UTF-8 string)")
 		end
+		return
+	elseif valueType == "buffer" then
 		return
 	elseif valueType ~= "table" then
 		invalid(path .. " (unsupported value type " .. valueType .. ")")
