@@ -183,6 +183,16 @@ class NonCombatEconomyTests(unittest.TestCase):
         self.assertAlmostEqual(total_events, 4.69236, places=5)
         self.assertAlmostEqual(total_events * model.STRIKE_CHANCE, 1.17309, places=5)
 
+    def test_extreme_speed_points_keep_walk_speed_finite_and_bounded(self):
+        result = model.walk_speed(0, 1e308)
+        self.assertTrue(math.isfinite(result))
+        self.assertGreaterEqual(result, model.SPEED[0][2])
+        self.assertLessEqual(result, model.WALK_CAP)
+
+    def test_overflowing_paid_speed_multiplier_is_rejected(self):
+        with self.assertRaises(ValueError):
+            model.haul_points(6, 1e308)
+
     def test_integrated_hauling_candidate_price_total(self):
         self.assertEqual(sum(row[0] for row in model.SPEED), 113_136_000_000)
 
