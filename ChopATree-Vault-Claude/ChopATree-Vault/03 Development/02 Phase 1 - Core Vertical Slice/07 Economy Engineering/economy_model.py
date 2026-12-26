@@ -120,6 +120,8 @@ def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
     if isinstance(rarity_i, bool) or not isinstance(rarity_i, int) or not 0 <= rarity_i < len(RARITY):
         raise ValueError("rarity index must be an integer from 0 to 5")
     size_m = _finite_nonnegative(size_m, "size multiplier")
+    if size_m <= 0:
+        raise ValueError("size multiplier must be positive")
     totem_bonus = _finite_nonnegative(totem_bonus, "totem bonus")
     if not isinstance(mutations, (tuple, list)):
         raise ValueError("mutations must be a tuple or list of names")
@@ -184,7 +186,13 @@ def pack_fits(balance, grant):
 
 def offline_coins(income_per_s, seconds_away, cap_h=OFFLINE_BASE_H):
     income_per_s = _finite_nonnegative(income_per_s, "offline income")
-    if isinstance(seconds_away, bool) or not isinstance(seconds_away, (int, float)) or not math.isfinite(seconds_away):
+    if isinstance(seconds_away, bool) or not isinstance(seconds_away, (int, float)):
+        raise ValueError("time away must be finite")
+    try:
+        finite_time = math.isfinite(seconds_away)
+    except OverflowError:
+        finite_time = False
+    if not finite_time:
         raise ValueError("time away must be finite")
     seconds_away = max(0.0, float(seconds_away))
     cap_h = _finite_nonnegative(cap_h, "offline cap hours")
