@@ -7,7 +7,7 @@ tags:
   - reconciliation
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4 and Decisions D39-D63
+authority: Nugget Concept Master Guide v1.4 and Decisions D39-D64
 ---
 
 # Conflicts and Superseded
@@ -79,12 +79,12 @@ The IDs below are retained for traceability. **RESOLVED** means the design rule 
 | C39 | Mutation matrix and stacking | RESOLVED by D49 | Matrix and ×40 full-product cap are defined; distinct mutation types multiply, duplicate copies count once; Celestial is Colossal-only. |
 | C40 | Coin-pack formula and cap overflow | RESOLVED by D52 | 300 Robux = 9 income-hours; each 100 Robux = 3 hours; 600 coins/Robux floor; receipt-time income snapshot; PurchaseId-keyed pending remainder. Product IDs, purchases and live grants remain unauthorized. |
 | C41 | Ordinary rarity/size data | PARTLY SUPERSEDED by D63 | D58 HP/income multipliers and base/Luck ×2 size probabilities remain. Its former tree-spawn distribution is now used only as the Tier 1 calibration vector for D63's per-biome tables. Pet probabilities/benefits remain OPEN. |
-| C42 | Colossal event and spawn/stump spatial clearance | PARTLY RESOLVED by D63 | One active Colossal event maximum per live server; independent 5% hourly trigger in Seraph Haven only; a successful roll during an active event is discarded. Still OPEN: dedicated event spawn marker, ordinary tree/stump separation and verified clearances for all supplied spawn points. Do not enable the scheduler until these interfaces are validated. |
+| C42 | Colossal and randomized spawn spatial clearance | PARTLY RESOLVED by D64 | Six fixed Colossal event anchors and 30–40% target footprints are defined, and ordinary tree candidates are randomized across each biome using model-footprint filtering. Still OPEN: actual map regions, candidate-marker density, supplied model dimensions, gate clearance and stump/tree clearance. Do not enable either scheduler until the repaired map and modeler assets are inspected. |
 | C43 | Weather size-luck distributions | OPEN numerical data | Base and Luck ×2 distributions are present. The ×1.5, ×4 and ×7 distributions need approved, complete size probability tables before those odds are displayed. |
 | C44 | Legendary/Mythical species names and content | OPEN owner-led production | Tree species names and visual requirements remain owner/modeler content; do not invent. The six-tier probability rates do not approve species names or models. |
-| C45 | Tree of Life naming identity | OPEN owner decision/content clarification | The Seraph Haven Secret species roster already calls its ordinary Secret tree “Tree of Life”, while the separate Colossal event also uses one Tree of Life hero model. Keep the ordinary Secret and Colossal event as distinct content IDs/specimens; owner must confirm whether the shared display name is intentional or whether one requires a new name. Do not invent a replacement name or merge the two content records. |
-| C46 | Colossal hourly schedule scope | OPEN implementation interpretation | D63 recommends a 5% check after each completed 60 minutes of server uptime on each live server. The owner said “5% per hour” but did not specify whether all servers share one global event schedule or each server rolls independently. Confirm before implementation; the current documentation labels server-local as the initial recommendation, not a confirmed global policy. |
-| C47 | Colossal event expiration/recovery | OPEN event lifecycle | The single-active-event cap prevents overlapping Colossals, but no duration/abandonment/cleanup rule says what happens if players never complete the event. Define event timeout, server-empty behavior and cleanup before enabling the recurring event scheduler, so an orphaned event cannot block all later hourly checks indefinitely. |
+| C45 | Tree of Life ordinary Secret vs Colossal identity | RESOLVED by D64 | Tree of Life is reserved for the Seraph Haven Colossal variant. The ordinary Seraph Haven Secret species name is OPEN. Do not merge the two content IDs or restore Tree of Life to the ordinary Secret roster. |
+| C46 | Colossal global hourly schedule | RESOLVED by D64 | One 5% chance is evaluated at each exact UTC hour boundary. All servers derive the same result, variant and global event ID from the same UTC hour key and server-only deterministic selection. Each server hosts a local battle instance; there is no shared cross-server health pool. Client local timezones do not control the roll. |
+| C47 | Colossal event expiration/recovery | OPEN event lifecycle | No event end/abandonment timeout or next-hour cleanup rule is approved. Define what happens to an unfinished local battle when a new UTC hour begins, how empty servers recover and whether the local event is despawned. Do not enable the recurring scheduler until this rule is approved. |
 
 ## 5. Reconciliation rules for supporting notes
 
