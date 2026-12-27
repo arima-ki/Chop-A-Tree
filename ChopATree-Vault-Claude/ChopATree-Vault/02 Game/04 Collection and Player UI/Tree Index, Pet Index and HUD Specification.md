@@ -7,15 +7,15 @@ tags:
   - collection
   - pets
 created: 2026-12-17
-updated: 2026-12-26
+updated: 2026-12-27
 status: owner-approved design specification; implementation not verified
-authority: Master Guide v1.4; Decisions D46-D47 and delegated decisions 2026-12-26
+authority: Master Guide v1.4; Decisions D46-D47, D65 and delegated decisions 2026-12-26
 ---
 
 # Tree Index, Pet Index and HUD Specification
 
 > [!important] Current authority
-> The Index consists of a Tree Index and a Pet Index. Design approval does not prove UI, data persistence or rewards are implemented. Master Guide v1.4 and Decisions D39-D57 govern current behavior.
+> The Index consists of a Tree Index and a Pet Index. Design approval does not prove UI, data persistence or rewards are implemented. Master Guide v1.4 and Decisions D39-D65 govern current behavior.
 
 ## 1. Terminology and rarity
 
@@ -80,6 +80,16 @@ Each species entry and each distinct mutation type is tracked once. A single spe
 `rewardCoins = floor(rewardIncomeBasisPerSecond × 60 × rewardBasisMinutes)`.
 Free Index rewards are clipped to the available balance space under the 9-quadrillion cap; they do not create a pending paid-remainder entry.
 
+
+
+
+## 2A. Other-player planted-tree status inspection (D65)
+
+Other players' planted trees are intended to be visible on their normal plots as a social-progression/status surface. A visitor should be able to identify the planted specimen's species and rarity and inspect the **actual server-calculated passive income per second** credited by that planted tree. Where relevant, its locked size and mutation identities may also be shown so the income result is understandable.
+
+This public planted-tree inspection is separate from the Tree Index detail panel: the Index continues to show general catalogue base income, while a planted-tree inspection reports the current effective income for that owner's specimen and applicable modifiers. Seeing another player's tree does not grant ownership, inventory access or a discovery unlock. It is not a trade-price estimate or guaranteed exchange value.
+
+D65 approves the information goal, not a specific screen, floating label, prompt, range or layout. Those presentation details remain open for owner approval and mobile-readability review. Do not create physical pedestals; D59 remains rejected.
 
 ## 3. Pet Index
 
@@ -167,7 +177,7 @@ Server authority:
 ## 8. Related records
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] — sole current design authority.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] — owner-approved updates D39–D55.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] — owner-approved updates D39–D65.
 - [[02 Game/01 World and Content/Content Registry|Content Registry]] — approved names and actual asset status.
 - [[02 Game/05 Technical Architecture/Data and Remotes|Data and Remotes]] — persistence and server-authority contracts.
 - [[02 Game/04 Collection and Player UI/UX and Feel|UX and Feel]] — mobile and HUD requirements.
