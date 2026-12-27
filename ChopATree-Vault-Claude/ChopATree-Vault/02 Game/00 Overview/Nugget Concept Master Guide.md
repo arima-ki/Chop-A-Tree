@@ -651,7 +651,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 
 ### 12.1 Approved decisions
 
-Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. D39–D55 are the 2026-12-21 owner decisions; D43 and D45–D52 were finalized on 2026-12-26 under the owner's direct approval and delegated authority. D56–D58 record additional economy and gameplay safeguards authorized by that delegation:
+Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. D39–D55 are the 2026-12-21 owner decisions; D43 and D45–D52 were finalized on 2026-12-26 under the owner's direct approval and delegated authority. D56–D58 record additional economy/gameplay values; D60–D62 are later owner approvals from 2026-12-27:
 
 | ID | Owner-approved rule |
 |---|---|
@@ -675,7 +675,6 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | D56 | Ordinary tree chopping requires an equipped axe tier at least one below the tree tier. A planted specimen earns using the lower of its own tier and the player's highest owned axe tier; buying a higher axe raises eligible existing specimens' income tier without rerolling or losing the specimen. |
 | D57 | A counted theft requires a successful bat-hit transfer and successful lobby delivery. Each unordered player pair may contribute at most one counted theft in a rolling 30-minute window, in either direction. Physical theft remains possible during the window; only Notorious and stolen-board progression credit are suppressed. |
 | D58 | Tree HP multipliers are 1.00/1.25/1.50/2.00/3.00/4.00; base-income multipliers are 1.00/1.25/1.75/2.50/3.50/5.00. Size multipliers remain 1/1.5/2.5/5 with base odds 80/15/4.5/0.5%; paid Luck ×2 odds are 66.7/25/7.5/0.8%. The former uniform tree spawn percentages are superseded by D62's per-biome pools. Pet probabilities and benefits remain OPEN. | DELEGATED DECISION 2026-12-26; spawn-selection portion superseded 2026-12-27. |
-
 | D60 | Legendary stump lifetime is **30 seconds at every biome tier**, including Tier 4+ Legendary stumps previously classified as Valuable. Common/Uncommon/Rare remain 60 seconds; Mythical/Secret remain 20 seconds; Colossal/event stumps remain 20 seconds. | OWNER-APPROVED 2026-12-27. Supersedes the earlier Legendary part of D41 only. |
 | D61 | The single physical Colossal specimen is dropped approximately **1–2 meters in front of the highest-damage eligible connected contributor**. This contributor chooses the drop location, not guaranteed possession. The specimen remains a single contestable world object and follows normal pickup/carry/delivery; it is not auto-inserted into inventory. | OWNER-APPROVED 2026-12-27. Clarifies the physical specimen portion of D48; D48 coin rewards and eligibility remain unchanged. |
 | D62 | When a tree is chopped, its biome spawn slot immediately starts an independent vacancy timer. After the fixed delay for that biome, the server rolls the biome's weighted pool and replaces the tree in the same slot. The seven outcomes are Common, Uncommon, Rare, Legendary, Mythical, Secret and Colossal Tree Event. Replacement happens whether the old stump remains uncarried, is picked up, delivered, or expires; the stump timer does not control the slot timer. | OWNER-APPROVED 2026-12-27. The 15-second delay is an example only. Exact per-biome delay and probability rows remain OPEN; each row must total 100%. Colossal remains an event classification, not an ordinary rarity. Supersedes D58's old uniform spawn percentages. |
@@ -684,6 +683,8 @@ D34–D38 remain active unless explicitly superseded: six fixed plots, six-playe
 
 ### 12.2 Deferred, open and rejected
 
+| Item | Current status | Boundary |
+|---|---|---|
 | Egg and pet content | OPEN owner-led production | Egg Shop and names approved; no contents or visual designs supplied yet |
 | Pet species, abilities, passive values, odds and equip capacity | OPEN | Do not invent |
 | Shop interfaces/layouts | NOT APPROVED | Placement approval is not UI approval |
@@ -699,9 +700,7 @@ D34–D38 remain active unless explicitly superseded: six fixed plots, six-playe
 
 ### 12.3 Historical contradiction register
 
-CR1–CR19 below record earlier reconciliations from v1.3 and remain historical. They do not override D39–D55. Where those old rows conflict with D39–D55, the newer owner decisions govern.
-
-### 12.4 Current reconciliation register — 2026-12-21
+CR1–CR19 below record earlier reconciliations from v1.3 and remain historical. They do not override D39–D62. Where those old rows conflict with later owner decisions, the newer dated decision governs.
 
 ### 12.4 Reconciliation register — 2026-12-27
 
