@@ -1,3 +1,18 @@
+# 2026-12-27 — D63 tree spawn probability and Colossal event design (ChatGPT / GitHub)
+
+- Confirmed the fixed 15-second tree-slot vacancy timer in all six biomes. It starts immediately after server-confirmed tree destruction and remains independent of the stump's uncarried, carried, delivered or expired state.
+- Replaced the former seven-outcome-per-slot concept with one categorical roll across six ordinary rarities: Common, Uncommon, Rare, Legendary, Mythical and Secret. Every ordinary tier has a non-zero probability in every biome; each row totals 100%.
+- Recorded the calculated model in Master Guide v1.4 §5.6 and Field 03. D58's old values are used only as Tier 1 calibration weights. Each subsequent biome tier applies a 3% rarity-step factor before normalization. The table is a calculated starting balance, not an odds table verified from Steal An Egg or Sol's RNG and not validated against live telemetry.
+- Server implementation contract: integer tickets out of 100,000; a single server-owned random draw and cumulative weighted ranges; the exact same table must drive any odds display. No independent percentage checks and no client-side selection.
+- Moved Colossal outside ordinary slot rolls. The initial proposed schedule is a 5% chance at each completed 60-minute server-uptime interval, Seraph Haven only, max one active event per server. Whether the schedule should be server-local or globally synchronized must be confirmed before implementation.
+- Reconciled Master Guide v1.4, Decisions (D63), Conflicts and Superseded (C23/C41/C42/C45), Systems, Field 02, Field 03, Field 07, Field Directory index and Phase 1 implementation plan.
+- Remaining gates: provide and inspect actual tree templates and slot/spawn markers; establish safe separation between a stump left behind and the replacement tree; provide a dedicated Seraph Haven Colossal event marker; decide Legendary/Mythical species names; resolve the Tree of Life name collision.
+- No Luau, Config, Rustudio, map, model, visual asset, production place, DataStore, player profile, purchase, product or published version was changed. The actual spawn scheduler remains fail-closed.
+- **Verification:** pure arithmetic check confirms all six ordinary probability rows total 100.000% and ticket totals are 100,000. This is not a code test or gameplay balance test. Rustudio source was not reread; no compile, Play, integration or LIVE test was run.
+- Work is saved on `chatgpt/phase1-services-2026-12-27`, not merged or published. No PR was opened.
+
+---
+
 # 2026-12-27 — Owner decision and specification synchronization (ChatGPT / GitHub)
 
 - Recorded owner decisions D60-D62 in Master Guide v1.4, Decisions and Conflicts and Superseded:
