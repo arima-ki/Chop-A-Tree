@@ -107,15 +107,11 @@ Totems are found and purchased in their corresponding biomes, not in the Equipme
 
 Ownership is permanent and per-player, maximum two copies of each biome totem type per player. Cooldowns are personal. Each copy can affect up to six matching-tier trees in the owner's plot within its radius; overlapping same-tier copies count once per tree. The largest owned offline extension applies; extensions do not add. Full behavior and spatial-verification limits are in [[08 Totems]].
 
-## 6. Plot expansion — coin prices
+## 6. Plot expansion — coin prices (D69 revision)
 
-Each plot starts with four tree slots. Ten expansions add two slots each, for a final maximum of 24 trees.
+Each plot starts with capacity for **8 trees**. Eight expansions add **4 trees each**, for a final maximum of **40 trees per plot**.
 
-For expansion index n = 0 to 9:
-
-**ExpansionCost(n) = 3,000,000 × 1.9^n coins**
-
-The expansion formula is approved. The source guide does not define an explicit rounding/display policy for non-integer intermediate results; this must be handled consistently in the eventual implementation without altering the mathematical model silently.
+The former approved formula (3,000,000 × 1.9^n, n = 0–9) is superseded for this progression. New expansion prices are **OPEN** pending recalibration against expected player income. Do not reuse the old formula or implement a coin charge until the replacement schedule is owner-approved. Integer rounding/display rules will be defined with that replacement schedule.
 
 ## 7. Tree-income equation and examples
 
@@ -205,9 +201,9 @@ The simulation's rounded purchase timings place the Average profile near Day 4 f
 Shared assumptions:
 - Biome distances: **60–410 studs**.
 - Modelled loop duration before efficiency: **26–77 seconds**.
-- Plot capacity: 4 trees initially, expanding to 24.
+- Plot capacity: **8 trees initially, expanding to 40** under D69. This simulation baseline predates D69 and is not a current affordability result.
 - Offline credit: capped at 8 hours in this simulation baseline.
-- Purchase order: axe first, then training and plot expansion, with expansion spending limited to up to 25% of the next axe price.
+- Purchase order: axe first, then training and plot expansion, with expansion spending limited to up to 25% of the next axe price. This expansion-spending constraint is a historical simulation assumption, not an approved D69 price rule.
 - The model used Common Small trees only; it did not model the full rarity/size/mutation distribution.
 
 ### Modelled axe purchase times
@@ -231,7 +227,7 @@ Shared assumptions:
 | Day 30 | 732 billion coins/second |
 
 Other Average-profile outputs:
-- Plot capacity reaches 4 trees on Day 1 and 24 trees from Day 3.
+- HISTORICAL MODEL OUTPUT (pre-D69): plot capacity reached 4 trees on Day 1 and 24 trees from Day 3. Re-run after expansion prices are approved; do not use this as the 8-to-40 progression forecast.
 - Modelled WalkSpeed at the corresponding checkpoints: **16.9, 22.5, 46.2, 47.4 and 47.8**.
 
 ### Interpretation and limitations
