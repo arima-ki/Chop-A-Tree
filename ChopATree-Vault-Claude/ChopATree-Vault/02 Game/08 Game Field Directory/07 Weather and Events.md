@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
-updated: 2026-12-26
-authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49; later owner directions
+updated: 2026-12-27
+authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D62
 ---
 
 # Field 07 — Weather and Events
@@ -92,7 +92,7 @@ Do not invent or implement those missing event rules. The recurring start cadenc
 
 ## 6. Colossal Tree Event — approved separate event classification
 
-Colossal is an event tree classification, **not** an ordinary rarity on the Common-to-Secret ladder.
+Colossal is an event tree classification, **not** an ordinary rarity on the Common-to-Secret ladder. Under D62 it is nevertheless one selectable outcome in each biome's per-slot weighted spawn pool; its probability is specified separately for each biome in Field 03.
 
 ### Approved presentation and content
 
@@ -118,7 +118,7 @@ Approved model defaults:
 - engagement factor = **0.6**;
 - former four-player/Obsidian example = **81,000 HP**.
 
-The event calculates HP at spawn from the eligible players' combined damage rate, target time and engagement factor. Event eligibility follows its own approved axe-tier/biome rule, not the ordinary tree rarity table.
+The event is selected by the per-biome slot RNG after that slot's vacancy delay. The approved approximately 20-second warning occurs before the Colossal tree appears. The event calculates HP at spawn from the eligible players' combined damage rate, target time and engagement factor. Event eligibility follows its own approved axe-tier/biome rule, not ordinary rarity HP or income multipliers. Exact per-biome Colossal probabilities, vacancy delays and any active-event concurrency cap remain separate values/status items.
 
 ### Colossal reward basis and formula (D48)
 
@@ -144,11 +144,11 @@ Each unique event may reward a player at most once. A player may receive rewards
 
 ### Colossal physical specimen — later owner override
 
-The v1.4 guide originally awarded the physical Colossal specimen directly to the highest-damage contributor. The owner later changed the possession rule:
+The v1.4 guide originally awarded the physical Colossal specimen directly to the highest-damage contributor. The owner formally clarified the drop rule in D61:
 
-- highest-damage eligible contributor determines the **drop location**, not automatic ownership;
-- the single physical specimen drops approximately **1–2 meters in front of that contributor**;
-- the specimen remains in the world and can be contested/picked up by other players;
+- highest-damage eligible connected contributor determines the **drop location**, not automatic ownership;
+- the single physical specimen spawns approximately **1–2 meters in front of that contributor**;
+- the specimen remains a contestable world object and may be picked up through the normal carry/delivery loop;
 - it is not automatically inserted into the contributor's inventory;
 - it must remain one unique specimen, never cloned to all participants.
 
@@ -161,6 +161,6 @@ Master Guide v1.4 records a 28-day season and a generic minimum 48-hour limited-
 ## 8. Sources and dependencies
 
 - Master Guide v1.4 S1, S18; §§5.6, 5.13, 8.4, 10.
-- Decisions D15, D24-D26, D29, D48 and D49.
+- Decisions D15, D24-D26, D29, D48, D49, D61 and D62.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — source of the ordinary-weather strike model and existing weather-luck mapping.
 - [[02 Biomes]], [[03 Trees and Specimens]], [[04 Stump Extraction and Combat]], [[08 Totems]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]].
