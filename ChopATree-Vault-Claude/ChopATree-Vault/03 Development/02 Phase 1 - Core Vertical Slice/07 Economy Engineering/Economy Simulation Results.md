@@ -7,6 +7,10 @@ status: legacy progression tables historical; corrected candidate run is documen
 
 # Economy Simulation Results
 
+> [!warning] 2026-12-28 D69 plot-capacity supersession
+> This report's progression outputs and assumptions predate D69. They use the former 4-start / ten +2 upgrades / 24 maximum progression and the superseded 3,000,000 × 1.9^n expansion price curve. D69 now sets 8 starting trees, eight +4 upgrades and 40 maximum; the replacement price schedule is OPEN. Treat all old plot-capacity/expansion-affordability outputs below as historical. The active calculation model has been updated to D69 capacity and deliberately excludes expansion purchases until prices are approved.
+
+
 > [!warning] 2026-12-27 design supersession — D60-D62
 > This dated report is a historical model record, not a current per-biome spawn probability specification. D60 now fixes Legendary stump lifetime at 30 seconds at every biome tier. D61 places the single contestable Colossal specimen 1–2 meters in front of the highest-damage eligible connected contributor; it is not automatically awarded to their inventory. D62 starts an independent biome spawn-slot vacancy timer immediately when a tree is chopped and then rolls that biome's own seven-outcome pool (six ordinary rarities plus Colossal Event), regardless of the previous stump's carry/delivery/expiry state. The six delays and seven probabilities per biome remain OPEN; 15 seconds was an example only. Any prior global D58 probabilities or spawn-wait results below are historical and must not be used as current biome spawn balance evidence.
 
