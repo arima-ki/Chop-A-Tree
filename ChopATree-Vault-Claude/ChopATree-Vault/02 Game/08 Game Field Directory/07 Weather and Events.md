@@ -103,7 +103,11 @@ Colossal is an event tree classification, **not** an ordinary rarity on the Comm
 - Colossal does not replace or consume an ordinary tree spawn slot.
 - The dedicated Seraph Haven event spawn marker and safe clearance are still required from the owner/modelers/map. Do not enable the scheduler until the location is inspected and can spawn without overlapping ordinary trees, players or old stumps.
 
-The hourly check is a probability, not a promise. The chosen 20-second warning and event HP/reward rules do not define an event expiration/abandonment timeout; that lifecycle rule remains OPEN, because an unresolved event must not block future events forever without an owner-approved cleanup rule. After h completed hourly checks, the chance of at least one successful check is 1 − 0.95^h. At 14 checks it is about **51.2%**; at 24 checks it is about **70.8%**. The mean waiting time is **20 server-hours**, but the 90th-percentile wait is 45 hours. This is server uptime, not a worldwide shared countdown.
+The hourly check is a probability, not a promise. Under the initial server-local interpretation, if S servers each roll independently, the probability of at least one event somewhere during the same hour is 1 − 0.95^S: about **40.1% across 10 servers** and **64.2% across 20 servers**. If the intended design is exactly 5% across the entire experience regardless of server count, a globally coordinated roll is required instead.
+
+The timeout/abandonment cleanup rule remains OPEN. The chosen 20-second warning and event HP/reward rules do not define how long an unfinished Colossal stays active. This must be resolved so an abandoned event cannot block future checks indefinitely.
+
+After h completed hourly checks on one server, the chance of at least one successful check is 1 − 0.95^h. At 14 checks it is about **51.2%**; at 24 checks it is about **70.8%**. The mean waiting time is **20 server-hours**, but the 90th-percentile wait is 45 hours. This is server uptime, not a worldwide shared countdown.
 
 ### Approved presentation and content
 
