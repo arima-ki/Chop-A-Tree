@@ -365,15 +365,15 @@ def sensitivity_values():
     late_tree = base_rate(6) * combined_avg
     mid_six = 6 * mid_tree
     mid_seven = 7 * mid_tree
-    late_36 = 22 * late_tree
-    late_40 = 24 * late_tree
+    late_36 = 36 * late_tree
+    late_40 = 40 * late_tree
 
     # One Windborne mutation on one otherwise average Tier 6 specimen.
     windborne_avg = sum(
         row[1] / 100 * row[2] * MUTATION["Windborne"][i]
         for i, row in enumerate(RARITY)
     ) * size_avg
-    late_40_one_mutation = late_36 + base_rate(6) * (windborne_avg - combined_avg)
+    late_40_one_mutation = late_40 + base_rate(6) * (windborne_avg - combined_avg)
 
     # One top-tier totem affects one Tier 6 tree only in this illustration.
     # D45 ownership/copy caps are final; this assumes distinct coverage up to six matching trees per copy.
@@ -382,7 +382,7 @@ def sensitivity_values():
         * tree_multiplier(i, 1.0, (), TOTEM_BONUS[-1])
         for i, row in enumerate(RARITY)
     )
-    late_40_one_totem = late_36 + base_rate(6) * (top_totem_avg - combined_avg)
+    late_40_one_totem = late_40 + base_rate(6) * (top_totem_avg - combined_avg)
 
     high_balance_start = COIN_CAP - 1_000_000_000_000
     high_balance_requested = 1_000_000_000 * 3600
@@ -397,8 +397,8 @@ def sensitivity_values():
         "midgame_seven_t3_trees": mid_seven,
         "late_36_t6_trees": late_36,
         "late_40_t6_trees": late_40,
-        "late_36_one_extra_windborne": late_40_one_mutation,
-        "late_36_one_top_totem": late_40_one_totem,
+        "late_40_one_extra_windborne": late_40_one_mutation,
+        "late_40_one_top_totem": late_40_one_totem,
         "offline_8h_per_coin_s": offline_coins(1, 10 * 3600, 8),
         "offline_10h_per_coin_s": offline_coins(1, 10 * 3600, 10),
         "near_cap_start": high_balance_start,
