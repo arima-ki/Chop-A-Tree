@@ -7,7 +7,7 @@ tags:
   - reconciliation
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4 and Decisions D39-D65
+authority: Nugget Concept Master Guide v1.4 and Decisions D39-D68
 ---
 
 # Conflicts and Superseded
@@ -81,8 +81,8 @@ The IDs below are retained for traceability. **RESOLVED** means the design rule 
 | C41 | Ordinary rarity/size data | PARTLY SUPERSEDED by D63 | D58 HP/income multipliers and base/Luck ×2 size probabilities remain. Its former tree-spawn distribution is now used only as the Tier 1 calibration vector for D63's per-biome tables. Pet probabilities/benefits remain OPEN. |
 | C42 | Colossal and randomized spawn spatial clearance | PARTLY RESOLVED by D64 | Six fixed Colossal event anchors and 30–40% target footprints are defined, and ordinary tree candidates are randomized across each biome using model-footprint filtering. Still OPEN: actual map regions, candidate-marker density, supplied model dimensions, gate clearance and stump/tree clearance. Do not enable either scheduler until the repaired map and modeler assets are inspected. |
 | C43 | Weather size-luck distributions | OPEN numerical data | Base and Luck ×2 distributions are present. The ×1.5, ×4 and ×7 distributions need approved, complete size probability tables before those odds are displayed. |
-| C44 | Legendary/Mythical species names and content | OPEN owner-led production | Tree species names and visual requirements remain owner/modeler content; do not invent. The six-tier probability rates do not approve species names or models. |
-| C45 | Tree of Life ordinary Secret vs Colossal identity | RESOLVED by D64 | Tree of Life is reserved for the Seraph Haven Colossal variant. The ordinary Seraph Haven Secret species name is OPEN. Do not merge the two content IDs or restore Tree of Life to the ordinary Secret roster. |
+| C44 | Ordinary tree species names and content | PARTLY RESOLVED by D68 | Common/Uncommon/Rare names remain as recorded. D68 approves Secret names: The Worldroot (Woodland), The Sunken Sun (Sandstone Valley), The Shattered Crown (Crystal Peaks), Evernight (Twilight Forest), and Icarus' Promise (Heaven's Garden). Autumn Grove Secret remains OPEN; Legendary/Mythical names remain OPEN in every biome. Models, visuals and effects remain owner/modeler production under D38. |
+| C45 | Tree of Life ordinary Secret vs Colossal identity | RESOLVED by D64 and D68 | Tree of Life remains the Heaven's Garden Colossal variant; Icarus' Promise is the ordinary Heaven's Garden Secret. Keep event content and the ordinary Secret roster separate. |
 | C46 | Colossal global hourly schedule | RESOLVED by D64 | One 5% chance is evaluated at each exact UTC hour boundary. All servers derive the same result, variant and global event ID from the same UTC hour key and server-only deterministic selection. Each server hosts a local battle instance; there is no shared cross-server health pool. Client local timezones do not control the roll. |
 | C47 | Colossal event expiration/recovery | OPEN event lifecycle | No event end/abandonment timeout or next-hour cleanup rule is approved. Define what happens to an unfinished local battle when a new UTC hour begins, how empty servers recover and whether the local event is despawned. Do not enable the recurring scheduler until this rule is approved. |
 | C48 | Colossal event health and intended duration | OPEN gameplay/balance contract | D64 defines the synchronized event schedule, six variants and their income/footprint values, but no final Colossal HP formula or fight-duration guarantee is approved. Keep event HP/combat tuning out of the current implementation contract until separately reviewed. Do not derive HP from the income multiplier or ordinary-tree HP. |
