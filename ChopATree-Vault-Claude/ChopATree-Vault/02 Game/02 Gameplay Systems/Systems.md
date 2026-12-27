@@ -5,7 +5,7 @@ tags:
   - systems
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D62
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D63
 ---
 
 # Gameplay Systems
@@ -15,15 +15,17 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D39-D62
 
 **Server authority:** the server validates and owns tree health, chopping, rewards, stump state, pickups, theft, bat hits, inventory, tree income, purchases, progression, discovery and persistence. Clients send intent and render server-approved state.
 
-## S1 — Spectacle Director
-The server owns Colossal event presentation and event state. A Colossal result can be selected by the per-biome tree-slot RNG pool in S2. Colossal remains a separate event classification, not an ordinary rarity.
+## S1 — Spectacle Director (D63)
 
-## S2 — Per-biome tree-slot spawning (D62)
-Each biome has server-owned spawn slots. A slot has at most one living tree. When a tree is chopped and confirmed destroyed, its vacancy clock starts immediately. After the fixed delay for that biome, the server rolls its weighted pool: Common, Uncommon, Rare, Legendary, Mythical, Secret or Colossal Tree Event. The selected new tree/event replaces the old tree in the same slot; the original source tree is never restored. The spawn proceeds whether the old stump remains on the ground, is picked up/delivered, or expires. Slot and stump timers are independent.
+Each live server makes one independent **5% Colossal-event roll after every complete 60 minutes of server uptime**. This is a server-local schedule, not a synchronized global event. If the roll succeeds and no Colossal is active, the server starts the approved approximately 20-second warning, then spawns one event in **Seraph Haven only** at a dedicated event location. At most one Colossal event may be active per server. A successful roll while one is active is discarded, not queued. The event location and safe clearance marker must be supplied and validated before enabling the scheduler.
 
-All six per-biome delays and seven-outcome probability rows remain OPEN. The 15-second delay is an example only; each probability row must total 100%. The former uniform D58 percentages are superseded for spawn selection. Colossal's approved warning is presented before its event tree appears; Colossal is not an ordinary rarity.
+## S2 — Per-biome tree-slot spawning (D62-D63)
 
-## S3 — Chopping and contribution (D43, D56) — APPROVED
+Each biome has server-owned tree spawn slots; each slot may have at most one living ordinary tree. When the server confirms a tree is destroyed by chopping, that slot's vacancy timer starts immediately for a fixed **15 seconds in every biome**. At zero, the server performs exactly one weighted categorical roll using the six ordinary probabilities in Master Guide §5.6 and Field 03, then spawns a new tree in the same slot. The old source tree is never restored.
+
+The timer is independent from the stump. It continues whether the stump remains uncarried, is picked up/carried, is delivered or expires. Each slot has its own clock. Stump actions never start, stop, reset or delay the timer. The six ordinary outcomes—Common, Uncommon, Rare, Legendary, Mythical and Secret—each have a non-zero probability in every biome and each row totals 100%. Colossal is excluded from this table and uses the separate Seraph Haven hourly event schedule in S1/S18.
+
+The server performs each roll with its own RNG and one shared configuration table for both selection and displayed odds. It must prevent duplicate destruction callbacks from starting duplicate timers or spawning multiple replacements. Do not delete or move an old stump to make room. Safe tree/stump spatial separation and approved tree templates are prerequisites; if they are missing, keep spawning fail-closed.## S3 — Chopping and contribution (D43, D56) — APPROVED
 The client sends swing intent only. The server validates axe ownership/tier, cooldown, range and tree state, then applies server-computed damage capped at remaining HP. Ordinary-tree axe eligibility is `axeTier >= treeTier - 1`. A contributor qualifies at `ceil(maximumTreeHP × 0.10)` server-applied damage. The single initial ordinary stump drops at the highest-damage eligible connected contributor; ties use first threshold crossing, then per-tree action sequence for same-tick ties. A player disconnected at reward resolution receives no stump, reward or participation credit. No client damage or overkill is counted.
 
 **Chop echo [DRAFT sound proposal]:**
@@ -85,8 +87,8 @@ Species and mutation types are separate discovery entries recorded on successful
 ## S17 — Global leaderboards (D47) — METRICS APPROVED
 Four permanent boards: permanent WalkSpeed; unique stump IDs successfully delivered; qualifying bat-hit thefts successfully delivered subject to D57; current server-calculated planted-tree income per second excluding offline extensions. Equal scores share rank. Permanent counters update only on increase; income writes are throttled to at most one per player per 60 seconds plus join/leave reconciliation. Server-owned OrderedDataStores are the design. Runtime and cross-server behavior remain unverified. No server challenges or seasonal reset.
 
-## S18 — Colossal Tree Event (D48, D61-D62)
-Fully APPROVED and final as a separate event classification, never an ordinary Common–Secret rarity. Final presentation/content (details governed by Master Guide v1.4 §S18):
+## S18 — Colossal Tree Event (D48, D61-D63)
+Fully APPROVED and final as a separate event classification, never an ordinary Common–Secret rarity. Under D63, its trigger is a 5% server-local roll at each completed 60-minute server-uptime interval; it can spawn only in Seraph Haven. At most one event may be active per server, and a successful roll during an active event is discarded. It does not consume or replace an ordinary tree slot. Final presentation/content (details governed by Master Guide v1.4 §S18):
 - Large hero-tree silhouette distinct from ordinary spawns.
 - Approximately 20-second pre-spawn warning with ground tremor and visible beam/pillar plus approved strong event audio.
 - Five damage/presentation stages: arrival, bark at 70% remaining HP, branches at 40%, roots at 15%, collapse.
@@ -94,7 +96,7 @@ Fully APPROVED and final as a separate event classification, never an ordinary C
 - One Tree of Life hero model and one shared Colossal kit; no per-biome hero variants.
 - Existing event HP model uses eligible combined DPS × target time × engagement factor.
 
-Rewards are shared among eligible participants with individual contribution bonuses; the approved 10% event HP threshold, 10 shared income-minutes, up to 20 contribution minutes and idempotent repeat-event rule are in Master Guide §5.13/Field 07. The single Celestial physical specimen drops approximately 1–2 meters in front of the highest-damage eligible connected contributor and remains contestable; it is not auto-awarded. Exact per-biome spawn probabilities/delays and Colossal concurrency cap remain OPEN.
+Rewards are shared among eligible participants with individual contribution bonuses; the approved 10% event HP threshold, 10 shared income-minutes, up to 20 contribution minutes and idempotent repeat-event rule are in Master Guide §5.13/Field 07. The single Celestial physical specimen drops approximately 1–2 meters in front of the highest-damage eligible connected contributor and remains contestable; it is not auto-awarded. The 15-second delay and six ordinary rarity probability rows are approved by D63. A dedicated Seraph Haven event spawn marker, safe stump/tree clearance, model templates and map compatibility remain OPEN/UNVERIFIED until supplied and tested.
 
 ## S19 — Eggs and pets
 Egg Shop inclusion and placement are approved. Egg names/mapping:
