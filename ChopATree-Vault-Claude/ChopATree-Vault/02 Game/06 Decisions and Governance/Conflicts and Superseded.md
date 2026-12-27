@@ -41,13 +41,14 @@ The earlier CR1–CR19 entries were resolved under prior owner decisions D1–D3
 Important new supersessions:
 - D21's old egg/pet deferral is superseded in part by D40: Egg Shop/name mapping approved; egg and pet content remain OPEN owner-led production.
 - Earlier carrier-only bat targeting is superseded by D42.
-- Earlier valuable-stump persistence and timer groupings are superseded by D41.
+- Earlier stump lifetime groupings are superseded by D41; D60 fixes Legendary at 30 seconds at every biome tier, and D62 separately defines the tree-slot vacancy/replacement clock.
 - Old Equipment Shop totem stock/prices are superseded by D45.
 - Earlier ranking/challenge package is superseded by D47.
-- Earlier Colossal event reward split is superseded by D48.
+- Earlier Colossal event reward split is superseded by D48; D61 clarifies the physical specimen drop position and contestable ownership.
 - Earlier one-mutation/additive income approach is superseded by D49.
 - Earlier five station tiers/eight Run Multiplier levels are superseded by D51.
 - Earlier two coin packs and 2-hour/9-hour small/large package logic are superseded by D52's five price points, final payout formula and 9-hour income basis.
+- D58's former uniform global ordinary-tree spawn shares are superseded for current spawn selection by D62's per-biome seven-outcome weighted pools.
 - Previous separate AI role split is revised by D54; one active writer and one Studio editor still apply.
 
 ## 4. Resolved conflicts and current open dependencies — 2026-12-27
