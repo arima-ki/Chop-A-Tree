@@ -1,3 +1,14 @@
+# 2026-12-27 — D66 lobby reciprocal exchange and D67 Tree Index qualification (ChatGPT / GitHub)
+
+- Recorded D66 as an owner-approved design concept: after S6 auto-storage, a player may public-drop one already-Stored specimen in the safe lobby and another player may claim that same unique specimen. Repeated separate one-item handoffs can be player-directed reciprocation, but there is no paired trade window, offer matching, escrow, price/value display, market board or guarantee of return.
+- Added C52 for unresolved drop-zone, claim/reclaim, inventory-full, expiry/cleanup, disconnect/rejoin recovery and warning/confirmation UX. The exchange remains design-only and is not part of the current Phase 1 implementation slice.
+- Recorded D67: Tree Index progress is triggered only when the same player who carried the specimen from a biome into the lobby converts it into a seed and successfully plants it. Lobby floor-drop/claim does not transfer Index eligibility; a claimant may still plant the specimen for normal gameplay/income.
+- Updated the Master Guide, Decisions, Conflicts and Superseded, Systems, Economy, Content Registry, Tree Index UI specification, Field03, Field04, Field05, Field11, Field15, Phase 1 implementation plan, Phase Tracker and Dev Log.
+- Roblox policy check: Community Standards restrict off-platform secondary-market transactions for virtual content from games/Marketplace, without stating a cash-only exception. The project does not designate Discord or another external service as a transaction venue. The actual item handoff stays in Roblox; external URLs/handles must not be shown or shared inside the experience.
+- **Verification:** documentation-only. No Rustudio code, Config, DataStore, player profile, asset, product, live setting or published place changed. No compile, Play, integration, persistence or LIVE test was run. Exact C52 behavior remains unimplemented and unverified.
+
+---
+
 # 2026-12-27 — D65 asset-schedule correction to D36 (ChatGPT / GitHub)
 
 - D65 partially supersedes D36's original asset deferral: the owner/modeler schedule now includes one seed-conversion machine in front of each plot/base under D4 and the corresponding hauling station on the opposite side, as required for the approved first-session chop-to-plant path.
