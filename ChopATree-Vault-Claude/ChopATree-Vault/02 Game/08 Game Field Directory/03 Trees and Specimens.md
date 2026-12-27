@@ -29,20 +29,20 @@ When the server confirms that a tree has been chopped and destroyed, its slot va
 
 | Biome tier | Biome | Delay | Common | Uncommon | Rare | Legendary | Mythical | Secret | Total |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | Mossroot Glade | 15 s | 61.000% | 25.000% | 10.000% | 3.000% | 0.900% | 0.100% | 100.000% |
-| 2 | Emberleaf Woods | 15 s | 59.942% | 25.303% | 10.425% | 3.221% | 0.995% | 0.114% | 100.000% |
-| 3 | Sunscar Dunes | 15 s | 58.892% | 25.584% | 10.848% | 3.450% | 1.097% | 0.129% | 100.000% |
-| 4 | Glimmervault | 15 s | 57.852% | 25.844% | 11.268% | 3.685% | 1.205% | 0.146% | 100.000% |
-| 5 | Moonwhisper Grove | 15 s | 56.823% | 26.083% | 11.685% | 3.926% | 1.319% | 0.164% | 100.000% |
-| 6 | Seraph Haven | 15 s | 55.803% | 26.301% | 12.098% | 4.174% | 1.440% | 0.184% | 100.000% |
+| 1 | Woodland | 15 s | 61.000% | 25.000% | 10.000% | 3.000% | 0.900% | 0.100% | 100.000% |
+| 2 | Autumn Grove | 15 s | 59.942% | 25.303% | 10.425% | 3.221% | 0.995% | 0.114% | 100.000% |
+| 3 | Sandstone Valley | 15 s | 58.892% | 25.584% | 10.848% | 3.450% | 1.097% | 0.129% | 100.000% |
+| 4 | Crystal Peaks | 15 s | 57.852% | 25.844% | 11.268% | 3.685% | 1.205% | 0.146% | 100.000% |
+| 5 | Twilight Forest | 15 s | 56.823% | 26.083% | 11.685% | 3.926% | 1.319% | 0.164% | 100.000% |
+| 6 | Heaven's Garden | 15 s | 55.803% | 26.301% | 12.098% | 4.174% | 1.440% | 0.184% | 100.000% |
 
 **Formula.** The former D58 values B = [61, 25, 10, 3, 0.9, 0.1] are reused only as the Tier 1 calibration weights. For biome tier b = 1..6, F(b) = 1 + 0.03 × (b − 1). For rarity index r = 0..5 (Common = 0 through Secret = 5), rawWeight(b,r) = B(r) × F(b)^r. Normalize each six-tier row with P(b,r) = 100 × rawWeight(b,r) / sum(all six raw weights). Round the five non-Common percentages to 0.001 percentage point and set Common to the remainder; each row therefore totals 100.000%.
 
 **Implementation precision.** The server stores integer ticket counts out of **100,000**, calculated as percentage × 1,000. Every row must sum to exactly 100,000. A server-owned Random draw from 1 to 100,000 selects exactly one outcome through cumulative ranges. This one table is the source for both the server roll and any odds display. Do not use six independent checks, client-side rolls, or silent fallback to a different rarity when a template is missing.
 
-Every ordinary category has a non-zero probability in all six biomes. The Legendary and Mythical species names remain OPEN owner-led content; do not invent names or assets. If an approved species/template or safe spawn position is missing, keep that affected spawn path fail-closed until supplied. The old stump must not be deleted, moved or absorbed when the slot is reused; the map must provide safe physical separation between tree spawn positions and stump drop positions.
+Every ordinary category has a non-zero probability in all six biomes. Legendary and Mythical species names remain OPEN owner-led content in every biome. Autumn Grove's Secret species name remains OPEN. D68 approves the other five Secret names: The Worldroot, The Sunken Sun, The Shattered Crown, Evernight and Icarus' Promise. Do not invent unapproved names or assets. If an approved species/template or safe spawn position is missing, keep that affected spawn path fail-closed until supplied. The old stump must not be deleted, moved or absorbed when the slot is reused; the map must provide safe physical separation between tree spawn positions and stump drop positions.
 
-A per-roll chance is not a guaranteed wait time. For chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; p90 rolls are ceil(log(0.10) / log(1 − p)), and p99 uses 0.01. Secret is 1 in 1,000 in Mossroot Glade (p90 2,302 rolls; p99 4,603) and about 1 in 543 in Seraph Haven (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on chop speed and number of active slots.
+A per-roll chance is not a guaranteed wait time. For chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; p90 rolls are ceil(log(0.10) / log(1 − p)), and p99 uses 0.01. Secret is 1 in 1,000 in Woodland (p90 2,302 rolls; p99 4,603) and about 1 in 543 in Heaven's Garden (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on chop speed and number of active slots.
 
 **Colossal event is separate.** It is excluded from the six ordinary probability rows. One globally synchronized 5% roll is evaluated at each UTC hour boundary; if successful, a conditional six-variant table chooses one home-biome Colossal. See [[07 Weather and Events]].
 
@@ -60,12 +60,12 @@ Colossal is not part of the ordinary slot table above. At each UTC hour boundary
 
 | Tier | Home biome | Colossal variant | Conditional share | Actual chance per UTC hour | Base-income multiplier | Final locked factor | Target footprint |
 |---:|---|---|---:|---:|---:|---:|---:|
-| 1 | Mossroot Glade | Natureroot Symph | 40% | 2.00% | ×3.00 | ×37.500 | 30% |
-| 2 | Emberleaf Woods | Emberheart Sovereign | 25% | 1.25% | ×3.25 | ×40.625 | 32% |
-| 3 | Sunscar Dunes | Cactussile Comb | 15% | 0.75% | ×3.50 | ×43.750 | 34% |
-| 4 | Glimmervault | Prismcore Colossus | 10% | 0.50% | ×3.75 | ×46.875 | 36% |
-| 5 | Moonwhisper Grove | Moonveil Elder | 7% | 0.35% | ×4.00 | ×50.000 | 38% |
-| 6 | Seraph Haven | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** |
+| 1 | Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | ×37.500 | 30% |
+| 2 | Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | ×40.625 | 32% |
+| 3 | Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | ×43.750 | 34% |
+| 4 | Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | ×46.875 | 36% |
+| 5 | Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | ×50.000 | 38% |
+| 6 | Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** |
 
 Footprint percentages are target projected ground area relative to the usable biome ground area, not verified map measurements. Reserve enough clear space for the full model and a player approach/attack perimeter without blocking the gate path. Actual models, spawn anchors, bounds and clearance must be supplied and checked after map integration.
 
@@ -137,12 +137,12 @@ Ordinary weather mutations do not also apply to that Colossal specimen.
 
 | Tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret |
 |---:|---|---|---|---|---|---|---|
-| 1 | Mossroot Glade | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | Elder Mossroot |
-| 2 | Emberleaf Woods | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | Phoenix Bough |
-| 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab |
-| 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus |
-| 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew |
-| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN |
+| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot |
+| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN |
+| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown |
+| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN |
 
 Legendary and Mythical ordinary species names remain OPEN owner-led content. Do not invent names.
 
@@ -168,7 +168,7 @@ The owner/modelers create visuals, animations and VFX under D38. These descripti
 | Legendary | Species and visual/effect standard OPEN until owner content is supplied |
 | Mythical | Species and visual/effect standard OPEN until owner content is supplied |
 | Secret | Highest ordinary rarity; strongest distinct visual design, attributes/passive treatment and VFX package; species-specific details remain open |
-| Colossal event | Six biome-native Colossal variants above Secret; fixed far-end home-biome event anchors, globally synchronized UTC-hour selection and 30–40% footprint targets. Tree of Life is the Seraph Haven variant, not an ordinary Secret. |
+| Colossal event | Six biome-native Colossal variants above Secret; fixed far-end home-biome event anchors, globally synchronized UTC-hour selection and 30–40% footprint targets. Tree of Life remains the Heaven's Garden Colossal variant, not an ordinary Secret; Icarus' Promise is the ordinary Secret species there. |
 
 ## 8. What is a specimen?
 
