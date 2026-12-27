@@ -143,17 +143,15 @@ When a carrier enters the lobby:
 
 Delivery does **not** directly award coins. It records the specimen's qualifying-returner provenance, but does not itself unlock the Tree Index; D67 requires that same returner to convert and plant the specimen before discovery is counted. A player who delivers a stolen specimen may qualify as its returner. The Index records the first-discovery timestamp only on successful planting and does not erase it when the specimen is later consumed or destroyed.
 
-### Lobby reciprocal exchange — APPROVED concept (D66); lifecycle details OPEN (C52)
+### Lobby Stump Floor-Drop (Reciprocal Exchange) — APPROVED concept (D66); lifecycle details OPEN (C52)
 
-After S6 automatically stores a delivered stump, its owner may voluntarily floor-drop that stored specimen as one public claimable object inside the safe lobby. Another player may claim that exact specimen into their inventory. Players can create a reciprocal item-for-item sequence by repeating separate one-item drops and claims. The game does not pair offers, match players, reserve the item for a named recipient, guarantee a return item, provide a trade window, escrow, market listing, price/value meter or a formal trading service. This is a public handoff, not a certified trade. A different player may claim the item before the intended recipient; the game does not guarantee recovery. Only already-Stored specimens may be dropped, so this cannot bypass the biome-to-lobby carry and S6 auto-storage.
+After S6 automatically stores a delivered stump, its owner may voluntarily floor-drop that stored specimen as one public claimable object inside the safe lobby. Another player may claim that exact specimen into their inventory. Players can create a reciprocal item-for-item sequence by repeating separate one-item drops and claims. The game does not pair or match players, reserve the item for a named recipient or guarantee a return stump. This is a public handoff; another eligible lobby player may claim the object before an intended recipient, and the game does not guarantee recovery. Only already-Stored specimens may be dropped, so this cannot bypass the biome-to-lobby carry and S6 auto-storage.
 
 The lobby handoff is not a bat-hit theft, does not grant Notorious progress, does not count as a new stump delivery and does not inflate the theft leaderboard. It does not transfer the specimen's qualifying-returner identity or Tree Index eligibility. A claimant may still convert and plant the specimen for normal gameplay/income, but that claimant receives no Index credit from it unless they were the original qualifying returner.
 
 **Implementation boundary:** one unique specimen ID must move atomically from inventory to one lobby object and from that object to one claimant's inventory. A claim can succeed only once; never clone or duplicate a specimen. This remains a server-owned inventory/world-state transition, not a paired two-profile trading service.
 
 **Still OPEN under C52:** exact drop region, who can claim, whether the dropper can reclaim, inventory-full behavior, object lifetime/cleanup, disconnect/rejoin recovery, mobile warning/confirmation interaction and item-recovery behavior. No code is authorized until those details are specified.
-
-**Platform boundary:** Roblox Community Standards restrict off-platform secondary-market transactions for game/Marketplace virtual content. A no-money item-for-item agreement is not automatically exempt. D66 does not support using Discord or any third-party service as the transaction venue; the actual virtual-content handoff remains inside Roblox. Do not display/share external links or handles or direct players off-platform from inside the experience.
 
 
 ## 8. Colossal physical specimen — contest drop, not auto-award
