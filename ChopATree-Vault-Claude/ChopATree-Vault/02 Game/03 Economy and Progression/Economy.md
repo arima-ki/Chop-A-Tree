@@ -151,7 +151,7 @@ These Developer Products are separate from the permanent coin-purchased six-leve
 - **D51 paid Speed interaction is final:** the multiplier changes Speed Points earned per completed one-second haul only. Points earned are permanent. It does not directly multiply WalkSpeed, carrying speed, income, damage or combat.
 - Product IDs, UI, purchase activation and live grant testing remain gated by separate owner authorization.
 
-## 6B. Player-directed lobby specimen exchange (D66)
+## 6B. Lobby Stump Floor-Drop (Reciprocal Exchange, D66)
 
 The lobby floor-drop is an item-transfer feature, not a coin market or formal trade service:
 - A player can only public-drop a stump that S6 has already delivered and stored in their inventory.
