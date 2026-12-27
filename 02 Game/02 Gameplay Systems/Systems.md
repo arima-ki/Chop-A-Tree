@@ -7,6 +7,11 @@ created: 2026-12-12
 updated: 2026-12-27
 authority: Nugget Concept Master Guide v1.4; owner decisions D39-D65
 ---
+> [!danger] NON-CANONICAL DUPLICATE — DO NOT USE AS THE ACTIVE PROJECT SPECIFICATION
+> **Canonical SYSTEMS file:** `ChopATree-Vault-Claude/ChopATree-Vault/02 Game/02 Gameplay Systems/Systems.md`
+> This root-level copy is a duplicate retained on the feature branch. It may be older or inconsistent with the canonical nested-vault document. Use and edit only the canonical path above. This duplicate has not been deleted pending explicit owner approval.
+
+
 
 # Gameplay Systems
 
