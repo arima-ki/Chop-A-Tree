@@ -102,7 +102,7 @@ Four permanent boards: permanent WalkSpeed; unique stump IDs successfully delive
 
 ## S18 — Six Colossal Tree Events (D48, D61, D64)
 
-Colossal is an event-only grade above Secret, not an ordinary Common–Secret spawn outcome. One globally synchronized 5% chance is checked at each UTC hour boundary. On success, a conditional six-variant table selects The Mother Tree (Mossroot), The Crimson Harvest (Emberleaf), The Living Oasis (Sunscar), The Crystal Heart (Crystal Peaks), The Nightwing Bloom (Moonwhisper) or Tree of Life (Heaven's Garden). The conditional shares are 40/25/15/10/7/3%; actual global per-hour chances are 2.00/1.25/0.75/0.50/0.35/0.15%.
+Colossal is an event-only grade above Secret, not an ordinary Common–Secret spawn outcome. One globally synchronized 5% chance is checked at each UTC hour boundary. On success, a conditional six-variant table selects The Mother Tree (Woodland), The Crimson Harvest (Autumn Grove), The Living Oasis (Sandstone Valley), The Crystal Heart (Crystal Peaks), The Nightwing Bloom (Twilight Forest) or Tree of Life (Heaven's Garden). The conditional shares are 40/25/15/10/7/3%; actual global per-hour chances are 2.00/1.25/0.75/0.50/0.35/0.15%.
 
 All servers derive the same event ID and variant, then host separate local instances at the fixed event anchor at the far end of the selected home biome, in front of its gate. Target model footprints grow from 30% to 40% of usable biome area. These are map/modeler targets, not verified measurements. Owner/modelers supply the actual models and anchors; no AI-created assets.
 
