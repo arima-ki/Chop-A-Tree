@@ -45,6 +45,10 @@ D69 approves 8 starting planted-tree capacity, 8 expansion upgrades of +4 each, 
 - Expansion purchase/coin charge is not implemented: D69 leaves new prices OPEN pending recalculation and separate owner approval. The old 3,000,000 × 1.9^n curve is superseded and must not be reused.
 - No client UI/preview, six-player contention, mobile performance, real persistence, LIVE test or publishing was performed.
 
+## Repository review
+
+- GitHub PR [#96](https://github.com/arima-ki/Chop-A-Tree/pull/96) is open as a draft on branch `chatgpt/plot-capacity-8-to-40-2026-12-28`; it is not merged.
+
 ## Save state and target
 
 - Place: `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`.
