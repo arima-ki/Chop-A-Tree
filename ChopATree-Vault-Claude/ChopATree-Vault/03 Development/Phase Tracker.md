@@ -9,7 +9,7 @@
 >
 > **Still OPEN / not verified:** expansion prices and coin purchase flow; PlantReachStuds (so real PlantSeed remains fail-closed); actual plot Models/bounds, planted-tree templates, physical plot expansion geometry, client controls/preview, six-player contention, mobile performance, real save/rejoin and LIVE behavior. The old 3,000,000 × 1.9^n curve is superseded and must not be reused.
 >
-> **Repository boundary:** all documentation and source-delta exports are on `chatgpt/plot-capacity-8-to-40-2026-12-28`; no merge or publish performed. See [[02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]].
+> **Repository boundary:** all documentation, source-delta exports and economy-model changes are on `chatgpt/plot-capacity-8-to-40-2026-12-28`; PR [#96](https://github.com/arima-ki/Chop-A-Tree/pull/96) is open as a draft, not merged. No publish performed. See [[02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]].
 >
 > ---
 >
@@ -74,7 +74,7 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 
