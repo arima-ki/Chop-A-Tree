@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Trees and Specimens
 tags: [game, field, trees, specimens, rarity, mutations]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D39, D49, D56-D58; later explicit owner instructions
+updated: 2026-12-27
+authority: Master Guide v1.4; Decisions D39, D49, D56-D62
 ---
 
 # Field 03 — Trees and Specimens
@@ -10,21 +10,35 @@ authority: Master Guide v1.4; Decisions D39, D49, D56-D58; later explicit owner 
 > [!important] Purpose
 > This page holds the ordinary tree data tables, rarity and size probabilities, income multipliers, mutation matrix, species roster, event-specimen distinction and specimen-card fields. A tree's design values do not prove that its spawn, damage, income or UI is implemented.
 
-## 1. Ordinary rarity ladder and spawn weights
+## 1. Ordinary rarity ladder, tree stats and per-biome spawn pool
 
-Both trees and pets use the order **Common → Uncommon → Rare → Legendary → Mythical → Secret**. Secret is a distinct highest ordinary rarity. The exact values below are for **ordinary trees only**; pet odds and pet benefits remain OPEN.
+Both trees and pets use the ordinary rarity order **Common → Uncommon → Rare → Legendary → Mythical → Secret**. Secret is the distinct highest ordinary rarity. Colossal is an event outcome, not an ordinary rarity.
 
-| Rarity | Ordinary spawn probability | Tree HP multiplier | Base-income multiplier |
-|---|---:|---:|---:|
-| Common | 61% | ×1.00 | ×1.00 |
-| Uncommon | 25% | ×1.25 | ×1.25 |
-| Rare | 10% | ×1.50 | ×1.75 |
-| Legendary | 3% | ×2.00 | ×2.50 |
-| Mythical | 0.9% | ×3.00 | ×3.50 |
-| Secret | 0.1% | ×4.00 | ×5.00 |
-| **Total** | **100%** | — | — |
+| Ordinary rarity | Tree HP multiplier | Base-income multiplier | Status |
+|---|---:|---:|---|
+| Common | ×1.00 | ×1.00 | APPROVED |
+| Uncommon | ×1.25 | ×1.25 | APPROVED |
+| Rare | ×1.50 | ×1.75 | APPROVED |
+| Legendary | ×2.00 | ×2.50 | APPROVED |
+| Mythical | ×3.00 | ×3.50 | APPROVED |
+| Secret | ×4.00 | ×5.00 | APPROVED |
 
-Trees spawn on server-owned timers, never because a client asks for one. Event trees are not included in this six-rarity distribution.
+### Per-biome slot delay and weighted tree selection (D62)
+
+When a tree is chopped, the living tree leaves its spawn slot and the vacancy timer begins immediately. Once the fixed delay for that biome expires, the server rolls the slot's per-biome weighted pool. The roll selects one of the six ordinary rarities or a Colossal Tree Event. A new tree/event occupies the same slot. This replacement is independent of the earlier stump's status: the stump may still be on the ground, may have been picked up, may have been delivered, or may have expired.
+
+| Biome tier | Biome | Vacancy delay | Common | Uncommon | Rare | Legendary | Mythical | Secret | Colossal Event |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | Mossroot Glade | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+| 2 | Emberleaf Woods | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+| 3 | Sunscar Dunes | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+| 4 | Glimmervault | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+| 5 | Moonwhisper Grove | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+| 6 | Seraph Haven | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+
+The exact six delays and per-biome probabilities remain OPEN. The 15-second delay mentioned by the owner was an example, not a final value. Every biome's seven-outcome probability row must total 100%. The former uniform D58 spawn percentages are historical only and are superseded by D62. D58's HP and base-income multipliers above remain approved.
+
+The server performs every roll. Clients cannot request a spawn or choose the selected rarity/event. Pet hatch odds and pet benefits remain OPEN and are not inferred from tree spawns.
 
 ## 2. Base tree formulas
 
@@ -150,6 +164,6 @@ The Tree Index detail panel is a different UI surface: it shows species name, de
 ## 10. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§4 (S2, S10, S15, S18), 5.3, 5.5–5.7, 8.1–8.5.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D39, D49, D56 and D58.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D39, D49 and D56-D62.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — supporting calculation record; do not use its superseded Bloodmoon ordinary-weather status.
 - [[02 Biomes]], [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[07 Weather and Events]], [[11 Index and Showcase]].
