@@ -14,6 +14,13 @@ updated: 2026-12-27
 
 # Script Registry
 
+
+> [!important] 2026-12-27 — Post-merge source-export status
+> The v75 Phase 1 service inventory and its 16/16 compile + 76 MOCK/Edit harness results are now documented on `main` through PR #94. The implementation evidence was recorded from the Rustudio test place; **the seven v75 service source files and their current Config/Main source still have not been exported as a matching versioned GitHub snapshot**. The checked-in 2026-12-23 PlaceVersion 59 source archive and earlier review candidates are not substitutes for v75. The exact v75 source must be exported and fingerprinted before a future code review can claim source-to-runtime parity.
+>
+> The older dated note below stating that the registry update was not merged was accurate at that earlier checkpoint; PR #94 later merged the documentation into `main`. This note does not claim that Rustudio source was reread, that v75 was published, or that v75 passed Play/LIVE tests.
+
+
 > [!important] 2026-12-27 — Latest isolated test-place service inventory (reported saved version 75)
 > Later additions/changes to the older inventory below are recorded in [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]] and the current Phase Tracker.
 >

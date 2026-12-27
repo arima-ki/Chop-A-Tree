@@ -154,3 +154,14 @@ Instead:
 ## 8. Next approved dependency
 
 The next design dependency is the owner-approved numerical spawn table: six biome-specific vacancy delays and seven probability weights per biome. Only after that and the owner/modeler spawn-point/template interfaces are supplied should the spawn scheduler be configured and tested. Do not infer the 15-second example as the final delay.
+
+## 9. Post-merge status — 2026-12-27
+
+The specification-synchronization branch was subsequently merged into `main` through [PR #94](https://github.com/arima-ki/Chop-A-Tree/pull/94). GitHub confirmed successful merge commit `4a4daa2a293050abe5b46837bbeb25d1d9b12bd3`. The earlier §7 statement that `main` was unchanged and the branch remained unmerged is a historical status snapshot from before PR #94, not the current repository state.
+
+PR #94 includes the D68 naming synchronization for the six public-facing biome labels, five selected ordinary Secret names (Autumn Grove remains OPEN) and six Colossal names. It does not rename map/GLB internal source-node identifiers, import assets, change the Roblox place or prove runtime display-name integration.
+
+The later repository audit recorded further contributor/asset gaps: the v75 service source files and current Config/Main are not exported to GitHub; the current anchor inventory covers only the 21 Tier 1 source markers and does not list six Colossal anchors; map import/scale/collision/mobile verification remains unverified; tree-growth slice layout/timing/asset hierarchy remains unspecified; and most visual-reference categories have README files but no actual image attachments. See [[Design/Modeler Handoff/README]] for the current modeler-facing inventory.
+
+The public repository also contains a partial LihFolk source mirror alongside license notices restricting redistribution of its notes/skills without written permission. This requires owner rights/permission review before further redistribution or additional mirroring. No third-party material was removed or changed by this audit.
+

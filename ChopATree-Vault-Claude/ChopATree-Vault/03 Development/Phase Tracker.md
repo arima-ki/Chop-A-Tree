@@ -1,3 +1,13 @@
+> [!important] 2026-12-27 — Post-PR #94 repository audit and modeler handoff review
+> **Merge verified:** D68 and the specification synchronization are on `main` through [PR #94](https://github.com/arima-ki/Chop-A-Tree/pull/94), merge commit `4a4daa2a293050abe5b46837bbeb25d1d9b12bd3`. Older entries below that say `main` was unchanged/unmerged are historical checkpoints.
+>
+> **Documentation changes proposed separately:** update the modeler asset schedule to reflect D53/D65; correct the map-reference manifest filenames; provide a root repository entry point and a modeler handoff index. This checkpoint is on `docs/repo-audit-modeler-handoff-2026-12-27` pending its own PR review/merge.
+>
+> **Confirmed gaps:** no matching v75 source export for the seven new Luau services/current Config/Main is in GitHub; the structural GLB audit is not Roblox import/performance acceptance; the anchor manifest lists 21 Tier 1 markers only and no verified six-biome spawn-anchor inventory or six Colossal anchors; tree-growth slice interface details remain unspecified; multiple visual-reference folders contain no actual images; and the public repo includes an external LihFolk mirror whose license restricts redistribution without written permission.
+>
+> **Verification:** repository and documentation review only. No Rustudio source was re-read; no Play/import/compile/persistence/mobile test was run; no Roblox place or asset was modified or published. See [[Design/Modeler Handoff/README]] for the asset and reference inventory.
+
+
 > [!important] 2026-12-27 — D66 lobby stump floor-drop and D67 Tree Index qualification recorded
 > **D66 Lobby Stump Floor-Drop (Reciprocal Exchange):** after S6 automatically stores a stump carried from a biome into the lobby, the owner may voluntarily place that stored stump on the lobby floor as one public claimable object. Another eligible lobby player may claim that same specimen into inventory. Players may repeat separate one-stump drops and claims to reciprocate; the game does not match offers or guarantee a return stump. The handoff is not a theft, Notorious event or new stump delivery. Exact drop zone, reclaim/claim permissions, inventory-full behavior, lifetime/cleanup and mobile confirmation remain OPEN under C52.
 >
