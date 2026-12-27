@@ -157,18 +157,18 @@ D32–D33 supersede only the former Encyclopedia naming/presentation and the abs
 | D55 | Nugget Concept Master Guide v1.4 is the sole active design authority. Earlier separate Master Guide snapshots are removed from the current repository workflow. | APPROVED. The v1.0 snapshot file is deleted in the current change branch. Git history is retained; no force-push/history rewrite is authorized or performed. |
 | D56 | Ordinary tree chopping requires an equipped axe tier at least one below the tree tier. A planted specimen earns using the lower of its own tier and the player's highest owned axe tier; buying a higher axe raises eligible existing specimens' income tier without rerolling or losing the specimen. | DELEGATED DECISION 2026-12-26. |
 | D57 | A counted theft requires a successful bat-hit transfer and successful lobby delivery. Each unordered player pair may contribute at most one counted theft in a rolling 30-minute window, in either direction. Physical theft remains possible during the window; only Notorious and stolen-board progression credit are suppressed. | DELEGATED DECISION 2026-12-26. |
-| D58 | Ordinary tree spawn probabilities are Common 61%, Uncommon 25%, Rare 10%, Legendary 3%, Mythical 0.9%, Secret 0.1%. Tree HP multipliers are 1.00/1.25/1.50/2.00/3.00/4.00; base-income multipliers are 1.00/1.25/1.75/2.50/3.50/5.00. Size multipliers remain 1/1.5/2.5/5 with base odds 80/15/4.5/0.5%; Luck ×2 odds are 66.7/25/7.5/0.8%. Pet probabilities and benefits remain OPEN. | DELEGATED DECISION 2026-12-26. |
+| D58 | The former global ordinary-tree spawn shares were Common 61%, Uncommon 25%, Rare 10%, Legendary 3%, Mythical 0.9%, Secret 0.1%; D62 supersedes these for current spawn selection with per-biome weighted pools. D58's tree HP multipliers remain 1.00/1.25/1.50/2.00/3.00/4.00; base-income multipliers remain 1.00/1.25/1.75/2.50/3.50/5.00. Size multipliers remain 1/1.5/2.5/5 with base odds 80/15/4.5/0.5%; Luck ×2 odds are 66.7/25/7.5/0.8%. Pet probabilities and benefits remain OPEN. | DELEGATED DECISION 2026-12-26; global spawn-share portion superseded by owner-approved D62 on 2026-12-27. |
 
 ### Explicit supersessions
 
 - D21's prior egg/pet deferral is superseded only by D40's approved Egg Shop/name scope and OPEN production status; it does not authorize invented contents, prices, odds or visuals.
 - Earlier carrier-only bat targeting is superseded by D42.
-- Earlier long-lived valuable stump behavior and earlier stump lifetime groupings are superseded by D41, with Legendary explicitly unresolved.
+- Earlier long-lived valuable stump behavior and stump lifetime groupings are superseded by D41; D60 resolves Legendary at 30 seconds across all biome tiers, and D62 defines the independent tree-slot replacement clock.
 - Earlier Equipment Shop totem stocking/pricing is superseded by D45.
 - Earlier seasonal/weekly/server challenge ranking package is superseded by D47.
 - Earlier one-mutation-per-tree/additive income treatment is superseded by D49.
 - Earlier separate five-station/eight-level speed progression is superseded by D51.
-- Previous two-pack / 2-hour-small / 9-hour-large coin-pack schedule is superseded by D52's five requested price points and 9-hour income basis, pending final grant approval.
+- Previous two-pack / 2-hour-small / 9-hour-large coin-pack schedule is superseded by D52's five price points, final formula, 9-hour anchor and PurchaseId-keyed pending-remainder rule; product integration remains gated.
 - Earlier separate Claude/ChatGPT role split is revised by D54's combined Codex task scope, without removing the one-writer and one-Studio-editor safeguards.
 - D36's earlier deferral of shops from the current map batch is partially superseded by D53: the four shop building placements are approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred; shop interfaces remain unapproved. D38 visual-asset ownership remains in force.
 
