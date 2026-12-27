@@ -19,7 +19,7 @@ updated: 2026-12-27
 >
 > **Verification boundary:** this was a documentation/repository synchronization pass. No fresh Rustudio source read was possible in this pass; the connection had timed out in the preceding session. Existing v75 service implementation evidence remains 16/16 compile and 76 MOCK/Edit harness PASS / 0 FAIL / 0 SKIP, not Play or LIVE integration. Test place version 75 is recorded as saved, not published. Production and live player data were not touched.
 >
-> **Repository boundary:** current edits remain on branch `chatgpt/phase1-services-2026-12-27`; main is not to be changed or merged without owner approval. The full changed-file list and current compare result are recorded in the Dev Log checkpoint.
+> **Repository boundary:** current edits remain on branch `chatgpt/phase1-services-2026-12-27`; main is not to be changed or merged without owner approval. The final file-level synchronization summary and current compare result are recorded in [[02 Phase 1 - Core Vertical Slice/04 Reports/Specification Synchronization Closeout 2026-12-27]].
 
 > [!important] 2026-12-27 — Phase 1 backend services saved; specification synchronization is now the active order
 > Owner-directed service sequence completed in the isolated Android Rustudio test place: PlotService; TreeService + ChopService; CarryService + BatService; PlantingService + IncomeService. Target: ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, saved PlaceVersion **75**, unsaved_changes=false. This was a save, not a publish; the agent did not start Play.
