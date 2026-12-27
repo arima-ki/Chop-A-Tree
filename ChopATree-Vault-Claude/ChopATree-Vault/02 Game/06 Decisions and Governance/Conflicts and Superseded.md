@@ -47,10 +47,8 @@ Important new supersessions:
 - Earlier Colossal event reward split is superseded by D48.
 - Earlier one-mutation/additive income approach is superseded by D49.
 - Earlier five station tiers/eight Run Multiplier levels are superseded by D51.
-- Earlier two coin packs and 2-hour/9-hour small/large package logic are superseded by D52, pending final payout confirmation.
+- Earlier two coin packs and 2-hour/9-hour small/large package logic are superseded by D52's five price points, final payout formula and 9-hour income basis.
 - Previous separate AI role split is revised by D54; one active writer and one Studio editor still apply.
-
-## 4. Active open conflicts and missing data
 
 ## 4. Resolved conflicts and current open dependencies — 2026-12-27
 
@@ -83,8 +81,6 @@ The IDs below are retained for traceability. **RESOLVED** means the design rule 
 | C42 | Per-slot Colossal concurrency and stump/tree spatial overlap | OPEN implementation-facing constraints | D62 permits a Colossal outcome in each biome slot roll, but no global/per-biome active-Colossal cap or final spawn-over-stump placement interface is specified. Resolve before full multi-slot event implementation. |
 | C43 | Weather size-luck distributions | OPEN numerical data | Base and Luck ×2 distributions are present. The ×1.5, ×4 and ×7 distributions need approved, complete size probability tables before those odds are displayed. |
 | C44 | Legendary/Mythical species names and content | OPEN owner-led production | Tree species names and visual requirements remain owner/modeler content; do not invent. |
-
-## 5. Reconciliation rules for supporting notes
 
 ## 5. Reconciliation rules for supporting notes
 
