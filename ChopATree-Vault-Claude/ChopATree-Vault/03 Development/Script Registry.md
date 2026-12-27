@@ -19,9 +19,9 @@ updated: 2026-12-28
 >
 > **Focused source snapshot:** [[02 Phase 1 - Core Vertical Slice/05 Source Snapshots/D70 Plot Expansion Pricing 2026-12-28/README]] contains the exact inspected Rustudio `Config.luau` source. The Python model and tests are in the Economy Engineering folder.
 >
-> **Verification:** Config Luau compile PASS; Edit DataModel independently derived and matched 8/8 prices, all affordability/payback rows and the 1,494,123,200,480,000 total. Python model compilation/unit tests and expansion timing simulation remain UNVERIFIED because no GitHub Actions run/status was returned. Rustudio session metadata still shows PlaceVersion 79 and `unsaved_changes=true` after a save-output message; a new cloud version is not confirmed.
+> **Verification:** Config Luau compile PASS; Edit DataModel independently derived and matched 8/8 prices, all affordability/payback rows and the 1,494,123,200,480,000 total. Python model compilation/unit tests and expansion timing simulation remain UNVERIFIED because no GitHub Actions run/status was returned. Rustudio subsequently confirmed PlaceVersion **80** in Edit mode with `unsaved_changes=false`. Save verified; not published.
 >
-> See [[02 Phase 1 - Core Vertical Slice/04 Reports/D70 Plot Expansion Pricing Calculation 2026-12-28]] and PR [#96](https://github.com/arima-ki/Chop-A-Tree/pull/96), which remains a draft.
+> See [[02 Phase 1 - Core Vertical Slice/04 Reports/D70 Plot Expansion Pricing Calculation 2026-12-28]] and PR [#97](https://github.com/arima-ki/Chop-A-Tree/pull/97), an open draft.
 >
 > ---
 >
