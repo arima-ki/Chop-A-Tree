@@ -2,7 +2,7 @@
 title: Economy Values
 tags: [economy, decisions, formulas]
 created: 2026-12-25
-updated: 2026-12-26
+updated: 2026-12-27
 status: delegated economy values finalized in documentation; model synchronization and independent acceptance pending; not in the game
 authority: Master Guide v1.4; owner economy delegation 2026-12-25 and explicit 2026-12-26 approval
 ---
@@ -10,7 +10,7 @@ authority: Master Guide v1.4; owner economy delegation 2026-12-25 and explicit 2
 # Economy Values
 
 > [!important] What this is
-> On 2026-12-25 the owner wrote: *"You have the authority to make the formulas, calculations, and values for the game's economy and multiplier strikes."* Under that, the OPEN numbers below are now filled in. **Nothing here is in the game.** No Config, script, product or live data was changed. The owner can overrule any line.
+> On 2026-12-25 the owner delegated technical formulas, calculations and values for the game's economy and multiplier strikes. The numerical decisions finalized by the 2026-12-26 delegation are recorded in Master Guide v1.4 and Decisions. **Nothing here proves that any value has been installed in the game.** No Config, script, product or live data was changed by this calculation file. D60-D62 were separately owner-approved on 2026-12-27; this file now treats the old D58 global tree spawn percentages as historical/superseded and per-biome delay/weight inputs as OPEN.
 >
 > "Multiplier strikes" is read as **weather strikes** (the events that give a tree an income multiplier).
 >
@@ -18,9 +18,9 @@ authority: Master Guide v1.4; owner economy delegation 2026-12-25 and explicit 2
 > This is still a calculation/model specification, not a gameplay implementation. The independent review identified and documented material model defects; the owner then explicitly approved the 10% chopping threshold and delegated the remaining D43/D45-D52 recommendations plus additional D56-D57 safeguards to ChatGPT on 2026-12-26. Those decisions are now recorded in Master Guide v1.4 and Decisions. The model must be synchronized to those decisions, rerun, independently reviewed and accepted before the Economy Foundation can pass. No Roblox Luau, Config, product IDs, purchase configuration, player data or live economy was changed or authorized.
 >
 > [!warning] Follow-up correction pass — 2026-12-26
-> The non-combat helper and progression-model corrections have CI evidence from the earlier model revision. Runs #51897548195 and #51898188060 passed the 200-seed report; latest prior PR-head run #51898537664 passed compilation, 52/52 integrity checks, 50/50 repository tests and the 200-seed report. E-01/E-02/E-09 were corrected. E-05 previously excluded Index rewards because D46 was open; D46 is now finalized and must be added to the next model revision. The new D43/D45-D52 and D56-D58 decisions are not yet covered by those earlier tests. A green historical run does not verify the current decision set.
+> The non-combat helper and progression-model corrections have CI evidence from the earlier model revision. Runs #51897548195 and #51898188060 passed the 200-seed report; latest prior PR-head run #51898537664 passed compilation, 52/52 integrity checks, 50/50 repository tests and the 200-seed report. E-01/E-02/E-09 were corrected. E-05 previously excluded Index rewards because D46 was open; D46 is now finalized and must be added to the next model revision. The then-current model revision did not test all newly approved D43/D45-D52 and D56-D58 decisions. D60-D62 were approved later on 2026-12-27 and are not covered by the earlier model runs. A green historical run does not verify the current decision set or the new per-biome spawn schedule.
 
-Labels: **APPROVED** = already in Master Guide v1.4, unchanged. **SET** = decided under the delegation. **OPEN** = deliberately left for the owner.
+Labels: **APPROVED** = present in current Master Guide v1.4/Decisions; **HISTORICAL / SUPERSEDED** = retained for audit only; **OPEN** = a required design value or implementation input has not been supplied.
 
 Source of every calculation candidate: `economy_model.py` in this folder. Current corrected progression results: [[Progression Baseline and Sensitivity Correction 2026-12-26]]. Historical pre-correction results: [[Economy Simulation Results]].
 
@@ -43,16 +43,29 @@ D56 now sets the ordinary-tree axe-tier chop gate and the planted-tree income-ti
 
 ## 2. Trees
 
-| Rarity | Spawn chance | Income | Tree health | About 1 in |
-|---|---:|---:|---:|---:|
-| Common | 61% | ×1.00 | ×1.00 | 2 |
-| Uncommon | 25% | ×1.25 | ×1.25 | 4 |
-| Rare | 10% | ×1.75 | ×1.50 | 10 |
-| Legendary | 3% | ×2.50 | ×2.00 | 33 |
-| Mythical | 0.9% | ×3.50 | ×3.00 | 111 |
-| Secret | 0.1% | ×5.00 | ×4.00 | 1,000 |
+| Ordinary rarity | Base-income multiplier | Tree HP multiplier |
+|---|---:|---:|
+| Common | ×1.00 | ×1.00 |
+| Uncommon | ×1.25 | ×1.25 |
+| Rare | ×1.75 | ×1.50 |
+| Legendary | ×2.50 | ×2.00 |
+| Mythical | ×3.50 | ×3.00 |
+| Secret | ×5.00 | ×4.00 |
 
-SET. Common, Uncommon and Rare income and health keep the old approved numbers, and Common keeps its 61% share. Legendary and Mythical tree **names** stay OPEN.
+These HP/income values remain APPROVED under D58. **The old single global spawn percentages are HISTORICAL / SUPERSEDED by D62** and must not be used as current probabilities:
+
+| Ordinary rarity | Former global D58 spawn share | Current status |
+|---|---:|---|
+| Common | 61% | SUPERSEDED for current spawn selection |
+| Uncommon | 25% | SUPERSEDED for current spawn selection |
+| Rare | 10% | SUPERSEDED for current spawn selection |
+| Legendary | 3% | SUPERSEDED for current spawn selection |
+| Mythical | 0.9% | SUPERSEDED for current spawn selection |
+| Secret | 0.1% | SUPERSEDED for current spawn selection |
+
+D62 requires one fixed vacancy delay and a separate seven-outcome weighted pool for each of the six biomes: the six ordinary rarities plus Colossal Tree Event. The exact per-biome delays and probabilities are OPEN and are maintained in Master Guide §5.6 / Field 03. The owner mentioned 15 seconds only as an example. Each biome probability row must total 100%. Colossal remains an event classification, not an ordinary rarity.
+
+Legendary and Mythical tree **names** remain OPEN owner-led content.
 
 - **Sizes (APPROVED, now confirmed as final):** Small ×1 (80%), Medium ×1.5 (15%), Large ×2.5 (4.5%), Gigantic ×5 (0.5%). Keeping them means the published luck odds stay true.
 - **Base income and health (APPROVED):** `125^(tier−1)` coins per second and `50 × 3^(tier−1)` health.
@@ -199,8 +212,11 @@ The coin balance cap remains 9 quadrillion. If the complete paid grant does not 
 ## 11. Still OPEN (owner-led content or unverified world inputs)
 
 - Egg and pet contents, abilities, passive values, odds, prices, acquisition and equipment capacity remain owner-led OPEN production. Nothing is invented here.
-- Legendary and Mythical tree names remain OPEN.
-- Tier 1-3 Legendary stump lifetime and whether an expired source tree's biome spawn slot can be replenished by another tree remain OPEN.
+- Legendary and Mythical tree species names remain OPEN owner-led content.
+- D60 resolves Legendary stump lifetime at 30 seconds for every biome tier.
+- D62 resolves the tree-slot replacement lifecycle: the vacancy clock starts immediately at chop and is independent of the stump. A different tree/event replaces the source in the same slot after the configured delay, regardless of stump carry/delivery/expiry.
+- Exact per-biome vacancy delays and seven-outcome probability rows remain OPEN; the 15-second example is not final.
+- Colossal active-event concurrency and safe tree/stump spawn-point overlap remain OPEN implementation-facing constraints.
 - Totem world positions, coverage radius dimensions and actual number of matching-tier plot trees inside each radius remain UNVERIFIED pending repaired-map spatial inspection.
 - The exact launch species/mutation catalog count must be snapshotted from the approved Content Registry before Index milestone implementation. The counting rule itself is finalized in D46.
 
@@ -212,7 +228,7 @@ The coin balance cap remains 9 quadrillion. If the complete paid grant does not 
 - With plain trees only, the model matches your old days for Average and Active players, but **not for Slow** (Amber day 55 against 30).
 - D46 Index reward values and counting rules are now finalized, but the progression model does not yet simulate Index rewards. Add them to the next model revision and test the effects; competition for rare trees is still not simulated.
 - Eggs, pets and paid products other than coin packs are not modelled.
-- The owner approved the delegated design decisions on 2026-12-26. The Economy Foundation is still NOT ACCEPTED: the model must be synchronized to D43/D45-D52 and D56-D58, rerun, and independently reviewed. These simulation results remain model output, not playtest evidence.
+- The owner approved D43/D45-D52 and D56-D58 on 2026-12-26 and D60-D62 on 2026-12-27. The Economy Foundation is still NOT ACCEPTED: the model must be synchronized to the current full decision set, including the per-biome D62 delays and spawn tables, rerun and independently reviewed. Historical simulation results remain model output, not playtest evidence.
 
 
 
