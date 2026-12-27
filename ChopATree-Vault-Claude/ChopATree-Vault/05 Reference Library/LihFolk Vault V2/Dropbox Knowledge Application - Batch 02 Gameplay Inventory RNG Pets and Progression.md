@@ -1,5 +1,10 @@
 # Dropbox Knowledge Application — Batch 02: Gameplay, Inventory, RNG, Pets and Progression
 
+> [!warning] Reference application note — not current design authority (2026-12-27)
+> This file records a task-specific application of external LihFolk knowledge at an earlier date. Its proposal/open labels are a historical snapshot, not the current approved gameplay contract. Owner Decisions D43/D45-D58 subsequently finalized chopping contribution, totems, Index, leaderboards, Colossal rewards, mutation values, hauling, coin packs and ordinary-tree HP/income/size values. Owner Decisions D60-D62 later finalized Legendary stump lifetime, Colossal contest-drop position and per-biome tree-slot replacement.
+>
+> In particular, any text below that still says S3 threshold/ownership is DRAFT, Legendary stump lifetime is unresolved, global six-rarity probabilities are the active spawn pool, or Colossal physical specimen ownership is automatic has been superseded. Consult Master Guide v1.4, Decisions D39-D62, the current Conflict Register and Fields 03/04/07 before using this note. Preserve its engineering knowledge, but do not implement its historical proposed contracts.
+
 **Status:** Original Chop A Tree application guide, paired with a path-preserving source-reference mirror.
 **Date:** 2026-12-26.
 **Design authority:** Nugget Concept Master Guide v1.4 and latest owner-approved decisions.
