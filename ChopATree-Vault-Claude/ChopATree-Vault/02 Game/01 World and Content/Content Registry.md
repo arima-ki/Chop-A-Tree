@@ -5,8 +5,8 @@ tags:
   - content
   - assets
 created: 2026-12-12
-updated: 2026-12-21
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D55
+updated: 2026-12-27
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D62
 ---
 
 # Content Registry
@@ -32,7 +32,7 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D39-D55
 | 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew | Moonwhisper Shrine |
 | 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Tree of Life | Seraph Crown |
 
-The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical, Secret**. The Legendary and Mythical tree names have not yet been supplied; keep them OPEN. Event trees, including the Colossal Tree Event, are separate from this rarity table.
+The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical, Secret**. The Legendary and Mythical tree names have not yet been supplied; keep them OPEN. The Colossal Tree Event remains a distinct event classification, not an ordinary rarity; D62 makes it a selectable event outcome in each biome's per-slot weighted spawn pool.
 
 ## Approved rarity order
 
@@ -45,7 +45,7 @@ The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical,
 | 5 | Mythical | APPROVED | APPROVED |
 | 6 | Secret | APPROVED — distinct highest rarity | APPROVED — distinct highest rarity |
 
-A 0.01% Secret probability was an example only. It is not a finalized tree spawn or pet hatch probability. Actual weights and per-rarity attributes remain OPEN until the owner supplies the tables.
+The former uniform D58 tree spawn percentages are superseded by D62. Each biome now requires its own fixed respawn delay and seven-outcome weighted probability row (six ordinary rarities plus Colossal Event); all exact values remain OPEN, and each row must total 100%. The owner's 15-second delay was an example only. Tree HP/income multipliers remain approved in Master Guide §5.6/Field 03. Pet hatch probabilities and benefits remain owner-led OPEN production.
 
 ## Tree and event visual standard
 
@@ -57,7 +57,7 @@ A 0.01% Secret probability was an example only. It is not a finalized tree spawn
 | Legendary | Visual standard and species content not yet supplied | OPEN production |
 | Mythical | Visual standard and species content not yet supplied | OPEN production |
 | Secret | Highest ordinary rarity; unique strong visual design, attributes/passive treatment and overall VFX package | OPEN by species; asset status requires verification |
-| Colossal Tree Event | Separate event hero content: large silhouette, ~20-second tremor/beam warning, five stages (arrival, 70% bark, 40% branches, 15% roots, collapse), dramatic fall, valuable stump with column beam, Tree of Life hero model + shared Colossal kit; not a rarity tier | Final owner-approved design; asset creation/integration/verification remain separate and must be evidenced |
+| Colossal Tree Event | Separate event hero content and one weighted spawn-pool outcome per biome slot; ~20-second tremor/beam warning, five stages (arrival, 70% bark, 40% branches, 15% roots, collapse), dramatic fall, valuable stump with column beam, Tree of Life hero model + shared Colossal kit; not an ordinary rarity tier | Final owner-approved event design and D62 pool classification; per-biome probabilities/delay OPEN; asset creation/integration/verification remain separate and must be evidenced |
 | Mutation transformation | Per-mutation visual transformation when applicable | Asset state requires verification |
 
 ## Approved shop locations and shop scope
@@ -90,10 +90,10 @@ The six-tier pet rarity ladder is approved. Pet species, visual designs, passive
 ## Items and price source
 
 - **Axe items and final prices:** [[../03 Economy and Progression/Economy|Economy]] §2.
-- **Integrated six-level hauling/speed progression:** Economy §3. The owner says six-level prices are final, but the exact final six-row table is not present in the old source and must be supplied before use.
-- **Totem names/effects:** Economy §5. New hidden-biome purchase prices and cooldown schedule are OPEN.
+- **Integrated six-level hauling/speed progression:** Master Guide §5.9 and Economy §3; six upgrade rows, output and movement formulas are approved under D51. Implementation/runtime remains separate.
+- **Totem names/effects and values:** Master Guide §5.12, Economy §5 and Field 08. Prices, income bonuses, cooldowns, offline extensions and logical ownership limits are approved; physical map locations/radii and actual coverage remain UNVERIFIED.
 - **Egg names:** this registry; egg contents/prices remain OPEN.
-- **Coin pack proposals:** Economy §6; proposed only, not final owner-approved grants.
+- **Coin packs:** Master Guide §6.1/§6.4 and Economy §6; D52 payout formula/minimum/overflow handling is approved as design; Product IDs, UI, activation and live grant integration remain gated.
 - **Shop placements/UI status:** Master Guide v1.4 §3 and §5.13.
 
 ## Mutation looks
