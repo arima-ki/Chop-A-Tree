@@ -2,7 +2,7 @@
 title: Chop A Tree — Modeler Handoff
 tags: [modeler, asset-handoff, references, world, trees, mobile]
 created: 2026-12-27
-updated: 2026-12-27
+updated: 2026-12-28
 status: PRELIMINARY — reference inventory and handoff routing; asset inputs remain incomplete
 authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68
 ---
@@ -131,7 +131,7 @@ No universal project-specific triangle/material budget is invented by this hando
 
 This GitHub repository is public, so anyone with the link can view and download its tracked project files. Read access does not grant permission to edit the repository or Roblox experience; no collaborator or Studio permissions are implied. Use a review branch/PR for repository changes and an isolated Roblox test place for any approved integration. Do not give a contributor live production-place access merely to deliver a model.
 
-**Engineering source status:** the repository records that the isolated Rustudio test place was saved as PlaceVersion 75 and that its bounded services compiled and passed MOCK/Edit harness checks. However, the seven v75 service source files and the corresponding current Config/Main have not yet been exported as a matching GitHub source snapshot. This does not prevent a modeler from preparing a standalone visual asset, but it does mean that a reproducible code-to-asset interface review still needs the exact v75 source export. See the [Script Registry](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/Script%20Registry.md) and [Phase 1 Gameplay Services Implementation Evidence](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/04%20Reports/Phase%201%20Gameplay%20Services%20Implementation%20Evidence%202026-12-27.md).
+**Engineering source status:** the isolated Rustudio test place has since been saved as PlaceVersion 79 (save only, not published). A focused D69 delta snapshot now archives the exact Config, PlantingService and PlantingServiceTests sources from v79, including the 8-to-40 capacity rules and free-placement footprint check. This is not a full export of all Phase 1 services or Main; the remaining service-source parity work is still open. The code snapshot does not establish map/plot geometry or model integration. See the [Script Registry](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/Script%20Registry.md), [D69 source snapshot](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/05%20Source%20Snapshots/D69%20Plot%20Capacity%202026-12-28/README.md) and [D69 implementation evidence](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/04%20Reports/D69%20Plot%20Capacity%20Implementation%20Evidence%202026-12-28.md).
 
 **Third-party material warning:** the public repo also contains a partial LihFolk external-knowledge mirror. Its checked-in license notices prohibit redistribution of notes/skills in whole or substantial part without written permission. The project mirror's ownership statement does not independently prove rights over separately identified third-party material. Do not copy or repackage that external material for the modeler; the project-specific design/asset links above are the relevant handoff sources. The owner must resolve the public-mirror permission question separately.
 
