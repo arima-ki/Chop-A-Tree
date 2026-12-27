@@ -1,3 +1,18 @@
+> [!important] 2026-12-28 — D69 plot capacity implementation (isolated test place v79)
+> **Owner approval:** D69 replaces the previous 4-to-24 progression with 8 starting planted trees, 8 upgrades of +4, and 40 maximum per plot. Free-placement planting remains on clear valid ground within the owned plot; fixed planting pads are not used. Six plots and the six-player target remain unchanged.
+>
+> **Changed:** Config, PlantingService and PlantingServiceTests in the isolated `ChopATree_Phase0_Test` place. Capacity uses the nine states 8/12/16/20/24/28/32/36/40. Legacy stored expansion levels 9–10 remain schema-valid and resolve to the new 40-tree cap. PlantingService now checks the full rotated tree footprint against plot bounds. Exact changed-source delta is archived under [[02 Phase 1 - Core Vertical Slice/05 Source Snapshots/D69 Plot Capacity 2026-12-28/README]].
+>
+> **Saved:** PlaceVersion **79**, Edit mode, unsaved_changes=false at checkpoint; save only, not published. No production place, real profile, DataStore key, purchase, product, Robux, map/model asset or UI was changed.
+>
+> **Verification:** Config, PlantingService, PlantingServiceTests and unchanged ProfileSchema compile **4/4 PASS**. Edit DataModel capacity progression and legacy compatibility PASS. PlantingServiceTests **12 PASS / 0 FAIL**. No Play session was started.
+>
+> **Still OPEN / not verified:** expansion prices and coin purchase flow; PlantReachStuds (so real PlantSeed remains fail-closed); actual plot Models/bounds, planted-tree templates, physical plot expansion geometry, client controls/preview, six-player contention, mobile performance, real save/rejoin and LIVE behavior. The old 3,000,000 × 1.9^n curve is superseded and must not be reused.
+>
+> **Repository boundary:** all documentation and source-delta exports are on `chatgpt/plot-capacity-8-to-40-2026-12-28`; no merge or publish performed. See [[02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]].
+>
+> ---
+>
 > [!important] 2026-12-27 — Post-PR #94 repository audit and modeler handoff review
 > **Merge verified:** D68 and the specification synchronization are on `main` through [PR #94](https://github.com/arima-ki/Chop-A-Tree/pull/94), merge commit `4a4daa2a293050abe5b46837bbeb25d1d9b12bd3`. Older entries below that say `main` was unchanged/unmerged are historical checkpoints.
 >
