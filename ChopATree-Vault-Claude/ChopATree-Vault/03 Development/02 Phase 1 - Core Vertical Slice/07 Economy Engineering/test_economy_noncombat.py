@@ -15,6 +15,14 @@ import economy_model as model
 
 
 class NonCombatEconomyTests(unittest.TestCase):
+    def test_d69_plot_capacity_and_open_expansion_prices(self):
+        self.assertEqual(model.PLOT_START, 8)
+        self.assertEqual(model.PLOT_STEP, 4)
+        self.assertEqual(model.EXPANSIONS, 8)
+        self.assertEqual(model.PLOT_START + model.PLOT_STEP * model.EXPANSIONS, 40)
+        self.assertIsNone(model.EXPANSION_PRICES)
+        self.assertIsNone(model.expansion_price(0))
+
     def test_rarity_weights_total_100_percent(self):
         self.assertAlmostEqual(sum(row[1] for row in model.RARITY), 100.0)
 
@@ -327,9 +335,9 @@ class NonCombatEconomyTests(unittest.TestCase):
     def test_sensitivity_scenarios_cover_required_plot_and_progression_inputs(self):
         values = model.sensitivity_values()
         self.assertGreater(values["midgame_seven_t3_trees"], values["midgame_six_t3_trees"])
-        self.assertGreater(values["late_24_t6_trees"], values["late_22_t6_trees"])
-        self.assertGreater(values["late_22_one_extra_windborne"], values["late_22_t6_trees"])
-        self.assertGreater(values["late_22_one_top_totem"], values["late_22_t6_trees"])
+        self.assertGreater(values["late_40_t6_trees"], values["late_36_t6_trees"])
+        self.assertGreater(values["late_40_one_extra_windborne"], values["late_40_t6_trees"])
+        self.assertGreater(values["late_40_one_top_totem"], values["late_40_t6_trees"])
         self.assertGreater(values["offline_10h_per_coin_s"], values["offline_8h_per_coin_s"])
         self.assertEqual(values["near_cap_end"], model.COIN_CAP)
 
