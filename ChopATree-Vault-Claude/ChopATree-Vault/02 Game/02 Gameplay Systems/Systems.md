@@ -5,7 +5,7 @@ tags:
   - systems
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D65
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D68
 ---
 
 # Gameplay Systems
@@ -21,12 +21,12 @@ At each exact UTC hour boundary (XX:00 UTC), all live servers derive the same gl
 
 | Home biome | Colossal variant | Share after success | Actual global chance/hour |
 |---|---|---:|---:|
-| Mossroot Glade | Natureroot Symph | 40% | 2.00% |
-| Emberleaf Woods | Emberheart Sovereign | 25% | 1.25% |
-| Sunscar Dunes | Cactussile Comb | 15% | 0.75% |
-| Glimmervault | Prismcore Colossus | 10% | 0.50% |
-| Moonwhisper Grove | Moonveil Elder | 7% | 0.35% |
-| Seraph Haven | Tree of Life | 3% | 0.15% |
+| Woodland | The Mother Tree | 40% | 2.00% |
+| Autumn Grove | The Crimson Harvest | 25% | 1.25% |
+| Sandstone Valley | The Living Oasis | 15% | 0.75% |
+| Crystal Peaks | The Crystal Heart | 10% | 0.50% |
+| Twilight Forest | The Nightwing Bloom | 7% | 0.35% |
+| Heaven's Garden | Tree of Life | 3% | 0.15% |
 
 Use the global UTC-hour event ID for idempotent per-player reward claims across server hops. A fixed event anchor exists at the far end of each home biome, in front of its gate. Event timeout/abandonment and next-hour cleanup remain OPEN (C47); keep the scheduler disabled until resolved and the six event anchors/models are supplied and validated.
 
@@ -102,11 +102,11 @@ Four permanent boards: permanent WalkSpeed; unique stump IDs successfully delive
 
 ## S18 — Six Colossal Tree Events (D48, D61, D64)
 
-Colossal is an event-only grade above Secret, not an ordinary Common–Secret spawn outcome. One globally synchronized 5% chance is checked at each UTC hour boundary. On success, a conditional six-variant table selects Natureroot Symph (Mossroot), Emberheart Sovereign (Emberleaf), Cactussile Comb (Sunscar), Prismcore Colossus (Glimmervault), Moonveil Elder (Moonwhisper) or Tree of Life (Seraph Haven). The conditional shares are 40/25/15/10/7/3%; actual global per-hour chances are 2.00/1.25/0.75/0.50/0.35/0.15%.
+Colossal is an event-only grade above Secret, not an ordinary Common–Secret spawn outcome. One globally synchronized 5% chance is checked at each UTC hour boundary. On success, a conditional six-variant table selects The Mother Tree (Mossroot), The Crimson Harvest (Emberleaf), The Living Oasis (Sunscar), The Crystal Heart (Crystal Peaks), The Nightwing Bloom (Moonwhisper) or Tree of Life (Heaven's Garden). The conditional shares are 40/25/15/10/7/3%; actual global per-hour chances are 2.00/1.25/0.75/0.50/0.35/0.15%.
 
 All servers derive the same event ID and variant, then host separate local instances at the fixed event anchor at the far end of the selected home biome, in front of its gate. Target model footprints grow from 30% to 40% of usable biome area. These are map/modeler targets, not verified measurements. Owner/modelers supply the actual models and anchors; no AI-created assets.
 
-Tree of Life is the rarest and highest-income Colossal, with base-income multiplier ×4.25 and final locked specimen factor ×53.125. It is removed from the ordinary Seraph Haven Secret roster; that ordinary Secret species name is OPEN. The six variant multipliers and footprints are in Master Guide §5.13 and Field 03. The ordinary-tree ×40 modifier cap remains unchanged; Colossal uses its separately defined locked event specimen formula.
+Tree of Life is the rarest and highest-income Colossal, with base-income multiplier ×4.25 and final locked specimen factor ×53.125. It is removed from the ordinary Heaven's Garden Secret roster; that ordinary Secret species name is OPEN. The six variant multipliers and footprints are in Master Guide §5.13 and Field 03. The ordinary-tree ×40 modifier cap remains unchanged; Colossal uses its separately defined locked event specimen formula.
 
 The approximately 20-second warning, five event presentation stages (arrival, bark at 70% remaining HP, branches at 40%, roots at 15%, collapse), dramatic fall and visible stump beam remain. **Colossal event HP and intended fight duration remain OPEN** for separate gameplay review; no new HP or damage formula is approved under D64.
 
