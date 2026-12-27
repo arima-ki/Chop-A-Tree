@@ -638,7 +638,7 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
             if day % 7 == 0 and income(): coins = add_coins(coins, reward_coins(GOAL_WEEKLY_MIN, income(), axe))
         length = (first if day == 1 else later) * 60
         t_in = 0.0
-        while t_in < length and 6 not in got:
+        while t_in < length and (6 not in got or exp < EXPANSIONS):
             # which biome to farm
             # Farm choice is a player-strategy assumption, separate from eligibility/payment rules.
             if farm_policy == "axe_tier":
