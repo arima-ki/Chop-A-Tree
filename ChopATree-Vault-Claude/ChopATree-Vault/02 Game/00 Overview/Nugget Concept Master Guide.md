@@ -338,7 +338,7 @@ Profiles: Slow (50% efficiency, 25% stumps lost, 25 min day 1 then 20 min every 
 | Supreme | 145 min, day 14 | 315 min, day 11 | 510 min, day 9 |
 | Amber | 305 min, day 30 | 705 min, day 24 | 1,290 min, day 22 |
 
-Average player income: day 1 500/s, day 3 375,000/s, day 7 46.9 million/s, day 14 5.9 billion/s, day 30 732 billion/s; 4 trees on day 1, 24 from day 3; walk speed 16.9, 22.5, 46.2, 47.4, 47.8.
+Average player income: day 1 500/s, day 3 375,000/s, day 7 46.9 million/s, day 14 5.9 billion/s, day 30 732 billion/s; HISTORICAL PRE-D69 OUTPUT: 4 trees on day 1, 24 from day 3; walk speed 16.9, 22.5, 46.2, 47.4, 47.8.
 
 Findings. Progression is calendar-bound: an Active player plays 1.8 times the minutes of an Average player yet reaches Amber only 2 days sooner, so active play pays through better specimens, events and goals, not minutes (R2). The offline cap is the main pacing lever. The model uses only Common Small trees; real specimens add x1.34 on average, so real progression will be faster. Prices are re-solved after the first measured specimen distribution (Phase 3 exit).
 
