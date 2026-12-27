@@ -1,3 +1,10 @@
+> [!important] 2026-12-27 — D66/D67 design-only status
+> **Lobby Stump Floor-Drop (Reciprocal Exchange, D66):** the design allows a player to floor-drop one stump already stored by S6 and another eligible lobby player to claim that same specimen. Exact drop/claim lifecycle requirements remain OPEN under C52. This is not implemented by this documentation change.
+>
+> **Tree Index qualification (D67):** a discovery is awarded only after the same player carries the stump from a biome into the lobby, converts it into a seed and successfully plants it. Floor-drop/claim does not transfer the original returner's Index eligibility.
+>
+> **Code/evidence status:** no scripts, modules, Config values or remotes were added or edited for D66/D67. Existing runtime support is UNVERIFIED. Inspect the current Rustudio source and profile schema before planning any implementation; do not treat these design notes as code evidence.
+
 ---
 title: Script Registry
 tags: [development, scripts, registry]
