@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Plots and Growth
 tags: [game, field, plots, planting, growth, income, seeds]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D27-D28, D36, D56, D58; owner clarifications
+updated: 2026-12-27
+authority: Master Guide v1.4; Decisions D27-D28, D36, D56, D58, D65; owner clarifications
 ---
 
 # Field 05 — Plots and Growth
@@ -60,6 +60,8 @@ The original approved seed-machine rule (D4) specifies:
 Current map-batch scope (D36) defers seed machines from the lobby/six-biome/six-plot map batch. The feature is not cancelled; physical asset placement and the system implementation belong to a later scheduled batch.
 
 Conversion must preserve specimen provenance. The stump is not duplicated: the server moves the same specimen identity through the conversion and inventory states. Paid processing skips remain rejected unless an explicit new owner decision reverses that restriction.
+
+**D65 first-session use:** the first delivered stump is guided to the player's assigned plot's seed-conversion machine, converted using this same 3-second rule, then planted. The tutorial completes only after the server confirms the first planted tree. D65 does not change conversion duration, provenance, planting rules or size odds. A special first-plant Large/Gigantic result remains an OPEN proposal under C50.
 
 The exact conversion queue, batch-size behavior, and UI are not further specified here. Do not create extra queue behavior from assumptions.
 
@@ -147,5 +149,5 @@ Base offline credit is **8 hours**. Approved totems can extend this to a maximum
 ## 9. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] S7–S10; §§5.1–5.5, 5.14, 7.2.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D27, D28, D36 and D56.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D27, D28, D36, D56 and D65.
 - [[03 Trees and Specimens]], [[06 Hauling and Speed]], [[08 Totems]], [[09 Shops and Coin Economy]], [[10 Monetization]], [[14 Data, Remotes, Persistence and Security]].
