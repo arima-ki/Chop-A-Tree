@@ -5,7 +5,7 @@ tags:
   - systems
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D64
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D65
 ---
 
 # Gameplay Systems
@@ -68,7 +68,7 @@ Existing 3-second victim immunity and 2-second thief immunity remain. Immunity b
 If the target carries a stump, a successful hit drops it through S4. If the target carries nothing, no stump transition occurs. Exact range/cone values and immunity-window overlap behavior must come from approved Config/owner decisions; do not infer them from knockback distance.
 
 ## S6 — Lobby delivery and inventory
-Entering the lobby automatically stores the carrier's stump into their inventory. No extra delivery interaction is required. The server verifies the lobby-zone transition and performs the inventory update. Delivery itself does not grant coins. Discovery can update the Tree Index when its criteria are met.
+Entering the lobby automatically stores the carrier's stump into their inventory. No extra delivery interaction is required. The server verifies the lobby-zone transition and performs the inventory update. Delivery itself does not grant coins. Discovery can update the Tree Index when its criteria are met. D65 uses this automatic storage step in first-time onboarding. A player-facing lobby floor-drop or trading system is not approved; do not bypass or replace this automatic delivery rule.
 
 ## S7 — Seed machine
 Future conversion system: preserve approved stump-to-seed provenance and current conversion design unless a newer owner decision changes it. Shop/seed-machine implementation remains tied to the phase plan and owner/modeler asset delivery.
@@ -127,3 +127,13 @@ Egg visual designs are not created. Egg contents and pet contents/designs/abilit
 
 ## S20 — Tap-chop timing
 Approved for a later phase after the core is stable. Server-side lag tolerance and anti-autoclick validation remain required.
+
+## S21 — First-session onboarding and social progression visibility (D65)
+
+For first-time players, the intended onboarding path is: spawn in the lobby facing the front-gate/biome entrance; show the starter Basic Axe (the wooden starter axe), free bat and inventory HUD; highlight the Axe slot until it is selected and the server confirms equip; guide to an available first-biome tree; require the player to chop it; guide pickup/carry to the lobby; use the existing S6 automatic lobby storage; guide to the player's plot; convert the delivered stump into a seed using the existing 3-second conversion; then plant the first tree. The tutorial completes only after the server confirms planting.
+
+After planting, the hauling station—positioned on the opposite side of the seed-conversion machine—is the first optional exploration prompt. The four shops, Tree Index and Pet Index are introduced through contextual optional tips, not a forced tour. Use one objective and one pointer at a time. The first meaningful reward is targeted within 60 seconds; completing the whole chop-to-plant loop within 60 seconds is an unverified target requiring route/map/mobile playtesting. First-tree availability must be reliable without cloning trees or bypassing server ownership.
+
+Other players' planted trees are intended as visible social progression. Visitors should be able to see planted specimens and inspect truthful, server-calculated rarity and passive income per second. The exact world/UI inspection presentation remains to be specified; D59 physical pedestals remain rejected.
+
+C49 lobby stump floor-drop/trading and C50 first-plant Large/Gigantic size bonus remain OPEN proposals. Neither is authorized by S21. No new shop UI, pet content, models, animations or VFX are approved by this onboarding decision.
