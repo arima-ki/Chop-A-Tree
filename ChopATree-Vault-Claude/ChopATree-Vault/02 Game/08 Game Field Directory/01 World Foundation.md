@@ -77,6 +77,21 @@ The entrance strip is **not** a valid bat-combat area. Bat attacks can target pl
 - Six plots align with the six-player server target.
 - Physical assignment and repaired-map placement must use the repaired map's actual names and hierarchy, not inferred coordinates from the archived map.
 
+**D70 candidate expansion prices (coin values):**
+
+| Upgrade | Capacity | Candidate price |
+|---:|---:|---:|
+| 1 | 8 → 12 | 240,000 |
+| 2 | 12 → 16 | 240,000 |
+| 3 | 16 → 20 | 90,000,000 |
+| 4 | 20 → 24 | 110,000,000 |
+| 5 | 24 → 28 | 23,000,000,000 |
+| 6 | 28 → 32 | 4,100,000,000,000 |
+| 7 | 32 → 36 | 700,000,000,000,000 |
+| 8 | 36 → 40 | 790,000,000,000,000 |
+
+Total: **1,494,123,200,480,000 coins**. These are D70 calculated candidate prices, not a purchase implementation or live economy authorization. Full calculation and affordability assumptions are documented in [[05 Plots and Growth]].
+
 ### Plot expansion footprint and inter-plot spacing (D69-D70)
 
 Each of the six plots must be laid out to support its full progression before detailed map dressing is accepted:
