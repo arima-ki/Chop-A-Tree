@@ -8,7 +8,7 @@ status: legacy progression tables historical; corrected candidate run is documen
 # Economy Simulation Results
 
 > [!warning] 2026-12-28 D69 plot-capacity supersession
-> This report's progression outputs and assumptions predate D69. They use the former 4-start / ten +2 upgrades / 24 maximum progression and the superseded 3,000,000 × 1.9^n expansion price curve. D69 now sets 8 starting trees, eight +4 upgrades and 40 maximum; the replacement price schedule is OPEN. Treat all old plot-capacity/expansion-affordability outputs below as historical. The active calculation model has been updated to D69 capacity and deliberately excludes expansion purchases until prices are approved.
+> This report's progression outputs and assumptions predate D69/D70. They use the former 4-start / ten +2 upgrades / 24 maximum progression and the superseded 3,000,000 × 1.9^n expansion curve. D69 sets 8 starting trees, eight +4 upgrades and 40 maximum. D70 adds a progression-priced candidate schedule based on Common Small plot income at the expected axe stage. Treat all old plot-capacity/expansion-affordability outputs below as historical. The active calculation model and its tests now use D70 prices and include a conservative expansion-purchase simulation; these are model outputs, not playtest evidence.
 
 
 > [!warning] 2026-12-27 design supersession — D60-D62
