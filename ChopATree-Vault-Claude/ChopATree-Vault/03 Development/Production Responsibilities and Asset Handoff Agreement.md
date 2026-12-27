@@ -6,7 +6,7 @@ tags:
   - assets
   - handoff
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-27
 status: OWNER-APPROVED
 ---
 
@@ -29,7 +29,7 @@ ChatGPT is **not** responsible for creating, redesigning, animating, authoring V
 
 The owner may assign visual work to their own modelers. ChatGPT must align technical work with the owner's planned asset schedule and the models/designs the owner supplies.
 
-This is recorded as owner decision **D38** in [[02 Game/06 Decisions and Governance/Decisions]] and is part of [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]].
+This is recorded as owner decision **D38** in [[02 Game/06 Decisions and Governance/Decisions]] and is part of [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]].
 
 ## 2. Responsibility split
 
