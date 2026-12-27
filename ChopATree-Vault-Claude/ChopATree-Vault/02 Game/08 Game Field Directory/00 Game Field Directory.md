@@ -1,8 +1,8 @@
 ---
 title: Game Field Specifications
 tags: [game, specifications, systems, mechanics, economy, content]
-updated: 2026-12-26
-authority: Nugget Concept Master Guide v1.4; Decisions D1-D59; later explicit owner instructions
+updated: 2026-12-27
+authority: Nugget Concept Master Guide v1.4; Decisions D1-D67
 ---
 
 # Chop A Tree — Game Field Specifications
@@ -29,7 +29,7 @@ authority: Nugget Concept Master Guide v1.4; Decisions D1-D59; later explicit ow
 5. Supporting notes, calculations and code snapshots provide evidence or detail but cannot silently override the design authority.
 6. Current code and runtime evidence establish implementation/verification, not design intent.
 
-The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The repository's Markdown **Master Guide v1.4**, updated 2026-12-26, is the active source used for this extraction.
+The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The repository's Markdown **Master Guide v1.4**, updated 2026-12-27, is the active source used for this extraction.
 
 ## 2. Field specification map
 
@@ -37,11 +37,11 @@ The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The re
 |---|---|
 | [[01 World Foundation]] | Game loop, six-player target, lobby, safe zones, world route, six fixed plots, shop building placement, repaired map source and asset ownership |
 | [[02 Biomes]] | Six-biome order, tier HP/base income, ordinary species roster, biome boundaries and totem relationship |
-| [[03 Trees and Specimens]] | Six-rarity spawn/HP/income table, size odds, full mutation-by-rarity matrix, formulas, specimen identity and specimen-card fields |
+| [[03 Trees and Specimens]] | Six ordinary rarity HP/income values, six per-biome ordinary spawn probability tables, fixed 15-second logical-slot timer, randomized model-footprint-aware candidate markers, size odds and mutation matrix; six Colossal variants and event income are specified in Fields 03/07 |
 | [[04 Stump Extraction and Combat]] | Chop validation, 10% contributor threshold, stump state machine, all stump timers, bat combat/immunity, theft credit, delivery and Colossal contest drop |
 | [[05 Plots and Growth]] | Four-to-24 plot capacity, expansion price formula, free planting, 3-second seed conversion, bottom-up layered growth, shovel, tree income and offline credit |
 | [[06 Hauling and Speed]] | Fixed one-second haul, all seven progression rows, 113.136B total upgrade cost, permanent WalkSpeed formula, carry slowdown and paid Speed interaction |
-| [[07 Weather and Events]] | Weather-to-mutation/luck mapping, ordinary strike behavior, hourly Bloodmoon event direction, Colossal stages, HP and reward formulas |
+| [[07 Weather and Events]] | Weather-to-mutation/luck mapping, ordinary strike behavior, hourly Bloodmoon direction, globally synchronized UTC Colossal roll, six variants, event income and existing reward rules; Colossal HP/timeout remain OPEN |
 | [[08 Totems]] | All six totem names, prices, income bonuses, purchase cooldowns, ownership caps, six-tree coverage and offline extensions |
 | [[09 Shops and Coin Economy]] | Approved physical shops, final axe catalog, permanent speed catalog, totem/expansion prices, income formula, coin sources/sinks, cap and purchase validation |
 | [[10 Monetization]] | Rejected Gamepasses, approved Speed/Coin/Luck products, prices, durations, coin grant formula, examples, cap remainder and receipt safeguards |
@@ -91,27 +91,37 @@ Do not use APPROVED as a synonym for implemented or tested.
 
 ## 5. Important latest owner clarifications already included
 
-The field pages include the following later instructions where they supersede v1.4 wording:
+**Owner clarifications and calculated spawn rules now formalized in D60-D67:**
 
-1. **Legendary stump lifetime:** 30 seconds after every drop, regardless of biome tier.
-2. **Expired tree slot:** the source tree does not respawn, but a different tree may later occupy the vacant biome slot.
-3. **Weather mapping:** the existing weather luck mapping is approved and preserved; Bloodmoon is handled as an event rather than ordinary weather.
-4. **Coin cap:** 9 quadrillion.
-5. **Bloodmoon:** a limited-time event that starts exactly once every hour and has its own event egg list, pets, appearance/pattern and player/remote systems. Full details are deferred to late production.
-6. **Colossal specimen:** the highest-damage eligible contributor determines the drop location. The single specimen drops approximately 1–2 meters in front of them and can be contested; it is not automatically granted into their inventory. Coin reward rules remain separate.
-7. **Speed/Coin/Luck hour-cap wording:** the later “2× speed, 2× coin, 2× luck multiplier hour cap” message is not clear enough to change existing product rules. No new Coin time product or cap changes are inferred.
+1. **Legendary stump lifetime (D60):** 30 seconds after every drop, regardless of biome tier.
+2. **Tree-slot replacement clock (D62-D63):** starts immediately on server-confirmed tree destruction and lasts exactly 15 seconds in all six biomes, independent of stump carry/delivery/expiry.
+3. **Ordinary spawn probabilities and randomized position (D63-D64):** one weighted roll selects exactly one of Common, Uncommon, Rare, Legendary, Mythical or Secret. All six are non-zero in every biome. After the 15-second logical-slot timer, the replacement uses a random valid candidate marker in the same biome, filtered by the selected model's measured footprint and clearance. Mythical target footprint is approximately 5–20% of usable biome area.
+4. **Colossal schedule and variants (D64):** one globally synchronized 5% roll at each UTC hour boundary. Conditional variant shares are 40/25/15/10/7/3%, and all servers derive the same variant and event ID. Each server hosts its own local battle instance at the selected variant's fixed home-biome event anchor.
+5. **Six Colossal identities (D64):** Natureroot Symph, Emberheart Sovereign, Cactussile Comb, Prismcore Colossus, Moonveil Elder and Tree of Life. Tree of Life is the rarest/highest-income Seraph Haven Colossal; ordinary Seraph Haven Secret species name is OPEN.
+6. **Colossal specimen and rewards (D48/D61/D64):** existing shared rewards and eligibility remain; one contestable specimen per local server event instance drops in front of the highest-damage eligible connected contributor, not directly into inventory.
+7. **Colossal HP and event cleanup:** health/fight duration and event timeout/next-hour cleanup remain OPEN. Keep the recurring scheduler disabled until these details and map/model interfaces are resolved.
+8. **Economy:** current 9-quadrillion cap and D49/D51/D52 values remain in Master Guide/Economy; D64 adds the six Colossal specimen income factors.
+9. **First-session onboarding and social progression (D65):** first-time players follow the axe → first-biome tree → stump pickup/delivery → plot → seed conversion → first planting route. Other players' planted trees are an intended visible status surface, with truthful rarity and passive-income information; exact inspection presentation remains open.
+10. **Lobby Stump Floor-Drop (Reciprocal Exchange, D66):** a delivered and auto-stored stump may be public-dropped in the safe lobby for another eligible player to claim. Separate one-stump handoffs may be repeated to reciprocate; the game does not pair or match offers or guarantee a return stump. Drop/claim lifecycle details remain OPEN under C52.
+11. **Tree Index qualification (D67):** Index progress occurs only after the same player carries a specimen from biome to lobby, converts it to a seed and server-successfully plants it in their own plot. Floor-drop/claim does not transfer Index eligibility. The first-plant Large/Gigantic bonus remains OPEN under C50.
 
 ## 6. Current known OPEN items
 
-These remain visible in the individual pages:
-- Legendary and Mythical ordinary tree species names.
-- Ordinary egg contents, pet species, pet abilities/passives, hatch odds, prices, acquisition and equipped capacity.
-- Bloodmoon event duration, synchronization, phases, event egg/pet contents, remote details and event reward rules.
-- Whether Seasons and daily/weekly goals are desired launch features; objectives, reset timing and final reward catalogue.
-- Full probability tables for weather luck multipliers beyond the base/Luck ×2 tree-size tables, before displaying odds for ×1.5/×4/×7.
+These remain visible in the relevant field pages and Conflict Register:
+- Owner/modeler-authored ordinary spawn-candidate regions, marker density, actual tree-model bounds and safe clearances from stumps, structures, players, gate paths and protected areas.
+- Six fixed Colossal event anchors, actual model dimensions and 30–40% usable-biome footprint fit, approach/attack clearance and mobile performance after repaired-map integration.
+- Colossal event timeout/abandonment and next-UTC-hour cleanup behavior; Colossal event HP and intended fight duration.
+- Legendary and Mythical ordinary tree species names; the Seraph Haven ordinary Secret species name is also OPEN because Tree of Life is reserved for Colossal.
+- Egg contents/acquisition/currency/prices/odds; pet species, abilities/passives, hatch odds and equip capacity.
+- Bloodmoon event duration, server synchronization, phases, event egg/pet contents, remote details and event reward rules.
+- Whether Seasons and daily/weekly goals are launch features; objectives, reset timing and reward catalogue where not yet defined.
+- Weather size-luck probability tables beyond base and Luck ×2, before displaying ×1.5/×4/×7 odds.
 - Exact map coordinates and actual totem coverage radii.
 - Detailed growth-slice count/dimensions and asset-specific implementation.
 - Shop interfaces and layouts.
+- First-target availability under concurrent new joins, exact tutorial state persistence/skip/resume, route length and the full first-loop timing target.
+- Lobby floor-drop implementation details under C52: exact drop region, claim/reclaim behavior, inventory-full handling, expiry/cleanup, disconnect/rejoin recovery and mobile warning/confirmation UX.
+- First-plant size reward/odds (C50).
 - Runtime implementation and verification for every system; these are tracked in development/evidence records rather than claimed here.
 
 ## 7. Recommended field work order

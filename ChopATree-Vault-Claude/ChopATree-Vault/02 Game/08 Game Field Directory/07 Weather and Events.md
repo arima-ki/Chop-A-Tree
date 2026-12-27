@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
-updated: 2026-12-26
-authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49; later owner directions
+updated: 2026-12-27
+authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64
 ---
 
 # Field 07 — Weather and Events
@@ -90,69 +90,66 @@ Still not specified:
 
 Do not invent or implement those missing event rules. The recurring start cadence is approved; a complete Bloodmoon game loop is not yet specified.
 
-## 6. Colossal Tree Event — approved separate event classification
+## 6. Six Colossal Tree Events — D64
 
-Colossal is an event tree classification, **not** an ordinary rarity on the Common-to-Secret ladder.
+Colossal is a rare, event-only tree grade **above all six ordinary rarities**. It is not an ordinary tree-slot outcome. Every hour at the exact UTC boundary (XX:00 UTC), all live servers derive the same global **5% chance result** from the shared UTC hour key and the same server-only deterministic seed. Servers do not make independent rolls. If the global roll succeeds, a second conditional weighted selection chooses one of the six biome-native variants below. Every live server derives the same variant and global event ID, then creates its own local battle instance; health/damage is not one shared cross-server pool.
 
-### Approved presentation and content
+### Global chance and six variants
 
-- Large hero-tree silhouette, clearly distinct from ordinary tree spawns.
-- One arrival warning roughly **20 seconds** before spawn.
-- Warning uses a ground tremor, visible beam/pillar and approved strong audio cue.
-- Five event-tree presentation stages:
-  1. Arrival.
-  2. Bark damage at 70% remaining HP.
-  3. Branch damage at 40% remaining HP.
-  4. Root damage at 15% remaining HP.
-  5. Collapse.
-- Dramatic collapse/fall.
-- A valuable Colossal stump with a visible column beam.
-- One Tree of Life hero model and one shared Colossal kit; no per-biome hero variants.
+| Home biome | Colossal variant | Share after global success | Actual chance per UTC hour | Base-income multiplier | Final locked specimen factor | Target ground footprint |
+|---|---|---:|---:|---:|---:|---:|
+| Mossroot Glade | Natureroot Symph | 40% | 2.00% | ×3.00 | ×37.500 | 30% |
+| Emberleaf Woods | Emberheart Sovereign | 25% | 1.25% | ×3.25 | ×40.625 | 32% |
+| Sunscar Dunes | Cactussile Comb | 15% | 0.75% | ×3.50 | ×43.750 | 34% |
+| Glimmervault | Prismcore Colossus | 10% | 0.50% | ×3.75 | ×46.875 | 36% |
+| Moonwhisper Grove | Moonveil Elder | 7% | 0.35% | ×4.00 | ×50.000 | 38% |
+| Seraph Haven | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** |
+| **Total** | | **100%** | **5.00%** | | | |
 
-### Event HP calculation
+The conditional shares total 100%. Actual per-hour variant chance equals 5% multiplied by its conditional share. Tree of Life is the rarest and highest-income Colossal. It is no longer the ordinary Secret species name; the Seraph Haven ordinary Secret name is OPEN.
 
-**eventHP = targetTime × combinedDamagePerSecondOfEligiblePlayers × engagementFactor**
+### UTC synchronization and event identity
 
-Approved model defaults:
-- target time = **75 seconds**;
-- engagement factor = **0.6**;
-- former four-player/Obsidian example = **81,000 HP**.
+The shared hour key is the Unix timestamp at the start of the UTC hour: hourKey = floor(serverUnixTime / 3600) × 3600. Every server uses the same hour key, deterministic selection algorithm and fixed server-only seed/salt. The resulting event ID is stable for that UTC hour (for example, Colossal:<hourKey>). Local device time and local timezone must never decide the roll. The server starts the approximately **20-second warning at XX:00 UTC**; after the warning, the event tree appears at the chosen variant's fixed home-biome anchor.
 
-The event calculates HP at spawn from the eligible players' combined damage rate, target time and engagement factor. Event eligibility follows its own approved axe-tier/biome rule, not the ordinary tree rarity table.
+Each server hosts a local copy of the same globally selected variant, not one shared health bar. The same global event ID is used for per-player reward idempotency, preventing duplicate event rewards when a player changes servers. The event's completion/timeout state across servers is not one shared battle state; local battle results remain local, while the event's identity and reward-claim key are global.
 
-### Colossal reward basis and formula (D48)
+Roblox documents Workspace:GetServerTimeNow() as a synchronized server-time estimate for experiences that need the same real-world timing across clients/timezones. Use server-derived UTC time for authoritative event selection; client time is only for countdown display. <Cite refs={["turn220306search0","turn220306search1"]}/>
 
-**rewardIncomeBasisPerSecond = max(currentTotalPassiveIncomePerSecond, baseIncomeForHighestOwnedAxeTier)**
+### Fixed home-biome event anchor and model footprint
 
-Every eligible connected contributor receives:
-- shared base reward of **10 income-minutes**;
-- personal contribution bonus of up to **20 income-minutes**;
-- event participation credit.
+Every biome has one fixed Colossal event anchor at the **far end of that biome, in front of its exit gate**, in a dedicated event clearing. The selected variant appears only at its own biome's anchor; it never uses the randomized ordinary spawn-marker pool. Reserve the full target footprint so ordinary tree candidates cannot occupy it.
 
-**bonusMinutes = 20 × participantAppliedDamage / highestEligibleAppliedDamage**
+Footprint targets are projected horizontal ground area relative to the usable area of each biome: 30%, 32%, 34%, 36%, 38% and 40% from Mossroot through Seraph Haven. These are design targets, not verified model or map measurements. Keep the approach, attack perimeter, escape route and gate access navigable around the model. Model dimensions, collision, terrain fit and mobile performance remain UNVERIFIED until owner/modeler assets and the repaired map are supplied. AI does not create or position the models.
 
-**rewardCoins = floor(rewardIncomeBasisPerSecond × 60 × (10 + bonusMinutes))**
+### Colossal specimen income
 
-The 10-minute base reward is granted in full to every eligible player. It is **not** divided out of one finite server pool.
+A delivered/planted Colossal specimen uses its home-biome Common Small base-income rate and the variant's Colossal base-income multiplier, then the fixed Gigantic size ×5 and Celestial factor ×2.5:
 
-Eligibility:
-- at least **10% of maximum event HP** in server-applied damage;
-- still connected at reward resolution;
-- damage is calculated by the server, not the client.
+ColossalIncomePerSecond = 125^(homeBiomeTier − 1) × ColossalBaseMultiplier × 5 × 2.5
 
-Each unique event may reward a player at most once. A player may receive rewards from later separate events again. Unique event IDs prevent duplicate claims for the same occurrence.
+Final locked factors are ×37.5, ×40.625, ×43.75, ×46.875, ×50.0 and ×53.125. Celestial remains exclusive to Colossal. Ordinary weather mutations, ordinary size rolls, mutation stacking and totem bonuses do not additionally apply to this locked event specimen. The ordinary-tree ×40 complete-modifier cap is unchanged for ordinary trees; Colossal uses its separate event-only formula and is not clipped by that ordinary cap.
 
-### Colossal physical specimen — later owner override
+Tree of Life uses the Seraph Haven Common Small base rate (125^5 = 30,517,578,125 coins/second) and ×53.125, approximately **1.621 trillion coins/second**. This is a deliberately exceptional endgame income value and a significant economy-inflation risk. Validate its effect on the coin cap, progression and long-term sinks before release.
 
-The v1.4 guide originally awarded the physical Colossal specimen directly to the highest-damage contributor. The owner later changed the possession rule:
+### Colossal health and fight duration — OPEN
 
-- highest-damage eligible contributor determines the **drop location**, not automatic ownership;
-- the single physical specimen drops approximately **1–2 meters in front of that contributor**;
-- the specimen remains in the world and can be contested/picked up by other players;
-- it is not automatically inserted into the contributor's inventory;
-- it must remain one unique specimen, never cloned to all participants.
+The owner wants the Colossal battle to be a substantial 10–20-minute group encounter. Exact event health, combat contribution limits and completion-time calculations remain OPEN for a separate safe gameplay review. Do not derive the event's final health from ordinary tree HP or assume that the income multiplier is also an HP multiplier. Keep the event implementation gated until the event combat specification and owner/modeler assets are reviewed.
 
-Coin eligibility and coin reward formulas above are unchanged.
+### Arrival, rewards and physical specimen
+
+The existing approximately 20-second arrival warning, five presentation stages (arrival, bark at 70% remaining HP, branches at 40%, roots at 15%, collapse), dramatic fall and stump beam remain.
+
+The existing D48 rewards remain unchanged:
+- Eligibility requires at least 10% of maximum event HP in server-applied contribution and connection at reward resolution.
+- Each eligible connected contributor receives the shared base reward of 10 reward-income minutes, plus an individual contribution bonus of up to 20 minutes.
+- Reward coins use the existing D48 formula; event reward values and contribution rules are not changed by D64.
+- The unique global UTC-hour event ID is the per-player idempotency key across server hops.
+
+The single physical specimen for each local server event instance drops approximately **1–2 meters in front of the highest-damage eligible connected contributor**, using the D43 tie-break. The contributor determines the drop position, not guaranteed ownership. It remains contestable and follows normal carry/delivery; it is not automatically inserted into inventory and is not cloned within that local event instance. Its uncarried stump lifetime remains 20 seconds under D60.
+
+The event expiration/abandonment timeout and behavior if an unfinished local instance reaches the next UTC hour remain OPEN (C47). Do not enable the recurring scheduler until cleanup and overlap behavior are resolved.
+
 
 ## 7. Other event and schedule boundaries
 
@@ -161,6 +158,6 @@ Master Guide v1.4 records a 28-day season and a generic minimum 48-hour limited-
 ## 8. Sources and dependencies
 
 - Master Guide v1.4 S1, S18; §§5.6, 5.13, 8.4, 10.
-- Decisions D15, D24-D26, D29, D48 and D49.
+- Decisions D15, D24-D26, D29, D48, D49 and D61-D63.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — source of the ordinary-weather strike model and existing weather-luck mapping.
 - [[02 Biomes]], [[03 Trees and Specimens]], [[04 Stump Extraction and Combat]], [[08 Totems]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]].

@@ -2,14 +2,17 @@
 title: Economy Owner Decision Review 2026-12-26
 tags: [economy, decisions, review, progression]
 created: 2026-12-26
-status: CLOSED 2026-12-26; decisions delegated and recorded in Master Guide v1.4
-authority: Master Guide v1.4; Decisions D43-D58; owner delegation 2026-12-26; Economy Engineering Foundation
+status: CLOSED 2026-12-26; historical review superseded by owner Decisions D60-D62 on 2026-12-27
+authority: Master Guide v1.4; Decisions D43-D62; owner delegation 2026-12-26; Economy Engineering Foundation
 ---
 
 # Economy Owner Decision Review — 2026-12-26
 
+> [!warning] Historical decision brief — current authority is D60-D62 (2026-12-27)
+> This review's recommendation text below is preserved as historical reasoning. Its D43/D45-D58 questions were closed by the dated decisions recorded in Master Guide v1.4 and Decisions. D60 fixes Legendary stump lifetime to 30 seconds at every biome tier; D61 makes the Colossal specimen a contestable world object dropped 1–2 meters in front of the highest-damage eligible connected contributor; D62 establishes independent per-biome slot vacancy timers and seven-outcome weighted pools. Exact per-biome delays and probabilities remain OPEN. This report is not the active spec or implementation work order. Economy Engineering remains NOT ACCEPTED / PAUSED until a separately directed model-sync/acceptance task.
+
 > [!important] Status
-> This review began as a decision brief. On 2026-12-26 the owner explicitly approved the 10% D43 contribution threshold and delegated the remaining recommendations in this review to ChatGPT. The review is now CLOSED: final decisions are recorded in Master Guide v1.4 and Decisions D43-D58. The original recommendation paragraphs below are retained as historical reasoning, not active OPEN decisions. The Economy Engineering Foundation remains NOT ACCEPTED pending current-model CI and independent review. No Roblox implementation, Config changes, product IDs, purchases, production-data operations or publishing are authorized by this document.
+> This review began as a decision brief. On 2026-12-26 the owner explicitly approved the 10% D43 contribution threshold and delegated the remaining recommendations in this review to ChatGPT. The review is CLOSED: its 2026-12-26 decisions are recorded in Master Guide v1.4 and Decisions D43-D58; later owner decisions D60-D62 were separately recorded on 2026-12-27. The original recommendation paragraphs below are retained as historical reasoning, not active OPEN decisions. The Economy Engineering Foundation remains NOT ACCEPTED pending current-model CI and independent review. No Roblox implementation, Config changes, product IDs, purchases, production-data operations or publishing are authorized by this document.
 
 ## 1. Why this review exists
 

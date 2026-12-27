@@ -1,8 +1,8 @@
 ---
 title: Field Specification - UX, Analytics and Mobile Performance
 tags: [game, field, ux, mobile, performance, analytics, accessibility]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D13, D32-D33, D44; supporting UX and Economy Values records
+updated: 2026-12-27
+authority: Master Guide v1.4; Decisions D13, D32-D33, D44, D65-D67; supporting UX and Economy Values records
 ---
 
 # Field 15 — UX, Analytics and Mobile Performance
@@ -36,6 +36,22 @@ Approved HUD direction:
 - Compact right-side area reserved for equipped-pet cards when real pet content and ownership/equip state exist.
 
 The Pet Index and equipped-pet presentation are approved as UI directions. Pet content, passive values and equip capacity remain OPEN. Do not populate the HUD with invented pets.
+
+### First-session onboarding and social progression (D65)
+
+For first-time players:
+1. Spawn at the lobby side facing the front-gate/biome entrance.
+2. Immediately show the starter Basic Axe (the wooden starter axe), free bat and inventory HUD. Highlight the Axe inventory slot until the player selects it and the server confirms the equip.
+3. Show one guide pointer to an available tree in the first biome (Mossroot Glade). The player must chop this tree; do not award a free tree or clone a specimen.
+4. Guide the player to pick up the stump and carry it into the lobby. The existing automatic lobby-storage rule delivers it to inventory.
+5. Guide the player to their own plot and seed-conversion machine. Convert the delivered stump using the existing 3-second conversion, then plant the first tree. Tutorial completion requires server confirmation of planting.
+6. After planting, point out the hauling station as the first optional exploration target. Its approved owner-directed location is on the opposite side of the seed-conversion machine. The four shops, Tree Index and Pet Index are discovered through optional contextual tips, not a forced tour.
+
+Use one objective and one pointer at a time. Target the first meaningful reward within 60 seconds. A full chop-to-plant loop under 60 seconds is an aspiration requiring actual route measurements and low-end mobile playtests; it is not yet verified. The first tree must be reliably available without cloning or bypassing server authority. Exact tutorial state storage, skip/resume and first-target availability still need a technical specification.
+
+**Social progression:** other players' planted trees should be visible on their normal plots and serve as a status/progression surface. Visitors should be able to read truthful rarity and server-calculated passive income per second. The exact inspection UI, range and display details remain to be specified. This does not authorize physical pedestals (D59 remains rejected).
+
+**Lobby Stump Floor-Drop (Reciprocal Exchange) and Index rules:** D66 allows a player to public-drop one already-Stored stump in the lobby for another eligible player to claim. Players may repeat separate one-stump drops and claims to reciprocate; no paired offer/matching feature or guaranteed return is included. C52 keeps the exact drop zone, claim/reclaim rules, inventory-full behavior, lifetime/cleanup and warning/confirmation UX OPEN. D67 awards Tree Index progress only after the same player who carried a stump from a biome into the lobby converts it and successfully plants it; a floor-drop claimant receives no Index credit from that specimen. A guaranteed or boosted Large/Gigantic first-plant size remains OPEN (C50).
 
 ### Shop UI restriction
 
@@ -142,7 +158,6 @@ Owner/modelers create and place the assets under D38. This list describes requir
 - hauling station and seed machine;
 - four shop buildings;
 - hidden biome totems;
-- pedestals;
 - Colossal hero tree and shared event kit.
 
 Do not create, redesign, animate, import, move or position these assets on the owner's behalf. Engineering may inspect supplied assets and connect code after they have been placed.
@@ -199,16 +214,17 @@ Log transactions and aggregated state changes, not per-second income ticks or ev
 | Step | Event meaning |
 |---:|---|
 | 1 | Player joined |
-| 2 | First axe swing |
-| 3 | First tree felled |
-| 4 | First stump picked up |
-| 5 | First lobby delivery |
-| 6 | First seed converted |
-| 7 | First tree planted |
-| 8 | First Stone axe purchased |
-| 9 | First training session |
-| 10 | First spectacle participation |
-| 11 | First stump stolen or lost |
+| 2 | Starter Axe equipped and server-confirmed |
+| 3 | First axe swing |
+| 4 | First tree felled |
+| 5 | First stump picked up |
+| 6 | First lobby delivery |
+| 7 | First seed converted |
+| 8 | First tree planted (D65 tutorial complete) |
+| 9 | First Stone axe purchased |
+| 10 | First training session |
+| 11 | First spectacle participation |
+| 12 | First stump stolen or lost |
 
 ### Economy event categories
 
@@ -233,6 +249,7 @@ The Master Guide also contains the legacy RunMultiplier analytics sink label. Th
 
 ### Custom event allowlist (maximum 100 names)
 
+- FirstAxeEquipped
 - TreeFelled
 - StumpDropped
 - StumpStolen

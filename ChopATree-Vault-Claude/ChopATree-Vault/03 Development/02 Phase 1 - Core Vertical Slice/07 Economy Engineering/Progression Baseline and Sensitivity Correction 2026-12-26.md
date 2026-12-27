@@ -8,6 +8,9 @@ authority: Nugget Concept Master Guide v1.4; Economy Engineering Foundation work
 
 # Progression Baseline and Sensitivity Correction — 2026-12-26
 
+> [!warning] 2026-12-27 design supersession — D60-D62
+> This dated report is a historical model record, not a current per-biome spawn probability specification. D60 now fixes Legendary stump lifetime at 30 seconds at every biome tier. D61 places the single contestable Colossal specimen 1–2 meters in front of the highest-damage eligible connected contributor; it is not automatically awarded to their inventory. D62 starts an independent biome spawn-slot vacancy timer immediately when a tree is chopped and then rolls that biome's own seven-outcome pool (six ordinary rarities plus Colossal Event), regardless of the previous stump's carry/delivery/expiry state. The six delays and seven probabilities per biome remain OPEN; 15 seconds was an example only. Any prior global D58 probabilities or spawn-wait results below are historical and must not be used as current biome spawn balance evidence.
+
 ## Verdict
 
 **PARTIAL — E-01 and E-02 have been corrected at the model-structure level; E-05 is explicitly excluded until its missing design inputs are supplied; E-09's required mathematical scenarios and sensitivity examples have been added. The corrected model branch passed Python compilation, 52 model integrity checks, and a deterministic 200-seed candidate progression report. The latest formatting follow-up completed successfully: compilation PASS, 52 integrity checks, 50 repository unit tests, and the unchanged 200-seed model report PASS. The Economy Engineering Foundation remains NOT ACCEPTED.**

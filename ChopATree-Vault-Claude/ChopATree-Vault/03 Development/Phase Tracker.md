@@ -1,3 +1,47 @@
+> [!important] 2026-12-27 — D66 lobby stump floor-drop and D67 Tree Index qualification recorded
+> **D66 Lobby Stump Floor-Drop (Reciprocal Exchange):** after S6 automatically stores a stump carried from a biome into the lobby, the owner may voluntarily place that stored stump on the lobby floor as one public claimable object. Another eligible lobby player may claim that same specimen into inventory. Players may repeat separate one-stump drops and claims to reciprocate; the game does not match offers or guarantee a return stump. The handoff is not a theft, Notorious event or new stump delivery. Exact drop zone, reclaim/claim permissions, inventory-full behavior, lifetime/cleanup and mobile confirmation remain OPEN under C52.
+>
+> **D67 Tree Index rule:** species/mutation progress is awarded only after the same player carries a stump into the lobby, converts that specimen into a seed and successfully plants it in their own plot. Delivery or conversion alone does not count. Floor-drop/claim transfers possession but never transfers the original returner's Tree Index eligibility.
+>
+> **Cross-file synchronization:** Master Guide, Decisions, Conflicts, Systems, Economy, Content Registry, Tree Index UI specification, Data and Remotes, Fields 03/04/05/11/15, Field Directory index, Phase 1 plan and Dev Log now record D66/D67. C49 is resolved by the approved floor-drop concept; C52 retains the operational details that must be specified before implementation.
+>
+> **Verification:** documentation-only. No Rustudio source, Config, DataStore, player profile, asset, purchase, live setting or published place changed. No compile, Play, integration or persistence test was run. Floor-drop code and D67 profile-field support remain unimplemented/unverified.
+>
+> **Repository boundary:** saved on `chatgpt/phase1-services-2026-12-27`; main unchanged and no PR/merge created.
+
+
+
+> [!important] 2026-12-27 — D64 global Colossal and randomized biome spawn revision recorded
+> **Globally synchronized Colossal schedule:** One shared 5% chance is derived at each exact UTC hour boundary. Every live server uses the same UTC hour key and deterministic server-only selection, so the success/failure, chosen biome-native variant and global event ID match across servers. Each server hosts its own local battle instance; there is no cross-server shared health pool. A player reward claim must be idempotent against the global event ID when switching servers.
+>
+> **Six event variants:** Natureroot Symph (Mossroot), Emberheart Sovereign (Emberleaf), Cactussile Comb (Sunscar), Prismcore Colossus (Glimmervault), Moonveil Elder (Moonwhisper), and Tree of Life (Seraph Haven). Conditional shares are 40/25/15/10/7/3%; actual per-hour chances are 2.00/1.25/0.75/0.50/0.35/0.15%. Tree of Life is reserved for the rarest/highest-income Seraph Haven Colossal; ordinary Seraph Haven Secret species name is OPEN.
+>
+> **Placement:** each Colossal uses a fixed anchor at the far end of its home biome, in front of its gate. Target model footprints are 30–40% of usable biome area. Ordinary tree slots keep the 15-second vacancy timer and the D63 six-rarity probability table, but the server selects a random valid owner/modeler-authored candidate marker throughout the biome using actual model footprint and clearance. Mythical model target footprint is approximately 5–20% of usable biome area. These are targets; map fit is UNVERIFIED.
+>
+> **Economy:** D64 defines six Colossal base-income multipliers ×3.00 through ×4.25 and final locked specimen factors ×37.5 through ×53.125. The ordinary-tree ×40 cap is unchanged. Tree of Life's theoretical passive income is approximately 1.621 trillion coins/second at the current Seraph Haven base rate; this is a material balance/inflation risk for later simulation. Colossal HP/fight duration remain OPEN; the previous provisional axe-based proposal was not adopted.
+>
+> **Still OPEN / gated:** actual map candidate-marker regions/density, six gate-front event anchors, supplied model bounds and collision/clearance, mobile fit, Colossal timeout/abandonment and next-hour cleanup, Colossal HP/fight duration, plus the Seraph Haven ordinary Secret species name. No AI-created models or map markers.
+>
+> **Verification:** documentation only. No Rustudio source reread, Luau/Config change, compile, Play, integration test, DataStore/profile operation, asset placement, save or publish. Both actual schedulers remain fail-closed pending the listed map/modeler/event lifecycle contracts.
+>
+> **Repository boundary:** all documentation changes remain on `chatgpt/phase1-services-2026-12-27`; main is not changed. No PR or merge was created.
+
+> [!history] Earlier 2026-12-27 checkpoint — D63 before D64
+> Its initial per-server Seraph-only Colossal schedule and open global-scope interpretation were superseded by D64 above.
+>
+> [!important] 2026-12-27 — D63 tree spawn and Colossal event calculation recorded
+> **Design decision:** every chopped tree slot starts an independent fixed 15-second vacancy timer immediately on server-confirmed destruction, whether or not its old stump has been picked up or delivered. After 15 seconds, one server-owned weighted roll selects exactly one ordinary tier (Common, Uncommon, Rare, Legendary, Mythical or Secret) from that biome's six-outcome table.
+>
+> **Numbers:** Master Guide v1.4 §5.6 and Field 03 now contain six per-biome probability rows, the normalized rarity-step formula, 100,000-ticket implementation scheme, and p90/p99 roll-count examples. Each row totals 100%; all six tiers are non-zero in all biomes. The prior D58 odds are reused only as Tier 1 calibration weights. The 3% rarity-step increase across biome tiers is a calculated starting balance, not competitor-reported odds or telemetry-validated final balance.
+>
+> **Colossal:** excluded from ordinary tree-slot rolls. Initial schedule is a 5% check per completed 60 minutes of server uptime, Seraph Haven only, with at most one active event per server. Server-local versus globally synchronized event scope is an explicit pre-implementation clarification.
+>
+> **Still OPEN / gated:** safe physical separation of the lingering stump from the replacement tree; approved spawn markers and tree templates; dedicated Seraph Haven event marker; Legendary/Mythical species names; the possible Tree of Life naming collision between Seraph Haven's Secret species and the Colossal hero; confirmation of server-local versus globally synchronized hourly Colossal checks; and a timeout/abandonment cleanup rule for unfinished events. Scheduler remains fail-closed until the actual map and modeler-supplied assets/interfaces are inspected and event lifecycle rules are settled. No code was changed or enabled in this documentation pass.
+>
+> **Verification:** documentation and arithmetic only. The probability table was recalculated independently and all 6 rows sum to 100.000%; integer tickets sum to 100,000 per row. No Rustudio source reread, compilation, Play, integration or LIVE test was performed. Existing v75 evidence remains separate.
+>
+> **Repository boundary:** work remains on `chatgpt/phase1-services-2026-12-27`; no PR, merge, main update, publish, production change or player-data operation was performed.
+
 ---
 title: Phase Tracker
 tags:
@@ -5,10 +49,36 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
+
 # Phase Tracker
+
+> [!history] HISTORICAL — Earlier 2026-12-27 checkpoint D60-D62 before D63
+> This checkpoint preserves the status recorded before D63. Its open numeric values and seven-outcome pool wording are obsolete; D63 finalized the 15-second delay and six ordinary rarities, and D64 separated Colossal into the globally synchronized event.
+>
+> [!important] 2026-12-27 — D60-D62 and specification synchronization recorded
+> **Historical owner approvals recorded:** D60 Legendary stump lifetime is 30 seconds at every biome tier. D61 the single Colossal specimen drops approximately 1–2 meters in front of the highest-damage eligible connected contributor and remains contestable; it is not auto-granted. D62 began the independent tree-slot vacancy clock. The earlier seven-outcome/Colossal wording below is superseded by D63's six ordinary outcomes and D64's separate global Colossal event.
+>
+> **Specification propagation completed in the current review branch:** Master Guide v1.4, Decisions, Conflicts and Superseded, Field Directory (00, 02, 03, 04, 07), Systems, Content Registry, Economy, Data and Remotes, Phase 1 plan, Economy Foundation, Economy Values and historical simulation/handoff notes, Working Agreement, Operating Rules, AI Start Here and AI Agent Task Protocol were reconciled. Stale OPEN/DRAFT statuses that conflicted with D43/D45-D58 were corrected where appropriate. Historical reports remain historical.
+>
+> **Still OPEN:** six per-biome vacancy delays and seven probability values per biome; each row must total 100%. The 15-second delay was only an example. Colossal concurrency and spawn-over-stump placement constraints remain to resolve. The tree-spawn scheduler remains fail-closed until values and owner/modeler spawn-point interfaces are supplied.
+>
+> **Verification boundary:** this was a documentation/repository synchronization pass. No fresh Rustudio source read was possible in this pass; the connection had timed out in the preceding session. Existing v75 service implementation evidence remains 16/16 compile and 76 MOCK/Edit harness PASS / 0 FAIL / 0 SKIP, not Play or LIVE integration. Test place version 75 is recorded as saved, not published. Production and live player data were not touched.
+>
+> **Repository boundary:** current edits remain on branch `chatgpt/phase1-services-2026-12-27`; main is not to be changed or merged without owner approval. The final file-level synchronization summary and current compare result are recorded in [[02 Phase 1 - Core Vertical Slice/04 Reports/Specification Synchronization Closeout 2026-12-27]].
+
+> [!important] 2026-12-27 — Phase 1 backend services saved; specification synchronization is now the active order
+> Owner-directed service sequence completed in the isolated Android Rustudio test place: PlotService; TreeService + ChopService; CarryService + BatService; PlantingService + IncomeService. Target: ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, saved PlaceVersion **75**, unsaved_changes=false. This was a save, not a publish; the agent did not start Play.
+>
+> **Verification:** 16/16 affected Config/Main/service/test modules compiled. Fresh Edit-mode harnesses recorded 76 PASS / 0 FAIL / 0 SKIP (Plot 13; Tree+Chop 24; Carry+Bat 21; Planting+Income 18). These are MOCK/Edit-DataModel checks, not a Play or live integration test.
+>
+> **Boundaries:** spawning, chopping, stump pickup, bat attacks and planting remain fail-closed where approved numeric inputs or owner-supplied assets are absent. Seed Machine conversion, world models/zones, tree growth presentation, shovel behavior, client controls/HUD and real save/rejoin remain unverified or deferred. No production place, profile, DataStore, product, purchase, Robux, visual asset or publish was touched.
+>
+> **Current priority:** the owner has placed specification synchronization first before further service implementation. Reconcile the Master Guide, Decisions, Conflicts and Superseded, Systems index, Field Directory, Economy note and active work orders against the 2026-12-27 service evidence. The audit is recorded in [[02 Phase 1 - Core Vertical Slice/04 Reports/Specification Synchronization Audit 2026-12-27]]. Do not treat service installation as full Phase 1 acceptance or as economy-foundation acceptance.
+>
+> **Repository status:** all changes remain on branch chatgpt/phase1-services-2026-12-27; main is unchanged. The Rustudio connection timed out during the documentation audit, so a new source-code export/fingerprint check was not completed. Existing saved test-place state is reported by the earlier v75 evidence record; current live editor state was not re-read in this pass.
 
 > [!important] 2026-12-26 — Phase 0 regression rerun PASS; isolated test place saved as v69
 > ChatGPT resumed the isolated `ChopATree_Phase0_Test` in Android Rustudio (PlaceId `122381743902063`, UniverseId `10787052135`), opened at version 68. Read-only inspection confirmed no Team Create session, no attached File Sync project, and no initial unsaved changes.
@@ -74,8 +144,8 @@ updated: 2026-12-26
 > The saved candidate was reopened and then saved cleanly in place (`unsaved_changes=false`; 1,333 instances). `Players.MaxPlayers=6`; test runner `Disabled=true`; ProfileStore `SkipStudioDataStoreProbe=true`. It remains local with no attached Roblox place. Main v44 is untouched and no live DataStore, purchase or publish operation occurred.
 
 
-> [!important] 2026-12-18 — Owner-approved six-plot world foundation (ChatGPT / Rustudio)
-> **Current batch:** repaired-map lobby, all six biome groups, and exactly six plots. Seed machines, hauling stations and shops are deferred to a later batch. Use only `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` for current map findings/integration; preserve the original GLB as an archive.
+> [!history] 2026-12-18 — Owner-approved six-plot world foundation (ChatGPT / Rustudio; current asset scope later amended by D53/D65)
+> **Historical initial batch:** repaired-map lobby, all six biome groups and exactly six plots. At that time seed machines, hauling stations and shops were deferred; D53 later allowed four shop placements and D65 later added seed machines/hauling stations to the owner/modeler schedule for first-session onboarding. Use only `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` for current map findings/integration; preserve the original GLB as an archive.
 > **Asset ownership (D38):** the owner and appointed modelers create, import, place and correct all visual assets, including map/building models, shops, hauling stations, seed machines, animations and VFX. ChatGPT does not create, import, move, position or modify visual assets. ChatGPT builds code, defines technical interfaces, performs read-only compatibility checks and tests the supplied models after they are placed. See [[Production Responsibilities and Asset Handoff Agreement]]. Align code work to the owner's asset delivery schedule.
 >
 > **Local implementation completed (PARTIAL):**
@@ -200,7 +270,7 @@ The R2 approval is historical and single-use. It does not authorize a new R3 run
 - [ ] First-session flow and mobile HUD are complete, including the scripted Elder Mossroot and rival sequence.
 - [ ] Replicated systems pass 2+ clients (up to 6), leave/rejoin save round-trip, server authority and remote validation/rate-limit tests.
 
-**Current blockers:** the local candidate is not linked to a Roblox place and its Workspace remains a default baseplate with no lobby, physical plots or biome geometry. The repaired GLB binary is not yet available at a Rustudio-accessible local path. Parked imported meshes include unresolved `rbxtemp://` references and remain parked. The actual Roblox server maximum still reads 60; the six-player setting must be applied in the target place's settings. Plot boundaries, planting validation, map scale/collision, six-client testing and mobile performance remain unverified. Seed machines, hauling stations and shops are intentionally deferred. See [[02 Phase 1 - Core Vertical Slice/Phase 1 Map GLB Integration Handoff 2026-12-17]] and the 2026-12-18 implementation report.
+**Current blockers:** the local candidate is not linked to a Roblox place and its Workspace remains a default baseplate with no lobby, physical plots or biome geometry. The repaired GLB binary is not yet available at a Rustudio-accessible local path. Parked imported meshes include unresolved `rbxtemp://` references and remain parked. The actual Roblox server maximum still reads 60; the six-player setting must be applied in the target place's settings. Plot boundaries, planting validation, map scale/collision, six-client testing and mobile performance remain unverified. Seed machines and hauling stations are now in the owner/modeler schedule under D65; they are not yet verified placed or integrated. Shop building placements are approved under D53; shop UI remains unapproved. See [[02 Phase 1 - Core Vertical Slice/Phase 1 Map GLB Integration Handoff 2026-12-17]] and the 2026-12-18 implementation report.
 
 ## Every feature: definition of done
 Works on PC and phone, and with 2+ clients (up to 6) · server authority kept, remotes validated and rate-limited · saves round-trip on leave and rejoin · feedback on two channels, no self-opening popup · ten minutes on Infinix with no FPS decay and flat memory · analytics added, no number outside Config · no duplicate system, names follow the registry.
@@ -321,3 +391,24 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 - **Prior-session DataStore disclosure:** the earlier main-v44 local-copy Studio audit emitted ProfileStore's API-access diagnostic message, which the source confirms follows the `____PS` probe. That diagnostic key was not deleted or modified. The corrected candidate test run suppressed the probe and confirmed mock + NoAccess before player-profile tests.
 - No Roblox cloud save, publish, production script edit, player-profile DataStore test, purchase, receipt, Robux or visual-asset operation occurred. Main published PlaceVersion 44 remains untouched.
 - Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
+
+
+> [!important] 2026-12-27 — Phase 1 gameplay service implementation checkpoint (isolated test place v75)
+> **Owner work order:** PlotService → TreeService/ChopService → CarryService/BatService → PlantingService/IncomeService. All four batches are installed in the isolated ChopATree_Phase0_Test (PlaceId 122381743902063, UniverseId 10787052135). Rustudio saved **PlaceVersion 75**, Edit mode, unsaved_changes=false. This was a save, not a publish. A pre-Batch-4 copy is preserved at `ChopATree_Phase0_Test_v74_Pre_PlantIncome_20261227.rbxl`.
+>
+> **Implementation:** six-slot session PlotService with automatic late-model binding; server tree registry/rarity/stat/HP/contributor logic; server SwingAxe validation; stump Dropped/Held/Stored lifecycle, pickup/drop/expiry and confirmed delivery; server bat target selection, safe zones, LOS, cooldown, immunity, ragdoll and knockback; seed/specimen validation and planting; passive income and capped offline credit. The existing Net, Data, Loader, Config and ProfileStore architecture is reused. New services are wired in Main.
+>
+> **Verification:** 16/16 affected modules compile. Fresh Edit-mode harnesses recorded **76 PASS / 0 FAIL / 0 SKIP**: PlotService 13, TreeService+ChopService 24, CarryService+BatService 21, IncomeService+PlantingService 18. The CarryService suite includes a disconnect-during-failed-delivery regression. Temporary fixtures/harnesses were removed and Config's original ModuleScript identity was restored.
+>
+> **Acceptance boundary:** these checks are fresh MOCK/STUDIO Edit-DataModel tests, not a Play test. No actual client/server transport, six-player contention, real profile save/rejoin, shutdown, offline rejoin, phone performance or live DataStore test is claimed. Map and modeler assets are not present in this test place. The implementation evidence and exact blockers are recorded in [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]].
+>
+> **Still gated:** ordinary tree spawning has no approved per-biome delay/cap or supplied templates/markers; chopping lacks approved axe reach; stump pickup lacks approved pickup distance and supplied stump/character attachments; bat range/cone and zone tags are absent; planting lacks approved reach, plot models and planted-tree templates; Seed Machine conversion remains deferred; Weather Luck ×1.5/×4/×7 odds and totem spatial radii/anchors are OPEN. The corresponding paths fail closed rather than inventing values.
+>
+> **Authority:** no new gameplay design decision was made. Approved values were implemented from the active Master Guide/field specs and owner overrides; open values remain open. No production place, profile, DataStore, purchase, product, Robux or visual asset was changed. The detailed evidence is on branch `chatgpt/phase1-services-2026-12-27`; it has not been merged.
+
+## 2026-12-27 — D68 naming checkpoint
+
+- **Changed:** synchronized the six approved biome labels, five selected ordinary Secret names (Autumn Grove Secret remains OPEN), and six Colossal names across the canonical Master Guide and field/content/decision references.
+- **Verified:** D64 numeric event contract and mechanics are retained unchanged in documentation; no visual assets or runtime code are part of the naming revision.
+- **Not verified:** modeler asset naming/import, game Config/catalog runtime references, spawn integration, map appearance or live gameplay.
+- **Repository status:** prepared on `chatgpt/phase1-services-2026-12-27`; PR/merge to `main` pending review.

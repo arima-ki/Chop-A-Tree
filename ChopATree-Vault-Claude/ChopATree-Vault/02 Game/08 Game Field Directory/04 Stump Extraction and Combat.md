@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Stump Extraction and Combat
 tags: [game, field, stump, chopping, combat, theft]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D41-D43, D57; later explicit owner instructions
+updated: 2026-12-27
+authority: Master Guide v1.4; Decisions D41-D43, D57, D60-D65
 ---
 
 # Field 04 — Stump Extraction and Combat
@@ -58,17 +58,17 @@ The stump has four server-owned states:
 
 ### Uncarried lifetime
 
-The original Master Guide D41 timer was updated by the owner's later explicit 2026-12-26 instruction. Current rule:
+D60 formally records the owner's 2026-12-27 approval. Current rule:
 
 | Stump category | Uncarried lifetime after each drop | Status |
 |---|---:|---|
 | Common | 60 seconds | APPROVED |
 | Uncommon | 60 seconds | APPROVED |
 | Rare | 60 seconds | APPROVED |
-| Legendary — any biome tier | **30 seconds** | LATER OWNER OVERRIDE |
+| Legendary — any biome tier | **30 seconds** | OWNER-APPROVED D60 |
 | Mythical | 20 seconds | APPROVED |
 | Secret | 20 seconds | APPROVED |
-| Valuable Tier 4+ / event stump that is not one of the ordinary rarities above | 20 seconds | Retained category rule |
+| Colossal/event stump and other event-only Valuable stump | 20 seconds | APPROVED event-category rule |
 
 Timer behavior:
 - Start immediately when the stump becomes Dropped/un-carried.
@@ -76,12 +76,24 @@ Timer behavior:
 - Carried time does not count.
 - Every later drop starts a fresh full timer for that category.
 - Bat-hit drops, death, disconnect and out-of-bounds drops use the same timer-start behavior.
-- On expiry, the stump is destroyed. Its source tree does **not** respawn.
-- The biome spawn slot may later be occupied by a **different tree**. The original source tree is not restored. The future replacement scheduling/selection rule is not specified here.
+- On expiry, the stump specimen is destroyed. Its source tree does **not** return.
+- The independent tree-slot vacancy clock is not controlled by the stump and may already have produced a different tree in that same slot under D62.
 
 The 30-second Legendary timer applies regardless of biome tier, including Tier 4+ Legendary stumps that were previously classified as Valuable. It supersedes the prior 20-second classification for Legendary.
 
-## 4. Bat combat and safe zones (S5; D42)
+## 4. Tree-slot replacement clock (D62-D64)
+
+The spawn-slot timer is separate from the stump timer:
+- When the server confirms that a tree has been chopped/destroyed, its logical slot becomes vacant and starts a fixed **15-second timer** (D63) in every biome.
+- The timer runs independently of the stump: pickup, carrying, lobby delivery and stump expiry do not pause, reset or delay it.
+- At zero, the server performs exactly one categorical weighted roll from that biome's six ordinary rarity outcomes: Common, Uncommon, Rare, Legendary, Mythical or Secret. The approved per-biome probabilities and normalized calculation are in [[03 Trees and Specimens]] and Master Guide §5.6.
+- The server then chooses one random valid modeler-authored candidate marker in the same biome, filtered by the selected tree's actual projected footprint and safety clearance. The new tree may use a different physical marker from the tree that was chopped, while the logical slot identity and timer remain the same.
+- Colossal is **not** a seventh ordinary outcome. It uses D64's separate globally synchronized UTC-hour event and fixed biome event anchors.
+- The new tree is a new instance; the original tree is never restored.
+
+If no safe candidate fits, the slot remains pending and retries when a candidate becomes available. It must not delete/move an old stump, overlap it, shrink a model, delay the approved vacancy timer or silently substitute another rarity. Actual markers, model bounds, clearances and map fit remain UNVERIFIED until map integration and owner/modeler assets are inspected. Both spawn schedulers remain fail-closed until their dependencies are supplied.
+
+## 5. Bat combat and safe zones (S5; D42)
 
 A player may bat-hit any other valid player they can see while both are inside a valid biome area. The target does **not** need to be carrying a stump.
 
@@ -104,7 +116,7 @@ Immunity:
 
 Historical approved baseline D5 lists a **3-second bat cooldown** and **10 m fling**. Current Config range/cone and knockback values must be inspected before implementation; do not reinterpret the fling distance as attack range.
 
-## 5. Theft credit and Notorious (D57)
+## 6. Theft credit and Notorious (D57)
 
 A counted theft requires both:
 1. a successful bat-hit transfer of the stump; and
@@ -120,7 +132,7 @@ Anti-farming:
 
 Notorious is assigned after **two qualifying completed thefts of the same specimen**, subject to that pair cooldown. The server tracks the qualifying events and applies the rarity-specific Notorious income multiplier in [[03 Trees and Specimens]].
 
-## 6. Lobby delivery and inventory (S6)
+## 7. Lobby delivery and inventory (S6)
 
 When a carrier enters the lobby:
 - the server detects the valid lobby-zone transition;
@@ -129,29 +141,40 @@ When a carrier enters the lobby:
 - the carried stump is removed from the character's carry state;
 - the player does not need another delivery button or prompt.
 
-Delivery does **not** directly award coins. A successful delivery may trigger Tree Index species/mutation discovery. The player who delivers a stolen specimen receives the relevant discovery. The Index records the first-discovery timestamp and does not erase it when the specimen is later consumed or destroyed.
+Delivery does **not** directly award coins. It records the specimen's qualifying-returner provenance, but does not itself unlock the Tree Index; D67 requires that same returner to convert and plant the specimen before discovery is counted. A player who delivers a stolen specimen may qualify as its returner. The Index records the first-discovery timestamp only on successful planting and does not erase it when the specimen is later consumed or destroyed.
 
-## 7. Colossal physical specimen — contest drop, not auto-award
+### Lobby Stump Floor-Drop (Reciprocal Exchange) — APPROVED concept (D66); lifecycle details OPEN (C52)
 
-The v1.4 Colossal specification awarded the single physical specimen directly to the highest-damage eligible contributor. The owner later clarified that the player must **not automatically receive possession**.
+After S6 automatically stores a delivered stump, its owner may voluntarily floor-drop that stored specimen as one public claimable object inside the safe lobby. Another player may claim that exact specimen into their inventory. Players can create a reciprocal item-for-item sequence by repeating separate one-item drops and claims. The game does not pair or match players, reserve the item for a named recipient or guarantee a return stump. This is a public handoff; another eligible lobby player may claim the object before an intended recipient, and the game does not guarantee recovery. Only already-Stored specimens may be dropped, so this cannot bypass the biome-to-lobby carry and S6 auto-storage.
+
+The lobby handoff is not a bat-hit theft, does not grant Notorious progress, does not count as a new stump delivery and does not inflate the theft leaderboard. It does not transfer the specimen's qualifying-returner identity or Tree Index eligibility. A claimant may still convert and plant the specimen for normal gameplay/income, but that claimant receives no Index credit from it unless they were the original qualifying returner.
+
+**Implementation boundary:** one unique specimen ID must move atomically from inventory to one lobby object and from that object to one claimant's inventory. A claim can succeed only once; never clone or duplicate a specimen. This remains a server-owned inventory/world-state transition. The game does not match separate stump drops or guarantee a return stump.
+
+**Still OPEN under C52:** exact drop region, who can claim, whether the dropper can reclaim, inventory-full behavior, object lifetime/cleanup, disconnect/rejoin recovery, mobile warning/confirmation interaction and item-recovery behavior. No code is authorized until those details are specified.
+
+
+## 8. Colossal physical specimen — contest drop, not auto-award
+
+The v1.4 Colossal specification awarded the single physical specimen directly to the highest-damage eligible contributor. D61 formally clarifies that the contributor must **not automatically receive possession**.
 
 Current owner instruction:
-- The highest-damage eligible contributor determines the **drop location**, not guaranteed ownership.
-- Drop the single Colossal specimen approximately **1–2 meters in front of that player**.
-- The specimen is available for the other eligible players and the server to contest/pick up through the normal carry and delivery loop.
-- Do not clone the physical specimen or silently put it in the winner's inventory.
+- The highest-damage eligible connected contributor determines the **drop location**, not guaranteed ownership.
+- The single Colossal specimen spawns approximately **1–2 meters in front of that player**.
+- The specimen remains a contestable world object and may be picked up through the normal carry/delivery loop by other players; it is not reserved to the contributor or inserted directly into inventory.
+- Do not clone the physical specimen.
 - Colossal coin eligibility and reward calculations remain separate and unchanged; see [[07 Weather and Events]].
 - This preserves the physical stump contest. The final Colossal pickup race must still use the regular server-authoritative stump state machine.
 
 The coin reward is still paid to every eligible connected contributor who meets the event damage threshold. A physical specimen is a single world object.
 
-## 8. Later-phase tap chopping (S20)
+## 9. Later-phase tap chopping (S20)
 
 Tap-chop timing is approved for a later phase after the core is stable. Any implementation must include server-side lag tolerance and anti-autoclick checks. It is not permission to weaken remote rate limits or accept client-calculated damage.
 
-## 9. Sources and dependencies
+## 10. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] S3–S6 and S18; §§5.6, 5.7, 5.13.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D41–D43 and D57.
-- Later owner directions recorded 2026-12-26: Legendary stump = 30 seconds at all biome tiers; replacement tree may later occupy the vacant biome slot; Colossal specimen is dropped in front of the highest-damage contributor and remains contestable.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D41–D43, D57 and D60-D62.
+- Owner approvals 2026-12-27: Legendary stump = 30 seconds at all biome tiers (D60); tree-slot vacancy clock starts immediately at chop and is independent of stump handling (D62); Colossal specimen drops 1–2 meters in front of the highest-damage eligible connected contributor and remains contestable (D61).
 - [[03 Trees and Specimens]], [[07 Weather and Events]], [[11 Index and Showcase]], [[14 Data, Remotes, Persistence and Security]].

@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Hauling and Speed
 tags: [game, field, hauling, speed, progression, training]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D22, D51 and 2026-12-26 owner clarification
+updated: 2026-12-27
+authority: Master Guide v1.4; Decisions D22, D51, D65 and 2026-12-26 owner clarification
 ---
 
 # Field 06 — Hauling and Speed
@@ -78,7 +78,7 @@ The slowdown is calculated on the current permanent WalkSpeed. It does not alter
 
 The approved remote rate policy is recorded in [[14 Data, Remotes, Persistence and Security]]. One training session per station/player lifecycle must be enforced; client timing must not award extra cycles.
 
-The station itself is deferred from the current physical map batch (D36). Owner/modelers create and place it; engineering connects the system after receiving the approved asset.
+**D36 deferral superseded in part by D65:** the hauling station is now included in the owner/modeler asset schedule because it is the first optional exploration point after the first planted tree. Owner/modelers create and place the corresponding station on the opposite side of the plot's seed-conversion machine. This is an approved relative placement requirement, not a verified coordinate or an imported/placed asset. Engineering inspects the supplied station and confirmed interface before connecting the system. The first-time tutorial only points it out as an optional next exploration target after the first tree is planted. Exact transforms, supplied model hierarchy and asset readiness remain unverified; no AI asset creation or placement is authorized.
 
 ## 6. Paid Speed product interaction
 
@@ -135,5 +135,5 @@ The integrated six-level table and formulas in this page replace those legacy st
 ## 9. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] S11–S12; §§5.3, 5.9, 6.2.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D22 and D51.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D22, D51 and D65.
 - [[05 Plots and Growth]], [[09 Shops and Coin Economy]], [[10 Monetization]], [[14 Data, Remotes, Persistence and Security]].

@@ -6,14 +6,14 @@ tags:
   - design
 version: 1.4
 created: 2026-12-15
-updated: 2026-12-26
+updated: 2026-12-27
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner decisions D1-D55 and D59, plus owner-delegated decisions D56-D58 through 2026-12-26
+source: owner decisions D1-D55 and D59-D68; owner-delegated decisions D56-D58 and D63-D64 through 2026-12-27
 ---
 
 # Chop A Tree: Master Guide v1.4
 
-Version 1.4 is the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and delegated decisions D43/D45-D52 plus D56-D58 through 2026-12-26, including finalized ordinary-tree rarity and size probabilities, chopping participation, the integrated six-level progression, hidden totems, Tree Index milestones, global leaderboards, Colossal rewards, mutation matrix and coin-pack formula. D59 rejects and removes the proposed base pedestal/showcase system. Earlier guide snapshots remain retired from the active vault workflow. Pet/egg content and unverified map geometry remain open.
+Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and D59-D68 plus delegated decisions D43/D45-D52 and D56-D58/D63-D64. D60-D63 define the separate stump and tree-slot clocks, the fixed 15-second vacancy delay and six per-biome ordinary-rarity tables. D64 defines one globally synchronized 5% Colossal roll at each UTC hour boundary and six biome-native variants with local battle instances on each server. D65 approves the first-session chop-to-plant onboarding path and visible planted-tree social progression. D66 approves a public lobby floor-drop/claim sequence that players may repeat in their own order; the game does not match items or guarantee reciprocity. D67 makes successful planting of a personally return-delivered specimen the Tree Index discovery trigger. Exact lobby-drop lifecycle details remain OPEN under C52. A special first-plant size bonus remains OPEN under C50. Autumn Grove's ordinary Secret species, all Legendary/Mythical species names, Colossal timeout/next-hour cleanup, Colossal HP/fight duration and supplied map/modeler interfaces remain OPEN. D59 continues to reject physical pedestals/showcases. Earlier guide snapshots remain retired.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -42,7 +42,7 @@ Only this guide is the current design authority. Do not use older Master Guide v
 
 **Placeholder title:** Chop A Tree. Roblox, PC and mobile, 6 players per server (D35).
 
-**The hook.** Race the server to rare trees, fight other players for the stump with bats, carry it home to grow it, and complete the Tree Index. Colossal trees are a bonus spectacle, not the headline (decision D25).
+**The hook.** Race the server to rare trees, compete for the physical stump, carry it home, grow it for passive income and build a visible collection. Other players' planted trees make rarity and income progress visible; the Tree Index records discoveries. Colossal events add shared spectacle around this extraction loop. D25's earlier one-hero framing is historical and superseded by D64.
 
 **Identity rule.** The physical extraction and stump-theft loop is the product. Tree income, totems and weather exist to give the stump a reason to matter. A system that competes with extraction for attention is cut or deferred.
 
@@ -86,7 +86,7 @@ This is the change record from the v0.3 PDF. Each row is APPROVED as a v1.0 deci
 | D22 | Speed product rules decided (section 6.2). | Was undecided |
 | D23 | Coin pack rule decided, value ladder fixed (section 6.4). | Was undecided |
 | D24 | Mutation income multipliers and the x40 income ceiling approved at the values in section 5.7. | Was undecided |
-| D25 | Colossal trees are de-emphasised: Should instead of Must, one hero model, 15% of spectacle successes, thumbnail and hook no longer lead with them. | Owner grant |
+| D25 | HISTORICAL — Colossal trees were de-emphasised: Should instead of Must, one hero model, 15% of spectacle successes. | Superseded by D64: six biome-native Colossal variants above Secret and one globally synchronized 5% chance per UTC hour. |
 | D26 | Bloodmoon is an ordinary launch weather at 20% per hour. Not limited, no scarcity. | Was undecided |
 | D27 | Plot size: starts with room for 4 trees, 10 expansions of 2 trees each, up to 24. | Was undecided |
 | D28 | Coin balance is capped at 9 quadrillion. | Number precision |
@@ -102,7 +102,7 @@ D1 to D17 remain as recorded in the vault Decisions note.
 
 **Four in-world shop placements are APPROVED:** Axe Shop, Egg Shop, Speed Multiplier Shop, and Equipment Shop. Only their placement is approved. Shop interfaces, layouts, windows, screen designs and interaction presentation are NOT APPROVED. The purchase-processing functionality is approved as an engineering capability, but every item, contents list, price, and currency must be individually owner-approved unless explicitly final elsewhere in this guide. The separate Robux product catalog is not automatically a fifth physical shop; its physical placement/presentation remains OPEN.
 
-**Track and biomes.** A wooden arch (TO THE WOODS) stands at the top of the lobby, followed by a clearly defined entrance strip and six biomes in order: Mossroot Glade, Emberleaf Woods, Sunscar Dunes, Glimmervault, Moonwhisper Grove, Seraph Haven. The track entrance strip is not a valid bat-combat area. Bat attacks can target players only within biome areas.
+**Track and biomes.** A wooden arch (TO THE WOODS) stands at the top of the lobby, followed by a clearly defined entrance strip and six biomes in order: Woodland, Autumn Grove, Sandstone Valley, Crystal Peaks, Twilight Forest, Heaven's Garden. The track entrance strip is not a valid bat-combat area. Bat attacks can target players only within biome areas.
 
 **Totems.** Totems are removed from the Equipment Shop. Each biome has a hidden totem location in its area. A player who discovers the totem location may buy that biome's totem for a fixed coin price. Tier 1's initial purchase cooldown is 2 hours; higher-biome totems have longer cooldowns. Exact prices, higher-tier cooldown durations and ownership/cap rules are OPEN. Higher biomes provide better totems.
 
@@ -114,21 +114,33 @@ D1 to D17 remain as recorded in the vault Decisions note.
 
 The server owns game outcomes, economy, inventory, progression and persistence. The client sends player intent and displays server-authoritative state. OPEN/DRAFT items below are not implementation authorization by themselves.
 
-**S1 Spectacle Director.** Server. The existing scheduler and Signature/Colossal event selection remain governed by the approved spectacle rules. Event trees are a separate event classification; they are not members of the ordinary Common-to-Secret rarity ladder. The Colossal Tree Event is fully APPROVED as a design and is independently described in S18.
+**S1 Spectacle Director (D64).** Server. At every exact UTC hour boundary (XX:00 UTC), the server derives the one global Colossal roll for that hour from the shared UTC hour key and a fixed server-only seed. The result is identical in every live server; servers do not make independent 5% rolls. The global chance of any Colossal is **5% per UTC hour**. If it succeeds, a second weighted selection chooses one of the six biome-native Colossal variants in §5.13. Every server uses the same hour key, selected variant and event ID, then hosts its own local battle instance at that variant's fixed home-biome event anchor. This is a synchronized schedule, **not one shared cross-server health bar**. The global event ID is derived from the UTC hour key and is the idempotency key for that event's rewards. The approved approximately 20-second arrival warning begins at the hour boundary; the physical tree appears after the warning. A failed roll means no Colossal variant appears anywhere for that UTC hour. The event anchor, clearance and model template must be supplied and validated before the scheduler is enabled. Event timeout/abandonment cleanup remains OPEN under C47.
 
-**S2 Ordinary tree spawning.** Server. Trees spawn on timers, never by client request. Every ordinary tree and pet rarity uses this ordered ladder: **Common → Uncommon → Rare → Legendary → Mythical → Secret**. The exact spawn probabilities, HP multipliers and base-income multipliers for all six tiers require a complete six-tier table and must not be inferred from the old four-tier table. Secret is the distinct highest rarity. A 0.01% Secret chance was given only as an example, not an approved final probability. Event trees are excluded from this ladder.
+**S2 Per-biome tree-slot spawning (D62-D64).** Every biome has server-owned logical tree spawn slots. Each slot may have at most one living ordinary tree. When a tree is chopped and the server confirms its destruction, that slot's vacancy timer starts immediately and runs for a fixed **15 seconds in every biome**. The timer belongs to the logical slot, not the stump. At zero, the server makes exactly one weighted categorical roll from that biome's six ordinary rarity outcomes in §5.6. It then chooses a random valid ordinary spawn candidate from that biome's modeler-authored candidate-marker region, subject to the selected tree's measured footprint and clearance requirements. The replacement may appear at a different physical marker from the tree that was chopped; the logical slot and its timer remain the same. The original tree is never restored. Each slot has its own timer.
+
+The slot timer continues regardless of whether the old stump remains on the ground, is picked up, is carried, is delivered to the lobby or expires. Stump pickup, delivery and expiry do not start, stop, reset or postpone the 15-second timer. The old stump must not be deleted, moved or absorbed by the replacement. Candidate markers must be distributed throughout the permitted biome area, and the server must exclude occupied positions, stump/drop clearance, other trees, structures, players, gates, protected paths and reserved Colossal event arenas. Larger tree models require larger valid clearances. The owner's approximate Mythical-tree footprint target is **5–20% of the usable biome ground area**; the actual footprint is measured from the supplied model's projected bounds, not guessed from height alone. Exact candidate regions, marker count, model bounds and clearances remain map/modeler dependencies.
+
+If no valid candidate can safely fit the selected tree when the 15-second timer ends, the slot remains pending and retries only among newly valid candidates; it must never overlap or destroy a stump, shrink the model or silently substitute a smaller rarity. The map must provide enough candidate space for the maximum supported tree population. Colossal event anchors are separate, fixed positions at the far end of each home biome, in the designated clearing in front of that biome's gate; ordinary spawn candidates must exclude each Colossal arena.
+
+The ordinary roll selects exactly one of **Common, Uncommon, Rare, Legendary, Mythical or Secret**. Every one of these six categories has a non-zero chance in every biome, and each row totals exactly 100%. **Colossal is not part of this ordinary table**; it is the separate globally synchronized hourly event in S1/S18. The Heaven's Garden ordinary Secret species is **Icarus' Promise** under D68; **Tree of Life** remains reserved for its Colossal variant. Autumn Grove's ordinary Secret species name remains OPEN. The server owns every rarity roll and candidate-position selection, and the same table supplies actual odds and displayed odds.
 
 **S3 Chopping and participation — APPROVED rules (D43, D56).** The client sends swing intent only. The server validates equipped axe ownership/tier, cooldown, range, line of sight where applicable, tree-alive state, biome/event eligibility and payload integrity. For ordinary trees, the equipped axe must be at least one tier below the tree tier (`axeTier >= treeTier - 1`). The server derives damage from Config and applies no more than the tree's remaining HP; client-reported damage and overkill never count. A contributor qualifies at 10% of maximum tree HP, using `ceil(maximumHP × 0.10)` as the integer threshold. Only contributors still connected at reward resolution are eligible. The single initial stump award goes to the eligible connected contributor with the most server-applied damage. An exact tie goes to the contributor who first crossed the 10% threshold; a per-tree server action sequence resolves same-tick ties. A disconnected contributor receives no reward or participation credit. If no eligible connected contributor remains, the stump drops unassigned and follows normal carry/theft/expiry rules. Event-tree eligibility remains governed by its event-specific axe/biome rule. Chop echo remains DRAFT and is outside this economy decision.
 
-**S4 Stump lifecycle.** Stump states remain Standing, Dropped, Held and Stored; one stump per player. All stump rarities remain stealable. A stump's uncarried/despawn timer starts immediately when it first becomes Dropped/un-carried. Picking it up stops the timer. Every subsequent drop starts a fresh full timer; time while carried does not count. Current approved lifetimes:
-- Common, Uncommon and Rare stumps: 60 seconds.
-- Valuable stumps (the existing Tier 4+ or event category) and Mythical/Secret stumps: 20 seconds.
-- Legendary ordinary stumps from Tier 4+ biomes fall under the existing Valuable (Tier 4+) classification and therefore use the 20-second Valuable timer. For Legendary stumps in Tiers 1–3, lifetime remains OPEN: the earlier owner wording grouped Legendary with the 60-second group, while the later clarification expressly limited that group to Common, Uncommon and Rare. Do not assign a timer to Tier 1–3 Legendary stumps until clarified.
-When a stump expires, the stump is destroyed and the source tree that produced it does not respawn. Whether the biome spawn slot is permanently removed or may later be replenished by a different tree is OPEN. Hit, death, disconnect and out-of-bounds drops use the same timer-start behavior. A bat-hit pickup by another player is the theft event; death/disconnect are not thefts. Stump expiry and source-tree non-respawn are gameplay rules, not proof that they are implemented.
+**S4 Stump lifecycle.** Stump states remain Standing, Dropped, Held and Stored; one stump per player. All stump rarities remain stealable. The uncarried stump timer and the tree-slot vacancy timer are **separate clocks**.
+
+Current approved stump lifetimes after each drop:
+- Common, Uncommon and Rare: 60 seconds.
+- Legendary at **every biome tier**: **30 seconds** (D60). This overrides the older Tier 4+ Valuable classification for Legendary.
+- Mythical and Secret: 20 seconds.
+- Colossal/event stumps and other event-only Valuable stumps: 20 seconds.
+
+The stump timer starts when the stump becomes Dropped/un-carried, stops while Held/carried, and restarts with a fresh full duration on every later biome drop. Carried time does not count. Bat-hit drops, death, disconnect and out-of-bounds drops use the same timer-start behavior. On expiry, the stump is destroyed; its source tree is not restored. A different tree may already have spawned in the same tree slot because the independent slot timer is not tied to the stump. A replacement tree does not delete, carry, store or reset the prior stump. A bat-hit pickup by another player is the theft event; death/disconnect are not thefts. D66 adds a separate lobby-only public floor-drop state for already-Stored specimens; its lifetime and cleanup are not set by this biome-drop timer and remain OPEN under C52.
 
 **S5 Bats and Greedmark.** Server. A player may bat-hit any other valid player they can see while both are in a valid biome area. The target does not need to be carrying a stump. Players inside the lobby are immune to bat attacks; entering a biome removes that lobby immunity. The entrance strip and lobby are not valid combat areas. Server validation includes cooldown, valid biome boundary, target state, attack range/cone as defined in Config, and **line of sight**. A successful hit applies the approved knockback/ragdoll behavior and drops a stump only when the target is carrying one. The hit victim receives 3 seconds of immunity; a thief receives 2 seconds after pickup. Immunity blocks all incoming bat attacks for that player during the active window, even if the player is not carrying a stump. Only the hit victim and the thief receive their respective immunity; this is not a server-wide shield. Exact overlap behavior when the two immunity windows meet remains OPEN.
 
-**S6 Lobby delivery and inventory.** When a carrier enters the lobby, the carried stump is automatically moved into that player's inventory. No extra delivery interaction is required. The server validates the zone transition and atomically stores the stump. Inventory retains ordinary counts and required special provenance records. Delivery does not directly grant coins. A qualifying first discovery updates the Tree Index. Line-of-sight validation applies to bat combat, not as a substitute for the lobby-zone delivery check.
+**S6 Lobby delivery and inventory.** When a carrier enters the lobby, the carried stump is automatically moved into that player's inventory. No extra delivery interaction is required. The server validates the zone transition and atomically stores the stump. Inventory retains the specimen's immutable provenance, including the player who completed its qualifying biome-to-lobby return. Delivery does not directly grant coins and does not itself unlock the Tree Index; D67 requires that same returner to convert the specimen into a seed and successfully plant it before species/mutation discoveries count. Line-of-sight validation applies to bat combat, not as a substitute for the lobby-zone delivery check.
+
+**D66 Lobby Stump Floor-Drop (Reciprocal Exchange) — APPROVED concept; implementation details OPEN under C52.** After S6 has automatically stored a stump, its owner may voluntarily floor-drop that stored specimen as one public claimable object inside the safe lobby. Another player may claim that exact object into their inventory. Players can create a reciprocal item-for-item sequence by voluntarily repeating separate one-item drops and claims; the game does not pair offers, guarantee the return item, reserve an object for a named recipient, provide an offer window, escrow, matching, market listings, item prices or a fairness/value meter. This is a public floor-drop/claim interaction; players decide whether and how to reciprocate. A dropped object may be claimed by another eligible lobby player; the game does not guarantee recovery. Lobby drop/claim is not a biome delivery, theft, Notorious event or theft-leaderboard event, and it does not transfer the original returner's Tree Index eligibility. Only an already-Stored inventory specimen may be dropped; this cannot bypass extraction or lobby delivery. The exact drop zone, claim/reclaim permissions, inventory-full behavior, expiry/cleanup, warning/confirmation UI and recovery behavior remain OPEN under C52. Any implementation must transfer one unique specimen atomically from inventory to one public object and from that object to one claimant, with server authority and duplicate protection.
 
 **S7 Seed machine.** The seed-machine design remains a later production system; its existing three-second conversion rule and provenance behavior remain subject to the phase plan and current authority. Paid processing skips remain rejected unless separately changed.
 
@@ -140,32 +152,38 @@ When a stump expires, the stump is destroyed and the source tree that produced i
 
 **S12 Speed products (D22/D51).** Existing tiers, prices, 60-active-minute duration and stored-time behavior remain unchanged. A paid 2×/4×/6×/8× tier multiplies Speed Points earned on each completed one-second haul only. It does not directly multiply current WalkSpeed, carrying speed, income, damage or combat outcomes. Points earned during paid time become permanent progression. The server calculates all points; the client cannot choose or grant a multiplier. Purchase UI and live activation remain separately gated.
 
-**S13 Shops and purchases.** Four in-world shop placements are approved: Axe Shop, Egg Shop, Speed Multiplier Shop, Equipment Shop. Shop interfaces are not approved. The server-side purchase capability is approved: server resolves the item and price, checks eligibility and funds, deducts and grants atomically without trusting client-supplied amounts. Only the axe prices and hauling progression prices are declared final by the owner; other item lists/prices remain pending owner review. Totems are not Equipment Shop stock; they are found in biome locations.
+**S13 Shops and purchases.** Four in-world shop placements are approved: Axe Shop, Egg Shop, Speed Multiplier Shop, Equipment Shop. Shop interfaces are not approved. The server-side purchase capability is approved: server resolves the item and price, checks eligibility and funds, deducts and grants atomically without trusting client-supplied amounts. Axe prices, hauling progression prices and the D52 coin-pack grant formula are finalized design values; other item lists/prices remain pending owner review. Product IDs, activation and live grants remain separately gated. Totems are not Equipment Shop stock; they are found in biome locations.
 
 **S14 Totems (D45).** Totems remain hidden in their matching biomes and are purchased there with coins. Ownership and purchase cooldowns are per-player. A purchased copy is permanent; each player may own up to two copies of each biome totem. The cooldown starts after purchase and is personal per totem. Final prices, income bonuses and cooldowns are in §5.12. Each copy can affect up to six matching-tier trees in the owner's plot when those trees are within its configured coverage radius. Same-tier overlap counts once per tree. Totem bonuses are personal and do not affect another player's plot. Offline extensions do not add; only the highest owned extension applies, for a maximum 10-hour offline-credit window. Size luck and mutation chance remain removed. Exact world positions and radius dimensions require later spatial validation against the repaired map.
 
 **S15 Mutations and weather (D24, D49, D57).** A tree may have different mutation types; each type applies once per specimen and distinct types multiply. The complete rarity-specific matrix is in §5.7. The full income-modifier product `rarity × size × mutation product × (1 + applicable totem bonus)` is capped at 40×. The cap is applied after all these modifiers are multiplied together. A Celestial Colossal specimen is event-exclusive and uses the fixed combined Colossal-base × locked Gigantic-size × Celestial factor of 37.5×; ordinary weather mutations do not also apply to that specimen. Notorious is assigned after two qualifying completed thefts of the same specimen. A qualifying theft requires a successful bat-hit transfer followed by successful lobby delivery. Each unordered player pair contributes at most one counted theft per rolling 30-minute period, in either direction; physical theft remains possible during the cooldown, but Notorious and leaderboard progression credit do not increase. Weather luck remains separate from mutation income.
 
-**S16 Tree Index and Pet Index (D46).** The Tree Index records species and mutation types separately when a player successfully secures a stump through lobby delivery. A stolen specimen counts for the player who delivers it. First-discovery UTC timestamps persist and are never overwritten. Overall Tree Index completion counts each distinct launch species once and each distinct launch mutation type once; it does not count every species × mutation combination. The UI may show separate species and mutation sub-progress, but the 25%, 50%, 75% and 100% rewards use one combined overall percentage. The launch denominator is frozen. Later additions use a new versioned collection and do not reduce prior completion or reset earned claims. Milestone rewards equal 30, 60, 120 and 240 minutes of reward-income basis respectively; `rewardCoins = floor(rewardIncomeBasisPerSecond × 60 × rewardMinutes)`, where reward-income basis is the greater of current total passive income and base income for the player's highest owned axe tier. Free rewards are clipped to available room under the 9-quadrillion balance cap and are not queued. Pet Index presentation remains approved; pet content, species, abilities, passive values, hatch contents and designs remain owner-led OPEN production.
+**S16 Tree Index and Pet Index (D46, D67).** The Tree Index records species and mutation types separately only after the same player who successfully carried a specimen from a biome into the lobby converts that specimen into a seed and successfully plants it in their own plot. The confirmed planting is the discovery trigger; delivery alone and seed conversion alone do not count. A stolen specimen can qualify for the player who actually carries it into the lobby, provided that same player later converts and plants it. The returner's qualification stays attached to the unique specimen through seed conversion and lobby floor-drop/claim; another player who claims an exchanged specimen may still convert and plant it for normal gameplay/income, but does not receive Tree Index credit for that specimen. Floor-drop/claim never transfers the qualifying-returner identity. Species and mutation types are separate discoveries; one planted specimen with multiple distinct mutation types can unlock its species plus each previously undiscovered mutation type. First-discovery UTC timestamps persist and are never overwritten. Overall Tree Index completion counts each distinct launch species once and each distinct launch mutation type once; it does not count every species × mutation combination. The UI may show separate species and mutation sub-progress, but the 25%, 50%, 75% and 100% rewards use one combined overall percentage. The launch denominator is frozen. Later additions use a new versioned collection and do not reduce prior completion or reset earned claims. Milestone rewards equal 30, 60, 120 and 240 minutes of reward-income basis respectively; `rewardCoins = floor(rewardIncomeBasisPerSecond × 60 × rewardMinutes)`, where reward-income basis is the greater of current total passive income and base income for the player's highest owned axe tier. Free rewards are clipped to available room under the 9-quadrillion balance cap and are not queued. Pet Index presentation remains approved; pet content, species, abilities, passive values, hatch contents and designs remain owner-led OPEN production.
 
 **S17 Global leaderboards (D47).** Four permanent global boards remain: highest permanent WalkSpeed, most stumps carried, most stumps stolen and highest current passive income (coins/second). Speed uses the D51 permanent WalkSpeed curve, excluding temporary paid-time multiplier and carrying slowdown; points permanently earned during paid time remain part of the player's actual progression. Carried count increases once per player per unique stump ID after successful lobby delivery. Stolen count increases only after a valid bat-hit transfer and successful lobby delivery, subject to D57. Passive income is the current server-calculated total of planted-tree income, including rarity, size, mutation and applicable totem modifiers, but excluding offline extensions. Equal scores share rank. Permanent counters update only on increase; current income is refreshed after relevant plot changes and throttled to at most one write per player per 60 seconds, plus join/leave reconciliation. Use server-owned global OrderedDataStores. No server challenges or seasonal reset.
 
 **S18 Event types.**
 
-**Colossal Tree Event — APPROVED final event content, Phase 4 / Should.** Colossal is an event classification, not an ordinary Common-to-Secret rarity. Its approved content and presentation are:
-- A large hero-tree silhouette that is clearly distinct from ordinary tree spawns.
-- One arrival warning roughly 20 seconds before spawn, using a ground tremor and visible beam/pillar plus the approved strong audio cue.
-- Five event-tree damage/presentation stages: arrival; bark damage at 70% remaining HP; branch damage at 40%; root damage at 15%; collapse.
-- A dramatic collapse/fall and a valuable Colossal stump with a visible column beam.
-- One Tree of Life hero model and one shared Colossal kit. No per-biome Colossal hero variants.
-- Event HP is calculated at spawn from eligible players' combined damage rate, target time and engagement factor using §5.13. Eligibility follows the event's approved axe-tier/biome rule.
-- Colossal event content is not assigned a Common, Uncommon, Rare, Legendary, Mythical or Secret ordinary rarity.
+**Six Colossal Tree Events — APPROVED (D64), event-only grade above Secret.** The six variants and all rarity/income/event-HP values are detailed in §5.13. Each UTC hour has one globally synchronized 5% chance roll. If it succeeds, the conditional variant table selects one result; every live server derives the same result and event ID and spawns its own local battle copy at the fixed home-biome event anchor. There is no per-server independent reroll and no shared cross-server health bar. The six event variants are:
 
-**Colossal rewards (D48).** A participant qualifies at 10% of maximum event HP in server-applied damage and must remain connected at reward resolution. Each eligible participant receives a shared base reward equal to 10 minutes of reward-income basis, plus a personal contribution bonus of up to 20 minutes: `bonusMinutes = 20 × participantAppliedDamage / highestEligibleAppliedDamage`. Coins are `floor(rewardIncomeBasisPerSecond × 60 × (10 + bonusMinutes))`; reward-income basis is the greater of current total passive income and base income for the player's highest owned axe tier. One physical Colossal stump/specimen is awarded to the highest-damage eligible connected contributor using the D43 tie-break. The single specimen carries Celestial and is not cloned to every participant. Other eligible participants receive the shared coin reward and event participation credit. Each unique event grants at most once per player; later events may reward the same player again.
+- Woodland — **The Mother Tree**.
+- Autumn Grove — **The Crimson Harvest**.
+- Sandstone Valley — **The Living Oasis**.
+- Crystal Peaks — **The Crystal Heart**.
+- Twilight Forest — **The Nightwing Bloom**.
+- Heaven's Garden — **Tree of Life**, the rarest and highest-income Colossal.
 
-**Reward distribution is finalized:** the shared reward is the coin reward and participation credit for every eligible contributor; the physical Celestial specimen remains a single object assigned to the highest eligible contributor. No participant receives a duplicate specimen.
+Colossal is never an ordinary Common-to-Secret spawn outcome. Icarus' Promise is the Heaven's Garden ordinary Secret species; Tree of Life remains the Heaven's Garden Colossal. Each variant has a fixed event anchor at the far end of its biome, in front of the gate. Target projected footprint grows from 30% of usable biome area in Woodland to 40% in Heaven's Garden. Owner/modelers provide the actual models, anchors and clearance; no assets or map placements are generated by AI.
+
+The approximately 20-second warning, five presentation stages (arrival, bark at 70% remaining, branches at 40%, roots at 15%, collapse), dramatic fall and visible stump beam remain. Colossal event health and fight duration remain OPEN in §5.13 and are not inferred from ordinary tree values.
+
+**Colossal rewards (D48, D61, D64).** The existing 10% maximum event HP contribution threshold, connected-at-resolution requirement, shared 10 income-minute base reward, up-to-20-minute contribution bonus and reward formula remain unchanged. One physical event specimen per local server event instance is dropped approximately 1–2 meters in front of the highest-damage eligible connected contributor using D43 tie-break; it remains contestable, is not auto-awarded and is never cloned within that instance. The global UTC-hour event ID prevents a player from claiming the same event's rewards more than once across server hops. Colossal stump uncarried lifetime remains 20 seconds.
+
+The event-end/abandonment timeout and next-hour overlap behavior remain OPEN (C47); do not enable the recurring scheduler until resolved.
 
 Other event types retain their separately marked statuses.
+
+
 
 **S19 Eggs and pets.** Egg Shop is officially included and its placement is approved. Approved egg category names and rarity mapping: Wild—Common; Enchanted—Uncommon; Ancient—Rare; Primal—Legendary; Mystic—Mythical; Eternal—Secret. Egg names and category mappings are approved. Egg visual designs do not exist yet. Egg contents and pet contents/designs/abilities/passives are OPEN for owner-led production. Do not invent or add draft content suggestions in this section. The six-tier rarity ladder also applies to pets. Egg/pet currency, price, odds and specific acquisition details remain OPEN pending the owner's content and policy decisions.
 
@@ -203,31 +221,50 @@ Start with room for 4 trees. Ten expansions, each adds room for 2 trees (4 to 24
 ### 5.5 Tiers
 | Tier | Biome | Tree HP | Base rate per second (Common, Small) |
 |---|---|---|---|
-| 1 | Mossroot Glade | 50 | 1 |
-| 2 | Emberleaf Woods | 150 | 125 |
-| 3 | Sunscar Dunes | 450 | 15,625 |
-| 4 | Glimmervault | 1,350 | 1.95 million |
-| 5 | Moonwhisper Grove | 4,050 | 244 million |
-| 6 | Seraph Haven | 12,150 | 30.5 billion |
+| 1 | Woodland | 50 | 1 |
+| 2 | Autumn Grove | 150 | 125 |
+| 3 | Sandstone Valley | 450 | 15,625 |
+| 4 | Crystal Peaks | 1,350 | 1.95 million |
+| 5 | Twilight Forest | 4,050 | 244 million |
+| 6 | Heaven's Garden | 12,150 | 30.5 billion |
 
 ### 5.6 Tree and pet rarity tiers, sizes (D39, D58)
 
-The approved rarity order for both trees and pets is:
+The approved ordinary rarity order for trees and pets is:
 
 **Common → Uncommon → Rare → Legendary → Mythical → Secret**
 
-Secret is the highest ordinary rarity. The following tree spawn, health and base-income values are finalized under the owner's 2026-12-26 delegation. The six tree spawn probabilities sum to 100%.
+Secret is the highest ordinary rarity. The finalized tree HP and base-income multipliers remain:
 
-| Rarity | Tree spawn probability | Tree HP multiplier | Base-income multiplier |
-|---|---:|---:|---:|
-| Common | 61% | ×1.00 | ×1.00 |
-| Uncommon | 25% | ×1.25 | ×1.25 |
-| Rare | 10% | ×1.50 | ×1.75 |
-| Legendary | 3% | ×2.00 | ×2.50 |
-| Mythical | 0.9% | ×3.00 | ×3.50 |
-| Secret | 0.1% | ×4.00 | ×5.00 |
+| Ordinary rarity | Tree HP multiplier | Base-income multiplier |
+|---|---:|---:|
+| Common | ×1.00 | ×1.00 |
+| Uncommon | ×1.25 | ×1.25 |
+| Rare | ×1.50 | ×1.75 |
+| Legendary | ×2.00 | ×2.50 |
+| Mythical | ×3.00 | ×3.50 |
+| Secret | ×4.00 | ×5.00 |
 
-These are tree values only. Pet hatch probabilities, species, pet-benefit multipliers and pet content remain owner-led OPEN production; no pet odds or benefits are inferred from tree rarity values.
+**Per-biome ordinary tree replacement probabilities (D63):** the table is the chance of each exact ordinary rarity when one vacant tree slot completes its 15-second timer. Each roll returns exactly one result; the percentages are not independent checks.
+
+| Biome tier | Biome | Delay | Common | Uncommon | Rare | Legendary | Mythical | Secret | Total |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | Woodland | 15 s | 61.000% | 25.000% | 10.000% | 3.000% | 0.900% | 0.100% | 100.000% |
+| 2 | Autumn Grove | 15 s | 59.942% | 25.303% | 10.425% | 3.221% | 0.995% | 0.114% | 100.000% |
+| 3 | Sandstone Valley | 15 s | 58.892% | 25.584% | 10.848% | 3.450% | 1.097% | 0.129% | 100.000% |
+| 4 | Crystal Peaks | 15 s | 57.852% | 25.844% | 11.268% | 3.685% | 1.205% | 0.146% | 100.000% |
+| 5 | Twilight Forest | 15 s | 56.823% | 26.083% | 11.685% | 3.926% | 1.319% | 0.164% | 100.000% |
+| 6 | Heaven's Garden | 15 s | 55.803% | 26.301% | 12.098% | 4.174% | 1.440% | 0.184% | 100.000% |
+
+**Calculation method.** D58's previous Common-to-Secret values are reused only as the Tier 1 calibration weights, not as one global spawn table: B = [61, 25, 10, 3, 0.9, 0.1]. For biome tier b = 1..6, set F(b) = 1 + 0.03 × (b − 1). For rarity index r = 0..5 (Common = 0, Secret = 5), calculate rawWeight(b,r) = B(r) × F(b)^r, then normalize: P(b,r) = 100 × rawWeight(b,r) / sum(all six raw weights in biome b). The five non-Common results are rounded to 0.001 percentage point; Common is the remainder so the displayed row totals exactly 100.000%.
+
+**Server roll precision.** Store the six probabilities as integer tickets out of **100,000** (ticketCount = percentage × 1,000). Sum the ticket counts in each row and assert the total is exactly 100,000. Use one server-owned Random draw from 1 to 100,000 and cumulative ticket ranges to select one rarity. The same data source must supply the odds display. Do not run six separate percentage checks, roll on the client, or silently substitute another rarity when an approved template is missing.
+
+**Rarity chase interpretation.** A chance is per completed tree-slot replacement roll, not a guaranteed number of minutes. For an outcome with per-roll chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; the 90th-percentile roll count is ceil(log(0.10) / log(1 − p)), and the 99th percentile uses 0.01. For example, Secret is 1 in 1,000 at Woodland (p90 2,302 rolls; p99 4,603) and about 1 in 543 at Heaven's Garden (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on how quickly players chop trees and how many spawn slots are active.
+
+**Colossal is separate.** It is not a seventh ordinary rarity and is excluded from every row above. D64 replaces the old server-local check: the one global 5% roll is derived at each exact UTC hour boundary, then a conditional six-variant table chooses the home biome. The chance of each variant per UTC hour is shown in §5.13; the six chances sum to 5%.
+
+Pet hatch probabilities, species and pet-benefit multipliers remain owner-led OPEN production; no pet odds or benefits are inferred from tree spawns.
 
 | Size | Income multiplier | Base probability (Luck ×1) | Luck ×2 probability |
 |---|---:|---:|---:|
@@ -253,7 +290,7 @@ Ordinary mutation multipliers apply to the tree's base income and stack multipli
 | Crimson | ×4.00 | ×4.30 | ×4.60 | ×4.90 | ×5.20 | ×5.50 |
 | Notorious | ×1.25 | ×1.30 | ×1.35 | ×1.40 | ×1.45 | ×1.50 |
 
-The Common column is already owner-approved under D24. The additional rarity-specific values are finalized under the owner's 2026-12-26 delegation. Notorious is assigned after two qualifying completed thefts of the same specimen, subject to D57. Celestial is not an ordinary matrix row: it is exclusive to the Colossal specimen and has the fixed ×37.5 combined Colossal-base × locked Gigantic-size × Celestial factor described in S15/S18. Weather luck remains an independent size-roll input, not a mutation income multiplier.
+The Common column is owner-approved under D24. The additional rarity-specific values are finalized under the 2026-12-26 delegation. Notorious is assigned after two qualifying completed thefts of the same specimen, subject to D57. Celestial is not an ordinary mutation-matrix row: it is exclusive to Colossal specimens. Its locked combined event factor varies by home-biome variant, from ×37.5 (The Mother Tree) through ×53.125 (Tree of Life), as defined in §5.13 and D64; it is not one universal ×37.5 factor. These event factors remain outside the ordinary-tree ×40 cap. Weather luck remains an independent size-roll input, not a mutation income multiplier.
 
 
 ### 5.8 Axes
@@ -319,11 +356,51 @@ Totems are hidden in their matching biome and purchased with coins at the discov
 Each copy can affect up to six matching-tier trees in the owner's plot within its configured coverage radius. A tree receives its matching-tier bonus only once even when two same-tier copies overlap. Totem effects are personal and never affect another player's plot. Offline extensions do not stack; only the highest owned extension applies, for a maximum 10-hour offline-credit window. Size luck and mutation chance remain removed. The six-tree figure is a maximum coverage cap, not proof that the repaired map geometry provides six covered trees; exact locations and radius dimensions require Studio spatial validation.
 
 
-### 5.13 Spectacle, Colossal Event and reward numbers (D48)
+### 5.13 Six Colossal Trees, Event HP and Rewards (D48, D61, D64)
 
-The existing Colossal event HP model remains: `eventHP = targetTime × combinedDamagePerSecondOfEligiblePlayers × engagementFactor`. Target time is 75 seconds and engagement factor is 0.6 unless changed by measured, owner-approved evidence. The former four-player/Obsidian example produces 81,000 HP.
+Colossal is a rare, event-only tree grade **above all six ordinary rarities**. It is not a seventh ordinary tree rarity and does not appear in the ordinary tree-slot table. There are six biome-native Colossal identities, one for each biome. All servers derive one shared result at each UTC hour boundary: first a **5% chance of any Colossal**, then a conditional weighted selection of its variant.
 
-A participant qualifies at 10% of maximum event HP in server-applied damage and must remain connected at resolution. Each eligible participant receives 10 minutes of reward-income basis as the shared base, plus up to 20 minutes as a contribution bonus: `bonusMinutes = 20 × participantAppliedDamage / highestEligibleAppliedDamage`. `rewardCoins = floor(rewardIncomeBasisPerSecond × 60 × (10 + bonusMinutes))`; reward-income basis is the greater of current total passive income and base income for the player's highest owned axe tier. The base reward is granted in full to each eligible participant; it is not divided from a finite server pool. One physical stump/specimen goes to the highest-damage eligible connected contributor under the D43 tie-break. The single specimen carries Celestial and is not cloned. Each unique event grants at most once per player; later events may reward the same player again.
+### Global event and variant probabilities
+
+| Biome tier | Home biome | Colossal variant | Share if a Colossal event succeeds | Actual chance per UTC hour | Colossal base-income multiplier | Final locked specimen multiplier | Target footprint of usable biome area | HP factor |
+|---:|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | ×37.500 | 30% | ×1.00 |
+| 2 | Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | ×40.625 | 32% | ×1.05 |
+| 3 | Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | ×43.750 | 34% | ×1.10 |
+| 4 | Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | ×46.875 | 36% | ×1.15 |
+| 5 | Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | ×50.000 | 38% | ×1.20 |
+| 6 | Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** | **×1.25** |
+| | **Total** | | **100%** | **5.00%** | | | | |
+
+The “actual chance per UTC hour” is the global 5% chance multiplied by the conditional share. The six variants are ordered from the least rare/least valuable Colossal to the rarest/highest-income Colossal. **Tree of Life is the rarest and highest-income Colossal**, reserved for Heaven's Garden. These are event variants of one Colossal grade, not additional ordinary rarities.
+
+### Synchronized UTC roll
+
+Define the hour key as the Unix timestamp of the start of the current UTC hour: hourKey = floor(serverUnixTime / 3600) × 3600. Every server uses the same hour key, the same fixed server-only seed/salt and the same deterministic roll algorithm. That makes every server calculate the same global success/failure and the same selected variant, including after a server restart. Do not use each server's unseeded RNG, local timezone or device clock. The global event ID is stable for that UTC hour (for example, Colossal:<hourKey>). The server starts the approved approximately 20-second warning at XX:00 UTC and spawns the chosen variant at its home-biome fixed event anchor after the warning. Servers host separate local battle instances of the same globally selected event; damage/health is not shared between servers. Persist/validate a player's reward claim against the global event ID so hopping servers cannot grant the same event reward twice. Exact implementation and idempotency require review against the existing profile/session-lock architecture before code is written.
+
+### Fixed Colossal spawn location and model footprint
+
+Each biome reserves one **fixed Colossal event anchor at the far end of the biome, in front of its exit gate**, in a dedicated event clearing. The selected variant uses only its home biome's anchor; it is never placed at a random ordinary-tree marker. The model's target projected ground footprint is the percentage in the table, measured against the usable ground area of that biome. This is an owner/modeler scale target, not proof that the unrepaired map can fit it. Keep the player approach, attack perimeter, escape route and gate access navigable around the model. Reserve the entire event footprint so ordinary tree candidates cannot occupy it. Model bounds, gate clearance, terrain fit and mobile performance remain unverified until the repaired map and actual model are supplied.
+
+### Colossal base income
+
+A delivered/planted Colossal specimen uses its **home biome's Common Small base income rate** and the variant's Colossal base-income multiplier in the table, then the locked Gigantic size and Celestial event factor:
+
+ColossalIncomePerSecond = 125^(homeBiomeTier − 1) × ColossalBaseMultiplier × 5 × 2.5
+
+The final locked specimen multipliers are therefore ×37.5, ×40.625, ×43.75, ×46.875, ×50.0 and ×53.125. Celestial remains exclusive to the Colossal specimen. Ordinary weather mutations, ordinary size rolls, mutation stacking and totem bonuses do not additionally apply to this locked event specimen. The ordinary-tree ×40 complete-modifier cap remains unchanged for ordinary trees; Colossal uses its separately defined event formula and is not clipped by that ordinary cap. No other Colossal bonuses or passives are implied.
+
+At the current Heaven's Garden Common Small base rate (125^5 = 30,517,578,125 coins/second), Tree of Life's ×53.125 locked factor is approximately **1.621 trillion coins/second**. This is an intentionally exceptional endgame value and an economy-inflation risk that must be monitored in progression simulation and playtests before release.
+
+### Colossal health and fight duration — OPEN
+
+The owner wants the Colossal encounter to feel like a substantial 10–20-minute group event. Exact event health, contribution limits and completion-time values are not finalized in this design record. Do not infer Colossal HP from ordinary tree HP, ordinary rarity multipliers or income multipliers. The combat specification must be separately reviewed before any event-damage tuning is accepted. Keep the Colossal scheduler fail-closed until event health, completion/timeout behavior and map/model interfaces are approved.
+
+### Arrival, completion and physical specimen
+
+The approved approximately 20-second warning, five event presentation stages (arrival; bark at 70% remaining HP; branches at 40%; roots at 15%; collapse), dramatic fall and visible stump beam remain. After defeat, one physical Colossal specimen for that local server event instance drops approximately 1–2 meters in front of the highest-damage eligible connected contributor using the D43 tie-break. The contributor determines the drop position, not guaranteed possession. It remains contestable and follows normal carry/delivery; it is not automatically inserted into inventory and is never cloned within that event instance. Its uncarried stump lifetime remains 20 seconds (D60). The existing D48 coin reward and 10% contribution eligibility rules remain unchanged; global event ID is used for idempotent per-player claims.
+
+The event expiration/abandonment timeout and behavior at the next hourly boundary remain OPEN (C47). Do not overlap unresolved Colossal events or enable the recurring event scheduler until cleanup behavior is finalized.
 
 Daily/weekly goal reward numbers remain separate from Colossal event rewards and global leaderboards.
 
@@ -401,9 +478,9 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | speedBoost, luckBoost | Active tier or luck and remaining time |
 | purchases | Recent PurchaseIds, saved with each grant |
 | stumps, seeds | Counts per species |
-| specimens | Records for special items |
+| specimens | Unique specimen records and provenance, including the player who completed the qualifying biome-to-lobby return; preserve this qualifying-returner identity through inventory, floor-drop/claim, seed conversion and planting (D67). The actual serialized field name remains subject to profile-schema inspection. |
 | plot | Expansion level, planted specimens and totems |
-| treeIndex | Per-tree discovery state and first-unlocked UTC timestamp; lifetime collection history |
+| treeIndex | Species/mutation discovery records and first-unlocked UTC timestamps; written only after successful planting of the specimen by its qualifying returner (D67) |
 | petIndex | Logical placeholder for owner-defined pet discovery/equipment records; species/content/passives are OPEN owner-led production, so no fabricated entries or migration assumptions |
 | goals, season | Progress, season id and points |
 | queue | Seed machine queue |
@@ -460,10 +537,10 @@ No system stops every exploiter. The goal is to detect, correct and make cheatin
 
 ### 7.6 Analytics
 One server-side wrapper. The platform limit is 120 + 20 x CCU requests per minute, so log transactions and aggregates, never per-second ticks.
-- **Onboarding funnel:** 1 joined, 2 first swing, 3 first tree felled, 4 stump picked up, 5 reached the lobby, 6 first seed converted, 7 first tree planted, 8 bought the Stone axe, 9 first training session, 10 took part in a spectacle, 11 first stump stolen or lost.
+- **Onboarding funnel:** 1 joined, 2 starter Axe equipped, 3 first axe swing, 4 first tree felled, 5 first stump picked up, 6 first lobby delivery, 7 first seed converted, 8 first tree planted, 9 bought the Stone axe, 10 first training session, 11 took part in a spectacle, 12 first stump stolen or lost.
 - **Economy:** sources TreeIncome (aggregated), OfflineEarnings, GoalReward, CoinProduct; sinks AxeShop, Station, RunMultiplier, Totem, Expansion.
 - **Progression:** path AxeTier, levels 1 to 6.
-- **Custom (at most 100 names):** TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, IndexTreeDiscovery, IndexPetDiscovery, ShopOpened, ProductPrompted, ProductGranted, BoostActivated, BoostExpired, GoalClaimed.
+- **Custom (at most 100 names):** FirstAxeEquipped, TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, IndexTreeDiscovery, IndexPetDiscovery, ShopOpened, ProductPrompted, ProductGranted, BoostActivated, BoostExpired, GoalClaimed.
 - **Health:** a sampled server memory event, and the Error Report checked one hour after every publish.
 
 ## 8. Content
@@ -474,21 +551,21 @@ Status of every asset is Not started unless the Script Registry or an asset reco
 
 | Tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret | Hidden biome totem |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Mossroot Glade | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | Elder Mossroot | Mossroot Idol |
-| 2 | Emberleaf Woods | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | Phoenix Bough | Emberleaf Pillar |
-| 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab | Sunscar Obelisk |
-| 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus | Glimmervault Spire |
-| 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew | Moonwhisper Shrine |
-| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Tree of Life | Seraph Crown |
+| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot | Mossroot Idol |
+| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN | Emberleaf Pillar |
+| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun | Sunscar Obelisk |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown | Glimmervault Spire |
+| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight | Moonwhisper Shrine |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise | Seraph Crown |
 
-The owner has not supplied Legendary or Mythical tree names. Leave those cells OPEN; do not invent species names. Colossal event trees are separate event content, not an ordinary rarity column.
+Legendary and Mythical ordinary species names remain OPEN across all six biomes. The Autumn Grove ordinary Secret species name also remains OPEN. D68 approves these ordinary Secret names: Woodland — **The Worldroot**; Sandstone Valley — **The Sunken Sun**; Crystal Peaks — **The Shattered Crown**; Twilight Forest — **Evernight**; Heaven's Garden — **Icarus' Promise**. **Tree of Life** remains reserved for the Heaven's Garden Colossal event variant and must not appear in the ordinary Secret roster. Colossal event trees are separate event content, not an ordinary rarity column.
 
 ### 8.2 Visual standard by rarity
 
 Common: shared kit mesh per biome and low-cost ambient effects. Uncommon: shared base mesh with distinct canopy material and one small particle. Rare: unique silhouette and restrained glow/fall effects. Legendary and Mythical: visual/attribute/effect standards OPEN until owner content is supplied. Secret: the highest distinct rarity, with the strongest unique visual design, attributes/passive treatment and overall VFX package; exact species-specific design remains open. Colossal event trees use their separate approved event-hero model/stage treatment and are not Secret rarity.
 
 ### 8.3 Items and progression
-Axes: Basic, Stone, Arcane, Obsidian, Supreme, Amber (final coin-only prices in §5.8). Hauling/speed: one integrated permanent six-level upgrade path; fixed 1-second haul interval; no separate Run Multiplier track. Exact six-level cost/output table is not yet present in the vault. Totems: six biome-specific hidden purchase points, not Equipment Shop stock. Four approved building placements: Axe Shop, Egg Shop, Speed Multiplier Shop, Equipment Shop. Shop UI is not approved. Starter bat and shovel remain free; plot includes fence, planting ground and Expand Plot signboard. Seed machines and hauling stations remain deferred from the current map batch.
+Axes: Basic, Stone, Arcane, Obsidian, Supreme, Amber (final coin-only prices in §5.8). Hauling/speed: one integrated permanent six-level upgrade path; fixed 1-second haul interval; no separate Run Multiplier track. Exact six-level cost/output table is not yet present in the vault. Totems: six biome-specific hidden purchase points, not Equipment Shop stock. Four approved building placements: Axe Shop, Egg Shop, Speed Multiplier Shop, Equipment Shop. Shop UI is not approved. Starter bat and shovel remain free; plot includes fence, planting ground and Expand Plot signboard. Under D65, the owner/modeler placement schedule includes one seed-conversion machine in front of each plot/base (the existing D4 arrangement) and the corresponding hauling station on the opposite side of that machine. The first-session path uses these supplied assets; engineering binds systems only after the owner/modeler assets and interfaces are inspected. D36's earlier deferral is superseded only for these onboarding-required machines/stations. The four shop building placements remain approved by D53; shop UI is still not approved.
 
 ### 8.4 Mutation looks
 Thunderstorm / Stormbark: blue storm, lightning, electric veins. Bloodmoon / Crimson: red sky and moon, red foliage. Midas Rain / Gilded: golden rain, metallic leaves. Galewind / Windborne: swirling wind, drifting leaves. Stolen twice or more / Notorious: chain wraps and scarred bark. Colossal stump / Celestial: stars and a luminous canopy.
@@ -528,6 +605,22 @@ Design for the phone first, then check on PC. Baseline test phone: Infinix Smart
 - Audio cue inventory in Content Registry is approved for asset production. Actual audio assets/IDs and integration are not yet complete. Chop echo is local-only and remains DRAFT for sound design.
 - Performance, mobile responsiveness and live behavior must be tested; design approval is not implementation evidence.
 
+### 9.1 First-session onboarding and social progression visibility (D65)
+
+For a first-time player, the intended path is:
+1. Spawn in the lobby facing the front-gate/biome entrance.
+2. Show the starter Basic Axe (the wooden starter axe), the free bat and inventory HUD immediately. Highlight the Axe slot until the player selects it and the server confirms that the axe is equipped.
+3. Show one world pointer to an available tree in Woodland. The player must complete the first chop rather than being given a free specimen.
+4. Guide the player to pick up and carry the stump into the lobby. The existing S6 rule automatically stores it on lobby entry.
+5. Guide the player to their assigned plot, the seed-conversion machine, and the first planting. The existing stump-to-seed conversion duration remains 3 seconds. Complete onboarding only after the server confirms the planted tree.
+6. After planting, make the hauling station the first optional exploration prompt. It is positioned on the opposite side of the seed-conversion machine. The four shops, Tree Index and Pet Index should be discovered through optional contextual tips, not a mandatory tour.
+
+Use one objective and one pointer at a time. The first meaningful reward should arrive within the first 60 seconds. Completing the entire chop-to-plant path within 60 seconds is a target to validate against real route length, tree availability and mobile playtests; do not claim it is achieved until measured. A new-player first tree must be reliably available without silently creating a second copy or bypassing normal server authority. Tutorial save/resume/skip behavior and exact first-target availability are implementation specifications still to be completed.
+
+**Social progression:** other players' planted trees should provide visible status. Visitors should be able to identify a planted tree's rarity and inspect its truthful, server-calculated passive income per second. This uses the existing planted-tree/plot system; it does not reintroduce D59 physical pedestals. The exact in-world inspection presentation remains to be specified and approved. The display is actual game income, not an invented trade price or guaranteed exchange value.
+
+**D66/D67 follow-on rules:** D66 approves the public lobby floor-drop/claim sequence described under S6; players may repeat separate handoffs, but the game does not match the exchange or guarantee a return item. C52 keeps the detailed drop/claim lifecycle and player-facing warning open. D67 makes confirmed planting by the original qualifying returner the Tree Index trigger; a floor-drop claimant receives no Index credit from that specimen. The guaranteed/boosted Large/Gigantic first-plant bonus remains OPEN under C50, and existing size odds remain active.
+
 ## 10. Growth and live operations
 
 The extraction loop remains the game's core. The global leaderboard system is approved with four boards: most speed, most stumps carried, most stumps stolen, and highest total passive income (coins/second). These boards rank players globally across servers. The former seasonal/weekly/server challenge ranking package is superseded; server challenges are not included for now.
@@ -542,7 +635,7 @@ Daily/weekly goals and event-calendar framework are separate from the removed se
 
 ### 11.1 Phase overview
 
-> **Owner work-order override (2026-12-18, updated by D53 on 2026-12-21):** Build the repaired map's lobby, all six biome groups and exactly six plots. Four shop building placements (Axe, Egg, Speed Multiplier, Equipment) are now approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred. Shop UI/interfaces are not approved. Map import and visual acceptance are separate from gameplay-system completion.
+> **Owner work-order override (2026-12-18, updated by D53 and D65 on 2026-12-27):** Build the repaired map's lobby, all six biome groups and exactly six plots. Owner/modelers also schedule the approved physical seed-conversion machines (one in front of each plot/base under D4) and hauling stations (on the opposite side of the corresponding seed-conversion machine under D65), because both are required for the approved first-session chop-to-plant path. The four shop building placements (Axe, Egg, Speed Multiplier, Equipment) remain approved for owner/modeler scheduling under D53. Shop UI/interfaces are not approved. Map import, supplied asset compatibility and visual acceptance remain separate from gameplay-system completion. D38 asset ownership remains unchanged.
 
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
@@ -557,7 +650,7 @@ Daily/weekly goals and event-calendar framework are separate from the removed se
 Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every phase passes a baseline-phone check before exit. The repaired launch map's six visual biome groups are included in the owner-prioritized world foundation. Full gameplay behavior and polish in every biome remain separate work and are not proven by map integration.
 
 **Phases 1 to 5 in one line each.**
-- **Phase 1:** S2 to S8, S10, scripted Secret tree and rival, first-session flow, mobile HUD, with Mossroot Glade as the first playable biome. The map foundation must still contain all six repaired-map biome groups and six plots. Kill criteria (APPROVED): at the six-player-per-server playtest, stop and fix if the median tester has not completed one chop-to-plant loop in 5 minutes, fewer than half ask to keep playing after 10 minutes, fewer than half of valuable-stump carriers call the fight fair, or the Infinix Smart 9 stays under 30 FPS after one optimisation pass. Also no duplicated stumps.
+- **Phase 1:** S2 to S8, S10, scripted Secret tree and rival, first-session flow, mobile HUD, with Woodland as the first playable biome. The map foundation must still contain all six repaired-map biome groups and six plots. Kill criteria (APPROVED): at the six-player-per-server playtest, stop and fix if the median tester has not completed one chop-to-plant loop in 5 minutes, fewer than half ask to keep playing after 10 minutes, fewer than half of valuable-stump carriers call the fight fair, or the Infinix Smart 9 stays under 30 FPS after one optimisation pass. Also no duplicated stumps.
 - **Phase 2:** S4 and S5 edge cases, disconnect handling, entrance strip, rejoin saves, up to six concurrent players. No duplication or loss across all cases; griefing reports reviewed.
 - **Phase 3:** Six coin-only axes; integrated six-level permanent hauling/speed progression with fixed one-second haul interval; plot expansion; hidden biome totems; full biome gameplay kits; approved paid Speed/Coin/Luck products after D51 interaction and coin-pack grant rules are resolved; isolated test purchases; and economy re-run on measured data.
 - **Phase 4:** S1 Director, signature trees, chop echo, Greedmark beacon, weather and the launch mutations including Notorious; the Colossal Tree Event last (Should), with the Celestial mutation and the Tree of Life.
@@ -565,7 +658,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 
 **Cut order if behind:** 1 Colossal Tree Event, 2 chop echo, 3 tap-chop timing, 4 totem tiers 4 to 6, 5 daily and weekly goals. Server challenges are not in the current scope. Cannot cut: the extraction loop, saving, receipts, mobile controls, the first-session flow, server authority over coins, stumps and speed.
 
-**Scope.** Must: extraction loop with Greedmark rules, six fixed plots with free placement, six axes, integrated six-level hauling/speed progression, six-biome map foundation, six functional biome kits, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, four global leaderboards, all three approved Robux product categories with compliant receipt handling, analytics, saving, anti-exploit basics, mobile controls and first-session flow. The current map foundation contains the lobby, six plots and six biome groups; four shop building placements are now approved for owner/modeler scheduling. Seed machines and hauling stations remain deferred from the current map batch; shop UI is not approved. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, scripted rival. Could: tap-chop timing, species behaviors. Not in current scope: server challenges, World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, additional biomes, any other Robux products, prestige and newcomer shield. Egg/pet contents and gameplay timing remain OPEN for owner-led production; do not infer launch inclusion or exclusion from the shop placement decision.
+**Scope.** Must: extraction loop with Greedmark rules, six fixed plots with free placement, six axes, integrated six-level hauling/speed progression, six-biome map foundation, six functional biome kits, seed machine, per-second tree income, plot expansion, totems, weather with the launch mutation set, Tree Index, four global leaderboards, all three approved Robux product categories with compliant receipt handling, analytics, saving, anti-exploit basics, mobile controls and first-session flow. The current map foundation contains the lobby, six plots and six biome groups. The owner/modeler asset schedule also includes one seed-conversion machine in front of each plot/base and the corresponding hauling station on the opposite side, required for D65 first-session onboarding. Four shop building placements are approved for owner/modeler scheduling under D53; shop UI is not approved. Should: Colossal Tree Event, Greedmark beacon, chop echo, daily and weekly goals, scripted rival. Could: tap-chop timing, species behaviors. Not in current scope: server challenges, World Tree Siege, Golden Tree Rush, seasonal content beyond the framework, additional biomes, any other Robux products, prestige and newcomer shield. Egg/pet contents and gameplay timing remain OPEN for owner-led production; do not infer launch inclusion or exclusion from the shop placement decision.
 
 **Definition of done (every feature).** Works on PC and phone, and with 2 or more clients (up to 6) for anything that replicates. Server authority kept; every remote validated and rate limited. Saved data round-trips on leave and rejoin. Feedback on two channels; no popup that appears by itself. Ten minutes on the Infinix Smart 9 with no FPS decay and flat memory. Analytics events added; no number outside Config. No duplicate system; names follow the registry.
 
@@ -628,22 +721,24 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 **Evidence rule.** Record PASS / FAIL / PARTIAL / SKIP / UNVERIFIED with environment MOCK / STUDIO / LIVE and the supporting artifact. Static review, compilation, Studio Mock, owner report, and live-server observation are distinct evidence types.
 ## 12. Decisions
 
+## 12. Decisions
+
 ### 12.1 Approved decisions
 
-Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. D39–D55 are the 2026-12-21 owner decisions; D43 and D45–D52 were finalized on 2026-12-26 under the owner's direct approval and delegated authority. D56–D58 record additional economy and gameplay safeguards authorized by that delegation:
+Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. D39–D55 are the 2026-12-21 owner decisions; D43 and D45–D52 were finalized on 2026-12-26 under the owner's direct approval and delegated authority. D56–D58 record additional economy/gameplay values; D60–D62 are owner approvals from 2026-12-27 and D63 is the owner-delegated spawn calculation recorded on 2026-12-27:
 
 | ID | Owner-approved rule |
 |---|---|
 | D39 | Trees and pets use Common, Uncommon, Rare, Legendary, Mythical, Secret in that order. Secret is a distinct top rarity. 0.01% was an example only, not a final probability. |
 | D40 | Egg Shop is officially included. Egg names: Wild/Common, Enchanted/Uncommon, Ancient/Rare, Primal/Legendary, Mystic/Mythical, Eternal/Secret. Egg visual designs are not created; egg contents and pet content remain open owner-led production. |
-| D41 | Common/Uncommon/Rare stump lifetime is 60 seconds; valuable and Mythical/Secret stump lifetime is 20 seconds. Timer starts on becoming dropped/un-carried, stops while carried, and resets for a fresh full duration on each new drop. Expiry removes the stump and the source tree does not respawn. Legendary lifetime and biome spawn-slot replacement behavior remain OPEN due wording conflict. |
+| D41 | Historical stump-lifetime baseline: Common/Uncommon/Rare 60 seconds; Valuable and Mythical/Secret 20 seconds; timer pauses while carried and resets on each drop. D60 supersedes the older Legendary duration; D62 defines the independent spawn-slot replacement clock. |
 | D42 | Bat target eligibility is any visible valid player inside a biome, not only stump carriers. Lobby is safe; immunity ends on entering a biome. Line of sight is required. A hit victim has 3-second immunity; a thief has 2-second immunity. Immunity blocks all incoming bat attacks even when not carrying a stump and applies only to the affected player. |
 | D43 | S3 contribution threshold is 10% of maximum tree HP from server-applied damage only (capped at remaining HP). Highest eligible connected contributor receives the one initial stump award; ties go to the contributor who first crossed threshold, with server action sequence resolving same-tick ties. Disconnect before resolution excludes reward and participation credit. |
 | D44 | Existing audio cue inventory is approved for asset production. Chop echo is heard only by the individual player and is not replicated; sound design remains DRAFT for owner review. |
 | D45 | Hidden biome totems have per-player permanent ownership, max two copies per type, personal cooldowns, no same-tier stacking, and up to six matching-tier trees covered per copy subject to map-radius validation. Prices/bonuses/cooldowns are finalized in §5.12. |
-| D46 | Species and mutation discoveries record on successful lobby delivery. Combined completion counts each distinct launch species and each distinct launch mutation type once; launch denominator is frozen and future content is versioned. Rewards are 30/60/120/240 income-minutes at 25/50/75/100%. |
+| D46 | Species and mutation discoveries are recorded under the original successful-delivery trigger. **The trigger is superseded by D67:** discovery now requires the same qualifying returner to convert and plant the specimen. Combined completion still counts each distinct launch species and mutation type once; the frozen launch denominator and 30/60/120/240 income-minute rewards remain active. |
 | D47 | Four permanent global boards: permanent WalkSpeed, unique secured stump deliveries, qualifying completed theft deliveries and current planted-tree income/second. Equal scores share rank. Server-owned OrderedDataStores; current income writes are throttled to one per player per 60 seconds. |
-| D48 | Colossal eligibility is 10% maximum event HP in server-applied damage. Each eligible connected participant receives 10 shared income-minutes plus up to 20 contribution minutes. One Celestial physical specimen goes to the highest eligible contributor; all eligible participants receive shared coin reward and participation credit. Unique event IDs enforce idempotency; later events may reward again. |
+| D48 | Colossal eligibility is 10% maximum event HP in server-applied damage. Each eligible connected participant receives 10 shared income-minutes plus up to 20 contribution minutes. One Celestial physical specimen is part of the event; its drop position/contest rule is clarified by D61. All eligible participants receive shared coin reward and participation credit. Unique event IDs enforce idempotency; later events may reward again. |
 | D49 | Complete per-rarity mutation matrix is recorded in §5.7. Distinct mutation types stack multiplicatively; duplicate copies count once; full rarity × size × mutation product × applicable totem modifier caps at ×40. Celestial remains the exclusive Colossal ×37.5 specimen factor. |
 | D50 | Axe prices are final and coin-only. No additional unlock requirements. Purchasing an axe equips/replaces the current axe; previously purchased axes can be re-equipped through the Axe Shop. |
 | D51 | Six-level price/output/base-speed table, permanent WalkSpeed curve, 4%-per-stump-tier carry slowdown and paid-Speed-as-Speed-Points-per-haul interaction are finalized in §§5.9 and 6.2. Fixed one-second interval remains. |
@@ -653,9 +748,15 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | D55 | Master Guide v1.4 is the single active design authority. Earlier separate guide snapshots are retired from the current repository workflow; the v1.0 snapshot file is removed. Git commit history is retained and is not rewritten. |
 | D56 | Ordinary tree chopping requires an equipped axe tier at least one below the tree tier. A planted specimen earns using the lower of its own tier and the player's highest owned axe tier; buying a higher axe raises eligible existing specimens' income tier without rerolling or losing the specimen. |
 | D57 | A counted theft requires a successful bat-hit transfer and successful lobby delivery. Each unordered player pair may contribute at most one counted theft in a rolling 30-minute window, in either direction. Physical theft remains possible during the window; only Notorious and stolen-board progression credit are suppressed. |
-| D58 | Ordinary tree spawn probabilities are Common 61%, Uncommon 25%, Rare 10%, Legendary 3%, Mythical 0.9%, Secret 0.1%. Tree HP multipliers are 1.00/1.25/1.50/2.00/3.00/4.00; base-income multipliers are 1.00/1.25/1.75/2.50/3.50/5.00. Size multipliers remain 1/1.5/2.5/5 with base odds 80/15/4.5/0.5%; paid Luck ×2 odds are 66.7/25/7.5/0.8%. Pet probabilities and benefits remain OPEN. | DELEGATED DECISION 2026-12-26. |
+| D58 | Tree HP multipliers are 1.00/1.25/1.50/2.00/3.00/4.00; base-income multipliers are 1.00/1.25/1.75/2.50/3.50/5.00. Size multipliers remain 1/1.5/2.5/5 with base odds 80/15/4.5/0.5%; paid Luck ×2 odds are 66.7/25/7.5/0.8%. The former uniform tree spawn percentages are superseded by D62's per-biome pools. Pet probabilities and benefits remain OPEN. | DELEGATED DECISION 2026-12-26; spawn-selection portion superseded 2026-12-27. |
+| D60 | Legendary stump lifetime is **30 seconds at every biome tier**, including Tier 4+ Legendary stumps previously classified as Valuable. Common/Uncommon/Rare remain 60 seconds; Mythical/Secret remain 20 seconds; Colossal/event stumps remain 20 seconds. | OWNER-APPROVED 2026-12-27. Supersedes the earlier Legendary part of D41 only. |
+| D61 | The single physical Colossal specimen is dropped approximately **1–2 meters in front of the highest-damage eligible connected contributor**. This contributor chooses the drop location, not guaranteed possession. The specimen remains a single contestable world object and follows normal pickup/carry/delivery; it is not auto-inserted into inventory. | OWNER-APPROVED 2026-12-27. Clarifies the physical specimen portion of D48; D48 coin rewards and eligibility remain unchanged. |
+| D62 | When a tree is chopped, its biome spawn slot immediately starts an independent vacancy timer. After the fixed delay for that biome, the server rolls the biome's weighted pool and replaces the tree in the same slot. The seven outcomes are Common, Uncommon, Rare, Legendary, Mythical, Secret and Colossal Tree Event. Replacement happens whether the old stump remains uncarried, is picked up, delivered, or expires; the stump timer does not control the slot timer. | OWNER-APPROVED 2026-12-27. Its lifecycle remains active; D63 fixes the delay and separates Colossal from ordinary rarity selection. |
+| D63 | Every tree spawn slot uses a fixed **15-second vacancy timer** after the server confirms its tree has been chopped and destroyed. The timer starts immediately and is independent of the old stump remaining uncarried, being picked up/carried, being delivered or expiring. At zero, the server rolls one of six ordinary rarities from the biome-specific table: Common, Uncommon, Rare, Legendary, Mythical or Secret. The six probability rows and normalized formula are in §5.6 and Field 03. Colossal was initially described as a server-local hourly event; D64 supersedes that interim interpretation with one globally synchronized UTC-hour roll and six biome-native variants. | OWNER-DELEGATED CALCULATION / DESIGN DECISION 2026-12-27. The ordinary 15-second timer and six rarity tables remain active. D64 supersedes only the initial Colossal schedule/variant interpretation. |
+| D64 | The Colossal grade consists of six biome-native variants above Secret: Natureroot Symph (Mossroot), Emberheart Sovereign (Emberleaf), Cactussile Comb (Sunscar), Prismcore Colossus (Glimmervault), Moonveil Elder (Moonwhisper), and Tree of Life (Seraph Haven). At each exact UTC hour boundary, one globally synchronized **5%** chance roll is derived from the shared UTC hour key and server-only deterministic seed; if it succeeds, conditional variant shares are 40/25/15/10/7/3%, making actual per-hour chances 2.00/1.25/0.75/0.50/0.35/0.15%. All live servers derive the same variant and global event ID but host separate local battle instances. Each variant has a fixed home-biome event anchor at the far end in front of that biome's gate; projected footprint targets are 30/32/34/36/38/40% of usable biome area. Ordinary tree replacements retain the 15-second timer but select a random valid candidate marker throughout the biome, filtered by actual model footprint and clearance; a logical slot may use a different physical marker on replacement. Mythical-tree target footprint is approximately 5–20% of usable biome ground area. Tree of Life is removed from the ordinary Seraph Haven Secret roster; its species name is OPEN. Colossal base-income multipliers ascend ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25; with locked Gigantic ×5 and Celestial ×2.5, final event specimen factors are ×37.5/×40.625/×43.75/×46.875/×50/×53.125, outside the ordinary ×40 cap. Existing D48 rewards and D61 physical specimen drop rules remain; the global UTC-hour event ID is the per-player idempotency key across server hops. Colossal HP, combat tuning and intended completion time remain OPEN and require a separate approved gameplay review. | OWNER-APPROVED DESIGN REVISION 2026-12-27. It supersedes D63's server-local/Seraph-only Colossal schedule and single Tree of Life variant. Random ordinary-marker regions, fixed event anchors, actual model footprints/clearance and event timeout/next-hour cleanup remain gated until map integration and modeler assets/interfaces are supplied. No code or assets are implemented by this documentation decision. |
+| D68 | Owner-approved biome identity and tree-name revision. Current biome names: Woodland (formerly Mossroot Glade), Autumn Grove (formerly Emberleaf Woods), Sandstone Valley (formerly Sunscar Dunes), Crystal Peaks (formerly Glimmervault), Twilight Forest (formerly Moonwhisper Grove), and Heaven's Garden (formerly Seraph Haven). Ordinary Secret names: Woodland — **The Worldroot**; Autumn Grove — **OPEN**; Sandstone Valley — **The Sunken Sun**; Crystal Peaks — **The Shattered Crown**; Twilight Forest — **Evernight**; Heaven's Garden — **Icarus' Promise**. Colossal event names, in biome order: **The Mother Tree**, **The Crimson Harvest**, **The Living Oasis**, **The Crystal Heart**, **The Nightwing Bloom**, and **Tree of Life**. Common/Uncommon/Rare names remain as currently recorded; Legendary/Mythical species names remain OPEN. This is a naming/identity revision only: D64's 5% global UTC-hour schedule, conditional shares, per-hour probabilities, base/final multipliers, footprints, event anchors, rewards and unresolved HP/timeout rules remain unchanged. The biome names do not change map appearance, GLB/source assets, biome theme/atmosphere, totem placements, tree spawn regions/markers, combat boundaries, specimens or mechanics. Modelers own all visual asset creation and placement; no models, visuals, animations or VFX are created or implemented by this decision. The selected names are approved design labels, not proof of asset or runtime integration. | OWNER-APPROVED 2026-12-27. Supersedes prior selected Secret and Colossal labels only to the stated extent; Autumn Grove Secret and all unselected rarity names remain OPEN. |
 
-D34–D38 remain active unless explicitly superseded: six fixed plots, six-player server target, repaired map-source authority, and owner/modeler asset ownership. **D36 is partially superseded by D53:** the earlier deferral of shops from the map work batch is lifted only for the four approved shop building placements; seed machines and hauling stations remain deferred, and shop interfaces are still not approved. D38 continues to assign visual asset creation/placement to the owner and appointed modelers. D21's egg/pet deferral is superseded by D40 only to the extent that Egg Shop is reopened and content is now OPEN for owner-led production; no egg/pet contents, pricing or acquisition method are invented here.
+D34–D38 remain active unless explicitly superseded: six fixed plots, six-player server target, repaired map-source authority and owner/modeler asset ownership. **D36 is partially superseded by D53 and D65:** D53 lifts the earlier shop-building deferral only for the four approved shop placements; D65 lifts the seed-machine and hauling-station deferral to the extent required for the first-session chop-to-plant path. D4's one-seed-machine-in-front-of-each-plot arrangement remains; the hauling station is to be placed on the opposite side of the corresponding seed machine. These assets are added to the owner/modeler schedule, not created or placed by ChatGPT. Shop interfaces remain NOT APPROVED. D38 continues to assign all visual asset creation/placement to the owner and appointed modelers. D21's egg/pet deferral is superseded by D40 only to the extent that Egg Shop is reopened and content is now OPEN for owner-led production; no egg/pet contents, pricing or acquisition method are invented here.
 
 ### 12.2 Deferred, open and rejected
 
@@ -664,44 +765,27 @@ D34–D38 remain active unless explicitly superseded: six fixed plots, six-playe
 | Egg and pet content | OPEN owner-led production | Egg Shop and names approved; no contents or visual designs supplied yet |
 | Pet species, abilities, passive values, odds and equip capacity | OPEN | Do not invent |
 | Shop interfaces/layouts | NOT APPROVED | Placement approval is not UI approval |
-| Totem prices and higher-tier cooldown durations | OPEN | Hidden-biome model approved; old shop prices superseded |
-| Legendary stump lifetime | OPEN | Earlier and later owner wording conflict |
-| Six-tier rarity weights and rarity-specific multipliers | OPEN | 0.01% Secret chance is an example only |
-| Mutation multiplier matrix by tree rarity | OPEN source data | Multiplicative stacking approved; the current source lacks the complete table |
-| Hauling six-level price/output/speed curve | OPEN source data | Six-level system and one-second interval approved; old five-station/eight-level tables superseded |
-| Leaderboard metric definitions and global storage | OPEN | Four board categories approved; server challenges excluded |
-| Colossal event reward values | OPEN source data | Shared rewards, contribution bonus and repeat completion approved |
-| Chop echo sound design | DRAFT | Local-only playback approved; exact audio characteristics not finalized |
-| S3 contributor threshold | DRAFT | Disconnect before resolution removes reward/participation eligibility |
-| Coin-pack exact grant formula | PROPOSED | Five price points and nine-hour base requested; example arithmetic conflicts |
-
-Rejected/removed remain: tree-heart reveal, newcomer shield, prestige, Robux plot-steal, sprinklers, treadmills, Upgrade Shop, Sell Stand, fruit economy, aging trees, stump storage, totem size luck/mutation chance, and unapproved paid combat advantages.
+| Ordinary tree spawn schedule | APPROVED by D63 | Fixed 15-second vacancy timer in all six biomes; six ordinary rarity probabilities per biome are in §5.6. Safe spawn/stump separation and approved template interfaces remain an implementation dependency. |
+| Colossal event placement and global schedule | PARTLY RESOLVED by D64 | One shared 5% check at each UTC hour boundary; same variant/event ID across servers; local per-server battle copies. Fixed home-biome event anchors and 30–40% target footprint are specified but unverified until map/modelers supply assets. Event timeout/next-hour cleanup remains OPEN (C47). |
+| Colossal HP and fight duration | OPEN (C48) | D64 does not approve a Colossal HP formula or fight-duration guarantee. Do not infer from income multipliers or ordinary-tree HP; keep event combat/HP balancing outside the current implementation contract. |
+| Totem spatial coverage | UNVERIFIED | Prices, bonuses, cooldowns, ownership and non-stacking are approved; physical positions/radii and actual coverage need map validation |
+| Bloodmoon event details | OPEN / DEFERRED | Duration, synchronization, phases, content, rewards and remote contract remain unspecified |
+| Weather size-luck tables | OPEN numerical inputs | Base and Luck ×2 tables exist; ×1.5, ×4 and ×7 tables are still needed before displaying odds |
+| Chop echo sound design | DRAFT | Local-only routing defined; exact sound characteristics/trigger remain open |
+| Egg acquisition and paid-random boundary | OPEN | Contents, currency, prices, odds and acquisition need owner approval and policy review |
+| Legendary/Mythical ordinary species names; Autumn Grove ordinary Secret species | OPEN owner-led production | Do not invent names or assets. The five other Secret names and the six Colossal names are approved under D68; Tree of Life remains the Heaven's Garden Colossal. |
+| First-session onboarding | APPROVED design direction by D65 | First-time spawn/equipment/chop/carry/deliver/convert/plant path and visible planted-tree rarity/income goal are approved; exact target availability, tutorial state persistence, timing and implementation remain to be verified. |
+| Lobby stump floor-drop / player trading | OPEN proposal (C49) | No public drop or trade is approved. S6 automatic storage remains active; define transaction, fraud and progression rules before any implementation. |
+| First planted tree Large/Gigantic bonus | OPEN proposal (C50) | Do not guarantee a size or alter actual size probabilities until the owner approves the exact reward and economy treatment. |
+| Runtime implementation and verification | Separate development status | Design approval never proves that a service, asset, save, publish or runtime test is complete |
 
 ### 12.3 Historical contradiction register
 
-CR1–CR19 below record earlier reconciliations from v1.3 and remain historical. They do not override D39–D55. Where those old rows conflict with D39–D55, the newer owner decisions govern.
+CR1–CR19 below record earlier reconciliations from v1.3 and remain historical. They do not override D39–D64. Where those old rows conflict with later owner decisions, the newer dated decision governs.
 
-### 12.4 Current reconciliation register — 2026-12-21
+### 12.4 Reconciliation register — 2026-12-27
 
-| ID | Conflict / missing link | Current safe treatment |
-|---|---|---|
-| C20 | Legendary lifetime appears once in the 60-second group, but the later clarification says only Common/Uncommon/Rare receive 60 seconds. | Tier 4+ Legendary stumps fall under the Valuable (Tier 4+) rule and use 20 seconds. Legendary from Tiers 1–3 remains OPEN; do not choose 60 or 20 seconds until clarified. |
-| C21 | Valuable Tier 4+/event classification overlaps with tree rarity. | Valuable classification takes precedence: any Tier 4+ or event stump uses 20 seconds, including a Legendary stump from Tier 4+. Only Legendary in Tiers 1–3 remains open. |
-| C22 | The source tree does not respawn after stump expiry, but the fate of the biome spawn slot is unstated. | Source tree instance is not restored; replacement-slot policy OPEN. |
-| C23 | Coin-pack example amounts do not equal nine hours at 322,000 coins/second. | Proposed linear 9-hour-per-50-Robux model shown in §6.1; owner approval required. |
-| C24 | Old universal mutation multipliers conflict with new rarity-specific values. | Multiplicative stacking approved; rarity-by-mutation matrix required before Config. |
-| C25 | Old five station tiers and eight Run Multiplier levels conflict with integrated six-level speed progression. | Old tables superseded; obtain exact six-level values before implementation. |
-| C26 | Totem price/cooldown values from Equipment Shop model no longer apply. | Hidden-biome placement approved; per-biome costs and cooldowns OPEN. |
-| C27 | Four physical shop names omit the old purple Robux Shop reference. | Four placements are approved; separate Robux catalog/physical location remains OPEN. |
-| C28 | Purchase capability approved but specific stock/price/UI not globally approved. | Implement no shop UI or unapproved catalog entries. Axe prices remain a specific exception. |
-| C29 | “Most speed”, “most stumps carried” and “most stumps stolen” need precise metrics. | Global board categories approved; metric definitions/storage OPEN. |
-| C30 | Colossal event reward sharing conflicts with the earlier winner-only physical stump rule. | Shared rewards, relative contribution bonuses and repeat completions are approved. Numeric values/eligibility remain OPEN. Clarify whether physical Colossal stump/specimen and Celestial mutation are shared to all eligible participants or remain winner-only. |
-| C31 | S3 contributor threshold and disconnect handling need a final numeric rule. | S3 stays DRAFT; disconnecting contributors lose reward/participation credit. |
-| C32 | Codex role can be assigned in project documentation, but external GitHub/Rustudio permissions depend on actual connections. | Role recorded; access not claimed until separately verified. |
-| C33 | Chop echo timing is approved as a local-only concept, but actual sound asset/style is unspecified. | DRAFT proposal remains separate from approved audio cue inventory. |
-| C34 | Egg Shop acquisition/currency/odds are not defined. | Egg Shop placement and names are approved; contents remain owner-led OPEN production. No direct Robux egg sale or randomized coin-funded egg outcome is approved. Any future randomized egg outcome requires explicit owner approval and current Roblox paid-random-item policy review because coin packs can be Robux-funded. |
-| C35 | Existing paid Speed product effect model predates D51's integrated six-level permanent speed progression. | Existing product prices/durations remain recorded. The temporary paid Speed effect on movement, progression and haul output must be reconciled with D51 before Config, product grant or UI implementation. |
-| C36 | Mutation discovery and Index completion denominator rules are incomplete. | Species/mutation discovery, first-discovery timestamps and 25/50/75/100% rewards are approved. Exact mutation-discovery trigger, species/mutation denominator split and treatment of future content remain OPEN. |
+The detailed, current resolved/open register is maintained in [[02 Game/06 Decisions and Governance/Conflicts and Superseded]]. Do not use the dated 2026-12-21 C20–C36 table as current design status. The active open dependencies are summarized in §12.2 above.
 
 ## 13. Risks
 

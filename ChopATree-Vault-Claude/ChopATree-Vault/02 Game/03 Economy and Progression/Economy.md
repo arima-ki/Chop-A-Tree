@@ -4,8 +4,8 @@ tags:
   - game
   - economy
 created: 2026-12-12
-updated: 2026-12-25
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D55
+updated: 2026-12-27
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D64
 ---
 
 # Economy and Progression
@@ -37,100 +37,129 @@ All axes are bought with coins only. There are no additional unlock requirements
 
 These are the approved prices for the Axe Shop's eventual live implementation. The shop UI is not approved.
 
-## 3. Hauling Station / permanent speed progression
+## 3. Hauling Station / permanent speed progression — FINAL / APPROVED (D51)
 
-Owner-approved rules:
-- One completed haul = exactly 1.0 second. This interval is fixed.
-- One integrated permanent speed progression with a maximum of 6 upgrade levels.
-- Run Multiplier and Speed Points are not a separate upgrade track.
-- Upgrades affect normal movement speed, progression/haul output and carrying movement.
-- The carry slow-down still affects the player's movement while holding a real stump.
+- One completed haul interval is exactly **1.0 second**. Upgrades never shorten the interval.
+- One integrated permanent progression has levels 0 through 6. The old five-station/eight-Run-Multiplier model is superseded.
+- Upgrades affect normal movement, Speed Points earned per haul and carrying movement.
+- Paid Speed multiplies Speed Points per completed haul only; it does not directly change WalkSpeed, carry speed, income or combat.
 
-**Price-data blocker:** the old Economy table contains five named station tiers (Wooden, Iron, Amethyst, Diamond, Celestial) plus eight separate Run Multiplier levels. The old Hauling Station design note repeats those old structures. They conflict with the new integrated six-level model. The owner says the final six upgrade prices are approved, but the repository does not currently contain a six-level table. Do not use or copy the old five-tier/eight-level prices into Config. The final six prices and per-level output values must be transcribed from the owner's final source.
+| Level | Upgrade price | Speed Points per completed haul | Base WalkSpeed before points |
+|---:|---:|---:|---:|
+| 0 | Free | 1 | 16 |
+| 1 | 36 million | 2 | 17 |
+| 2 | 200 million | 5 | 18 |
+| 3 | 900 million | 12 | 19 |
+| 4 | 4 billion | 30 | 20 |
+| 5 | 18 billion | 80 | 21 |
+| 6 | 90 billion | 240 | 22 |
 
-The old SP-to-WalkSpeed formula and carry-speed formula must also be reconciled to the integrated progression before coding. No new curve is invented here.
+Total cost: **113,136,000,000 coins**.
 
-## 4. Mutation multipliers — APPROVED principle; missing rarity matrix
+**WalkSpeed formula**
 
-The owner confirms all mutation multipliers are final and approved, with values varying by tree rarity. Each mutation multiplies that tree's base income; multiple mutations on the same tree multiply each other.
+WalkSpeed = (16 + L) + (32 - L) × P / (P + 40,000)
 
-`FinalTreeIncome = BaseIncome × RarityMultiplier × SizeMultiplier × MutationMultiplier₁ × MutationMultiplier₂ × ... × TotemModifier`
+L is permanent upgrade level (0–6); P is permanent Speed Points. The curve approaches but never reaches 48 for finite non-negative inputs.
 
-The previous single-value mutation list in v1.3 is not a complete rarity-by-mutation matrix and must not be treated as universal across Common, Uncommon, Rare, Legendary, Mythical and Secret. The exact approved matrix is missing from the current repository snapshot.
+**Carrying formula**
 
-| Mutation | Existing name/source reference | Rarity-specific multiplier |
-|---|---|---|
-| Windborne | Galewind | OWNER-APPROVED VALUES NOT YET ENTERED |
-| Gilded | Midas Rain | OWNER-APPROVED VALUES NOT YET ENTERED |
-| Stormbark | Thunderstorm | OWNER-APPROVED VALUES NOT YET ENTERED |
-| Crimson | Bloodmoon | OWNER-APPROVED VALUES NOT YET ENTERED |
-| Notorious | Stump stolen at least twice | OWNER-APPROVED VALUES NOT YET ENTERED |
-| Celestial | Colossal event reward | OWNER-APPROVED VALUES NOT YET ENTERED |
+CarryingSpeed = WalkSpeed × (1 - 0.04 × stumpTier)
 
-Weather luck remains a separate size-roll input and does not multiply mutation income.
+The slowdown is 4% per stump tier (up to 24% at Tier 6). It does not alter the one-second haul interval or paid Speed Point reward.
 
-## 5. Hidden biome totems
+The station model is owner/modeler work and remains deferred until the asset is supplied. The system values are approved; Config use and runtime behavior require separate implementation/test evidence.
 
-Totems are not Equipment Shop stock. They are hidden within their respective biome areas; finding the totem allows the player to buy it for a fixed coin cost.
+## 4. Mutation multipliers — FINAL / APPROVED (D49)
 
-- Tier 1 cooldown begins at 2 hours after a successful purchase.
-- Higher biome tiers have better totems, higher prices and longer purchase cooldowns.
-- Existing approved stat direction remains income bonuses, plus offline-cap extensions on the top two.
-- Size luck and mutation chance remain removed.
+Each distinct mutation type multiplies the tree's base income using the tree's ordinary rarity column. Distinct mutation types multiply each other. Duplicate copies of the same mutation type count once.
 
-| Biome tier | Totem | Current approved effect reference | Coin price | Buy cooldown |
-|---:|---|---|---:|---|
-| 1 | Mossroot Idol | Income +20% | OPEN | 2 hours |
-| 2 | Emberleaf Pillar | Income +30% | OPEN | Longer than Tier 1 — exact duration OPEN |
-| 3 | Sunscar Obelisk | Income +45% | OPEN | OPEN |
-| 4 | Glimmervault Spire | Income +60% | OPEN | OPEN |
-| 5 | Moonwhisper Shrine | Income +80%, offline cap +1 h | OPEN | OPEN |
-| 6 | Seraph Crown | Income +100%, offline cap +2 h | OPEN | OPEN |
+FinalTreeIncome = BaseIncome × RarityMultiplier × SizeMultiplier × MutationProduct × (1 + applicableTotemBonus)
 
-The old fixed prices were tied to the removed Equipment Shop model and are not current. Exact per-biome locations, prices, cooldown schedule, whether purchase is per-player or shared, and ownership/cap rules must be supplied before implementation.
+| Mutation | Common | Uncommon | Rare | Legendary | Mythical | Secret |
+|---|---:|---:|---:|---:|---:|---:|
+| Windborne | ×1.50 | ×1.55 | ×1.60 | ×1.65 | ×1.70 | ×1.75 |
+| Gilded | ×2.00 | ×2.10 | ×2.20 | ×2.30 | ×2.40 | ×2.50 |
+| Stormbark | ×3.00 | ×3.20 | ×3.40 | ×3.60 | ×3.80 | ×4.00 |
+| Crimson | ×4.00 | ×4.30 | ×4.60 | ×4.90 | ×5.20 | ×5.50 |
+| Notorious | ×1.25 | ×1.30 | ×1.35 | ×1.40 | ×1.45 | ×1.50 |
 
-## 6. Coin packs — PROPOSED, not approved final payouts
+The full combined modifier is capped after multiplication:
 
-Owner direction:
-- Pack amounts scale using the player's current total passive income.
-- Five Robux prices are required: 50, 100, 300, 500 and 1,000.
-- A 9-hour income basis replaces the previous 2-hour-small / 9-hour-large structure.
+EffectiveModifier = min(40, rarity × size × mutation product × (1 + applicable totem bonus))
 
-**Recommended simple baseline for owner review:** the 50 Robux pack grants 9 hours of current total passive income; larger packs scale linearly by Robux price.
+Celestial is not an ordinary mutation-matrix row. It is exclusive to Colossal event specimens. D64 defines six biome-native Colossal base-income multipliers: ×3.00, ×3.25, ×3.50, ×3.75, ×4.00 and ×4.25 from Mossroot through Seraph Haven. With locked Gigantic size ×5 and Celestial ×2.5, the final event specimen factors are ×37.5, ×40.625, ×43.75, ×46.875, ×50 and ×53.125. These event-only factors are not clipped by the ordinary tree's complete-modifier ×40 ceiling. Ordinary weather mutations, ordinary size rolls, mutation stacking and totem bonuses do not also apply to a locked Colossal specimen.
 
-`CoinsGranted = CurrentTotalPassiveIncomePerSecond × 32,400 × (PackPriceRobux / 50)`
+Tree of Life uses Seraph Haven's Common Small base rate (125^5 = 30,517,578,125 coins/second) ×53.125, about **1.621 trillion coins/second**. This is an exceptional endgame income value and must be included in progression/coin-cap simulation before release.
+
+Weather luck is a separate size-roll input and does not multiply mutation income.
+
+## 5. Hidden biome totems — FINAL / APPROVED (D45)
+
+Totems are hidden in their matching biome and purchased with coins at their discovered location. They are not Equipment Shop stock. Ownership and cooldowns are per-player and per totem type. Each purchase is permanent; each player may own up to two copies of each totem type.
+
+| Biome tier | Totem | Price | Matching-tree income bonus | Purchase cooldown | Offline extension |
+|---:|---|---:|---:|---:|---:|
+| 1 | Mossroot Idol | 8,600 | +20% | 2 hours | — |
+| 2 | Emberleaf Pillar | 2.4 million | +30% | 3 hours | — |
+| 3 | Sunscar Obelisk | 610 million | +45% | 4 hours | — |
+| 4 | Glimmervault Spire | 130 billion | +60% | 6 hours | — |
+| 5 | Moonwhisper Shrine | 25 trillion | +80% | 8 hours | +1 hour |
+| 6 | Seraph Crown | 4 quadrillion | +100% | 12 hours | +2 hours |
+
+Each copy may affect up to six matching-tier planted trees in the owner's plot, within its configured coverage radius. A tree receives the matching-tier bonus once even if two copies overlap. Offline extensions do not stack: only the highest owned extension applies, giving a maximum 10-hour offline window (8-hour base + 2-hour extension).
+
+Exact world locations, radius dimensions and actual coverage remain **UNVERIFIED** until inspected against the repaired map in Rustudio. The six-tree cap is not proof that current geometry places six eligible trees within each radius.
+
+## 6. Coin packs — FINAL / APPROVED design formula (D52)
+
+The five approved price points are **50, 100, 300, 500 and 1,000 Robux**. The 300 Robux pack is the 9-hour income anchor; each 100 Robux represents 3 income-hours.
+
+grantCoins = max(600 × packRobux, floor(currentTotalPassiveIncomePerSecond × 32,400 × packRobux / 300))
+
+The server samples current total passive income when the receipt is processed. That snapshot includes the income of planted trees after approved rarity, size, mutation and applicable totem modifiers. The client never supplies the income or grant amount.
 
 At 322,000 coins per second:
-- 9 hours = 322,000 × 32,400 = **10,432,800,000 coins**.
 
-| Pack price | Proposed income-hours | Proposed coins at 322,000 coins/s | Status |
-|---:|---:|---:|---|
-| 50 Robux | 9 h | 10,432,800,000 | PROPOSED |
-| 100 Robux | 18 h | 20,865,600,000 | PROPOSED |
-| 300 Robux | 54 h | 62,596,800,000 | PROPOSED |
-| 500 Robux | 90 h | 104,328,000,000 | PROPOSED |
-| 1,000 Robux | 180 h | 208,656,000,000 | PROPOSED |
+| Pack price | Income basis | Grant at 322,000 coins/s | Minimum grant |
+|---:|---:|---:|---:|
+| 50 Robux | 1.5 h | 1,738,800,000 | 30,000 |
+| 100 Robux | 3 h | 3,477,600,000 | 60,000 |
+| 300 Robux | 9 h | 10,432,800,000 | 180,000 |
+| 500 Robux | 15 h | 17,388,000,000 | 300,000 |
+| 1,000 Robux | 30 h | 34,776,000,000 | 600,000 |
 
-**Arithmetic conflict requiring owner review:** the other examples supplied for 322,000 coins/second were 200,000 coins at 100 Robux, 600,000 at 300 Robux and 3,000,000 at 1,000 Robux. These do not equal 9 hours of that income. The table above is a transparent recommendation, not a final approved payout schedule. Do not create product IDs, write Config values or enable real grants from this proposal.
+Whole-coin grants round down. The minimum is 600 coins per Robux. If a paid grant exceeds available room under the **9-quadrillion balance cap**, credit available room and durably record the remaining entitlement under the Roblox PurchaseId. Process the remainder when spending creates capacity. A receipt is acknowledged only after its entire entitlement or pending remainder has been durably recorded. Grant processing must be idempotent.
+
+**Approval boundary:** D52 finalizes the design formula and remainder rule. It does not create Product IDs, approve purchase UI/configuration, activate live grants or authorize a live purchase test.
 
 ## 6A. Existing approved Robux Speed and Luck products
 
-These are separate Developer Products, not the permanent coin-purchased six-level hauling progression.
+These Developer Products are separate from the permanent coin-purchased six-level hauling progression.
 
-| Product tier | Price | Existing approved active duration |
-|---|---:|---|
-| Speed 2× | 20 Robux | 60 active minutes |
-| Speed 4× | 50 Robux | 60 active minutes |
-| Speed 6× | 100 Robux | 60 active minutes |
-| Speed 8× | 200 Robux | 60 active minutes |
-| Luck 2× | 50 Robux | 30 active minutes |
+| Product tier | Price | Active duration per purchase |
+|---|---:|---:|
+| Speed 2× | 20 Robux | 60 minutes |
+| Speed 4× | 50 Robux | 60 minutes |
+| Speed 6× | 100 Robux | 60 minutes |
+| Speed 8× | 200 Robux | 60 minutes |
+| Luck 2× | 50 Robux | 30 minutes |
 
-Existing approved duration handling:
-- Speed: same-tier purchase extends; higher tier replaces while preserving remaining time; stored time cap is 8 hours; death/server hop/rejoin do not erase time.
-- Luck: same product extends; stored time cap is 4 hours; countdown pauses while player is away.
-- Luck affects only the size roll of fresh seeds planted while active and must follow the numeric odds disclosure and restricted-account protections in Master Guide v1.4 §6.3.
+- Speed: same-tier purchases extend; a higher tier replaces the active tier while preserving remaining time; stored time is capped at 8 hours; death, server hop and rejoin do not erase it.
+- Luck: same product extends; stored time is capped at 4 hours; countdown pauses while the player is away.
+- Luck affects only fresh seed size rolls during active time and must follow Master Guide §6.3's truthful numeric odds disclosure and PolicyService restrictions.
+- **D51 paid Speed interaction is final:** the multiplier changes Speed Points earned per completed one-second haul only. Points earned are permanent. It does not directly multiply WalkSpeed, carrying speed, income, damage or combat.
+- Product IDs, UI, purchase activation and live grant testing remain gated by separate owner authorization.
 
-**Open integration issue:** D51 replaced the separate permanent Run Multiplier track with one integrated 6-level speed progression that also changes movement and hauling output. The older paid Speed rule (paid tier raises the effective training multiplier, max of earned and paid) must be reconciled with the new permanent progression before any Config, purchase grant or UI implementation. Keep the product price/duration record separate from the unresolved effect interaction.
+## 6B. Lobby Stump Floor-Drop (Reciprocal Exchange, D66)
+
+The lobby floor-drop is an item-transfer feature, not a coin market or formal trade service:
+- A player can only public-drop a stump that S6 has already delivered and stored in their inventory.
+- Another player can claim the same unique specimen into inventory; the game does not create a second copy.
+- Players may voluntarily repeat separate one-item drops/claims to reciprocate, but the game does not pair offers, guarantee the other side, show prices/fairness estimates, or provide market listings/escrow.
+- The handoff does not create coins, affect passive income directly, count as a fresh biome delivery, or count as theft/Notorious progress.
+- Exact item lifetime, reclaim, inventory-full and recovery rules remain OPEN under C52. The system must be server-authoritative and duplicate-safe before implementation.
+- This is an in-game specimen handoff. It does not create coins, a price, a listing, a matched offer or a guaranteed return item.
 
 ## 7. Item and price approval map
 
@@ -139,12 +168,12 @@ This answers where the current item and price information lives:
 | Shop / item category | Source location | Current approval state |
 |---|---|---|
 | Axe Shop — six axes | This file §2; Master Guide v1.4 §5.8 | Prices final/approved; UI not approved |
-| Speed Multiplier Shop — integrated six-level speed progression | This file §3; Master Guide v1.4 §5.9 | System/maximum level approved; six exact price/output rows absent from old tables; must be supplied |
+| Speed Multiplier Shop — integrated six-level speed progression | This file §3; Master Guide v1.4 §5.9 | Six-level table and formulas APPROVED; shop interface/activation still gated |
 | Equipment Shop | Content Registry and Master Guide v1.4 §5.13 | Placement approved; contents and prices need owner review. Totems removed from this shop |
 | Egg Shop — six approved egg names | Content Registry; Master Guide v1.4 §8.7 | Shop/name mapping approved; egg contents, visual designs, currency and prices OPEN |
-| Hidden biome totems | This file §5; Master Guide v1.4 §5.12 | Hidden placement/purchase concept approved; prices and higher cooldowns OPEN |
-| Robux coin packs | This file §6; Master Guide v1.4 §6.1/§6.4 | Five price points requested; payout table PROPOSED and not final |
-| Paid speed products | Master Guide v1.4 §6.2 | Existing rules need reconciliation with new permanent speed progression |
+| Hidden biome totems | This file §5; Master Guide v1.4 §5.12 | Price/effect/cooldown/ownership values APPROVED; physical spatial validation UNVERIFIED |
+| Robux coin packs | This file §6; Master Guide v1.4 §6.1/§6.4 | Formula, minimum and pending-remainder design APPROVED by D52; product integration remains gated |
+| Paid speed products | Master Guide v1.4 §6.2 | D51 effect interaction APPROVED; product creation/activation remains gated |
 
 The four shop building placements are approved. Their interfaces/windows are not approved. The server purchase-processing capability is approved, but only explicitly approved catalogs/prices may be implemented.
 
@@ -152,32 +181,36 @@ The four shop building placements are approved. Their interfaces/windows are not
 
 Coins remain server-owned and subject to the existing balance cap unless a later owner decision changes it. Large values require safe arithmetic and clear short notation. Dynamic pack grants must use a server-computed passive-income snapshot at the time of grant, with appropriate validation and receipt idempotency.
 
-## 9. Open numerical dependencies
+## 9. Open numerical and production dependencies
 
-Do not implement or tune these from stale data:
-1. Full six-tier tree spawn/HP/income table.
-2. Full six-tier pet rarity/odds/benefit table (owner content not yet supplied).
-3. Complete mutation-by-rarity multiplier matrix.
-4. Final six-level hauling cost/output table and movement/carry formula.
-5. Totem prices and per-biome cooldown schedule.
-6. Coin-pack payout formula and amounts.
-7. Colossal shared-reward and contribution-bonus numbers.
-8. Global leaderboard metric formulas and update cadence.
+Do not infer or invent these from older tables:
+1. Owner/modeler-authored ordinary spawn-candidate regions and marker density for each biome; actual tree model bounds, 5–20% Mythical footprint target validation, stump clearance and gate/safe-path exclusions.
+2. Pet hatch probabilities, species, abilities, passive benefits and equip capacity.
+3. Weather size probability tables for Luck ×1.5, ×4 and ×7; only base and Luck ×2 tables are currently in the Master Guide.
+4. Totem world locations/radius dimensions and actual matching-tier coverage; logical values are approved, geometry is not verified.
+5. Bloodmoon duration, global/server schedule synchronization, phases, objectives, event eggs/pets and reward/remote contract.
+6. Egg contents, pet content, acquisition currency/mechanics/prices/odds, and any paid-random eligibility model.
+7. Colossal event timeout/abandonment and next-UTC-hour cleanup behavior (C47); fixed event-anchor coordinates and 30–40% model-footprint fit remain UNVERIFIED until the repaired map and models are integrated. Colossal HP and fight duration remain OPEN for separate gameplay review.
+8. Runtime implementation and verification: design approval does not prove code, UI, model integration, persistence or live behavior.
 
+## 10. Economy Engineering work order — PAUSED behind specification synchronization (owner priority 2026-12-27)
 
+The original 2026-12-25 calculation-first Economy Engineering assignment remains **NOT ACCEPTED and PAUSED**, not cancelled. The owner later directed the isolated Phase 0 backend service sequence on 2026-12-27; those services were saved in test-place version 75 and are recorded in the Phase 1 service evidence report. The current owner priority is to synchronize the specifications first. No economy model acceptance, new product implementation, production Config update, live grant, purchase, publishing or production data operation is authorized by this work-order note.
 
-## 10. Economy Engineering work order — calculation-first (owner priority 2026-12-25)
+Continue to use this file and Master Guide v1.4 as the source for approved economy formulas. Preserve historical model/test reports as historical evidence. Any result based on the former uniform D58 tree-spawn percentages is superseded for spawn-wait and per-biome spawn simulation; do not treat it as current per-biome balance evidence until D62's exact delay and probability rows are approved.
 
-The owner has set a new near-term work-order priority: complete the mathematical economy foundation **before implementing the remaining gameplay systems**. This is a calculation, documentation and simulation assignment; it does not change the active design authority or the phase feature definitions.
+The Master Guide's 8-hour base offline cap plus approved totem extensions is distinct from the coin-pack income-hours in D52. They must not be conflated. A separate owner-approved work order is required to resume model synchronization/acceptance or implement economy configuration.
 
-See [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Engineering Foundation|Economy Engineering Foundation]] for scope, deliverables and acceptance criteria.
+### Historical work-order snapshot — Economy-first priority (owner instruction 2026-12-25; superseded 2026-12-27)
 
-Rules for this work:
-- Treat this file and Master Guide v1.4 as source material; do not silently replace OPEN or PROPOSED entries with guessed values.
-- Derive technical formulas and conversions where the approved design gives enough information. Surface genuine game-design choices for the owner.
-- Record formulas, source references, units, worked examples, bounds, interactions, rounding, assumptions and simulation evidence.
-- Use documentation and isolated calculations only. No Roblox scripts, Config edits, gameplay services, UI, asset changes, Rustudio place changes, publishing, product IDs, purchases or production data operations are authorized.
-- The Master Guide's 8-hour base offline cap plus approved totem extensions is distinct from the proposed 9-hour coin-pack income basis. Do not conflate them.
-- Economy calculations must receive independent mathematical review before a separate implementation task is proposed.
+> [!warning] Historical priority — not the active work order
+> This section preserves the original 2026-12-25 economy-first task. On 2026-12-27 the owner placed full specification synchronization ahead of further implementation. The current status is recorded in §10 above and [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Engineering Foundation]]. The earlier economy-first instruction is not the current execution order.
 
-This work order is a preparation gate. A completed formula or simulation is not a gameplay implementation or proof of live behavior.
+Original 2026-12-25 assignment:
+- Complete the mathematical economy foundation before implementing the remaining gameplay systems. This was a calculation, documentation and simulation assignment, not a change to the active design authority.
+- Use Master Guide v1.4 and this note as the governing design sources; do not guess missing values.
+- Record formulas, units, worked examples, bounds, interactions, rounding, assumptions and simulation evidence.
+- The assignment prohibited Roblox scripts, Config edits, services, UI, asset changes, Rustudio place changes, publishing, product IDs, purchases and production data operations while it was active.
+- The Master Guide's 8-hour base offline cap plus approved totem extensions is distinct from D52 coin-pack income-hours.
+
+The assignment was not accepted as a final Economy Engineering model and is now PAUSED, not cancelled. A later owner instruction is required to resume it. A completed formula or simulation is not gameplay implementation or proof of live behavior.

@@ -1,11 +1,29 @@
+> [!important] 2026-12-27 — D66/D67 design-only status
+> **Lobby Stump Floor-Drop (Reciprocal Exchange, D66):** the design allows a player to floor-drop one stump already stored by S6 and another eligible lobby player to claim that same specimen. Exact drop/claim lifecycle requirements remain OPEN under C52. This is not implemented by this documentation change.
+>
+> **Tree Index qualification (D67):** a discovery is awarded only after the same player carries the stump from a biome into the lobby, converts it into a seed and successfully plants it. Floor-drop/claim does not transfer the original returner's Index eligibility.
+>
+> **Code/evidence status:** no scripts, modules, Config values or remotes were added or edited for D66/D67. Existing runtime support is UNVERIFIED. Inspect the current Rustudio source and profile schema before planning any implementation; do not treat these design notes as code evidence.
+
 ---
 title: Script Registry
 tags: [development, scripts, registry]
 created: 2026-12-13
-updated: 2026-12-18
+updated: 2026-12-27
 ---
 
 # Script Registry
+
+> [!important] 2026-12-27 — Latest isolated test-place service inventory (reported saved version 75)
+> Later additions/changes to the older inventory below are recorded in [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]] and the current Phase Tracker.
+>
+> **Services installed in the isolated Phase 0 test place:** `ReplicatedStorage.Shared.Config`; `ServerScriptService.Server.PlotService`, `TreeService`, `ChopService`, `CarryService`, `BatService`, `PlantingService`, `IncomeService`; `Main` updated through the existing Loader.
+>
+> **Seven test modules:** PlotServiceTests, TreeServiceTests, ChopServiceTests, CarryServiceTests, BatServiceTests, IncomeServiceTests and PlantingServiceTests. The saved place was reported as PlaceVersion 75 with `unsaved_changes=false`; this was a save, not a publish. Existing evidence: 16/16 affected modules compile; 76 MOCK/Edit harness PASS / 0 FAIL / 0 SKIP.
+>
+> **Spawn readiness:** TreeService's actual scheduler remains deliberately disabled/fail-closed. D63 fixes the vacancy timer at 15 seconds in all six biomes and supplies six ordinary rarity tables plus the 100,000-ticket weighted-roll method. D64 defines the global 5% Colossal roll at each UTC hour boundary, six biome-native variants, stable global event ID and local per-server battle instances. Ordinary tree replacement now uses random valid owner/modeler-authored candidate markers filtered by actual model footprint and clearance. Implementation still requires the repaired map, candidate-marker regions/density, approved tree templates/model bounds, six fixed Colossal event anchors, safe stump/tree/gate clearance and approved event timeout/next-hour cleanup. Colossal HP/fight duration also remain OPEN. Do not enable either scheduler until these dependencies are supplied and inspected.
+>
+> **Important verification caveat:** the current Rustudio source was not re-read during this documentation synchronization because the tool connection timed out in the preceding session. This checkpoint references the dated v75 evidence report; it is not a new source fingerprint or Play/LIVE verification. Re-read actual Rustudio Explorer/source before the next code write.
 
 Inventory transcribed from the Phase 0 closeout report. Refresh from live Explorer before editing. This is not proof of current state.
 
@@ -37,7 +55,7 @@ Inventory transcribed from the Phase 0 closeout report. Refresh from live Explor
 
 ## Production responsibility boundary — D38
 
-The owner and appointed modelers own all visual asset creation and in-Studio placement: models, map/environment geometry, visual designs, animations and VFX. ChatGPT owns code, technical interfaces, read-only compatibility inspection and gameplay tests against supplied assets. ChatGPT must not create, import, move, position or modify visual assets. See [[Production Responsibilities and Asset Handoff Agreement]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]].
+The owner and appointed modelers own all visual asset creation and in-Studio placement: models, map/environment geometry, visual designs, animations and VFX. ChatGPT owns code, technical interfaces, read-only compatibility inspection and gameplay tests against supplied assets. ChatGPT must not create, import, move, position or modify visual assets. See [[Production Responsibilities and Asset Handoff Agreement]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]].
 
 ## Change protocol
 Before editing, record exact Studio path, class, source fingerprint, owner/agent, status, dependencies and tests. After editing, record the new fingerprint and evidence. Re-read current Studio source; this registry is not a substitute.
@@ -174,3 +192,44 @@ This is not adopted into the main experience. Main v44 remains untouched, `Playe
 **Open contract/readiness items:** Master Guide v1.3 includes `luckBoost` in the v2 profile field list, but the current template has no `luckBoost` and the guide does not fully define its exact saved shape. The candidate's actual `Players.MaxPlayers` has now been set to 6 and verified by a Studio test; no six-client test or published-place setting change was performed. Workspace has no map/plot models; gameplay and Phase 1 acceptance remain open. Real receipt cross-server idempotency and Creator Hub delivery remain unverified.
 
 **Candidate-only status:** the final `.rbxl` was reopened and saved in place; Rustudio confirms Edit mode, 1,333 instances and `unsaved_changes=false`. It remains a local Android/Rustudio file with `roblox_place=null`; no cloud save or publish. Main v44 and GitHub main code are unchanged. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]].
+
+
+## 2026-12-27 — Isolated test-place Phase 1 gameplay services (PlaceVersion 75)
+
+**Current observed Rustudio Edit DataModel:** ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, saved PlaceVersion 75. These are present in the test place and started through Main/Loader. The table records installation/compile/test evidence, not proof of Play or asset integration.
+
+| Studio path | Type / role | Current implementation and evidence |
+|---|---|---|
+| ServerScriptService.Server.PlotService | ModuleScript; six-slot session plot allocation | Six fixed IDs, player-to-plot ownership, automatic late model binding, duplicate model fail-closed. 13/13 fresh harness assertions PASS. |
+| ServerScriptService.Server.TreeService | ModuleScript; tree registry, rarity/stat math, HP and contribution tracking | Six rarity weights/formulas, registered tree identity, server damage/HP and D43 contributor resolution. Ordinary spawn remains disabled pending approved delays/caps and supplied spawn assets. |
+| ServerScriptService.Server.ChopService | ModuleScript; SwingAxe validation/damage | Uses Net, owned/equipped axe, D56 minimum axe tier, registered tree state, server cooldown, distance and LOS; server calculates damage. Real requests fail closed while AxeRangeStuds is absent. |
+| ServerScriptService.Server.CarryService | ModuleScript; stump state machine and delivery | Dropped/Held/Stored, pickup/drop/expiry, one holder, lifecycle recovery, confirmed inventory save. Requires pickup distance, tags, owner stump templates and carry attachments. 12/12 fresh regression assertions PASS. |
+| ServerScriptService.Server.BatService | ModuleScript; server bat combat | Server-selected valid target, zones, LOS, cooldown, immunity, ragdoll/knockback. Requires approved range/cone, zone tags and owner Bat tool. 9/9 fresh assertions PASS. |
+| ServerScriptService.Server.PlantingService | ModuleScript; owned-plot specimen planting | Validates Seed-status specimen, ownership, capacity, reach, clear ground and template; locks size and transfers specimen ID to plot.planted. Requires PlantReachStuds, actual plot models and supplied templates. 8/8 fresh assertions PASS. |
+| ServerScriptService.Server.IncomeService | ModuleScript; passive/offline tree income | Server formula, highest-owned axe tier, mutation/size/rarity modifiers, ×40 cap, fractional remainder, 8–10-hour offline limit and nine-quadrillion coin cap. 10/10 fresh assertions PASS. Actual totem spatial modifier is not connected. |
+| ServerScriptService.Server.Main | Script; Loader bootstrap | Requires Net, PlotService, Data, Analytics, ReceiptService, TreeService, ChopService, CarryService, BatService, IncomeService and PlantingService. Compile PASS. |
+| ServerScriptService.Server.Tests.PlotServiceTests | ModuleScript | 13 PASS / 0 FAIL / 0 SKIP. |
+| ServerScriptService.Server.Tests.TreeServiceTests | ModuleScript | Part of Tree+Chop suite; tree checks passed. |
+| ServerScriptService.Server.Tests.ChopServiceTests | ModuleScript | Part of Tree+Chop suite; chop checks passed. |
+| ServerScriptService.Server.Tests.CarryServiceTests | ModuleScript | 12 PASS / 0 FAIL / 0 SKIP. Includes failed-save/disconnect drop regression. |
+| ServerScriptService.Server.Tests.BatServiceTests | ModuleScript | 9 PASS / 0 FAIL / 0 SKIP. |
+| ServerScriptService.Server.Tests.IncomeServiceTests | ModuleScript | 10 PASS / 0 FAIL / 0 SKIP. |
+| ServerScriptService.Server.Tests.PlantingServiceTests | ModuleScript | 8 PASS / 0 FAIL / 0 SKIP. |
+
+**Combined evidence:** affected Config/Main/services/tests compile 16/16; fresh Edit-harness checks total 76 PASS / 0 FAIL / 0 SKIP. No Play, live DataStore, real profile save/rejoin, client remote transport or mobile performance test was performed. Asset and numeric gates are listed in [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]].
+
+The owner/modelers still own all visual assets. No models, map geometry, UI, animations or VFX were created/modified by ChatGPT. The place was saved, not published. This registry update is on branch `chatgpt/phase1-services-2026-12-27`, not merged to main.
+
+
+## 2026-12-27 — Source snapshot and startup-order follow-up
+
+The v75 service inventory above is installation/compile/mock-harness evidence. **The seven new Luau service source files and the current Config/Main source have not yet been exported as a versioned source snapshot in this repository.** During the 2026-12-27 specification audit, the Rustudio connection timed out before a fresh read/export could be completed. Do not infer source fingerprints, hashes, or byte counts from the registry table. The saved v75 place is the reported implementation location; the GitHub source archive is still a follow-up deliverable.
+
+**Startup-order discrepancy for review:** the recorded v75 Main requires list begins Net, PlotService, Data, Analytics, ReceiptService, and then Tree/Chop/Carry/Bat/Income/Planting. Field 14's documented sequence places Data before PlotService and names EconomyService and SpecimenService, while the current implementation names IncomeService and PlantingService. This registry note does not decide that the current order is defective or require renaming. Re-read the live Main and service dependency graph in Rustudio, then reconcile Field 14 and the registry before any production adoption.
+
+
+## 2026-12-27 — D65 first-session onboarding design recorded (not implemented)
+
+D65 adds a design-only first-session onboarding path: first-time spawn facing the front-gate/biome entrance; visible starter Basic/wooden axe, free bat and inventory; server-confirmed axe equip; guided first tree chop; stump pickup and carry; existing automatic lobby storage; plot, existing 3-second seed conversion and first planting; optional post-plant discovery prompts. The hauling station's relative position is the opposite side of the seed-conversion machine. Other players' planted trees are intended to be visible as social progression with truthful rarity and server-calculated income/second inspection.
+
+**No onboarding controller, tutorial remotes, tutorial UI, HUD highlight, pointer, inventory interaction or first-session analytics implementation is recorded by this entry.** These are design requirements only. The test-place v75 evidence above does not prove they are implemented. Lobby floor-drop/trading (C49) and the first-plant Large/Gigantic bonus (C50) remain OPEN proposals. No Rustudio source was reread or changed, no Config was changed, and no Play, compile, save or publish was performed.

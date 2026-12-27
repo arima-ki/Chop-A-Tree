@@ -5,8 +5,8 @@ tags:
   - content
   - assets
 created: 2026-12-12
-updated: 2026-12-21
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D55
+updated: 2026-12-27
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D68
 ---
 
 # Content Registry
@@ -25,14 +25,37 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D39-D55
 
 | Biome tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret | Hidden totem |
 |---:|---|---|---|---|---|---|---|---|
-| 1 | Mossroot Glade | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | Elder Mossroot | Mossroot Idol |
-| 2 | Emberleaf Woods | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | Phoenix Bough | Emberleaf Pillar |
-| 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab | Sunscar Obelisk |
-| 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus | Glimmervault Spire |
-| 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew | Moonwhisper Shrine |
-| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Tree of Life | Seraph Crown |
+| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot | Mossroot Idol |
+| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN | Emberleaf Pillar |
+| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun | Sunscar Obelisk |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown | Glimmervault Spire |
+| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight | Moonwhisper Shrine |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise | Seraph Crown |
 
-The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical, Secret**. The Legendary and Mythical tree names have not yet been supplied; keep them OPEN. Event trees, including the Colossal Tree Event, are separate from this rarity table.
+The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical, Secret**. D68 approves the following Secret species names: Woodland — **The Worldroot**; Sandstone Valley — **The Sunken Sun**; Crystal Peaks — **The Shattered Crown**; Twilight Forest — **Evernight**; Heaven's Garden — **Icarus' Promise**. Autumn Grove's Secret name remains **OPEN**. Legendary and Mythical names remain OPEN in every biome. **Tree of Life** remains the Heaven's Garden Colossal, a separate event-only grade above Secret and not an ordinary tree-slot outcome. The six ordinary spawn outcomes and per-biome odds remain in Field 03; the Colossal event schedule remains D64.
+
+### Six biome-native Colossal variants — APPROVED D64; names revised by D68
+
+| Home biome | Colossal identity | Share after global Colossal success | Actual chance per UTC hour | Base-income multiplier | Final locked specimen factor | Target usable-biome footprint |
+|---|---|---:|---:|---:|---:|---:|
+| Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | ×37.500 | 30% |
+| Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | ×40.625 | 32% |
+| Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | ×43.750 | 34% |
+| Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | ×46.875 | 36% |
+| Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | ×50.000 | 38% |
+| Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** |
+
+The global Colossal trigger is 5% once per UTC hour. The variant shares are conditional on that trigger succeeding and total 100%; the actual hourly chance is 5% multiplied by the listed share. Tree of Life is the rarest, highest-income Colossal. Each variant uses a fixed event anchor at the far end of its home biome, in front of that biome's gate. This is an event anchor, not an ordinary random spawn point.
+
+The percentage is a target projected ground footprint measured against usable biome ground area, not a confirmed fit or a model volume. Actual model bounds, gate approach, attack perimeter, escape paths and mobile performance must be checked after the owner/modelers supply the six assets and the repaired map is integrated. The AI does not create the models, visuals or effects.
+
+## Lobby Stump Floor-Drop (Reciprocal Exchange) — APPROVED D66 (design only)
+
+- A stump must first be carried into the lobby and automatically stored under S6.
+- Its owner may then public-drop that one stored specimen in the safe lobby; another player may claim the same unique specimen.
+- Players may repeat separate item drops/claims to reciprocate. This is not a paired trade function, auction, shop, market listing or guaranteed exchange.
+- No specimen model, visual treatment or special exchange UI is approved here. Exact lobby zone, claim/reclaim and lifetime/cleanup behavior remain OPEN under C52.
+- This is a gameplay/content rule only; it does not approve a new stump model, visual treatment or separate exchange UI.
 
 ## Approved rarity order
 
@@ -45,7 +68,7 @@ The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical,
 | 5 | Mythical | APPROVED | APPROVED |
 | 6 | Secret | APPROVED — distinct highest rarity | APPROVED — distinct highest rarity |
 
-A 0.01% Secret probability was an example only. It is not a finalized tree spawn or pet hatch probability. Actual weights and per-rarity attributes remain OPEN until the owner supplies the tables.
+D62-D63 supersede the former uniform D58 spawn percentages. Every biome has a fixed **15-second** logical-slot vacancy timer and one weighted categorical roll across exactly six ordinary outcomes: Common, Uncommon, Rare, Legendary, Mythical and Secret. The finalized per-biome percentages and normalized calculation are in Master Guide §5.6 and Field 03; every row totals 100.000%, and all six outcomes are non-zero. D58's former percentages are retained only as the Tier 1 calibration weights. Colossal is excluded from ordinary tree-slot rolls and is handled by D64's separate globally synchronized UTC-hour event. Pet hatch probabilities and benefits remain owner-led OPEN production.
 
 ## Tree and event visual standard
 
@@ -56,9 +79,25 @@ A 0.01% Secret probability was an example only. It is not a finalized tree spawn
 | Rare | Distinct silhouette and restrained effects | Not started / asset status requires verification |
 | Legendary | Visual standard and species content not yet supplied | OPEN production |
 | Mythical | Visual standard and species content not yet supplied | OPEN production |
-| Secret | Highest ordinary rarity; unique strong visual design, attributes/passive treatment and overall VFX package | OPEN by species; asset status requires verification |
-| Colossal Tree Event | Separate event hero content: large silhouette, ~20-second tremor/beam warning, five stages (arrival, 70% bark, 40% branches, 15% roots, collapse), dramatic fall, valuable stump with column beam, Tree of Life hero model + shared Colossal kit; not a rarity tier | Final owner-approved design; asset creation/integration/verification remain separate and must be evidenced |
+| Secret | Highest ordinary rarity; five species names approved by D68; Autumn Grove remains OPEN; visual attributes/passive treatment and VFX package remain owner/modeler production | Selected names APPROVED by D68; models/assets not supplied or verified |
+| Colossal Tree Events | Six biome-native event variants above Secret, one globally selected variant at each successful D64 UTC-hour roll; ~20-second warning, five stages (arrival, 70% bark, 40% branches, 15% roots, collapse), dramatic fall, valuable stump/column beam. Each has a fixed end-of-biome anchor; footprint targets rise from 30% to 40% of usable biome area. Tree of Life is the Heaven's Garden variant and the rarest/highest-income Colossal. | D64's event values remain unchanged; D68 approves the current Colossal names. Actual model dimensions, anchor positions, map fit, event HP and runtime remain separate/gated. AI does not create assets. |
 | Mutation transformation | Per-mutation visual transformation when applicable | Asset state requires verification |
+
+## First-session physical asset schedule — APPROVED D65
+
+The owner/modeler asset schedule includes:
+- **Seed conversion:** one seed-conversion machine in front of each plot/base, preserving the existing D4 arrangement and 3-second stump-to-seed conversion.
+- **Hauling:** the corresponding hauling station on the opposite side of the seed-conversion machine, as directed by D65.
+
+These placements support the first-session chop-to-plant path and the first optional exploration prompt after planting. D65 partially supersedes D36's earlier deferral of these asset categories. Owner/modelers create, import and place the physical assets under D38. Actual asset files, positions, hierarchy/interfaces and integration status remain unverified until supplied and inspected. This is not authorization for ChatGPT to create or place assets, and it does not approve shop UI.
+
+## First-session physical asset schedule — APPROVED D65
+
+The owner/modeler asset schedule includes:
+- **Seed conversion:** one seed-conversion machine in front of each plot/base, preserving the existing D4 arrangement and 3-second stump-to-seed conversion.
+- **Hauling:** the corresponding hauling station on the opposite side of the seed-conversion machine, as directed by D65.
+
+These placements support the first-session chop-to-plant path and the first optional exploration prompt after planting. D65 partially supersedes D36's earlier deferral of these asset categories. Owner/modelers create, import and place the physical assets under D38. Actual asset files, positions, hierarchy/interfaces and integration status remain unverified until supplied and inspected. This is not authorization for ChatGPT to create or place assets, and it does not approve shop UI.
 
 ## Approved shop locations and shop scope
 
@@ -90,10 +129,10 @@ The six-tier pet rarity ladder is approved. Pet species, visual designs, passive
 ## Items and price source
 
 - **Axe items and final prices:** [[../03 Economy and Progression/Economy|Economy]] §2.
-- **Integrated six-level hauling/speed progression:** Economy §3. The owner says six-level prices are final, but the exact final six-row table is not present in the old source and must be supplied before use.
-- **Totem names/effects:** Economy §5. New hidden-biome purchase prices and cooldown schedule are OPEN.
+- **Integrated six-level hauling/speed progression:** Master Guide §5.9 and Economy §3; six upgrade rows, output and movement formulas are approved under D51. Implementation/runtime remains separate.
+- **Totem names/effects and values:** Master Guide §5.12, Economy §5 and Field 08. Prices, income bonuses, cooldowns, offline extensions and logical ownership limits are approved; physical map locations/radii and actual coverage remain UNVERIFIED.
 - **Egg names:** this registry; egg contents/prices remain OPEN.
-- **Coin pack proposals:** Economy §6; proposed only, not final owner-approved grants.
+- **Coin packs:** Master Guide §6.1/§6.4 and Economy §6; D52 payout formula/minimum/overflow handling is approved as design; Product IDs, UI, activation and live grant integration remain gated.
 - **Shop placements/UI status:** Master Guide v1.4 §3 and §5.13.
 
 ## Mutation looks

@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Trees and Specimens
 tags: [game, field, trees, specimens, rarity, mutations]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D39, D49, D56-D58; later explicit owner instructions
+updated: 2026-12-27
+authority: Master Guide v1.4; Decisions D39, D49, D56-D64 and D68
 ---
 
 # Field 03 — Trees and Specimens
@@ -10,21 +10,66 @@ authority: Master Guide v1.4; Decisions D39, D49, D56-D58; later explicit owner 
 > [!important] Purpose
 > This page holds the ordinary tree data tables, rarity and size probabilities, income multipliers, mutation matrix, species roster, event-specimen distinction and specimen-card fields. A tree's design values do not prove that its spawn, damage, income or UI is implemented.
 
-## 1. Ordinary rarity ladder and spawn weights
+## 1. Ordinary rarity ladder, tree stats and per-biome spawn pool
 
-Both trees and pets use the order **Common → Uncommon → Rare → Legendary → Mythical → Secret**. Secret is a distinct highest ordinary rarity. The exact values below are for **ordinary trees only**; pet odds and pet benefits remain OPEN.
+Both trees and pets use the ordinary rarity order **Common → Uncommon → Rare → Legendary → Mythical → Secret**. Secret is the distinct highest ordinary rarity. Colossal is an event outcome, not an ordinary rarity.
 
-| Rarity | Ordinary spawn probability | Tree HP multiplier | Base-income multiplier |
-|---|---:|---:|---:|
-| Common | 61% | ×1.00 | ×1.00 |
-| Uncommon | 25% | ×1.25 | ×1.25 |
-| Rare | 10% | ×1.50 | ×1.75 |
-| Legendary | 3% | ×2.00 | ×2.50 |
-| Mythical | 0.9% | ×3.00 | ×3.50 |
-| Secret | 0.1% | ×4.00 | ×5.00 |
-| **Total** | **100%** | — | — |
+| Ordinary rarity | Tree HP multiplier | Base-income multiplier | Status |
+|---|---:|---:|---|
+| Common | ×1.00 | ×1.00 | APPROVED |
+| Uncommon | ×1.25 | ×1.25 | APPROVED |
+| Rare | ×1.50 | ×1.75 | APPROVED |
+| Legendary | ×2.00 | ×2.50 | APPROVED |
+| Mythical | ×3.00 | ×3.50 | APPROVED |
+| Secret | ×4.00 | ×5.00 | APPROVED |
 
-Trees spawn on server-owned timers, never because a client asks for one. Event trees are not included in this six-rarity distribution.
+### Per-biome ordinary tree-slot replacement (D63)
+
+When the server confirms that a tree has been chopped and destroyed, its slot vacancy timer starts immediately and lasts **15 seconds in every biome**. The clock belongs to the spawn slot, not the stump. It continues whether the old stump is left on the ground, picked up, carried, delivered to the lobby or expired. Each slot has its own timer. At zero, the server makes exactly one weighted selection from the six ordinary rarity outcomes and spawns a new tree in the same slot. The original tree is never restored.
+
+| Biome tier | Biome | Delay | Common | Uncommon | Rare | Legendary | Mythical | Secret | Total |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | Woodland | 15 s | 61.000% | 25.000% | 10.000% | 3.000% | 0.900% | 0.100% | 100.000% |
+| 2 | Autumn Grove | 15 s | 59.942% | 25.303% | 10.425% | 3.221% | 0.995% | 0.114% | 100.000% |
+| 3 | Sandstone Valley | 15 s | 58.892% | 25.584% | 10.848% | 3.450% | 1.097% | 0.129% | 100.000% |
+| 4 | Crystal Peaks | 15 s | 57.852% | 25.844% | 11.268% | 3.685% | 1.205% | 0.146% | 100.000% |
+| 5 | Twilight Forest | 15 s | 56.823% | 26.083% | 11.685% | 3.926% | 1.319% | 0.164% | 100.000% |
+| 6 | Heaven's Garden | 15 s | 55.803% | 26.301% | 12.098% | 4.174% | 1.440% | 0.184% | 100.000% |
+
+**Formula.** The former D58 values B = [61, 25, 10, 3, 0.9, 0.1] are reused only as the Tier 1 calibration weights. For biome tier b = 1..6, F(b) = 1 + 0.03 × (b − 1). For rarity index r = 0..5 (Common = 0 through Secret = 5), rawWeight(b,r) = B(r) × F(b)^r. Normalize each six-tier row with P(b,r) = 100 × rawWeight(b,r) / sum(all six raw weights). Round the five non-Common percentages to 0.001 percentage point and set Common to the remainder; each row therefore totals 100.000%.
+
+**Implementation precision.** The server stores integer ticket counts out of **100,000**, calculated as percentage × 1,000. Every row must sum to exactly 100,000. A server-owned Random draw from 1 to 100,000 selects exactly one outcome through cumulative ranges. This one table is the source for both the server roll and any odds display. Do not use six independent checks, client-side rolls, or silent fallback to a different rarity when a template is missing.
+
+Every ordinary category has a non-zero probability in all six biomes. Legendary and Mythical species names remain OPEN owner-led content in every biome. Autumn Grove's Secret species name remains OPEN. D68 approves the other five Secret names: The Worldroot, The Sunken Sun, The Shattered Crown, Evernight and Icarus' Promise. Do not invent unapproved names or assets. If an approved species/template or safe spawn position is missing, keep that affected spawn path fail-closed until supplied. The old stump must not be deleted, moved or absorbed when the slot is reused; the map must provide safe physical separation between tree spawn positions and stump drop positions.
+
+A per-roll chance is not a guaranteed wait time. For chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; p90 rolls are ceil(log(0.10) / log(1 − p)), and p99 uses 0.01. Secret is 1 in 1,000 in Woodland (p90 2,302 rolls; p99 4,603) and about 1 in 543 in Heaven's Garden (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on chop speed and number of active slots.
+
+**Colossal event is separate.** It is excluded from the six ordinary probability rows. One globally synchronized 5% roll is evaluated at each UTC hour boundary; if successful, a conditional six-variant table chooses one home-biome Colossal. See [[07 Weather and Events]].
+
+### Randomized ordinary spawn position and model clearance (D64)
+
+The 15-second vacancy timer belongs to a logical spawn slot, not a fixed world coordinate. When the timer expires, the server first selects one ordinary rarity using the probability row above, then randomly selects one valid candidate marker from the permitted region of that biome. A replacement may therefore occupy a different physical candidate position from its predecessor while keeping the logical slot's one-tree/one-timer lifecycle.
+
+Candidate markers are map/modeler-authored samples distributed across the allowed ordinary spawn area. They are not created or moved by the AI. For each selected species/model, the server filters candidates by the actual model's projected ground footprint plus a safety buffer. It excludes existing trees, dropped stumps, players, structures, safe areas, gate routes and reserved Colossal event arenas. Larger trees require larger clearance, so the valid candidate list becomes smaller for larger species. The approximate owner target for a Mythical model is **5–20% of usable biome ground area**; use the model's measured horizontal bounds to validate it. Height alone does not determine footprint.
+
+If no candidate safely fits at the 15-second point, the slot stays pending and retries when a candidate becomes free. The server must not delete/move an old stump, overlap it, shrink the tree or choose a different rarity to force a spawn. The repaired map must contain enough valid candidate space for the intended maximum tree population. Marker density, exact bounds, clearances and physical fit remain UNVERIFIED until map integration and actual modeler assets exist.
+
+### Six Colossal variants and fixed event anchors (D64)
+
+Colossal is not part of the ordinary slot table above. At each UTC hour boundary the globally synchronized 5% roll selects a Colossal variant for that hour. Every server derives the same variant and event ID, then creates its own local battle instance. The selected variant uses a fixed event anchor at the far end of its home biome, in front of that biome's gate; it does not use ordinary randomized markers.
+
+| Tier | Home biome | Colossal variant | Conditional share | Actual chance per UTC hour | Base-income multiplier | Final locked factor | Target footprint |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 1 | Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | ×37.500 | 30% |
+| 2 | Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | ×40.625 | 32% |
+| 3 | Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | ×43.750 | 34% |
+| 4 | Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | ×46.875 | 36% |
+| 5 | Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | ×50.000 | 38% |
+| 6 | Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** |
+
+Footprint percentages are target projected ground area relative to the usable biome ground area, not verified map measurements. Reserve enough clear space for the full model and a player approach/attack perimeter without blocking the gate path. Actual models, spawn anchors, bounds and clearance must be supplied and checked after map integration.
+
+Colossal event health and intended fight duration remain **OPEN** for a separate gameplay review. The existing D48 reward eligibility and D61 physical specimen placement remain unchanged.
 
 ## 2. Base tree formulas
 
@@ -84,7 +129,7 @@ Notorious is awarded after **two qualifying completed thefts of the same specime
 
 Celestial is not an ordinary mutation-matrix row. It is exclusive to the Colossal event specimen and uses the fixed combined factor:
 
-**Colossal base × locked Gigantic size × Celestial factor = 3 × 5 × 2.5 = ×37.5**
+**Colossal base × locked Gigantic size × Celestial factor varies by biome:** The Mother Tree ×37.5, The Crimson Harvest ×40.625, The Living Oasis ×43.75, The Crystal Heart ×46.875, The Nightwing Bloom ×50.0 and Tree of Life ×53.125 (D64 values, names updated by D68). These are fixed event-specimen factors outside the ordinary-tree ×40 cap; ordinary weather, ordinary size rolls, mutation stacking and totem modifiers do not also apply.
 
 Ordinary weather mutations do not also apply to that Colossal specimen.
 
@@ -92,12 +137,12 @@ Ordinary weather mutations do not also apply to that Colossal specimen.
 
 | Tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret |
 |---:|---|---|---|---|---|---|---|
-| 1 | Mossroot Glade | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | Elder Mossroot |
-| 2 | Emberleaf Woods | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | Phoenix Bough |
-| 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab |
-| 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus |
-| 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew |
-| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Tree of Life |
+| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot |
+| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN |
+| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown |
+| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise |
 
 Legendary and Mythical ordinary species names remain OPEN owner-led content. Do not invent names.
 
@@ -123,11 +168,11 @@ The owner/modelers create visuals, animations and VFX under D38. These descripti
 | Legendary | Species and visual/effect standard OPEN until owner content is supplied |
 | Mythical | Species and visual/effect standard OPEN until owner content is supplied |
 | Secret | Highest ordinary rarity; strongest distinct visual design, attributes/passive treatment and VFX package; species-specific details remain open |
-| Colossal event | One separate Tree of Life hero model and shared Colossal kit; never a Secret-rarity variant |
+| Colossal event | Six biome-native Colossal variants above Secret; fixed far-end home-biome event anchors, globally synchronized UTC-hour selection and 30–40% footprint targets. Tree of Life remains the Heaven's Garden Colossal variant, not an ordinary Secret; Icarus' Promise is the ordinary Secret species there. |
 
 ## 8. What is a specimen?
 
-A **specimen** is the particular tree/stump/seed identity that is carried through the game loop. It is not just a display card. The specimen carries the tree's relevant identity and provenance, including its species, ordinary rarity or event classification, locked size, mutation records and unique identity where required for safe inventory movement. The same specimen moves through the stump → inventory → seed/conversion → planted-tree pipeline; the game must not duplicate it during transfer.
+A **specimen** is the particular tree/stump/seed identity that is carried through the game loop. It is not just a display card. The specimen carries the tree's relevant identity and provenance, including its species, ordinary rarity or event classification, locked size, mutation records, unique identity and the player who completed its qualifying biome-to-lobby return. Under D67, this qualifying-returner identity remains attached to the specimen through inventory movement, lobby floor-drop/claim and stump-to-seed conversion. It is not transferred to the floor-drop claimant. The same specimen moves through the stump → inventory → seed/conversion → planted-tree pipeline; the game must not duplicate it during transfer. Tree Index credit is granted only when the qualifying returner successfully plants that same specimen's seed.
 
 The exact profile serialization field layout must match the real Data schema. This page defines logical content, not permission to migrate live player data.
 
@@ -150,6 +195,6 @@ The Tree Index detail panel is a different UI surface: it shows species name, de
 ## 10. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§4 (S2, S10, S15, S18), 5.3, 5.5–5.7, 8.1–8.5.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D39, D49, D56 and D58.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D39, D49 and D56-D64.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — supporting calculation record; do not use its superseded Bloodmoon ordinary-weather status.
 - [[02 Biomes]], [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[07 Weather and Events]], [[11 Index and Showcase]].

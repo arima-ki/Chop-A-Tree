@@ -5,17 +5,22 @@ tags:
   - phase1
   - planning
 created: 2026-12-17
-updated: 2026-12-21
-status: PARTIAL — local foundation audit/corrections verified; repaired GLB, physical map, gameplay and live acceptance remain open
+updated: 2026-12-27
+status: PARTIAL — selected backend services implemented in the isolated test place; physical map/assets, seed conversion, client layer, Play integration and Phase 1 acceptance remain open
 ---
 
 # Phase 1 — Core Vertical Slice Implementation Plan
 
 ## 1. Authority and entry conditions
 
+> [!important] Owner clarification checkpoint — 2026-12-27 (D60-D65)
+> Current rules: Legendary stump lifetime is 30 seconds at every biome tier; each chopped logical spawn slot starts its fixed 15-second vacancy timer immediately and independently of the stump; at zero, one of six ordinary rarities is selected from the approved per-biome weighted table and a random valid owner/modeler-authored candidate marker is selected in that biome using actual model footprint and clearance. Colossal is one globally synchronized 5% roll at each UTC hour boundary; all servers derive the same variant and global event ID, then host separate local battle instances at the selected variant's fixed home-biome anchor in front of its gate. The six variants, conditional shares, actual per-hour chances and locked income factors are in Master Guide §5.13. Colossal HP/fight duration and timeout/next-hour cleanup remain OPEN. Do not enable spawning until the repaired map, candidate regions/density, tree templates/model bounds, six event anchors and safe clearances are supplied and validated.
+
+> **D65 first-session and asset update:** the approved opening path requires supplied seed-conversion machines and hauling stations in the map/modeler asset schedule. One seed-conversion machine remains in front of each plot/base under D4; the corresponding hauling station is placed on the opposite side. The first player must complete axe equip → first-biome chop → stump pickup/carry → lobby auto-delivery → 3-second seed conversion → first planting. The first meaningful reward target is within 60 seconds; full-sequence timing remains unverified. D65 partially supersedes D36's earlier deferral of these asset categories only for this onboarding path. D38 still assigns asset creation and placement to the owner/modelers; no AI-created or AI-placed models are authorized.
+
 **Phase 1 is authorized.** The owner explicitly directed implementation on 2026-12-18. Phase 0 is **Accepted for progression, not Fully accepted** under D31. Its remaining live-only checks stay open and must not be silently relabelled as passes.
 
-**Owner's current first work batch:** the owner/modelers handle the repaired map's lobby, all six biome groups and exactly six plots. Four shop building placements are now APPROVED (Axe, Egg, Speed Multiplier, Equipment) and may be scheduled as visual asset work; shop interfaces remain NOT APPROVED. Seed machines and hauling stations remain deferred. Codex is the primary end-to-end engineering executor; ChatGPT independently reviews its work; Claude may provide an assigned second opinion. Visual asset creation and placement remain owner/modeler responsibility under D38. This plan records partial implementation; it does not claim the repaired map has been placed.
+**Owner's current asset batch:** the owner/modelers handle the repaired map's lobby, all six biome groups and exactly six plots, plus one seed-conversion machine in front of each plot/base and the corresponding hauling station on the opposite side as required by D65. Four shop building placements are approved under D53 (Axe, Egg, Speed Multiplier, Equipment); shop interfaces remain NOT APPROVED. D36's seed-machine/hauling-station deferral is superseded only for these D65 first-session requirements. Owner/modelers supply and place the physical assets under D38; engineering binds systems only after their structure and interfaces are inspected. Codex is the primary end-to-end engineering executor; ChatGPT independently reviews its work; Claude may provide an assigned second opinion. This plan records partial implementation; it does not claim the repaired map or these assets have been placed.
 
 ### Place targeting
 
@@ -31,12 +36,13 @@ status: PARTIAL — local foundation audit/corrections verified; repaired GLB, p
 Deliver one complete, playable vertical slice:
 
 - One owned plot in the lobby.
-- One functional biome: Mossroot Glade (Tier 1).
+- One functional biome: Woodland (Tier 1).
 - Ordinary tree spawn and server-authoritative chopping.
 - Tree fall, stump ownership, pickup, carry, bat contest, and delivery through the lobby gate.
 - Stump conversion at the player's seed machine.
 - Planting in the player's plot and server-authoritative per-second income.
-- The first-session flow, including the scripted Elder Mossroot Secret tree and scripted rival encounter.
+- The D65 first-session path: server-confirmed starter axe equip, first-biome chop, stump pickup/carry and lobby auto-delivery, plot, 3-second seed conversion and first planting; first meaningful reward target within 60 seconds. Full sequence timing must be measured.
+- The previously planned extended first-session content, including the scripted The Worldroot Secret tree and scripted rival encounter, remains a later sequence after the D65 opening path.
 - A mobile-first HUD and controls that remain usable on PC and mobile.
 - Greedmark behavior implemented to the approved rule set; no extra biomes or systems are pulled forward.
 
@@ -47,15 +53,15 @@ Phase 1 does not include the full six-biome gameplay rollout, paid-product/recei
 | Workstream             | Required behavior                                                                                                  | Authority                                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | World foundation       | Repaired-map lobby, all six biome groups, exactly six plot groups; one player assigned to each plot                | Server owns session plot assignment and ownership; physical boundaries must be verified from the imported map |
-| S2 TreeService         | Mossroot ordinary tree pool, cap/timer, six rarities Common/Uncommon/Rare/Legendary/Mythical/Secret; odds/rates OPEN | Server |
-| S3 ChopService         | Validate axe/cooldown/range/alive state; track damage. Contributor threshold and owner-selection/tie rules remain DRAFT/OPEN; do not implement qualification/reward logic until resolved | Server |
-| S4 StumpService        | Explicit Standing/Dropped/Held/Stored lifecycle; one stump/player; validated pickup/drop/carry; timer stops while carried and restarts on every drop; 60s Common–Rare, 20s valuable/Mythical/Secret; Legendary lifetime OPEN | Server |
+| S2 TreeService         | Each logical slot starts its fixed 15-second vacancy timer on server-confirmed tree destruction, independent of stump state. At zero, server selects one of six ordinary rarities from that biome's approved weighted table and randomly chooses a valid owner/modeler-authored candidate marker using actual model footprint/clearance. Colossal is a separate global 5% UTC-hour roll; all servers derive the same variant and global event ID, then host a local battle instance at its fixed home-biome gate-front anchor. Scheduler remains fail-closed until the repaired map, candidate regions/density, model templates/bounds, six event anchors, safe clearances and event timeout/next-hour cleanup are validated. Colossal HP/fight duration remain OPEN. | Server |
+| S3 ChopService         | Validate axe/cooldown/range/alive state; server damage capped at remaining HP; 10% max-HP contributor threshold and highest eligible connected contributor/tie-break rules approved by D43; ordinary axe-tier gate D56 | Server |
+| S4 StumpService        | Standing/Dropped/Held/Stored; one stump/player; validated carry. Stump timer pauses while carried and resets full on drop: Common–Rare 60s, Legendary all biome tiers 30s (D60), Mythical/Secret 20s, Colossal/event 20s. Separate tree-slot vacancy clock starts at chop (D62). | Server |
 | S5 BatService          | Any valid visible player in biome areas; lobby/entrance strip safe; server line-of-sight, cooldown, range, zone and immunity validation | Server |
-| S6 Delivery/Gate       | Server detects carrier entering lobby and automatically stores stump to inventory; no extra delivery prompt | Server |
+| S6 Delivery/Gate       | Server detects carrier entering lobby and automatically stores stump to inventory; no extra delivery prompt. D66 lobby floor-drop/claim is a later approved design concept, not part of this Phase 1 slice; do not implement until C52 lifecycle/UX requirements are specified. | Server |
 | S7 SeedMachine         | Convert owned delivered stumps into seed/specimen inventory using approved rules                                   | Server                                                                                                        |
 | S8 PlotService         | Plant only owned seeds inside owned plot; validate reach, ground and placement; uproot per approved rules          | Server                                                                                                        |
 | S10 IncomeService      | Per-second income from planted trees; server time, caps and persistence-safe accrual                               | Server                                                                                                        |
-| First-session Director | Guided 0–15 minute flow, scripted Elder Mossroot and rival; one scripted instance per player/session as specified  | Server owns state; client presents                                                                            |
+| First-session Director | Guided 0–15 minute flow, scripted The Worldroot and rival; one scripted instance per player/session as specified  | Server owns state; client presents                                                                            |
 | HUD/controllers        | Coins, income rate, carry state, objective, bat action, shop/upgrade prompts, leave; touch-first layout            | Client presentation/input                                                                                     |
 
 Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect actual production-place modules and call sites before adding or changing any system. Do not create a parallel service architecture if an existing module already owns the responsibility.
@@ -77,7 +83,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 ### Gate 1 — Small playable geometry slice
 
 1. The owner/modelers create and place the repaired-map lobby, exactly six plot groups and all six biome groups. Four shop building placements are also owner-approved for owner/modeler scheduling; shop UI/interfaces remain unapproved. Preserve the original GLB unchanged as an archive. Codex/ChatGPT do not import, move, position or edit visual map assets.
-2. Seed machines and hauling stations remain outside this batch. The four shop building placements are approved, but their asset schedule is controlled by the owner/modelers. Do not create shop interfaces.
+2. Under D65, seed machines and hauling stations are now part of the owner/modeler asset schedule for the first-session path: one seed converter in front of each plot/base and a corresponding hauling station on the opposite side. The four shop building placements are approved, but their asset schedule is controlled by the owner/modelers. Do not create shop interfaces.
 3. Keep parked temporary assets parked; the owner/modelers handle visual asset imports and replacements.
 4. After the owner/modelers place the approved assets, Codex/ChatGPT performs a read-only technical inspection of the hierarchy, required names, scale, plot spacing, lobby spawn, track entrance, collision, safe-zone boundary, pivots and walk routes. Any visual/model corrections go back to the owner/modelers.
 5. Codex writes and tests gameplay code against the agreed asset names, attributes and interaction points; ChatGPT independently reviews the code and verification evidence. Measure phone performance in a comparable test; do not infer FPS from GLB triangle counts.
@@ -107,12 +113,14 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ### Gate 4 — First-session flow and UI
 
-1. Add the 0–5 minute first extraction loop.
-2. Add the 5–8 minute Elder Mossroot scripted Secret tree.
-3. Add the 8–12 minute scripted rival encounter that teaches bat/dodge without creating a general NPC combat framework.
-4. Add the 12–15 minute Stone axe/training introduction only where supported by the approved Master Guide.
-5. Implement touch-first HUD, responsive PC layout, safe-area handling, clear carry/bat state and non-overlapping notifications.
-6. Add analytics only through the existing wrapper; aggregate events, never per-second ticks.
+1. Implement the D65 first minute route in order: starter Axe highlighted → server-confirmed equip → available Woodland tree → chop → stump pickup/carry → automatic lobby storage → plot → 3-second seed conversion → first planting. Use one objective and one pointer at a time.
+2. Measure when the first meaningful reward occurs and whether the entire sequence fits within 60 seconds on the repaired map and baseline phone; do not assume the target is achieved.
+3. After first planting, introduce the hauling station as the first optional exploration destination; its modeler-supplied placement is opposite the seed-conversion machine. Introduce the four shops, Tree Index and Pet Index only through optional contextual tips; shop UI remains separately unapproved.
+4. Add the 5–8 minute The Worldroot scripted Secret tree after the required D65 opening route.
+5. Add the 8–12 minute scripted rival encounter that teaches bat/dodge without creating a general NPC combat framework.
+6. Add the 12–15 minute Stone axe/training introduction only where supported by the approved Master Guide.
+7. Implement touch-first HUD, responsive PC layout, safe-area handling, highlighted Axe equip state, a single guide pointer, clear carry/bat state and non-overlapping notifications.
+8. Add analytics only through the existing wrapper; aggregate events, never per-second ticks.
 
 **Exit:** first-time tester can complete the loop without verbal coaching; no HUD overlap or inaccessible touch targets on the baseline phone.
 
@@ -126,7 +134,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 - Record exact place version, device, player count, test steps, output/log evidence and PASS/FAIL/PARTIAL/SKIP/UNVERIFIED.
 - No test against production player profiles or destructive production DataStore keys.
 
-**Phase 1 exit criteria:** the world foundation (lobby, six plots and six biome groups) is accepted first. Then the first playable extraction slice (one active plot and Mossroot Glade gameplay) must complete the chop-to-plant loop with Greedmark rules; playtest with up to six concurrent players; baseline phone maintains 30 FPS; no duplicated stumps in tests. If kill criteria fail, revise the loop rather than expanding scope.
+**Phase 1 exit criteria:** the world foundation (lobby, six plots and six biome groups) is accepted first. Then the first playable extraction slice (one active plot and Woodland gameplay) must complete the chop-to-plant loop with Greedmark rules; playtest with up to six concurrent players; baseline phone maintains 30 FPS; no duplicated stumps in tests. If kill criteria fail, revise the loop rather than expanding scope.
 
 ## 5. Required design references
 
@@ -163,6 +171,9 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ## 8. Owner design revision alignment — 2026-12-21
 
+> [!history] Historical snapshot, not the current numeric contract
+> The bullets below preserve the plan's status as it was recorded on 2026-12-21. Later owner decisions D43, D46-D52, D58 and D60-D63 finalized or superseded multiple OPEN/DRAFT items in this dated list. Current spawn timing and odds are D63; chopping contribution is D43; Index rewards are D46; Colossal rewards are D48; mutation stacking is D49; axe/hauling values are D50-D51; rarity HP/income and size values are D58; stump timers are D60. Read Master Guide v1.4 and Decisions for current values. This historical list must not be used as a current implementation checklist.
+
 The current design contract is Master Guide v1.4. These owner decisions affect Phase 1 planning but do not claim implementation:
 - Six ordinary tree/pet rarities are approved; spawn odds and rarity-specific HP/income values remain OPEN.
 - S3 contribution threshold and disconnect eligibility are DRAFT/OPEN. Do not implement reward qualification until exact threshold and ownership rules are approved.
@@ -170,7 +181,7 @@ The current design contract is Master Guide v1.4. These owner decisions affect P
 - S5 permits attacks against any visible valid player inside a biome, requires line of sight, and keeps lobby/entrance strip safe. Hit-victim and thief immunity rules follow v1.4.
 - S6 automatically stores a carried stump when the carrier enters the lobby.
 - Four shop building placements are approved; shop UI/interfaces are not. Totems are hidden biome purchases, not Equipment Shop stock.
-- Tree Index species/mutation discovery, first-discovery timestamps and 25/50/75/100% reward milestones are approved; values/denominators remain OPEN.
+- Tree Index counting, frozen launch denominator and 25/50/75/100% reward milestones remain approved under D46. D67 changes the unlock trigger: only the same player who carried a specimen from a biome into the lobby, converted it to a seed and successfully planted it receives that specimen's species/mutation discovery. Floor-drop/claim transfers possession but not Index eligibility.
 - Global leaderboards replace the previous ranking/challenge package: speed, stumps carried, stumps stolen, passive income. No server challenges for now.
 - Colossal Tree Event design is final and separate from ordinary rarity; reward formula values still need rebalancing.
 - Mutation multipliers stack multiplicatively and vary by tree rarity; complete matrix must be supplied before coding.
@@ -255,3 +266,18 @@ A read-only/focused audit of the current local candidate was followed by small c
 Receipt durability is a Phase 3 gate: same-process mocks do not establish cross-server receipt idempotency, and the current purchase history is capped at 200 IDs. Verify the design against Roblox's documented receipt callback behavior before enabling paid products.
 
 Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]]. This does not complete Phase 0's remaining live criteria or Phase 1 acceptance.
+
+
+## 11. Owner-authorized isolated service implementation exception — 2026-12-27
+
+The original restriction in §1 against implementing Phase 1 in the Phase 0 test experience was superseded **only for the specific backend service sequence explicitly ordered by the owner on 2026-12-27**. The owner directed this bounded work in ChopATree_Phase0_Test (PlaceId 122381743902063, UniverseId 10787052135): PlotService; TreeService + ChopService; CarryService + BatService; then PlantingService + IncomeService. The place was saved as PlaceVersion 75, not published.
+
+Evidence is in [[04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]]. The bounded implementation recorded 16/16 affected modules compiled and 76/76 fresh Edit-mode harness assertions passed. No actual Play test or physical-asset integration test was performed.
+
+This is a **specific test-place engineering exception**, not general permission to use the Phase 0 test place as the production Phase 1 target. It does not waive production preflight, source/dependency inspection, owner/modeler asset ownership, DataStore isolation, owner-operated Play testing, or the prohibition on publishing without approval. The service batch also does not complete the Phase 1 definition of done: Seed Machine conversion, supplied plot/tree/stump assets and zones, first-session flow, client HUD/controls, real save/rejoin, multiplayer, phone performance and phase acceptance remain open.
+
+**Current owner sequence:** specification synchronization is the next required order before additional gameplay implementation. See [[04 Reports/Specification Synchronization Audit 2026-12-27]]. The dated v1.4 and 2026-12-21 plan tables above retain their historical wording where marked; the reconciliation pass must align them without silently rewriting unresolved rules.
+
+## 12. D68 — Owner-approved biome and tree naming revision (2026-12-27)
+
+The public-facing biome labels now follow the D68 order: Woodland, Autumn Grove, Sandstone Valley, Crystal Peaks, Twilight Forest and Heaven's Garden. The first-biome scripted Secret content name is **The Worldroot**. The other selected ordinary Secret names are **The Sunken Sun**, **The Shattered Crown**, **Evernight** and **Icarus' Promise**; Autumn Grove's ordinary Secret name remains OPEN. The Colossal roster is **The Mother Tree**, **The Crimson Harvest**, **The Living Oasis**, **The Crystal Heart**, **The Nightwing Bloom** and **Tree of Life** in biome order. This revision changes names only; all D64 event math and gameplay rules remain unchanged. It does not create or place assets, change the repaired map/GLB, biome appearance, totems, markers, event anchors or runtime code. The active modeler-facing names are in the Master Guide, Field 02, Field 03 and Content Registry.

@@ -2,7 +2,7 @@
 title: AI Agent Task and Handoff Protocol
 tags: [ai, workflow, collaboration, qa]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 status: active-guidance
 ---
 
@@ -90,6 +90,18 @@ Declare the test class:
 For each test, state setup, action, expected result, observed result and evidence. Mark PASS, FAIL, PARTIAL, SKIP or UNVERIFIED. A MOCK pass does not prove DataStore persistence, cross-server contention, MarketplaceService receipts, analytics delivery or live mobile performance.
 
 For performance work, capture a baseline and post-change measurement on the target device. For asset work, verify the asset in the game at intended camera distance and under mobile quality settings.
+
+## 6A. Owner-decision documentation propagation
+
+When the owner approves or rejects a gameplay/content decision, do not leave it only in chat or a development log. In the same documentation task:
+1. Append a dated decision row to the canonical Decisions record.
+2. Update the relevant rule/value in Master Guide v1.4.
+3. Update the corresponding detailed field specification and affected Systems, Content Registry, Economy, or Technical Architecture documents.
+4. Resolve or narrow the relevant row in Conflicts and Superseded.
+5. Update active work orders, Phase Tracker and Dev Log when priorities, implementation scope or acceptance criteria change.
+6. Re-fetch and cross-check all edited files for consistent wording, numbers, authority and OPEN status.
+
+Preserve historical reports, models and decision rows. Mark superseded assumptions as HISTORICAL / SUPERSEDED rather than deleting useful evidence. The Master Guide remains the consolidated authority; field specs are detailed working sources. Do not claim implementation or verification from a documentation decision.
 
 ## 7. Handoff
 
