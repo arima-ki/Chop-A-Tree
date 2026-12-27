@@ -9,7 +9,7 @@ tags:
 created: 2026-12-17
 updated: 2026-12-27
 status: owner-approved design specification; implementation not verified
-authority: Master Guide v1.4; Decisions D46-D47, D65 and delegated decisions 2026-12-26
+authority: Master Guide v1.4; Decisions D46-D47, D65-D67 and delegated decisions 2026-12-26
 ---
 
 # Tree Index, Pet Index and HUD Specification
@@ -54,16 +54,16 @@ Show:
 
 ### Mutation discovery
 
-Species and mutation discovery are separate records. A species and its mutation types are recorded for a player when that player successfully delivers the stump into the lobby and secures it in inventory. If a stump is stolen, the player who successfully delivers it receives the discovery. Merely damaging a tree, picking up a stump without securing it, or seeing another player's specimen does not unlock the record.
+Species and mutation discovery are separate records. Under D67, a species and its mutation types are counted only after the same player who carried that specimen from a biome into the lobby converts it to a seed and successfully plants it in their own plot. The confirmed planting triggers the Index record; lobby delivery and seed conversion alone do not. If a stump is stolen, the player who carries it into the lobby may qualify, but that same player must later convert and plant it. A specimen acquired through lobby floor-drop/claim can still be converted and planted for normal gameplay/income, but it does not grant the claimant Tree Index progress. The specimen's qualifying-returner identity is not transferred by a floor-drop. Merely damaging a tree, picking up a stump without securing it, exchanging/claiming a lobby floor-drop, or seeing another player's specimen does not unlock the record.
 
 Each species entry and each distinct mutation type is tracked once. A single specimen with several mutations can unlock its species plus each previously undiscovered mutation type, but it never counts as several species.
 
 
 ### Persistence and milestones
 
-- First-discovery UTC timestamps persist and are never overwritten by a later rediscovery.
+- First-discovery UTC timestamps are written when a qualifying specimen is successfully planted and persist; later rediscoveries do not overwrite them.
 - Destroying/removing a planted specimen does not erase discovery history.
-- Discovery history is separate from current stump/seed inventory and planted specimens.
+- Discovery history is separate from current stump/seed inventory and planted specimens. A lobby floor-drop/claim changes item possession but never transfers the Index-qualified-returner identity.
 - The launch Tree Index completion denominator is frozen to the approved launch species and mutation-type catalog. Each distinct species counts once and each distinct mutation type counts once; the denominator is not every possible species × mutation combination.
 - The UI may show separate species and mutation sub-progress, but milestone rewards use one combined overall percentage.
 - Future additions use a new versioned collection. New content does not lower old completion percentages, revoke already-earned rewards or silently change a player's launch denominator.
