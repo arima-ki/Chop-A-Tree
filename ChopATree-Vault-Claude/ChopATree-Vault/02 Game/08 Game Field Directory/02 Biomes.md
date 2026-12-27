@@ -2,7 +2,7 @@
 title: Field Specification - Biomes
 tags: [game, field, biomes, progression, trees]
 updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D34-D38 and D58-D62
+authority: Master Guide v1.4; Decisions D34-D38 and D58-D63
 ---
 
 # Field 02 — Biomes
@@ -46,11 +46,15 @@ For biome tier t, where t is 1 through 6:
 
 Rarity, size, mutations, effective axe tier and totem bonuses are applied separately in [[03 Trees and Specimens]] and [[05 Plots and Growth]].
 
-## 4. Per-biome tree spawn slots (D62)
+## 4. Per-biome tree spawn slots (D62-D63)
 
-Each biome has fixed tree spawn slots. When a tree is chopped, its slot vacancy timer starts immediately. After that biome's configured delay, the server makes one weighted selection from that biome's table: Common, Uncommon, Rare, Legendary, Mythical, Secret or Colossal Tree Event. The same slot receives a new tree/event outcome whether the old stump is still on the ground, has been carried/delivered, or has expired. The source tree is never restored, and the spawn-slot timer is independent from the stump timer.
+Each biome has fixed server-owned tree spawn slots. When the server confirms a tree has been chopped and destroyed, that slot's vacancy timer starts immediately and runs for **15 seconds in all six biomes**. At zero, the server makes one weighted roll from the six ordinary rarity probabilities in [[03 Trees and Specimens]] and spawns a new tree in the same slot. The old tree is never restored.
 
-The six vacancy delays and seven-outcome probability rows are OPEN and maintained in [[03 Trees and Specimens]]. The 15-second example is not approved as a final delay. Each biome's probability row must total 100%. Colossal is an event outcome, not an ordinary rarity.
+The countdown is independent of the stump. It continues if the old stump remains uncarried, is picked up, carried, delivered to the lobby or expires. No stump action may start, stop, reset or delay the slot timer. Each spawn slot has its own timer; a chop in one slot does not affect another.
+
+The six ordinary tiers—Common, Uncommon, Rare, Legendary, Mythical and Secret—all have non-zero spawn probabilities in every biome. Colossal is not an ordinary rarity and is not part of these slot rolls. It uses a separate 5% hourly check per live server and can appear only in Seraph Haven; see [[07 Weather and Events]].
+
+The probability table and calculation are maintained in [[03 Trees and Specimens]]. Legendary and Mythical species names remain OPEN until supplied by the owner. Tree spawn positions, stump drop positions and safe clearance must be verified against the repaired map before the scheduler is enabled.
 
 ## 5. Biome combat boundaries
 
@@ -75,5 +79,5 @@ Weather may affect the size roll of a fresh seed. This is not the same as a tree
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§3, 5.5, 8.1.
 - [[02 Game/01 World and Content/Content Registry|Content Registry]] — species names and content status.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38 and D58–D62.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38 and D58–D63.
 - [[01 World Foundation]], [[03 Trees and Specimens]], [[07 Weather and Events]], [[08 Totems]].
