@@ -4,7 +4,7 @@ Run from this folder:
     python -m unittest -v test_economy_noncombat.py
 
 This file tests deterministic economy helpers and numerical boundaries. It includes the
-finalized D43-D58 design decisions but does not claim Roblox Studio, DataStore, purchase,
+finalized D43-D58 values and D69 plot-capacity inputs; expansion prices remain OPEN. It does not claim Roblox Studio, DataStore, purchase,
 global leaderboard, multiplayer or LIVE verification.
 """
 import itertools
