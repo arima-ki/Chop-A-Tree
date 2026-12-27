@@ -1,3 +1,16 @@
+# 2026-12-27 — Repository audit and modeler handoff review (ChatGPT / GitHub)
+
+- Read-only review of `main` after PR #94 merge (`4a4daa2a293050abe5b46837bbeb25d1d9b12bd3`): repository structure, current design/field docs, Phase 1 evidence, script registry, asset manifests, modeler reference folders, source mirror notices and GitHub workflows.
+- Confirmed the approved D68 names are in canonical sources. Confirmed the approved launch world remains six biomes and six plots; an older top-view image depicting eight plots is superseded by the later six-plot owner requirement.
+- Reconciled the production asset handoff agreement with already-approved D53/D65 scheduling: six seed-conversion machines, six corresponding hauling stations, and four shop building placements are modeler-owned schedule items. This does not claim assets exist or that shop UI is approved.
+- Corrected the four map-reference paths in `asset_file_inventory.csv` to the current GitHub filenames while retaining their existing sizes and Git blob hashes. No image or GLB binary was renamed or modified.
+- Added a repository root README and a modeler-specific handoff index. The index records actual binary references, current D68 public-facing names, the six-plot authority, the GLB/import caveats and missing visual-reference categories.
+- Updated Phase 1 and continuity records to recognize PR #94 as merged and to keep v75 source-export status explicit.
+- **Major open gaps:** the seven v75 service source files and current Config/Main are not exported as a matching versioned source snapshot; the repaired GLB is not Roblox import/scale/collision/mobile acceptance evidence; the checked-in anchor inventory lists 21 Tier 1 markers only and no six Colossal anchors; tree-growth slice count/layout/timing/easing/hierarchy is open; tree/biome, seed-machine, hauling-station, Tree Index, Player GUI and other reference folders contain no actual images.
+- **Public-repo licensing risk:** the repo contains a partial mirrored LihFolk knowledge/optimization library. Its checked-in licenses restrict redistribution of notes/skills in whole or substantial part without written permission. No mirrored content was removed or altered; the owner must confirm the rights/permission before further distribution.
+- **Verification:** repository/documentation review and manifest checks only. No Luau source, Config, Rustudio place, GLB, image, model, animation, VFX, player profile, DataStore, purchase, live configuration or published version was modified. No Play, import, compile, persistence or mobile performance test was run.
+- Changes are isolated on `docs/repo-audit-modeler-handoff-2026-12-27` pending PR review. `main` is unchanged by this audit branch.
+
 # 2026-12-27 — D66 lobby reciprocal exchange and D67 Tree Index qualification (ChatGPT / GitHub)
 
 - Recorded D66 as an owner-approved design concept: after S6 auto-storage, a player may public-drop one already-Stored stump in the safe lobby and another player may claim that same unique specimen. Repeated separate one-stump handoffs can be player-directed reciprocation; the game does not match offers or guarantee a return stump.
