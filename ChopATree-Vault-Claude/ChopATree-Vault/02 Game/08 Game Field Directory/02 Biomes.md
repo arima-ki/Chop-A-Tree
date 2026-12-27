@@ -17,7 +17,7 @@ authority: Master Guide v1.4; Decisions D34-D38 and D58-D64
 | 1 | Woodland | 50 | 1 | Mossroot Idol |
 | 2 | Autumn Grove | 150 | 125 | Emberleaf Pillar |
 | 3 | Sandstone Valley | 450 | 15,625 | Sunscar Obelisk |
-| 4 | Crystal Peaks | 1,350 | 1.95 million | Crystal Peaks Spire |
+| 4 | Crystal Peaks | 1,350 | 1.95 million | Glimmervault Spire |
 | 5 | Twilight Forest | 4,050 | 244 million | Moonwhisper Shrine |
 | 6 | Heaven's Garden | 12,150 | 30.5 billion | Seraph Crown |
 
