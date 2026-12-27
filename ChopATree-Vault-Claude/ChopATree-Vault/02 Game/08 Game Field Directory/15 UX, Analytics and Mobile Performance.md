@@ -51,7 +51,9 @@ Use one objective and one pointer at a time. Target the first meaningful reward 
 
 **Social progression:** other players' planted trees should be visible on their normal plots and serve as a status/progression surface. Visitors should be able to read truthful rarity and server-calculated passive income per second. The exact inspection UI, range and display details remain to be specified. This does not authorize physical pedestals (D59 remains rejected).
 
-**Open proposals:** lobby floor-drop/trading is not approved (C49); a guaranteed or boosted Large/Gigantic first-plant size is not approved (C50). Do not change existing lobby storage or size probabilities.
+**Exchange and collection rules:** D66 approves a public lobby floor-drop/claim of already-Stored stumps as a player-directed reciprocal-exchange sequence, not a paired trade service. C52 keeps the exact drop zone, claimant rules, recovery, lifetime and warning/confirmation UX OPEN. D67 awards Tree Index progress only after the same player who carried a stump from a biome into the lobby converts it and successfully plants it; a floor-drop claimant receives no Index credit from that specimen. A guaranteed or boosted Large/Gigantic first-plant size remains OPEN (C50).
+
+**Platform boundary:** do not display/share external URLs or handles or direct players to external services inside the experience. Roblox Community Standards restrict off-platform secondary-market transactions involving game/Marketplace virtual content; a no-money item-for-item deal is not automatically exempt. D66 therefore keeps the actual specimen exchange inside Roblox and does not designate Discord or another third-party service as a transaction venue.
 
 ### Shop UI restriction
 
