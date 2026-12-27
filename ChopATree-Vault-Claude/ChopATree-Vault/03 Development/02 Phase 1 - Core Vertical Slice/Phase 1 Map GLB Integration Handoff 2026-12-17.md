@@ -7,11 +7,22 @@ tags:
   - assets
   - handoff
 created: 2026-12-17
-updated: 2026-12-17
-status: PARTIAL — package reported by Claude #3; source files not independently inspected
+updated: 2026-12-27
+status: PARTIAL — structural audit available; Roblox import, scale, collision, placement and mobile performance remain UNVERIFIED
 ---
 
 # Phase 1 Map GLB Integration Handoff
+
+> [!important] Current asset-schedule and naming supersession — 2026-12-27
+> This handoff retains the historical 2026-12-18 D37 scope below. Later owner approvals D53 and D65 supersede its statement that the following physical assets are deferred:
+> - **Seed conversion:** one seed-conversion machine in front of each of the six plots/bases; preserve the approved 3-second conversion.
+> - **Hauling:** one corresponding hauling station on the opposite side of each seed machine.
+> - **Shops:** four physical building placements (Axe, Egg, Speed Multiplier and Equipment Shops).
+>
+> These are owner/modeler asset-schedule requirements, not proof that models have been created, supplied, imported or placed. Shop UI/interfaces remain NOT APPROVED. D38 still assigns all visual asset creation/import/placement to the owner and appointed modelers.
+>
+> The six-plot and six-biome scope remains current. D68 changed public-facing biome names only; do not rename internal GLB node identifiers or modify map appearance from the name decision. The repaired GLB has a later structural comparison report, but Roblox/Rustudio import, scale-in-studs, collision, walkability, asset-ID persistence and mobile performance remain UNVERIFIED. Use the current [Modeler Handoff](../../../../Design/Modeler%20Handoff/README.md) for the consolidated scope and reference inventory.
+
 
 ## Purpose
 
