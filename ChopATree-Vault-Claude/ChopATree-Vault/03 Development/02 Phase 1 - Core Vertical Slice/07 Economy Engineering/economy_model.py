@@ -599,7 +599,8 @@ HAUL_SHARE = 0.10                          # share of play time spent hauling [A
 FARM_CHOP_LIMIT_S = 90.0                   # [ASM] optional farm-choice strategy: highest eligible biome with Common Small chop <= 90 s
 
 def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", days=60,
-             totems=False, weather=True, rarity=True, size=True, goals=True, lost=None):
+             totems=False, weather=True, rarity=True, size=True, goals=True, lost=None,
+             track_expansion_completion=False):
     if profile not in PROFILES:
         raise ValueError(f"unknown simulation profile: {profile}")
     if rule not in ("gated", "gates", "ungated", "none", "axe_income_gate"):
@@ -611,6 +612,8 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
         raise ValueError(f"unknown farm policy: {farm_policy}")
     if not isinstance(goals, bool):
         raise ValueError("goals must be a boolean")
+    if not isinstance(track_expansion_completion, bool):
+        raise ValueError("track_expansion_completion must be a boolean")
     eff, lost_p, first, later, every = PROFILES[profile]
     if lost is not None: lost_p = lost
     rng = random.Random(seed)
@@ -627,7 +630,7 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
         return plot_income(plot, axe, owned, gated=gate_income)
 
     day = 0
-    while day < days and (6 not in got or exp < EXPANSIONS):
+    while day < days and (6 not in got or (track_expansion_completion and exp < EXPANSIONS)):
         day += 1
         if every > 1 and (day - 1) % every: continue
         if last_end is not None:
@@ -640,7 +643,7 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
             if day % 7 == 0 and income(): coins = add_coins(coins, reward_coins(GOAL_WEEKLY_MIN, income(), axe))
         length = (first if day == 1 else later) * 60
         t_in = 0.0
-        while t_in < length and (6 not in got or exp < EXPANSIONS):
+        while t_in < length and (6 not in got or (track_expansion_completion and exp < EXPANSIONS)):
             # which biome to farm
             # Farm choice is a player-strategy assumption, separate from eligibility/payment rules.
             if farm_policy == "axe_tier":
@@ -743,7 +746,7 @@ def expansion_summary(profile, runs=50):
     """Conservative Common Small expansion timing; model output, not observed player timing."""
     results = [
         simulate(profile, 1000 + i, full=False, rule="gated", farm_policy="axe_tier",
-                 totems=False, weather=False, goals=False)
+                 totems=False, weather=False, goals=False, track_expansion_completion=True)
         for i in range(runs)
     ]
     out = {}
