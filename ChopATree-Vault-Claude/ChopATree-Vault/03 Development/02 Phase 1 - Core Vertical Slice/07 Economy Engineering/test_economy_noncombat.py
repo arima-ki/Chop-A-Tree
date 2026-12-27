@@ -3,8 +3,7 @@
 Run from this folder:
     python -m unittest -v test_economy_noncombat.py
 
-This file tests deterministic economy helpers and numerical boundaries. It includes the
-finalized D43-D58 values and D69 plot-capacity inputs; expansion prices remain OPEN. It does not claim Roblox Studio, DataStore, purchase,
+This file tests deterministic economy helpers and numerical boundaries. It includes finalized D43-D58 values, D69 plot capacity and the D70 progression-priced expansion schedule. It does not claim Roblox Studio, DataStore, purchase,
 global leaderboard, multiplayer or LIVE verification.
 """
 import itertools
@@ -15,13 +14,28 @@ import economy_model as model
 
 
 class NonCombatEconomyTests(unittest.TestCase):
-    def test_d69_plot_capacity_and_open_expansion_prices(self):
+    def test_d69_plot_capacity_and_d70_expansion_price_schedule(self):
         self.assertEqual(model.PLOT_START, 8)
         self.assertEqual(model.PLOT_STEP, 4)
         self.assertEqual(model.EXPANSIONS, 8)
         self.assertEqual(model.PLOT_START + model.PLOT_STEP * model.EXPANSIONS, 40)
-        self.assertIsNone(model.EXPANSION_PRICES)
-        self.assertIsNone(model.expansion_price(0))
+        self.assertEqual(
+            model.EXPANSION_PRICES,
+            (240_000, 240_000, 90_000_000, 110_000_000, 23_000_000_000,
+             4_100_000_000_000, 700_000_000_000_000, 790_000_000_000_000),
+        )
+        self.assertEqual(model.derive_expansion_prices(), model.EXPANSION_PRICES)
+        self.assertEqual(model.round_significant_half_up(22_500_000_000, 2), 23_000_000_000)
+        self.assertEqual(model.round_significant_half_up(242_500, 2), 240_000)
+        self.assertEqual(sum(model.EXPANSION_PRICES), 1_494_123_200_480_000)
+        self.assertLessEqual(max(model.EXPANSION_PRICES), model.PRICE_CAP)
+        self.assertEqual(model.EXPANSION_EXPECTED_AXE_TIERS, (2, 2, 3, 3, 4, 5, 6, 6))
+        self.assertEqual(model.EXPANSION_TARGET_AFFORD_MINUTES, (4, 4, 6, 6, 8, 10, 12, 12))
+        details = model.expansion_price_details()
+        self.assertAlmostEqual(details[0]["affordability_minutes"], 4.0)
+        self.assertAlmostEqual(details[-1]["marginal_payback_minutes"], 107.8613333333)
+        self.assertIsNone(model.expansion_price(-1))
+        self.assertIsNone(model.expansion_price(8))
 
     def test_rarity_weights_total_100_percent(self):
         self.assertAlmostEqual(sum(row[1] for row in model.RARITY), 100.0)

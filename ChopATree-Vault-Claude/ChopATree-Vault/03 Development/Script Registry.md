@@ -14,6 +14,18 @@ updated: 2026-12-28
 
 # Script Registry
 
+> [!important] 2026-12-28 — D70 calculated plot-expansion prices (Config reference data)
+> D70 adds the eight calculated expansion prices to `Config.Planting.ExpansionPrices` as **data only**. The values are indexed 1–8 and match the D70 calculation report. No purchase handler, coin write, remote, UI, timer, Robux skip or hard axe gate was added.
+>
+> **Focused source snapshot:** [[02 Phase 1 - Core Vertical Slice/05 Source Snapshots/D70 Plot Expansion Pricing 2026-12-28/README]] contains the exact inspected Rustudio `Config.luau` source. The Python model and tests are in the Economy Engineering folder.
+>
+> **Verification:** Config Luau compile PASS; Edit DataModel independently derived and matched 8/8 prices, all affordability/payback rows and the 1,494,123,200,480,000 total. Python 3.12 compile PASS; economy integrity checks 62/62 PASS; repository non-combat unit tests 68/68 PASS (Actions run #20). The separate 200-seed progression timing step remains IN PROGRESS. Rustudio subsequently confirmed PlaceVersion **80** in Edit mode with `unsaved_changes=false`. Save verified; not published.
+>
+> See [[02 Phase 1 - Core Vertical Slice/04 Reports/D70 Plot Expansion Pricing Calculation 2026-12-28]] and PR [#97](https://github.com/arima-ki/Chop-A-Tree/pull/97), an open draft.
+>
+> ---
+>
+
 
 > [!important] 2026-12-28 — D69 plot capacity source delta (saved test place v79)
 > The owner approved D69: 8 starting trees, 8 upgrades of +4, maximum 40; free placement remains on clear ground in the owned plot with no fixed pads. Rustudio test place `ChopATree_Phase0_Test` (PlaceId `122381743902063`, UniverseId `10787052135`) was saved as PlaceVersion **79**, not published.
@@ -24,7 +36,7 @@ updated: 2026-12-28
 >
 > **Verification:** 4/4 affected/related modules compile; capacity levels 0–8 and legacy level 10 pass; PlantingServiceTests **12 PASS / 0 FAIL** in Edit DataModel. No Play, six-player, real persistence, physical map, mobile performance or LIVE test was run. PlantReachStuds remains OPEN and the real PlantSeed path remains fail-closed.
 >
-> **Still gated:** expansion purchase/coin charge remains disabled until new prices are recalculated and owner-approved. No physical plot geometry, models, UI, live economy or production setting was changed.
+> **Still gated:** expansion purchase/coin charge remains disabled until the D70 candidate schedule is owner-reviewed and the separate purchase process is specified and authorized. No physical plot geometry, models, UI, live economy or production setting was changed.
 >
 > See [[02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]] and [[02 Phase 1 - Core Vertical Slice/05 Source Snapshots/D69 Plot Capacity 2026-12-28/README]].
 >
