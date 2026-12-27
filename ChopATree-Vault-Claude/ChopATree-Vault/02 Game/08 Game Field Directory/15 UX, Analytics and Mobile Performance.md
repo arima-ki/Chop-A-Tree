@@ -214,16 +214,17 @@ Log transactions and aggregated state changes, not per-second income ticks or ev
 | Step | Event meaning |
 |---:|---|
 | 1 | Player joined |
-| 2 | First Axe equip confirmed |
-| 3 | First tree felled |
-| 4 | First stump picked up |
-| 5 | First lobby delivery |
-| 6 | First seed converted |
-| 7 | First tree planted |
-| 8 | First Stone axe purchased |
-| 9 | First training session |
-| 10 | First spectacle participation |
-| 11 | First stump stolen or lost |
+| 2 | Starter Axe equipped and server-confirmed |
+| 3 | First axe swing |
+| 4 | First tree felled |
+| 5 | First stump picked up |
+| 6 | First lobby delivery |
+| 7 | First seed converted |
+| 8 | First tree planted (D65 tutorial complete) |
+| 9 | First Stone axe purchased |
+| 10 | First training session |
+| 11 | First spectacle participation |
+| 12 | First stump stolen or lost |
 
 ### Economy event categories
 
