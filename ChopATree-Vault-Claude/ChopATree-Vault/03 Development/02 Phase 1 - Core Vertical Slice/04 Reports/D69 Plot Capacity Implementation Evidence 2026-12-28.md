@@ -18,7 +18,8 @@ D69 approves 8 starting planted-tree capacity, 8 expansion upgrades of +4 each, 
 - `ServerScriptService.Server.PlantingService`: effective capacity follows the nine approved states from 8 to 40. Legacy stored expansion values 9–10 remain schema-valid and are clamped to the new maximum instead of rejecting old profiles or reducing capacity.
 - `PlantingService`: free placement now checks all four corners of the rotated tree footprint against the plot bounding box, not only the requested center point.
 - `PlantingServiceTests`: added progression, legacy compatibility, arbitrary non-grid placement and plot-edge footprint tests.
-- Documentation synchronized in Master Guide v1.4, Field 05, Field 09, Field Directory index, Decisions (D69), Economy Values, Phase Tracker and Dev Log.
+- Documentation synchronized in Master Guide v1.4, Field 05, Field 09, Field Directory index, Decisions (D69), Economy Values, Economy Engineering Foundation, historical Simulation Results, Phase Tracker and Dev Log.
+- Calculation-only `economy_model.py` now uses D69's 8/4/8 capacity inputs and 36-versus-40 sensitivity scenarios. Expansion purchases are disabled in the model until the new price schedule is approved; the old price curve is not reused.
 
 ## Verification
 
@@ -37,6 +38,7 @@ D69 approves 8 starting planted-tree capacity, 8 expansion upgrades of +4 each, 
 
 ## Not verified
 
+- GitHub Actions did not return a workflow run or commit status for the economy-model change in this session; Python compilation and `test_economy_noncombat.py` remain **UNVERIFIED** pending a successful CI run.
 - The production gameplay planting request remains fail-closed because `Planting.PlantReachStuds` is intentionally absent pending an approved value.
 - Actual owner/modeler plot Models, their final bounds, planted-tree templates and map integration are absent from this test place.
 - Physical plot expansion/geometry has not been created or changed.
