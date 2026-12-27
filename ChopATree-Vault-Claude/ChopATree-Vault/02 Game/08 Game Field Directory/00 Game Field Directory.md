@@ -2,7 +2,7 @@
 title: Game Field Specifications
 tags: [game, specifications, systems, mechanics, economy, content]
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; Decisions D1-D63
+authority: Nugget Concept Master Guide v1.4; Decisions D1-D64
 ---
 
 # Chop A Tree — Game Field Specifications
@@ -37,11 +37,11 @@ The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The re
 |---|---|
 | [[01 World Foundation]] | Game loop, six-player target, lobby, safe zones, world route, six fixed plots, shop building placement, repaired map source and asset ownership |
 | [[02 Biomes]] | Six-biome order, tier HP/base income, ordinary species roster, biome boundaries and totem relationship |
-| [[03 Trees and Specimens]] | Six ordinary rarity HP/income values, six per-biome weighted ordinary spawn outcomes and probability table, fixed 15-second slot replacement, size odds, full mutation matrix and specimen identity; Colossal is specified separately in Field 07 |
+| [[03 Trees and Specimens]] | Six ordinary rarity HP/income values, six per-biome ordinary spawn probability tables, fixed 15-second logical-slot timer, randomized model-footprint-aware candidate markers, size odds and mutation matrix; six Colossal variants and event income are specified in Fields 03/07 |
 | [[04 Stump Extraction and Combat]] | Chop validation, 10% contributor threshold, stump state machine, all stump timers, bat combat/immunity, theft credit, delivery and Colossal contest drop |
 | [[05 Plots and Growth]] | Four-to-24 plot capacity, expansion price formula, free planting, 3-second seed conversion, bottom-up layered growth, shovel, tree income and offline credit |
 | [[06 Hauling and Speed]] | Fixed one-second haul, all seven progression rows, 113.136B total upgrade cost, permanent WalkSpeed formula, carry slowdown and paid Speed interaction |
-| [[07 Weather and Events]] | Weather-to-mutation/luck mapping, ordinary strike behavior, hourly Bloodmoon event direction, Colossal stages, HP and reward formulas |
+| [[07 Weather and Events]] | Weather-to-mutation/luck mapping, ordinary strike behavior, hourly Bloodmoon direction, globally synchronized UTC Colossal roll, six variants, event income and existing reward rules; Colossal HP/timeout remain OPEN |
 | [[08 Totems]] | All six totem names, prices, income bonuses, purchase cooldowns, ownership caps, six-tree coverage and offline extensions |
 | [[09 Shops and Coin Economy]] | Approved physical shops, final axe catalog, permanent speed catalog, totem/expansion prices, income formula, coin sources/sinks, cap and purchase validation |
 | [[10 Monetization]] | Rejected Gamepasses, approved Speed/Coin/Luck products, prices, durations, coin grant formula, examples, cap remainder and receipt safeguards |
@@ -91,22 +91,24 @@ Do not use APPROVED as a synonym for implemented or tested.
 
 ## 5. Important latest owner clarifications already included
 
-**Owner clarifications and calculated spawn rules now formalized in D60-D63:**
+**Owner clarifications and calculated spawn rules now formalized in D60-D64:**
 
 1. **Legendary stump lifetime (D60):** 30 seconds after every drop, regardless of biome tier.
 2. **Tree-slot replacement clock (D62-D63):** starts immediately on server-confirmed tree destruction and lasts exactly 15 seconds in all six biomes, independent of stump carry/delivery/expiry.
-3. **Ordinary spawn probabilities (D63):** one weighted roll selects exactly one of Common, Uncommon, Rare, Legendary, Mythical or Secret. All six are non-zero in every biome; the six finalized tables/formula are in Field 03 and Master Guide §5.6. Colossal is a separate event, not a seventh ordinary result: recommended initial trigger is 5% per completed server-hour, Seraph Haven only, with global-vs-server-local scope still to confirm.
-4. **Colossal specimen (D61):** one specimen drops 1–2 meters in front of the highest-damage eligible connected contributor; it remains contestable and is not automatically granted into that player's inventory.
-5. **Weather mapping:** approved weather-to-mutation/size-luck mapping remains; Bloodmoon is a separate hourly event rather than ordinary weather.
-6. **Coin cap and economy:** the 9-quadrillion cap and current D49/D51/D52 final values remain in Master Guide/Economy.
-7. **Product hour-cap wording:** the later “2× speed, 2× coin, 2× luck multiplier hour cap” message remains ambiguous and does not change approved Speed/Luck durations or caps.
+3. **Ordinary spawn probabilities and randomized position (D63-D64):** one weighted roll selects exactly one of Common, Uncommon, Rare, Legendary, Mythical or Secret. All six are non-zero in every biome. After the 15-second logical-slot timer, the replacement uses a random valid candidate marker in the same biome, filtered by the selected model's measured footprint and clearance. Mythical target footprint is approximately 5–20% of usable biome area.
+4. **Colossal schedule and variants (D64):** one globally synchronized 5% roll at each UTC hour boundary. Conditional variant shares are 40/25/15/10/7/3%, and all servers derive the same variant and event ID. Each server hosts its own local battle instance at the selected variant's fixed home-biome event anchor.
+5. **Six Colossal identities (D64):** Natureroot Symph, Emberheart Sovereign, Cactussile Comb, Prismcore Colossus, Moonveil Elder and Tree of Life. Tree of Life is the rarest/highest-income Seraph Haven Colossal; ordinary Seraph Haven Secret species name is OPEN.
+6. **Colossal specimen and rewards (D48/D61/D64):** existing shared rewards and eligibility remain; one contestable specimen per local server event instance drops in front of the highest-damage eligible connected contributor, not directly into inventory.
+7. **Colossal HP and event cleanup:** health/fight duration and event timeout/next-hour cleanup remain OPEN. Keep the recurring scheduler disabled until these details and map/model interfaces are resolved.
+8. **Economy:** current 9-quadrillion cap and D49/D51/D52 values remain in Master Guide/Economy; D64 adds the six Colossal specimen income factors.
 
 ## 6. Current known OPEN items
 
 These remain visible in the relevant field pages and Conflict Register:
-- Safe physical separation between ordinary tree-spawn positions and stump-drop positions; approved tree templates and exact spawn-marker interfaces.
-- Dedicated Seraph Haven Colossal event marker/clearance; confirmation of server-local versus globally synchronized hourly checks; and an event timeout/abandonment cleanup rule.
-- Legendary and Mythical ordinary tree species names, plus owner clarification on the shared “Tree of Life” display name between the Seraph Haven Secret and Colossal event.
+- Owner/modeler-authored ordinary spawn-candidate regions, marker density, actual tree-model bounds and safe clearances from stumps, structures, players, gate paths and protected areas.
+- Six fixed Colossal event anchors, actual model dimensions and 30–40% usable-biome footprint fit, approach/attack clearance and mobile performance after repaired-map integration.
+- Colossal event timeout/abandonment and next-UTC-hour cleanup behavior; Colossal event HP and intended fight duration.
+- Legendary and Mythical ordinary tree species names; the Seraph Haven ordinary Secret species name is also OPEN because Tree of Life is reserved for Colossal.
 - Egg contents/acquisition/currency/prices/odds; pet species, abilities/passives, hatch odds and equip capacity.
 - Bloodmoon event duration, server synchronization, phases, event egg/pet contents, remote details and event reward rules.
 - Whether Seasons and daily/weekly goals are launch features; objectives, reset timing and reward catalogue where not yet defined.
