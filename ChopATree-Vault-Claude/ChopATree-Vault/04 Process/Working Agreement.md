@@ -15,6 +15,7 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 | 6 | 2026-12-17 | Reconciled roles, canonical design authority, current status sources, monetization and historical pending-item references with Master Guide v1.1 and Decisions D1–D33 | Documentation consistency audit and owner authorization |
 | 7 | 2026-12-17 | Added a mandatory beginner-friendly owner-facing explanation standard while preserving full engineering detail (section 15) | Owner instruction; shared agent communication update |
 | 8 | 2026-12-21 | Reconciled authority to Master Guide v1.4; recorded D39–D55; assigned Codex as primary end-to-end engineering executor and clarified actual-permission limits | Owner instructions; v1.4 consistency audit |
+| 9 | 2026-12-27 | Added mandatory decision-propagation workflow; reconciled D60-D62 (Legendary 30s stump, independent per-biome tree-slot respawn, Colossal contest drop); clarified historical files remain evidence but cannot remain active conflicting specs | Owner approvals 2026-12-27; repository specification synchronization |
 
 
 ## 1. Identity and purpose
@@ -43,7 +44,7 @@ Tags used below. Design: APPROVED, PROPOSED, OPEN, DRAFT, DEFERRED, REJECTED, RE
 | Source | Location | Authority |
 |---|---|---|
 | Current game design | [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] | Sole active design authority |
-| Owner decisions | [[02 Game/06 Decisions and Governance/Decisions|Decisions]] | Dated approvals and supersessions D1–D55 |
+| Owner decisions | [[02 Game/06 Decisions and Governance/Decisions|Decisions]] | Dated approvals and supersessions D1–D62 |
 | Active conflicts | [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] | Current unresolved design/data dependencies |
 | Vault | Repo `arima-ki/Chop-A-Tree`, branch `main`, path `ChopATree-Vault-Claude/ChopATree-Vault/` | Specs, decisions, logs; not proof of implementation |
 | Engineering references | Project files `ro-engineer-SKILL.md`, `ro-engineer-support-pack.md` | Engineering process and safety |
@@ -75,12 +76,14 @@ Rules:
 ## 5. Core concept and systems
 
 - Core identity remains the physical tree extraction, stump contest, carry-to-lobby, planting, passive income and collection loop.
-- Ordinary tree and pet rarity order is Common, Uncommon, Rare, Legendary, Mythical, Secret. Secret is a distinct top rarity. Colossal/event trees are separate from ordinary rarity tiers.
+- Ordinary tree and pet rarity order is Common, Uncommon, Rare, Legendary, Mythical, Secret. Secret is a distinct top ordinary rarity. Colossal remains a separate event classification, but D62 makes it a selectable outcome in each biome's per-slot weighted spawn pool.
+- Each biome's chopped tree slot starts an independent vacancy timer immediately at chop. On expiry, the server rolls that biome's weighted pool and replaces the tree in the same slot, whether its prior stump is uncarried, carried, delivered or expired. Exact biome delays and seven-outcome probability rows remain OPEN; 15 seconds is an example only.
+- Stump timers are separate: Common/Uncommon/Rare 60s; Legendary 30s at every biome tier; Mythical/Secret 20s; Colossal/event 20s. The timer pauses while carried and resets full on each new drop.
+- The highest-damage eligible connected contributor determines the Colossal specimen's 1–2m drop position. The single specimen remains contestable and is not auto-granted to that contributor.
 - Egg Shop is included; six egg names/mappings are approved, but egg contents and pet content/design remain OPEN for owner-led production.
-- Stump expiry, open-biome bat targeting, local-only chop echo, hidden biome totems, Tree Index species/mutation discovery, global leaderboards, Colossal rewards, multiplicative mutation stacking, and six-level hauling progression are defined in Master Guide v1.4.
-- Four shop placements are approved. Shop interfaces are not approved. The purchase-processing mechanism is approved, but catalogs/prices require owner approval except for explicitly final axe and hauling prices.
-- S3 contribution rules and chop echo sound design remain DRAFT where specified. Do not treat them as final implementation requirements until resolved.
-- For missing values (rarity odds, Legendary stump lifetime, six-level hauling table, mutation-by-rarity matrix, totem prices/cooldowns, global board metrics, Colossal rewards and coin pack grants), follow the OPEN register. Do not invent or revive old numbers.
+- Bat targeting, contribution rules, totems, Tree Index, leaderboards, Colossal reward values, rarity-specific mutation stacking, six-level hauling and coin-pack formula are defined in current Master Guide v1.4/Decisions D43-D62. DRAFT sound design remains DRAFT.
+- Four shop placements are approved. Shop interfaces are not approved. Purchase processing is approved; only final owner-approved catalogs/prices may be used.
+- Remaining design/data OPEN items must be read from the current Conflict Register (including per-biome spawn numbers, pets/eggs, weather-luck tables, Bloodmoon scope, Colossal concurrency and map-dependent totem coverage). Do not revive stale OPEN/DRAFT labels from dated historical documents.
 - Distinguish design intent, implementation state and verification state in every report.
 
 ## 6. Approved engineering principles
@@ -142,17 +145,27 @@ UNDERSTAND, then INSPECT, then PLAN, then APPROVE when required, then IMPLEMENT,
 - Never claim something was saved, published, pushed or tested unless a tool confirmed it.
 
 ## 12. Maintaining this file
-Update it when any of these change, and record the date and the evidence:
+Update it when any of these change, and record the date and evidence:
 - A phase or system status changes with evidence.
-- An owner decision moves from OPEN or PROPOSED to APPROVED or REJECTED.
-- A source changes (new repo commit, new PDF version, new vault version).
-- A conflict in an authoritative design, process or evidence source is resolved or reopened.
+- An owner decision moves from OPEN/PROPOSED/DRAFT to APPROVED, REJECTED or DEFERRED.
+- A source changes (new repo commit, new guide version, new vault version).
+- An authoritative conflict is resolved, narrowed or reopened.
+
+**Mandatory decision-propagation procedure (owner instruction, 2026-12-27):** after every approved gameplay/content decision, update the sources that own the rule in the same documentation task. The normal sequence is:
+1. Append a dated decision row to [[02 Game/06 Decisions and Governance/Decisions|Decisions]]. Never rewrite or renumber older decision history.
+2. Update the consolidated [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]]. Preserve the version label unless the owner explicitly approves a new version; update the current sections, approved decisions and OPEN list.
+3. Update the detailed working specification under [[02 Game/08 Game Field Directory/00 Game Field Directory|Game Field Directory]]. Update any affected System index, Content Registry, Economy, Technical Architecture or other subject-specific document.
+4. Reconcile [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]]. Close the resolved entry, split out remaining numeric/implementation blockers and mark superseded values accurately.
+5. Update active work orders, plans, Phase Tracker and Dev Log where the decision affects current work or execution order. Update Script Registry/evidence only when implementation or verification changed.
+6. Re-fetch and cross-check each edited document, update backlinks/source references and verify the owner-approved rule is identical across the applicable sources.
+
+Do not delete historical reports, simulations, or dated approvals merely because assumptions changed. Mark them HISTORICAL / SUPERSEDED and explain which decision supersedes them. Remove/archive a file only when it is confirmed to be a duplicate or obsolete working document and its useful evidence/provenance has been preserved. Never leave obsolete OPEN/DRAFT text looking like the active status.
 
 Rule (owner instruction, 2026-12-12): never overwrite historical findings. Add the new fact as a dated note or new row that cites an evidence-log entry, and mark the old statement as superseded or corrected rather than deleting it. Add a row to the revision history for each edit. Do not copy the Master Guide or the vault into this file. Point to them.
 
 ## 13. Verification protocol before every significant task
 This file is the primary shared process agreement, not the design authority or proof of implementation.
-1. Read [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] for design rules, then [[02 Game/06 Decisions and Governance/Decisions|Decisions]] for approved decisions. Read [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] and the latest [[03 Development/Dev Log|Dev Log]] entry for implementation status and evidence. Read [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] for historical conflict context. Check the current `main` head before relying on any repo snapshot. Do not rely on the historical `a4399ef` head or assume command-line Git is available. If GitHub access is unavailable, state that the source check is blocked and request current files or a verified snapshot.
+1. Read [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] for design rules, then [[02 Game/06 Decisions and Governance/Decisions|Decisions]] for approved decisions and the current dated decision tail. Read [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]] and the latest [[03 Development/Dev Log|Dev Log]] entry for implementation status and evidence. Read [[02 Game/06 Decisions and Governance/Conflicts and Superseded|Conflicts and Superseded]] for historical conflict context. Check the current `main` head before relying on any repo snapshot. Do not rely on the historical `a4399ef` head or assume command-line Git is available. If GitHub access is unavailable, state that the source check is blocked and request current files or a verified snapshot.
 2. Inspect the live Rustudio place whenever implementation status matters: `session_info`, `team_create_status`, then `get_tree`, `get_source`, `get_properties`, `read_output` as needed. Read-only unless the owner authorizes a write.
 3. If this agreement conflicts with the current owner instruction or canonical design/evidence sources, follow the current authority for the relevant domain, tell the owner if the conflict affects work, and reconcile this file through a dated revision. Preserve genuinely historical evidence as history rather than presenting it as current.
 4. Report the evidence type for each claim: static, mock, Studio runtime, live-only, or unverified.
