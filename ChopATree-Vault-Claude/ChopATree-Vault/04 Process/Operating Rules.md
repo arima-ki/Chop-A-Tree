@@ -4,8 +4,8 @@ tags:
   - process
   - rules
 created: 2026-12-12
-updated: 2026-12-21
-source: Project docs 00–35 and owner decisions through 2026-12-21
+updated: 2026-12-27
+source: Project docs 00–35 and owner decisions D1-D62 through 2026-12-27
 ---
 
 # Operating Rules
@@ -13,8 +13,8 @@ source: Project docs 00–35 and owner decisions through 2026-12-21
 Distilled from the Roblox Team Operating System documents. Details are in the Project Sources; this is the working summary.
 
 ## Priority order
-1. Current user request · 2. Current project files and runtime evidence (for implementation claims) · 3. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and approved entries in [[02 Game/06 Decisions and Governance/Decisions|Decisions]] · 4. Operating and engineering rules · 5. Verified project memory · 6. Current Roblox documentation · 7. Verified tutorial knowledge · 8. General AI knowledge.
-Current project behavior shows what exists, not necessarily what is intended. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and approved decisions define current design intent unless the owner changes them. Only Master Guide v1.4 is the active design authority. Retired guide snapshots and the v0.3 concept PDF are not active workflow inputs.
+1. Current user request · 2. Current project files and runtime evidence (for implementation claims) · 3. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and approved entries in [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D1-D62 · 4. Operating and engineering rules · 5. Verified project memory · 6. Current Roblox documentation · 7. Verified tutorial knowledge · 8. General AI knowledge.
+Current project behavior shows what exists, not necessarily what is intended. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and approved decisions define current design intent unless the owner changes them. Only Master Guide v1.4 is the active design authority. Decisions D60-D62 formally set Legendary stump lifetime to 30 seconds at all biome tiers, the independent per-biome tree-slot vacancy/weighted replacement system and the Colossal contest-drop location. Exact per-biome delays and probability rows remain OPEN. Retired guide snapshots and the v0.3 concept PDF are not active workflow inputs.
 
 ## Default loop
 UNDERSTAND → INSPECT → PLAN/DESIGN → IMPLEMENT → TEST → DEBUG → VERIFY → RECORD
@@ -48,6 +48,10 @@ States: PROTECTED · STABLE · EXPERIMENTAL · UNDER_REFACTOR · DEPRECATED · R
 
 ## Version control
 Small change → test → review → checkpoint. No destructive resets without authorization. Do not invent a Git workflow if the project has none. Never assume whether Rojo source or Studio state is authoritative without inspection.
+
+## Decision documentation propagation
+
+After every owner-approved gameplay/content decision, update its dated row in Decisions, the relevant rule/value in Master Guide v1.4, the detailed field specification, the affected System/Content/Economy/Technical Architecture notes, and the Conflict Register. Update active plans/work orders and Phase Tracker/Dev Log when the decision changes execution priority or current work. Preserve historical reports and calculations, but label their assumptions HISTORICAL / SUPERSEDED; do not delete evidence simply because a value changed. Re-fetch and cross-check edited sources before reporting synchronization complete.
 
 ## Documentation
 Document decisions and non-obvious constraints, not obvious code. Create a document only when it reduces future confusion.
