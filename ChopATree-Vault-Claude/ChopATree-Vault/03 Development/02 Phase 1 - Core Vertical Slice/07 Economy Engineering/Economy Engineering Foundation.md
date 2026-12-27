@@ -7,7 +7,7 @@ tags:
   - simulation
 created: 2026-12-25
 updated: 2026-12-28
-status: NOT ACCEPTED — economy/model acceptance remains pending; work order paused behind owner-directed specification synchronization
+status: NOT ACCEPTED — D70 plot-expansion price candidate calculated; Python model/CI and broader economy acceptance remain pending
 authority: Nugget Concept Master Guide v1.4; owner work-order override 2026-12-25
 ---
 
@@ -80,7 +80,7 @@ Work through these connected areas. Identify each input, formula, output, limits
 | Axe progression | Six axe prices/damage, affordability, purchase/equip/ownership rules and acquisition pacing | Approved axe table; owned/equipped profile contract |
 | Stump and seed loop | Stump-to-seed conversion, inventory counts, tier/rarity continuity and any approved reward/value calculation | Seed-machine behavior; do not invent a coin sale or a stump-to-income conversion |
 | Integrated speed and hauling | Six-level costs, movement curve, haul output per fixed interval, permanent progression gain and carrying slowdown | D51 table/formula and paid Speed interaction are finalized; model synchronization and regression tests remain |
-| Plot expansion | Capacity by expansion, cumulative cost, affordability and progression pacing | D69 approves 8 starting trees, 8 upgrades of +4, maximum 40; replacement price schedule OPEN pending income-based recalibration |
+| Plot expansion | Capacity by expansion, cumulative cost, affordability and progression pacing | D69 capacity 8/+4×8/40; D70 has a calculated Common Small income-priced candidate schedule and expansion timing simulation. Purchase handling remains deferred; real player pacing needs playtest calibration |
 | Offline income | Total eligible passive income, elapsed away time, cap, totem extension and balance clipping | Master Guide's 8-hour base cap and approved totem extensions; keep separate from coin-pack income-hour proposals |
 | Totems | Income modifiers, offline extensions, price/cooldown progression and cost impact | Hidden-biome values and logical ownership/cap rules are approved under D45; exact world locations/radii and actual matching-tree coverage remain UNVERIFIED |
 | Mutations and weather | Rarity-specific mutation income factors, combined mutation behavior, weather/luck separation and truthful displayed odds | D49 matrix, D58 rarity/size values and D57 Notorious theft condition finalized; verify exact cap application in model |
@@ -105,7 +105,7 @@ These are known inputs from Master Guide v1.4. They are starting points for deri
 | Mutation stacking | Multiplicative, not additive. Apply the approved x40 income ceiling as specified by the active design; do not invent a different cap scope. |
 | Size factors | Small x1; Medium x1.5; Large x2.5; Gigantic x5. Base size odds and Luck ×2 size odds are approved under D58. The six ordinary tree HP/income multipliers remain approved; ordinary tree spawn probabilities are now per-biome and are OPEN under D62. |
 | Axe catalog | Basic 10 damage/free; Stone 30/2,000; Arcane 90/970,000; Obsidian 270/7.3 billion; Supreme 810/9.7 trillion; Amber 2,430/2.3 quadrillion. |
-| Plot expansion | D69: starts with capacity for 8 trees; eight expansions add 4 each, up to 40. The former 3,000,000 × 1.9^n curve is superseded; new prices are OPEN pending affordability/payback analysis and owner approval. |
+| Plot expansion | D69: starts with capacity for 8 trees; eight expansions add 4 each, up to 40. D70 candidate prices are 240K, 240K, 90M, 110M, 23B, 4.1T, 700T and 790T; derived from stage-specific Common Small plot income and 4–12 minute affordability targets. Transaction flow is intentionally deferred. |
 | Permanent speed/hauling | One integrated permanent progression, maximum 6 upgrade levels; one completed haul is exactly 1.0 second. |
 | Offline credit | Total approved tree income × min(time away, 8 hours + approved totem extension), subject to server-side balance cap and safe arithmetic. |
 | Coin balance | Maximum 9 quadrillion; accrual/offline credit is clipped safely at the cap. |
@@ -272,6 +272,7 @@ Do not start economy gameplay implementation until all of the following are true
 
 | 2026-12-26 | OWNER DELEGATED DECISION CLOSEOUT | Owner explicitly approved D43 10% ordinary-tree contribution threshold and delegated the remaining economy review recommendations. Master Guide v1.4 and Decisions now record D43/D45-D52 and D56-D58. No Roblox code, Config, product, player data or live economy changed. |
 | Pending | MODEL SYNC AND FINAL ACCEPTANCE | Economy model and tests must be updated to finalized D43-D58, including Index rewards, rarity/size values, totem assumptions, Colossal rewards and D56/D57 rules. Foundation remains NOT ACCEPTED until full checks, simulations and independent review pass. |
+| 2026-12-28 | D70 PLOT EXPANSION PRICE CANDIDATE | The owner requested a progression-priced eight-upgrade schedule. Prices were calculated from Common Small plot income at expected axe stages and documented in Master Guide §5.4 / Field 05. The calculation model and tests now include the D70 schedule and expansion timing simulation; Rustudio Config data-only parity passed. Python CI and full model results remain UNVERIFIED. Purchase handling remains explicitly outside this work order. |
 ## 12. Source hierarchy
 
 1. Latest explicit owner instructions and approvals.
