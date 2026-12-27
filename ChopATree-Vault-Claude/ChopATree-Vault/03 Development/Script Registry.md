@@ -7,6 +7,17 @@ updated: 2026-12-27
 
 # Script Registry
 
+> [!important] 2026-12-27 — Latest isolated test-place service inventory (reported saved version 75)
+> Later additions/changes to the older inventory below are recorded in [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]] and the current Phase Tracker.
+>
+> **Services installed in the isolated Phase 0 test place:** `ReplicatedStorage.Shared.Config`; `ServerScriptService.Server.PlotService`, `TreeService`, `ChopService`, `CarryService`, `BatService`, `PlantingService`, `IncomeService`; `Main` updated through the existing Loader.
+>
+> **Seven test modules:** PlotServiceTests, TreeServiceTests, ChopServiceTests, CarryServiceTests, BatServiceTests, IncomeServiceTests and PlantingServiceTests. The saved place was reported as PlaceVersion 75 with `unsaved_changes=false`; this was a save, not a publish. Existing evidence: 16/16 affected modules compile; 76 MOCK/Edit harness PASS / 0 FAIL / 0 SKIP.
+>
+> **Spawn readiness:** TreeService's actual spawn scheduler was deliberately left disabled/fail-closed. It requires the six biome-specific vacancy delays, seven-outcome weighted rows, and owner/modeler-provided spawn-point/template interfaces. The D62 rule requires the slot vacancy timer to start at chop and remain independent from stump state. Do not enable spawning using the old global D58 rates.
+>
+> **Important verification caveat:** the current Rustudio source was not re-read during this documentation synchronization because the tool connection timed out in the preceding session. This checkpoint references the dated v75 evidence report; it is not a new source fingerprint or Play/LIVE verification. Re-read actual Rustudio Explorer/source before the next code write.
+
 Inventory transcribed from the Phase 0 closeout report. Refresh from live Explorer before editing. This is not proof of current state.
 
 | Studio path | Type / role | Evidence reported |
@@ -37,7 +48,7 @@ Inventory transcribed from the Phase 0 closeout report. Refresh from live Explor
 
 ## Production responsibility boundary — D38
 
-The owner and appointed modelers own all visual asset creation and in-Studio placement: models, map/environment geometry, visual designs, animations and VFX. ChatGPT owns code, technical interfaces, read-only compatibility inspection and gameplay tests against supplied assets. ChatGPT must not create, import, move, position or modify visual assets. See [[Production Responsibilities and Asset Handoff Agreement]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.3]].
+The owner and appointed modelers own all visual asset creation and in-Studio placement: models, map/environment geometry, visual designs, animations and VFX. ChatGPT owns code, technical interfaces, read-only compatibility inspection and gameplay tests against supplied assets. ChatGPT must not create, import, move, position or modify visual assets. See [[Production Responsibilities and Asset Handoff Agreement]] and [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]].
 
 ## Change protocol
 Before editing, record exact Studio path, class, source fingerprint, owner/agent, status, dependencies and tests. After editing, record the new fingerprint and evidence. Re-read current Studio source; this registry is not a substitute.
