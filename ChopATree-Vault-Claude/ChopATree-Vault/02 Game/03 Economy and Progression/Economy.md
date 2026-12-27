@@ -189,18 +189,16 @@ Continue to use this file and Master Guide v1.4 as the source for approved econo
 
 The Master Guide's 8-hour base offline cap plus approved totem extensions is distinct from the coin-pack income-hours in D52. They must not be conflated. A separate owner-approved work order is required to resume model synchronization/acceptance or implement economy configuration.
 
- — calculation-first (owner priority 2026-12-25)
+### Historical work-order snapshot — Economy-first priority (owner instruction 2026-12-25; superseded 2026-12-27)
 
-The owner has set a new near-term work-order priority: complete the mathematical economy foundation **before implementing the remaining gameplay systems**. This is a calculation, documentation and simulation assignment; it does not change the active design authority or the phase feature definitions.
+> [!warning] Historical priority — not the active work order
+> This section preserves the original 2026-12-25 economy-first task. On 2026-12-27 the owner placed full specification synchronization ahead of further implementation. The current status is recorded in §10 above and [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Engineering Foundation]]. The earlier economy-first instruction is not the current execution order.
 
-See [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Engineering Foundation|Economy Engineering Foundation]] for scope, deliverables and acceptance criteria.
+Original 2026-12-25 assignment:
+- Complete the mathematical economy foundation before implementing the remaining gameplay systems. This was a calculation, documentation and simulation assignment, not a change to the active design authority.
+- Use Master Guide v1.4 and this note as the governing design sources; do not guess missing values.
+- Record formulas, units, worked examples, bounds, interactions, rounding, assumptions and simulation evidence.
+- The assignment prohibited Roblox scripts, Config edits, services, UI, asset changes, Rustudio place changes, publishing, product IDs, purchases and production data operations while it was active.
+- The Master Guide's 8-hour base offline cap plus approved totem extensions is distinct from D52 coin-pack income-hours.
 
-Rules for this work:
-- Treat this file and Master Guide v1.4 as source material; do not silently replace OPEN or PROPOSED entries with guessed values.
-- Derive technical formulas and conversions where the approved design gives enough information. Surface genuine game-design choices for the owner.
-- Record formulas, source references, units, worked examples, bounds, interactions, rounding, assumptions and simulation evidence.
-- Use documentation and isolated calculations only. No Roblox scripts, Config edits, gameplay services, UI, asset changes, Rustudio place changes, publishing, product IDs, purchases or production data operations are authorized.
-- The Master Guide's 8-hour base offline cap plus approved totem extensions is distinct from the proposed 9-hour coin-pack income basis. Do not conflate them.
-- Economy calculations must receive independent mathematical review before a separate implementation task is proposed.
-
-This work order is a preparation gate. A completed formula or simulation is not a gameplay implementation or proof of live behavior.
+The assignment was not accepted as a final Economy Engineering model and is now PAUSED, not cancelled. A later owner instruction is required to resume it. A completed formula or simulation is not gameplay implementation or proof of live behavior.
