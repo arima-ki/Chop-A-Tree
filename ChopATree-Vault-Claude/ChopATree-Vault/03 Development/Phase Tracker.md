@@ -1,3 +1,16 @@
+> [!important] 2026-12-27 — D63 tree spawn and Colossal event calculation recorded
+> **Design decision:** every chopped tree slot starts an independent fixed 15-second vacancy timer immediately on server-confirmed destruction, whether or not its old stump has been picked up or delivered. After 15 seconds, one server-owned weighted roll selects exactly one ordinary tier (Common, Uncommon, Rare, Legendary, Mythical or Secret) from that biome's six-outcome table.
+>
+> **Numbers:** Master Guide v1.4 §5.6 and Field 03 now contain six per-biome probability rows, the normalized rarity-step formula, 100,000-ticket implementation scheme, and p90/p99 roll-count examples. Each row totals 100%; all six tiers are non-zero in all biomes. The prior D58 odds are reused only as Tier 1 calibration weights. The 3% rarity-step increase across biome tiers is a calculated starting balance, not competitor-reported odds or telemetry-validated final balance.
+>
+> **Colossal:** excluded from ordinary tree-slot rolls. Initial schedule is a 5% check per completed 60 minutes of server uptime, Seraph Haven only, with at most one active event per server. Server-local versus globally synchronized event scope is an explicit pre-implementation clarification.
+>
+> **Still OPEN / gated:** safe physical separation of the lingering stump from the replacement tree; approved spawn markers and tree templates; dedicated Seraph Haven event marker; Legendary/Mythical species names; and the possible Tree of Life naming collision between Seraph Haven's Secret species and the Colossal hero. Scheduler remains fail-closed until the actual map and modeler-supplied assets/interfaces are inspected. No code was changed or enabled in this documentation pass.
+>
+> **Verification:** documentation and arithmetic only. The probability table was recalculated independently and all 6 rows sum to 100.000%; integer tickets sum to 100,000 per row. No Rustudio source reread, compilation, Play, integration or LIVE test was performed. Existing v75 evidence remains separate.
+>
+> **Repository boundary:** work remains on `chatgpt/phase1-services-2026-12-27`; no PR, merge, main update, publish, production change or player-data operation was performed.
+
 ---
 title: Phase Tracker
 tags:
