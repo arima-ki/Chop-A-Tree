@@ -24,15 +24,55 @@ AXE_PRICE = [0, 2_000, 970_000, 7_300_000_000, 9_700_000_000_000, 2_300_000_000_
 # NOT ACTIVE. Alternative set that restores the approved pacing days; needs the owner's yes,
 # because the prices above are recorded as final [MG D50]. Amber is held at the 5Qa price limit.
 AXE_PRICE_OPTION_B = [0, 2_000, 970_000, 27_000_000_000, 22_000_000_000_000, 5_000_000_000_000_000]
-# D69: capacity is approved, but the replacement price schedule is intentionally unset.
-# Do not revive the superseded 3,000,000 × 1.9^n curve without a new owner decision.
-EXPANSION_PRICES = None
+# D69 capacity + D70 progression-priced expansion schedule.
+# Static price data only; this calculation model does not execute purchases.
 PLOT_START, PLOT_STEP, EXPANSIONS = 8, 4, 8
+EXPANSION_EXPECTED_AXE_TIERS = (2, 2, 3, 3, 4, 5, 6, 6)
+EXPANSION_TARGET_AFFORD_MINUTES = (4, 4, 6, 6, 8, 10, 12, 12)
+EXPANSION_PRICES = (
+    240_000, 240_000, 90_000_000, 110_000_000,
+    23_000_000_000, 4_100_000_000_000,
+    700_000_000_000_000, 790_000_000_000_000,
+)
+
+def round_significant_half_up(value, digits=2):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+        raise ValueError("value must be finite and positive")
+    if isinstance(digits, bool) or not isinstance(digits, int) or not 1 <= digits <= 6:
+        raise ValueError("digits must be an integer from 1 to 6")
+    step = 10 ** (math.floor(math.log10(value)) - digits + 1)
+    return int(math.floor(value / step + 0.5) * step)
+
+def expansion_price_details():
+    rows = []
+    for index, (axe_tier, target_minutes) in enumerate(zip(EXPANSION_EXPECTED_AXE_TIERS, EXPANSION_TARGET_AFFORD_MINUTES)):
+        capacity_before = PLOT_START + PLOT_STEP * index
+        current_plot_income = capacity_before * base_rate(axe_tier)
+        raw_price = current_plot_income * target_minutes * 60
+        # The 25% next-axe ceiling protects early progression; Tier 6 has no next axe.
+        axe_priority_ceiling = 0.25 * AXE_PRICE[axe_tier] if axe_tier < 6 else math.inf
+        capped_price = min(raw_price, axe_priority_ceiling)
+        price = round_significant_half_up(capped_price, 2)
+        incremental_income = PLOT_STEP * base_rate(axe_tier)
+        rows.append({
+            "upgrade": index + 1,
+            "capacity_before": capacity_before,
+            "capacity_after": capacity_before + PLOT_STEP,
+            "axe_tier": axe_tier,
+            "target_affordability_minutes": target_minutes,
+            "raw_price": raw_price,
+            "axe_priority_ceiling": axe_priority_ceiling,
+            "price": price,
+            "affordability_minutes": price / current_plot_income / 60,
+            "marginal_payback_minutes": price / incremental_income / 60,
+        })
+    return rows
+
+def derive_expansion_prices():
+    return tuple(row["price"] for row in expansion_price_details())
 
 def expansion_price(n):
-    if EXPANSION_PRICES is None:
-        return None
-    if not isinstance(n, int) or n < 0 or n >= len(EXPANSION_PRICES):
+    if isinstance(n, bool) or not isinstance(n, int) or not 0 <= n < len(EXPANSION_PRICES):
         return None
     return EXPANSION_PRICES[n]
 OFFLINE_BASE_H = 8
@@ -490,8 +530,14 @@ def run_checks():
     check("D69 plot capacity is 8 starting, eight +4 upgrades, maximum 40",
           PLOT_START == 8 and PLOT_STEP == 4 and EXPANSIONS == 8
           and PLOT_START + PLOT_STEP * EXPANSIONS == 40)
-    check("D69 expansion prices remain OPEN and are not silently inherited",
-          EXPANSION_PRICES is None and expansion_price(0) is None)
+    check("D70 expansion prices match the progression-derived formula",
+          derive_expansion_prices() == EXPANSION_PRICES and len(EXPANSION_PRICES) == EXPANSIONS)
+    check("D70 prices are non-decreasing, whole coins and below the balance cap",
+          all(isinstance(price, int) and price > 0 for price in EXPANSION_PRICES)
+          and all(b >= a for a, b in zip(EXPANSION_PRICES, EXPANSION_PRICES[1:]))
+          and sum(EXPANSION_PRICES) < COIN_CAP)
+    check("D70 first two expansions stay below one quarter of the next axe price",
+          all(EXPANSION_PRICES[i] <= 0.25 * AXE_PRICE[2] for i in (0, 1)))
     check("deterministic sensitivity includes additional tree and near-full plot",
           sensitivity["midgame_seven_t3_trees"] > sensitivity["midgame_six_t3_trees"]
           and sensitivity["late_40_t6_trees"] > sensitivity["late_36_t6_trees"])
@@ -567,7 +613,7 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
     if lost is not None: lost_p = lost
     rng = random.Random(seed)
     coins, axe, level, exp, sp, now = 0.0, 1, 0, 0, 0.0, 0.0
-    plot, owned, ready_at, got = [], [0] * 7, {}, {}
+    plot, owned, ready_at, got, got_exp = [], [0] * 7, {}, {}, {}
     struck, weather_clock, last_end = None, 0.0, None
 
     def tree_value(tr, axe_now):
@@ -579,7 +625,7 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
         return plot_income(plot, axe, owned, gated=gate_income)
 
     day = 0
-    while day < days and 6 not in got:
+    while day < days and (6 not in got or exp < EXPANSIONS):
         day += 1
         if every > 1 and (day - 1) % every: continue
         if last_end is not None:
@@ -649,11 +695,19 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
             while axe < 6 and coins >= AXE_PRICE[axe]:
                 coins -= AXE_PRICE[axe]; axe += 1
                 got[axe] = (day, round(now / 60))
+            limit = 0.25 * AXE_PRICE[axe] if axe < 6 else math.inf
+            # This next-axe ceiling is a model spending policy, not a game purchase prerequisite.
+            while (
+                exp < EXPANSIONS
+                and len(plot) >= PLOT_START + PLOT_STEP * exp
+                and expansion_price(exp) is not None
+                and expansion_price(exp) <= limit
+                and coins >= expansion_price(exp)
+            ):
+                coins -= expansion_price(exp)
+                exp += 1
+                got_exp[exp] = (day, round(now / 60))
             if axe < 6:
-                limit = 0.25 * AXE_PRICE[axe]
-                while EXPANSION_PRICES is not None and exp < EXPANSIONS and len(plot) >= PLOT_START + PLOT_STEP * exp \
-                        and expansion_price(exp) is not None and expansion_price(exp) <= limit and coins >= expansion_price(exp):
-                    coins -= expansion_price(exp); exp += 1
                 while level < 6 and SPEED[level + 1][0] <= limit and coins >= SPEED[level + 1][0]:
                     coins -= SPEED[level + 1][0]; level += 1
                 if full and totems:
@@ -662,8 +716,8 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
                                 and (day - 1) * 86400 + t_in >= ready_at.get(t, 0) and sum(1 for tr in plot if tr[0] == t) > owned[t] * TOTEM_TREES:
                             coins -= TOTEM_PRICE[t - 1]; owned[t] += 1; ready_at[t] = (day - 1) * 86400 + t_in + TOTEM_COOLDOWN_H[t - 1] * 3600
         last_end = (day - 1) * 86400 + t_in
-    return {"got": got, "income": income(), "walk": walk_speed(level, sp), "level": level,
-            "plot": len(plot), "totems": sum(owned), "days": day}
+    return {"got": got, "got_exp": got_exp, "income": income(), "walk": walk_speed(level, sp), "level": level,
+            "plot": len(plot), "expansions": exp, "totems": sum(owned), "days": day}
 
 def summary(profile, runs=200, **kw):
     out = {}
@@ -682,9 +736,21 @@ def fmt(c, day_limit=60):
         for lo, m, hi in (c[a] for a in (2, 3, 4, 5, 6))
     )
 
+
+def expansion_summary(profile, runs=50):
+    """Conservative Common Small expansion timing; model output, not observed player timing."""
+    results = [
+        simulate(profile, 1000 + i, full=False, rule="gated", farm_policy="axe_tier",
+                 totems=False, weather=False, goals=False)
+        for i in range(runs)
+    ]
+    out = {}
+    for upgrade in range(1, EXPANSIONS + 1):
+        days = sorted(row["got_exp"].get(upgrade, (999, 0))[0] for row in results)
+        out[upgrade] = (days[len(days) // 10], int(statistics.median(days)), days[(9 * len(days)) // 10])
+    return out
+
 def report(runs=200):
-    if EXPANSION_PRICES is None:
-        print("**D69 limitation:** expansion prices are OPEN. This provisional run excludes expansion purchases and keeps plots at the starting capacity of 8; it is not a final 8-to-40 progression forecast.\n")
     print("## Axe progression: median (10th-90th percentile) day reached")
     print("Primary scenarios use finalized D56 chopping and planted-tree income rules.")
     print("All results are deterministic model outputs, not Studio or LIVE player evidence.")
@@ -700,6 +766,14 @@ def report(runs=200):
     for profile in PROFILES:
         row(f"{profile}, D56 gated highest biome under 90-second Common chop [ASM]", profile, rule="gated", farm_policy="highest_under_chop_limit")
     row("Average, D56 gated without daily/weekly goal rewards", "Average", rule="gated", farm_policy="axe_tier", goals=False)
+    print("\n## Plot expansion progression — Common Small baseline")
+    print("First-purchase day, 10th percentile / median / 90th percentile; 50 runs per profile, with no goals, weather, size, rarity or totems.")
+    print("| Profile | U1 | U2 | U3 | U4 | U5 | U6 | U7 | U8 |")
+    print("|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for profile in PROFILES:
+        values = expansion_summary(profile, runs=50)
+        cells = [f"{lo}/{med}/{hi}" if med < 999 else ">60" for lo, med, hi in values.values()]
+        print(f"| {profile} | " + " | ".join(cells) + " |")
     row("Average, D56 gated with totem maximum-coverage assumption", "Average", totems=True, rule="gated", farm_policy="axe_tier", goals=True)
     row("Average, ungated historical counterfactual", "Average", rule="ungated", farm_policy="highest_under_chop_limit")
     print("\n## Sensitivity (Average profile)")
