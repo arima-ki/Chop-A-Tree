@@ -83,6 +83,14 @@ The owner/modeler asset schedule includes:
 
 These placements support the first-session chop-to-plant path and the first optional exploration prompt after planting. D65 partially supersedes D36's earlier deferral of these asset categories. Owner/modelers create, import and place the physical assets under D38. Actual asset files, positions, hierarchy/interfaces and integration status remain unverified until supplied and inspected. This is not authorization for ChatGPT to create or place assets, and it does not approve shop UI.
 
+## First-session physical asset schedule — APPROVED D65
+
+The owner/modeler asset schedule includes:
+- **Seed conversion:** one seed-conversion machine in front of each plot/base, preserving the existing D4 arrangement and 3-second stump-to-seed conversion.
+- **Hauling:** the corresponding hauling station on the opposite side of the seed-conversion machine, as directed by D65.
+
+These placements support the first-session chop-to-plant path and the first optional exploration prompt after planting. D65 partially supersedes D36's earlier deferral of these asset categories. Owner/modelers create, import and place the physical assets under D38. Actual asset files, positions, hierarchy/interfaces and integration status remain unverified until supplied and inspected. This is not authorization for ChatGPT to create or place assets, and it does not approve shop UI.
+
 ## Approved shop locations and shop scope
 
 Four in-world shop placements are approved:
