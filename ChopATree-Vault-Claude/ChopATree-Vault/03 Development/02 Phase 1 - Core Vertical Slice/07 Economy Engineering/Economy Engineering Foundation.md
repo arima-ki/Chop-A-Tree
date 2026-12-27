@@ -45,7 +45,7 @@ This work order changes the **near-term execution priority**, not the design aut
 - The current independent backend review reported by the owner is to be completed and recorded first. Claude should then move directly into the calculation-only Economy Engineering assignment.
 - ChatGPT leads the remaining economy decisions, formula derivation, repository documentation, model synchronization and verification under the owner's explicit 2026-12-26 delegation. Each new design choice is recorded in Master Guide v1.4 and Decisions before it is treated as a rule.
 - ChatGPT independently reviews all mathematics, assumptions, source traceability, edge cases and documentation, including any external-agent proposal. The owner remains the project director.
-- The owner retains ultimate authority over game rules, new mechanics, monetization decisions and any change to an approved design. The 2026-12-26 delegation authorizes ChatGPT to decide the remaining economy items in the current review scope, but does not authorize implementation, publishing or live changes.
+- The owner retains ultimate authority over game rules, new mechanics, monetization decisions and any change to an approved design. The 2026-12-26 delegation authorizes the recorded economy decisions; owner approvals D60-D62 on 2026-12-27 supersede the affected Legendary stump, spawn-slot and Colossal drop rules. The current execution priority is specification synchronization. This work order remains paused / not accepted and does not authorize production implementation, publishing or live changes.
 
 ### 2.1 Explicitly allowed now
 
@@ -74,7 +74,7 @@ Work through these connected areas. Identify each input, formula, output, limits
 
 | Workstream | Mathematical work required | Important dependencies |
 |---|---|---|
-| Tree income | Base income by biome, finalized six-rarity tree spawn/HP/income table, size distribution, mutation stacking, totem effects, total income modifier cap and per-tree/plot income | D49/D58 values are documented; D45 totem radius/actual coverage still requires repaired-map spatial validation |
+| Tree income | Base income by biome, finalized six-rarity tree spawn/HP/income table, size distribution, mutation stacking, totem effects, total income modifier cap and per-tree/plot income | D49/D58 HP, income, size and mutation values are documented; D62 replaces the global spawn percentages with per-biome pools whose exact delays/weights remain OPEN; D45 totem radius/actual coverage requires repaired-map spatial validation |
 | Tree growth | Growth progress over time; bottom-to-top layered growth; synchronization across chunks; maturity and income-start rules | Approved growth behavior and any missing duration/threshold values |
 | Tree health and chopping | HP by biome, rarity, axe damage, swing cadence, expected swings, chop duration and participation award | D43 10% server-applied contribution threshold and D56 ordinary-tree axe-tier gate are finalized; event eligibility remains separately governed |
 | Axe progression | Six axe prices/damage, affordability, purchase/equip/ownership rules and acquisition pacing | Approved axe table; owned/equipped profile contract |
@@ -82,12 +82,12 @@ Work through these connected areas. Identify each input, formula, output, limits
 | Integrated speed and hauling | Six-level costs, movement curve, haul output per fixed interval, permanent progression gain and carrying slowdown | D51 table/formula and paid Speed interaction are finalized; model synchronization and regression tests remain |
 | Plot expansion | Capacity by expansion, cumulative cost, affordability and progression pacing | Approved start capacity, ten expansion steps and price formula |
 | Offline income | Total eligible passive income, elapsed away time, cap, totem extension and balance clipping | Master Guide's 8-hour base cap and approved totem extensions; keep separate from coin-pack income-hour proposals |
-| Totems | Income modifiers, offline extensions, price/cooldown progression and cost impact | Hidden-biome model is approved; exact prices, higher cooldowns and ownership rules remain OPEN |
+| Totems | Income modifiers, offline extensions, price/cooldown progression and cost impact | Hidden-biome values and logical ownership/cap rules are approved under D45; exact world locations/radii and actual matching-tree coverage remain UNVERIFIED |
 | Mutations and weather | Rarity-specific mutation income factors, combined mutation behavior, weather/luck separation and truthful displayed odds | D49 matrix, D58 rarity/size values and D57 Notorious theft condition finalized; verify exact cap application in model |
 | Eggs and pets | Egg cost/acquisition model, hatch probability, rarity, pet benefit and progression impact | Egg contents, currency, prices, odds, acquisition and pet-benefit tables remain OPEN |
 | Coin products | Grant formula, server-side receipt-time income snapshot, minimum grant, cap interaction and receipt idempotency requirements | D52 formula and pending paid remainder rule finalized; product IDs, purchase setup and live grants remain gated |
 | Paid Speed and Luck | Duration handling, stacking/replacement, D51 permanent progression interaction, probability scope and policy constraints | Paid Speed interaction finalized under D51; existing product security and policy checks still require implementation/testing |
-| Colossal and goal rewards | Shared income reward, contribution bonus, qualification, physical specimen award and expected economy impact | D43/D48 eligibility and distribution finalized; model integration and event runtime verification remain |
+| Colossal and goal rewards | Shared income reward, contribution bonus, qualification, physical specimen award and expected economy impact | D43/D48 eligibility and coin reward distribution plus D61 contest-drop location are finalized; D62 per-biome Colossal spawn weights and event concurrency remain open; model integration/runtime verification remain |
 | Leaderboards and long-term sinks | Metric definitions, write cadence, global persistence and effect on progression/inflation | D47 metrics/cadence finalized; OrderedDataStore budget and live cross-server behavior require later Studio/LIVE tests |
 
 ## 4. Approved mathematical anchors
@@ -103,7 +103,7 @@ These are known inputs from Master Guide v1.4. They are starting points for deri
 | Swing cadence | 0.6 seconds, subject to the existing approved server validation rules. |
 | Tree income structure | Base biome rate × rarity factor × size factor × product of mutation factors × applicable totem income modifier; cap full combined modifier at ×40. |
 | Mutation stacking | Multiplicative, not additive. Apply the approved x40 income ceiling as specified by the active design; do not invent a different cap scope. |
-| Size factors | Small x1; Medium x1.5; Large x2.5; Gigantic x5. Existing base size chances are legacy pending re-balance, not final six-rarity odds. |
+| Size factors | Small x1; Medium x1.5; Large x2.5; Gigantic x5. Base size odds and Luck ×2 size odds are approved under D58. The six ordinary tree HP/income multipliers remain approved; ordinary tree spawn probabilities are now per-biome and are OPEN under D62. |
 | Axe catalog | Basic 10 damage/free; Stone 30/2,000; Arcane 90/970,000; Obsidian 270/7.3 billion; Supreme 810/9.7 trillion; Amber 2,430/2.3 quadrillion. |
 | Plot expansion | Starts with room for 4 trees; ten expansions add 2 spaces each, up to 24. Expansion n costs 3,000,000 × 1.9^n for n = 0–9. |
 | Permanent speed/hauling | One integrated permanent progression, maximum 6 upgrade levels; one completed haul is exactly 1.0 second. |
@@ -117,7 +117,7 @@ Some rules have a formula but still lack one or more required input tables. Do n
 
 Examples:
 
-- Tree income now has a complete ordinary-tree rarity/size/mutation matrix; pet probabilities/benefits and real totem radius coverage remain open.
+- Tree HP/income, size odds and rarity-specific mutation factors are approved. Per-biome tree replacement delays/weights, pet probabilities/benefits and real totem radius coverage remain open.
 - The six-level speed table, movement curve and carrying slowdown are now documented under D51; model synchronization and tests remain outstanding.
 - Size factors and Luck ×2 size odds are finalized under D58 and D19; displayed odds must remain tied to actual server tables.
 - Colossal event HP and reward eligibility/distribution are specified under D48; runtime verification remains outstanding.
