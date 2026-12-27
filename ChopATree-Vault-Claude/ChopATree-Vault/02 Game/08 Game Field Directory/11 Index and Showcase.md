@@ -2,7 +2,7 @@
 title: Field Specification - Index and Leaderboards
 tags: [game, field, index, collection, leaderboards]
 updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D32-D33, D46-D47, D65; later owner clarifications
+authority: Master Guide v1.4; Decisions D32-D33, D46-D47, D65-D67; later owner clarifications
 ---
 
 # Field 11 — Index and Leaderboards
