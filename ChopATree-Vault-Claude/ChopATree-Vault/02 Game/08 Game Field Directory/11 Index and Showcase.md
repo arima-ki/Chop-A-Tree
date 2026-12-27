@@ -27,16 +27,18 @@ Tree Index records:
 - first-discovery UTC timestamp;
 - rarity and catalogue reference data.
 
-A discovery is earned when the player **successfully secures the stump by delivering it into the lobby**.
+A discovery is earned only when the same player who **carries a specimen from a biome into the lobby, receives S6 automatic storage, converts that specimen into a seed and successfully plants it in their own plot** (D67). Server-confirmed planting is the Index event.
 
 Rules:
 - Merely seeing a tree does not unlock it.
 - Chopping or damaging a tree does not unlock it.
-- Picking up a stump but not securing it in the lobby does not unlock it.
-- If the stump is stolen, the player who successfully delivers that specimen receives the discovery.
-- A delivered specimen with multiple distinct mutation types can unlock its species plus each previously undiscovered mutation type.
+- Picking up or delivering a stump without later converting and planting it does not unlock it.
+- If the stump is stolen in a biome, the player who carries it into the lobby may qualify, provided that same player later converts and plants it.
+- A specimen acquired through lobby floor-drop/claim does not qualify its claimant for Index progress. The original qualifying-returner identity remains attached to the specimen and is not transferred by a lobby handoff.
+- A delivered and exchanged specimen can still be converted and planted by its recipient for normal gameplay/income; the recipient receives no Tree Index credit from it.
+- A qualifying planted specimen with multiple distinct mutation types can unlock its species plus each previously undiscovered mutation type.
 - Each species and each mutation type is counted once.
-- First-discovery timestamps are UTC and are never overwritten by later rediscovery.
+- First-discovery timestamps are UTC and are written at successful planting; they are never overwritten by later rediscovery.
 - Destroying a planted tree does not erase Index history.
 - Discovery history persists independently of stump/seed inventory and planted specimens.
 
@@ -98,7 +100,7 @@ The exact final launch species/mutation denominator must be snapshotted from the
 
 ### Other-player planted-tree status inspection (D65)
 
-Other players' planted trees are an intended visible social-progression surface. Visitors should be able to inspect the planted specimen's identity/rarity and its **actual server-calculated income per second**. This value is the planted tree's current effective rate, not the Tree Index's general base-income catalogue reference and not an invented market price. Seeing the planted tree does not grant ownership, inventory access or Tree Index discovery.
+Other players' successfully planted trees are an intended visible social-progression surface. Visitors should be able to inspect the planted specimen's identity/rarity and its **actual server-calculated income per second**. This value is the planted tree's current effective rate, not the Tree Index's general base-income catalogue reference and not an invented market price. Seeing the planted tree does not grant ownership, inventory access or Tree Index discovery.
 
 D65 approves the information goal only. Exact inspection interaction, display treatment and range remain open for owner review and mobile testing. Do not reintroduce the rejected D59 physical pedestal/showcase system.
 
