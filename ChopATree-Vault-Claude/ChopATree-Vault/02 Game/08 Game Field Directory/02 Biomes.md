@@ -32,7 +32,7 @@ The route is Lobby → TO THE WOODS arch → entrance strip → Tier 1 through T
 | 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun |
 | 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown |
 | 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight |
-| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise | OPEN |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise |
 
 **Legendary and Mythical species names remain OPEN owner-led content in every biome.** The Autumn Grove Secret species name also remains OPEN. D68 approves the ordinary Secret names for Woodland (**The Worldroot**), Sandstone Valley (**The Sunken Sun**), Crystal Peaks (**The Shattered Crown**), Twilight Forest (**Evernight**) and Heaven's Garden (**Icarus' Promise**). **Tree of Life** remains the Heaven's Garden Colossal variant. Colossal event trees are a separate event-only grade above Secret, not additional ordinary rarity names.
 
