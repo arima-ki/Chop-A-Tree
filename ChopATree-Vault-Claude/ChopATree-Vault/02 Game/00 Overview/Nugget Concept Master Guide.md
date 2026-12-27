@@ -8,12 +8,12 @@ version: 1.4
 created: 2026-12-15
 updated: 2026-12-27
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner decisions D1-D55 and D59-D62; owner-delegated decisions D56-D58 through 2026-12-26; owner confirmations D60-D62 on 2026-12-27
+source: owner decisions D1-D55 and D59-D62; owner-delegated decisions D56-D58 and D63 through 2026-12-27
 ---
 
 # Chop A Tree: Master Guide v1.4
 
-Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55, D59-D62, and delegated decisions D43/D45-D52 plus D56-D58. The 2026-12-27 updates formally set Legendary stump lifetime to 30 seconds at every biome tier, separate stump expiry from the per-biome tree-slot respawn clock, replace the old global tree rarity odds with per-biome weighted spawn pools (including a Colossal event outcome), and make Colossal specimen placement contestable in front of the highest-damage eligible contributor. Exact per-biome spawn delays and probabilities remain OPEN; prior global D58 spawn percentages are superseded for spawn selection. D59 rejects the pedestal/showcase system. Earlier guide snapshots remain retired. Pet/egg content and unverified map geometry remain open.
+Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55, D59-D62, and delegated decisions D43/D45-D52 plus D56-D58/D63. The 2026-12-27 decisions set Legendary stump lifetime to 30 seconds at every biome tier, separate stump expiry from tree-slot replacement, confirm a fixed 15-second replacement delay in all six biomes, establish six per-biome ordinary-rarity weighted tables, and schedule Colossal separately at a 5% chance per live-server hour in Seraph Haven. Colossal specimen placement remains contestable under D61. Legendary/Mythical species names and required spawn-marker/asset interfaces remain OPEN. D59 rejects the pedestal/showcase system. Earlier guide snapshots remain retired.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -114,13 +114,13 @@ D1 to D17 remain as recorded in the vault Decisions note.
 
 The server owns game outcomes, economy, inventory, progression and persistence. The client sends player intent and displays server-authoritative state. OPEN/DRAFT items below are not implementation authorization by themselves.
 
-**S1 Spectacle Director.** Server. The server scheduler manages Colossal event presentation and event state. A Colossal result can be selected by the per-biome tree-slot RNG pool in S2. Colossal remains a separate event classification, not an ordinary rarity.
+**S1 Spectacle Director.** Server. Each live server runs one independent **5% Colossal-event check after every complete 60 minutes of server uptime**. The check is per server, not one synchronized global roll. If it succeeds and no Colossal event is active, the server starts the approved approximately 20-second warning and then spawns one Colossal event in **Seraph Haven only**, using a dedicated event spawn location. At most one Colossal event may be active per server. A successful hourly check while one is active is discarded, not queued. This event schedule is independent of ordinary tree-slot replacement rolls. The event spawn marker and safe clearance must be supplied and validated before the event scheduler is enabled.
 
-**S2 Per-biome tree-slot spawning — APPROVED lifecycle; numeric tables OPEN (D62).** Every biome has server-owned tree spawn slots. A slot has at most one living tree. When the tree in a slot is chopped and confirmed destroyed, the slot's vacancy timer starts immediately. The timer belongs to the spawn slot, not to the stump. When the configured fixed delay for that biome expires, the server performs one weighted RNG roll using that biome's approved spawn table and selects one outcome: Common, Uncommon, Rare, Legendary, Mythical, Secret, or the Colossal Tree Event. The six ordinary rarities retain their order; Colossal remains an event outcome, not a seventh ordinary rarity.
+**S2 Per-biome tree-slot spawning — APPROVED (D62-D63).** Every biome has server-owned tree spawn slots. Each slot may have at most one living ordinary tree. When a tree is chopped and the server confirms it has been destroyed, that slot's vacancy timer starts immediately and runs for a fixed **15 seconds in every biome**. The timer belongs to the slot, not the stump. At zero, the server makes exactly one weighted categorical roll from that biome's six ordinary rarity outcomes in §5.6 and spawns a new tree in the same slot. The old tree instance is never restored. Each slot has its own timer; destroying one tree does not reset another slot's timer.
 
-The selected replacement occupies the same spawn slot. It is a new tree instance; the original chopped tree is never restored. The replacement roll and spawn proceed whether the previous stump is still lying in the world, has been picked up, has been delivered to the lobby, or has expired. Stump pickup, delivery and stump expiry do not start, stop, reset or postpone the slot timer. A stump that remains on the ground is a separate object and must not be deleted or converted merely because its spawn slot is reused.
+The slot timer continues regardless of whether the old stump remains on the ground, is picked up, is carried, is delivered to the lobby or expires. Stump pickup, delivery and expiry do not start, stop, reset or postpone the 15-second timer. The old stump must not be deleted, moved or absorbed by the replacement. The physical map must provide enough clearance between a tree's replacement position and its stump drop position; the exact spawn/drop marker interface remains OPEN until the owner/modelers supply and validate it. If safe placement or an approved tree template is missing, the scheduler remains fail-closed rather than overlapping objects or silently delaying the timer.
 
-The six per-biome spawn-delay values and the seven outcome probabilities for each biome are **OPEN** pending the approved numerical table. The previously mentioned 15 seconds is an example only, not a finalized delay. Each biome's probability row must total 100%. The former uniform D58 percentages are superseded as the active spawn-selection table by D62. Server owns every roll; no client requests or selects a spawn outcome. A Colossal result uses the approved warning sequence before the event tree appears.
+The ordinary roll selects exactly one of **Common, Uncommon, Rare, Legendary, Mythical or Secret**. Every one of these six categories has a non-zero chance in every biome, and each row totals exactly 100%. **Colossal is not part of this ordinary table**; it uses the separate Seraph Haven hourly event schedule in S1/S18. Legendary and Mythical species names remain OPEN owner-led content; do not invent names or assets. The server owns every roll and uses the same table for the roll and any displayed odds.
 
 **S3 Chopping and participation — APPROVED rules (D43, D56).** The client sends swing intent only. The server validates equipped axe ownership/tier, cooldown, range, line of sight where applicable, tree-alive state, biome/event eligibility and payload integrity. For ordinary trees, the equipped axe must be at least one tier below the tree tier (`axeTier >= treeTier - 1`). The server derives damage from Config and applies no more than the tree's remaining HP; client-reported damage and overkill never count. A contributor qualifies at 10% of maximum tree HP, using `ceil(maximumHP × 0.10)` as the integer threshold. Only contributors still connected at reward resolution are eligible. The single initial stump award goes to the eligible connected contributor with the most server-applied damage. An exact tie goes to the contributor who first crossed the 10% threshold; a per-tree server action sequence resolves same-tick ties. A disconnected contributor receives no reward or participation credit. If no eligible connected contributor remains, the stump drops unassigned and follows normal carry/theft/expiry rules. Event-tree eligibility remains governed by its event-specific axe/biome rule. Chop echo remains DRAFT and is outside this economy decision.
 
@@ -160,7 +160,7 @@ The stump timer starts when the stump becomes Dropped/un-carried, stops while He
 
 **S18 Event types.**
 
-**Colossal Tree Event — APPROVED final event content, Phase 4 / Should.** Colossal is an event classification, not an ordinary Common-to-Secret rarity. Its approved content and presentation are:
+**Colossal Tree Event — APPROVED final event content, Phase 4 / Should.** Colossal is an event classification, not an ordinary Common-to-Secret rarity. D63 sets a separate **5% chance at each completed 60-minute interval of each live server**, with Colossal spawning only in Seraph Haven. This is not a per-tree-slot chance and is not synchronized across all servers. At most one event may be active per server; a successful roll during an active event is discarded, not queued. A successful roll starts the approved approximately 20-second warning before the event appears at a dedicated Seraph Haven event location. This location/clearance marker remains an owner/modeler/map dependency. Its approved content and presentation are:
 - A large hero-tree silhouette that is clearly distinct from ordinary tree spawns.
 - One arrival warning roughly 20 seconds before spawn, using a ground tremor and visible beam/pillar plus the approved strong audio cue.
 - Five event-tree damage/presentation stages: arrival; bark damage at 70% remaining HP; branch damage at 40%; root damage at 15%; collapse.
@@ -235,20 +235,26 @@ Secret is the highest ordinary rarity. The finalized tree HP and base-income mul
 | Mythical | ×3.00 | ×3.50 |
 | Secret | ×4.00 | ×5.00 |
 
-**Per-biome tree spawn and replacement schedule (D62):** each biome has a fixed vacancy delay and a separate weighted probability row. Colossal is included as an event outcome alongside the six ordinary rarities, but is not an ordinary rarity.
+**Per-biome ordinary tree replacement probabilities (D63):** the table is the chance of each exact ordinary rarity when one vacant tree slot completes its 15-second timer. Each roll returns exactly one result; the percentages are not independent checks.
 
-| Biome tier | Biome | Empty-slot respawn delay | Common | Uncommon | Rare | Legendary | Mythical | Secret | Colossal Event |
+| Biome tier | Biome | Delay | Common | Uncommon | Rare | Legendary | Mythical | Secret | Total |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | Mossroot Glade | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
-| 2 | Emberleaf Woods | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
-| 3 | Sunscar Dunes | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
-| 4 | Glimmervault | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
-| 5 | Moonwhisper Grove | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
-| 6 | Seraph Haven | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+| 1 | Mossroot Glade | 15 s | 61.000% | 25.000% | 10.000% | 3.000% | 0.900% | 0.100% | 100.000% |
+| 2 | Emberleaf Woods | 15 s | 59.942% | 25.303% | 10.425% | 3.221% | 0.995% | 0.114% | 100.000% |
+| 3 | Sunscar Dunes | 15 s | 58.892% | 25.584% | 10.848% | 3.450% | 1.097% | 0.129% | 100.000% |
+| 4 | Glimmervault | 15 s | 57.852% | 25.844% | 11.268% | 3.685% | 1.205% | 0.146% | 100.000% |
+| 5 | Moonwhisper Grove | 15 s | 56.823% | 26.083% | 11.685% | 3.926% | 1.319% | 0.164% | 100.000% |
+| 6 | Seraph Haven | 15 s | 55.803% | 26.301% | 12.098% | 4.174% | 1.440% | 0.184% | 100.000% |
 
-The exact per-biome delays and probabilities have not yet been supplied. The 15-second example is not approved as a final delay. Every per-biome probability row must total 100%. The former uniform D58 spawn percentages (61/25/10/3/0.9/0.1) are retained as historical values only and are superseded for current spawn selection by D62. D58's HP and base-income multipliers above remain approved.
+**Calculation method.** D58's previous Common-to-Secret values are reused only as the Tier 1 calibration weights, not as one global spawn table: B = [61, 25, 10, 3, 0.9, 0.1]. For biome tier b = 1..6, set F(b) = 1 + 0.03 × (b − 1). For rarity index r = 0..5 (Common = 0, Secret = 5), calculate rawWeight(b,r) = B(r) × F(b)^r, then normalize: P(b,r) = 100 × rawWeight(b,r) / sum(all six raw weights in biome b). The five non-Common results are rounded to 0.001 percentage point; Common is the remainder so the displayed row totals exactly 100.000%.
 
-Pet hatch probabilities, species and pet-benefit multipliers remain owner-led OPEN production; no pet odds or benefits are inferred from tree spawn probabilities.
+**Server roll precision.** Store the six probabilities as integer tickets out of **100,000** (ticketCount = percentage × 1,000). Sum the ticket counts in each row and assert the total is exactly 100,000. Use one server-owned Random draw from 1 to 100,000 and cumulative ticket ranges to select one rarity. The same data source must supply the odds display. Do not run six separate percentage checks, roll on the client, or silently substitute another rarity when an approved template is missing.
+
+**Rarity chase interpretation.** A chance is per completed tree-slot replacement roll, not a guaranteed number of minutes. For an outcome with per-roll chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; the 90th-percentile roll count is ceil(log(0.10) / log(1 − p)), and the 99th percentile uses 0.01. For example, Secret is 1 in 1,000 at Mossroot Glade (p90 2,302 rolls; p99 4,603) and about 1 in 543 at Seraph Haven (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on how quickly players chop trees and how many spawn slots are active.
+
+**Colossal is separate.** It is not a seventh ordinary rarity and is excluded from every row above. The independent event trigger is 5% per completed live-server hour and only spawns at Seraph Haven; see S1/S18 and Field 07. The chance of at least one successful hourly check over h hours is 1 − 0.95^h; a 5% hourly chance has a 20-hour mean wait, but it is not a guarantee within 20 hours.
+
+Pet hatch probabilities, species and pet-benefit multipliers remain owner-led OPEN production; no pet odds or benefits are inferred from tree spawns.
 
 | Size | Income multiplier | Base probability (Luck ×1) | Luck ×2 probability |
 |---|---:|---:|---:|
@@ -651,7 +657,7 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 
 ### 12.1 Approved decisions
 
-Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. D39–D55 are the 2026-12-21 owner decisions; D43 and D45–D52 were finalized on 2026-12-26 under the owner's direct approval and delegated authority. D56–D58 record additional economy/gameplay values; D60–D62 are later owner approvals from 2026-12-27:
+Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. D39–D55 are the 2026-12-21 owner decisions; D43 and D45–D52 were finalized on 2026-12-26 under the owner's direct approval and delegated authority. D56–D58 record additional economy/gameplay values; D60–D62 are owner approvals from 2026-12-27 and D63 is the owner-delegated spawn calculation recorded on 2026-12-27:
 
 | ID | Owner-approved rule |
 |---|---|
@@ -677,7 +683,7 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | D58 | Tree HP multipliers are 1.00/1.25/1.50/2.00/3.00/4.00; base-income multipliers are 1.00/1.25/1.75/2.50/3.50/5.00. Size multipliers remain 1/1.5/2.5/5 with base odds 80/15/4.5/0.5%; paid Luck ×2 odds are 66.7/25/7.5/0.8%. The former uniform tree spawn percentages are superseded by D62's per-biome pools. Pet probabilities and benefits remain OPEN. | DELEGATED DECISION 2026-12-26; spawn-selection portion superseded 2026-12-27. |
 | D60 | Legendary stump lifetime is **30 seconds at every biome tier**, including Tier 4+ Legendary stumps previously classified as Valuable. Common/Uncommon/Rare remain 60 seconds; Mythical/Secret remain 20 seconds; Colossal/event stumps remain 20 seconds. | OWNER-APPROVED 2026-12-27. Supersedes the earlier Legendary part of D41 only. |
 | D61 | The single physical Colossal specimen is dropped approximately **1–2 meters in front of the highest-damage eligible connected contributor**. This contributor chooses the drop location, not guaranteed possession. The specimen remains a single contestable world object and follows normal pickup/carry/delivery; it is not auto-inserted into inventory. | OWNER-APPROVED 2026-12-27. Clarifies the physical specimen portion of D48; D48 coin rewards and eligibility remain unchanged. |
-| D62 | When a tree is chopped, its biome spawn slot immediately starts an independent vacancy timer. After the fixed delay for that biome, the server rolls the biome's weighted pool and replaces the tree in the same slot. The seven outcomes are Common, Uncommon, Rare, Legendary, Mythical, Secret and Colossal Tree Event. Replacement happens whether the old stump remains uncarried, is picked up, delivered, or expires; the stump timer does not control the slot timer. | OWNER-APPROVED 2026-12-27. The 15-second delay is an example only. Exact per-biome delay and probability rows remain OPEN; each row must total 100%. Colossal remains an event classification, not an ordinary rarity. Supersedes D58's old uniform spawn percentages. |
+| D62 | When a tree is chopped, its biome spawn slot immediately starts an independent vacancy timer. After the fixed delay for that biome, the server rolls the biome's weighted pool and replaces the tree in the same slot. The seven outcomes are Common, Uncommon, Rare, Legendary, Mythical, Secret and Colossal Tree Event. Replacement happens whether the old stump remains uncarried, is picked up, delivered, or expires; the stump timer does not control the slot timer. | OWNER-APPROVED 2026-12-27. Its lifecycle remains active; D63 fixes the delay and separates Colossal from ordinary rarity selection. |
 
 D34–D38 remain active unless explicitly superseded: six fixed plots, six-player server target, repaired map-source authority, and owner/modeler asset ownership. **D36 is partially superseded by D53:** the earlier deferral of shops from the map work batch is lifted only for the four approved shop building placements; seed machines and hauling stations remain deferred, and shop interfaces are still not approved. D38 continues to assign visual asset creation/placement to the owner and appointed modelers. D21's egg/pet deferral is superseded by D40 only to the extent that Egg Shop is reopened and content is now OPEN for owner-led production; no egg/pet contents, pricing or acquisition method are invented here.
 
@@ -688,8 +694,8 @@ D34–D38 remain active unless explicitly superseded: six fixed plots, six-playe
 | Egg and pet content | OPEN owner-led production | Egg Shop and names approved; no contents or visual designs supplied yet |
 | Pet species, abilities, passive values, odds and equip capacity | OPEN | Do not invent |
 | Shop interfaces/layouts | NOT APPROVED | Placement approval is not UI approval |
-| Per-biome tree spawn schedule | OPEN numerical inputs | Six vacancy delays plus seven-outcome probability row per biome; the 15-second example is not a final delay |
-| Colossal event concurrency / spawn-point overlap | OPEN implementation-facing details | No active-Colossal cap or final stump/tree placement interface supplied; verify before multi-slot implementation |
+| Ordinary tree spawn schedule | APPROVED by D63 | Fixed 15-second vacancy timer in all six biomes; six ordinary rarity probabilities per biome are in §5.6. Safe spawn/stump separation and approved template interfaces remain an implementation dependency. |
+| Colossal event placement | PARTLY RESOLVED by D63 | 5% hourly roll per live server, Seraph Haven only, max one active event/server. Dedicated event spawn marker/clearance and the ordinary stump/tree overlap contract remain OPEN until map/modeler interfaces are validated. |
 | Totem spatial coverage | UNVERIFIED | Prices, bonuses, cooldowns, ownership and non-stacking are approved; physical positions/radii and actual coverage need map validation |
 | Bloodmoon event details | OPEN / DEFERRED | Duration, synchronization, phases, content, rewards and remote contract remain unspecified |
 | Weather size-luck tables | OPEN numerical inputs | Base and Luck ×2 tables exist; ×1.5, ×4 and ×7 tables are still needed before displaying odds |
@@ -700,7 +706,7 @@ D34–D38 remain active unless explicitly superseded: six fixed plots, six-playe
 
 ### 12.3 Historical contradiction register
 
-CR1–CR19 below record earlier reconciliations from v1.3 and remain historical. They do not override D39–D62. Where those old rows conflict with later owner decisions, the newer dated decision governs.
+CR1–CR19 below record earlier reconciliations from v1.3 and remain historical. They do not override D39–D63. Where those old rows conflict with later owner decisions, the newer dated decision governs.
 
 ### 12.4 Reconciliation register — 2026-12-27
 
