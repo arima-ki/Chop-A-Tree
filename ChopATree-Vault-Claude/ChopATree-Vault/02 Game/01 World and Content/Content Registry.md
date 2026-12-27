@@ -6,7 +6,7 @@ tags:
   - assets
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D65
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D67
 ---
 
 # Content Registry
@@ -48,6 +48,14 @@ The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical,
 The global Colossal trigger is 5% once per UTC hour. The variant shares are conditional on that trigger succeeding and total 100%; the actual hourly chance is 5% multiplied by the listed share. Tree of Life is the rarest, highest-income Colossal. Each variant uses a fixed event anchor at the far end of its home biome, in front of that biome's gate. This is an event anchor, not an ordinary random spawn point.
 
 The percentage is a target projected ground footprint measured against usable biome ground area, not a confirmed fit or a model volume. Actual model bounds, gate approach, attack perimeter, escape paths and mobile performance must be checked after the owner/modelers supply the six assets and the repaired map is integrated. The AI does not create the models, visuals or effects.
+
+## Lobby specimen exchange — APPROVED D66 (design only)
+
+- A stump must first be carried into the lobby and automatically stored under S6.
+- Its owner may then public-drop that one stored specimen in the safe lobby; another player may claim the same unique specimen.
+- Players may repeat separate item drops/claims to reciprocate. This is not a paired trade function, auction, shop, market listing or guaranteed exchange.
+- No specimen model, visual treatment or special exchange UI is approved here. Exact lobby zone, claim/reclaim and lifetime/cleanup behavior remain OPEN under C52.
+- External platforms are not supported as transaction venues for game virtual content. The actual handoff must stay inside Roblox; no external URLs/handles may be displayed inside the experience.
 
 ## Approved rarity order
 
