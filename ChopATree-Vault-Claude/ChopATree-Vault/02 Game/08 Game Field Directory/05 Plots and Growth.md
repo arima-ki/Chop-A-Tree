@@ -57,7 +57,7 @@ The original approved seed-machine rule (D4) specifies:
 - a stump-to-seed conversion duration of **3 seconds per stump**;
 - conversion works in the background.
 
-Current map-batch scope (D36) defers seed machines from the lobby/six-biome/six-plot map batch. The feature is not cancelled; physical asset placement and the system implementation belong to a later scheduled batch.
+**D36 deferral superseded in part by D65:** the seed-conversion machine is now included in the owner/modeler asset schedule because the approved first-session flow requires a new player to convert their first delivered stump before planting. Preserve D4's one machine in front of each plot/base arrangement and the existing 3-second-per-stump conversion. The corresponding machine assets and exact interface must be supplied/placed by the owner/modelers under D38; engineering inspects the placed asset and implements/binds the server system after its interface is confirmed. The system is not yet implemented or verified. This does not authorize AI asset creation/placement.
 
 Conversion must preserve specimen provenance. The stump is not duplicated: the server moves the same specimen identity through the conversion and inventory states. Paid processing skips remain rejected unless an explicit new owner decision reverses that restriction.
 
