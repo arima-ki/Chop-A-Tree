@@ -22,6 +22,14 @@ authority: Nugget Concept Master Guide v1.4; Decisions D60-D64
 - Never trust client-supplied damage, currency, purchase price, stump holder, contribution total, discovery or leaderboard score.
 - Use existing Loader, Config, Net, Data, Analytics, ReceiptService and Trove conventions. Do not create duplicate services.
 
+## Synchronized event time — Colossal D64
+
+The server derives the UTC hour key from `Workspace:GetServerTimeNow()` (server Unix time in seconds):
+
+`hourKey = floor(serverUnixTime / 3600) × 3600`
+
+All servers use the same fixed server-only seed/salt and deterministic selection algorithm with that hour key. Do not use `DateTime.now()` on the client, `os.clock()`, a local timezone, or a client-supplied timestamp to decide the event. The server publishes the authoritative global event ID and selected variant for UI/countdown display. Roblox documents `Workspace:GetServerTimeNow()` as an estimate of server Unix time useful for synchronized real-world events; `DateTime` represents Unix timestamps and supports UTC conversion. <https://create.roblox.com/docs/reference/engine/classes/Workspace> <https://create.roblox.com/docs/reference/engine/datatypes/DateTime>
+
 ## System boundaries / responsibilities
 
 | System | Server responsibility | Client responsibility |
@@ -36,6 +44,7 @@ authority: Nugget Concept Master Guide v1.4; Decisions D60-D64
 | Tree Index | Persist species/mutation discoveries and first-discovery timestamps; compute milestones | Display index state and rewards |
 | Pet Index | Only after owner supplies pet content and acquisition contract | Display actual unlocked/approved pet content |
 | Global leaderboards | Compute/save global scores; prevent forged values | Read and display ranked results |
+| Colossal event scheduler | Derive the shared UTC-hour roll and selected variant using the server-time contract above; assign global event ID; create a local battle instance at the fixed home-biome anchor; prevent duplicate per-player reward claims by global event ID | Display authoritative event/countdown state; never roll, choose or claim completion client-side |
 | Colossal event scheduler | Derive one globally synchronized 5% UTC-hour result and selected variant; assign stable global event ID; create the selected local event instance at its fixed home-biome anchor; enforce idempotent reward claims by event ID across server hops | Display synchronized schedule/event state; clients do not roll, select variants or claim event completion |
 
 ## Logical profile contract
