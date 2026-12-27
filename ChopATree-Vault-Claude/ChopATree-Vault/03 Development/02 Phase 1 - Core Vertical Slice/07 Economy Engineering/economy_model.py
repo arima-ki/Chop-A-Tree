@@ -684,7 +684,7 @@ def fmt(c, day_limit=60):
 
 def report(runs=200):
     if EXPANSION_PRICES is None:
-        print("**D69 limitation:** expansion prices are OPEN. This provisional run excludes expansion purchases and keeps plots at the starting capacity of 8; it is not a final 8-to-40 progression forecast.\\n")
+        print("**D69 limitation:** expansion prices are OPEN. This provisional run excludes expansion purchases and keeps plots at the starting capacity of 8; it is not a final 8-to-40 progression forecast.\n")
     print("## Axe progression: median (10th-90th percentile) day reached")
     print("Primary scenarios use finalized D56 chopping and planted-tree income rules.")
     print("All results are deterministic model outputs, not Studio or LIVE player evidence.")
