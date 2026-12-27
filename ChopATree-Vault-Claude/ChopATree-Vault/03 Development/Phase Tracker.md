@@ -10,6 +10,17 @@ updated: 2026-12-27
 
 # Phase Tracker
 
+> [!important] 2026-12-27 — Phase 1 backend services saved; specification synchronization is now the active order
+> Owner-directed service sequence completed in the isolated Android Rustudio test place: PlotService; TreeService + ChopService; CarryService + BatService; PlantingService + IncomeService. Target: ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, saved PlaceVersion **75**, unsaved_changes=false. This was a save, not a publish; the agent did not start Play.
+>
+> **Verification:** 16/16 affected Config/Main/service/test modules compiled. Fresh Edit-mode harnesses recorded 76 PASS / 0 FAIL / 0 SKIP (Plot 13; Tree+Chop 24; Carry+Bat 21; Planting+Income 18). These are MOCK/Edit-DataModel checks, not a Play or live integration test.
+>
+> **Boundaries:** spawning, chopping, stump pickup, bat attacks and planting remain fail-closed where approved numeric inputs or owner-supplied assets are absent. Seed Machine conversion, world models/zones, tree growth presentation, shovel behavior, client controls/HUD and real save/rejoin remain unverified or deferred. No production place, profile, DataStore, product, purchase, Robux, visual asset or publish was touched.
+>
+> **Current priority:** the owner has placed specification synchronization first before further service implementation. Reconcile the Master Guide, Decisions, Conflicts and Superseded, Systems index, Field Directory, Economy note and active work orders against the 2026-12-27 service evidence. The audit is recorded in [[02 Phase 1 - Core Vertical Slice/04 Reports/Specification Synchronization Audit 2026-12-27]]. Do not treat service installation as full Phase 1 acceptance or as economy-foundation acceptance.
+>
+> **Repository status:** all changes remain on branch chatgpt/phase1-services-2026-12-27; main is unchanged. The Rustudio connection timed out during the documentation audit, so a new source-code export/fingerprint check was not completed. Existing saved test-place state is reported by the earlier v75 evidence record; current live editor state was not re-read in this pass.
+
 > [!important] 2026-12-26 — Phase 0 regression rerun PASS; isolated test place saved as v69
 > ChatGPT resumed the isolated `ChopATree_Phase0_Test` in Android Rustudio (PlaceId `122381743902063`, UniverseId `10787052135`), opened at version 68. Read-only inspection confirmed no Team Create session, no attached File Sync project, and no initial unsaved changes.
 >
