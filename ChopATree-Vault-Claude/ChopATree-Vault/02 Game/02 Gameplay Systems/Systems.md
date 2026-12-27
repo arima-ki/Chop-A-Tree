@@ -106,7 +106,7 @@ Colossal is an event-only grade above Secret, not an ordinary Common–Secret sp
 
 All servers derive the same event ID and variant, then host separate local instances at the fixed event anchor at the far end of the selected home biome, in front of its gate. Target model footprints grow from 30% to 40% of usable biome area. These are map/modeler targets, not verified measurements. Owner/modelers supply the actual models and anchors; no AI-created assets.
 
-Tree of Life is the rarest and highest-income Colossal, with base-income multiplier ×4.25 and final locked specimen factor ×53.125. It is removed from the ordinary Heaven's Garden Secret roster; that ordinary Secret species name is OPEN. The six variant multipliers and footprints are in Master Guide §5.13 and Field 03. The ordinary-tree ×40 modifier cap remains unchanged; Colossal uses its separately defined locked event specimen formula.
+Tree of Life is the rarest and highest-income Colossal, with base-income multiplier ×4.25 and final locked specimen factor ×53.125. Icarus' Promise is the ordinary Heaven's Garden Secret species. The six variant multipliers and footprints are in Master Guide §5.13 and Field 03. The ordinary-tree ×40 modifier cap remains unchanged; Colossal uses its separately defined locked event specimen formula.
 
 The approximately 20-second warning, five event presentation stages (arrival, bark at 70% remaining HP, branches at 40%, roots at 15%, collapse), dramatic fall and visible stump beam remain. **Colossal event HP and intended fight duration remain OPEN** for separate gameplay review; no new HP or damage formula is approved under D64.
 
