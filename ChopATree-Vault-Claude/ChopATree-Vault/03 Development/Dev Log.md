@@ -828,3 +828,38 @@ Owner-directed sequence completed in the Android Rustudio Edit DataModel: PlotSe
 This is code/test-place implementation, not a complete playable loop. Ordinary spawning, chopping, stump pickup, bat attacks and planting fail closed where approved numeric inputs or owner-supplied assets/interfaces are absent. Seed Machine conversion remains deferred; delivered specimen status is Stored, while planting requires a converted Seed specimen. Weather size odds beyond Luck ×2 and totem spatial coverage remain OPEN. No Plot/biome/map assets, UI, tree-growth visuals, animation or VFX were authored.
 
 No owner design conflict was silently resolved and no new design decision was added. No production place, player profile, DataStore key, purchase, receipt, product, Robux, publishing or live economy/config operation occurred. Full details: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]].
+
+
+---
+
+## 2026-12-27 — Service implementation recorded; specification synchronization opened
+
+The owner-directed backend implementation sequence is complete in the isolated test place. The saved target is ChopATree_Phase0_Test (PlaceId 122381743902063, UniverseId 10787052135), PlaceVersion **75**, unsaved_changes=false. This was an Edit-mode save, not a publish. No agent-operated Play test occurred.
+
+### Implemented in the test place
+
+- ReplicatedStorage.Shared.Config: current approved ordinary-tree rarity/HP/income data, Luck ×1/×2 size odds, rarity-specific mutation factors, stump/bat configuration and income caps.
+- ServerScriptService.Server.PlotService: six fixed session plot assignments and model binding.
+- TreeService and ChopService: ordinary tree registration/stat/HP/contributor logic and server-side axe swing validation/damage.
+- CarryService and BatService: stump state/identity/pickup/drop/expiry/delivery handling and server-selected bat combat validation.
+- PlantingService and IncomeService: same-ID seed specimen planting checks, server-rolled size and server-derived passive/offline income.
+- Main: wires these modules through the existing Loader. Seven dedicated service test modules are present under Server.Tests.
+
+### Verification boundary
+
+- Luau compilation: **16/16 PASS**.
+- Fresh Edit-mode harnesses: **76 PASS / 0 FAIL / 0 SKIP** — Plot 13; Tree + Chop 24; Carry + Bat 21; Planting + Income 18.
+- Fixtures were removed and the Config ModuleScript identity restored before the v75 save.
+- No Play/client transport, six-player contention, live DataStore, real save/rejoin/shutdown, mobile performance or physical-asset integration was tested. See [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]].
+
+### Specification synchronization findings
+
+The detailed Field Directory contains later 2026-12-26 owner instructions not yet propagated consistently into the Master Guide and Decisions: Legendary stump lifetime is 30 seconds at every biome tier (including Tier 4+), and a different tree may later occupy the vacated biome spawn slot. The detailed Colossal field also says the leading contributor chooses the drop location but does not automatically own the specimen, while Master Guide §5.13 and D48 still say the leader receives it. These are source-alignment issues; see [[02 Phase 1 - Core Vertical Slice/04 Reports/Specification Synchronization Audit 2026-12-27]].
+
+Supporting documentation is stale in several other places: Systems.md still marks D43/S2/S10/S14-era values as OPEN/DRAFT; Economy.md still has pre-D45/D49/D51/D52/D58 placeholders/proposals; the Conflict Register still lists many finalized items as open; and Field 14's service build order differs from the current Main requires list. The current code-source snapshot is not yet archived in GitHub.
+
+### Work-order precedence
+
+The 2026-12-25 Economy Engineering Foundation order remains **NOT ACCEPTED** and is not cancelled. The owner's later 2026-12-27 instruction specifically authorized the services above, then placed specification synchronization first before more implementation. The service work did not accept the economic model, approve purchases/products or authorize production changes. Economy Engineering is recorded as paused behind the current specification-sync order until the owner sets the next priority.
+
+No production place, production data, purchase, receipt, product ID, Robux operation, visual asset, UI, model, animation, VFX or live configuration was changed. All repository updates remain on branch chatgpt/phase1-services-2026-12-27; main was not modified.
