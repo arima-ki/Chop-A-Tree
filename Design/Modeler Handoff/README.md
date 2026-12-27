@@ -21,7 +21,7 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68
 5. [World and Biome Asset Production Standard](../../ChopATree-Vault-Claude/ChopATree-Vault/00%20Admin/World%20and%20Biome%20Asset%20Production%20Standard.md) and [3D Asset, VFX, Audio and Mobile Integration Standard](../../ChopATree-Vault-Claude/ChopATree-Vault/00%20Admin/3D%20Asset%20VFX%20Audio%20and%20Mobile%20Integration%20Standard.md) — asset brief, export, collision, material and mobile review expectations.
 6. [Production Responsibilities and Asset Handoff Agreement](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/Production%20Responsibilities%20and%20Asset%20Handoff%20Agreement.md) — ownership and code-facing handoff.
 
-The [Reference Asset Library index](../Reference%20Assets/README%20(Tree%20index).md) lists the visual-reference categories. Images are inspiration/communication inputs; they do not automatically approve copying a third-party design or change game mechanics.
+The [Reference Asset Library index](../Reference%20Assets/README%20%28Tree%20index%29.md) lists the visual-reference categories. Images are inspiration/communication inputs; they do not automatically approve copying a third-party design or change game mechanics.
 
 ## 2. Current approved biome and tree names
 
@@ -47,7 +47,7 @@ The repaired map and its anchor inventory still contain legacy biome node labels
 ### World/map files and references
 
 - [Original map GLB — archived source](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/01%20Original%20Map/ChopATreeTest_Map.glb)
-- [Repaired six-biome GLB — preferred structural candidate](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/02%20Repaired%20Map/ChopATreeTest_Map_REPAIRED_launch_6biomes%20(1).glb)
+- [Repaired six-biome GLB — preferred structural candidate](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/02%20Repaired%20Map/ChopATreeTest_Map_REPAIRED_launch_6biomes%20%281%29.glb)
 - [Base plots reference](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/03%20Map%20References/Base%20Plots%20Reference.jpg)
 - [Map biomes reference](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/03%20Map%20References/Map%27s%20Biomes%20Reference.png)
 - [Map front-view reference](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/03%20Map%20References/Map%27s%20Front%20View.png)
