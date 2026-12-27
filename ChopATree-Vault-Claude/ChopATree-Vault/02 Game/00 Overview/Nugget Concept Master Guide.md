@@ -696,13 +696,13 @@ D34–D38 remain active unless explicitly superseded: six fixed plots, six-playe
 | Pet species, abilities, passive values, odds and equip capacity | OPEN | Do not invent |
 | Shop interfaces/layouts | NOT APPROVED | Placement approval is not UI approval |
 | Ordinary tree spawn schedule | APPROVED by D63 | Fixed 15-second vacancy timer in all six biomes; six ordinary rarity probabilities per biome are in §5.6. Safe spawn/stump separation and approved template interfaces remain an implementation dependency. |
-| Colossal event placement | PARTLY RESOLVED by D63 | Recommended initial rule: 5% per completed 60 minutes of server uptime, Seraph Haven only, max one active event/server. Confirm server-local vs globally synchronized scope before implementation. Dedicated event spawn marker/clearance and ordinary stump/tree overlap remain OPEN until map/modeler interfaces are validated. |
+| Colossal event placement | PARTLY RESOLVED by D63 | Recommended initial rule: 5% check per completed 60 minutes on each live server, Seraph Haven only, maximum one active event/server. Confirm server-local vs globally synchronized scope before implementation. Dedicated event marker/clearance and ordinary stump/tree overlap remain OPEN. Event expiry/abandonment cleanup is also OPEN so an incomplete event cannot block future checks indefinitely. |
 | Totem spatial coverage | UNVERIFIED | Prices, bonuses, cooldowns, ownership and non-stacking are approved; physical positions/radii and actual coverage need map validation |
 | Bloodmoon event details | OPEN / DEFERRED | Duration, synchronization, phases, content, rewards and remote contract remain unspecified |
 | Weather size-luck tables | OPEN numerical inputs | Base and Luck ×2 tables exist; ×1.5, ×4 and ×7 tables are still needed before displaying odds |
 | Chop echo sound design | DRAFT | Local-only routing defined; exact sound characteristics/trigger remain open |
 | Egg acquisition and paid-random boundary | OPEN | Contents, currency, prices, odds and acquisition need owner approval and policy review |
-| Legendary/Mythical ordinary species names | OPEN owner-led production | Do not invent names or assets |
+| Legendary/Mythical ordinary species names | OPEN owner-led production | Do not invent names or assets; rates do not finalize these names. The possible shared “Tree of Life” name between the Seraph Haven Secret and Colossal hero requires owner clarification. |
 | Runtime implementation and verification | Separate development status | Design approval never proves that a service, asset, save, publish or runtime test is complete |
 
 ### 12.3 Historical contradiction register
