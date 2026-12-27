@@ -1,3 +1,16 @@
+# 2026-12-27 — D65 first-session onboarding, social progression and documentation reconciliation (ChatGPT / GitHub)
+
+- Recorded D65 as an owner-approved design direction: first-time lobby spawn facing the biome gate; visible starter Basic/wooden axe, free bat and inventory; highlighted Axe selection with server-confirmed equip; one pointer to the first available Mossroot tree; required chop, stump pickup/carry and existing lobby auto-storage; plot → existing 3-second seed conversion → first planting; tutorial completes only after server-confirmed planting.
+- Recorded the hauling station's owner-directed relative placement on the opposite side of the seed-conversion machine. It becomes the first optional exploration prompt after planting; four shops, Tree Index and Pet Index remain optional discovery tips rather than a compulsory tour. Physical assets/placement remain owner/modeler work under D38.
+- Approved the social-progression goal of making planted trees visible on normal plots, with visitors able to inspect truthful rarity and server-calculated passive income/second. Exact inspection UI remains open. No physical pedestals are restored (D59 remains rejected).
+- Corrected D64-era contradictions: Master Guide opening summary, D49 Celestial factor description, ordinary Seraph Haven Secret species row; Decisions D49 wording; Conflicts D58/D63 historical schedule text; Content Registry's old seven-outcome/OPEN paragraph; Field04's old configurable/seven-outcome spawn clock; and Field15's rejected pedestal asset line.
+- Recorded C49 lobby stump floor-drop/player trade as an OPEN proposal, not approval; existing S6 auto-storage remains active. Recorded C50 first-plant Large/Gigantic bonus as OPEN; existing size odds remain active. C51 records first-target availability and timing as implementation dependencies.
+- Synchronized the Master Guide, Decisions, Conflicts and Superseded, Content Registry, Systems, Field Directory index, Field01, Field04, Field05, Field06, Field11 and Field15. Analytics funnel now includes server-confirmed first Axe equip.
+- **Verification:** GitHub branch file updates returned successful commit/blob SHAs. Content fetch and phrase checks are being completed separately. No Rustudio source, Config, place, DataStore, player profile, asset, product or purchase was changed. No compile, Play, integration/mobile test, save or publish was performed.
+- Work remains on `chatgpt/phase1-services-2026-12-27`; main unchanged, no PR or merge.
+
+---
+
 # 2026-12-27 — D64 global Colossal event and biome placement revision (ChatGPT / GitHub)
 
 - Updated Master Guide v1.4 with D64: one globally synchronized 5% Colossal chance at every exact UTC hour boundary; same global result, variant and event ID across servers; separate local battle instances per server (not one shared health pool).
@@ -13,13 +26,13 @@
 
 ---
 
-# 2026-12-27 — D63 tree spawn probability and Colossal event design (ChatGPT / GitHub)
+# 2026-12-27 — D63 tree spawn probability and Colossal event design (HISTORICAL initial Colossal proposal; superseded by D64)
 
 - Confirmed the fixed 15-second tree-slot vacancy timer in all six biomes. It starts immediately after server-confirmed tree destruction and remains independent of the stump's uncarried, carried, delivered or expired state.
 - Replaced the former seven-outcome-per-slot concept with one categorical roll across six ordinary rarities: Common, Uncommon, Rare, Legendary, Mythical and Secret. Every ordinary tier has a non-zero probability in every biome; each row totals 100%.
 - Recorded the calculated model in Master Guide v1.4 §5.6 and Field 03. D58's old values are used only as Tier 1 calibration weights. Each subsequent biome tier applies a 3% rarity-step factor before normalization. The table is a calculated starting balance, not an odds table verified from Steal An Egg or Sol's RNG and not validated against live telemetry.
 - Server implementation contract: integer tickets out of 100,000; a single server-owned random draw and cumulative weighted ranges; the exact same table must drive any odds display. No independent percentage checks and no client-side selection.
-- Moved Colossal outside ordinary slot rolls. The initial proposed schedule is a 5% chance at each completed 60-minute server-uptime interval, Seraph Haven only, max one active event per server. Whether the schedule should be server-local or globally synchronized must be confirmed before implementation.
+- Historical D63 interpretation only: Colossal was initially described as a 5% chance after 60 minutes of server uptime in Seraph Haven, server-local with one active event. D64 superseded this with one globally synchronized 5% UTC-hour result and six variants; do not use this former interpretation as an active rule.
 - Reconciled Master Guide v1.4, Decisions (D63), Conflicts and Superseded (C23/C41/C42/C45/C46/C47), Systems, Field 02, Field 03, Field 07, Field Directory index and Phase 1 implementation plan.
 - Remaining gates: provide and inspect actual tree templates and slot/spawn markers; establish safe separation between a stump left behind and the replacement tree; provide a dedicated Seraph Haven Colossal event marker; decide Legendary/Mythical species names; resolve the Tree of Life name collision; confirm server-local versus global hourly event scope; and define Colossal event timeout/abandonment cleanup.
 - No Luau, Config, Rustudio, map, model, visual asset, production place, DataStore, player profile, purchase, product or published version was changed. The actual spawn scheduler remains fail-closed.
