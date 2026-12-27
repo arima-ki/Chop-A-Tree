@@ -1,8 +1,8 @@
 ---
 title: Game Field Specifications
 tags: [game, specifications, systems, mechanics, economy, content]
-updated: 2026-12-26
-authority: Nugget Concept Master Guide v1.4; Decisions D1-D59; later explicit owner instructions
+updated: 2026-12-27
+authority: Nugget Concept Master Guide v1.4; Decisions D1-D62
 ---
 
 # Chop A Tree — Game Field Specifications
@@ -29,7 +29,7 @@ authority: Nugget Concept Master Guide v1.4; Decisions D1-D59; later explicit ow
 5. Supporting notes, calculations and code snapshots provide evidence or detail but cannot silently override the design authority.
 6. Current code and runtime evidence establish implementation/verification, not design intent.
 
-The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The repository's Markdown **Master Guide v1.4**, updated 2026-12-26, is the active source used for this extraction.
+The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The repository's Markdown **Master Guide v1.4**, updated 2026-12-27, is the active source used for this extraction.
 
 ## 2. Field specification map
 
@@ -37,7 +37,7 @@ The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The re
 |---|---|
 | [[01 World Foundation]] | Game loop, six-player target, lobby, safe zones, world route, six fixed plots, shop building placement, repaired map source and asset ownership |
 | [[02 Biomes]] | Six-biome order, tier HP/base income, ordinary species roster, biome boundaries and totem relationship |
-| [[03 Trees and Specimens]] | Six-rarity spawn/HP/income table, size odds, full mutation-by-rarity matrix, formulas, specimen identity and specimen-card fields |
+| [[03 Trees and Specimens]] | Six ordinary rarity HP/income values, six per-biome weighted ordinary spawn outcomes plus Colossal event outcome, per-biome vacancy delays/probability table, size odds, full mutation matrix and specimen identity |
 | [[04 Stump Extraction and Combat]] | Chop validation, 10% contributor threshold, stump state machine, all stump timers, bat combat/immunity, theft credit, delivery and Colossal contest drop |
 | [[05 Plots and Growth]] | Four-to-24 plot capacity, expansion price formula, free planting, 3-second seed conversion, bottom-up layered growth, shovel, tree income and offline credit |
 | [[06 Hauling and Speed]] | Fixed one-second haul, all seven progression rows, 113.136B total upgrade cost, permanent WalkSpeed formula, carry slowdown and paid Speed interaction |
@@ -91,24 +91,26 @@ Do not use APPROVED as a synonym for implemented or tested.
 
 ## 5. Important latest owner clarifications already included
 
-The field pages include the following later instructions where they supersede v1.4 wording:
+**Owner clarifications now formalized in D60-D62:**
 
-1. **Legendary stump lifetime:** 30 seconds after every drop, regardless of biome tier.
-2. **Expired tree slot:** the source tree does not respawn, but a different tree may later occupy the vacant biome slot.
-3. **Weather mapping:** the existing weather luck mapping is approved and preserved; Bloodmoon is handled as an event rather than ordinary weather.
-4. **Coin cap:** 9 quadrillion.
-5. **Bloodmoon:** a limited-time event that starts exactly once every hour and has its own event egg list, pets, appearance/pattern and player/remote systems. Full details are deferred to late production.
-6. **Colossal specimen:** the highest-damage eligible contributor determines the drop location. The single specimen drops approximately 1–2 meters in front of them and can be contested; it is not automatically granted into their inventory. Coin reward rules remain separate.
-7. **Speed/Coin/Luck hour-cap wording:** the later “2× speed, 2× coin, 2× luck multiplier hour cap” message is not clear enough to change existing product rules. No new Coin time product or cap changes are inferred.
+1. **Legendary stump lifetime (D60):** 30 seconds after every drop, regardless of biome tier.
+2. **Tree-slot replacement clock (D62):** starts immediately when the living tree is chopped; uses a fixed delay for that biome and a per-biome weighted roll; it is independent of the stump's carry/delivery/expiry state.
+3. **Per-biome pool (D62):** Common, Uncommon, Rare, Legendary, Mythical, Secret and Colossal Tree Event are the seven outcomes. Colossal remains an event classification, not an ordinary rarity. Exact delays/probabilities remain OPEN; the 15-second example is not final.
+4. **Colossal specimen (D61):** one specimen drops 1–2 meters in front of the highest-damage eligible connected contributor; it remains contestable and is not automatically granted into that player's inventory.
+5. **Weather mapping:** approved weather-to-mutation/size-luck mapping remains; Bloodmoon is a separate hourly event rather than ordinary weather.
+6. **Coin cap and economy:** the 9-quadrillion cap and current D49/D51/D52 final values remain in Master Guide/Economy.
+7. **Product hour-cap wording:** the later “2× speed, 2× coin, 2× luck multiplier hour cap” message remains ambiguous and does not change approved Speed/Luck durations or caps.
 
 ## 6. Current known OPEN items
 
-These remain visible in the individual pages:
+These remain visible in the relevant field pages and Conflict Register:
+- Six per-biome vacancy delays and seven-outcome spawn probability rows (Common, Uncommon, Rare, Legendary, Mythical, Secret and Colossal Event); each row must total 100%. The 15-second delay is an example only.
+- Any global/per-biome active-Colossal concurrency cap and the final tree/stump physical spawn-point placement interface.
 - Legendary and Mythical ordinary tree species names.
-- Ordinary egg contents, pet species, pet abilities/passives, hatch odds, prices, acquisition and equipped capacity.
-- Bloodmoon event duration, synchronization, phases, event egg/pet contents, remote details and event reward rules.
-- Whether Seasons and daily/weekly goals are desired launch features; objectives, reset timing and final reward catalogue.
-- Full probability tables for weather luck multipliers beyond the base/Luck ×2 tree-size tables, before displaying odds for ×1.5/×4/×7.
+- Egg contents/acquisition/currency/prices/odds; pet species, abilities/passives, hatch odds and equip capacity.
+- Bloodmoon event duration, server synchronization, phases, event egg/pet contents, remote details and event reward rules.
+- Whether Seasons and daily/weekly goals are launch features; objectives, reset timing and reward catalogue where not yet defined.
+- Weather size-luck probability tables beyond base and Luck ×2, before displaying ×1.5/×4/×7 odds.
 - Exact map coordinates and actual totem coverage radii.
 - Detailed growth-slice count/dimensions and asset-specific implementation.
 - Shop interfaces and layouts.
