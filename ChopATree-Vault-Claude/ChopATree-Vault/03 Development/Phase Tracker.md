@@ -1,3 +1,16 @@
+> [!important] 2026-12-27 — D65 first-session onboarding and social progression direction recorded
+> **Owner-approved design:** first-time players spawn in the lobby facing the biome front gate, see the starter Basic/wooden axe, free bat and inventory immediately, equip the axe through a highlighted inventory slot, then follow one pointer to an available Mossroot Glade tree. They must chop, pick up and carry the stump to the lobby, where existing S6 auto-storage remains in force; then proceed to their plot, convert the stump using the existing 3-second seed-machine rule and plant the first tree. The tutorial completes only when the server confirms planting.
+>
+> **Exploration and social progression:** the hauling station is positioned on the opposite side of the seed-conversion machine and becomes the first optional post-tutorial prompt. Shops, Tree Index and Pet Index are introduced through optional contextual tips, not a forced tour. Other players' planted trees should be visible and allow visitors to read truthful rarity and server-calculated income/second. Exact inspection UI remains open. D59 physical pedestals remain rejected.
+>
+> **Not approved:** lobby floor-drop/player trading remains OPEN proposal C49; first-plant Large/Gigantic bonus remains OPEN proposal C50. Existing automatic lobby storage and existing size odds remain active. C51 tracks first-tree availability and timing dependencies.
+>
+> **Documentation corrections:** corrected D64/D49 Colossal multiplier wording, removed Tree of Life from the ordinary Seraph Haven Secret roster, corrected the Content Registry's stale seven-outcome/OPEN spawn paragraph, corrected Field 04's stale spawn/Colossal instructions, and removed the rejected pedestal asset reference from Field 15. Historical D25/D63 interpretations remain labelled historical/superseded rather than being rewritten as current rules.
+>
+> **Verification:** documentation-only repository edits. No Rustudio source or Config was changed; no compile, Play, integration, DataStore, save, publish, asset placement or live test was performed. D65's onboarding target—first meaningful reward within 60 seconds—is a design target; full chop-to-plant timing and mobile performance are unverified.
+>
+> **Repository boundary:** saved only on `chatgpt/phase1-services-2026-12-27`. Main unchanged; no PR or merge.
+
 > [!important] 2026-12-27 — D64 global Colossal and randomized biome spawn revision recorded
 > **Globally synchronized Colossal schedule:** One shared 5% chance is derived at each exact UTC hour boundary. Every live server uses the same UTC hour key and deterministic server-only selection, so the success/failure, chosen biome-native variant and global event ID match across servers. Each server hosts its own local battle instance; there is no cross-server shared health pool. A player reward claim must be idempotent against the global event ID when switching servers.
 >
@@ -41,11 +54,11 @@ updated: 2026-12-27
 
 # Phase Tracker
 
-> [!history] Earlier 2026-12-27 checkpoint — D60-D62 before D63
-> This checkpoint preserves the status recorded before the D63 probability calculation. Its open numeric values and seven-outcome pool wording were superseded by the latest D63 checkpoint above.
+> [!history] HISTORICAL — Earlier 2026-12-27 checkpoint D60-D62 before D63
+> This checkpoint preserves the status recorded before D63. Its open numeric values and seven-outcome pool wording are obsolete; D63 finalized the 15-second delay and six ordinary rarities, and D64 separated Colossal into the globally synchronized event.
 >
 > [!important] 2026-12-27 — D60-D62 and specification synchronization recorded
-> **Owner approvals recorded:** D60 Legendary stump lifetime is 30 seconds at every biome tier. D61 the single Colossal specimen drops approximately 1–2 meters in front of the highest-damage eligible connected contributor and remains contestable; it is not auto-granted. D62 each chopped biome tree slot immediately starts its independent vacancy timer, then rolls that biome's weighted pool (Common, Uncommon, Rare, Legendary, Mythical, Secret or Colossal Event) after the configured delay, regardless of whether the previous stump is carried, delivered or expired.
+> **Historical owner approvals recorded:** D60 Legendary stump lifetime is 30 seconds at every biome tier. D61 the single Colossal specimen drops approximately 1–2 meters in front of the highest-damage eligible connected contributor and remains contestable; it is not auto-granted. D62 began the independent tree-slot vacancy clock. The earlier seven-outcome/Colossal wording below is superseded by D63's six ordinary outcomes and D64's separate global Colossal event.
 >
 > **Specification propagation completed in the current review branch:** Master Guide v1.4, Decisions, Conflicts and Superseded, Field Directory (00, 02, 03, 04, 07), Systems, Content Registry, Economy, Data and Remotes, Phase 1 plan, Economy Foundation, Economy Values and historical simulation/handoff notes, Working Agreement, Operating Rules, AI Start Here and AI Agent Task Protocol were reconciled. Stale OPEN/DRAFT statuses that conflicted with D43/D45-D58 were corrected where appropriate. Historical reports remain historical.
 >
