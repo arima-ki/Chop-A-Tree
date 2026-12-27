@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Biomes
 tags: [game, field, biomes, progression, trees]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D34-D38 and D58; later explicit owner instructions
+updated: 2026-12-27
+authority: Master Guide v1.4; Decisions D34-D38 and D58-D62
 ---
 
 # Field 02 — Biomes
@@ -46,7 +46,13 @@ For biome tier t, where t is 1 through 6:
 
 Rarity, size, mutations, effective axe tier and totem bonuses are applied separately in [[03 Trees and Specimens]] and [[05 Plots and Growth]].
 
-## 4. Biome combat boundaries
+## 4. Per-biome tree spawn slots (D62)
+
+Each biome has fixed tree spawn slots. When a tree is chopped, its slot vacancy timer starts immediately. After that biome's configured delay, the server makes one weighted selection from that biome's table: Common, Uncommon, Rare, Legendary, Mythical, Secret or Colossal Tree Event. The same slot receives a new tree/event outcome whether the old stump is still on the ground, has been carried/delivered, or has expired. The source tree is never restored, and the spawn-slot timer is independent from the stump timer.
+
+The six vacancy delays and seven-outcome probability rows are OPEN and maintained in [[03 Trees and Specimens]]. The 15-second example is not approved as a final delay. Each biome's probability row must total 100%. Colossal is an event outcome, not an ordinary rarity.
+
+## 5. Biome combat boundaries
 
 - **Lobby:** safe; bat targets are invalid.
 - **Entrance strip:** safe; bat targets are invalid.
@@ -55,19 +61,19 @@ Rarity, size, mutations, effective axe tier and totem bonuses are applied separa
 
 The physical map's exact zone boundaries must be validated against the repaired GLB in Studio. Do not make up coordinates from the archived map.
 
-## 5. Hidden biome totems
+## 6. Hidden biome totems
 
 Each biome has a hidden purchase location corresponding to the totem named in the table. A player discovers the location and purchases that biome's totem there with coins. Totems are not Equipment Shop stock.
 
 Totem price, income bonus, cooldown, personal ownership cap and offline extension are in [[08 Totems]]. Their exact world coordinates and coverage radius must be tested against the repaired map; the approved maximum of six matching-tier trees per copy is a design cap, not proof that the current geometry fits six trees inside the radius.
 
-## 6. Weather and events in biome context
+## 7. Weather and events in biome context
 
 Weather may affect the size roll of a fresh seed. This is not the same as a tree's mutation income multiplier. Bloodmoon is no longer ordinary weather: the owner redirected it on 2026-12-26 into its own recurring limited-time event, scheduled to begin exactly once per hour. Its separate pattern, appearance, event eggs, pets and player/remote behavior belong in [[07 Weather and Events]] and [[13 Eggs and Pets]]; those event details are intentionally deferred for late production.
 
-## 7. Sources and dependencies
+## 8. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§3, 5.5, 8.1.
 - [[02 Game/01 World and Content/Content Registry|Content Registry]] — species names and content status.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38 and D58.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38 and D58–D62.
 - [[01 World Foundation]], [[03 Trees and Specimens]], [[07 Weather and Events]], [[08 Totems]].
