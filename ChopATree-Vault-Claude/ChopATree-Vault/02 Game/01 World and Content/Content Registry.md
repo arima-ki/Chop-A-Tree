@@ -30,7 +30,7 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D39-D68
 | 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun | Sunscar Obelisk |
 | 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown | Crystal Peaks Spire |
 | 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight | Moonwhisper Shrine |
-| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN | Seraph Crown |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise | Seraph Crown |
 
 The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical, Secret**. D68 approves the following Secret species names: Woodland — **The Worldroot**; Sandstone Valley — **The Sunken Sun**; Crystal Peaks — **The Shattered Crown**; Twilight Forest — **Evernight**; Heaven's Garden — **Icarus' Promise**. Autumn Grove's Secret name remains **OPEN**. Legendary and Mythical names remain OPEN in every biome. **Tree of Life** remains the Heaven's Garden Colossal, a separate event-only grade above Secret and not an ordinary tree-slot outcome. The six ordinary spawn outcomes and per-biome odds remain in Field 03; the Colossal event schedule remains D64.
 
