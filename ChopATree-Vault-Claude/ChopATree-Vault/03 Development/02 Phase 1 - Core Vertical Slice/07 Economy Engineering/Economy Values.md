@@ -2,7 +2,7 @@
 title: Economy Values
 tags: [economy, decisions, formulas]
 created: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-28
 status: delegated economy values finalized in documentation; model synchronization and independent acceptance pending; not in the game
 authority: Master Guide v1.4; owner economy delegation 2026-12-25 and explicit 2026-12-26 approval
 ---
