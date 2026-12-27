@@ -17,7 +17,7 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D39-D63
 
 ## S1 — Spectacle Director (D63)
 
-Each live server makes one independent **5% Colossal-event roll after every complete 60 minutes of server uptime**. This is a server-local schedule, not a synchronized global event. If the roll succeeds and no Colossal is active, the server starts the approved approximately 20-second warning, then spawns one event in **Seraph Haven only** at a dedicated event location. At most one Colossal event may be active per server. A successful roll while one is active is discarded, not queued. The event location and safe clearance marker must be supplied and validated before enabling the scheduler.
+Initial recommendation: each live server makes one independent **5% Colossal-event roll after every complete 60 minutes of server uptime**. This is server-local, not globally synchronized; confirm scope before implementation. If the roll succeeds and no Colossal is active, the server starts the approved approximately 20-second warning, then spawns one event in **Seraph Haven only** at a dedicated event location. At most one Colossal event may be active per server. A successful roll while one is active is discarded, not queued. The event location and safe clearance marker must be supplied and validated before enabling the scheduler.
 
 ## S2 — Per-biome tree-slot spawning (D62-D63)
 
