@@ -8,7 +8,7 @@ version: 1.4
 created: 2026-12-15
 updated: 2026-12-27
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner decisions D1-D55 and D59-D65; owner-delegated decisions D56-D58 and D63-D64 through 2026-12-27
+source: owner decisions D1-D55 and D59-D68; owner-delegated decisions D56-D58 and D63-D64 through 2026-12-27
 ---
 
 # Chop A Tree: Master Guide v1.4
