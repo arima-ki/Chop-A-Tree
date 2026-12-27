@@ -166,6 +166,9 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ## 8. Owner design revision alignment — 2026-12-21
 
+> [!history] Historical snapshot, not the current numeric contract
+> The bullets below preserve the plan's status as it was recorded on 2026-12-21. Later owner decisions D43, D46-D52, D58 and D60-D63 finalized or superseded multiple OPEN/DRAFT items in this dated list. Current spawn timing and odds are D63; chopping contribution is D43; Index rewards are D46; Colossal rewards are D48; mutation stacking is D49; axe/hauling values are D50-D51; rarity HP/income and size values are D58; stump timers are D60. Read Master Guide v1.4 and Decisions for current values. This historical list must not be used as a current implementation checklist.
+
 The current design contract is Master Guide v1.4. These owner decisions affect Phase 1 planning but do not claim implementation:
 - Six ordinary tree/pet rarities are approved; spawn odds and rarity-specific HP/income values remain OPEN.
 - S3 contribution threshold and disconnect eligibility are DRAFT/OPEN. Do not implement reward qualification until exact threshold and ownership rules are approved.
