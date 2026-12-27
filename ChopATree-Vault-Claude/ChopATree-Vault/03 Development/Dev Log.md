@@ -789,7 +789,9 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Design/Hauling Station reference — old five-station/eight-level values marked superseded by D51.
 - Design/BatSwing and StumpDropped reference — old carrier-only target model marked superseded by D42.
 
-### Current unresolved issues preserved in the conflict register
+### Historical unresolved-issues snapshot — superseded by owner decisions and synchronization on 2026-12-27
+
+The following list is preserved exactly as it appeared before the owner-approved D60-D62 updates and before the later D43-D58 synchronization. It is **not the current OPEN register**. Use the latest [[02 Game/06 Decisions and Governance/Conflicts and Superseded]] (C20-C44) and Master Guide v1.4 §12.2 for current status. Do not re-open resolved items based on this historical list.
 
 1. Legendary stump lifetime for Tiers 1–3 remains unresolved. Tier 4+ Legendary stumps are Valuable and therefore use 20 seconds.
 2. When an expired stump removes its source tree, the source tree does not respawn; whether the biome spawn slot can later be filled by a different tree remains open.
