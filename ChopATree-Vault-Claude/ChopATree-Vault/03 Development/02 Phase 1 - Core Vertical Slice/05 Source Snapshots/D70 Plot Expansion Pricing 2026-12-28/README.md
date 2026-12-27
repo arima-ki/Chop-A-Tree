@@ -42,7 +42,7 @@ The stage anchor is a price calibration reference, not a hard requirement to own
 
 - Rustudio Luau compilation for Config: **PASS**.
 - Edit DataModel formula check: **8/8 prices matched** the independently derived schedule; capacities, affordability benchmarks, marginal paybacks and total cost matched.
-- Python compilation/unit tests and the multi-profile progression simulation have not yet returned an automated test result.
+- Python 3.12 compile: **PASS**; economy model integrity checks: **62 PASS / 0 FAIL**; repository non-combat unit tests: **68 PASS / 0 FAIL** (Actions run #20). The separate 200-seed multi-profile progression report remains **IN PROGRESS**, so its timing output is not yet verified.
 - No Play session or LIVE test was run.
 
 ## Save-state limitation
