@@ -85,7 +85,7 @@ Species and mutation types are separate discovery entries recorded on successful
 ## S17 — Global leaderboards (D47) — METRICS APPROVED
 Four permanent boards: permanent WalkSpeed; unique stump IDs successfully delivered; qualifying bat-hit thefts successfully delivered subject to D57; current server-calculated planted-tree income per second excluding offline extensions. Equal scores share rank. Permanent counters update only on increase; income writes are throttled to at most one per player per 60 seconds plus join/leave reconciliation. Server-owned OrderedDataStores are the design. Runtime and cross-server behavior remain unverified. No server challenges or seasonal reset.
 
-## S18 — Colossal Tree Event
+## S18 — Colossal Tree Event (D48, D61-D62)
 Fully APPROVED and final as a separate event classification, never an ordinary Common–Secret rarity. Final presentation/content (details governed by Master Guide v1.4 §S18):
 - Large hero-tree silhouette distinct from ordinary spawns.
 - Approximately 20-second pre-spawn warning with ground tremor and visible beam/pillar plus approved strong event audio.
