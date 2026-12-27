@@ -2,7 +2,7 @@
 title: Game Field Specifications
 tags: [game, specifications, systems, mechanics, economy, content]
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; Decisions D1-D65
+authority: Nugget Concept Master Guide v1.4; Decisions D1-D67
 ---
 
 # Chop A Tree — Game Field Specifications
@@ -91,7 +91,7 @@ Do not use APPROVED as a synonym for implemented or tested.
 
 ## 5. Important latest owner clarifications already included
 
-**Owner clarifications and calculated spawn rules now formalized in D60-D65:**
+**Owner clarifications and calculated spawn rules now formalized in D60-D67:**
 
 1. **Legendary stump lifetime (D60):** 30 seconds after every drop, regardless of biome tier.
 2. **Tree-slot replacement clock (D62-D63):** starts immediately on server-confirmed tree destruction and lasts exactly 15 seconds in all six biomes, independent of stump carry/delivery/expiry.
@@ -102,7 +102,8 @@ Do not use APPROVED as a synonym for implemented or tested.
 7. **Colossal HP and event cleanup:** health/fight duration and event timeout/next-hour cleanup remain OPEN. Keep the recurring scheduler disabled until these details and map/model interfaces are resolved.
 8. **Economy:** current 9-quadrillion cap and D49/D51/D52 values remain in Master Guide/Economy; D64 adds the six Colossal specimen income factors.
 9. **First-session onboarding and social progression (D65):** first-time players follow the axe → first-biome tree → stump pickup/delivery → plot → seed conversion → first planting route. Other players' planted trees are an intended visible status surface, with truthful rarity and passive-income information; exact inspection presentation remains open.
-10. **Not approved by D65:** lobby floor-drop/trading remains OPEN under C49; a guaranteed/boosted Large or Gigantic first-plant result remains OPEN under C50. Existing automatic lobby storage and normal size odds remain active.
+10. **Lobby reciprocal exchange (D66):** a delivered and auto-stored specimen may be public-dropped in the safe lobby for another player to claim. Separate one-item handoffs may be repeated to reciprocate; there is no paired trade service, escrow, matching, price board or guarantee. Drop/claim lifecycle and safety details remain OPEN under C52; actual specimen handoffs stay inside Roblox.
+11. **Tree Index qualification (D67):** Index progress occurs only after the same player carries a specimen from biome to lobby, converts it to a seed and server-successfully plants it in their own plot. Floor-drop/claim does not transfer Index eligibility. The first-plant Large/Gigantic bonus remains OPEN under C50.
 
 ## 6. Current known OPEN items
 
@@ -119,7 +120,8 @@ These remain visible in the relevant field pages and Conflict Register:
 - Detailed growth-slice count/dimensions and asset-specific implementation.
 - Shop interfaces and layouts.
 - First-target availability under concurrent new joins, exact tutorial state persistence/skip/resume, route length and the full first-loop timing target.
-- Lobby stump handoff/trading policy and secure transaction design (C49); first-plant size reward/odds (C50).
+- Lobby floor-drop implementation details under C52: exact drop region, claim/reclaim behavior, inventory-full handling, expiry/cleanup, disconnect/rejoin recovery and mobile warning/confirmation UX. No paired trade service or off-platform settlement is specified.
+- First-plant size reward/odds (C50).
 - Runtime implementation and verification for every system; these are tracked in development/evidence records rather than claimed here.
 
 ## 7. Recommended field work order
