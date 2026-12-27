@@ -10,6 +10,11 @@ updated: 2026-12-27
 supersedes: nugget_concept.pdf (master document v0.3)
 source: owner decisions D1-D55 and D59-D65; owner-delegated decisions D56-D58 and D63-D64 through 2026-12-27
 ---
+> [!danger] NON-CANONICAL DUPLICATE — DO NOT USE AS THE ACTIVE PROJECT SPECIFICATION
+> **Canonical MASTER GUIDE file:** `ChopATree-Vault-Claude/ChopATree-Vault/02 Game/00 Overview/Nugget Concept Master Guide.md`
+> This root-level copy is a duplicate retained on the feature branch. It may be older or inconsistent with the canonical nested-vault document. Use and edit only the canonical path above. This duplicate has not been deleted pending explicit owner approval.
+
+
 
 # Chop A Tree: Master Guide v1.4
 
