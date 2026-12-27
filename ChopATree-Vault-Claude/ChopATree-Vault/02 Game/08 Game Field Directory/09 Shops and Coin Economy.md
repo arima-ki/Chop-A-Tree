@@ -113,16 +113,16 @@ Each plot starts with capacity for **8 trees**. Eight expansions add **4 trees e
 
 **D70 calculated candidate schedule:**
 
-| Upgrade | Capacity | Expected axe stage* | Target affordability | Coin price | Added-tree payback |
-|---:|---:|---|---:|---:|---:|
-| 1 | 8 → 12 | Stone (T2) | 4 min | 240,000 | 8.0 min |
-| 2 | 12 → 16 | Stone (T2) | 4 min | 240,000 | 8.0 min |
-| 3 | 16 → 20 | Arcane (T3) | 6 min | 90,000,000 | 24.0 min |
-| 4 | 20 → 24 | Arcane (T3) | 6 min | 110,000,000 | 29.3 min |
-| 5 | 24 → 28 | Obsidian (T4) | 8 min | 23,000,000,000 | 49.1 min |
-| 6 | 28 → 32 | Supreme (T5) | 10 min | 4,100,000,000,000 | 70.0 min |
-| 7 | 32 → 36 | Amber (T6) | 12 min | 700,000,000,000,000 | 95.6 min |
-| 8 | 36 → 40 | Amber (T6) | 12 min | 790,000,000,000,000 | 107.9 min |
+| Upgrade | Capacity | Expected axe stage | Target affordability | Actual affordability | Price | Added-tree payback |
+|---:|---:|---|---:|---:|---:|---:|
+| 1 | 8 → 12 | Stone (T2) | 4.00 min | 4.00 min | 240,000 | 8.0 min |
+| 2 | 12 → 16 | Stone (T2) | 4.00 min | 2.67 min | 240,000 | 8.0 min |
+| 3 | 16 → 20 | Arcane (T3) | 6.00 min | 6.00 min | 90,000,000 | 24.0 min |
+| 4 | 20 → 24 | Arcane (T3) | 6.00 min | 5.87 min | 110,000,000 | 29.3 min |
+| 5 | 24 → 28 | Obsidian (T4) | 8.00 min | 8.18 min | 23,000,000,000 | 49.1 min |
+| 6 | 28 → 32 | Supreme (T5) | 10.00 min | 10.00 min | 4,100,000,000,000 | 70.0 min |
+| 7 | 32 → 36 | Amber (T6) | 12.00 min | 11.95 min | 700,000,000,000,000 | 95.6 min |
+| 8 | 36 → 40 | Amber (T6) | 12.00 min | 11.98 min | 790,000,000,000,000 | 107.9 min |
 
 **D70 pricing method — calculated candidate.** Use the conservative Common Small income baseline so the schedule does not depend on the still-open per-biome rarity distribution:
 - Common Small income at axe/biome tier t: `125^(t − 1)` coins per second.
