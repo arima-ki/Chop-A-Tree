@@ -5,7 +5,7 @@
 >
 > **Colossal:** excluded from ordinary tree-slot rolls. Initial schedule is a 5% check per completed 60 minutes of server uptime, Seraph Haven only, with at most one active event per server. Server-local versus globally synchronized event scope is an explicit pre-implementation clarification.
 >
-> **Still OPEN / gated:** safe physical separation of the lingering stump from the replacement tree; approved spawn markers and tree templates; dedicated Seraph Haven event marker; Legendary/Mythical species names; and the possible Tree of Life naming collision between Seraph Haven's Secret species and the Colossal hero. Scheduler remains fail-closed until the actual map and modeler-supplied assets/interfaces are inspected. No code was changed or enabled in this documentation pass.
+> **Still OPEN / gated:** safe physical separation of the lingering stump from the replacement tree; approved spawn markers and tree templates; dedicated Seraph Haven event marker; Legendary/Mythical species names; the possible Tree of Life naming collision between Seraph Haven's Secret species and the Colossal hero; confirmation of server-local versus globally synchronized hourly Colossal checks; and a timeout/abandonment cleanup rule for unfinished events. Scheduler remains fail-closed until the actual map and modeler-supplied assets/interfaces are inspected and event lifecycle rules are settled. No code was changed or enabled in this documentation pass.
 >
 > **Verification:** documentation and arithmetic only. The probability table was recalculated independently and all 6 rows sum to 100.000%; integer tickets sum to 100,000 per row. No Rustudio source reread, compilation, Play, integration or LIVE test was performed. Existing v75 evidence remains separate.
 >
