@@ -3,7 +3,7 @@
 >
 > **Changed:** synchronized Master Guide §5.4, Field 05, Field 09, Decisions (D70 candidate), Economy Values, Economy Engineering Foundation and historical Simulation Results. Added `Config.Planting.ExpansionPrices` as data-only values in the isolated Edit DataModel. Updated `economy_model.py` / tests to derive the schedule and simulate expansion progress after Amber. Purchase handling remains deferred.
 >
-> **Verified:** Rustudio Config compile PASS; independent Edit DataModel calculation matched all 8 prices, all capacity/stage/affordability/payback rows and total **1,494,123,200,480,000**. Python compile/unit tests and multi-profile timing output remain UNVERIFIED; GitHub Actions returned no run/status.
+> **Verified:** Rustudio Config compile PASS; independent Edit DataModel calculation matched all 8 prices, all capacity/stage/affordability/payback rows and total **1,494,123,200,480,000**. Python 3.12 compile PASS; economy integrity checks 62/62 PASS; repository non-combat unit tests 68/68 PASS (Actions run #20). The separate 200-seed progression timing step remains IN PROGRESS.
 >
 > **Not verified:** live player progression, actual rarity/size distribution, six-player/mobile performance and Python model run. Price schedule is a calculated candidate awaiting owner review, not a live economy setting. Rustudio later confirmed PlaceVersion **80** in Edit mode with unsaved_changes=false after the Config edit. Save is verified; not published.
 >
