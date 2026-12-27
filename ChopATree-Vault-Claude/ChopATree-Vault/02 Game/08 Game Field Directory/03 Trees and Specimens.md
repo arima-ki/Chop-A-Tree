@@ -172,7 +172,7 @@ The owner/modelers create visuals, animations and VFX under D38. These descripti
 
 ## 8. What is a specimen?
 
-A **specimen** is the particular tree/stump/seed identity that is carried through the game loop. It is not just a display card. The specimen carries the tree's relevant identity and provenance, including its species, ordinary rarity or event classification, locked size, mutation records and unique identity where required for safe inventory movement. The same specimen moves through the stump → inventory → seed/conversion → planted-tree pipeline; the game must not duplicate it during transfer.
+A **specimen** is the particular tree/stump/seed identity that is carried through the game loop. It is not just a display card. The specimen carries the tree's relevant identity and provenance, including its species, ordinary rarity or event classification, locked size, mutation records, unique identity and the player who completed its qualifying biome-to-lobby return. Under D67, this qualifying-returner identity remains attached to the specimen through inventory movement, lobby floor-drop/claim and stump-to-seed conversion. It is not transferred to the floor-drop claimant. The same specimen moves through the stump → inventory → seed/conversion → planted-tree pipeline; the game must not duplicate it during transfer. Tree Index credit is granted only when the qualifying returner successfully plants that same specimen's seed.
 
 The exact profile serialization field layout must match the real Data schema. This page defines logical content, not permission to migrate live player data.
 
