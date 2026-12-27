@@ -1,0 +1,139 @@
+---
+title: Systems
+tags:
+  - game
+  - systems
+created: 2026-12-12
+updated: 2026-12-27
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D65
+---
+
+# Gameplay Systems
+
+> [!important] Current authority
+> [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole design authority. This file is a focused system index and must not introduce alternate numbers or statuses. Design approval is not proof of implementation or verification.
+
+**Server authority:** the server validates and owns tree health, chopping, rewards, stump state, pickups, theft, bat hits, inventory, tree income, purchases, progression, discovery and persistence. Clients send intent and render server-approved state.
+
+## S1 — Globally synchronized Colossal event director (D64)
+
+At each exact UTC hour boundary (XX:00 UTC), all live servers derive the same global 5% Colossal chance result from the same UTC hour key and fixed server-only deterministic seed. If successful, the same conditional six-variant table selects one biome-native Colossal and every server derives the same global event ID. Each server hosts its own local battle instance at the selected variant's fixed home-biome event anchor; this is not a shared cross-server health pool. The approved approximately 20-second warning begins at XX:00 UTC, and the tree appears after that warning. A failed roll produces no Colossal anywhere for that UTC hour. Local timezone and client device time do not determine the roll.
+
+| Home biome | Colossal variant | Share after success | Actual global chance/hour |
+|---|---|---:|---:|
+| Mossroot Glade | Natureroot Symph | 40% | 2.00% |
+| Emberleaf Woods | Emberheart Sovereign | 25% | 1.25% |
+| Sunscar Dunes | Cactussile Comb | 15% | 0.75% |
+| Glimmervault | Prismcore Colossus | 10% | 0.50% |
+| Moonwhisper Grove | Moonveil Elder | 7% | 0.35% |
+| Seraph Haven | Tree of Life | 3% | 0.15% |
+
+Use the global UTC-hour event ID for idempotent per-player reward claims across server hops. A fixed event anchor exists at the far end of each home biome, in front of its gate. Event timeout/abandonment and next-hour cleanup remain OPEN (C47); keep the scheduler disabled until resolved and the six event anchors/models are supplied and validated.
+
+## S2 — Per-biome tree-slot spawning and randomized candidate placement (D62-D64)
+
+Each biome has server-owned logical tree spawn slots; each slot may have at most one living ordinary tree. When the server confirms a tree is destroyed by chopping, that logical slot's vacancy timer starts immediately for a fixed **15 seconds in every biome**. The timer is independent from the stump and continues whether the stump remains uncarried, is picked up/carried, is delivered or expires. Each slot has its own clock. Stump actions never start, stop, reset or delay the timer.
+
+At zero, the server performs exactly one weighted categorical roll using the six ordinary probabilities in Master Guide §5.6 and Field 03. It then selects one random valid candidate marker from the modeler-authored permitted spawn region of that same biome. The logical slot remains the same, but the replacement may appear at a different physical marker. Candidate selection is filtered by the selected model's actual projected footprint and required clearance. Exclude current trees, dropped stumps, players, structures, safe zones, gate routes and fixed Colossal event arenas. The approximate owner target for a Mythical model is 5–20% of usable biome ground area; modeler dimensions and map geometry must validate the actual fit.
+
+If no candidate safely fits at the 15-second point, the slot becomes pending and retries among newly valid candidates. Never delete or move an old stump, overlap it, shrink the tree or silently substitute a different rarity to force a spawn. The repaired map must provide sufficient candidate positions for the intended maximum tree population. Candidate regions, marker density, actual bounds and clearances remain OPEN/UNVERIFIED until map integration and modeler asset inspection. The actual spawn scheduler remains fail-closed until those interfaces exist.
+
+## S3 — Chopping and contribution (D43, D56) — APPROVED
+The client sends swing intent only. The server validates axe ownership/tier, cooldown, range and tree state, then applies server-computed damage capped at remaining HP. Ordinary-tree axe eligibility is `axeTier >= treeTier - 1`. A contributor qualifies at `ceil(maximumTreeHP × 0.10)` server-applied damage. The single initial ordinary stump drops at the highest-damage eligible connected contributor; ties use first threshold crossing, then per-tree action sequence for same-tick ties. A player disconnected at reward resolution receives no stump, reward or participation credit. No client damage or overkill is counted.
+
+**Chop echo [DRAFT sound proposal]:**
+- Proposed trigger: on Tier 5–6 biome trees, after every fifth server-accepted swing by one player.
+- Playback: send the cue only to the player whose accepted swing completed the trigger; play it locally on that player's client.
+- Suggested sound: short low woody resonance (approximately 0.4–0.7 seconds) with a subtle airy echo tail, quieter than the normal chop impact.
+- Do not parent a replicated sound to Workspace or broadcast the cue to other players.
+- This is a sound-design proposal, not a finalized asset or implementation contract.
+
+## S4 — Stump lifecycle (D41, D60, D62) — APPROVED
+States: Standing, Dropped, Held and Stored. One stump per player. All stump rarities remain stealable. Stump timers are independent from tree-slot vacancy timers.
+
+- Common/Uncommon/Rare: 60 seconds.
+- Legendary, every biome tier: **30 seconds** (D60).
+- Mythical/Secret: 20 seconds.
+- Colossal/event stump: 20 seconds.
+
+The stump timer starts on Dropped/un-carried, pauses while Held/carried, and resets to a full category lifetime on every later drop. Bat-hit, death, disconnect and out-of-bounds drops use the same behavior. On expiry the stump is destroyed; its source tree does not return. The independent spawn-slot timer still proceeds and may already have produced a replacement tree. The previous stump, if still uncarried, remains a separate object.
+
+A different player's pickup after a bat-hit drop is theft; death/disconnect are not thefts. All state changes, placement and expiry are server-owned.
+
+## S5 — Bat combat
+A player may target any other valid player they can see inside a biome, not only a stump carrier. The target may be carrying a stump or not. Lobby and entrance strip are safe; entering a biome ends lobby immunity. Line-of-sight validation is required.
+
+Existing 3-second victim immunity and 2-second thief immunity remain. Immunity blocks all incoming bat attacks during its window, even when the player is not carrying a stump. Only the affected victim/thief receives the corresponding immunity.
+
+If the target carries a stump, a successful hit drops it through S4. If the target carries nothing, no stump transition occurs. Exact range/cone values and immunity-window overlap behavior must come from approved Config/owner decisions; do not infer them from knockback distance.
+
+## S6 — Lobby delivery, inventory and reciprocal exchange (D66)
+Entering the lobby automatically stores the carrier's stump into their inventory. No extra delivery interaction is required. The server verifies the lobby-zone transition and performs the inventory update. Delivery itself does not grant coins. D65 uses this automatic storage step in first-time onboarding. After that storage, D66 approves an owner-initiated public lobby floor-drop of one stored stump and a one-time claim by another player into inventory. Repeating separate drops/claims may create a player-directed reciprocal sequence, but there is no trade window, matching, paired offers, escrow, price board, named-recipient reservation or guarantee of return. Exact drop zone, reclaim, eligibility, inventory-full, expiry and recovery are OPEN under C52. The handoff is not a theft, another biome delivery, or a Tree Index unlock; D67 requires the original qualifying returner to convert and plant. All specimen movement remains server-owned and duplicate-safe. The virtual-content exchange itself must remain inside Roblox; off-platform secondary-market transactions and in-experience external links are not supported.
+
+## S7 — Seed machine
+Future conversion system: preserve approved stump-to-seed provenance and current conversion design unless a newer owner decision changes it. Shop/seed-machine implementation remains tied to the phase plan and owner/modeler asset delivery.
+
+## S8 — Plots, planting and shovel
+Six fixed plots, one owner per plot. Server validates planting ownership, clear ground and placement. The shovel destroys a planted tree and returns nothing. No storage. Discovery history is independent of inventory and planted specimens.
+
+## S10 — Tree income (D49, D56)
+Trees produce passive coins per second. Server calculates total plot income and saved/offline accrual. Income uses the lower of the planted tree's own tier and the player's highest owned axe tier. The full rarity-by-mutation matrix is recorded in Master Guide §5.7 and Field 03; distinct mutation types multiply, duplicate copies count once, and the full rarity × size × mutation product × applicable totem modifier is capped at ×40. Config integration and runtime verification remain engineering tasks.
+
+## S11 — Hauling Station and permanent speed progression (D51) — APPROVED
+Fixed haul interval: exactly 1.0 second. Integrated permanent progression has levels 0–6; final prices, Speed Points per haul, base WalkSpeed, permanent WalkSpeed curve and 4%-per-stump-tier carry slowdown are in Master Guide §5.9 and Field 06. The old five-station/eight-Run-Multiplier model is superseded. Implementation and physical station asset remain separate status items.
+
+## S12 — Paid Speed products (D51) — DESIGN APPROVED
+Existing 2×/4×/6×/8× tiers multiply Speed Points earned per completed one-second haul only. Earned points are permanent. They do not directly multiply WalkSpeed, carrying speed, income, damage or combat. Product IDs, UI, activation and live grants remain gated.
+
+## S13 — Shops and purchase capability
+Four physical shop placements are approved: **Axe Shop, Egg Shop, Speed Multiplier Shop and Equipment Shop**. Shop interfaces/windows are not approved. Server-side purchase processing is approved as a capability: resolve item and price on the server, validate eligibility/funds, deduct and grant without yielding or trusting client-supplied values. Item catalogs and prices require owner review unless specifically marked final in the Master Guide.
+
+## S14 — Totems (D45) — LOGIC AND VALUES APPROVED
+Totems are hidden biome purchases, not Equipment Shop stock. All six prices, income bonuses, purchase cooldowns and offline extensions are in Master Guide §5.12 and Field 08. Ownership is permanent/per-player, max two copies per totem type, personal cooldown, up to six matching-tier trees per copy, same-tier overlap counts once. Exact map positions/radii and actual coverage remain UNVERIFIED pending spatial validation. Size luck and mutation chance remain removed.
+
+## S15 — Mutations and weather (D49) — MUTATION VALUES APPROVED
+Distinct mutation types may coexist and multiply; duplicate copies of the same type count once. The full rarity-specific matrix and ×40 complete-product cap are in Master Guide §5.7 and Field 03. Celestial is exclusive to the Colossal event specimen. Weather luck is a separate size-roll input; base and Luck ×2 size tables are published, while ×1.5/×4/×7 distributions remain OPEN.
+
+## S16 — Tree Index and Pet Index (D46, D67) — TREE INDEX RULES APPROVED
+Species and mutation types are separate discovery entries recorded only after the same player who carried the specimen from a biome into the lobby converts it to a seed and successfully plants it in their own plot. Delivery and conversion alone do not count. A floor-drop claimant may plant an exchanged specimen for normal gameplay/income but does not receive Index credit; the original qualifying returner identity remains attached to the specimen. Existing launch denominator, species/mutation counting and 25/50/75/100% milestone rewards remain unchanged. Pet Index presentation is approved; pet contents/designs/abilities/passives, acquisition and values remain owner-led OPEN production. Profile-schema/migration review and runtime verification remain.
+
+## S17 — Global leaderboards (D47) — METRICS APPROVED
+Four permanent boards: permanent WalkSpeed; unique stump IDs successfully delivered; qualifying bat-hit thefts successfully delivered subject to D57; current server-calculated planted-tree income per second excluding offline extensions. Equal scores share rank. Permanent counters update only on increase; income writes are throttled to at most one per player per 60 seconds plus join/leave reconciliation. Server-owned OrderedDataStores are the design. Runtime and cross-server behavior remain unverified. No server challenges or seasonal reset.
+
+## S18 — Six Colossal Tree Events (D48, D61, D64)
+
+Colossal is an event-only grade above Secret, not an ordinary Common–Secret spawn outcome. One globally synchronized 5% chance is checked at each UTC hour boundary. On success, a conditional six-variant table selects Natureroot Symph (Mossroot), Emberheart Sovereign (Emberleaf), Cactussile Comb (Sunscar), Prismcore Colossus (Glimmervault), Moonveil Elder (Moonwhisper) or Tree of Life (Seraph Haven). The conditional shares are 40/25/15/10/7/3%; actual global per-hour chances are 2.00/1.25/0.75/0.50/0.35/0.15%.
+
+All servers derive the same event ID and variant, then host separate local instances at the fixed event anchor at the far end of the selected home biome, in front of its gate. Target model footprints grow from 30% to 40% of usable biome area. These are map/modeler targets, not verified measurements. Owner/modelers supply the actual models and anchors; no AI-created assets.
+
+Tree of Life is the rarest and highest-income Colossal, with base-income multiplier ×4.25 and final locked specimen factor ×53.125. It is removed from the ordinary Seraph Haven Secret roster; that ordinary Secret species name is OPEN. The six variant multipliers and footprints are in Master Guide §5.13 and Field 03. The ordinary-tree ×40 modifier cap remains unchanged; Colossal uses its separately defined locked event specimen formula.
+
+The approximately 20-second warning, five event presentation stages (arrival, bark at 70% remaining HP, branches at 40%, roots at 15%, collapse), dramatic fall and visible stump beam remain. **Colossal event HP and intended fight duration remain OPEN** for separate gameplay review; no new HP or damage formula is approved under D64.
+
+D48 shared rewards, 10% eligibility threshold, reward calculation and idempotency rule remain unchanged. D61's one contestable physical specimen per local server event instance still drops approximately 1–2 meters in front of the highest-damage eligible connected contributor; it is not auto-awarded and is not cloned within that instance. The global UTC-hour event ID prevents repeat reward claims across server hops. Colossal stump uncarried lifetime remains 20 seconds under D60.
+
+Event end/abandonment timeout and next-hour overlap behavior remain OPEN (C47). Do not enable the recurring event scheduler until the lifecycle rule, map anchors and model interfaces are settled.
+
+## S19 — Eggs and pets
+Egg Shop inclusion and placement are approved. Egg names/mapping:
+- Wild — Common
+- Enchanted — Uncommon
+- Ancient — Rare
+- Primal — Legendary
+- Mystic — Mythical
+- Eternal — Secret
+
+Egg visual designs are not created. Egg contents and pet contents/designs/abilities/passives remain OPEN for owner-led production. Do not add draft suggestions or invented content to this section. Currency, prices, odds and acquisition mechanics remain OPEN.
+
+## S20 — Tap-chop timing
+Approved for a later phase after the core is stable. Server-side lag tolerance and anti-autoclick validation remain required.
+
+## S21 — First-session onboarding and social progression visibility (D65)
+
+For first-time players, the intended onboarding path is: spawn in the lobby facing the front-gate/biome entrance; show the starter Basic Axe (the wooden starter axe), free bat and inventory HUD; highlight the Axe slot until it is selected and the server confirms equip; guide to an available first-biome tree; require the player to chop it; guide pickup/carry to the lobby; use the existing S6 automatic lobby storage; guide to the player's plot; convert the delivered stump into a seed using the existing 3-second conversion; then plant the first tree. The tutorial completes only after the server confirms planting.
+
+After planting, the hauling station—positioned on the opposite side of the seed-conversion machine—is the first optional exploration prompt. The four shops, Tree Index and Pet Index are introduced through contextual optional tips, not a forced tour. Use one objective and one pointer at a time. The first meaningful reward is targeted within 60 seconds; completing the whole chop-to-plant loop within 60 seconds is an unverified target requiring route/map/mobile playtesting. First-tree availability must be reliable without cloning trees or bypassing server ownership.
+
+Other players' planted trees are intended as visible social progression. Visitors should be able to see planted specimens and inspect truthful, server-calculated rarity and passive income per second. The exact world/UI inspection presentation remains to be specified; D59 physical pedestals remain rejected.
+
+C49 lobby stump floor-drop/trading and C50 first-plant Large/Gigantic size bonus remain OPEN proposals. Neither is authorized by S21. No new shop UI, pet content, models, animations or VFX are approved by this onboarding decision.
