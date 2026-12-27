@@ -11,7 +11,7 @@
 - **Not verified:** real PlantSeed remains fail-closed because PlantReachStuds is not approved/configured; physical plot Models/bounds and planted-tree templates are absent; actual plot geometry, client planting UI, purchase handling, six-player contention, mobile performance and real persistence remain unverified.
 - Expansion purchase/coin charge was intentionally not enabled: D69 left the new price schedule OPEN. The previous 3,000,000 × 1.9^n formula must not be reused. No live economy, player profile, DataStore, product, Robux or production setting was touched.
 - Updated the calculation-only economy model to use the D69 8/4/8 capacity, 36-versus-40 sensitivity scenarios and a fail-closed OPEN expansion-price schedule. The simulation explicitly excludes expansion purchases until prices are approved; old 4-to-24 price-based outputs are marked historical. Added a focused non-combat regression test; GitHub Actions verification is pending.
-- Exported a focused exact v79 source delta (Config, PlantingService, PlantingServiceTests) and implementation evidence to the current GitHub branch. This is not a full Phase 1 source export and does not claim Main or every service was archived.
+- Exported a focused exact v79 source delta (Config, PlantingService, PlantingServiceTests) and implementation evidence to the current GitHub branch. PR #96 is open as a draft and is not merged. This is not a full Phase 1 source export and does not claim Main or every service was archived.
 
 # 2026-12-27 — Repository audit and modeler handoff review (ChatGPT / GitHub)
 
