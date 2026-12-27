@@ -1,3 +1,18 @@
+# 2026-12-27 — D64 global Colossal event and biome placement revision (ChatGPT / GitHub)
+
+- Updated Master Guide v1.4 with D64: one globally synchronized 5% Colossal chance at every exact UTC hour boundary; same global result, variant and event ID across servers; separate local battle instances per server (not one shared health pool).
+- Added the six Colossal variants and conditional shares: Natureroot Symph 40%, Emberheart Sovereign 25%, Cactussile Comb 15%, Prismcore Colossus 10%, Moonveil Elder 7%, Tree of Life 3%. Actual hourly chances are 2.00/1.25/0.75/0.50/0.35/0.15%, totalling 5%. Tree of Life is reserved for the rarest/highest-income Seraph Haven Colossal; the ordinary Seraph Haven Secret name is OPEN.
+- Added six Colossal base-income multipliers and final locked specimen factors, with the ordinary-tree ×40 cap unchanged. Tree of Life is approximately 1.621T coins/second under the existing tier base-rate formula; this is a major economy-inflation risk for later progression simulation.
+- Ordinary tree slots retain D63's fixed 15-second timer and six ordinary-rarity probabilities. D64 now defines random valid owner/modeler-authored candidate marker selection through each biome, filtered by actual model footprint and safe clearance. Mythical footprint target is 5–20% of usable biome area. Colossal event anchors are fixed at the far end of each home biome in front of its gate, with 30–40% footprint targets.
+- Preserved safety/design boundaries: no model, VFX, animation, map marker or visual asset was created/placed. Actual map geometry, marker density, model bounds, six event anchors, collision/clearance, gate paths and mobile fit remain unverified until map integration/modeler assets.
+- Colossal HP, combat balance, intended fight duration, event timeout/abandonment and next-hour cleanup remain OPEN. No axe-damage or combat tuning formula was adopted.
+- Reconciled Decisions D64, Conflicts C42/C45/C46/C47, Systems, Economy, Data/Remotes, Field02, Field03, Field07, Field Directory index, Phase 1 plan, Script Registry and Phase Tracker. D63 remains the active ordinary tree vacancy/rarity decision; only its initial local Colossal interpretation is superseded.
+- **Verification:** fetched and reviewed the changed documents on the working branch. This is documentation consistency verification only. No Rustudio source reread, Luau/Config change, compile, Play, integration test, DataStore/profile operation, asset placement, save or publish.
+- The ordinary tree and Colossal event schedulers remain fail-closed until repaired-map candidate regions, supplied templates, event anchors and event timeout/next-hour cleanup contracts are validated.
+- Work remains on `chatgpt/phase1-services-2026-12-27`; main unchanged, no PR, no merge.
+
+---
+
 # 2026-12-27 — D63 tree spawn probability and Colossal event design (ChatGPT / GitHub)
 
 - Confirmed the fixed 15-second tree-slot vacancy timer in all six biomes. It starts immediately after server-confirmed tree destruction and remains independent of the stump's uncarried, carried, delivered or expired state.
