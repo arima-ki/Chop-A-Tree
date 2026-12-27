@@ -2,7 +2,7 @@
 title: Field Specification - Stump Extraction and Combat
 tags: [game, field, stump, chopping, combat, theft]
 updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D41-D43, D57, D60-D62
+authority: Master Guide v1.4; Decisions D41-D43, D57, D60-D65
 ---
 
 # Field 04 — Stump Extraction and Combat
@@ -81,16 +81,17 @@ Timer behavior:
 
 The 30-second Legendary timer applies regardless of biome tier, including Tier 4+ Legendary stumps that were previously classified as Valuable. It supersedes the prior 20-second classification for Legendary.
 
-## 4. Tree-slot replacement clock (D62)
+## 4. Tree-slot replacement clock (D62-D64)
 
 The spawn-slot timer is separate from the stump timer:
-- At the moment the server confirms that the tree has been chopped/destroyed, the slot becomes vacant and starts its biome-configured delay.
-- When the delay expires, the server performs a new weighted roll using that biome's fixed probability table.
-- The selected replacement appears in the same spawn slot. Outcomes include the six ordinary rarities and the Colossal Tree Event.
-- The replacement happens whether the prior stump is still on the ground, has been picked up, delivered to the lobby, or expired. Stump actions do not stop or reset the slot clock.
-- The new tree is a new instance. It is not the original tree respawning.
+- When the server confirms that a tree has been chopped/destroyed, its logical slot becomes vacant and starts a fixed **15-second timer** (D63) in every biome.
+- The timer runs independently of the stump: pickup, carrying, lobby delivery and stump expiry do not pause, reset or delay it.
+- At zero, the server performs exactly one categorical weighted roll from that biome's six ordinary rarity outcomes: Common, Uncommon, Rare, Legendary, Mythical or Secret. The approved per-biome probabilities and normalized calculation are in [[03 Trees and Specimens]] and Master Guide §5.6.
+- The server then chooses one random valid modeler-authored candidate marker in the same biome, filtered by the selected tree's actual projected footprint and safety clearance. The new tree may use a different physical marker from the tree that was chopped, while the logical slot identity and timer remain the same.
+- Colossal is **not** a seventh ordinary outcome. It uses D64's separate globally synchronized UTC-hour event and fixed biome event anchors.
+- The new tree is a new instance; the original tree is never restored.
 
-The per-biome delay and probability values are OPEN and are recorded in Field 03. The owner's 15-second example is not a final value. If a stump remains when the next tree appears, it remains a separate specimen; the final asset placement/collision interface must prevent an accidental destructive overlap without deleting the stump or delaying the approved spawn.
+If no safe candidate fits, the slot remains pending and retries when a candidate becomes available. It must not delete/move an old stump, overlap it, shrink a model, delay the approved vacancy timer or silently substitute another rarity. Actual markers, model bounds, clearances and map fit remain UNVERIFIED until map integration and owner/modeler assets are inspected. Both spawn schedulers remain fail-closed until their dependencies are supplied.
 
 ## 5. Bat combat and safe zones (S5; D42)
 
@@ -141,6 +142,13 @@ When a carrier enters the lobby:
 - the player does not need another delivery button or prompt.
 
 Delivery does **not** directly award coins. A successful delivery may trigger Tree Index species/mutation discovery. The player who delivers a stolen specimen receives the relevant discovery. The Index records the first-discovery timestamp and does not erase it when the specimen is later consumed or destroyed.
+
+### Lobby floor-drop / player trading — OPEN proposal (C49)
+
+The owner is considering allowing an inventory specimen to be placed as a visible lobby object for another player to receive or exchange. This is **not approved**. The current rule remains S6 automatic storage when a carrier enters the lobby. Do not let a public drop or pickup bypass that delivery transition.
+
+A voluntary floor drop would be a public one-way handoff, not a secure trade: another player could claim the item without reciprocating, the item could be sniped, and players could be deceived into trust trades. A reciprocal exchange needs a separate server-owned trade state, stable specimen IDs, item locks, versioned offers, readiness reset on edits, final confirmation of both exact offers, safe commit/recovery across both profiles, bounded history/receipts and abuse controls. A trade must not count as a bat-hit theft, grant Notorious progress or inflate the theft leaderboard. Tree Index credit, stump-delivery board credit, paid-item provenance/trade policy and progression-tier restrictions need explicit decisions. Premium currency must not be tradeable. Keep any future exchange entirely inside approved Roblox features; off-platform virtual-item sale/exchange is not a supported design path. No trade code or lobby-drop behavior is authorized by this OPEN note.
+
 
 ## 8. Colossal physical specimen — contest drop, not auto-award
 
