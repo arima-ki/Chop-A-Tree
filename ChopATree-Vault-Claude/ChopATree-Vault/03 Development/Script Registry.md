@@ -201,3 +201,10 @@ This is not adopted into the main experience. Main v44 remains untouched, `Playe
 **Combined evidence:** affected Config/Main/services/tests compile 16/16; fresh Edit-harness checks total 76 PASS / 0 FAIL / 0 SKIP. No Play, live DataStore, real profile save/rejoin, client remote transport or mobile performance test was performed. Asset and numeric gates are listed in [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]].
 
 The owner/modelers still own all visual assets. No models, map geometry, UI, animations or VFX were created/modified by ChatGPT. The place was saved, not published. This registry update is on branch `chatgpt/phase1-services-2026-12-27`, not merged to main.
+
+
+## 2026-12-27 — Source snapshot and startup-order follow-up
+
+The v75 service inventory above is installation/compile/mock-harness evidence. **The seven new Luau service source files and the current Config/Main source have not yet been exported as a versioned source snapshot in this repository.** During the 2026-12-27 specification audit, the Rustudio connection timed out before a fresh read/export could be completed. Do not infer source fingerprints, hashes, or byte counts from the registry table. The saved v75 place is the reported implementation location; the GitHub source archive is still a follow-up deliverable.
+
+**Startup-order discrepancy for review:** the recorded v75 Main requires list begins Net, PlotService, Data, Analytics, ReceiptService, and then Tree/Chop/Carry/Bat/Income/Planting. Field 14's documented sequence places Data before PlotService and names EconomyService and SpecimenService, while the current implementation names IncomeService and PlantingService. This registry note does not decide that the current order is defective or require renaming. Re-read the live Main and service dependency graph in Rustudio, then reconcile Field 14 and the registry before any production adoption.
