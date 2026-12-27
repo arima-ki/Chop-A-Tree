@@ -1,3 +1,21 @@
+> [!important] 2026-12-27 — D64 global Colossal and randomized biome spawn revision recorded
+> **Globally synchronized Colossal schedule:** One shared 5% chance is derived at each exact UTC hour boundary. Every live server uses the same UTC hour key and deterministic server-only selection, so the success/failure, chosen biome-native variant and global event ID match across servers. Each server hosts its own local battle instance; there is no cross-server shared health pool. A player reward claim must be idempotent against the global event ID when switching servers.
+>
+> **Six event variants:** Natureroot Symph (Mossroot), Emberheart Sovereign (Emberleaf), Cactussile Comb (Sunscar), Prismcore Colossus (Glimmervault), Moonveil Elder (Moonwhisper), and Tree of Life (Seraph Haven). Conditional shares are 40/25/15/10/7/3%; actual per-hour chances are 2.00/1.25/0.75/0.50/0.35/0.15%. Tree of Life is reserved for the rarest/highest-income Seraph Haven Colossal; ordinary Seraph Haven Secret species name is OPEN.
+>
+> **Placement:** each Colossal uses a fixed anchor at the far end of its home biome, in front of its gate. Target model footprints are 30–40% of usable biome area. Ordinary tree slots keep the 15-second vacancy timer and the D63 six-rarity probability table, but the server selects a random valid owner/modeler-authored candidate marker throughout the biome using actual model footprint and clearance. Mythical model target footprint is approximately 5–20% of usable biome area. These are targets; map fit is UNVERIFIED.
+>
+> **Economy:** D64 defines six Colossal base-income multipliers ×3.00 through ×4.25 and final locked specimen factors ×37.5 through ×53.125. The ordinary-tree ×40 cap is unchanged. Tree of Life's theoretical passive income is approximately 1.621 trillion coins/second at the current Seraph Haven base rate; this is a material balance/inflation risk for later simulation. Colossal HP/fight duration remain OPEN; the previous provisional axe-based proposal was not adopted.
+>
+> **Still OPEN / gated:** actual map candidate-marker regions/density, six gate-front event anchors, supplied model bounds and collision/clearance, mobile fit, Colossal timeout/abandonment and next-hour cleanup, Colossal HP/fight duration, plus the Seraph Haven ordinary Secret species name. No AI-created models or map markers.
+>
+> **Verification:** documentation only. No Rustudio source reread, Luau/Config change, compile, Play, integration test, DataStore/profile operation, asset placement, save or publish. Both actual schedulers remain fail-closed pending the listed map/modeler/event lifecycle contracts.
+>
+> **Repository boundary:** all documentation changes remain on `chatgpt/phase1-services-2026-12-27`; main is not changed. No PR or merge was created.
+
+> [!history] Earlier 2026-12-27 checkpoint — D63 before D64
+> Its initial per-server Seraph-only Colossal schedule and open global-scope interpretation were superseded by D64 above.
+>
 > [!important] 2026-12-27 — D63 tree spawn and Colossal event calculation recorded
 > **Design decision:** every chopped tree slot starts an independent fixed 15-second vacancy timer immediately on server-confirmed destruction, whether or not its old stump has been picked up or delivered. After 15 seconds, one server-owned weighted roll selects exactly one ordinary tier (Common, Uncommon, Rare, Legendary, Mythical or Secret) from that biome's six-outcome table.
 >
