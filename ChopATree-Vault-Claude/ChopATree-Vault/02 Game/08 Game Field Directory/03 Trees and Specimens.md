@@ -2,7 +2,7 @@
 title: Field Specification - Trees and Specimens
 tags: [game, field, trees, specimens, rarity, mutations]
 updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D39, D49, D56-D62
+authority: Master Guide v1.4; Decisions D39, D49, D56-D63
 ---
 
 # Field 03 — Trees and Specimens
@@ -23,22 +23,28 @@ Both trees and pets use the ordinary rarity order **Common → Uncommon → Rare
 | Mythical | ×3.00 | ×3.50 | APPROVED |
 | Secret | ×4.00 | ×5.00 | APPROVED |
 
-### Per-biome slot delay and weighted tree selection (D62)
+### Per-biome ordinary tree-slot replacement (D63)
 
-When a tree is chopped, the living tree leaves its spawn slot and the vacancy timer begins immediately. Once the fixed delay for that biome expires, the server rolls the slot's per-biome weighted pool. The roll selects one of the six ordinary rarities or a Colossal Tree Event. A new tree/event occupies the same slot. This replacement is independent of the earlier stump's status: the stump may still be on the ground, may have been picked up, may have been delivered, or may have expired.
+When the server confirms that a tree has been chopped and destroyed, its slot vacancy timer starts immediately and lasts **15 seconds in every biome**. The clock belongs to the spawn slot, not the stump. It continues whether the old stump is left on the ground, picked up, carried, delivered to the lobby or expired. Each slot has its own timer. At zero, the server makes exactly one weighted selection from the six ordinary rarity outcomes and spawns a new tree in the same slot. The original tree is never restored.
 
-| Biome tier | Biome | Vacancy delay | Common | Uncommon | Rare | Legendary | Mythical | Secret | Colossal Event |
+| Biome tier | Biome | Delay | Common | Uncommon | Rare | Legendary | Mythical | Secret | Total |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | Mossroot Glade | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
-| 2 | Emberleaf Woods | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
-| 3 | Sunscar Dunes | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
-| 4 | Glimmervault | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
-| 5 | Moonwhisper Grove | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
-| 6 | Seraph Haven | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN | OPEN |
+| 1 | Mossroot Glade | 15 s | 61.000% | 25.000% | 10.000% | 3.000% | 0.900% | 0.100% | 100.000% |
+| 2 | Emberleaf Woods | 15 s | 59.942% | 25.303% | 10.425% | 3.221% | 0.995% | 0.114% | 100.000% |
+| 3 | Sunscar Dunes | 15 s | 58.892% | 25.584% | 10.848% | 3.450% | 1.097% | 0.129% | 100.000% |
+| 4 | Glimmervault | 15 s | 57.852% | 25.844% | 11.268% | 3.685% | 1.205% | 0.146% | 100.000% |
+| 5 | Moonwhisper Grove | 15 s | 56.823% | 26.083% | 11.685% | 3.926% | 1.319% | 0.164% | 100.000% |
+| 6 | Seraph Haven | 15 s | 55.803% | 26.301% | 12.098% | 4.174% | 1.440% | 0.184% | 100.000% |
 
-The exact six delays and per-biome probabilities remain OPEN. The 15-second delay mentioned by the owner was an example, not a final value. Every biome's seven-outcome probability row must total 100%. The former uniform D58 spawn percentages are historical only and are superseded by D62. D58's HP and base-income multipliers above remain approved.
+**Formula.** The former D58 values B = [61, 25, 10, 3, 0.9, 0.1] are reused only as the Tier 1 calibration weights. For biome tier b = 1..6, F(b) = 1 + 0.03 × (b − 1). For rarity index r = 0..5 (Common = 0 through Secret = 5), rawWeight(b,r) = B(r) × F(b)^r. Normalize each six-tier row with P(b,r) = 100 × rawWeight(b,r) / sum(all six raw weights). Round the five non-Common percentages to 0.001 percentage point and set Common to the remainder; each row therefore totals 100.000%.
 
-The server performs every roll. Clients cannot request a spawn or choose the selected rarity/event. Pet hatch odds and pet benefits remain OPEN and are not inferred from tree spawns.
+**Implementation precision.** The server stores integer ticket counts out of **100,000**, calculated as percentage × 1,000. Every row must sum to exactly 100,000. A server-owned Random draw from 1 to 100,000 selects exactly one outcome through cumulative ranges. This one table is the source for both the server roll and any odds display. Do not use six independent checks, client-side rolls, or silent fallback to a different rarity when a template is missing.
+
+Every ordinary category has a non-zero probability in all six biomes. The Legendary and Mythical species names remain OPEN owner-led content; do not invent names or assets. If an approved species/template or safe spawn position is missing, keep that affected spawn path fail-closed until supplied. The old stump must not be deleted, moved or absorbed when the slot is reused; the map must provide safe physical separation between tree spawn positions and stump drop positions.
+
+A per-roll chance is not a guaranteed wait time. For chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; p90 rolls are ceil(log(0.10) / log(1 − p)), and p99 uses 0.01. Secret is 1 in 1,000 in Mossroot Glade (p90 2,302 rolls; p99 4,603) and about 1 in 543 in Seraph Haven (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on chop speed and number of active slots.
+
+**Colossal event is separate.** It is excluded from the six ordinary probability rows. A separate 5% check runs at every completed 60-minute interval of each live server, and a successful trigger may start a Colossal event in Seraph Haven only. See [[07 Weather and Events]].
 
 ## 2. Base tree formulas
 
@@ -164,6 +170,6 @@ The Tree Index detail panel is a different UI surface: it shows species name, de
 ## 10. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§4 (S2, S10, S15, S18), 5.3, 5.5–5.7, 8.1–8.5.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D39, D49 and D56-D62.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D39, D49 and D56-D63.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — supporting calculation record; do not use its superseded Bloodmoon ordinary-weather status.
 - [[02 Biomes]], [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[07 Weather and Events]], [[11 Index and Showcase]].
