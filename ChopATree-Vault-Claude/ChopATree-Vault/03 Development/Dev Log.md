@@ -1,3 +1,17 @@
+# 2026-12-28 — D69 plot capacity and free-placement implementation (ChatGPT / Rustudio / GitHub)
+
+- Owner approved D69: 8 starting planted trees; 8 expansion upgrades, each adding 4; 40 maximum per plot. Planting remains free placement on clear valid ground inside the player's own plot; no fixed planting pads. The previous 4-to-24 progression is superseded.
+- Updated the canonical Master Guide v1.4, Field 05, Field 09, Field Directory index, Decisions (D69) and Economy Values. Old expansion prices are superseded; replacement prices remain OPEN pending recalibration against expected player income and separate owner approval. Existing economy simulation outputs that used 4-to-24 capacity are now explicitly historical.
+- Updated isolated test-place Config and PlantingService. Config now uses 8 base capacity, +4 per expansion and 8 gameplay upgrades. ProfileSchema was deliberately left unchanged: its existing maximum of 10 remains a legacy validation ceiling so older stored expansion levels are not rejected. PlantingService clamps legacy levels 9–10 to effective capacity 40.
+- Hardened free placement so the entire rotated planted-tree footprint must fit inside the plot bounding box, not just the requested center point. No map geometry, plot model, tree model, UI, animation or VFX was created or changed.
+- Added D69 regression checks for all nine capacity states, legacy level-10 compatibility, non-grid free placement and rejection when a tree footprint would cross the plot boundary.
+- Saved isolated `ChopATree_Phase0_Test` (PlaceId 122381743902063; UniverseId 10787052135) as PlaceVersion **79**. Save only; not published. Created a pre-change local backup at `ChopATree_Phase0_Test_v76_Pre_D69_PlotCapacity_Backup_20261228.rbxl`.
+- **Compile:** Config, PlantingService, PlantingServiceTests and unchanged ProfileSchema — **4/4 PASS**.
+- **Edit DataModel tests:** all capacity states 0–8 and legacy level 10 PASS; PlantingServiceTests **12 PASS / 0 FAIL**. Test fixtures and the temporary PlantSeed remote were removed. No Play session was started.
+- **Not verified:** real PlantSeed remains fail-closed because PlantReachStuds is not approved/configured; physical plot Models/bounds and planted-tree templates are absent; actual plot geometry, client planting UI, purchase handling, six-player contention, mobile performance and real persistence remain unverified.
+- Expansion purchase/coin charge was intentionally not enabled: D69 left the new price schedule OPEN. The previous 3,000,000 × 1.9^n formula must not be reused. No live economy, player profile, DataStore, product, Robux or production setting was touched.
+- Exported a focused exact v79 source delta (Config, PlantingService, PlantingServiceTests) and implementation evidence to the current GitHub branch. This is not a full Phase 1 source export and does not claim Main or every service was archived.
+
 # 2026-12-27 — Repository audit and modeler handoff review (ChatGPT / GitHub)
 
 - Read-only review of `main` after PR #94 merge (`4a4daa2a293050abe5b46837bbeb25d1d9b12bd3`): repository structure, current design/field docs, Phase 1 evidence, script registry, asset manifests, modeler reference folders, source mirror notices and GitHub workflows.
