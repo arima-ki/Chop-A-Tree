@@ -2,7 +2,7 @@
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
 updated: 2026-12-27
-authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D62
+authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D63
 ---
 
 # Field 07 — Weather and Events
@@ -92,7 +92,18 @@ Do not invent or implement those missing event rules. The recurring start cadenc
 
 ## 6. Colossal Tree Event — approved separate event classification
 
-Colossal is an event tree classification, **not** an ordinary rarity on the Common-to-Secret ladder. Under D62 it is nevertheless one selectable outcome in each biome's per-slot weighted spawn pool; its probability is specified separately for each biome in Field 03.
+Colossal is an event tree classification, **not** an ordinary rarity on the Common-to-Secret ladder. D63 removes it from the ordinary tree-slot probability table and gives it a separate hourly event trigger.
+
+### Event trigger — D63
+
+- Each live game server makes one independent **5% chance roll after every completed 60 minutes of server uptime**.
+- The roll is per server, not globally synchronized across every server in the experience.
+- If the roll succeeds and no Colossal event is active, the server begins the approved approximately **20-second warning**, then spawns one Colossal event in **Seraph Haven only**.
+- At most one Colossus event may be active per server. A successful hourly roll while one is active is discarded, not queued; the next check is at the next completed server-hour interval.
+- Colossal does not replace or consume an ordinary tree spawn slot.
+- The dedicated Seraph Haven event spawn marker and safe clearance are still required from the owner/modelers/map. Do not enable the scheduler until the location is inspected and can spawn without overlapping ordinary trees, players or old stumps.
+
+The hourly check is a probability, not a promise. After h completed hourly checks, the chance of at least one successful check is 1 − 0.95^h. At 14 checks it is about **51.2%**; at 24 checks it is about **70.8%**. The mean waiting time is **20 server-hours**, but the 90th-percentile wait is 45 hours. This is server uptime, not a worldwide shared countdown.
 
 ### Approved presentation and content
 
@@ -118,7 +129,7 @@ Approved model defaults:
 - engagement factor = **0.6**;
 - former four-player/Obsidian example = **81,000 HP**.
 
-The event is selected by the per-biome slot RNG after that slot's vacancy delay. The approved approximately 20-second warning occurs before the Colossal tree appears. The event calculates HP at spawn from the eligible players' combined damage rate, target time and engagement factor. Event eligibility follows its own approved axe-tier/biome rule, not ordinary rarity HP or income multipliers. Exact per-biome Colossal probabilities, vacancy delays and any active-event concurrency cap remain separate values/status items.
+The server calculates HP at spawn from eligible players' combined damage rate, target time and engagement factor. Event eligibility follows its own approved axe-tier/biome rule, not ordinary rarity HP or income multipliers.
 
 ### Colossal reward basis and formula (D48)
 
@@ -142,7 +153,7 @@ Eligibility:
 
 Each unique event may reward a player at most once. A player may receive rewards from later separate events again. Unique event IDs prevent duplicate claims for the same occurrence.
 
-### Colossal physical specimen — later owner override
+### Colossal physical specimen### Colossal physical specimen — later owner override
 
 The v1.4 guide originally awarded the physical Colossal specimen directly to the highest-damage contributor. The owner formally clarified the drop rule in D61:
 
@@ -161,6 +172,6 @@ Master Guide v1.4 records a 28-day season and a generic minimum 48-hour limited-
 ## 8. Sources and dependencies
 
 - Master Guide v1.4 S1, S18; §§5.6, 5.13, 8.4, 10.
-- Decisions D15, D24-D26, D29, D48, D49, D61 and D62.
+- Decisions D15, D24-D26, D29, D48, D49 and D61-D63.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — source of the ordinary-weather strike model and existing weather-luck mapping.
 - [[02 Biomes]], [[03 Trees and Specimens]], [[04 Stump Extraction and Combat]], [[08 Totems]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]].
