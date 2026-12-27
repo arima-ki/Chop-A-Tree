@@ -23,6 +23,9 @@ updated: 2026-12-27
 
 # Phase Tracker
 
+> [!history] Earlier 2026-12-27 checkpoint — D60-D62 before D63
+> This checkpoint preserves the status recorded before the D63 probability calculation. Its open numeric values and seven-outcome pool wording were superseded by the latest D63 checkpoint above.
+>
 > [!important] 2026-12-27 — D60-D62 and specification synchronization recorded
 > **Owner approvals recorded:** D60 Legendary stump lifetime is 30 seconds at every biome tier. D61 the single Colossal specimen drops approximately 1–2 meters in front of the highest-damage eligible connected contributor and remains contestable; it is not auto-granted. D62 each chopped biome tree slot immediately starts its independent vacancy timer, then rolls that biome's weighted pool (Common, Uncommon, Rare, Legendary, Mythical, Secret or Colossal Event) after the configured delay, regardless of whether the previous stump is carried, delivered or expired.
 >
