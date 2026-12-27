@@ -8,12 +8,12 @@ version: 1.4
 created: 2026-12-15
 updated: 2026-12-28
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner decisions D1-D55 and D59-D69; owner-delegated decisions D56-D58 and D63-D64 through 2026-12-28
+source: owner decisions D1-D55 and D59-D69; owner-delegated decisions D56-D58 and D63-D64; D70 expansion-price calculation candidate through 2026-12-28
 ---
 
 # Chop A Tree: Master Guide v1.4
 
-Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and D59-D68 plus delegated decisions D43/D45-D52 and D56-D58/D63-D64; D69 revises plot capacity and reaffirms free-placement planting. D60-D63 define the separate stump and tree-slot clocks, the fixed 15-second vacancy delay and six per-biome ordinary-rarity tables. D64 defines one globally synchronized 5% Colossal roll at each UTC hour boundary and six biome-native variants with local battle instances on each server. D65 approves the first-session chop-to-plant onboarding path and visible planted-tree social progression. D66 approves a public lobby floor-drop/claim sequence that players may repeat in their own order; the game does not match items or guarantee reciprocity. D67 makes successful planting of a personally return-delivered specimen the Tree Index discovery trigger. Exact lobby-drop lifecycle details remain OPEN under C52. A special first-plant size bonus remains OPEN under C50. Autumn Grove's ordinary Secret species, all Legendary/Mythical species names, Colossal timeout/next-hour cleanup, Colossal HP/fight duration and supplied map/modeler interfaces remain OPEN. D59 continues to reject physical pedestals/showcases. Earlier guide snapshots remain retired.
+Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and D59-D68 plus delegated decisions D43/D45-D52 and D56-D58/D63-D64; D69 revises plot capacity and reaffirms free-placement planting; D70 adds a progression-priced expansion schedule as a calculated candidate, with purchase handling deferred. D60-D63 define the separate stump and tree-slot clocks, the fixed 15-second vacancy delay and six per-biome ordinary-rarity tables. D64 defines one globally synchronized 5% Colossal roll at each UTC hour boundary and six biome-native variants with local battle instances on each server. D65 approves the first-session chop-to-plant onboarding path and visible planted-tree social progression. D66 approves a public lobby floor-drop/claim sequence that players may repeat in their own order; the game does not match items or guarantee reciprocity. D67 makes successful planting of a personally return-delivered specimen the Tree Index discovery trigger. Exact lobby-drop lifecycle details remain OPEN under C52. A special first-plant size bonus remains OPEN under C50. Autumn Grove's ordinary Secret species, all Legendary/Mythical species names, Colossal timeout/next-hour cleanup, Colossal HP/fight duration and supplied map/modeler interfaces remain OPEN. D59 continues to reject physical pedestals/showcases. Earlier guide snapshots remain retired.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -215,10 +215,34 @@ A late-game sink gap remains an accepted watch item (R3). If coins accumulate ex
 - Stump carry slow-down remains active on top of upgraded speed. Its exact application/formula must be reconciled with the new integrated speed curve before implementation; do not assume the old `speed × (1 - 0.04 × tier)` formula is the final D51 implementation formula.
 - Offline credit = total approved tree income × min(time away, 8 h + approved totem extension), with the existing server-side cap and balance safety.
 
-### 5.4 Plot expansion (D69)
+### 5.4 Plot expansion (D69 capacity; D70 calculated price schedule)
 Each plot starts with capacity for **8 planted trees**. There are **8 expansion upgrades**, each adding **4 trees**, for a maximum capacity of **40 planted trees per plot**. Capacity after each state: 8, 12, 16, 20, 24, 28, 32, 36 and 40.
 
-The previous 3,000,000 × 1.9^n price formula and its 10-level indexing are superseded for the revised capacity progression. New expansion prices are **OPEN** pending economy recalibration against expected player income. Do not reuse the old formula or charge for an expansion until a new price schedule is owner-approved. The previous non-integer price-rounding question is inactive until the new schedule is set.
+**D70 calculated candidate price schedule:**
+
+| Upgrade | Capacity | Expected axe stage* | Target affordability | Coin price | Added-tree payback |
+|---:|---:|---|---:|---:|---:|
+| 1 | 8 → 12 | Stone (T2) | 4 min | 240,000 | 8.0 min |
+| 2 | 12 → 16 | Stone (T2) | 4 min | 240,000 | 8.0 min |
+| 3 | 16 → 20 | Arcane (T3) | 6 min | 90,000,000 | 24.0 min |
+| 4 | 20 → 24 | Arcane (T3) | 6 min | 110,000,000 | 29.3 min |
+| 5 | 24 → 28 | Obsidian (T4) | 8 min | 23,000,000,000 | 49.1 min |
+| 6 | 28 → 32 | Supreme (T5) | 10 min | 4,100,000,000,000 | 70.0 min |
+| 7 | 32 → 36 | Amber (T6) | 12 min | 700,000,000,000,000 | 95.6 min |
+| 8 | 36 → 40 | Amber (T6) | 12 min | 790,000,000,000,000 | 107.9 min |
+
+**D70 pricing method — calculated candidate.** Use the conservative Common Small income baseline so the schedule does not depend on the still-open per-biome rarity distribution:
+- Common Small income at axe/biome tier t: `125^(t − 1)` coins per second.
+- Plot income benchmark: capacity before the upgrade × that tier's Common Small income.
+- Raw price: benchmark plot income × target affordability minutes × 60.
+- At tiers 2–5, cap the raw price at 25% of the next axe's price so a plot expansion does not crowd out the next axe. Tier 6 has no next axe, so this cap does not apply.
+- Round the resulting coin price to **two significant figures, half-up** (not banker's rounding).
+
+*The expected axe stage is a pricing reference, **not a hard unlock requirement**. The price is static. Players with stronger specimens, larger trees or mutations may afford it earlier; players with lower income may take longer. The target minutes are a balancing benchmark, not a guaranteed wait or a timer. No waiting period, Robux skip or rebirth gate is added.*
+
+The eight upgrades cost **1,494,123,200,480,000 coins in total** if all are purchased. The added-tree payback assumes all four new capacity positions are filled with Common Small trees at the stated tier; it excludes the time required to obtain and plant those trees. These figures are a calculation candidate, not playtest results.
+
+The previous 3,000,000 × 1.9^n formula and its 10-level indexing are superseded. These prices are stored as calculation/config reference data only; the purchase process, coin deduction, unlock messaging and client UI are deliberately deferred. The stage labels do not block a player from buying earlier or require an axe check.
 
 ### 5.5 Tiers
 | Tier | Biome | Tree HP | Base rate per second (Common, Small) |
@@ -328,7 +352,7 @@ Total upgrade price is **113,136,000,000 coins**. `WalkSpeed = (16 + level) + (3
 Average player: Obsidian near day 3, Supreme near day 10, Amber near day 24. The rounded prices land on day 4, day 11 and day 24 in simulation. The old claim "Amber after 24 hours of play" is retired.
 
 ### 5.11 Simulation summary (model output, not playtest data)
-Profiles: Slow (50% efficiency, 25% stumps lost, 25 min day 1 then 20 min every other day), Average (70%, 15%, 45 min then 30 min daily), Active (90%, 10%, 90 min then 60 min daily). Assumptions: biome distances 60 to 410 studs, loop times 26 to 77 s before efficiency, historical plot capacity 4 to 24 (superseded by D69's 8 to 40), offline credit capped at 8 h, buying order axe first then training and expansion up to 25% of the next axe price. All existing simulation outputs using the old capacity and old expansion prices are historical; rerun the model after the new expansion price schedule is approved.
+Profiles: Slow (50% efficiency, 25% stumps lost, 25 min day 1 then 20 min every other day), Average (70%, 15%, 45 min then 30 min daily), Active (90%, 10%, 90 min then 60 min daily). Assumptions: biome distances 60 to 410 studs, loop times 26 to 77 s before efficiency, historical plot capacity 4 to 24 (superseded by D69's 8 to 40), offline credit capped at 8 h, buying order axe first then training and expansion up to 25% of the next axe price. All earlier simulation outputs using the old capacity and old expansion prices are historical. The D70 calculation model now includes these candidate prices and a Common Small expansion-progression scenario; its results remain model outputs, not playtest data.
 
 | Axe | Slow | Average | Active |
 |---|---|---|---|
