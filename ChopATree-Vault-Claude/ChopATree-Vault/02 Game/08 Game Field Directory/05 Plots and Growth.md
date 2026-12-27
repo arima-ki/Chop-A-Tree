@@ -32,16 +32,16 @@ authority: Master Guide v1.4; Decisions D28, D36, D56, D58, D65, D69; owner clar
 
 **D70 calculated candidate expansion prices:**
 
-| Upgrade | Capacity | Expected axe stage* | Target affordability | Coin price | Added-tree payback |
-|---:|---:|---|---:|---:|---:|
-| 1 | 8 → 12 | Stone (T2) | 4 min | 240,000 | 8.0 min |
-| 2 | 12 → 16 | Stone (T2) | 4 min | 240,000 | 8.0 min |
-| 3 | 16 → 20 | Arcane (T3) | 6 min | 90,000,000 | 24.0 min |
-| 4 | 20 → 24 | Arcane (T3) | 6 min | 110,000,000 | 29.3 min |
-| 5 | 24 → 28 | Obsidian (T4) | 8 min | 23,000,000,000 | 49.1 min |
-| 6 | 28 → 32 | Supreme (T5) | 10 min | 4,100,000,000,000 | 70.0 min |
-| 7 | 32 → 36 | Amber (T6) | 12 min | 700,000,000,000,000 | 95.6 min |
-| 8 | 36 → 40 | Amber (T6) | 12 min | 790,000,000,000,000 | 107.9 min |
+| Upgrade | Capacity | Expected axe stage | Target affordability | Actual affordability | Price | Added-tree payback |
+|---:|---:|---|---:|---:|---:|---:|
+| 1 | 8 → 12 | Stone (T2) | 4.00 min | 4.00 min | 240,000 | 8.0 min |
+| 2 | 12 → 16 | Stone (T2) | 4.00 min | 2.67 min | 240,000 | 8.0 min |
+| 3 | 16 → 20 | Arcane (T3) | 6.00 min | 6.00 min | 90,000,000 | 24.0 min |
+| 4 | 20 → 24 | Arcane (T3) | 6.00 min | 5.87 min | 110,000,000 | 29.3 min |
+| 5 | 24 → 28 | Obsidian (T4) | 8.00 min | 8.18 min | 23,000,000,000 | 49.1 min |
+| 6 | 28 → 32 | Supreme (T5) | 10.00 min | 10.00 min | 4,100,000,000,000 | 70.0 min |
+| 7 | 32 → 36 | Amber (T6) | 12.00 min | 11.95 min | 700,000,000,000,000 | 95.6 min |
+| 8 | 36 → 40 | Amber (T6) | 12.00 min | 11.98 min | 790,000,000,000,000 | 107.9 min |
 
 **D70 pricing method — calculated candidate.** Use the conservative Common Small income baseline so the schedule does not depend on the still-open per-biome rarity distribution:
 - Common Small income at axe/biome tier t: `125^(t − 1)` coins per second.
@@ -53,6 +53,8 @@ authority: Master Guide v1.4; Decisions D28, D36, D56, D58, D65, D69; owner clar
 *The expected axe stage is a pricing reference, **not a hard unlock requirement**. The price is static. Players with stronger specimens, larger trees or mutations may afford it earlier; players with lower income may take longer. The target minutes are a balancing benchmark, not a guaranteed wait or a timer. No waiting period, Robux skip or rebirth gate is added.*
 
 The eight upgrades cost **1,494,123,200,480,000 coins in total** if all are purchased. The added-tree payback assumes all four new capacity positions are filled with Common Small trees at the stated tier; it excludes the time required to obtain and plant those trees. These figures are a calculation candidate, not playtest results.
+
+The actual affordability column reflects the rounded/capped final price divided by the Common Small income of the full plot at the reference axe tier. It can differ slightly from the target: upgrade 2 is lower because the next-axe priority ceiling caps its raw cost, while upgrade 5 rounds above its target. The target is a pricing benchmark, not a timer.
 
 The previous 3,000,000 × 1.9^n formula is superseded. This schedule does not implement or approve a purchase handler. Prices are static reference values; the expected axe stage is a pricing benchmark, not a purchase lock.
 
