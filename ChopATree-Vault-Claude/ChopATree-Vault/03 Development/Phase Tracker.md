@@ -5,7 +5,7 @@ tags:
   - phases
   - status
 created: 2026-12-12
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Phase Tracker
@@ -321,3 +321,17 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 - **Prior-session DataStore disclosure:** the earlier main-v44 local-copy Studio audit emitted ProfileStore's API-access diagnostic message, which the source confirms follows the `____PS` probe. That diagnostic key was not deleted or modified. The corrected candidate test run suppressed the probe and confirmed mock + NoAccess before player-profile tests.
 - No Roblox cloud save, publish, production script edit, player-profile DataStore test, purchase, receipt, Robux or visual-asset operation occurred. Main published PlaceVersion 44 remains untouched.
 - Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Phase0 Candidate Integration and Mock Isolation 2026-12-18]].
+
+
+> [!important] 2026-12-27 — Phase 1 gameplay service implementation checkpoint (isolated test place v75)
+> **Owner work order:** PlotService → TreeService/ChopService → CarryService/BatService → PlantingService/IncomeService. All four batches are installed in the isolated ChopATree_Phase0_Test (PlaceId 122381743902063, UniverseId 10787052135). Rustudio saved **PlaceVersion 75**, Edit mode, unsaved_changes=false. This was a save, not a publish. A pre-Batch-4 copy is preserved at `ChopATree_Phase0_Test_v74_Pre_PlantIncome_20261227.rbxl`.
+>
+> **Implementation:** six-slot session PlotService with automatic late-model binding; server tree registry/rarity/stat/HP/contributor logic; server SwingAxe validation; stump Dropped/Held/Stored lifecycle, pickup/drop/expiry and confirmed delivery; server bat target selection, safe zones, LOS, cooldown, immunity, ragdoll and knockback; seed/specimen validation and planting; passive income and capped offline credit. The existing Net, Data, Loader, Config and ProfileStore architecture is reused. New services are wired in Main.
+>
+> **Verification:** 16/16 affected modules compile. Fresh Edit-mode harnesses recorded **76 PASS / 0 FAIL / 0 SKIP**: PlotService 13, TreeService+ChopService 24, CarryService+BatService 21, IncomeService+PlantingService 18. The CarryService suite includes a disconnect-during-failed-delivery regression. Temporary fixtures/harnesses were removed and Config's original ModuleScript identity was restored.
+>
+> **Acceptance boundary:** these checks are fresh MOCK/STUDIO Edit-DataModel tests, not a Play test. No actual client/server transport, six-player contention, real profile save/rejoin, shutdown, offline rejoin, phone performance or live DataStore test is claimed. Map and modeler assets are not present in this test place. The implementation evidence and exact blockers are recorded in [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]].
+>
+> **Still gated:** ordinary tree spawning has no approved per-biome delay/cap or supplied templates/markers; chopping lacks approved axe reach; stump pickup lacks approved pickup distance and supplied stump/character attachments; bat range/cone and zone tags are absent; planting lacks approved reach, plot models and planted-tree templates; Seed Machine conversion remains deferred; Weather Luck ×1.5/×4/×7 odds and totem spatial radii/anchors are OPEN. The corresponding paths fail closed rather than inventing values.
+>
+> **Authority:** no new gameplay design decision was made. Approved values were implemented from the active Master Guide/field specs and owner overrides; open values remain open. No production place, profile, DataStore, purchase, product, Robux or visual asset was changed. The detailed evidence is on branch `chatgpt/phase1-services-2026-12-27`; it has not been merged.
