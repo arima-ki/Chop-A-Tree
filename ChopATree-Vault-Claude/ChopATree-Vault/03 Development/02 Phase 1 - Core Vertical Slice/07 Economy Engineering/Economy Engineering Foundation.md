@@ -6,12 +6,15 @@ tags:
   - formulas
   - simulation
 created: 2026-12-25
-updated: 2026-12-26
-status: delegated design/economy decisions finalized; model synchronization, re-run and independent acceptance pending; gameplay implementation not authorized
+updated: 2026-12-27
+status: NOT ACCEPTED — economy/model acceptance remains pending; work order paused behind owner-directed specification synchronization
 authority: Nugget Concept Master Guide v1.4; owner work-order override 2026-12-25
 ---
 
 # Economy Engineering Foundation
+
+> [!warning] Work-order precedence update — 2026-12-27
+> The original 2026-12-25 calculation-first priority and its implementation hold remain the scope of this Economy Engineering work order. On 2026-12-27 the owner issued a separate, later, bounded order authorizing the PlotService → Tree/Chop → Carry/Bat → Planting/Income backend implementation in the isolated test place. That implementation was saved as PlaceVersion 75 and is documented in [[04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]]. The owner has now placed **specification synchronization** first before further implementation. Therefore this Economy Engineering work order is **PAUSED / NOT ACCEPTED**, not cancelled or completed. The explicit 2026-12-27 service authorization does not accept the economy model, authorize coin-pack/paid-product implementation, or authorize production changes.
 
 > [!important] Owner-approved current work order — 2026-12-25
 > Prioritize the game's complete mathematical and economic foundation **before implementing the remaining gameplay systems**. This is a calculation, documentation and simulation task. It does not authorize Roblox gameplay code, Config changes, UI, asset work, place edits, publishing, monetization activation or production changes.
@@ -283,3 +286,11 @@ When two sources conflict, record the conflict. Do not silently pick the more co
 
 
 | 2026-12-26 | PR #88 MERGED / FINAL WORKFLOW REVALIDATION | Owner confirmed merge. Verified PR #88 merged into `main` at `900f827631aca81148f53edce6f70fdd3729dc5e`. Corrected push-filter workflow run [#51900396261](https://github.com/arima-ki/Chop-A-Tree/actions/runs/51900396261) completed successfully on the exact PR #88 head: Python compile PASS, 52/52 model integrity checks PASS, 50/50 repository unit tests PASS, and 200-seed candidate progression report PASS. These are repository/model checks, not Studio or LIVE gameplay evidence. Economy Engineering remains NOT ACCEPTED pending owner decision/source gaps; see [[Economy Owner Decision Review 2026-12-26]]. |
+
+
+### 2026-12-27 — Work-order priority superseded temporarily
+
+| Date | Status | Evidence |
+|---|---|---|
+| 2026-12-27 | OWNER-AUTHORIZED GAMEPLAY SERVICE EXCEPTION | The owner separately authorized a bounded implementation sequence in the isolated test place: PlotService; TreeService + ChopService; CarryService + BatService; PlantingService + IncomeService. Saved PlaceVersion 75; 16/16 compile and 76/76 Edit-harness assertions PASS. See [[04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]]. This did not satisfy the Economy Engineering acceptance gate and did not authorize monetization or production changes. |
+| 2026-12-27 | SPECIFICATION SYNCHRONIZATION NOW FIRST | The owner directed reconciliation of the Master Guide, Decisions, Field Directory, Economy documentation and active work orders before further service implementation. This work order is paused pending that synchronization and a new owner-set priority. The economic model remains NOT ACCEPTED for implementation. |
