@@ -651,8 +651,8 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
                 got[axe] = (day, round(now / 60))
             if axe < 6:
                 limit = 0.25 * AXE_PRICE[axe]
-                while exp < EXPANSIONS and len(plot) >= PLOT_START + PLOT_STEP * exp \
-                        and expansion_price(exp) <= limit and coins >= expansion_price(exp):
+                while EXPANSION_PRICES is not None and exp < EXPANSIONS and len(plot) >= PLOT_START + PLOT_STEP * exp \
+                        and expansion_price(exp) is not None and expansion_price(exp) <= limit and coins >= expansion_price(exp):
                     coins -= expansion_price(exp); exp += 1
                 while level < 6 and SPEED[level + 1][0] <= limit and coins >= SPEED[level + 1][0]:
                     coins -= SPEED[level + 1][0]; level += 1
