@@ -129,7 +129,7 @@ Notorious is awarded after **two qualifying completed thefts of the same specime
 
 Celestial is not an ordinary mutation-matrix row. It is exclusive to the Colossal event specimen and uses the fixed combined factor:
 
-**Colossal base × locked Gigantic size × Celestial factor varies by biome:** Natureroot ×37.5, Emberheart ×40.625, Cactussile ×43.75, Prismcore ×46.875, Moonveil ×50.0 and Tree of Life ×53.125 (D64). These are fixed event-specimen factors outside the ordinary-tree ×40 cap; ordinary weather, ordinary size rolls, mutation stacking and totem modifiers do not also apply.
+**Colossal base × locked Gigantic size × Celestial factor varies by biome:** The Mother Tree ×37.5, The Crimson Harvest ×40.625, The Living Oasis ×43.75, The Crystal Heart ×46.875, The Nightwing Bloom ×50.0 and Tree of Life ×53.125 (D64 values, names updated by D68). These are fixed event-specimen factors outside the ordinary-tree ×40 cap; ordinary weather, ordinary size rolls, mutation stacking and totem modifiers do not also apply.
 
 Ordinary weather mutations do not also apply to that Colossal specimen.
 
@@ -142,7 +142,7 @@ Ordinary weather mutations do not also apply to that Colossal specimen.
 | 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun |
 | 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown |
 | 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight |
-| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise | OPEN |
 
 Legendary and Mythical ordinary species names remain OPEN owner-led content. Do not invent names.
 
