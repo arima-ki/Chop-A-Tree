@@ -4,13 +4,13 @@ tags:
   - game
   - decisions
 created: 2026-12-12
-source: owner decisions D1-D55 and D59-D65; delegated decisions D56-D58 and D63-D64; 2026-12-26 finalizations recorded in Master Guide v1.4
+source: owner decisions D1-D55 and D59-D67; delegated decisions D56-D58 and D63-D64; 2026-12-26 finalizations recorded in Master Guide v1.4
 ---
 
 # Decisions
 
 > [!important] Current decision authority
-Master Guide v1.4 is the sole active design authority. D60-D65 are the current 2026-12-27 owner/delegated updates: D60-D63 settle stump/tree-slot timers and the six ordinary rarity tables; D64 defines the globally synchronized six-variant Colossal event; D65 approves the first-session onboarding path and planted-tree social-visibility direction. D58's former global spawn shares remain Tier 1 calibration weights only. D25, D41 and the superseded portions of D58 remain historical provenance, not active rules. Lobby floor-drop trading and a special first-plant size bonus are proposals only (C49/C50). Documentation does not authorize live Config, purchases, DataStore or production changes.
+Master Guide v1.4 is the sole active design authority. D60-D67 are the current 2026-12-27 owner/delegated updates: D60-D63 settle stump/tree-slot timers and the six ordinary rarity tables; D64 defines the globally synchronized six-variant Colossal event; D65 approves the first-session onboarding path and planted-tree social-visibility direction; D66 approves the public lobby floor-drop/claim concept without a paired trade service; D67 sets Tree Index qualification at successful planting by the same player who carried that specimen from biome to lobby. D58's former global spawn shares remain Tier 1 calibration weights only. D25, D41 and the superseded portions of D58 remain historical provenance, not active rules. Detailed lobby exchange lifecycle remains OPEN under C52, and the first-plant size bonus remains OPEN under C50. Documentation does not authorize live Config, purchases, DataStore or production changes.
 
 
 ## Original approvals (D1–D15; superseded rows are marked)
