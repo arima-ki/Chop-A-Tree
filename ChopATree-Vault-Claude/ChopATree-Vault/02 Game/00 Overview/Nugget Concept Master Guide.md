@@ -13,7 +13,7 @@ source: owner decisions D1-D55 and D59-D65; owner-delegated decisions D56-D58 an
 
 # Chop A Tree: Master Guide v1.4
 
-Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and D59-D67 plus delegated decisions D43/D45-D52 and D56-D58/D63-D64. D60-D63 define the separate stump and tree-slot clocks, the fixed 15-second vacancy delay and six per-biome ordinary-rarity tables. D64 defines one globally synchronized 5% Colossal roll at each UTC hour boundary and six biome-native variants with local battle instances on each server. D65 approves the first-session chop-to-plant onboarding path and visible planted-tree social progression. D66 approves a public lobby floor-drop/claim sequence that players may repeat in their own order; the game does not match items or guarantee reciprocity. D67 makes successful planting of a personally return-delivered specimen the Tree Index discovery trigger. Exact lobby-drop lifecycle details remain OPEN under C52. A special first-plant size bonus remains OPEN under C50. The Seraph Haven ordinary Secret species, Colossal timeout/next-hour cleanup, Colossal HP/fight duration and supplied map/modeler interfaces remain OPEN. D59 continues to reject physical pedestals/showcases. Earlier guide snapshots remain retired.
+Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and D59-D68 plus delegated decisions D43/D45-D52 and D56-D58/D63-D64. D60-D63 define the separate stump and tree-slot clocks, the fixed 15-second vacancy delay and six per-biome ordinary-rarity tables. D64 defines one globally synchronized 5% Colossal roll at each UTC hour boundary and six biome-native variants with local battle instances on each server. D65 approves the first-session chop-to-plant onboarding path and visible planted-tree social progression. D66 approves a public lobby floor-drop/claim sequence that players may repeat in their own order; the game does not match items or guarantee reciprocity. D67 makes successful planting of a personally return-delivered specimen the Tree Index discovery trigger. Exact lobby-drop lifecycle details remain OPEN under C52. A special first-plant size bonus remains OPEN under C50. Autumn Grove's ordinary Secret species, all Legendary/Mythical species names, Colossal timeout/next-hour cleanup, Colossal HP/fight duration and supplied map/modeler interfaces remain OPEN. D59 continues to reject physical pedestals/showcases. Earlier guide snapshots remain retired.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -102,7 +102,7 @@ D1 to D17 remain as recorded in the vault Decisions note.
 
 **Four in-world shop placements are APPROVED:** Axe Shop, Egg Shop, Speed Multiplier Shop, and Equipment Shop. Only their placement is approved. Shop interfaces, layouts, windows, screen designs and interaction presentation are NOT APPROVED. The purchase-processing functionality is approved as an engineering capability, but every item, contents list, price, and currency must be individually owner-approved unless explicitly final elsewhere in this guide. The separate Robux product catalog is not automatically a fifth physical shop; its physical placement/presentation remains OPEN.
 
-**Track and biomes.** A wooden arch (TO THE WOODS) stands at the top of the lobby, followed by a clearly defined entrance strip and six biomes in order: Mossroot Glade, Emberleaf Woods, Sunscar Dunes, Glimmervault, Moonwhisper Grove, Seraph Haven. The track entrance strip is not a valid bat-combat area. Bat attacks can target players only within biome areas.
+**Track and biomes.** A wooden arch (TO THE WOODS) stands at the top of the lobby, followed by a clearly defined entrance strip and six biomes in order: Woodland, Autumn Grove, Sandstone Valley, Crystal Peaks, Twilight Forest, Heaven's Garden. The track entrance strip is not a valid bat-combat area. Bat attacks can target players only within biome areas.
 
 **Totems.** Totems are removed from the Equipment Shop. Each biome has a hidden totem location in its area. A player who discovers the totem location may buy that biome's totem for a fixed coin price. Tier 1's initial purchase cooldown is 2 hours; higher-biome totems have longer cooldowns. Exact prices, higher-tier cooldown durations and ownership/cap rules are OPEN. Higher biomes provide better totems.
 
@@ -122,7 +122,7 @@ The slot timer continues regardless of whether the old stump remains on the grou
 
 If no valid candidate can safely fit the selected tree when the 15-second timer ends, the slot remains pending and retries only among newly valid candidates; it must never overlap or destroy a stump, shrink the model or silently substitute a smaller rarity. The map must provide enough candidate space for the maximum supported tree population. Colossal event anchors are separate, fixed positions at the far end of each home biome, in the designated clearing in front of that biome's gate; ordinary spawn candidates must exclude each Colossal arena.
 
-The ordinary roll selects exactly one of **Common, Uncommon, Rare, Legendary, Mythical or Secret**. Every one of these six categories has a non-zero chance in every biome, and each row totals exactly 100%. **Colossal is not part of this ordinary table**; it is the separate globally synchronized hourly event in S1/S18. The Seraph Haven Secret species name is now OPEN because **Tree of Life is reserved for the Seraph Haven Colossal variant**. The server owns every rarity roll and candidate-position selection, and the same table supplies actual odds and displayed odds.
+The ordinary roll selects exactly one of **Common, Uncommon, Rare, Legendary, Mythical or Secret**. Every one of these six categories has a non-zero chance in every biome, and each row totals exactly 100%. **Colossal is not part of this ordinary table**; it is the separate globally synchronized hourly event in S1/S18. The Heaven's Garden ordinary Secret species is **Icarus' Promise** under D68; **Tree of Life** remains reserved for its Colossal variant. Autumn Grove's ordinary Secret species name remains OPEN. The server owns every rarity roll and candidate-position selection, and the same table supplies actual odds and displayed odds.
 
 **S3 Chopping and participation — APPROVED rules (D43, D56).** The client sends swing intent only. The server validates equipped axe ownership/tier, cooldown, range, line of sight where applicable, tree-alive state, biome/event eligibility and payload integrity. For ordinary trees, the equipped axe must be at least one tier below the tree tier (`axeTier >= treeTier - 1`). The server derives damage from Config and applies no more than the tree's remaining HP; client-reported damage and overkill never count. A contributor qualifies at 10% of maximum tree HP, using `ceil(maximumHP × 0.10)` as the integer threshold. Only contributors still connected at reward resolution are eligible. The single initial stump award goes to the eligible connected contributor with the most server-applied damage. An exact tie goes to the contributor who first crossed the 10% threshold; a per-tree server action sequence resolves same-tick ties. A disconnected contributor receives no reward or participation credit. If no eligible connected contributor remains, the stump drops unassigned and follows normal carry/theft/expiry rules. Event-tree eligibility remains governed by its event-specific axe/biome rule. Chop echo remains DRAFT and is outside this economy decision.
 
@@ -166,14 +166,14 @@ The stump timer starts when the stump becomes Dropped/un-carried, stops while He
 
 **Six Colossal Tree Events — APPROVED (D64), event-only grade above Secret.** The six variants and all rarity/income/event-HP values are detailed in §5.13. Each UTC hour has one globally synchronized 5% chance roll. If it succeeds, the conditional variant table selects one result; every live server derives the same result and event ID and spawns its own local battle copy at the fixed home-biome event anchor. There is no per-server independent reroll and no shared cross-server health bar. The six event variants are:
 
-- Mossroot Glade — **Natureroot Symph**.
-- Emberleaf Woods — **Emberheart Sovereign**.
-- Sunscar Dunes — **Cactussile Comb**.
-- Glimmervault — **Prismcore Colossus**.
-- Moonwhisper Grove — **Moonveil Elder**.
-- Seraph Haven — **Tree of Life**, the rarest and highest-income Colossal.
+- Woodland — **The Mother Tree**.
+- Autumn Grove — **The Crimson Harvest**.
+- Sandstone Valley — **The Living Oasis**.
+- Crystal Peaks — **The Crystal Heart**.
+- Twilight Forest — **The Nightwing Bloom**.
+- Heaven's Garden — **Tree of Life**, the rarest and highest-income Colossal.
 
-Colossal is never an ordinary Common-to-Secret spawn outcome. The Seraph Haven ordinary Secret species name is OPEN; Tree of Life is reserved for the Seraph Haven Colossal. Each variant has a fixed event anchor at the far end of its biome, in front of the gate. Target projected footprint grows from 30% of usable biome area in Mossroot Glade to 40% in Seraph Haven. Owner/modelers provide the actual models, anchors and clearance; no assets or map placements are generated by AI.
+Colossal is never an ordinary Common-to-Secret spawn outcome. The Heaven's Garden ordinary Secret species name is OPEN; Tree of Life is reserved for the Heaven's Garden Colossal. Each variant has a fixed event anchor at the far end of its biome, in front of the gate. Target projected footprint grows from 30% of usable biome area in Woodland to 40% in Heaven's Garden. Owner/modelers provide the actual models, anchors and clearance; no assets or map placements are generated by AI.
 
 The approximately 20-second warning, five presentation stages (arrival, bark at 70% remaining, branches at 40%, roots at 15%, collapse), dramatic fall and visible stump beam remain. Colossal event health and fight duration remain OPEN in §5.13 and are not inferred from ordinary tree values.
 
@@ -221,12 +221,12 @@ Start with room for 4 trees. Ten expansions, each adds room for 2 trees (4 to 24
 ### 5.5 Tiers
 | Tier | Biome | Tree HP | Base rate per second (Common, Small) |
 |---|---|---|---|
-| 1 | Mossroot Glade | 50 | 1 |
-| 2 | Emberleaf Woods | 150 | 125 |
-| 3 | Sunscar Dunes | 450 | 15,625 |
-| 4 | Glimmervault | 1,350 | 1.95 million |
-| 5 | Moonwhisper Grove | 4,050 | 244 million |
-| 6 | Seraph Haven | 12,150 | 30.5 billion |
+| 1 | Woodland | 50 | 1 |
+| 2 | Autumn Grove | 150 | 125 |
+| 3 | Sandstone Valley | 450 | 15,625 |
+| 4 | Crystal Peaks | 1,350 | 1.95 million |
+| 5 | Twilight Forest | 4,050 | 244 million |
+| 6 | Heaven's Garden | 12,150 | 30.5 billion |
 
 ### 5.6 Tree and pet rarity tiers, sizes (D39, D58)
 
@@ -249,18 +249,18 @@ Secret is the highest ordinary rarity. The finalized tree HP and base-income mul
 
 | Biome tier | Biome | Delay | Common | Uncommon | Rare | Legendary | Mythical | Secret | Total |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | Mossroot Glade | 15 s | 61.000% | 25.000% | 10.000% | 3.000% | 0.900% | 0.100% | 100.000% |
-| 2 | Emberleaf Woods | 15 s | 59.942% | 25.303% | 10.425% | 3.221% | 0.995% | 0.114% | 100.000% |
-| 3 | Sunscar Dunes | 15 s | 58.892% | 25.584% | 10.848% | 3.450% | 1.097% | 0.129% | 100.000% |
-| 4 | Glimmervault | 15 s | 57.852% | 25.844% | 11.268% | 3.685% | 1.205% | 0.146% | 100.000% |
-| 5 | Moonwhisper Grove | 15 s | 56.823% | 26.083% | 11.685% | 3.926% | 1.319% | 0.164% | 100.000% |
-| 6 | Seraph Haven | 15 s | 55.803% | 26.301% | 12.098% | 4.174% | 1.440% | 0.184% | 100.000% |
+| 1 | Woodland | 15 s | 61.000% | 25.000% | 10.000% | 3.000% | 0.900% | 0.100% | 100.000% |
+| 2 | Autumn Grove | 15 s | 59.942% | 25.303% | 10.425% | 3.221% | 0.995% | 0.114% | 100.000% |
+| 3 | Sandstone Valley | 15 s | 58.892% | 25.584% | 10.848% | 3.450% | 1.097% | 0.129% | 100.000% |
+| 4 | Crystal Peaks | 15 s | 57.852% | 25.844% | 11.268% | 3.685% | 1.205% | 0.146% | 100.000% |
+| 5 | Twilight Forest | 15 s | 56.823% | 26.083% | 11.685% | 3.926% | 1.319% | 0.164% | 100.000% |
+| 6 | Heaven's Garden | 15 s | 55.803% | 26.301% | 12.098% | 4.174% | 1.440% | 0.184% | 100.000% |
 
 **Calculation method.** D58's previous Common-to-Secret values are reused only as the Tier 1 calibration weights, not as one global spawn table: B = [61, 25, 10, 3, 0.9, 0.1]. For biome tier b = 1..6, set F(b) = 1 + 0.03 × (b − 1). For rarity index r = 0..5 (Common = 0, Secret = 5), calculate rawWeight(b,r) = B(r) × F(b)^r, then normalize: P(b,r) = 100 × rawWeight(b,r) / sum(all six raw weights in biome b). The five non-Common results are rounded to 0.001 percentage point; Common is the remainder so the displayed row totals exactly 100.000%.
 
 **Server roll precision.** Store the six probabilities as integer tickets out of **100,000** (ticketCount = percentage × 1,000). Sum the ticket counts in each row and assert the total is exactly 100,000. Use one server-owned Random draw from 1 to 100,000 and cumulative ticket ranges to select one rarity. The same data source must supply the odds display. Do not run six separate percentage checks, roll on the client, or silently substitute another rarity when an approved template is missing.
 
-**Rarity chase interpretation.** A chance is per completed tree-slot replacement roll, not a guaranteed number of minutes. For an outcome with per-roll chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; the 90th-percentile roll count is ceil(log(0.10) / log(1 − p)), and the 99th percentile uses 0.01. For example, Secret is 1 in 1,000 at Mossroot Glade (p90 2,302 rolls; p99 4,603) and about 1 in 543 at Seraph Haven (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on how quickly players chop trees and how many spawn slots are active.
+**Rarity chase interpretation.** A chance is per completed tree-slot replacement roll, not a guaranteed number of minutes. For an outcome with per-roll chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; the 90th-percentile roll count is ceil(log(0.10) / log(1 − p)), and the 99th percentile uses 0.01. For example, Secret is 1 in 1,000 at Woodland (p90 2,302 rolls; p99 4,603) and about 1 in 543 at Heaven's Garden (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on how quickly players chop trees and how many spawn slots are active.
 
 **Colossal is separate.** It is not a seventh ordinary rarity and is excluded from every row above. D64 replaces the old server-local check: the one global 5% roll is derived at each exact UTC hour boundary, then a conditional six-variant table chooses the home biome. The chance of each variant per UTC hour is shown in §5.13; the six chances sum to 5%.
 
@@ -290,7 +290,7 @@ Ordinary mutation multipliers apply to the tree's base income and stack multipli
 | Crimson | ×4.00 | ×4.30 | ×4.60 | ×4.90 | ×5.20 | ×5.50 |
 | Notorious | ×1.25 | ×1.30 | ×1.35 | ×1.40 | ×1.45 | ×1.50 |
 
-The Common column is owner-approved under D24. The additional rarity-specific values are finalized under the 2026-12-26 delegation. Notorious is assigned after two qualifying completed thefts of the same specimen, subject to D57. Celestial is not an ordinary mutation-matrix row: it is exclusive to Colossal specimens. Its locked combined event factor varies by home-biome variant, from ×37.5 (Natureroot Symph) through ×53.125 (Tree of Life), as defined in §5.13 and D64; it is not one universal ×37.5 factor. These event factors remain outside the ordinary-tree ×40 cap. Weather luck remains an independent size-roll input, not a mutation income multiplier.
+The Common column is owner-approved under D24. The additional rarity-specific values are finalized under the 2026-12-26 delegation. Notorious is assigned after two qualifying completed thefts of the same specimen, subject to D57. Celestial is not an ordinary mutation-matrix row: it is exclusive to Colossal specimens. Its locked combined event factor varies by home-biome variant, from ×37.5 (The Mother Tree) through ×53.125 (Tree of Life), as defined in §5.13 and D64; it is not one universal ×37.5 factor. These event factors remain outside the ordinary-tree ×40 cap. Weather luck remains an independent size-roll input, not a mutation income multiplier.
 
 
 ### 5.8 Axes
@@ -349,7 +349,7 @@ Totems are hidden in their matching biome and purchased with coins at the discov
 | Mossroot Idol | 8,600 | +20% | 2 h | — |
 | Emberleaf Pillar | 2.4M | +30% | 3 h | — |
 | Sunscar Obelisk | 610M | +45% | 4 h | — |
-| Glimmervault Spire | 130B | +60% | 6 h | — |
+| Crystal Peaks Spire | 130B | +60% | 6 h | — |
 | Moonwhisper Shrine | 25T | +80% | 8 h | +1 h |
 | Seraph Crown | 4Qa | +100% | 12 h | +2 h |
 
@@ -364,15 +364,15 @@ Colossal is a rare, event-only tree grade **above all six ordinary rarities**. I
 
 | Biome tier | Home biome | Colossal variant | Share if a Colossal event succeeds | Actual chance per UTC hour | Colossal base-income multiplier | Final locked specimen multiplier | Target footprint of usable biome area | HP factor |
 |---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | Mossroot Glade | Natureroot Symph | 40% | 2.00% | ×3.00 | ×37.500 | 30% | ×1.00 |
-| 2 | Emberleaf Woods | Emberheart Sovereign | 25% | 1.25% | ×3.25 | ×40.625 | 32% | ×1.05 |
-| 3 | Sunscar Dunes | Cactussile Comb | 15% | 0.75% | ×3.50 | ×43.750 | 34% | ×1.10 |
-| 4 | Glimmervault | Prismcore Colossus | 10% | 0.50% | ×3.75 | ×46.875 | 36% | ×1.15 |
-| 5 | Moonwhisper Grove | Moonveil Elder | 7% | 0.35% | ×4.00 | ×50.000 | 38% | ×1.20 |
-| 6 | Seraph Haven | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** | **×1.25** |
+| 1 | Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | ×37.500 | 30% | ×1.00 |
+| 2 | Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | ×40.625 | 32% | ×1.05 |
+| 3 | Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | ×43.750 | 34% | ×1.10 |
+| 4 | Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | ×46.875 | 36% | ×1.15 |
+| 5 | Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | ×50.000 | 38% | ×1.20 |
+| 6 | Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** | **×1.25** |
 | | **Total** | | **100%** | **5.00%** | | | | |
 
-The “actual chance per UTC hour” is the global 5% chance multiplied by the conditional share. The six variants are ordered from the least rare/least valuable Colossal to the rarest/highest-income Colossal. **Tree of Life is the rarest and highest-income Colossal**, reserved for Seraph Haven. These are event variants of one Colossal grade, not additional ordinary rarities.
+The “actual chance per UTC hour” is the global 5% chance multiplied by the conditional share. The six variants are ordered from the least rare/least valuable Colossal to the rarest/highest-income Colossal. **Tree of Life is the rarest and highest-income Colossal**, reserved for Heaven's Garden. These are event variants of one Colossal grade, not additional ordinary rarities.
 
 ### Synchronized UTC roll
 
@@ -390,7 +390,7 @@ ColossalIncomePerSecond = 125^(homeBiomeTier − 1) × ColossalBaseMultiplier ×
 
 The final locked specimen multipliers are therefore ×37.5, ×40.625, ×43.75, ×46.875, ×50.0 and ×53.125. Celestial remains exclusive to the Colossal specimen. Ordinary weather mutations, ordinary size rolls, mutation stacking and totem bonuses do not additionally apply to this locked event specimen. The ordinary-tree ×40 complete-modifier cap remains unchanged for ordinary trees; Colossal uses its separately defined event formula and is not clipped by that ordinary cap. No other Colossal bonuses or passives are implied.
 
-At the current Seraph Haven Common Small base rate (125^5 = 30,517,578,125 coins/second), Tree of Life's ×53.125 locked factor is approximately **1.621 trillion coins/second**. This is an intentionally exceptional endgame value and an economy-inflation risk that must be monitored in progression simulation and playtests before release.
+At the current Heaven's Garden Common Small base rate (125^5 = 30,517,578,125 coins/second), Tree of Life's ×53.125 locked factor is approximately **1.621 trillion coins/second**. This is an intentionally exceptional endgame value and an economy-inflation risk that must be monitored in progression simulation and playtests before release.
 
 ### Colossal health and fight duration — OPEN
 
@@ -551,14 +551,14 @@ Status of every asset is Not started unless the Script Registry or an asset reco
 
 | Tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret | Hidden biome totem |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Mossroot Glade | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | Elder Mossroot | Mossroot Idol |
-| 2 | Emberleaf Woods | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | Phoenix Bough | Emberleaf Pillar |
-| 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab | Sunscar Obelisk |
-| 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus | Glimmervault Spire |
-| 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew | Moonwhisper Shrine |
-| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN | Seraph Crown |
+| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot | Mossroot Idol |
+| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN | Emberleaf Pillar |
+| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun | Sunscar Obelisk |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown | Crystal Peaks Spire |
+| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight | Moonwhisper Shrine |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN | Seraph Crown |
 
-The owner has not supplied Legendary, Mythical or Seraph Haven ordinary Secret species names. Leave those cells OPEN; do not invent species names. **Tree of Life is reserved for the Seraph Haven Colossal event variant** and must not appear in the ordinary Secret roster. Colossal event trees are separate event content, not an ordinary rarity column.
+Legendary and Mythical ordinary species names remain OPEN across all six biomes. The Autumn Grove ordinary Secret species name also remains OPEN. D68 approves these ordinary Secret names: Woodland — **The Worldroot**; Sandstone Valley — **The Sunken Sun**; Crystal Peaks — **The Shattered Crown**; Twilight Forest — **Evernight**; Heaven's Garden — **Icarus' Promise**. **Tree of Life** remains reserved for the Heaven's Garden Colossal event variant and must not appear in the ordinary Secret roster. Colossal event trees are separate event content, not an ordinary rarity column.
 
 ### 8.2 Visual standard by rarity
 
@@ -610,7 +610,7 @@ Design for the phone first, then check on PC. Baseline test phone: Infinix Smart
 For a first-time player, the intended path is:
 1. Spawn in the lobby facing the front-gate/biome entrance.
 2. Show the starter Basic Axe (the wooden starter axe), the free bat and inventory HUD immediately. Highlight the Axe slot until the player selects it and the server confirms that the axe is equipped.
-3. Show one world pointer to an available tree in Mossroot Glade. The player must complete the first chop rather than being given a free specimen.
+3. Show one world pointer to an available tree in Woodland. The player must complete the first chop rather than being given a free specimen.
 4. Guide the player to pick up and carry the stump into the lobby. The existing S6 rule automatically stores it on lobby entry.
 5. Guide the player to their assigned plot, the seed-conversion machine, and the first planting. The existing stump-to-seed conversion duration remains 3 seconds. Complete onboarding only after the server confirms the planted tree.
 6. After planting, make the hauling station the first optional exploration prompt. It is positioned on the opposite side of the seed-conversion machine. The four shops, Tree Index and Pet Index should be discovered through optional contextual tips, not a mandatory tour.
@@ -650,7 +650,7 @@ Daily/weekly goals and event-calendar framework are separate from the removed se
 Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every phase passes a baseline-phone check before exit. The repaired launch map's six visual biome groups are included in the owner-prioritized world foundation. Full gameplay behavior and polish in every biome remain separate work and are not proven by map integration.
 
 **Phases 1 to 5 in one line each.**
-- **Phase 1:** S2 to S8, S10, scripted Secret tree and rival, first-session flow, mobile HUD, with Mossroot Glade as the first playable biome. The map foundation must still contain all six repaired-map biome groups and six plots. Kill criteria (APPROVED): at the six-player-per-server playtest, stop and fix if the median tester has not completed one chop-to-plant loop in 5 minutes, fewer than half ask to keep playing after 10 minutes, fewer than half of valuable-stump carriers call the fight fair, or the Infinix Smart 9 stays under 30 FPS after one optimisation pass. Also no duplicated stumps.
+- **Phase 1:** S2 to S8, S10, scripted Secret tree and rival, first-session flow, mobile HUD, with Woodland as the first playable biome. The map foundation must still contain all six repaired-map biome groups and six plots. Kill criteria (APPROVED): at the six-player-per-server playtest, stop and fix if the median tester has not completed one chop-to-plant loop in 5 minutes, fewer than half ask to keep playing after 10 minutes, fewer than half of valuable-stump carriers call the fight fair, or the Infinix Smart 9 stays under 30 FPS after one optimisation pass. Also no duplicated stumps.
 - **Phase 2:** S4 and S5 edge cases, disconnect handling, entrance strip, rejoin saves, up to six concurrent players. No duplication or loss across all cases; griefing reports reviewed.
 - **Phase 3:** Six coin-only axes; integrated six-level permanent hauling/speed progression with fixed one-second haul interval; plot expansion; hidden biome totems; full biome gameplay kits; approved paid Speed/Coin/Luck products after D51 interaction and coin-pack grant rules are resolved; isolated test purchases; and economy re-run on measured data.
 - **Phase 4:** S1 Director, signature trees, chop echo, Greedmark beacon, weather and the launch mutations including Notorious; the Colossal Tree Event last (Should), with the Celestial mutation and the Tree of Life.
@@ -721,6 +721,8 @@ Launch candidate means phases 0 to 5 complete. Phase 6 is post-launch. Every pha
 **Evidence rule.** Record PASS / FAIL / PARTIAL / SKIP / UNVERIFIED with environment MOCK / STUDIO / LIVE and the supporting artifact. Static review, compilation, Studio Mock, owner report, and live-server observation are distinct evidence types.
 ## 12. Decisions
 
+## 12. Decisions
+
 ### 12.1 Approved decisions
 
 Earlier decisions D1–D38 remain recorded for provenance, subject to the explicit supersessions below. D39–D55 are the 2026-12-21 owner decisions; D43 and D45–D52 were finalized on 2026-12-26 under the owner's direct approval and delegated authority. D56–D58 record additional economy/gameplay values; D60–D62 are owner approvals from 2026-12-27 and D63 is the owner-delegated spawn calculation recorded on 2026-12-27:
@@ -752,6 +754,7 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | D62 | When a tree is chopped, its biome spawn slot immediately starts an independent vacancy timer. After the fixed delay for that biome, the server rolls the biome's weighted pool and replaces the tree in the same slot. The seven outcomes are Common, Uncommon, Rare, Legendary, Mythical, Secret and Colossal Tree Event. Replacement happens whether the old stump remains uncarried, is picked up, delivered, or expires; the stump timer does not control the slot timer. | OWNER-APPROVED 2026-12-27. Its lifecycle remains active; D63 fixes the delay and separates Colossal from ordinary rarity selection. |
 | D63 | Every tree spawn slot uses a fixed **15-second vacancy timer** after the server confirms its tree has been chopped and destroyed. The timer starts immediately and is independent of the old stump remaining uncarried, being picked up/carried, being delivered or expiring. At zero, the server rolls one of six ordinary rarities from the biome-specific table: Common, Uncommon, Rare, Legendary, Mythical or Secret. The six probability rows and normalized formula are in §5.6 and Field 03. Colossal was initially described as a server-local hourly event; D64 supersedes that interim interpretation with one globally synchronized UTC-hour roll and six biome-native variants. | OWNER-DELEGATED CALCULATION / DESIGN DECISION 2026-12-27. The ordinary 15-second timer and six rarity tables remain active. D64 supersedes only the initial Colossal schedule/variant interpretation. |
 | D64 | The Colossal grade consists of six biome-native variants above Secret: Natureroot Symph (Mossroot), Emberheart Sovereign (Emberleaf), Cactussile Comb (Sunscar), Prismcore Colossus (Glimmervault), Moonveil Elder (Moonwhisper), and Tree of Life (Seraph Haven). At each exact UTC hour boundary, one globally synchronized **5%** chance roll is derived from the shared UTC hour key and server-only deterministic seed; if it succeeds, conditional variant shares are 40/25/15/10/7/3%, making actual per-hour chances 2.00/1.25/0.75/0.50/0.35/0.15%. All live servers derive the same variant and global event ID but host separate local battle instances. Each variant has a fixed home-biome event anchor at the far end in front of that biome's gate; projected footprint targets are 30/32/34/36/38/40% of usable biome area. Ordinary tree replacements retain the 15-second timer but select a random valid candidate marker throughout the biome, filtered by actual model footprint and clearance; a logical slot may use a different physical marker on replacement. Mythical-tree target footprint is approximately 5–20% of usable biome ground area. Tree of Life is removed from the ordinary Seraph Haven Secret roster; its species name is OPEN. Colossal base-income multipliers ascend ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25; with locked Gigantic ×5 and Celestial ×2.5, final event specimen factors are ×37.5/×40.625/×43.75/×46.875/×50/×53.125, outside the ordinary ×40 cap. Existing D48 rewards and D61 physical specimen drop rules remain; the global UTC-hour event ID is the per-player idempotency key across server hops. Colossal HP, combat tuning and intended completion time remain OPEN and require a separate approved gameplay review. | OWNER-APPROVED DESIGN REVISION 2026-12-27. It supersedes D63's server-local/Seraph-only Colossal schedule and single Tree of Life variant. Random ordinary-marker regions, fixed event anchors, actual model footprints/clearance and event timeout/next-hour cleanup remain gated until map integration and modeler assets/interfaces are supplied. No code or assets are implemented by this documentation decision. |
+| D68 | Owner-approved biome identity and tree-name revision. Current biome names: Woodland (formerly Mossroot Glade), Autumn Grove (formerly Emberleaf Woods), Sandstone Valley (formerly Sunscar Dunes), Crystal Peaks (formerly Glimmervault), Twilight Forest (formerly Moonwhisper Grove), and Heaven's Garden (formerly Seraph Haven). Ordinary Secret names: Woodland — **The Worldroot**; Autumn Grove — **OPEN**; Sandstone Valley — **The Sunken Sun**; Crystal Peaks — **The Shattered Crown**; Twilight Forest — **Evernight**; Heaven's Garden — **Icarus' Promise**. Colossal event names, in biome order: **The Mother Tree**, **The Crimson Harvest**, **The Living Oasis**, **The Crystal Heart**, **The Nightwing Bloom**, and **Tree of Life**. Common/Uncommon/Rare names remain as currently recorded; Legendary/Mythical species names remain OPEN. This is a naming/identity revision only: D64's 5% global UTC-hour schedule, conditional shares, per-hour probabilities, base/final multipliers, footprints, event anchors, rewards and unresolved HP/timeout rules remain unchanged. The biome names do not change map appearance, GLB/source assets, biome theme/atmosphere, totem placements, tree spawn regions/markers, combat boundaries, specimens or mechanics. Modelers own all visual asset creation and placement; no models, visuals, animations or VFX are created or implemented by this decision. The selected names are approved design labels, not proof of asset or runtime integration. | OWNER-APPROVED 2026-12-27. Supersedes prior selected Secret and Colossal labels only to the stated extent; Autumn Grove Secret and all unselected rarity names remain OPEN. |
 
 D34–D38 remain active unless explicitly superseded: six fixed plots, six-player server target, repaired map-source authority and owner/modeler asset ownership. **D36 is partially superseded by D53 and D65:** D53 lifts the earlier shop-building deferral only for the four approved shop placements; D65 lifts the seed-machine and hauling-station deferral to the extent required for the first-session chop-to-plant path. D4's one-seed-machine-in-front-of-each-plot arrangement remains; the hauling station is to be placed on the opposite side of the corresponding seed machine. These assets are added to the owner/modeler schedule, not created or placed by ChatGPT. Shop interfaces remain NOT APPROVED. D38 continues to assign all visual asset creation/placement to the owner and appointed modelers. D21's egg/pet deferral is superseded by D40 only to the extent that Egg Shop is reopened and content is now OPEN for owner-led production; no egg/pet contents, pricing or acquisition method are invented here.
 
