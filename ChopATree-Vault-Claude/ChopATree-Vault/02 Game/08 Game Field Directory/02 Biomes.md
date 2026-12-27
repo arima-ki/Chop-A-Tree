@@ -82,17 +82,17 @@ These are design targets for the projected footprint against usable biome ground
 
 The physical map's exact zone boundaries must be validated against the repaired GLB in Studio. Do not make up coordinates from the archived map.
 
-## 6. Hidden biome totems
+## 7. Hidden biome totems
 
 Each biome has a hidden purchase location corresponding to the totem named in the table. A player discovers the location and purchases that biome's totem there with coins. Totems are not Equipment Shop stock.
 
 Totem price, income bonus, cooldown, personal ownership cap and offline extension are in [[08 Totems]]. Their exact world coordinates and coverage radius must be tested against the repaired map; the approved maximum of six matching-tier trees per copy is a design cap, not proof that the current geometry fits six trees inside the radius.
 
-## 7. Weather and events in biome context
+## 8. Weather and events in biome context
 
 Weather may affect the size roll of a fresh seed. This is not the same as a tree's mutation income multiplier. Bloodmoon is no longer ordinary weather: the owner redirected it on 2026-12-26 into its own recurring limited-time event, scheduled to begin exactly once per hour. Its separate pattern, appearance, event eggs, pets and player/remote behavior belong in [[07 Weather and Events]] and [[13 Eggs and Pets]]; those event details are intentionally deferred for late production.
 
-## 8. Sources and dependencies
+## 9. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§3, 5.5, 8.1.
 - [[02 Game/01 World and Content/Content Registry|Content Registry]] — species names and content status.
