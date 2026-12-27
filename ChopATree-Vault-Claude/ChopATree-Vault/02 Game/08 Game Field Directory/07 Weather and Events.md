@@ -96,14 +96,14 @@ Colossal is an event tree classification, **not** an ordinary rarity on the Comm
 
 ### Event trigger — D63
 
-- Each live game server makes one independent **5% chance roll after every completed 60 minutes of server uptime**.
-- The roll is per server, not globally synchronized across every server in the experience.
+- Initial recommendation: each live game server makes one independent **5% chance roll after every completed 60 minutes of server uptime**.
+- This is a server-local interpretation, not a confirmed worldwide schedule. Confirm server-local versus globally synchronized scope before implementation.
 - If the roll succeeds and no Colossal event is active, the server begins the approved approximately **20-second warning**, then spawns one Colossal event in **Seraph Haven only**.
-- At most one Colossus event may be active per server. A successful hourly roll while one is active is discarded, not queued; the next check is at the next completed server-hour interval.
+- Recommended initial concurrency limit: at most one **Colossal** event may be active per server. A successful hourly roll while one is active is discarded, not queued; the next check is at the next completed server-hour interval.
 - Colossal does not replace or consume an ordinary tree spawn slot.
 - The dedicated Seraph Haven event spawn marker and safe clearance are still required from the owner/modelers/map. Do not enable the scheduler until the location is inspected and can spawn without overlapping ordinary trees, players or old stumps.
 
-The hourly check is a probability, not a promise. After h completed hourly checks, the chance of at least one successful check is 1 − 0.95^h. At 14 checks it is about **51.2%**; at 24 checks it is about **70.8%**. The mean waiting time is **20 server-hours**, but the 90th-percentile wait is 45 hours. This is server uptime, not a worldwide shared countdown.
+The hourly check is a probability, not a promise. The chosen 20-second warning and event HP/reward rules do not define an event expiration/abandonment timeout; that lifecycle rule remains OPEN, because an unresolved event must not block future events forever without an owner-approved cleanup rule. After h completed hourly checks, the chance of at least one successful check is 1 − 0.95^h. At 14 checks it is about **51.2%**; at 24 checks it is about **70.8%**. The mean waiting time is **20 server-hours**, but the 90th-percentile wait is 45 hours. This is server uptime, not a worldwide shared countdown.
 
 ### Approved presentation and content
 
