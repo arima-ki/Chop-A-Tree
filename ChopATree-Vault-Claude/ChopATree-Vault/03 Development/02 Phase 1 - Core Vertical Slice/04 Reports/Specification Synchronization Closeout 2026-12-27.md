@@ -134,7 +134,7 @@ Instead:
 
 ## 6. Verification and boundaries
 
-**Repository/documentation:** each edited file was re-fetched from the working branch during the task. The Master Guide decision table and OPEN register layout were corrected in a follow-up check; duplicated Conflict Register headings were removed. A branch compare against `main` is the final repository boundary check.
+**Repository/documentation:** all writes used the current file blob SHA from the working branch. The main canonical sources (Master Guide, Decisions, Conflicts, Systems, Field Directory, Economy and Technical Architecture) were re-fetched for cross-source inspection. The Master Guide decision table/OPEN register and Conflict Register headings were corrected during follow-up checks. The final GitHub branch comparison confirms the tracked changes and base relationship.
 
 **Rustudio/code:** no fresh Rustudio source read was completed during this documentation pass because the prior Rustudio connection had timed out. The v75 service inventory and test results are taken from the earlier dated evidence report/Script Registry, not a fresh source fingerprint.
 
@@ -148,7 +148,8 @@ Instead:
 - Working branch: `chatgpt/phase1-services-2026-12-27`.
 - Base: `main` at `33ae3d34e6ee924128597c21aaecfeebf939a9a2`.
 - Main remains unchanged; this branch is unmerged and remains subject to owner review.
-- The detailed changed-file inventory and compare totals should be rechecked against the final branch head immediately before any future PR or merge.
+- Final GitHub compare: **48 commits ahead, 0 behind; 31 tracked files changed** against `main` at `33ae3d34e6ee924128597c21aaecfeebf939a9a2`.
+- `main` was not changed. The review branch remains unmerged; no PR was opened for this synchronization pass.
 
 ## 8. Next approved dependency
 
