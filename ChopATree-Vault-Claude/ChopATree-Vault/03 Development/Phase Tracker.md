@@ -54,6 +54,15 @@ created: 2026-12-12
 updated: 2026-12-27
 ---
 
+> [!important] 2026-12-27 — D66 lobby reciprocal exchange and D67 Tree Index qualification recorded
+> **D66 approved concept:** after a stump is carried into the lobby and automatically stored, its owner may public-drop that one specimen in the safe lobby; another player may claim it. Players may repeat separate one-item handoffs to reciprocate, but the game does not create paired offers, escrow, matching, prices, market listings, or a guarantee of return. The detailed drop zone, reclaim rules, claim eligibility, inventory-full behavior, lifetime/cleanup, warning UX and recovery remain OPEN under C52. This is design only, not code authorization.
+>
+> **D67 approved Index rule:** species/mutation progress is awarded only when the same player who carried a specimen from a biome into the lobby converts that same specimen to a seed and successfully plants it. A floor-drop claimant may plant an exchanged specimen for normal income but does not inherit Index eligibility. Existing Index denominator and reward milestones remain unchanged.
+>
+> **Roblox policy boundary:** Community Standards restrict off-platform secondary-market transactions for game/Marketplace virtual content; the restriction is not worded as cash-only. D66 therefore does not designate Discord or another third-party service as a transaction venue. The actual item handoff remains in Roblox; no external links/handles or off-platform directing inside the experience.
+>
+> **Phase/verification:** D66 is not part of the current Phase 1 implementation slice until C52 is fully specified. No Rustudio source, Config, DataStore, player profile, asset, product, live setting or published place was changed. No compile, Play, integration, persistence or LIVE test was run. Documentation-only changes are saved on the current working branch.
+
 # Phase Tracker
 
 > [!history] HISTORICAL — Earlier 2026-12-27 checkpoint D60-D62 before D63
