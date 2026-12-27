@@ -30,9 +30,24 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D39-D62
 | 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab | Sunscar Obelisk |
 | 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus | Glimmervault Spire |
 | 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew | Moonwhisper Shrine |
-| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Tree of Life | Seraph Crown |
+| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN | Seraph Crown |
 
-The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical, Secret**. The Legendary and Mythical tree names have not yet been supplied; keep them OPEN. The Colossal Tree Event remains a distinct event classification, not an ordinary rarity; D62 makes it a selectable event outcome in each biome's per-slot weighted spawn pool.
+The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical, Secret**. Legendary and Mythical names remain OPEN where not supplied. The Seraph Haven Secret species name is also OPEN: **Tree of Life is reserved for the Seraph Haven Colossal variant**. Colossal is a separate event-only grade above Secret, not an ordinary tree-slot outcome. The six ordinary spawn outcomes and per-biome odds remain in Field 03; the Colossal event is selected by the globally synchronized D64 UTC-hour schedule.
+
+### Six biome-native Colossal variants — APPROVED D64
+
+| Home biome | Colossal identity | Share after global Colossal success | Actual chance per UTC hour | Base-income multiplier | Final locked specimen factor | Target usable-biome footprint |
+|---|---|---:|---:|---:|---:|---:|
+| Mossroot Glade | Natureroot Symph | 40% | 2.00% | ×3.00 | ×37.500 | 30% |
+| Emberleaf Woods | Emberheart Sovereign | 25% | 1.25% | ×3.25 | ×40.625 | 32% |
+| Sunscar Dunes | Cactussile Comb | 15% | 0.75% | ×3.50 | ×43.750 | 34% |
+| Glimmervault | Prismcore Colossus | 10% | 0.50% | ×3.75 | ×46.875 | 36% |
+| Moonwhisper Grove | Moonveil Elder | 7% | 0.35% | ×4.00 | ×50.000 | 38% |
+| Seraph Haven | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** |
+
+The global Colossal trigger is 5% once per UTC hour. The variant shares are conditional on that trigger succeeding and total 100%; the actual hourly chance is 5% multiplied by the listed share. Tree of Life is the rarest, highest-income Colossal. Each variant uses a fixed event anchor at the far end of its home biome, in front of that biome's gate. This is an event anchor, not an ordinary random spawn point.
+
+The percentage is a target projected ground footprint measured against usable biome ground area, not a confirmed fit or a model volume. Actual model bounds, gate approach, attack perimeter, escape paths and mobile performance must be checked after the owner/modelers supply the six assets and the repaired map is integrated. The AI does not create the models, visuals or effects.
 
 ## Approved rarity order
 
@@ -57,7 +72,7 @@ The former uniform D58 tree spawn percentages are superseded by D62. Each biome 
 | Legendary | Visual standard and species content not yet supplied | OPEN production |
 | Mythical | Visual standard and species content not yet supplied | OPEN production |
 | Secret | Highest ordinary rarity; unique strong visual design, attributes/passive treatment and overall VFX package | OPEN by species; asset status requires verification |
-| Colossal Tree Event | Separate event hero content and one weighted spawn-pool outcome per biome slot; ~20-second tremor/beam warning, five stages (arrival, 70% bark, 40% branches, 15% roots, collapse), dramatic fall, valuable stump with column beam, Tree of Life hero model + shared Colossal kit; not an ordinary rarity tier | Final owner-approved event design and D62 pool classification; per-biome probabilities/delay OPEN; asset creation/integration/verification remain separate and must be evidenced |
+| Colossal Tree Events | Six biome-native event variants above Secret, one globally selected variant at each successful D64 UTC-hour roll; ~20-second warning, five stages (arrival, 70% bark, 40% branches, 15% roots, collapse), dramatic fall, valuable stump/column beam. Each has a fixed end-of-biome anchor; footprint targets rise from 30% to 40% of usable biome area. Tree of Life is the Seraph Haven variant and the rarest/highest-income Colossal. | Names, conditional variant shares, base-income and footprint targets APPROVED by D64; actual model dimensions, anchor positions, map fit, event HP and runtime remain separate/gated. AI does not create assets. |
 | Mutation transformation | Per-mutation visual transformation when applicable | Asset state requires verification |
 
 ## Approved shop locations and shop scope
