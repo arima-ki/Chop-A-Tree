@@ -107,11 +107,35 @@ Totems are found and purchased in their corresponding biomes, not in the Equipme
 
 Ownership is permanent and per-player, maximum two copies of each biome totem type per player. Cooldowns are personal. Each copy can affect up to six matching-tier trees in the owner's plot within its radius; overlapping same-tier copies count once per tree. The largest owned offline extension applies; extensions do not add. Full behavior and spatial-verification limits are in [[08 Totems]].
 
-## 6. Plot expansion — coin prices (D69 revision)
+## 6. Plot expansion — coin prices (D69 / D70 calculation)
 
 Each plot starts with capacity for **8 trees**. Eight expansions add **4 trees each**, for a final maximum of **40 trees per plot**.
 
-The former approved formula (3,000,000 × 1.9^n, n = 0–9) is superseded for this progression. New expansion prices are **OPEN** pending recalibration against expected player income. Do not reuse the old formula or implement a coin charge until the replacement schedule is owner-approved. Integer rounding/display rules will be defined with that replacement schedule.
+**D70 calculated candidate schedule:**
+
+| Upgrade | Capacity | Expected axe stage* | Target affordability | Coin price | Added-tree payback |
+|---:|---:|---|---:|---:|---:|
+| 1 | 8 → 12 | Stone (T2) | 4 min | 240,000 | 8.0 min |
+| 2 | 12 → 16 | Stone (T2) | 4 min | 240,000 | 8.0 min |
+| 3 | 16 → 20 | Arcane (T3) | 6 min | 90,000,000 | 24.0 min |
+| 4 | 20 → 24 | Arcane (T3) | 6 min | 110,000,000 | 29.3 min |
+| 5 | 24 → 28 | Obsidian (T4) | 8 min | 23,000,000,000 | 49.1 min |
+| 6 | 28 → 32 | Supreme (T5) | 10 min | 4,100,000,000,000 | 70.0 min |
+| 7 | 32 → 36 | Amber (T6) | 12 min | 700,000,000,000,000 | 95.6 min |
+| 8 | 36 → 40 | Amber (T6) | 12 min | 790,000,000,000,000 | 107.9 min |
+
+**D70 pricing method — calculated candidate.** Use the conservative Common Small income baseline so the schedule does not depend on the still-open per-biome rarity distribution:
+- Common Small income at axe/biome tier t: `125^(t − 1)` coins per second.
+- Plot income benchmark: capacity before the upgrade × that tier's Common Small income.
+- Raw price: benchmark plot income × target affordability minutes × 60.
+- At tiers 2–5, cap the raw price at 25% of the next axe's price so a plot expansion does not crowd out the next axe. Tier 6 has no next axe, so this cap does not apply.
+- Round the resulting coin price to **two significant figures, half-up** (not banker's rounding).
+
+*The expected axe stage is a pricing reference, **not a hard unlock requirement**. The price is static. Players with stronger specimens, larger trees or mutations may afford it earlier; players with lower income may take longer. The target minutes are a balancing benchmark, not a guaranteed wait or a timer. No waiting period, Robux skip or rebirth gate is added.*
+
+The eight upgrades cost **1,494,123,200,480,000 coins in total** if all are purchased. The added-tree payback assumes all four new capacity positions are filled with Common Small trees at the stated tier; it excludes the time required to obtain and plant those trees. These figures are a calculation candidate, not playtest results.
+
+This is a one-time, finite progression sink: the total is **1,494,123,200,480,000 coins** for a fully expanded plot. It is not intended to solve all late-game currency inflation by itself. The old 3,000,000 × 1.9^n formula is superseded. Purchase handling, server-side deduction, UI, and any hard unlock requirements are not part of this calculation task.
 
 ## 7. Tree-income equation and examples
 
