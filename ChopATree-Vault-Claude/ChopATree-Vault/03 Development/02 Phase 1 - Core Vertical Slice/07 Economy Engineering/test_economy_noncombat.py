@@ -25,7 +25,10 @@ class NonCombatEconomyTests(unittest.TestCase):
              4_100_000_000_000, 700_000_000_000_000, 790_000_000_000_000),
         )
         self.assertEqual(model.derive_expansion_prices(), model.EXPANSION_PRICES)
+        self.assertEqual(model.round_significant_half_up(22_500_000_000, 2), 23_000_000_000)
+        self.assertEqual(model.round_significant_half_up(242_500, 2), 240_000)
         self.assertEqual(sum(model.EXPANSION_PRICES), 1_494_123_200_480_000)
+        self.assertLessEqual(max(model.EXPANSION_PRICES), model.PRICE_CAP)
         self.assertEqual(model.EXPANSION_EXPECTED_AXE_TIERS, (2, 2, 3, 3, 4, 5, 6, 6))
         self.assertEqual(model.EXPANSION_TARGET_AFFORD_MINUTES, (4, 4, 6, 6, 8, 10, 12, 12))
         details = model.expansion_price_details()
