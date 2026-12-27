@@ -349,7 +349,7 @@ Totems are hidden in their matching biome and purchased with coins at the discov
 | Mossroot Idol | 8,600 | +20% | 2 h | — |
 | Emberleaf Pillar | 2.4M | +30% | 3 h | — |
 | Sunscar Obelisk | 610M | +45% | 4 h | — |
-| Crystal Peaks Spire | 130B | +60% | 6 h | — |
+| Glimmervault Spire | 130B | +60% | 6 h | — |
 | Moonwhisper Shrine | 25T | +80% | 8 h | +1 h |
 | Seraph Crown | 4Qa | +100% | 12 h | +2 h |
 
@@ -554,7 +554,7 @@ Status of every asset is Not started unless the Script Registry or an asset reco
 | 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot | Mossroot Idol |
 | 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN | Emberleaf Pillar |
 | 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun | Sunscar Obelisk |
-| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown | Crystal Peaks Spire |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown | Glimmervault Spire |
 | 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight | Moonwhisper Shrine |
 | 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise | Seraph Crown |
 
