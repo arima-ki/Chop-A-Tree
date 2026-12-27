@@ -202,14 +202,18 @@ The coin balance cap remains 9 quadrillion. If the complete paid grant does not 
 
 **Recommendation: keep your final prices for now.** Option B helps your Average player but makes casual (Slow) players much slower, and casual players are the ones who quit. Your guide already plans to re-solve prices after the first real playtest data. Amber cannot reach day 24 for an Average player anyway without breaking the 5 quadrillion price limit.
 
-## 10. Plot expansion, seeds, offline (D69 capacity revision; prices OPEN)
+## 10. Plot expansion, seeds, offline (D69 / D70)
 
-- Plot capacity: 8 starting trees, 8 expansions of +4 each, 40 maximum per plot.
-- The former expansion curve `3,000,000 × 1.9^n` for n = 0–9 is superseded and must not be reused for D69. Replacement prices require a fresh affordability/payback model based on expected income and owner approval.
+- Plot capacity: **8 starting trees**, 8 expansions of +4 each, **40 maximum** per plot.
+- D70 candidate expansion prices: `240,000; 240,000; 90,000,000; 110,000,000; 23,000,000,000; 4,100,000,000,000; 700,000,000,000,000; 790,000,000,000,000`.
+- Price basis: Common Small plot income at the expected axe stage × 4–12 target minutes × 60 seconds; 25% of the next axe price is a ceiling at tiers 2–5; round half-up to two significant figures. Full derivation and payback are recorded in Master Guide §5.4 and Field 05.
+- Expected axe tiers by expansion: `2, 2, 3, 3, 4, 5, 6, 6`; these are pricing reference stages, **not hard purchase gates**.
+- Total one-time cost for all eight expansions: **1,494,123,200,480,000 coins**.
+- The previous `3,000,000 × 1.9^n` formula is superseded. Purchase transaction/handler is deferred; values are calculation/config data only.
 - One stump makes one seed.
 - Offline: `income × smaller of (time away, 8 h + best totem extension)`.
 - Balance limit 9 quadrillion.
-- This file's earlier economy outputs that assumed 4-to-24 capacity and the former expansion curve remain historical until the model is rerun.
+- Earlier 4-to-24 simulation outputs and values using the old expansion curve remain historical; use the D70-updated model and tests for the new candidate schedule.
 
 ## 11. Still OPEN (owner-led content or unverified world inputs)
 
