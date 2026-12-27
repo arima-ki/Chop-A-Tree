@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Hauling and Speed
 tags: [game, field, hauling, speed, progression, training]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D22, D51 and 2026-12-26 owner clarification
+updated: 2026-12-27
+authority: Master Guide v1.4; Decisions D22, D51, D65 and 2026-12-26 owner clarification
 ---
 
 # Field 06 — Hauling and Speed
@@ -80,6 +80,8 @@ The approved remote rate policy is recorded in [[14 Data, Remotes, Persistence a
 
 The station itself is deferred from the current physical map batch (D36). Owner/modelers create and place it; engineering connects the system after receiving the approved asset.
 
+**D65 physical relationship:** the hauling station is to be placed on the opposite side of the seed-conversion machine. This is a relative layout requirement for owner/modeler placement, not a verified coordinate or an imported/placed asset. The first-time tutorial only points it out as an optional next exploration target after the first tree is planted.
+
 ## 6. Paid Speed product interaction
 
 Paid Speed is a separate Developer Product, **not another permanent upgrade level**.
@@ -135,5 +137,5 @@ The integrated six-level table and formulas in this page replace those legacy st
 ## 9. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] S11–S12; §§5.3, 5.9, 6.2.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D22 and D51.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D22, D51 and D65.
 - [[05 Plots and Growth]], [[09 Shops and Coin Economy]], [[10 Monetization]], [[14 Data, Remotes, Persistence and Security]].
