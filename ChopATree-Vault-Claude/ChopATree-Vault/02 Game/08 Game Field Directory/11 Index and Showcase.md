@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Index and Leaderboards
 tags: [game, field, index, collection, leaderboards]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D32-D33, D46-D47; later owner clarifications
+updated: 2026-12-27
+authority: Master Guide v1.4; Decisions D32-D33, D46-D47, D65; later owner clarifications
 ---
 
 # Field 11 — Index and Leaderboards
@@ -94,6 +94,14 @@ Free Index rewards are clipped to available room below the 9-quadrillion balance
 
 The exact final launch species/mutation denominator must be snapshotted from the approved Content Registry before implementation.
 
+
+
+### Other-player planted-tree status inspection (D65)
+
+Other players' planted trees are an intended visible social-progression surface. Visitors should be able to inspect the planted specimen's identity/rarity and its **actual server-calculated income per second**. This value is the planted tree's current effective rate, not the Tree Index's general base-income catalogue reference and not an invented market price. Seeing the planted tree does not grant ownership, inventory access or Tree Index discovery.
+
+D65 approves the information goal only. Exact inspection interaction, display treatment and range remain open for owner review and mobile testing. Do not reintroduce the rejected D59 physical pedestal/showcase system.
+
 ## 5. Pet Index presentation
 
 The Pet Index:
@@ -160,5 +168,5 @@ Do not build shop interfaces from this Index approval. Shop UI remains separatel
 ## 9. Sources and dependencies
 
 - Master Guide v1.4 S16–S17; §§5.6 and 8.5–8.7.
-- Decisions D32, D33, D46 and D47.
+- Decisions D32, D33, D46, D47 and D65.
 - [[03 Trees and Specimens]], [[04 Stump Extraction and Combat]], [[09 Shops and Coin Economy]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]], [[15 UX, Analytics and Mobile Performance]].
