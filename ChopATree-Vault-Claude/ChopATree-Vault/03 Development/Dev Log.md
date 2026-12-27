@@ -1,3 +1,15 @@
+# 2026-12-28 — D70 plot expansion pricing calculation (ChatGPT / Rustudio / GitHub)
+
+- Researched public descriptions of Grow a Garden's permanent ordered land expansions and Steal a Brainrot's rebirth-linked capacity/floor milestones. Adopted the transferable pattern only: ordered permanent capacity growth with later steps priced against broader player progression. Did not copy their currencies, rebirth/reset requirements, wait timers, Robux skips or floor rules.
+- D70 calculated candidate prices against the Chop A Tree axe/biome progression: **240K, 240K, 90M, 110M, 23B, 4.1T, 700T, 790T** for the eight +4 capacity upgrades.
+- Pricing uses fully planted Common Small baseline income, with stage anchors T2/T2/T3/T3/T4/T5/T6/T6 and target affordability of 4/4/6/6/8/10/12/12 minutes. At T2–T5 the raw cost is capped at 25% of the next axe price; Tier 6 has no next axe. Prices are rounded half-up to two significant figures. This is a pricing benchmark, not a hard axe unlock. Higher-quality specimens can make the same static price affordable sooner.
+- Total full expansion cost is **1,494,123,200,480,000 coins**. Added-tree payback ranges from 8 minutes for U1/U2 to approximately 107.9 minutes for U8, assuming all four new positions are filled with Common Small trees at the stage rate.
+- Updated the canonical Master Guide §5.4, Field 05, Field 09, Decisions (D70 calculation candidate), Economy Values, Economy Engineering Foundation and historical Simulation Results warning. The previous `3,000,000 × 1.9^n` curve is superseded.
+- Updated the calculation-only Python model to derive/check the eight prices, enforce the early next-axe affordability ceiling, and simulate expansion purchases beyond Amber for measurement only. Added tests for the exact schedule, half-up rounding, price caps and payback. No purchase transaction code, coin deduction, remote, UI, timer, Robux option, or hard progression gate was added.
+- Added the same eight prices as data-only `Config.Planting.ExpansionPrices` in the isolated test place. Rustudio Luau compile PASS; Edit DataModel formula check verified all eight prices, stage capacities, affordability and payback, and total cost.
+- **Not yet verified:** Python compilation/unit tests and the full multi-profile expansion timing simulation because GitHub Actions returned no workflow result. No Play session or live player test was run.
+- D70 numbers are a calculated candidate under the owner's request; final review/balance calibration remains open. The purchase process remains explicitly deferred.
+
 # 2026-12-28 — D69 plot capacity and free-placement implementation (ChatGPT / Rustudio / GitHub)
 
 - Owner approved D69: 8 starting planted trees; 8 expansion upgrades, each adding 4; 40 maximum per plot. Planting remains free placement on clear valid ground inside the player's own plot; no fixed planting pads. The previous 4-to-24 progression is superseded.
