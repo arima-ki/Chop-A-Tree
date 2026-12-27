@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Plots and Growth
 tags: [game, field, plots, planting, growth, income, seeds]
-updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D27-D28, D36, D56, D58, D65; owner clarifications
+updated: 2026-12-28
+authority: Master Guide v1.4; Decisions D28, D36, D56, D58, D65, D69; owner clarifications
 ---
 
 # Field 05 — Plots and Growth
@@ -13,43 +13,40 @@ authority: Master Guide v1.4; Decisions D27-D28, D36, D56, D58, D65; owner clari
 ## 1. Plot ownership and starting capacity
 
 - There are exactly six fixed plots, one per player.
-- Each plot starts with room for **4 planted trees**.
-- There are **10 expansions**.
-- Every expansion adds room for **2 more trees**.
-- Maximum capacity is therefore **24 trees per plot**.
+- Each plot starts with room for **8 planted trees**.
+- There are **8 expansions**.
+- Every expansion adds room for **4 more trees**.
+- Maximum capacity is therefore **40 trees per plot**.
 
 | Plot state | Tree capacity |
 |---|---:|
-| Starting plot | 4 |
-| After 1 expansion | 6 |
-| After 2 expansions | 8 |
-| After 3 expansions | 10 |
-| After 4 expansions | 12 |
-| After 5 expansions | 14 |
-| After 6 expansions | 16 |
-| After 7 expansions | 18 |
-| After 8 expansions | 20 |
-| After 9 expansions | 22 |
-| After 10 expansions | **24** |
+| Starting plot | 8 |
+| After 1 expansion | 12 |
+| After 2 expansions | 16 |
+| After 3 expansions | 20 |
+| After 4 expansions | 24 |
+| After 5 expansions | 28 |
+| After 6 expansions | 32 |
+| After 7 expansions | 36 |
+| After 8 expansions | **40** |
 
-Expansion n uses zero-based indexing from n = 0 through n = 9:
+The former expansion price formula (3,000,000 × 1.9^n, n = 0–9) is superseded for this revised progression. New prices are **OPEN** pending economy recalibration based on expected player income. Do not carry the old formula forward or implement a coin charge until a replacement price schedule is owner-approved.
 
-**ExpansionCost(n) = 3,000,000 × 1.9^n coins**
-
-The guide does not define whether each calculated expansion cost is rounded before display or purchase. Implementation must choose a consistent integer handling rule only after that detail is reconciled; do not silently alter the formula.
+The existing profile field `plot.expansion` already stores the expansion level. Its schema compatibility must be preserved; the current gameplay limit is 8.
 
 ## 2. Planting rules
 
-- Planting is **free placement** on clear ground within the player's own plot.
-- The server validates that the player owns the plot, owns the seed, is within valid reach and is placing it on clear valid ground.
+- Planting is **free placement** on any clear valid ground within the player's own plot; there are no fixed planting pads.
+- The server validates that the player owns the plot, owns the seed, is within valid reach and is placing it on clear valid ground inside the owned plot bounds.
 - No planting on another player's plot.
+- Capacity is a separate limit from placement position: the player may choose any valid clear location until the current capacity is reached.
 - Size is rolled exactly once when the seed is planted.
 - That size is locked to the specimen and cannot be rerolled.
 - Mutation records can coexist on one tree when the distinct mutation types are valid; duplicate copies of the same mutation type count once.
 - Under D67, planting is the Tree Index trigger only when this player is the qualifying returner for this exact specimen; a floor-drop claimant can plant for normal income but receives no Index credit from it.
 - A planted specimen's effective income tier depends on the player's highest owned axe tier (D56; see Section 6).
 
-The mobile planting interaction is tap-to-plant with a ghost preview that shows valid or invalid ground. This is a UX requirement, not proof that the client preview or server checks are implemented.
+The mobile planting interaction is tap-to-plant with a ghost preview that shows valid or invalid ground. This is a UX requirement, not proof that the client preview is implemented. The server-side free-placement validation is implemented in the isolated test-place PlantingService; map-bound integration remains unverified because owner-supplied plot models and tree templates are absent.
 
 ## 3. Seed machine and specimen conversion
 
