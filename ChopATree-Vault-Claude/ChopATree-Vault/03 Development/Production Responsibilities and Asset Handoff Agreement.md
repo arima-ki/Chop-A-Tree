@@ -37,7 +37,7 @@ This is recorded as owner decision **D38** in [[02 Game/06 Decisions and Governa
 |---|---|---|
 | Create or revise 3D models | Responsible | Not responsible |
 | Create the lobby, plots and biome visuals | Responsible | Not responsible |
-| Create shop, hauling-station and seed-machine models | Responsible; future batch | Not responsible |
+| Create approved shop buildings, six seed-conversion machines and six corresponding hauling stations | Responsible; included in the owner/modeler asset schedule under D53/D65 | Not responsible |
 | Create visual designs, materials and textures | Responsible | Not responsible |
 | Create animations and VFX | Responsible | Not responsible |
 | Import, move, arrange or place visual assets in the Roblox world | Responsible | Not responsible |
@@ -74,29 +74,26 @@ If a model has not been supplied or placed, ChatGPT must not assume it exists or
 
 ## 4. Current and future asset batches
 
-### Current world batch
+### Approved owner/modeler asset schedule
 
-Owner/modeler visual work:
-- Repaired map lobby.
-- Exactly six plot visuals (Plot_01 through Plot_06).
-- All six biome visuals.
+The current approved physical-asset schedule includes:
+- Repaired-map lobby and entrance.
+- Exactly six plot visuals: Plot_01 through Plot_06.
+- All six biome groups/visuals.
+- One seed-conversion machine in front of each plot/base, preserving D4's arrangement and the approved 3-second conversion (D65).
+- One corresponding hauling station on the opposite side of each seed-conversion machine (D65).
+- Four physical shop building placements: Axe Shop, Egg Shop, Speed Multiplier Shop and Equipment Shop (D53).
+
+**Approval boundary:** D53/D65 approve these physical placements and asset-scheduling requirements. They do not prove that the assets have been created, supplied, imported, placed, integrated or verified. Shop interfaces/windows remain NOT APPROVED. Seed-machine queue/interface details remain subject to the current field specification and owner approval.
 
 ChatGPT engineering work:
-- Six-slot server plot assignment.
-- Server-side ownership checks and gameplay interfaces.
-- Code integration after the owner/modelers place the models.
-- Technical inspection and tests of the supplied model hierarchy.
-- Mobile/runtime performance evidence after the world assets exist.
+- Six-slot server plot assignment and server-side ownership checks.
+- Draft/confirm code-facing interfaces before code depends on a supplied model.
+- Read-only inspection of model hierarchy, names, attributes, tags, interaction points, pivots, scale and collision/query setup.
+- Code integration only after the owner/modeler has supplied and placed the approved asset and the interface is confirmed.
+- Tests and mobile/runtime evidence after physical integration.
 
-### Deferred modeler-owned batch
-
-The following models are not part of the current batch:
-
-- Shops.
-- Hauling stations.
-- Seed machines.
-
-The owner will have modelers create and place these when that work is scheduled. ChatGPT will prepare or adapt the required gameplay code to the delivered models; it will not create or place the models.
+All visual creation, importing, placement and correction remain the owner/modelers' responsibility under D38.
 
 ## 5. Working rule
 
