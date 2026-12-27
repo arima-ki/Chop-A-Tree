@@ -5,7 +5,7 @@
 >
 > **Saved:** PlaceVersion **79**, Edit mode, unsaved_changes=false at checkpoint; save only, not published. No production place, real profile, DataStore key, purchase, product, Robux, map/model asset or UI was changed.
 >
-> **Verification:** Config, PlantingService, PlantingServiceTests and unchanged ProfileSchema compile **4/4 PASS**. Edit DataModel capacity progression and legacy compatibility PASS. PlantingServiceTests **12 PASS / 0 FAIL**. No Play session was started.
+> **Verification:** Config, PlantingService, PlantingServiceTests and unchanged ProfileSchema compile **4/4 PASS**. Edit DataModel capacity progression and legacy compatibility PASS. PlantingServiceTests **12 PASS / 0 FAIL**. The repository economy model/test now use the D69 8/4/8 capacity inputs, 36-vs-40 sensitivity and a disabled expansion-price schedule; GitHub Actions verification is pending. No Play session was started.
 >
 > **Still OPEN / not verified:** expansion prices and coin purchase flow; PlantReachStuds (so real PlantSeed remains fail-closed); actual plot Models/bounds, planted-tree templates, physical plot expansion geometry, client controls/preview, six-player contention, mobile performance, real save/rejoin and LIVE behavior. The old 3,000,000 × 1.9^n curve is superseded and must not be reused.
 >
