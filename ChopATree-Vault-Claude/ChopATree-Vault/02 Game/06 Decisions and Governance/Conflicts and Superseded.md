@@ -6,8 +6,8 @@ tags:
   - governance
   - reconciliation
 created: 2026-12-12
-updated: 2026-12-21
-authority: Nugget Concept Master Guide v1.4 and Decisions D39-D55
+updated: 2026-12-27
+authority: Nugget Concept Master Guide v1.4 and Decisions D39-D62
 ---
 
 # Conflicts and Superseded
@@ -36,7 +36,7 @@ Do not silently fill missing prices, odds, thresholds, formulas or behavior. Pre
 
 ## 3. Previously resolved conflicts
 
-The earlier CR1–CR19 entries were resolved under prior owner decisions D1–D38. They remain historical audit context only. Where a previous resolution conflicts with D39–D55, the 2026-12-21 decision governs.
+The earlier CR1–CR19 entries were resolved under prior owner decisions D1–D38. They remain historical audit context only. Where a previous resolution conflicts with D39–D62, the latest dated owner decision governs.
 
 Important new supersessions:
 - D21's old egg/pet deferral is superseded in part by D40: Egg Shop/name mapping approved; egg and pet content remain OPEN owner-led production.
@@ -52,31 +52,39 @@ Important new supersessions:
 
 ## 4. Active open conflicts and missing data
 
-| ID | Conflict / missing link | What is confirmed | What remains OPEN |
-|---|---|---|---|
-| C20 | Legendary stump lifetime | Common/Uncommon/Rare = 60 s; Valuable Tier 4+/event and Mythical/Secret = 20 s | Tier 4+ Legendary is Valuable and uses 20 s. Legendary from Tiers 1–3 remains unresolved because owner wording conflicted between 60 s generally and limiting that group to Common–Rare. |
-| C21 | Stump expiry and tree respawn | Expired stump disappears; source tree does not respawn | Does the biome slot remain vacant permanently, or may a different tree later spawn in that slot? |
-| C22 | Coin-pack example arithmetic | Five requested prices and 9-hour income basis | Example payouts at 322,000 coins/s do not equal 9 hours. Proposed linear table in Master Guide §6.1 awaits owner approval. |
-| C23 | Six-tier rarity weights | Common→Uncommon→Rare→Legendary→Mythical→Secret; Secret highest | Exact spawn/hatch weights and rarity-specific HP/income/pet benefit values. 0.01% Secret was an example only. |
-| C24 | Mutation multipliers | Multiplicative stacking approved; values differ by tree rarity | Complete rarity-by-mutation matrix is absent from the current repository. |
-| C25 | Hauling speed progression | Integrated permanent progression, max 6 levels, fixed 1-second haul | Exact six upgrade price/output rows, movement-speed curve, carry formula and paid-speed interaction are not represented in the old five-tier/eight-level tables. |
-| C26 | Hidden biome totems | Hidden biome locations; buy with fixed coins; Tier 1 cooldown 2 h; higher tiers better/more expensive/longer cooldown | Exact prices, per-tier cooldowns, location placement, ownership/cap and stat values. |
-| C27 | Four shop placements vs Robux catalog | Four physical placements approved: Axe, Egg, Speed Multiplier, Equipment; UI not approved | Is the Robux catalog a separate HUD/stand or another physical location? Do not assume a fifth shop building. |
-| C28 | Shop purchase authorization vs unapproved catalog | Server purchase-processing capability approved; axe prices final | Other shop item contents/prices need explicit owner approval. Shop interfaces are not approved. |
-| C29 | Global leaderboard metric definitions | Four global boards approved | Define speed metric, carried/stolen counting rule, passive-income snapshot, ties, update cadence and global storage. |
-| C30 | Colossal Tree reward eligibility and physical reward distribution | D48 now defines 10% server-applied event HP eligibility, a shared 10-minute income-based reward plus up to 20 contribution minutes, and one Celestial physical specimen for the highest eligible contributor under D43 tie rules. | RESOLVED 2026-12-26. Repeat events remain rewardable; unique event IDs enforce idempotency. |
-| C31 | S3 contribution threshold and stump award | D43 sets 10% of maximum tree HP using server-applied damage only, caps accepted damage at remaining HP, awards the single initial stump to the highest eligible connected contributor, and uses a deterministic first-threshold-crossing tie-break. | RESOLVED 2026-12-26 by explicit owner approval. Disconnect before resolution excludes reward/participation credit. |
-| C32 | Codex permissions | Combined end-to-end engineering role recorded in vault | Actual GitHub permissions and Rustudio connection/tool access must be configured and verified externally. Documentation does not grant account rights. |
-| C33 | Chop echo | Local-only playback to the triggering player; not replicated | Sound design and asset remain DRAFT. The proposed short woody resonance/echo and every-five-swings trigger require owner review. |
-| C34 | Egg Shop acquisition and paid-random boundary | Egg Shop placement and six egg names/mappings approved; egg/pet contents are OPEN owner-led production | Currency, prices, odds, acquisition method and whether any coin-funded egg outcome is randomized are not decided. Coin packs can be Robux-funded, so any future randomized egg outcome requires current Roblox paid-random-item policy review and explicit owner approval before implementation. Direct Robux egg sales are not approved. |
-| C35 | Existing paid Speed products vs D51 permanent progression | The 2×/4×/6×/8× products multiply only Speed Points earned per completed one-second haul; earned points are permanent. They do not directly multiply current movement speed, carrying speed, income or combat. | RESOLVED 2026-12-26 under delegated authority. Product creation/activation remains gated. |
-| C36 | Tree Index mutation discovery trigger and completion denominator | Species and mutation types are separate records, discovered on successful lobby delivery. Combined launch completion counts distinct species plus distinct mutation types; launch denominator is frozen and later content is versioned. Rewards are 30/60/120/240 income-minutes. | RESOLVED 2026-12-26 under delegated authority; profile-schema review and migration planning remain engineering prerequisites. |
+## 4. Resolved conflicts and current open dependencies — 2026-12-27
 
-| C37 | D45 totem ownership, caps and stacking | Per-player permanent ownership; up to two copies per biome totem; personal cooldown; up to six matching-tier trees per copy within validated coverage; same-tier overlap is non-stacking. | LOGICAL RULES RESOLVED 2026-12-26. Exact world coordinates, radius dimensions and actual coverage remain UNVERIFIED until repaired-map/Rustudio spatial inspection. |
-| C38 | D47 global leaderboard metric definitions | Permanent WalkSpeed; per-player unique stump deliveries; successful bat-hit theft deliveries subject to D57; current server-calculated planted-tree income/second. Equal scores share rank; server-owned OrderedDataStores with throttled current-income writes. | RESOLVED 2026-12-26 under delegated authority. Exact API budget and live cross-server behavior require later Studio/LIVE tests. |
-| C39 | D49 complete mutation matrix and duplicate handling | The full rarity matrix is recorded in Master Guide §5.7; distinct mutation types multiply, duplicate types count once, full rarity × size × mutation product × applicable totem modifier is capped at ×40; Celestial is event-exclusive. | RESOLVED 2026-12-26 under delegated authority. Config integration and model regression tests remain pending. |
-| C40 | D52 coin-pack payout formula and balance-cap overflow | 300 Robux equals 9 hours; each 100 Robux adds 3 income-hours; 600 coins/Robux minimum; receipt-time server income snapshot; PurchaseId-keyed pending paid remainder preserves full entitlement over the 9-quadrillion cap. | RESOLVED 2026-12-26 under delegated authority. Product IDs, purchase configuration, receipts and live grants are NOT AUTHORIZED by this documentation decision. |
-| C41 | D58 ordinary tree rarity and size probabilities | Tree weights, rarity-specific HP/income multipliers and base size distribution are finalized in Master Guide §5.6. Pet hatch probabilities and pet-benefit multipliers remain owner-led OPEN production. | TREE ECONOMY VALUES RESOLVED 2026-12-26. Pet values are intentionally not inferred. |
+The IDs below are retained for traceability. **RESOLVED** means the design rule is settled; implementation, map fit, tests or account access may still be unverified. **OPEN** means the design or required numeric input is genuinely absent. **DRAFT** means a proposal only.
+
+| ID | Topic | Current status | Current disposition / remaining work |
+|---|---|---|---|
+| C20 | Legendary stump lifetime | RESOLVED by D60 | Legendary is 30 seconds at every biome tier. This overrides the old Tier 4+ Valuable 20-second classification for Legendary only. |
+| C21 | Expired stump and source-tree slot | RESOLVED by D62 | The source tree is never restored. The same spawn slot starts its independent vacancy timer at chop and later receives a different tree/event outcome. Stump handling does not control the slot. |
+| C22 | Historical source-tree respawn wording | RESOLVED by D62 | Replacement is a new tree instance in the same slot; the original chopped tree is not restored. |
+| C23 | Tree-spawn probability model | OPEN numeric table | Each biome needs a fixed vacancy delay and seven probabilities: Common, Uncommon, Rare, Legendary, Mythical, Secret and Colossal Event. Each row totals 100%. The 15-second delay is only an example. Old global D58 probabilities are superseded for spawn selection. |
+| C24 | Rarity-specific mutation multipliers | RESOLVED by D49 | The complete matrix is in Master Guide §5.7 and Field 03. Config/model integration and regression tests remain engineering work. |
+| C25 | Permanent hauling/speed schedule | RESOLVED by D51 | Seven rows (levels 0–6), fixed one-second haul, total 113.136B, WalkSpeed curve, carry slowdown and paid Speed interaction are defined in Master Guide §5.9/§6.2 and Field 06. Code/runtime use remains unverified. |
+| C26 | Totem prices and cooldowns | RESOLVED by D45 | All six price, income, cooldown and offline-extension values are in Master Guide §5.12 and Field 08. Exact map positions/radii and actual six-tree coverage remain UNVERIFIED. |
+| C27 | Physical Robux catalog placement | OPEN | Four physical shop placements are approved; the separate Robux catalog's in-world placement/presentation is not decided. Do not assume a fifth shop building. |
+| C28 | Unapproved shop stock and interfaces | OPEN / NOT APPROVED | Shop UI is not approved. Contents and prices remain owner-approved only where explicitly final in the Master Guide/Economy. |
+| C29 | Global leaderboard metrics | RESOLVED by D47 | Permanent WalkSpeed, unique stump deliveries, qualifying completed theft deliveries and current planted-tree income/second are defined. Live OrderedDataStore behavior still requires testing. |
+| C30 | Colossal reward split and physical specimen | RESOLVED by D48 and D61 | Coin rewards go to every eligible connected contributor; one physical Celestial specimen is dropped 1–2m in front of the highest-damage eligible connected contributor and remains contestable. No automatic inventory award. |
+| C31 | Ordinary tree contribution threshold and initial stump award | RESOLVED by D43 | 10% maximum tree HP in server-applied damage; highest eligible connected contributor; deterministic threshold-crossing tie-break. |
+| C32 | GitHub/Rustudio permissions | OPEN operational verification | Project role documentation does not grant account permissions. Verify actual connectors/session access before claiming. |
+| C33 | Chop echo sound design | DRAFT | Local-only routing is approved; final trigger/sound characteristics and asset remain unapproved. |
+| C34 | Egg/pet acquisition and paid-random boundary | OPEN owner-led production | Egg names/shop are approved; contents, species, abilities, currency, prices, odds, acquisition and equip capacity are not. Any randomized purchase path needs explicit approval and current policy review. |
+| C35 | Paid Speed vs permanent speed progression | RESOLVED by D51 | Paid multipliers affect Speed Points per completed one-second haul only. No direct movement, carry, income or combat boost. Product IDs/activation remain gated. |
+| C36 | Tree Index discovery/denominator | RESOLVED by D46 | Species and mutation types are separate entries; launch denominator frozen/versioned; milestone rewards are defined. Profile schema/migration and runtime verification remain engineering tasks. |
+| C37 | Totem ownership/cap/stacking | RESOLVED logically by D45 | Per-player permanent ownership, max two copies/type, personal cooldown, max six matching-tier trees per copy, same-tier overlap counts once. Spatial coverage remains UNVERIFIED pending map inspection. |
+| C38 | Global leaderboard scoring and update policy | RESOLVED by D47 | Metrics, tie rank, server-owned OrderedDataStores and income write throttle are defined. API budget, cross-server behavior and runtime tests remain. |
+| C39 | Mutation matrix and stacking | RESOLVED by D49 | Matrix and ×40 full-product cap are defined; distinct mutation types multiply, duplicate copies count once; Celestial is Colossal-only. |
+| C40 | Coin-pack formula and cap overflow | RESOLVED by D52 | 300 Robux = 9 income-hours; each 100 Robux = 3 hours; 600 coins/Robux floor; receipt-time income snapshot; PurchaseId-keyed pending remainder. Product IDs, purchases and live grants remain unauthorized. |
+| C41 | Ordinary rarity/size data | PARTLY SUPERSEDED by D62 | D58 HP/income multipliers and base/Luck ×2 size probabilities remain. D58 uniform tree spawn percentages are superseded by D62. Pet probabilities/benefits remain OPEN. |
+| C42 | Per-slot Colossal concurrency and stump/tree spatial overlap | OPEN implementation-facing constraints | D62 permits a Colossal outcome in each biome slot roll, but no global/per-biome active-Colossal cap or final spawn-over-stump placement interface is specified. Resolve before full multi-slot event implementation. |
+| C43 | Weather size-luck distributions | OPEN numerical data | Base and Luck ×2 distributions are present. The ×1.5, ×4 and ×7 distributions need approved, complete size probability tables before those odds are displayed. |
+| C44 | Legendary/Mythical species names and content | OPEN owner-led production | Tree species names and visual requirements remain owner/modeler content; do not invent. |
+
+## 5. Reconciliation rules for supporting notes
 
 ## 5. Reconciliation rules for supporting notes
 
