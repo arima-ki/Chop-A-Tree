@@ -102,7 +102,7 @@ Do not use APPROVED as a synonym for implemented or tested.
 7. **Colossal HP and event cleanup:** health/fight duration and event timeout/next-hour cleanup remain OPEN. Keep the recurring scheduler disabled until these details and map/model interfaces are resolved.
 8. **Economy:** current 9-quadrillion cap and D49/D51/D52 values remain in Master Guide/Economy; D64 adds the six Colossal specimen income factors.
 9. **First-session onboarding and social progression (D65):** first-time players follow the axe → first-biome tree → stump pickup/delivery → plot → seed conversion → first planting route. Other players' planted trees are an intended visible status surface, with truthful rarity and passive-income information; exact inspection presentation remains open.
-10. **Lobby reciprocal exchange (D66):** a delivered and auto-stored specimen may be public-dropped in the safe lobby for another player to claim. Separate one-item handoffs may be repeated to reciprocate; there is no paired trade service, escrow, matching, price board or guarantee. Drop/claim lifecycle and safety details remain OPEN under C52; actual specimen handoffs stay inside Roblox.
+10. **Lobby Stump Floor-Drop (Reciprocal Exchange, D66):** a delivered and auto-stored stump may be public-dropped in the safe lobby for another eligible player to claim. Separate one-stump handoffs may be repeated to reciprocate; the game does not pair or match offers or guarantee a return stump. Drop/claim lifecycle details remain OPEN under C52.
 11. **Tree Index qualification (D67):** Index progress occurs only after the same player carries a specimen from biome to lobby, converts it to a seed and server-successfully plants it in their own plot. Floor-drop/claim does not transfer Index eligibility. The first-plant Large/Gigantic bonus remains OPEN under C50.
 
 ## 6. Current known OPEN items
@@ -120,7 +120,7 @@ These remain visible in the relevant field pages and Conflict Register:
 - Detailed growth-slice count/dimensions and asset-specific implementation.
 - Shop interfaces and layouts.
 - First-target availability under concurrent new joins, exact tutorial state persistence/skip/resume, route length and the full first-loop timing target.
-- Lobby floor-drop implementation details under C52: exact drop region, claim/reclaim behavior, inventory-full handling, expiry/cleanup, disconnect/rejoin recovery and mobile warning/confirmation UX. No paired trade service or off-platform settlement is specified.
+- Lobby floor-drop implementation details under C52: exact drop region, claim/reclaim behavior, inventory-full handling, expiry/cleanup, disconnect/rejoin recovery and mobile warning/confirmation UX.
 - First-plant size reward/odds (C50).
 - Runtime implementation and verification for every system; these are tracked in development/evidence records rather than claimed here.
 
