@@ -4,8 +4,8 @@ tags:
   - game
   - systems
 created: 2026-12-12
-updated: 2026-12-21
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D55
+updated: 2026-12-27
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D62
 ---
 
 # Gameplay Systems
@@ -16,15 +16,15 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D39-D55
 **Server authority:** the server validates and owns tree health, chopping, rewards, stump state, pickups, theft, bat hits, inventory, tree income, purchases, progression, discovery and persistence. Clients send intent and render server-approved state.
 
 ## S1 — Spectacle Director
-One server scheduler manages server-wide spectacles. The previously approved Signature/Colossal selection behavior remains in the Master Guide. Event trees are separate from the ordinary rarity system. The Colossal Tree Event is a fully approved separate event classification.
+The server owns Colossal event presentation and event state. A Colossal result can be selected by the per-biome tree-slot RNG pool in S2. Colossal remains a separate event classification, not an ordinary rarity.
 
-## S2 — Ordinary tree spawning
-Server-owned timed spawns. Ordinary tree and pet rarity order: **Common → Uncommon → Rare → Legendary → Mythical → Secret**. Secret is the distinct highest ordinary rarity. The former four-rarity probability/multiplier table is superseded; exact six-tier odds and rarity-specific values are OPEN. Colossal/event trees are not ordinary rarity entries.
+## S2 — Per-biome tree-slot spawning (D62)
+Each biome has server-owned spawn slots. A slot has at most one living tree. When a tree is chopped and confirmed destroyed, its vacancy clock starts immediately. After the fixed delay for that biome, the server rolls its weighted pool: Common, Uncommon, Rare, Legendary, Mythical, Secret or Colossal Tree Event. The selected new tree/event replaces the old tree in the same slot; the original source tree is never restored. The spawn proceeds whether the old stump remains on the ground, is picked up/delivered, or expires. Slot and stump timers are independent.
 
-## S3 — Chopping and contribution [DRAFT]
-The client sends swing intent. The server validates axe, cooldown, distance/range, tree state and request integrity, then applies damage and tracks contribution.
+All six per-biome delays and seven-outcome probability rows remain OPEN. The 15-second delay is an example only; each probability row must total 100%. The former uniform D58 percentages are superseded for spawn selection. Colossal's approved warning is presented before its event tree appears; Colossal is not an ordinary rarity.
 
-Owner direction: a player counts as a contributor only after reaching a specific threshold of the tree's total health/damage. The exact threshold and final owner-selection/tie rules remain DRAFT for later owner review. A player who disconnects before reward resolution is excluded from that tree's reward and participation credit entirely.
+## S3 — Chopping and contribution (D43, D56) — APPROVED
+The client sends swing intent only. The server validates axe ownership/tier, cooldown, range and tree state, then applies server-computed damage capped at remaining HP. Ordinary-tree axe eligibility is `axeTier >= treeTier - 1`. A contributor qualifies at `ceil(maximumTreeHP × 0.10)` server-applied damage. The single initial ordinary stump drops at the highest-damage eligible connected contributor; ties use first threshold crossing, then per-tree action sequence for same-tick ties. A player disconnected at reward resolution receives no stump, reward or participation credit. No client damage or overkill is counted.
 
 **Chop echo [DRAFT sound proposal]:**
 - Proposed trigger: on Tier 5–6 biome trees, after every fifth server-accepted swing by one player.
@@ -33,17 +33,17 @@ Owner direction: a player counts as a contributor only after reaching a specific
 - Do not parent a replicated sound to Workspace or broadcast the cue to other players.
 - This is a sound-design proposal, not a finalized asset or implementation contract.
 
-## S4 — Stump lifecycle
-States: Standing, Dropped, Held and Stored. One stump per player. All stump rarities remain stealable.
+## S4 — Stump lifecycle (D41, D60, D62) — APPROVED
+States: Standing, Dropped, Held and Stored. One stump per player. All stump rarities remain stealable. Stump timers are independent from tree-slot vacancy timers.
 
-**Uncarried lifetime:**
-- Common, Uncommon and Rare: 60 seconds.
-- Valuable (existing Tier 4+ or event category) and Mythical/Secret: 20 seconds.
-- Legendary from Tier 4+ biomes is Valuable and therefore uses 20 seconds. Legendary from Tiers 1–3 remains OPEN because the earlier wording grouped all Legendary with the 60-second tiers, while later wording specified only Common/Uncommon/Rare.
+- Common/Uncommon/Rare: 60 seconds.
+- Legendary, every biome tier: **30 seconds** (D60).
+- Mythical/Secret: 20 seconds.
+- Colossal/event stump: 20 seconds.
 
-The timer begins immediately when a stump becomes Dropped/un-carried. Picking it up stops the timer. Every subsequent drop starts a fresh full timer. Carried time does not count. On expiry the stump disappears and its source tree does not respawn. Whether the biome spawn slot can later be replenished by a different tree remains OPEN.
+The stump timer starts on Dropped/un-carried, pauses while Held/carried, and resets to a full category lifetime on every later drop. Bat-hit, death, disconnect and out-of-bounds drops use the same behavior. On expiry the stump is destroyed; its source tree does not return. The independent spawn-slot timer still proceeds and may already have produced a replacement tree. The previous stump, if still uncarried, remains a separate object.
 
-Bat hit, death, disconnect and out-of-bounds drops all start/restart the timer. A different player's later pickup after a bat-hit drop is a theft; death/disconnect are not thefts. Server validates all state transitions and valid-ground placement.
+A different player's pickup after a bat-hit drop is theft; death/disconnect are not thefts. All state changes, placement and expiry are server-owned.
 
 ## S5 — Bat combat
 A player may target any other valid player they can see inside a biome, not only a stump carrier. The target may be carrying a stump or not. Lobby and entrance strip are safe; entering a biome ends lobby immunity. Line-of-sight validation is required.
@@ -61,37 +61,29 @@ Future conversion system: preserve approved stump-to-seed provenance and current
 ## S8 — Plots, planting and shovel
 Six fixed plots, one owner per plot. Server validates planting ownership, clear ground and placement. The shovel destroys a planted tree and returns nothing. No storage. Discovery history is independent of inventory and planted specimens.
 
-## S10 — Tree income
-Trees produce passive coins per second. Server calculates total plot income and saved/offline accrual. Mutation multipliers stack multiplicatively on the affected tree's base income. The complete rarity-by-mutation matrix is still required before Config implementation.
+## S10 — Tree income (D49, D56)
+Trees produce passive coins per second. Server calculates total plot income and saved/offline accrual. Income uses the lower of the planted tree's own tier and the player's highest owned axe tier. The full rarity-by-mutation matrix is recorded in Master Guide §5.7 and Field 03; distinct mutation types multiply, duplicate copies count once, and the full rarity × size × mutation product × applicable totem modifier is capped at ×40. Config integration and runtime verification remain engineering tasks.
 
-## S11 — Hauling Station and permanent speed progression
-Fixed haul interval: exactly 1.0 second. Integrated permanent speed progression: maximum 6 upgrade levels. Run Multiplier/Speed Points are not a separate upgrade track. Upgrades affect normal movement, progression/haul output and carrying movement; stump carry slow-down remains active.
+## S11 — Hauling Station and permanent speed progression (D51) — APPROVED
+Fixed haul interval: exactly 1.0 second. Integrated permanent progression has levels 0–6; final prices, Speed Points per haul, base WalkSpeed, permanent WalkSpeed curve and 4%-per-stump-tier carry slowdown are in Master Guide §5.9 and Field 06. The old five-station/eight-Run-Multiplier model is superseded. Implementation and physical station asset remain separate status items.
 
-The owner says the six upgrade prices are final, but the current legacy tables contain five station tiers and eight Run Multiplier levels, not the final six-level schedule. Exact six-level costs, output values and movement/carry formula must be entered from the owner's final source before use.
-
-## S12 — Paid speed products
-Reconcile the existing Robux Speed products against the new permanent six-level progression before creating UI, Config or product grants. The existing receipt safeguards remain mandatory. No paid effect may bypass server authority.
+## S12 — Paid Speed products (D51) — DESIGN APPROVED
+Existing 2×/4×/6×/8× tiers multiply Speed Points earned per completed one-second haul only. Earned points are permanent. They do not directly multiply WalkSpeed, carrying speed, income, damage or combat. Product IDs, UI, activation and live grants remain gated.
 
 ## S13 — Shops and purchase capability
 Four physical shop placements are approved: **Axe Shop, Egg Shop, Speed Multiplier Shop and Equipment Shop**. Shop interfaces/windows are not approved. Server-side purchase processing is approved as a capability: resolve item and price on the server, validate eligibility/funds, deduct and grant without yielding or trusting client-supplied values. Item catalogs and prices require owner review unless specifically marked final in the Master Guide.
 
-## S14 — Totems
-Totems are hidden inside their corresponding biome areas, not sold in the Equipment Shop. Finding the location allows purchase for a fixed coin cost. Tier 1 buy cooldown starts at 2 hours; higher biomes have better totems, higher prices and longer cooldowns. Exact prices, higher-tier cooldowns, locations, ownership caps and final stat values are OPEN. Existing size luck/mutation chance remain removed.
+## S14 — Totems (D45) — LOGIC AND VALUES APPROVED
+Totems are hidden biome purchases, not Equipment Shop stock. All six prices, income bonuses, purchase cooldowns and offline extensions are in Master Guide §5.12 and Field 08. Ownership is permanent/per-player, max two copies per totem type, personal cooldown, up to six matching-tier trees per copy, same-tier overlap counts once. Exact map positions/radii and actual coverage remain UNVERIFIED pending spatial validation. Size luck and mutation chance remain removed.
 
-## S15 — Mutations and weather
-Multiple mutations may coexist on one tree. Each mutation multiplier applies to base tree income; multiple multipliers multiply each other (not add). Values vary by tree rarity. The complete rarity-by-mutation matrix is missing from the current source and must be supplied before implementation. Weather luck is separate from mutation income multipliers.
+## S15 — Mutations and weather (D49) — MUTATION VALUES APPROVED
+Distinct mutation types may coexist and multiply; duplicate copies of the same type count once. The full rarity-specific matrix and ×40 complete-product cap are in Master Guide §5.7 and Field 03. Celestial is exclusive to the Colossal event specimen. Weather luck is a separate size-roll input; base and Luck ×2 size tables are published, while ×1.5/×4/×7 distributions remain OPEN.
 
-## S16 — Tree Index and Pet Index
-Tree Index records species and mutation discoveries, persistent first-discovery timestamps, and lifetime collection state. Index/collection rewards at 25%, 50%, 75% and 100% are approved; reward contents and milestone denominator need values. Pet Index presentation is approved, but pet contents/designs/abilities/passives remain open for owner-led production.
+## S16 — Tree Index and Pet Index (D46) — TREE INDEX RULES APPROVED
+Species and mutation types are separate discovery entries recorded on successful lobby delivery. The launch denominator is frozen/versioned, and rewards at 25/50/75/100% are 30/60/120/240 reward-income minutes. Pet Index presentation is approved; pet contents/designs/abilities/passives, acquisition and values remain owner-led OPEN production. Profile-schema/migration review and runtime verification remain.
 
-## S17 — Global leaderboards
-Four global boards:
-1. Most speed.
-2. Most stumps carried.
-3. Most stumps stolen.
-4. Highest total passive income (coins per second).
-
-No server challenges for now. Exact metric definitions, tie-breaking, update cadence and global persistence mechanism are OPEN. Keep daily/weekly goals separate; they are not leaderboard challenges.
+## S17 — Global leaderboards (D47) — METRICS APPROVED
+Four permanent boards: permanent WalkSpeed; unique stump IDs successfully delivered; qualifying bat-hit thefts successfully delivered subject to D57; current server-calculated planted-tree income per second excluding offline extensions. Equal scores share rank. Permanent counters update only on increase; income writes are throttled to at most one per player per 60 seconds plus join/leave reconciliation. Server-owned OrderedDataStores are the design. Runtime and cross-server behavior remain unverified. No server challenges or seasonal reset.
 
 ## S18 — Colossal Tree Event
 Fully APPROVED and final as a separate event classification, never an ordinary Common–Secret rarity. Final presentation/content (details governed by Master Guide v1.4 §S18):
@@ -102,7 +94,7 @@ Fully APPROVED and final as a separate event classification, never an ordinary C
 - One Tree of Life hero model and one shared Colossal kit; no per-biome hero variants.
 - Existing event HP model uses eligible combined DPS × target time × engagement factor.
 
-Rewards are shared among participants, with individual bonuses based on relative contribution. Repeat completions can reward the same player again. Numeric reward/bonus values and eligibility threshold await updated progression/economy balance. **OPEN:** whether the physical Colossal stump/specimen and Celestial mutation are shared to all eligible participants or remain winner-only, due to the earlier winner-stump rule.
+Rewards are shared among eligible participants with individual contribution bonuses; the approved 10% event HP threshold, 10 shared income-minutes, up to 20 contribution minutes and idempotent repeat-event rule are in Master Guide §5.13/Field 07. The single Celestial physical specimen drops approximately 1–2 meters in front of the highest-damage eligible connected contributor and remains contestable; it is not auto-awarded. Exact per-biome spawn probabilities/delays and Colossal concurrency cap remain OPEN.
 
 ## S19 — Eggs and pets
 Egg Shop inclusion and placement are approved. Egg names/mapping:
