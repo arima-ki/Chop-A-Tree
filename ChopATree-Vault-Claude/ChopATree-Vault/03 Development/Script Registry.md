@@ -2,7 +2,7 @@
 title: Script Registry
 tags: [development, scripts, registry]
 created: 2026-12-13
-updated: 2026-12-18
+updated: 2026-12-27
 ---
 
 # Script Registry
@@ -174,3 +174,30 @@ This is not adopted into the main experience. Main v44 remains untouched, `Playe
 **Open contract/readiness items:** Master Guide v1.3 includes `luckBoost` in the v2 profile field list, but the current template has no `luckBoost` and the guide does not fully define its exact saved shape. The candidate's actual `Players.MaxPlayers` has now been set to 6 and verified by a Studio test; no six-client test or published-place setting change was performed. Workspace has no map/plot models; gameplay and Phase 1 acceptance remain open. Real receipt cross-server idempotency and Creator Hub delivery remain unverified.
 
 **Candidate-only status:** the final `.rbxl` was reopened and saved in place; Rustudio confirms Edit mode, 1,333 instances and `unsaved_changes=false`. It remains a local Android/Rustudio file with `roblox_place=null`; no cloud save or publish. Main v44 and GitHub main code are unchanged. Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]].
+
+
+## 2026-12-27 — Isolated test-place Phase 1 gameplay services (PlaceVersion 75)
+
+**Current observed Rustudio Edit DataModel:** ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, saved PlaceVersion 75. These are present in the test place and started through Main/Loader. The table records installation/compile/test evidence, not proof of Play or asset integration.
+
+| Studio path | Type / role | Current implementation and evidence |
+|---|---|---|
+| ServerScriptService.Server.PlotService | ModuleScript; six-slot session plot allocation | Six fixed IDs, player-to-plot ownership, automatic late model binding, duplicate model fail-closed. 13/13 fresh harness assertions PASS. |
+| ServerScriptService.Server.TreeService | ModuleScript; tree registry, rarity/stat math, HP and contribution tracking | Six rarity weights/formulas, registered tree identity, server damage/HP and D43 contributor resolution. Ordinary spawn remains disabled pending approved delays/caps and supplied spawn assets. |
+| ServerScriptService.Server.ChopService | ModuleScript; SwingAxe validation/damage | Uses Net, owned/equipped axe, D56 minimum axe tier, registered tree state, server cooldown, distance and LOS; server calculates damage. Real requests fail closed while AxeRangeStuds is absent. |
+| ServerScriptService.Server.CarryService | ModuleScript; stump state machine and delivery | Dropped/Held/Stored, pickup/drop/expiry, one holder, lifecycle recovery, confirmed inventory save. Requires pickup distance, tags, owner stump templates and carry attachments. 12/12 fresh regression assertions PASS. |
+| ServerScriptService.Server.BatService | ModuleScript; server bat combat | Server-selected valid target, zones, LOS, cooldown, immunity, ragdoll/knockback. Requires approved range/cone, zone tags and owner Bat tool. 9/9 fresh assertions PASS. |
+| ServerScriptService.Server.PlantingService | ModuleScript; owned-plot specimen planting | Validates Seed-status specimen, ownership, capacity, reach, clear ground and template; locks size and transfers specimen ID to plot.planted. Requires PlantReachStuds, actual plot models and supplied templates. 8/8 fresh assertions PASS. |
+| ServerScriptService.Server.IncomeService | ModuleScript; passive/offline tree income | Server formula, highest-owned axe tier, mutation/size/rarity modifiers, ×40 cap, fractional remainder, 8–10-hour offline limit and nine-quadrillion coin cap. 10/10 fresh assertions PASS. Actual totem spatial modifier is not connected. |
+| ServerScriptService.Server.Main | Script; Loader bootstrap | Requires Net, PlotService, Data, Analytics, ReceiptService, TreeService, ChopService, CarryService, BatService, IncomeService and PlantingService. Compile PASS. |
+| ServerScriptService.Server.Tests.PlotServiceTests | ModuleScript | 13 PASS / 0 FAIL / 0 SKIP. |
+| ServerScriptService.Server.Tests.TreeServiceTests | ModuleScript | Part of Tree+Chop suite; tree checks passed. |
+| ServerScriptService.Server.Tests.ChopServiceTests | ModuleScript | Part of Tree+Chop suite; chop checks passed. |
+| ServerScriptService.Server.Tests.CarryServiceTests | ModuleScript | 12 PASS / 0 FAIL / 0 SKIP. Includes failed-save/disconnect drop regression. |
+| ServerScriptService.Server.Tests.BatServiceTests | ModuleScript | 9 PASS / 0 FAIL / 0 SKIP. |
+| ServerScriptService.Server.Tests.IncomeServiceTests | ModuleScript | 10 PASS / 0 FAIL / 0 SKIP. |
+| ServerScriptService.Server.Tests.PlantingServiceTests | ModuleScript | 8 PASS / 0 FAIL / 0 SKIP. |
+
+**Combined evidence:** affected Config/Main/services/tests compile 16/16; fresh Edit-harness checks total 76 PASS / 0 FAIL / 0 SKIP. No Play, live DataStore, real profile save/rejoin, client remote transport or mobile performance test was performed. Asset and numeric gates are listed in [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]].
+
+The owner/modelers still own all visual assets. No models, map geometry, UI, animations or VFX were created/modified by ChatGPT. The place was saved, not published. This registry update is on branch `chatgpt/phase1-services-2026-12-27`, not merged to main.
