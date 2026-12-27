@@ -105,8 +105,8 @@ Do not use APPROVED as a synonym for implemented or tested.
 
 These remain visible in the relevant field pages and Conflict Register:
 - Safe physical separation between ordinary tree-spawn positions and stump-drop positions; approved tree templates and exact spawn-marker interfaces.
-- Dedicated Seraph Haven Colossal event marker/clearance, plus confirmation of server-local versus globally synchronized hourly checks.
-- Legendary and Mythical ordinary tree species names.
+- Dedicated Seraph Haven Colossal event marker/clearance; confirmation of server-local versus globally synchronized hourly checks; and an event timeout/abandonment cleanup rule.
+- Legendary and Mythical ordinary tree species names, plus owner clarification on the shared “Tree of Life” display name between the Seraph Haven Secret and Colossal event.
 - Egg contents/acquisition/currency/prices/odds; pet species, abilities/passives, hatch odds and equip capacity.
 - Bloodmoon event duration, server synchronization, phases, event egg/pet contents, remote details and event reward rules.
 - Whether Seasons and daily/weekly goals are launch features; objectives, reset timing and reward catalogue where not yet defined.
