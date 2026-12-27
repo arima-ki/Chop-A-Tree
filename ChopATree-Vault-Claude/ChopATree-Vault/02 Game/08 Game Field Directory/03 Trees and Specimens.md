@@ -44,7 +44,7 @@ Every ordinary category has a non-zero probability in all six biomes. The Legend
 
 A per-roll chance is not a guaranteed wait time. For chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; p90 rolls are ceil(log(0.10) / log(1 − p)), and p99 uses 0.01. Secret is 1 in 1,000 in Mossroot Glade (p90 2,302 rolls; p99 4,603) and about 1 in 543 in Seraph Haven (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on chop speed and number of active slots.
 
-**Colossal event is separate.** It is excluded from the six ordinary probability rows. A separate 5% check runs at every completed 60-minute interval of each live server, and a successful trigger may start a Colossal event in Seraph Haven only. See [[07 Weather and Events]].
+**Colossal event is separate.** It is excluded from the six ordinary probability rows. One globally synchronized 5% roll is evaluated at each UTC hour boundary; if successful, a conditional six-variant table chooses one home-biome Colossal. See [[07 Weather and Events]].
 
 ### Randomized ordinary spawn position and model clearance (D64)
 
