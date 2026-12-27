@@ -1,3 +1,12 @@
+# 2026-12-27 — D65 asset-schedule correction to D36 (ChatGPT / GitHub)
+
+- D65 partially supersedes D36's original asset deferral: the owner/modeler schedule now includes one seed-conversion machine in front of each plot/base under D4 and the corresponding hauling station on the opposite side, as required for the approved first-session chop-to-plant path.
+- D53's four shop building placements remain scheduled by the owner/modelers; shop UI remains not approved. D38 continues to reserve all model creation/import/placement to the owner and appointed modelers.
+- Updated Master Guide §8.3/§11.1, Decisions D36/D65 supersession, Conflicts C49 references, Field05/Field06, Phase 1 implementation plan, Phase Tracker and Content Registry. Existing machine conversion duration remains 3 seconds; no system values changed.
+- No assets were created/placed or verified. No Rustudio code, Config, place, DataStore, player profile, product, purchase or live-player state was changed. No compile, Play, integration, save or publish was performed.
+
+---
+
 # 2026-12-27 — D65 first-session onboarding, social progression and documentation reconciliation (ChatGPT / GitHub)
 
 - Recorded D65 as an owner-approved design direction: first-time lobby spawn facing the biome gate; visible starter Basic/wooden axe, free bat and inventory; highlighted Axe selection with server-confirmed equip; one pointer to the first available Mossroot tree; required chop, stump pickup/carry and existing lobby auto-storage; plot → existing 3-second seed conversion → first planting; tutorial completes only after server-confirmed planting.
