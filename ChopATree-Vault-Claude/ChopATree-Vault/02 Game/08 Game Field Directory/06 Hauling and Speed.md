@@ -78,9 +78,7 @@ The slowdown is calculated on the current permanent WalkSpeed. It does not alter
 
 The approved remote rate policy is recorded in [[14 Data, Remotes, Persistence and Security]]. One training session per station/player lifecycle must be enforced; client timing must not award extra cycles.
 
-The station itself is deferred from the current physical map batch (D36). Owner/modelers create and place it; engineering connects the system after receiving the approved asset.
-
-**D65 physical relationship:** the hauling station is to be placed on the opposite side of the seed-conversion machine. This is a relative layout requirement for owner/modeler placement, not a verified coordinate or an imported/placed asset. The first-time tutorial only points it out as an optional next exploration target after the first tree is planted.
+**D36 deferral superseded in part by D65:** the hauling station is now included in the owner/modeler asset schedule because it is the first optional exploration point after the first planted tree. Owner/modelers create and place the corresponding station on the opposite side of the plot's seed-conversion machine. This is an approved relative placement requirement, not a verified coordinate or an imported/placed asset. Engineering inspects the supplied station and confirmed interface before connecting the system. The first-time tutorial only points it out as an optional next exploration target after the first tree is planted. Exact transforms, supplied model hierarchy and asset readiness remain unverified; no AI asset creation or placement is authorized.
 
 ## 6. Paid Speed product interaction
 
