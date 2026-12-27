@@ -807,3 +807,24 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 
 
 - **Economy integration closeout — 2026-12-26:** Owner confirmed PR #88 merged. Verified merge commit `900f827631aca81148f53edce6f70fdd3729dc5e`. The corrected workflow branch filter was revalidated by successful run [#51900396261](https://github.com/arima-ki/Chop-A-Tree/actions/runs/51900396261) on the exact PR #88 head: Python compile PASS, 52/52 integrity checks PASS, 50/50 unit tests PASS, and 200-seed candidate report PASS. This does not prove Studio/LIVE gameplay or accept the economy. Prepared [[Economy Owner Decision Review 2026-12-26]] covering D43 and D45–D52; D50 is already approved. No Roblox scripts, Config, place, DataStore, products, purchases, assets or published version changed.
+
+
+## 2026-12-27 — Phase 1 gameplay services implemented in isolated test place
+
+Owner-directed sequence completed in the Android Rustudio Edit DataModel: PlotService; TreeService and ChopService; CarryService and BatService; PlantingService and IncomeService. Test place PlaceId 122381743902063 / UniverseId 10787052135 saved as PlaceVersion 75, unsaved_changes=false. No publish or Play session.
+
+### Source changes
+- Config: approved rarity/stat values, stump timers, bat cooldown/immunity/knockback baseline, size distributions (Luck ×1/×2), mutation-by-rarity matrix, totem economic/extension values and income caps.
+- Runtime: PlotService, TreeService, ChopService, CarryService, BatService, PlantingService and IncomeService; Main updated to require the services through the existing Loader.
+- Tests: PlotServiceTests, TreeServiceTests, ChopServiceTests, CarryServiceTests, BatServiceTests, IncomeServiceTests and PlantingServiceTests.
+- Existing v2 profile fields are reused. No schema version change, Data module rewrite, production store/key change or per-tick DataStore write.
+
+### Verification
+- Luau compiler: 16/16 affected Config, Main, service and test modules PASS.
+- Fresh Edit-mode harness totals: Plot 13/13; Tree+Chop 24/24; Carry+Bat 21/21; Income+Planting 18/18. Total 76 PASS / 0 FAIL / 0 SKIP.
+- Temporary Models/Parts, cloned Config modules and harness folders were removed. Original Config ModuleScript identity was restored. Final Rustudio session confirms version 75 and no unsaved changes.
+
+### Deliberate limits
+This is code/test-place implementation, not a complete playable loop. Ordinary spawning, chopping, stump pickup, bat attacks and planting fail closed where approved numeric inputs or owner-supplied assets/interfaces are absent. Seed Machine conversion remains deferred; delivered specimen status is Stored, while planting requires a converted Seed specimen. Weather size odds beyond Luck ×2 and totem spatial coverage remain OPEN. No Plot/biome/map assets, UI, tree-growth visuals, animation or VFX were authored.
+
+No owner design conflict was silently resolved and no new design decision was added. No production place, player profile, DataStore key, purchase, receipt, product, Robux, publishing or live economy/config operation occurred. Full details: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]].
