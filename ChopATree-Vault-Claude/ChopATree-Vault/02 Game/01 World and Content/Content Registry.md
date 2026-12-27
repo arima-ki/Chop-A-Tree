@@ -6,7 +6,7 @@ tags:
   - assets
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D62
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D65
 ---
 
 # Content Registry
@@ -60,7 +60,7 @@ The percentage is a target projected ground footprint measured against usable bi
 | 5 | Mythical | APPROVED | APPROVED |
 | 6 | Secret | APPROVED — distinct highest rarity | APPROVED — distinct highest rarity |
 
-The former uniform D58 tree spawn percentages are superseded by D62. Each biome now requires its own fixed respawn delay and seven-outcome weighted probability row (six ordinary rarities plus Colossal Event); all exact values remain OPEN, and each row must total 100%. The owner's 15-second delay was an example only. Tree HP/income multipliers remain approved in Master Guide §5.6/Field 03. Pet hatch probabilities and benefits remain owner-led OPEN production.
+D62-D63 supersede the former uniform D58 spawn percentages. Every biome has a fixed **15-second** logical-slot vacancy timer and one weighted categorical roll across exactly six ordinary outcomes: Common, Uncommon, Rare, Legendary, Mythical and Secret. The finalized per-biome percentages and normalized calculation are in Master Guide §5.6 and Field 03; every row totals 100.000%, and all six outcomes are non-zero. D58's former percentages are retained only as the Tier 1 calibration weights. Colossal is excluded from ordinary tree-slot rolls and is handled by D64's separate globally synchronized UTC-hour event. Pet hatch probabilities and benefits remain owner-led OPEN production.
 
 ## Tree and event visual standard
 
