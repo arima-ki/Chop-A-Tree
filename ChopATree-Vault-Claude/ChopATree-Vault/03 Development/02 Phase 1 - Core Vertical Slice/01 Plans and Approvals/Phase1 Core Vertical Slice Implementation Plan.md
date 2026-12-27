@@ -181,7 +181,7 @@ The current design contract is Master Guide v1.4. These owner decisions affect P
 - S5 permits attacks against any visible valid player inside a biome, requires line of sight, and keeps lobby/entrance strip safe. Hit-victim and thief immunity rules follow v1.4.
 - S6 automatically stores a carried stump when the carrier enters the lobby.
 - Four shop building placements are approved; shop UI/interfaces are not. Totems are hidden biome purchases, not Equipment Shop stock.
-- Tree Index species/mutation discovery, first-discovery timestamps and 25/50/75/100% reward milestones are approved; values/denominators remain OPEN.
+- Tree Index counting, frozen launch denominator and 25/50/75/100% reward milestones remain approved under D46. D67 changes the unlock trigger: only the same player who carried a specimen from a biome into the lobby, converted it to a seed and successfully planted it receives that specimen's species/mutation discovery. Floor-drop/claim transfers possession but not Index eligibility.
 - Global leaderboards replace the previous ranking/challenge package: speed, stumps carried, stumps stolen, passive income. No server challenges for now.
 - Colossal Tree Event design is final and separate from ordinary rarity; reward formula values still need rebalancing.
 - Mutation multipliers stack multiplicatively and vary by tree rarity; complete matrix must be supplied before coding.
