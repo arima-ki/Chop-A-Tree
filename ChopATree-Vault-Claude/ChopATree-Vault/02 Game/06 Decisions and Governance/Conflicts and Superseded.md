@@ -7,7 +7,7 @@ tags:
   - reconciliation
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4 and Decisions D39-D62
+authority: Nugget Concept Master Guide v1.4 and Decisions D39-D63
 ---
 
 # Conflicts and Superseded
@@ -48,7 +48,7 @@ Important new supersessions:
 - Earlier one-mutation/additive income approach is superseded by D49.
 - Earlier five station tiers/eight Run Multiplier levels are superseded by D51.
 - Earlier two coin packs and 2-hour/9-hour small/large package logic are superseded by D52's five price points, final payout formula and 9-hour income basis.
-- D58's former uniform global ordinary-tree spawn shares are superseded for current spawn selection by D62's per-biome seven-outcome weighted pools.
+- D58's former uniform global ordinary-tree spawn shares were replaced by D62's per-biome model, then D63 reused the former values only as the Tier 1 calibration weights for six finalized ordinary-rarity rows. D63 removes Colossal from ordinary tree-slot rolls and gives it a separate Seraph Haven hourly schedule.
 - Previous separate AI role split is revised by D54; one active writer and one Studio editor still apply.
 
 ## 4. Resolved conflicts and current open dependencies — 2026-12-27
@@ -60,7 +60,7 @@ The IDs below are retained for traceability. **RESOLVED** means the design rule 
 | C20 | Legendary stump lifetime | RESOLVED by D60 | Legendary is 30 seconds at every biome tier. This overrides the old Tier 4+ Valuable 20-second classification for Legendary only. |
 | C21 | Expired stump and source-tree slot | RESOLVED by D62 | The source tree is never restored. The same spawn slot starts its independent vacancy timer at chop and later receives a different tree/event outcome. Stump handling does not control the slot. |
 | C22 | Historical source-tree respawn wording | RESOLVED by D62 | Replacement is a new tree instance in the same slot; the original chopped tree is not restored. |
-| C23 | Tree-spawn probability model | OPEN numeric table | Each biome needs a fixed vacancy delay and seven probabilities: Common, Uncommon, Rare, Legendary, Mythical, Secret and Colossal Event. Each row totals 100%. The 15-second delay is only an example. Old global D58 probabilities are superseded for spawn selection. |
+| C23 | Ordinary tree-slot timing and rarity probabilities | RESOLVED by D63 | Fixed 15-second timer in every biome; six ordinary outcomes with finalized per-biome percentages and a normalized weighted-roll formula in Master Guide §5.6 / Field 03. Config integration, safe spawn markers and supplied templates remain engineering dependencies. |
 | C24 | Rarity-specific mutation multipliers | RESOLVED by D49 | The complete matrix is in Master Guide §5.7 and Field 03. Config/model integration and regression tests remain engineering work. |
 | C25 | Permanent hauling/speed schedule | RESOLVED by D51 | Seven rows (levels 0–6), fixed one-second haul, total 113.136B, WalkSpeed curve, carry slowdown and paid Speed interaction are defined in Master Guide §5.9/§6.2 and Field 06. Code/runtime use remains unverified. |
 | C26 | Totem prices and cooldowns | RESOLVED by D45 | All six price, income, cooldown and offline-extension values are in Master Guide §5.12 and Field 08. Exact map positions/radii and actual six-tree coverage remain UNVERIFIED. |
@@ -78,10 +78,11 @@ The IDs below are retained for traceability. **RESOLVED** means the design rule 
 | C38 | Global leaderboard scoring and update policy | RESOLVED by D47 | Metrics, tie rank, server-owned OrderedDataStores and income write throttle are defined. API budget, cross-server behavior and runtime tests remain. |
 | C39 | Mutation matrix and stacking | RESOLVED by D49 | Matrix and ×40 full-product cap are defined; distinct mutation types multiply, duplicate copies count once; Celestial is Colossal-only. |
 | C40 | Coin-pack formula and cap overflow | RESOLVED by D52 | 300 Robux = 9 income-hours; each 100 Robux = 3 hours; 600 coins/Robux floor; receipt-time income snapshot; PurchaseId-keyed pending remainder. Product IDs, purchases and live grants remain unauthorized. |
-| C41 | Ordinary rarity/size data | PARTLY SUPERSEDED by D62 | D58 HP/income multipliers and base/Luck ×2 size probabilities remain. D58 uniform tree spawn percentages are superseded by D62. Pet probabilities/benefits remain OPEN. |
-| C42 | Per-slot Colossal concurrency and stump/tree spatial overlap | OPEN implementation-facing constraints | D62 permits a Colossal outcome in each biome slot roll, but no global/per-biome active-Colossal cap or final spawn-over-stump placement interface is specified. Resolve before full multi-slot event implementation. |
+| C41 | Ordinary rarity/size data | PARTLY SUPERSEDED by D63 | D58 HP/income multipliers and base/Luck ×2 size probabilities remain. Its former tree-spawn distribution is now used only as the Tier 1 calibration vector for D63's per-biome tables. Pet probabilities/benefits remain OPEN. |
+| C42 | Colossal event and spawn/stump spatial clearance | PARTLY RESOLVED by D63 | One active Colossal event maximum per live server; independent 5% hourly trigger in Seraph Haven only; a successful roll during an active event is discarded. Still OPEN: dedicated event spawn marker, ordinary tree/stump separation and verified clearances for all supplied spawn points. Do not enable the scheduler until these interfaces are validated. |
 | C43 | Weather size-luck distributions | OPEN numerical data | Base and Luck ×2 distributions are present. The ×1.5, ×4 and ×7 distributions need approved, complete size probability tables before those odds are displayed. |
-| C44 | Legendary/Mythical species names and content | OPEN owner-led production | Tree species names and visual requirements remain owner/modeler content; do not invent. |
+| C44 | Legendary/Mythical species names and content | OPEN owner-led production | Tree species names and visual requirements remain owner/modeler content; do not invent. The six-tier probability rates do not approve species names or models. |
+| C45 | Tree of Life naming identity | OPEN owner decision/content clarification | The Seraph Haven Secret species roster already calls its ordinary Secret tree “Tree of Life”, while the separate Colossal event also uses one Tree of Life hero model. Keep the ordinary Secret and Colossal event as distinct content IDs/specimens; owner must confirm whether the shared display name is intentional or whether one requires a new name. Do not invent a replacement name or merge the two content records. |
 
 ## 5. Reconciliation rules for supporting notes
 
