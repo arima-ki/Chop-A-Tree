@@ -405,3 +405,10 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 > **Still gated:** ordinary tree spawning has no approved per-biome delay/cap or supplied templates/markers; chopping lacks approved axe reach; stump pickup lacks approved pickup distance and supplied stump/character attachments; bat range/cone and zone tags are absent; planting lacks approved reach, plot models and planted-tree templates; Seed Machine conversion remains deferred; Weather Luck ×1.5/×4/×7 odds and totem spatial radii/anchors are OPEN. The corresponding paths fail closed rather than inventing values.
 >
 > **Authority:** no new gameplay design decision was made. Approved values were implemented from the active Master Guide/field specs and owner overrides; open values remain open. No production place, profile, DataStore, purchase, product, Robux or visual asset was changed. The detailed evidence is on branch `chatgpt/phase1-services-2026-12-27`; it has not been merged.
+
+## 2026-12-27 — D68 naming checkpoint
+
+- **Changed:** synchronized the six approved biome labels, five selected ordinary Secret names (Autumn Grove Secret remains OPEN), and six Colossal names across the canonical Master Guide and field/content/decision references.
+- **Verified:** D64 numeric event contract and mechanics are retained unchanged in documentation; no visual assets or runtime code are part of the naming revision.
+- **Not verified:** modeler asset naming/import, game Config/catalog runtime references, spawn integration, map appearance or live gameplay.
+- **Repository status:** prepared on `chatgpt/phase1-services-2026-12-27`; PR/merge to `main` pending review.
