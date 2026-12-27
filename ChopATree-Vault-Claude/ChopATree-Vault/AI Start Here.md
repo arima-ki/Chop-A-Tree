@@ -1,3 +1,12 @@
+> [!important] 2026-12-27 — Current repository status after PR #94
+> The D60-D68 specification synchronization and D68 naming updates are merged into `main` through [PR #94](https://github.com/arima-ki/Chop-A-Tree/pull/94), merge commit `4a4daa2a293050abe5b46837bbeb25d1d9b12bd3`. The earlier note below that puts specification synchronization first is now a completed historical work order, not a pending task.
+>
+> For modelers and visual contributors, start with [[Design/Modeler Handoff/README]]. It identifies the canonical Master Guide/Field specifications, current names, available binary references and missing asset briefs. Owner/modelers still own every visual asset under D38.
+>
+> **Implementation boundary:** v75 Phase 1 services are recorded as saved, compiled and MOCK/Edit-harness-tested, but the seven service files and current Config/Main have not been exported to GitHub as a matching source snapshot. No Play/LIVE/asset-integration acceptance is claimed.
+>
+> **Public-repository licence warning:** the public repo includes a partial LihFolk source mirror. The included LihFolk license notices restrict redistribution of its notes/skills in whole or substantial part without written permission. The project's mirror statement is not independent proof of third-party rights. Do not mirror more of that source or create derivative knowledge packs until the owner confirms the required rights/permission.
+
 ---
 title: AI Start Here
 tags: [process, ai, handoff]
