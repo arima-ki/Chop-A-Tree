@@ -77,5 +77,5 @@ The payback column is the time for the four added Common Small trees, once all f
 - Python compilation/unit tests and the full progression simulation: **UNVERIFIED** pending CI execution. GitHub returned no workflow run/status in this session.
 - Actual six-player performance, actual plot dimensions and real specimen distributions have not been measured. Common Small pricing is deliberately conservative; better rarity, size, mutations or totems can make prices affordable earlier.
 - Price list is a calculated candidate from the owner's request. **Owner review is pending** before any purchase path or live Config change.
-- Rustudio session still reported version 79 and `unsaved_changes=true` after a save message. The new cloud place version is not verified; the exact Config source is captured in the companion snapshot.
+- Rustudio subsequently confirmed PlaceVersion **80**, Edit mode, and `unsaved_changes=false`; the Config save is verified. It was not published. The exact Config source is captured in the companion snapshot.
 
