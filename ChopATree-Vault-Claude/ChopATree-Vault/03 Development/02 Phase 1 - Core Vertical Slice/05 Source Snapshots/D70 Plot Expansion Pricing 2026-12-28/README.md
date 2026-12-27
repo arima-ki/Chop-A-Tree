@@ -47,7 +47,7 @@ The stage anchor is a price calibration reference, not a hard requirement to own
 
 ## Save-state limitation
 
-The Config source was inspected and verified in the open Rustudio Edit DataModel. Rustudio Output reported a save, but the subsequent session metadata still showed PlaceVersion 79 with `unsaved_changes=true`. Therefore, this snapshot does **not** claim that a new Roblox cloud place version was confirmed. The GitHub source snapshot is the reproducible record of the Config candidate.
+The Config source was inspected and verified in the open Rustudio Edit DataModel. Rustudio subsequently confirmed PlaceVersion **80**, Edit mode, and `unsaved_changes=false`. The Config save is verified; it was not published. The GitHub source snapshot is the reproducible record of the Config candidate.
 
 ## External progression references
 
