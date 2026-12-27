@@ -1,7 +1,7 @@
 # 2026-12-27 — D65 first-session onboarding, social progression and documentation reconciliation (ChatGPT / GitHub)
 
 - Recorded D65 as an owner-approved design direction: first-time lobby spawn facing the biome gate; visible starter Basic/wooden axe, free bat and inventory; highlighted Axe selection with server-confirmed equip; one pointer to the first available Mossroot tree; required chop, stump pickup/carry and existing lobby auto-storage; plot → existing 3-second seed conversion → first planting; tutorial completes only after server-confirmed planting.
-- Recorded the hauling station's owner-directed relative placement on the opposite side of the seed-conversion machine. It becomes the first optional exploration prompt after planting; four shops, Tree Index and Pet Index remain optional discovery tips rather than a compulsory tour. Physical assets/placement remain owner/modeler work under D38.
+- D65 partially supersedes D36's asset deferral: one seed-conversion machine in front of each plot/base under D4 and a corresponding hauling station on the opposite side are now in the owner/modeler placement schedule for the first-session path. The hauling station becomes the first optional exploration prompt after planting; four shops, Tree Index and Pet Index remain optional discovery tips rather than a compulsory tour. Physical assets/placement remain owner/modeler work under D38 and are not verified placed or integrated.
 - Approved the social-progression goal of making planted trees visible on normal plots, with visitors able to inspect truthful rarity and server-calculated passive income/second. Exact inspection UI remains open. No physical pedestals are restored (D59 remains rejected).
 - Corrected D64-era contradictions: Master Guide opening summary, D49 Celestial factor description, ordinary Seraph Haven Secret species row; Decisions D49 wording; Conflicts D58/D63 historical schedule text; Content Registry's old seven-outcome/OPEN paragraph; Field04's old configurable/seven-outcome spawn clock; and Field15's rejected pedestal asset line.
 - Recorded C49 lobby stump floor-drop/player trade as an OPEN proposal, not approval; existing S6 auto-storage remains active. Recorded C50 first-plant Large/Gigantic bonus as OPEN; existing size odds remain active. C51 records first-target availability and timing as implementation dependencies.
@@ -433,7 +433,7 @@ created: 2026-12-12
 
 ## 2026-12-18 — Six-plot server allocator and map-scope correction (ChatGPT / Rustudio + GitHub)
 
-**Owner-approved first batch:** lobby, exactly six plots, and all six biome groups from the repaired GLB. Seed machines, hauling stations and shops are explicitly deferred. D34–D37 and Master Guide v1.2 record the superseding decisions.
+**Historical initial batch (later amended by D53/D65):** lobby, exactly six plots, and all six biome groups from the repaired GLB. Seed machines, hauling stations and shops were initially deferred. D53 later added four shop building placements to the owner/modeler schedule; D65 later added seed-conversion machines and hauling stations required for first-session onboarding. D38 asset ownership remains active.
 
 ### Local candidate changes
 
@@ -809,7 +809,7 @@ See [[Phase 0 Profile Round-Trip Live DataStore Evidence 2026-12-17]].
 - Created the new canonical [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and recorded owner decisions D39–D55.
 - D55 retires previous standalone Master Guide snapshots from the active repository workflow. Deleted the file 05 Sources/Historical Master Guide v1.0 Snapshot.md on the review branch. Git history is retained; no history rewrite or force-push was performed.
 - The v0.3 PDF is treated as historical provenance, not an active working specification.
-- D36 is now explicitly partially superseded by D53: four shop building placements are approved for owner/modeler scheduling; shop UI remains unapproved; seed machines and hauling stations remain deferred. D38 visual asset ownership remains in force.
+- This 2026-12-21 entry predates D65. Current status: D36 is partially superseded by D53 and D65. D53 approves four shop building placements; D65 adds one seed-conversion machine in front of each plot/base and the corresponding hauling station on the opposite side to the owner/modeler asset schedule for the first-session path. Shop UI remains unapproved. D38 visual asset ownership remains in force.
 
 ### Updated design/supporting records
 
