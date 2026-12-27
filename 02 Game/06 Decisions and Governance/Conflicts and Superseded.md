@@ -9,6 +9,11 @@ created: 2026-12-12
 updated: 2026-12-27
 authority: Nugget Concept Master Guide v1.4 and Decisions D39-D65
 ---
+> [!danger] NON-CANONICAL DUPLICATE — DO NOT USE AS THE ACTIVE PROJECT SPECIFICATION
+> **Canonical CONFLICTS file:** `ChopATree-Vault-Claude/ChopATree-Vault/02 Game/06 Decisions and Governance/Conflicts and Superseded.md`
+> This root-level copy is a duplicate retained on the feature branch. It may be older or inconsistent with the canonical nested-vault document. Use and edit only the canonical path above. This duplicate has not been deleted pending explicit owner approval.
+
+
 
 # Conflicts and Superseded
 
