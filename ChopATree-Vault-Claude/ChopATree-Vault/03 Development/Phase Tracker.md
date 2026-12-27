@@ -5,7 +5,7 @@
 >
 > **Verified:** Rustudio Config compile PASS; independent Edit DataModel calculation matched all 8 prices, all capacity/stage/affordability/payback rows and total **1,494,123,200,480,000**. Python compile/unit tests and multi-profile timing output remain UNVERIFIED; GitHub Actions returned no run/status.
 >
-> **Not verified:** live player progression, actual rarity/size distribution, six-player/mobile performance and Python model run. Price schedule is a calculated candidate awaiting owner review, not a live economy setting. Rustudio session still reports version 79 and unsaved_changes=true after a save message, so a new cloud place version is not confirmed.
+> **Not verified:** live player progression, actual rarity/size distribution, six-player/mobile performance and Python model run. Price schedule is a calculated candidate awaiting owner review, not a live economy setting. Rustudio later confirmed PlaceVersion **80** in Edit mode with unsaved_changes=false after the Config edit. Save is verified; not published.
 >
 > **Boundary:** no purchase process, coin deduction, remotes, UI, timers, Robux skips, Play test, LIVE test or publish.
 >
