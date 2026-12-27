@@ -5,7 +5,7 @@ tags:
   - economy
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D62
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D64
 ---
 
 # Economy and Progression
@@ -88,7 +88,9 @@ The full combined modifier is capped after multiplication:
 
 EffectiveModifier = min(40, rarity × size × mutation product × (1 + applicable totem bonus))
 
-Celestial is not an ordinary matrix row. It is exclusive to the Colossal event specimen and uses the fixed factor **3 × 5 × 2.5 = ×37.5** (Colossal base × locked Gigantic size × Celestial factor). Ordinary weather mutations do not also apply to this specimen.
+Celestial is not an ordinary mutation-matrix row. It is exclusive to Colossal event specimens. D64 defines six biome-native Colossal base-income multipliers: ×3.00, ×3.25, ×3.50, ×3.75, ×4.00 and ×4.25 from Mossroot through Seraph Haven. With locked Gigantic size ×5 and Celestial ×2.5, the final event specimen factors are ×37.5, ×40.625, ×43.75, ×46.875, ×50 and ×53.125. These event-only factors are not clipped by the ordinary tree's complete-modifier ×40 ceiling. Ordinary weather mutations, ordinary size rolls, mutation stacking and totem bonuses do not also apply to a locked Colossal specimen.
+
+Tree of Life uses Seraph Haven's Common Small base rate (125^5 = 30,517,578,125 coins/second) ×53.125, about **1.621 trillion coins/second**. This is an exceptional endgame income value and must be included in progression/coin-cap simulation before release.
 
 Weather luck is a separate size-roll input and does not multiply mutation income.
 
@@ -172,13 +174,13 @@ Coins remain server-owned and subject to the existing balance cap unless a later
 ## 9. Open numerical and production dependencies
 
 Do not infer or invent these from older tables:
-1. Six biome-specific vacancy delays and seven-outcome probability rows (Common, Uncommon, Rare, Legendary, Mythical, Secret, Colossal Event). Each row must total 100%; the 15-second delay is an example only.
+1. Owner/modeler-authored ordinary spawn-candidate regions and marker density for each biome; actual tree model bounds, 5–20% Mythical footprint target validation, stump clearance and gate/safe-path exclusions.
 2. Pet hatch probabilities, species, abilities, passive benefits and equip capacity.
 3. Weather size probability tables for Luck ×1.5, ×4 and ×7; only base and Luck ×2 tables are currently in the Master Guide.
 4. Totem world locations/radius dimensions and actual matching-tier coverage; logical values are approved, geometry is not verified.
 5. Bloodmoon duration, global/server schedule synchronization, phases, objectives, event eggs/pets and reward/remote contract.
 6. Egg contents, pet content, acquisition currency/mechanics/prices/odds, and any paid-random eligibility model.
-7. Colossal active-event concurrency and safe spawn placement when an earlier stump remains near the slot.
+7. Colossal event timeout/abandonment and next-UTC-hour cleanup behavior (C47); fixed event-anchor coordinates and 30–40% model-footprint fit remain UNVERIFIED until the repaired map and models are integrated. Colossal HP and fight duration remain OPEN for separate gameplay review.
 8. Runtime implementation and verification: design approval does not prove code, UI, model integration, persistence or live behavior.
 
 ## 10. Economy Engineering work order — PAUSED behind specification synchronization (owner priority 2026-12-27)
