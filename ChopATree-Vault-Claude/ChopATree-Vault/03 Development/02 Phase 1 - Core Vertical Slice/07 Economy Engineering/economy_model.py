@@ -538,6 +538,8 @@ def run_checks():
           and sum(EXPANSION_PRICES) < COIN_CAP)
     check("D70 first two expansions stay below one quarter of the next axe price",
           all(EXPANSION_PRICES[i] <= 0.25 * AXE_PRICE[2] for i in (0, 1)))
+    check("D70 every individual expansion price stays below the 5Qa price ceiling",
+          max(EXPANSION_PRICES) <= PRICE_CAP)
     check("deterministic sensitivity includes additional tree and near-full plot",
           sensitivity["midgame_seven_t3_trees"] > sensitivity["midgame_six_t3_trees"]
           and sensitivity["late_40_t6_trees"] > sensitivity["late_36_t6_trees"])
