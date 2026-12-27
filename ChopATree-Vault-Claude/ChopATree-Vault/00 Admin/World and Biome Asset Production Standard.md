@@ -48,6 +48,23 @@ Playtest the blockout on a real phone before spending time on high-detail assets
 
 The world blockout must reserve the **fully expanded footprint** for all six player plots before terrain, decoration or detailed biome dressing is finalized. Each plot is a permanent player-owned area; the six plot identities remain `Plot_01` through `Plot_06`, with one player per plot and no seventh/eighth plot.
 
+### Expansion cost reference (D70 calculated candidate)
+
+The eight capacity upgrades currently have these proposed coin prices. They are a map/modeler planning reference so the intended progression can be represented in the handoff; they do not authorize a purchase UI, purchase transaction or live economy change.
+
+| Upgrade | Capacity | Candidate price (coins) |
+|---:|---:|---:|
+| 1 | 8 → 12 | 240,000 |
+| 2 | 12 → 16 | 240,000 |
+| 3 | 16 → 20 | 90,000,000 |
+| 4 | 20 → 24 | 110,000,000 |
+| 5 | 24 → 28 | 23,000,000,000 |
+| 6 | 28 → 32 | 4,100,000,000,000 |
+| 7 | 32 → 36 | 700,000,000,000,000 |
+| 8 | 36 → 40 | 790,000,000,000,000 |
+
+Total for all eight: **1,494,123,200,480,000 coins**. These prices are calculated candidates pending owner confirmation; purchase handling remains deferred. The physical expansion sequence is independent of price and does not require a fixed waiting period, Robux skip or rebirth.
+
 ### Capacity states the physical layout must support
 
 Each plot starts with 8 planted-tree positions and receives eight sequential expansions of +4 positions. The final plot must support 40 planted trees without moving into another player's plot, a public path, a station approach, a biome gate or any shared circulation space.
