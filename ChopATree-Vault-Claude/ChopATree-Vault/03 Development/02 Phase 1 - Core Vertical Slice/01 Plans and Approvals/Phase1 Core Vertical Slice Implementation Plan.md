@@ -5,8 +5,8 @@ tags:
   - phase1
   - planning
 created: 2026-12-17
-updated: 2026-12-21
-status: PARTIAL — local foundation audit/corrections verified; repaired GLB, physical map, gameplay and live acceptance remain open
+updated: 2026-12-27
+status: PARTIAL — selected backend services implemented in the isolated test place; physical map/assets, seed conversion, client layer, Play integration and Phase 1 acceptance remain open
 ---
 
 # Phase 1 — Core Vertical Slice Implementation Plan
@@ -255,3 +255,14 @@ A read-only/focused audit of the current local candidate was followed by small c
 Receipt durability is a Phase 3 gate: same-process mocks do not establish cross-server receipt idempotency, and the current purchase history is capped at 200 IDs. Verify the design against Roblox's documented receipt callback behavior before enabling paid products.
 
 Full evidence: [[02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Foundation Audit and Corrections 2026-12-18]]. This does not complete Phase 0's remaining live criteria or Phase 1 acceptance.
+
+
+## 11. Owner-authorized isolated service implementation exception — 2026-12-27
+
+The original restriction in §1 against implementing Phase 1 in the Phase 0 test experience was superseded **only for the specific backend service sequence explicitly ordered by the owner on 2026-12-27**. The owner directed this bounded work in ChopATree_Phase0_Test (PlaceId 122381743902063, UniverseId 10787052135): PlotService; TreeService + ChopService; CarryService + BatService; then PlantingService + IncomeService. The place was saved as PlaceVersion 75, not published.
+
+Evidence is in [[04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]]. The bounded implementation recorded 16/16 affected modules compiled and 76/76 fresh Edit-mode harness assertions passed. No actual Play test or physical-asset integration test was performed.
+
+This is a **specific test-place engineering exception**, not general permission to use the Phase 0 test place as the production Phase 1 target. It does not waive production preflight, source/dependency inspection, owner/modeler asset ownership, DataStore isolation, owner-operated Play testing, or the prohibition on publishing without approval. The service batch also does not complete the Phase 1 definition of done: Seed Machine conversion, supplied plot/tree/stump assets and zones, first-session flow, client HUD/controls, real save/rejoin, multiplayer, phone performance and phase acceptance remain open.
+
+**Current owner sequence:** specification synchronization is the next required order before additional gameplay implementation. See [[04 Reports/Specification Synchronization Audit 2026-12-27]]. The dated v1.4 and 2026-12-21 plan tables above retain their historical wording where marked; the reconciliation pass must align them without silently rewriting unresolved rules.
