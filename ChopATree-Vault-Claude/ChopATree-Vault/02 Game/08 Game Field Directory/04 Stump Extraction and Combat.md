@@ -149,7 +149,7 @@ After S6 automatically stores a delivered stump, its owner may voluntarily floor
 
 The lobby handoff is not a bat-hit theft, does not grant Notorious progress, does not count as a new stump delivery and does not inflate the theft leaderboard. It does not transfer the specimen's qualifying-returner identity or Tree Index eligibility. A claimant may still convert and plant the specimen for normal gameplay/income, but that claimant receives no Index credit from it unless they were the original qualifying returner.
 
-**Implementation boundary:** one unique specimen ID must move atomically from inventory to one lobby object and from that object to one claimant's inventory. A claim can succeed only once; never clone or duplicate a specimen. This remains a server-owned inventory/world-state transition, not a paired two-profile trading service.
+**Implementation boundary:** one unique specimen ID must move atomically from inventory to one lobby object and from that object to one claimant's inventory. A claim can succeed only once; never clone or duplicate a specimen. This remains a server-owned inventory/world-state transition. The game does not match separate stump drops or guarantee a return stump.
 
 **Still OPEN under C52:** exact drop region, who can claim, whether the dropper can reclaim, inventory-full behavior, object lifetime/cleanup, disconnect/rejoin recovery, mobile warning/confirmation interaction and item-recovery behavior. No code is authorized until those details are specified.
 
