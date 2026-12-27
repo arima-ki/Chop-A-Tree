@@ -2,7 +2,7 @@
 title: Economy Values
 tags: [economy, decisions, formulas]
 created: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-28
 status: delegated economy values finalized in documentation; model synchronization and independent acceptance pending; not in the game
 authority: Master Guide v1.4; owner economy delegation 2026-12-25 and explicit 2026-12-26 approval
 ---
@@ -202,12 +202,14 @@ The coin balance cap remains 9 quadrillion. If the complete paid grant does not 
 
 **Recommendation: keep your final prices for now.** Option B helps your Average player but makes casual (Slow) players much slower, and casual players are the ones who quit. Your guide already plans to re-solve prices after the first real playtest data. Amber cannot reach day 24 for an Average player anyway without breaking the 5 quadrillion price limit.
 
-## 10. Plot expansion, seeds, offline (APPROVED, unchanged)
+## 10. Plot expansion, seeds, offline (D69 capacity revision; prices OPEN)
 
-- Expansion n (0 to 9): `3,000,000 × 1.9^n`; 4 plots of room growing to 24.
+- Plot capacity: 8 starting trees, 8 expansions of +4 each, 40 maximum per plot.
+- The former expansion curve `3,000,000 × 1.9^n` for n = 0–9 is superseded and must not be reused for D69. Replacement prices require a fresh affordability/payback model based on expected income and owner approval.
 - One stump makes one seed.
 - Offline: `income × smaller of (time away, 8 h + best totem extension)`.
 - Balance limit 9 quadrillion.
+- This file's earlier economy outputs that assumed 4-to-24 capacity and the former expansion curve remain historical until the model is rerun.
 
 ## 11. Still OPEN (owner-led content or unverified world inputs)
 

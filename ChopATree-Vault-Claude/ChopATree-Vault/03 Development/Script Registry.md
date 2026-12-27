@@ -9,13 +9,28 @@
 title: Script Registry
 tags: [development, scripts, registry]
 created: 2026-12-13
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # Script Registry
 
 
-> [!important] 2026-12-27 — Post-merge source-export status
+> [!important] 2026-12-28 — D69 plot capacity source delta (saved test place v79)
+> The owner approved D69: 8 starting trees, 8 upgrades of +4, maximum 40; free placement remains on clear ground in the owned plot with no fixed pads. Rustudio test place `ChopATree_Phase0_Test` (PlaceId `122381743902063`, UniverseId `10787052135`) was saved as PlaceVersion **79**, not published.
+>
+> **Focused source snapshot exported:** `05 Source Snapshots/D69 Plot Capacity 2026-12-28/` contains the exact v79 `Config.luau`, `PlantingService.luau` and `PlantingServiceTests.luau`. The snapshot is a D69 delta, not a full export of every Phase 1 service or Main. The previous v75 full-service source-export gap remains only partially resolved.
+>
+> **Changed runtime contracts:** Config sets 8 / +4 / 8; PlantingService clamps legacy saved levels 9–10 to effective capacity 40 and checks the full rotated tree footprint against plot bounds; planting remains free placement. ProfileSchema was not changed; its schema-validation ceiling of 10 is retained for backward compatibility.
+>
+> **Verification:** 4/4 affected/related modules compile; capacity levels 0–8 and legacy level 10 pass; PlantingServiceTests **12 PASS / 0 FAIL** in Edit DataModel. No Play, six-player, real persistence, physical map, mobile performance or LIVE test was run. PlantReachStuds remains OPEN and the real PlantSeed path remains fail-closed.
+>
+> **Still gated:** expansion purchase/coin charge remains disabled until new prices are recalculated and owner-approved. No physical plot geometry, models, UI, live economy or production setting was changed.
+>
+> See [[02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]] and [[02 Phase 1 - Core Vertical Slice/05 Source Snapshots/D69 Plot Capacity 2026-12-28/README]].
+>
+> ---
+>
+> [!important] HISTORICAL — 2026-12-27 v75 source-export status
 > The v75 Phase 1 service inventory and its 16/16 compile + 76 MOCK/Edit harness results are now documented on `main` through PR #94. The implementation evidence was recorded from the Rustudio test place; **the seven v75 service source files and their current Config/Main source still have not been exported as a matching versioned GitHub snapshot**. The checked-in 2026-12-23 PlaceVersion 59 source archive and earlier review candidates are not substitutes for v75. The exact v75 source must be exported and fingerprinted before a future code review can claim source-to-runtime parity.
 >
 > The older dated note below stating that the registry update was not merged was accurate at that earlier checkpoint; PR #94 later merged the documentation into `main`. This note does not claim that Rustudio source was reread, that v75 was published, or that v75 passed Play/LIVE tests.

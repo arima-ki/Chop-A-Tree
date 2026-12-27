@@ -24,8 +24,17 @@ AXE_PRICE = [0, 2_000, 970_000, 7_300_000_000, 9_700_000_000_000, 2_300_000_000_
 # NOT ACTIVE. Alternative set that restores the approved pacing days; needs the owner's yes,
 # because the prices above are recorded as final [MG D50]. Amber is held at the 5Qa price limit.
 AXE_PRICE_OPTION_B = [0, 2_000, 970_000, 27_000_000_000, 22_000_000_000_000, 5_000_000_000_000_000]
-def expansion_price(n): return round(3_000_000 * 1.9 ** n)   # n = 0..9
-PLOT_START, PLOT_STEP, EXPANSIONS = 4, 2, 10
+# D69: capacity is approved, but the replacement price schedule is intentionally unset.
+# Do not revive the superseded 3,000,000 × 1.9^n curve without a new owner decision.
+EXPANSION_PRICES = None
+PLOT_START, PLOT_STEP, EXPANSIONS = 8, 4, 8
+
+def expansion_price(n):
+    if EXPANSION_PRICES is None:
+        return None
+    if not isinstance(n, int) or n < 0 or n >= len(EXPANSION_PRICES):
+        return None
+    return EXPANSION_PRICES[n]
 OFFLINE_BASE_H = 8
 COIN_CAP = 9_000_000_000_000_000
 PRICE_CAP = 5_000_000_000_000_000
@@ -356,15 +365,15 @@ def sensitivity_values():
     late_tree = base_rate(6) * combined_avg
     mid_six = 6 * mid_tree
     mid_seven = 7 * mid_tree
-    late_22 = 22 * late_tree
-    late_24 = 24 * late_tree
+    late_36 = 36 * late_tree
+    late_40 = 40 * late_tree
 
     # One Windborne mutation on one otherwise average Tier 6 specimen.
     windborne_avg = sum(
         row[1] / 100 * row[2] * MUTATION["Windborne"][i]
         for i, row in enumerate(RARITY)
     ) * size_avg
-    late_22_one_mutation = late_22 + base_rate(6) * (windborne_avg - combined_avg)
+    late_40_one_mutation = late_40 + base_rate(6) * (windborne_avg - combined_avg)
 
     # One top-tier totem affects one Tier 6 tree only in this illustration.
     # D45 ownership/copy caps are final; this assumes distinct coverage up to six matching trees per copy.
@@ -373,7 +382,7 @@ def sensitivity_values():
         * tree_multiplier(i, 1.0, (), TOTEM_BONUS[-1])
         for i, row in enumerate(RARITY)
     )
-    late_22_one_totem = late_22 + base_rate(6) * (top_totem_avg - combined_avg)
+    late_40_one_totem = late_40 + base_rate(6) * (top_totem_avg - combined_avg)
 
     high_balance_start = COIN_CAP - 1_000_000_000_000
     high_balance_requested = 1_000_000_000 * 3600
@@ -383,13 +392,13 @@ def sensitivity_values():
         "rarity_average": rarity_avg,
         "size_average": size_avg,
         "combined_average": combined_avg,
-        "new_player_four_t1_trees": PLOT_START * base_rate(1),
+        "new_player_eight_t1_trees": PLOT_START * base_rate(1),
         "midgame_six_t3_trees": mid_six,
         "midgame_seven_t3_trees": mid_seven,
-        "late_22_t6_trees": late_22,
-        "late_24_t6_trees": late_24,
-        "late_22_one_extra_windborne": late_22_one_mutation,
-        "late_22_one_top_totem": late_22_one_totem,
+        "late_36_t6_trees": late_36,
+        "late_40_t6_trees": late_40,
+        "late_40_one_extra_windborne": late_40_one_mutation,
+        "late_40_one_top_totem": late_40_one_totem,
         "offline_8h_per_coin_s": offline_coins(1, 10 * 3600, 8),
         "offline_10h_per_coin_s": offline_coins(1, 10 * 3600, 10),
         "near_cap_start": high_balance_start,
@@ -405,21 +414,21 @@ def sensitivity_tables():
     print("\n## Deterministic sensitivity examples (MODEL OUTPUT, not playtest data)\n")
     print(
         "Assumptions: D58 rarity weights/income/HP and size odds are finalized. "
-        "Mid-game = six Tier 3 trees; late-game = Tier 6 trees in a 24-slot plot. "
+        "Mid-game = six Tier 3 trees; late-game = Tier 6 trees in a 40-slot plot. "
         "Mutation/totem sensitivity rows modify one specimen only; actual totem coverage is unverified."
     )
     print("\n| Scenario | Income / result |")
     print("|---|---:|")
-    print(f"| New player: 4 Tier 1 Common Small trees | {format_short(values['new_player_four_t1_trees'])} coins/s |")
+    print(f"| New player: 8 Tier 1 Common Small trees | {format_short(values['new_player_eight_t1_trees'])} coins/s |")
     print(f"| Expected rarity multiplier | x{values['rarity_average']:.3f} |")
     print(f"| Expected size-distribution multiplier | x{values['size_average']:.4f} |")
     print("| Expected rarity x size multiplier | x{:.4f} |".format(values["combined_average"]))
     print(f"| Mid-game: 6 Tier 3 expected trees | {format_short(values['midgame_six_t3_trees'])} coins/s |")
     print(f"| Add one Tier 3 tree (6 → 7) | {format_short(values['midgame_seven_t3_trees'])} coins/s ({(values['midgame_seven_t3_trees'] / values['midgame_six_t3_trees'] - 1) * 100:.1f}% more) |")
-    print(f"| Late-game: 22 Tier 6 expected trees | {format_short(values['late_22_t6_trees'])} coins/s |")
-    print(f"| Near-full plot: 24 Tier 6 expected trees | {format_short(values['late_24_t6_trees'])} coins/s ({(values['late_24_t6_trees'] / values['late_22_t6_trees'] - 1) * 100:.1f}% more than 22) |")
-    print(f"| One Windborne mutation added to one Tier 6 specimen | {format_short(values['late_22_one_extra_windborne'])} coins/s |")
-    print(f"| One top-tier totem applied to one Tier 6 specimen | {format_short(values['late_22_one_top_totem'])} coins/s |")
+    print(f"| Late-game: 36 Tier 6 expected trees | {format_short(values['late_36_t6_trees'])} coins/s |")
+    print(f"| Near-full plot: 40 Tier 6 expected trees | {format_short(values['late_40_t6_trees'])} coins/s ({(values['late_40_t6_trees'] / values['late_36_t6_trees'] - 1) * 100:.1f}% more than 36) |")
+    print(f"| One Windborne mutation added to one Tier 6 specimen | {format_short(values['late_36_one_extra_windborne'])} coins/s |")
+    print(f"| One top-tier totem applied to one Tier 6 specimen | {format_short(values['late_36_one_top_totem'])} coins/s |")
     print(f"| Offline return: 8-hour base, per 1 coin/s | {format_short(values['offline_8h_per_coin_s'])} coins |")
     print(f"| Offline return: 10-hour extended cap, per 1 coin/s | {format_short(values['offline_10h_per_coin_s'])} coins |")
     print(f"| Near-cap balance start | {format_short(values['near_cap_start'])} coins |")
@@ -478,9 +487,14 @@ def run_checks():
     check("Index milestone thresholds and reward minutes are finalized",
           INDEX_MILESTONES == (25, 50, 75, 100) and INDEX_REWARD_MIN == {25: 30, 50: 60, 75: 120, 100: 240})
     sensitivity = sensitivity_values()
+    check("D69 plot capacity is 8 starting, eight +4 upgrades, maximum 40",
+          PLOT_START == 8 and PLOT_STEP == 4 and EXPANSIONS == 8
+          and PLOT_START + PLOT_STEP * EXPANSIONS == 40)
+    check("D69 expansion prices remain OPEN and are not silently inherited",
+          EXPANSION_PRICES is None and expansion_price(0) is None)
     check("deterministic sensitivity includes additional tree and near-full plot",
           sensitivity["midgame_seven_t3_trees"] > sensitivity["midgame_six_t3_trees"]
-          and sensitivity["late_24_t6_trees"] > sensitivity["late_22_t6_trees"])
+          and sensitivity["late_40_t6_trees"] > sensitivity["late_36_t6_trees"])
     check("deterministic sensitivity includes cap and 10-hour offline boundary",
           sensitivity["near_cap_end"] == COIN_CAP
           and sensitivity["offline_10h_per_coin_s"] > sensitivity["offline_8h_per_coin_s"])
@@ -503,7 +517,7 @@ def run_checks():
     check("walk speed never reaches 48", all(walk_speed(l, sp) < 48 for l in range(7) for sp in (0, 1e3, 1e6, 1e12)))
     check("walk speed rises with level at any speed points",
           all(walk_speed(l + 1, sp) > walk_speed(l, sp) for l in range(6) for sp in (0, 5e4, 1e7)))
-    check("every price is at or under 5Qa", max(prices + TOTEM_PRICE + AXE_PRICE + AXE_PRICE_OPTION_B + [expansion_price(9)]) <= PRICE_CAP)
+    check("approved non-expansion prices are at or under 5Qa", max(prices + TOTEM_PRICE + AXE_PRICE + AXE_PRICE_OPTION_B) <= PRICE_CAP)
     check("totem prices rise", all(b > a for a, b in zip(TOTEM_PRICE, TOTEM_PRICE[1:])))
     check("totem cooldown starts at 2h and rises", TOTEM_COOLDOWN_H[0] == 2 and all(b > a for a, b in zip(TOTEM_COOLDOWN_H, TOTEM_COOLDOWN_H[1:])))
     for i in range(6):
@@ -637,8 +651,8 @@ def simulate(profile, seed, *, full=True, rule="gated", farm_policy="axe_tier", 
                 got[axe] = (day, round(now / 60))
             if axe < 6:
                 limit = 0.25 * AXE_PRICE[axe]
-                while exp < EXPANSIONS and len(plot) >= PLOT_START + PLOT_STEP * exp \
-                        and expansion_price(exp) <= limit and coins >= expansion_price(exp):
+                while EXPANSION_PRICES is not None and exp < EXPANSIONS and len(plot) >= PLOT_START + PLOT_STEP * exp \
+                        and expansion_price(exp) is not None and expansion_price(exp) <= limit and coins >= expansion_price(exp):
                     coins -= expansion_price(exp); exp += 1
                 while level < 6 and SPEED[level + 1][0] <= limit and coins >= SPEED[level + 1][0]:
                     coins -= SPEED[level + 1][0]; level += 1
@@ -669,6 +683,8 @@ def fmt(c, day_limit=60):
     )
 
 def report(runs=200):
+    if EXPANSION_PRICES is None:
+        print("**D69 limitation:** expansion prices are OPEN. This provisional run excludes expansion purchases and keeps plots at the starting capacity of 8; it is not a final 8-to-40 progression forecast.\n")
     print("## Axe progression: median (10th-90th percentile) day reached")
     print("Primary scenarios use finalized D56 chopping and planted-tree income rules.")
     print("All results are deterministic model outputs, not Studio or LIVE player evidence.")
