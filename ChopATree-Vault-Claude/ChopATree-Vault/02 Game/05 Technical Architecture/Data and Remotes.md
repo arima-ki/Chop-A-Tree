@@ -6,7 +6,7 @@ tags:
   - security
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4
+authority: Nugget Concept Master Guide v1.4; Decisions D60-D64
 ---
 
 # Data and Remotes
@@ -16,7 +16,7 @@ authority: Nugget Concept Master Guide v1.4
 
 ## Server rules
 
-- Server owns economy, tree state, damage, stumps, bat hit results, inventory, purchases, Index discoveries, leaderboard values and persistence.
+- Server owns economy, tree state, stump lifecycle, event schedule/outcomes, inventory, purchases, Index discoveries, leaderboard values and persistence. The global Colossal result must be derived from the shared UTC hour key, never a client timezone or client-supplied result.
 - Client sends intent and displays server-approved state only.
 - Validate sender, type/shape, finite numbers, bounds, ownership, legal state, distance, line of sight where required, cooldown and rate limit.
 - Never trust client-supplied damage, currency, purchase price, stump holder, contribution total, discovery or leaderboard score.
@@ -36,6 +36,7 @@ authority: Nugget Concept Master Guide v1.4
 | Tree Index | Persist species/mutation discoveries and first-discovery timestamps; compute milestones | Display index state and rewards |
 | Pet Index | Only after owner supplies pet content and acquisition contract | Display actual unlocked/approved pet content |
 | Global leaderboards | Compute/save global scores; prevent forged values | Read and display ranked results |
+| Colossal event scheduler | Derive one globally synchronized 5% UTC-hour result and selected variant; assign stable global event ID; create the selected local event instance at its fixed home-biome anchor; enforce idempotent reward claims by event ID across server hops | Display synchronized schedule/event state; clients do not roll, select variants or claim event completion |
 
 ## Logical profile contract
 
@@ -56,6 +57,7 @@ The following is a design-level inventory, not a migration-ready schema. Match f
 | Lifetime stump statistics | Carried and stolen counters for global leaderboards | Persistent; D47 metric definitions APPROVED; actual profile/schema implementation requires inspection |
 | Global leaderboard snapshots | Permanent WalkSpeed, unique stump deliveries, qualifying completed theft deliveries, current passive income/second | Server-owned OrderedDataStores approved under D47; live behavior unverified |
 | purchases / receipt ledger | Idempotent receipt IDs and durable grants | Persistent; use existing receipt architecture |
+| Colossal event reward claims | Record/validate the global UTC-hour event ID so a player cannot claim that same event's reward twice by changing servers. Match this to the real profile/session-lock schema before coding; no migration is implied. | Persistent idempotency contract APPROVED; current field/schema implementation UNVERIFIED |
 | stats / onboarding | Approved progress/statistics | Persistent as specified by current schema |
 
 Do not run a live migration from this logical list. Inspect the actual production/local-candidate profile schema, preserve legacy fields, validate all existing values and prepare a migration plan before any schema write.
