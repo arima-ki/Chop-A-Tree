@@ -44,6 +44,45 @@ Build in reversible passes:
 Playtest the blockout on a real phone before spending time on high-detail assets. Do not use decoration to hide a path, scale or flow problem.
 
 ## 3. Lobby and player flow
+## 4. Six-plot footprint and expansion envelope (D34-D38, D69-D70)
+
+The world blockout must reserve the **fully expanded footprint** for all six player plots before terrain, decoration or detailed biome dressing is finalized. Each plot is a permanent player-owned area; the six plot identities remain `Plot_01` through `Plot_06`, with one player per plot and no seventh/eighth plot.
+
+### Capacity states the physical layout must support
+
+Each plot starts with 8 planted-tree positions and receives eight sequential expansions of +4 positions. The final plot must support 40 planted trees without moving into another player's plot, a public path, a station approach, a biome gate or any shared circulation space.
+
+| State | Capacity | Spatial requirement |
+|---|---:|---|
+| Initial | 8 | Complete starting planting area |
+| Expansion 1 | 12 | Reserve room for 4 additional trees |
+| Expansion 2 | 16 | Reserve room for 4 additional trees |
+| Expansion 3 | 20 | Reserve room for 4 additional trees |
+| Expansion 4 | 24 | Reserve room for 4 additional trees |
+| Expansion 5 | 28 | Reserve room for 4 additional trees |
+| Expansion 6 | 32 | Reserve room for 4 additional trees |
+| Expansion 7 | 36 | Reserve room for 4 additional trees |
+| Expansion 8 | 40 | Final maximum footprint; no later expansion assumed |
+
+The eight expansions are logical capacity steps, **not a prescribed shape or a claim that the plot must grow in a particular direction**. The map/modeler must propose a coherent physical arrangement for the four newly available planting positions at each step. Prefer a planned, readable sequence of adjoining expansion modules rather than scattered isolated pockets. The exact direction, shape, dimensions, tree spacing and expansion presentation remain OPEN until checked against the repaired GLB and owner-approved modeler layout.
+
+### Separation between neighboring plots
+
+- Reserve each plot's complete 40-tree envelope inside its own allocated land parcel from the beginning of the world blockout.
+- Keep a deliberate, continuous separation zone between neighboring plot envelopes. Do not count that separation zone as planting capacity and do not consume it as a shortcut for later upgrades.
+- Do not allow any expansion state to cross the plot ownership boundary or overlap a neighboring plot's maximum envelope.
+- Keep player circulation, service access and any required station approach outside the maximum planted-tree footprint. Do not place shared paths or required interactables in land that a later expansion needs.
+- Check the gap between **every adjacent pair** of plots at the narrowest point, including corners and rotated boundaries. The minimum usable gap is a measured map decision, not an invented stud value.
+- If the supplied map cannot fit six independent maximum envelopes plus safe separation and circulation, report the conflict for owner/modeler review. Do not silently shrink the 40-tree target, overlap plots or move the six fixed plot identities.
+
+### Geometry and measurement handoff
+
+Before accepting the plot blockout, record for each `Plot_01`–`Plot_06`: plot origin/pivot, orientation, starting planting region, each of the eight expansion modules, final 40-tree envelope, boundary polygon/volume, nearest-neighbor gap, path/station clearances and usable ground surface. Use measured model bounds and actual candidate tree footprints, including rotated footprints; a decorative model bounding box is not automatically a valid planting surface. The server's planting bounds must match the intended plantable ground, with a dedicated invisible bounds volume supplied by the owner/modeler if needed.
+
+Show the six plots in both starting and fully expanded states in the modeler handoff. The final-state check must include 6 × 40 = **240 potential planted-tree positions** across the server, plus player movement and required interactions. This is a worst-case design capacity, not a claim that all 240 trees are currently implemented or measured in performance tests.
+
+**No exact stud spacing is approved by this section.** Derive it from the repaired map scale, supplied tree model bounds, player/avatar clearance, path widths and measured collision. Record the proposed dimensions and get owner approval before treating them as final visual-layout decisions.
+
 
 - Spawn should face a clear centrepiece or immediately understandable next action.
 - Keep the main route to exits and approved stations obvious.
