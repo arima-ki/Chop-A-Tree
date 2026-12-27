@@ -8,12 +8,12 @@ version: 1.4
 created: 2026-12-15
 updated: 2026-12-27
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner decisions D1-D55 and D59-D62; owner-delegated decisions D56-D58 and D63-D64 through 2026-12-27
+source: owner decisions D1-D55 and D59-D65; owner-delegated decisions D56-D58 and D63-D64 through 2026-12-27
 ---
 
 # Chop A Tree: Master Guide v1.4
 
-Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55, D59-D62, and delegated decisions D43/D45-D52 plus D56-D58/D63. The 2026-12-27 decisions set Legendary stump lifetime to 30 seconds at every biome tier, separate stump expiry from tree-slot replacement, confirm a fixed 15-second replacement delay in all six biomes, establish six per-biome ordinary-rarity weighted tables, and schedule Colossal separately at a 5% chance per live-server hour in Seraph Haven. Colossal specimen placement remains contestable under D61. Legendary/Mythical species names and required spawn-marker/asset interfaces remain OPEN. D59 rejects the pedestal/showcase system. Earlier guide snapshots remain retired.
+Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates owner-approved decisions D39-D55 and D59-D65 plus delegated decisions D43/D45-D52 and D56-D58/D63-D64. D60-D63 define the separate stump and tree-slot clocks, the fixed 15-second vacancy delay and six per-biome ordinary-rarity tables. D64 defines one globally synchronized 5% Colossal roll at each UTC hour boundary and six biome-native variants with local battle instances on each server. D65 approves the first-session chop-to-plant onboarding path and the social-progression goal of making planted tree rarity and actual passive income visible to visitors. Lobby floor-drop trading and a special first-plant size bonus remain OPEN proposals, not approved mechanics. The Seraph Haven ordinary Secret species, Colossal timeout/next-hour cleanup, Colossal HP/fight duration and supplied map/modeler interfaces remain OPEN. D59 continues to reject physical pedestals/showcases. Earlier guide snapshots remain retired.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -42,7 +42,7 @@ Only this guide is the current design authority. Do not use older Master Guide v
 
 **Placeholder title:** Chop A Tree. Roblox, PC and mobile, 6 players per server (D35).
 
-**The hook.** Race the server to rare trees, fight other players for the stump with bats, carry it home to grow it, and complete the Tree Index. Colossal trees are a bonus spectacle, not the headline (decision D25).
+**The hook.** Race the server to rare trees, compete for the physical stump, carry it home, grow it for passive income and build a visible collection. Other players' planted trees make rarity and income progress visible; the Tree Index records discoveries. Colossal events add shared spectacle around this extraction loop. D25's earlier one-hero framing is historical and superseded by D64.
 
 **Identity rule.** The physical extraction and stump-theft loop is the product. Tree income, totems and weather exist to give the stump a reason to matter. A system that competes with extraction for attention is cut or deferred.
 
@@ -288,7 +288,7 @@ Ordinary mutation multipliers apply to the tree's base income and stack multipli
 | Crimson | ×4.00 | ×4.30 | ×4.60 | ×4.90 | ×5.20 | ×5.50 |
 | Notorious | ×1.25 | ×1.30 | ×1.35 | ×1.40 | ×1.45 | ×1.50 |
 
-The Common column is already owner-approved under D24. The additional rarity-specific values are finalized under the owner's 2026-12-26 delegation. Notorious is assigned after two qualifying completed thefts of the same specimen, subject to D57. Celestial is not an ordinary matrix row: it is exclusive to the Colossal specimen and has the fixed ×37.5 combined Colossal-base × locked Gigantic-size × Celestial factor described in S15/S18. Weather luck remains an independent size-roll input, not a mutation income multiplier.
+The Common column is owner-approved under D24. The additional rarity-specific values are finalized under the 2026-12-26 delegation. Notorious is assigned after two qualifying completed thefts of the same specimen, subject to D57. Celestial is not an ordinary mutation-matrix row: it is exclusive to Colossal specimens. Its locked combined event factor varies by home-biome variant, from ×37.5 (Natureroot Symph) through ×53.125 (Tree of Life), as defined in §5.13 and D64; it is not one universal ×37.5 factor. These event factors remain outside the ordinary-tree ×40 cap. Weather luck remains an independent size-roll input, not a mutation income multiplier.
 
 
 ### 5.8 Axes
@@ -554,9 +554,9 @@ Status of every asset is Not started unless the Script Registry or an asset reco
 | 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab | Sunscar Obelisk |
 | 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus | Glimmervault Spire |
 | 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew | Moonwhisper Shrine |
-| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Tree of Life | Seraph Crown |
+| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN | Seraph Crown |
 
-The owner has not supplied Legendary or Mythical tree names. Leave those cells OPEN; do not invent species names. Colossal event trees are separate event content, not an ordinary rarity column.
+The owner has not supplied Legendary, Mythical or Seraph Haven ordinary Secret species names. Leave those cells OPEN; do not invent species names. **Tree of Life is reserved for the Seraph Haven Colossal event variant** and must not appear in the ordinary Secret roster. Colossal event trees are separate event content, not an ordinary rarity column.
 
 ### 8.2 Visual standard by rarity
 
@@ -602,6 +602,22 @@ Design for the phone first, then check on PC. Baseline test phone: Infinix Smart
 - Tree Index includes species and mutation discovery, first-discovery timestamps and milestones at 25%, 50%, 75% and 100%. Reward content remains to be entered in the owner-approved reward table.
 - Audio cue inventory in Content Registry is approved for asset production. Actual audio assets/IDs and integration are not yet complete. Chop echo is local-only and remains DRAFT for sound design.
 - Performance, mobile responsiveness and live behavior must be tested; design approval is not implementation evidence.
+
+### 9.1 First-session onboarding and social progression visibility (D65)
+
+For a first-time player, the intended path is:
+1. Spawn in the lobby facing the front-gate/biome entrance.
+2. Show the starter Basic Axe (the wooden starter axe), the free bat and inventory HUD immediately. Highlight the Axe slot until the player selects it and the server confirms that the axe is equipped.
+3. Show one world pointer to an available tree in Mossroot Glade. The player must complete the first chop rather than being given a free specimen.
+4. Guide the player to pick up and carry the stump into the lobby. The existing S6 rule automatically stores it on lobby entry.
+5. Guide the player to their assigned plot, the seed-conversion machine, and the first planting. The existing stump-to-seed conversion duration remains 3 seconds. Complete onboarding only after the server confirms the planted tree.
+6. After planting, make the hauling station the first optional exploration prompt. It is positioned on the opposite side of the seed-conversion machine. The four shops, Tree Index and Pet Index should be discovered through optional contextual tips, not a mandatory tour.
+
+Use one objective and one pointer at a time. The first meaningful reward should arrive within the first 60 seconds. Completing the entire chop-to-plant path within 60 seconds is a target to validate against real route length, tree availability and mobile playtests; do not claim it is achieved until measured. A new-player first tree must be reliably available without silently creating a second copy or bypassing normal server authority. Tutorial save/resume/skip behavior and exact first-target availability are implementation specifications still to be completed.
+
+**Social progression:** other players' planted trees should provide visible status. Visitors should be able to identify a planted tree's rarity and inspect its truthful, server-calculated passive income per second. This uses the existing planted-tree/plot system; it does not reintroduce D59 physical pedestals. The exact in-world inspection presentation remains to be specified and approved. The display is actual game income, not an invented trade price or guaranteed exchange value.
+
+**Not included in D65:** no lobby floor-drop/trading system is approved (C49), and no guaranteed Large/Gigantic first-plant bonus or altered first-plant odds are approved (C50). The current automatic lobby storage rule and existing size probability tables remain active.
 
 ## 10. Growth and live operations
 
@@ -752,7 +768,10 @@ D34–D38 remain active unless explicitly superseded: six fixed plots, six-playe
 | Weather size-luck tables | OPEN numerical inputs | Base and Luck ×2 tables exist; ×1.5, ×4 and ×7 tables are still needed before displaying odds |
 | Chop echo sound design | DRAFT | Local-only routing defined; exact sound characteristics/trigger remain open |
 | Egg acquisition and paid-random boundary | OPEN | Contents, currency, prices, odds and acquisition need owner approval and policy review |
-| Legendary/Mythical ordinary species names | OPEN owner-led production | Do not invent names or assets. The Seraph Haven ordinary Secret species name is also OPEN because Tree of Life is now reserved for the Seraph Haven Colossal. |
+| Legendary/Mythical/Seraph Haven ordinary Secret species names | OPEN owner-led production | Do not invent names or assets. Tree of Life is reserved for the Seraph Haven Colossal. |
+| First-session onboarding | APPROVED design direction by D65 | First-time spawn/equipment/chop/carry/deliver/convert/plant path and visible planted-tree rarity/income goal are approved; exact target availability, tutorial state persistence, timing and implementation remain to be verified. |
+| Lobby stump floor-drop / player trading | OPEN proposal (C49) | No public drop or trade is approved. S6 automatic storage remains active; define transaction, fraud and progression rules before any implementation. |
+| First planted tree Large/Gigantic bonus | OPEN proposal (C50) | Do not guarantee a size or alter actual size probabilities until the owner approves the exact reward and economy treatment. |
 | Runtime implementation and verification | Separate development status | Design approval never proves that a service, asset, save, publish or runtime test is complete |
 
 ### 12.3 Historical contradiction register
