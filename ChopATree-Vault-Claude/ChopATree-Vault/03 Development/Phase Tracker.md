@@ -1,3 +1,18 @@
+> [!important] 2026-12-28 — D70 plot expansion price calculation
+> **Calculated candidate:** eight prices — **240K, 240K, 90M, 110M, 23B, 4.1T, 700T, 790T** — for the existing D69 capacity states 8→12→16→20→24→28→32→36→40. These are tied to expected axe progression T2/T2/T3/T3/T4/T5/T6/T6 and 4/4/6/6/8/10/12/12 minutes of Common Small plot income. Prices use a 25% next-axe affordability ceiling at T2–T5 and two-significant-figure half-up rounding. Expected stages are price anchors, not hard unlocks.
+>
+> **Changed:** synchronized Master Guide §5.4, Field 05, Field 09, Decisions (D70 candidate), Economy Values, Economy Engineering Foundation and historical Simulation Results. Added `Config.Planting.ExpansionPrices` as data-only values in the isolated Edit DataModel. Updated `economy_model.py` / tests to derive the schedule and simulate expansion progress after Amber. Purchase handling remains deferred.
+>
+> **Verified:** Rustudio Config compile PASS; independent Edit DataModel calculation matched all 8 prices, all capacity/stage/affordability/payback rows and total **1,494,123,200,480,000**. Python compile/unit tests and multi-profile timing output remain UNVERIFIED; GitHub Actions returned no run/status.
+>
+> **Not verified:** live player progression, actual rarity/size distribution, six-player/mobile performance and Python model run. Price schedule is a calculated candidate awaiting owner review, not a live economy setting. Rustudio session still reports version 79 and unsaved_changes=true after a save message, so a new cloud place version is not confirmed.
+>
+> **Boundary:** no purchase process, coin deduction, remotes, UI, timers, Robux skips, Play test, LIVE test or publish.
+>
+> See [[02 Phase 1 - Core Vertical Slice/04 Reports/D70 Plot Expansion Pricing Calculation 2026-12-28]] and [[02 Phase 1 - Core Vertical Slice/05 Source Snapshots/D70 Plot Expansion Pricing 2026-12-28/README]].
+>
+> ---
+>
 > [!important] 2026-12-28 — D69 plot capacity implementation (isolated test place v79)
 > **Owner approval:** D69 replaces the previous 4-to-24 progression with 8 starting planted trees, 8 upgrades of +4, and 40 maximum per plot. Free-placement planting remains on clear valid ground within the owned plot; fixed planting pads are not used. Six plots and the six-player target remain unchanged.
 >
