@@ -7,7 +7,7 @@ tags:
   - reconciliation
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4 and Decisions D39-D64
+authority: Nugget Concept Master Guide v1.4 and Decisions D39-D65
 ---
 
 # Conflicts and Superseded
@@ -36,7 +36,7 @@ Do not silently fill missing prices, odds, thresholds, formulas or behavior. Pre
 
 ## 3. Previously resolved conflicts
 
-The earlier CR1–CR19 entries were resolved under prior owner decisions D1–D38. They remain historical audit context only. Where a previous resolution conflicts with D39–D62, the latest dated owner decision governs.
+The earlier CR1–CR19 entries were resolved under prior owner decisions D1–D38. They remain historical audit context only. Where a previous resolution conflicts with D39–D65, the latest dated owner decision governs.
 
 Important new supersessions:
 - D21's old egg/pet deferral is superseded in part by D40: Egg Shop/name mapping approved; egg and pet content remain OPEN owner-led production.
@@ -48,7 +48,7 @@ Important new supersessions:
 - Earlier one-mutation/additive income approach is superseded by D49.
 - Earlier five station tiers/eight Run Multiplier levels are superseded by D51.
 - Earlier two coin packs and 2-hour/9-hour small/large package logic are superseded by D52's five price points, final payout formula and 9-hour income basis.
-- D58's former uniform global ordinary-tree spawn shares were replaced by D62's per-biome model, then D63 reused the former values only as the Tier 1 calibration weights for six finalized ordinary-rarity rows. D63 removes Colossal from ordinary tree-slot rolls and gives it a separate Seraph Haven hourly schedule.
+- D58's former uniform global ordinary-tree spawn shares were replaced by D62's per-biome model; D63 finalized the six ordinary-rarity rows and the 15-second delay. D64 superseded the interim server-local/Seraph-only Colossal interpretation with one globally synchronized UTC-hour roll and six biome-native variants. Colossal is not an ordinary spawn-table outcome.
 - Previous separate AI role split is revised by D54; one active writer and one Studio editor still apply.
 
 ## 4. Resolved conflicts and current open dependencies — 2026-12-27
@@ -86,6 +86,9 @@ The IDs below are retained for traceability. **RESOLVED** means the design rule 
 | C46 | Colossal global hourly schedule | RESOLVED by D64 | One 5% chance is evaluated at each exact UTC hour boundary. All servers derive the same result, variant and global event ID from the same UTC hour key and server-only deterministic selection. Each server hosts a local battle instance; there is no shared cross-server health pool. Client local timezones do not control the roll. |
 | C47 | Colossal event expiration/recovery | OPEN event lifecycle | No event end/abandonment timeout or next-hour cleanup rule is approved. Define what happens to an unfinished local battle when a new UTC hour begins, how empty servers recover and whether the local event is despawned. Do not enable the recurring scheduler until this rule is approved. |
 | C48 | Colossal event health and intended duration | OPEN gameplay/balance contract | D64 defines the synchronized event schedule, six variants and their income/footprint values, but no final Colossal HP formula or fight-duration guarantee is approved. Keep event HP/combat tuning out of the current implementation contract until separately reviewed. Do not derive HP from the income multiplier or ordinary-tree HP. |
+| C49 | Lobby stump floor-drop / player trading economy | OPEN proposal | The owner is considering allowing a specimen from inventory to be dropped in the safe lobby for another player to receive, potentially as part of player-to-player exchange. No public lobby drop, gift, trade window, market or item-value system is approved. Existing S6 automatic lobby storage remains the active rule. Before approval, define whether this is a free gift or a reciprocal trade, who can claim it, escrow/timeout/cancel behavior, item-binding/provenance, discovery and leaderboard credit, progression restrictions, fraud handling and data recovery. Off-platform sale/exchange is not an approved or supported design direction. |
+| C50 | First planted tree size bonus | OPEN proposal | The owner is considering making the first planted tree roll Large or Gigantic ("BIG/HUGE") to create an early reward moment. No guaranteed size, boosted odds, mapping of BIG/HUGE to the approved size names, or one-time grant is approved. Keep the existing size table active until a precise, truthful, economy-simulated rule is approved. |
+| C51 | First-session target availability and timing | OPEN implementation dependency under D65 | The onboarding route is approved, but the first eligible Tier 1 tree must be available to a new player without cloning a specimen or granting a free bypass. Exact first-target allocation/protection, safe shared-tree behavior, route length and full-loop timing must be specified and measured on the repaired map/mobile device. |
 
 ## 5. Reconciliation rules for supporting notes
 
