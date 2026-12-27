@@ -7,7 +7,7 @@ tags:
   - simulation
 created: 2026-12-25
 updated: 2026-12-28
-status: NOT ACCEPTED — economy/model acceptance remains pending; work order paused behind owner-directed specification synchronization
+status: NOT ACCEPTED — D70 plot-expansion price candidate calculated; Python model/CI and broader economy acceptance remain pending
 authority: Nugget Concept Master Guide v1.4; owner work-order override 2026-12-25
 ---
 
@@ -272,6 +272,7 @@ Do not start economy gameplay implementation until all of the following are true
 
 | 2026-12-26 | OWNER DELEGATED DECISION CLOSEOUT | Owner explicitly approved D43 10% ordinary-tree contribution threshold and delegated the remaining economy review recommendations. Master Guide v1.4 and Decisions now record D43/D45-D52 and D56-D58. No Roblox code, Config, product, player data or live economy changed. |
 | Pending | MODEL SYNC AND FINAL ACCEPTANCE | Economy model and tests must be updated to finalized D43-D58, including Index rewards, rarity/size values, totem assumptions, Colossal rewards and D56/D57 rules. Foundation remains NOT ACCEPTED until full checks, simulations and independent review pass. |
+| 2026-12-28 | D70 PLOT EXPANSION PRICE CANDIDATE | The owner requested a progression-priced eight-upgrade schedule. Prices were calculated from Common Small plot income at expected axe stages and documented in Master Guide §5.4 / Field 05. The calculation model and tests now include the D70 schedule and expansion timing simulation; Rustudio Config data-only parity passed. Python CI and full model results remain UNVERIFIED. Purchase handling remains explicitly outside this work order. |
 ## 12. Source hierarchy
 
 1. Latest explicit owner instructions and approvals.
