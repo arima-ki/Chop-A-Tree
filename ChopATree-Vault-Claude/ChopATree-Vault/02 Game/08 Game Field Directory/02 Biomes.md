@@ -8,18 +8,18 @@ authority: Master Guide v1.4; Decisions D34-D38 and D58-D64
 # Field 02 — Biomes
 
 > [!important] Purpose
-> The six-biome order, tier values, ordinary-tree species roster, combat boundaries and biome-linked totem locations are recorded here. Values are design specifications, not proof of imported geometry or live spawns.
+> The six-biome order and D68 public-facing names, tier values, ordinary-tree species roster, combat boundaries and biome-linked totem locations are recorded here. D68 changes labels only; it does not change map appearance, GLB assets, biome atmosphere, totem placements, spawn regions, markers, event anchors or mechanics. Values are design specifications, not proof of imported geometry or live spawns.
 
 ## 1. Approved biome order and tier data
 
 | Tier | Biome | Tree HP | Common Small base income / second | Hidden biome totem |
 |---:|---|---:|---:|---|
-| 1 | Mossroot Glade | 50 | 1 | Mossroot Idol |
-| 2 | Emberleaf Woods | 150 | 125 | Emberleaf Pillar |
-| 3 | Sunscar Dunes | 450 | 15,625 | Sunscar Obelisk |
-| 4 | Glimmervault | 1,350 | 1.95 million | Glimmervault Spire |
-| 5 | Moonwhisper Grove | 4,050 | 244 million | Moonwhisper Shrine |
-| 6 | Seraph Haven | 12,150 | 30.5 billion | Seraph Crown |
+| 1 | Woodland | 50 | 1 | Mossroot Idol |
+| 2 | Autumn Grove | 150 | 125 | Emberleaf Pillar |
+| 3 | Sandstone Valley | 450 | 15,625 | Sunscar Obelisk |
+| 4 | Crystal Peaks | 1,350 | 1.95 million | Crystal Peaks Spire |
+| 5 | Twilight Forest | 4,050 | 244 million | Moonwhisper Shrine |
+| 6 | Heaven's Garden | 12,150 | 30.5 billion | Seraph Crown |
 
 The route is Lobby → TO THE WOODS arch → entrance strip → Tier 1 through Tier 6 in the order shown. No different biome order is approved.
 
@@ -27,14 +27,14 @@ The route is Lobby → TO THE WOODS arch → entrance strip → Tier 1 through T
 
 | Tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret |
 |---:|---|---|---|---|---|---|---|
-| 1 | Mossroot Glade | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | Elder Mossroot |
-| 2 | Emberleaf Woods | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | Phoenix Bough |
-| 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab |
-| 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus |
-| 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew |
-| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN |
+| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot |
+| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN |
+| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown |
+| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN |
 
-**Legendary and Mythical species names remain OPEN owner-led content.** The Seraph Haven Secret species name is also OPEN because **Tree of Life is now the Seraph Haven Colossal variant**. Colossal event trees are a separate event-only grade above Secret, not additional ordinary rarity names.
+**Legendary and Mythical species names remain OPEN owner-led content in every biome.** The Autumn Grove Secret species name also remains OPEN. D68 approves the ordinary Secret names for Woodland (**The Worldroot**), Sandstone Valley (**The Sunken Sun**), Crystal Peaks (**The Shattered Crown**), Twilight Forest (**Evernight**) and Heaven's Garden (**Icarus' Promise**). **Tree of Life** remains the Heaven's Garden Colossal variant. Colossal event trees are a separate event-only grade above Secret, not additional ordinary rarity names.
 
 ## 3. Tier scaling formulas
 
@@ -62,12 +62,12 @@ Every biome has one fixed Colossal event anchor at the far end of the biome, in 
 
 | Tier | Home biome | Colossal variant | Target ground footprint |
 |---:|---|---|---:|
-| 1 | Mossroot Glade | Natureroot Symph | 30% |
-| 2 | Emberleaf Woods | Emberheart Sovereign | 32% |
-| 3 | Sunscar Dunes | Cactussile Comb | 34% |
-| 4 | Glimmervault | Prismcore Colossus | 36% |
-| 5 | Moonwhisper Grove | Moonveil Elder | 38% |
-| 6 | Seraph Haven | Tree of Life | 40% |
+| 1 | Woodland | The Mother Tree | 30% |
+| 2 | Autumn Grove | The Crimson Harvest | 32% |
+| 3 | Sandstone Valley | The Living Oasis | 34% |
+| 4 | Crystal Peaks | The Crystal Heart | 36% |
+| 5 | Twilight Forest | The Nightwing Bloom | 38% |
+| 6 | Heaven's Garden | Tree of Life | 40% |
 
 These are design targets for the projected footprint against usable biome ground area, not verified map measurements. The event arena must leave a navigable player approach, attack perimeter and route to/from the gate. Actual marker coordinates, collision clearance, model dimensions and performance can only be verified after the repaired map and owner/modeler models are integrated.
 
