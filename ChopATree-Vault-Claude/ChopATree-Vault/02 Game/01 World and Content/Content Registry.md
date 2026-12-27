@@ -49,7 +49,7 @@ The global Colossal trigger is 5% once per UTC hour. The variant shares are cond
 
 The percentage is a target projected ground footprint measured against usable biome ground area, not a confirmed fit or a model volume. Actual model bounds, gate approach, attack perimeter, escape paths and mobile performance must be checked after the owner/modelers supply the six assets and the repaired map is integrated. The AI does not create the models, visuals or effects.
 
-## Lobby specimen exchange — APPROVED D66 (design only)
+## Lobby Stump Floor-Drop (Reciprocal Exchange) — APPROVED D66 (design only)
 
 - A stump must first be carried into the lobby and automatically stored under S6.
 - Its owner may then public-drop that one stored specimen in the safe lobby; another player may claim the same unique specimen.
