@@ -478,9 +478,9 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | speedBoost, luckBoost | Active tier or luck and remaining time |
 | purchases | Recent PurchaseIds, saved with each grant |
 | stumps, seeds | Counts per species |
-| specimens | Records for special items |
+| specimens | Unique specimen records and provenance, including the player who completed the qualifying biome-to-lobby return; preserve this qualifying-returner identity through inventory, floor-drop/claim, seed conversion and planting (D67). The actual serialized field name remains subject to profile-schema inspection. |
 | plot | Expansion level, planted specimens and totems |
-| treeIndex | Per-tree discovery state and first-unlocked UTC timestamp; lifetime collection history |
+| treeIndex | Species/mutation discovery records and first-unlocked UTC timestamps; written only after successful planting of the specimen by its qualifying returner (D67) |
 | petIndex | Logical placeholder for owner-defined pet discovery/equipment records; species/content/passives are OPEN owner-led production, so no fabricated entries or migration assumptions |
 | goals, season | Progress, season id and points |
 | queue | Seed machine queue |
