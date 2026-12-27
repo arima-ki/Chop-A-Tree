@@ -2,7 +2,7 @@
 title: Field Specification - Trees and Specimens
 tags: [game, field, trees, specimens, rarity, mutations]
 updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D39, D49, D56-D63
+authority: Master Guide v1.4; Decisions D39, D49, D56-D64
 ---
 
 # Field 03 — Trees and Specimens
@@ -45,6 +45,31 @@ Every ordinary category has a non-zero probability in all six biomes. The Legend
 A per-roll chance is not a guaranteed wait time. For chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; p90 rolls are ceil(log(0.10) / log(1 − p)), and p99 uses 0.01. Secret is 1 in 1,000 in Mossroot Glade (p90 2,302 rolls; p99 4,603) and about 1 in 543 in Seraph Haven (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on chop speed and number of active slots.
 
 **Colossal event is separate.** It is excluded from the six ordinary probability rows. A separate 5% check runs at every completed 60-minute interval of each live server, and a successful trigger may start a Colossal event in Seraph Haven only. See [[07 Weather and Events]].
+
+### Randomized ordinary spawn position and model clearance (D64)
+
+The 15-second vacancy timer belongs to a logical spawn slot, not a fixed world coordinate. When the timer expires, the server first selects one ordinary rarity using the probability row above, then randomly selects one valid candidate marker from the permitted region of that biome. A replacement may therefore occupy a different physical candidate position from its predecessor while keeping the logical slot's one-tree/one-timer lifecycle.
+
+Candidate markers are map/modeler-authored samples distributed across the allowed ordinary spawn area. They are not created or moved by the AI. For each selected species/model, the server filters candidates by the actual model's projected ground footprint plus a safety buffer. It excludes existing trees, dropped stumps, players, structures, safe areas, gate routes and reserved Colossal event arenas. Larger trees require larger clearance, so the valid candidate list becomes smaller for larger species. The approximate owner target for a Mythical model is **5–20% of usable biome ground area**; use the model's measured horizontal bounds to validate it. Height alone does not determine footprint.
+
+If no candidate safely fits at the 15-second point, the slot stays pending and retries when a candidate becomes free. The server must not delete/move an old stump, overlap it, shrink the tree or choose a different rarity to force a spawn. The repaired map must contain enough valid candidate space for the intended maximum tree population. Marker density, exact bounds, clearances and physical fit remain UNVERIFIED until map integration and actual modeler assets exist.
+
+### Six Colossal variants and fixed event anchors (D64)
+
+Colossal is not part of the ordinary slot table above. At each UTC hour boundary the globally synchronized 5% roll selects a Colossal variant for that hour. Every server derives the same variant and event ID, then creates its own local battle instance. The selected variant uses a fixed event anchor at the far end of its home biome, in front of that biome's gate; it does not use ordinary randomized markers.
+
+| Tier | Home biome | Colossal variant | Conditional share | Actual chance per UTC hour | Base-income multiplier | Final locked factor | Target footprint |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 1 | Mossroot Glade | Natureroot Symph | 40% | 2.00% | ×3.00 | ×37.500 | 30% |
+| 2 | Emberleaf Woods | Emberheart Sovereign | 25% | 1.25% | ×3.25 | ×40.625 | 32% |
+| 3 | Sunscar Dunes | Cactussile Comb | 15% | 0.75% | ×3.50 | ×43.750 | 34% |
+| 4 | Glimmervault | Prismcore Colossus | 10% | 0.50% | ×3.75 | ×46.875 | 36% |
+| 5 | Moonwhisper Grove | Moonveil Elder | 7% | 0.35% | ×4.00 | ×50.000 | 38% |
+| 6 | Seraph Haven | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** |
+
+Footprint percentages are target projected ground area relative to the usable biome ground area, not verified map measurements. Reserve enough clear space for the full model and a player approach/attack perimeter without blocking the gate path. Actual models, spawn anchors, bounds and clearance must be supplied and checked after map integration.
+
+Colossal event health and intended fight duration remain **OPEN** for a separate gameplay review. The existing D48 reward eligibility and D61 physical specimen placement remain unchanged.
 
 ## 2. Base tree formulas
 
@@ -104,7 +129,7 @@ Notorious is awarded after **two qualifying completed thefts of the same specime
 
 Celestial is not an ordinary mutation-matrix row. It is exclusive to the Colossal event specimen and uses the fixed combined factor:
 
-**Colossal base × locked Gigantic size × Celestial factor = 3 × 5 × 2.5 = ×37.5**
+**Colossal base × locked Gigantic size × Celestial factor varies by biome:** Natureroot ×37.5, Emberheart ×40.625, Cactussile ×43.75, Prismcore ×46.875, Moonveil ×50.0 and Tree of Life ×53.125 (D64). These are fixed event-specimen factors outside the ordinary-tree ×40 cap; ordinary weather, ordinary size rolls, mutation stacking and totem modifiers do not also apply.
 
 Ordinary weather mutations do not also apply to that Colossal specimen.
 
@@ -117,7 +142,7 @@ Ordinary weather mutations do not also apply to that Colossal specimen.
 | 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab |
 | 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus |
 | 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew |
-| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Tree of Life |
+| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN |
 
 Legendary and Mythical ordinary species names remain OPEN owner-led content. Do not invent names.
 
@@ -143,7 +168,7 @@ The owner/modelers create visuals, animations and VFX under D38. These descripti
 | Legendary | Species and visual/effect standard OPEN until owner content is supplied |
 | Mythical | Species and visual/effect standard OPEN until owner content is supplied |
 | Secret | Highest ordinary rarity; strongest distinct visual design, attributes/passive treatment and VFX package; species-specific details remain open |
-| Colossal event | One separate Tree of Life hero model and shared Colossal kit; never a Secret-rarity variant |
+| Colossal event | Six biome-native Colossal variants above Secret; fixed far-end home-biome event anchors, globally synchronized UTC-hour selection and 30–40% footprint targets. Tree of Life is the Seraph Haven variant, not an ordinary Secret. |
 
 ## 8. What is a specimen?
 
@@ -170,6 +195,6 @@ The Tree Index detail panel is a different UI surface: it shows species name, de
 ## 10. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§4 (S2, S10, S15, S18), 5.3, 5.5–5.7, 8.1–8.5.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D39, D49 and D56-D63.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D39, D49 and D56-D64.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — supporting calculation record; do not use its superseded Bloodmoon ordinary-weather status.
 - [[02 Biomes]], [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[07 Weather and Events]], [[11 Index and Showcase]].
