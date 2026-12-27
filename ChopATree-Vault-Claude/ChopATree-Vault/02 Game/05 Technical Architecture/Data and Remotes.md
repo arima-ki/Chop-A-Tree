@@ -5,14 +5,14 @@ tags:
   - technical
   - security
 created: 2026-12-12
-updated: 2026-12-21
+updated: 2026-12-27
 authority: Nugget Concept Master Guide v1.4
 ---
 
 # Data and Remotes
 
 > [!important] Current authority
-> This note records logical data/remote contracts. It is not evidence that the fields, remotes or systems exist in the current Roblox place. Master Guide v1.4 and Decisions D39–D55 control design intent. Inspect the actual profile schema and Net implementation before making code changes or migrations.
+> This note records logical data/remote contracts. It is not evidence that the fields, remotes or systems exist in the current Roblox place. Master Guide v1.4 and Decisions D39–D62 control design intent. Inspect the actual profile schema and Net implementation before making code changes or migrations.
 
 ## Server rules
 
@@ -52,9 +52,9 @@ The following is a design-level inventory, not a migration-ready schema. Match f
 | treeIndex | Species discovery state + first-discovery UTC timestamp | Persistent |
 | treeIndex mutations or equivalent | Mutation discovery state + first-discovery timestamp | Persistent; final shape OPEN |
 | petIndex | Pet discovery only when owner-defined pets exist | OPEN; do not fabricate entries |
-| Totem state | Discovered/purchased biome totems and cooldown timestamps | Persistent; exact ownership/cap rules OPEN |
-| Lifetime stump statistics | Carried and stolen counters for global leaderboards | Persistent; exact metric definition OPEN |
-| Global leaderboard snapshots | Most speed, most stumps carried, most stumps stolen, highest passive income | Global storage design OPEN |
+| Totem state | Discovered/purchased biome totems and cooldown timestamps | Persistent; D45 logical ownership/cap/cooldown rules APPROVED; map coordinates/radii UNVERIFIED |
+| Lifetime stump statistics | Carried and stolen counters for global leaderboards | Persistent; D47 metric definitions APPROVED; actual profile/schema implementation requires inspection |
+| Global leaderboard snapshots | Permanent WalkSpeed, unique stump deliveries, qualifying completed theft deliveries, current passive income/second | Server-owned OrderedDataStores approved under D47; live behavior unverified |
 | purchases / receipt ledger | Idempotent receipt IDs and durable grants | Persistent; use existing receipt architecture |
 | stats / onboarding | Approved progress/statistics | Persistent as specified by current schema |
 
@@ -91,15 +91,25 @@ A successful bat hit:
 
 The immunity timer remains active even if the player does not carry a stump. The lobby is inherently safe; entering a biome removes lobby immunity. Only the affected victim/thief receives the window.
 
-## Stump timer contract
+## Tree-slot and stump timer contracts (D60-D62)
 
-- Common/Uncommon/Rare uncarried stump timer: 60 seconds.
-- Valuable and Mythical/Secret uncarried stump timer: 20 seconds.
-- Legendary lifetime: OPEN due to conflicting owner wording.
-- Start timer at first Dropped/un-carried state. Stop while Held/carried. A later drop starts a full new timer.
-- Expiry destroys the stump; the source tree does not respawn.
-- Whether the biome spawn slot can later spawn a different tree remains OPEN.
-- All timer transitions and destruction are server-owned.
+**Tree-slot vacancy timer (D62):**
+- When the server confirms the tree has been chopped/destroyed, its biome spawn slot becomes vacant and starts its configured delay immediately.
+- When the delay expires, the server rolls the fixed weighted pool for that biome: Common, Uncommon, Rare, Legendary, Mythical, Secret or Colossal Tree Event.
+- The selected replacement occupies the same slot as a new tree/event instance. The original tree is not restored.
+- Replacement occurs whether the previous stump is still uncarried, has been picked up, delivered to the lobby or expired.
+- The slot timer is independent of the stump timer. Carrying, delivery, expiry or deletion of the stump must not control the new spawn.
+- Exact six per-biome delays and seven-outcome probability rows remain OPEN; the 15-second example is not final. Each probability row totals 100%.
+
+**Stump uncarried timer:**
+- Common/Uncommon/Rare: 60 seconds.
+- Legendary, every biome tier: 30 seconds (D60).
+- Mythical/Secret: 20 seconds.
+- Colossal/event stump: 20 seconds.
+- Start when Dropped/un-carried; pause while Held/carried; restart with the full category duration on every drop.
+- Expiry destroys that stump specimen. It does not restore the source tree and does not postpone/reset the independent slot vacancy clock.
+
+All tree-slot rolls and stump timer/state changes are server-owned. The client does not select the replacement outcome, own the clocks or claim a stump transition.
 
 ## Chop echo / audio delivery
 
@@ -112,15 +122,15 @@ The approved chop echo behavior is local-only. The server may notify only the pl
 - No client-side purchase message may grant items/currency.
 - Four shop placements are approved; shop interfaces are not. Purchase processing is approved, but only owner-approved items/prices may be placed in Config.
 - Axe prices are final and coin-only. Axe unlocks have no extra requirements; purchased axes can be re-equipped through the Axe Shop.
-- Integrated 6-level hauling progression is approved; exact final six-level price/output table must be entered before Config updates.
+- Integrated 6-level hauling progression and its exact price/output/WalkSpeed/carry formulas are approved under D51; Config integration, profile review and runtime verification remain separate.
 - Egg contents/prices and Equipment Shop stock/prices remain OPEN.
-- Totems are hidden biome purchases, not Equipment Shop items; prices and higher-tier cooldowns remain OPEN.
-- Coin packs: 50/100/300/500/1000 Robux requested with a 9-hour income basis. Proposed payouts are not final; do not create product IDs or production grants from the proposal.
+- Totems are hidden biome purchases, not Equipment Shop items. D45 prices, bonuses, cooldowns, offline extensions and logical ownership caps are APPROVED; physical coordinates/radii remain UNVERIFIED.
+- Coin packs: D52 formula, minimum, receipt-time income snapshot and PurchaseId-keyed pending remainder are APPROVED design; Product IDs, purchase configuration and live grants remain unauthorized.
 - Existing Roblox product receipt/ledger safeguards remain mandatory. Actual MarketplaceService delivery/retry is still a separate LIVE test requirement.
 
 ## Global leaderboard contract
 
-Four global boards are approved: speed, lifetime stumps carried, lifetime stumps stolen and total passive income (coins/second). The server derives all values. Exact score definition, tie handling, update cadence, OrderedDataStore layout and recovery/reconciliation strategy remain OPEN. No server challenges are included for now.
+Four global boards are approved under D47: permanent WalkSpeed, unique stump IDs delivered, qualifying completed bat-hit theft deliveries subject to D57, and current planted-tree passive income/second. Equal scores share rank; server-owned OrderedDataStores and update cadence are defined in the Master Guide. API budget, cross-server behavior and runtime verification remain unverified. No server challenges are included.
 
 ## Analytics
 
