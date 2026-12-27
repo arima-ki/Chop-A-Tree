@@ -6,13 +6,13 @@ tags:
   - security
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; Decisions D60-D64
+authority: Nugget Concept Master Guide v1.4; Decisions D60-D67
 ---
 
 # Data and Remotes
 
 > [!important] Current authority
-> This note records logical data/remote contracts. It is not evidence that the fields, remotes or systems exist in the current Roblox place. Master Guide v1.4 and Decisions D39–D62 control design intent. Inspect the actual profile schema and Net implementation before making code changes or migrations.
+> This note records logical data/remote contracts. It is not evidence that the fields, remotes or systems exist in the current Roblox place. Master Guide v1.4 and Decisions D39–D67 control design intent. Inspect the actual profile schema and Net implementation before making code changes or migrations.
 
 ## Server rules
 
@@ -35,13 +35,16 @@ All servers use the same fixed server-only seed/salt and deterministic selection
 | System | Server responsibility | Client responsibility |
 |---|---|---|
 | Tree/Chop | Spawn, validate swings, apply damage, track S3 contribution, resolve fall/reward | Send swing intent, show approved feedback |
-| Stump/Carry | Own stump lifecycle and timers; validate pickup/drop/store; prevent duplicates | Request pickup where applicable, show carry state |
+| Stump/Carry | Own stump lifecycle and timers; validate pickup/drop/store; preserve immutable specimen provenance and qualifying-returner identity; prevent duplicates | Request approved actions and show server-owned carry/inventory state |
+| Lobby reciprocal exchange (D66; details C52 OPEN) | After S6 storage, remove one eligible stored specimen from its owner and expose one unique public lobby object; allow at most one valid claim into another inventory; prevent duplicate claims/transfers. Exact permissions, reclaim, expiry and recovery remain unspecified until C52 is completed. | Display server-approved floor-drop/claim state and send action intent only; no client-supplied specimen ownership or inventory edits |
 | Bat | Validate biome zone, line of sight, cooldown, target and immunity; apply hit/ragdoll/knockback; drop stump if carried | Send bat intent; show local hit/response feedback |
-| Delivery | Detect player entering lobby and automatically store carried stump | Display inventory/carry transition |
+| Delivery | Detect player entering lobby and automatically store carried stump under S6; record the qualifying biome-to-lobby returner on the unique specimen | Display inventory/carry transition |
+
 | Economy/Purchase | Derive price/grant from Config and profile; atomically deduct/grant | Request purchase and display server response |
 | Hauling/Speed | Own 6-level permanent progression, fixed 1-second haul cycle, speed points/output and WalkSpeed | Request start/stop and display progress/rate |
 | Totems | Validate totem location/range, price, cooldown and eligibility | Show discovered totem and request purchase |
-| Tree Index | Persist species/mutation discoveries and first-discovery timestamps; compute milestones | Display index state and rewards |
+| Tree Index (D67) | Award species/mutation discoveries and first-discovery timestamps only after server-confirmed planting of the same specimen by its qualifying biome-to-lobby returner; delivery and seed conversion alone do not count | Display index state and rewards |
+
 | Pet Index | Only after owner supplies pet content and acquisition contract | Display actual unlocked/approved pet content |
 | Global leaderboards | Compute/save global scores; prevent forged values | Read and display ranked results |
 | Colossal event scheduler | Derive the shared UTC-hour roll and selected variant using the server-time contract above; assign global event ID; create a local battle instance at the fixed home-biome anchor; prevent duplicate per-player reward claims by global event ID | Display authoritative event/countdown state; never roll, choose or claim completion client-side |
@@ -58,9 +61,9 @@ The following is a design-level inventory, not a migration-ready schema. Match f
 | Axe ownership/equipped state | Purchased axes and currently equipped axe | Persistent |
 | Integrated hauling upgrade level | One 6-level permanent progression | Persistent; exact schema name OPEN |
 | Permanent speed points | Total permanent speed progression | Persistent |
-| stumps, seeds, specimens | Inventory and provenance | Persistent |
-| treeIndex | Species discovery state + first-discovery UTC timestamp | Persistent |
-| treeIndex mutations or equivalent | Mutation discovery state + first-discovery timestamp | Persistent; final shape OPEN |
+| stumps, seeds, specimens | Inventory and provenance, including a logical qualifying-returner identity for each specimen under D67; preserve it through S6 storage, any lobby floor-drop/claim, stump-to-seed conversion and planting. This is a logical requirement, not a confirmed physical field name. | Persistent logical contract; physical schema requires inspection |
+| treeIndex | Species discovery state + first-discovery UTC timestamp, written only on successful planting by the qualifying returner | Persistent |
+| treeIndex mutations or equivalent | Mutation discovery state + first-discovery timestamp, awarded at the same qualifying planting event as the species | Persistent; final shape OPEN |
 | petIndex | Pet discovery only when owner-defined pets exist | OPEN; do not fabricate entries |
 | Totem state | Discovered/purchased biome totems and cooldown timestamps | Persistent; D45 logical ownership/cap/cooldown rules APPROVED; map coordinates/radii UNVERIFIED |
 | Lifetime stump statistics | Carried and stolen counters for global leaderboards | Persistent; D47 metric definitions APPROVED; actual profile/schema implementation requires inspection |
@@ -91,7 +94,16 @@ Names are logical examples unless they already exist in the current Net module. 
 | Leaderboard read | Read-only query of approved global board; client cannot submit score |
 | Product prompt | Existing approved product key and policy restrictions; server handles receipt grant separately |
 
-### Bat hit and immunity contract
+#### D66/D67 lobby exchange and Index invariants
+
+- A stump must first complete S6 biome-to-lobby delivery and auto-storage before D66 lobby floor-drop is available.
+- Floor-drop and claim move the same unique specimen; they never create a new delivery, theft, Notorious event or leaderboard credit.
+- A floor-drop claimant does not inherit the original qualifying-returner identity and therefore cannot gain Tree Index progress by planting that specimen.
+- D67 Tree Index discovery occurs only on server-confirmed planting of that exact specimen by the player recorded as its qualifying returner. Lobby delivery and seed conversion by themselves never unlock the species/mutation.
+- The exact floor-drop/claim remote names and detailed validation contract are not approved yet. C52 must define region, claim/reclaim, inventory-full, expiration, disconnect/rejoin recovery and mobile confirmation before implementation.
+- The physical saved-field name for qualifying-returner identity must be decided only after inspecting the actual profile schema. This document defines logical behavior, not a migration or profile write.
+
+## Bat hit and immunity contract
 
 A successful bat hit:
 1. Is validated on the server against cooldown, valid biome area and line of sight.
