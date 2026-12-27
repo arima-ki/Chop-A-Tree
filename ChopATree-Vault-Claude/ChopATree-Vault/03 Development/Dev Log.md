@@ -1,3 +1,18 @@
+# 2026-12-27 — Owner decision and specification synchronization (ChatGPT / GitHub)
+
+- Recorded owner decisions D60-D62 in Master Guide v1.4, Decisions and Conflicts and Superseded:
+  - D60: Legendary stump lifetime is 30 seconds at every biome tier. Common/Uncommon/Rare remain 60s; Mythical/Secret and Colossal/event stumps remain 20s.
+  - D61: the single Colossal specimen drops approximately 1–2m in front of the highest-damage eligible connected contributor; it remains contestable and is not auto-awarded to inventory.
+  - D62: tree-slot vacancy timer starts immediately at chop; after that biome's fixed delay, server rolls a per-biome weighted pool containing six ordinary rarities plus Colossal Event. This occurs independently of stump carry/delivery/expiry.
+- Reconciled the detailed Field Directory, Systems, Content Registry, Economy, Data/Remotes, Phase 1 plan, Economy work-order and handoff notes, Operating Rules, Working Agreement, AI onboarding and task protocol.
+- Corrected stale OPEN/DRAFT claims for decisions already finalized under D43/D45-D58. Retained old economy simulations and dated reports as historical evidence, explicitly superseded where they relied on old global D58 spawn weights or pre-final decisions.
+- Exact six per-biome vacancy delays and seven outcome probabilities per biome remain OPEN. The 15-second delay was only an example. Colossal active-event concurrency and safe placement near a lingering stump remain OPEN. Tree spawning must remain fail-closed pending these values and owner/modeler spawn-point interfaces.
+- No Luau, Config, Rustudio place, Roblox assets, production configuration, DataStore/profile, purchase, product or published version was changed during this documentation pass. No Rustudio source re-read was completed because the prior session connection timed out.
+- Existing v75 implementation evidence is not changed by this pass: 16/16 affected modules compile; 76 MOCK/Edit harness assertions PASS / 0 FAIL / 0 SKIP. No Play/LIVE integration is claimed.
+- Work remains on `chatgpt/phase1-services-2026-12-27`. Main remains unchanged; branch not merged; no PR created by this synchronization pass.
+
+---
+
 # 2026-12-26 — Progression report output-boundary fix (ChatGPT / GitHub Actions)
 
 - Updated `fmt()` so a milestone that is not reached inside the 60-day simulation horizon prints `>60`, not the internal `999` sentinel.
