@@ -46,6 +46,7 @@ The guide does not define whether each calculated expansion cost is rounded befo
 - Size is rolled exactly once when the seed is planted.
 - That size is locked to the specimen and cannot be rerolled.
 - Mutation records can coexist on one tree when the distinct mutation types are valid; duplicate copies of the same mutation type count once.
+- Under D67, planting is the Tree Index trigger only when this player is the qualifying returner for this exact specimen; a floor-drop claimant can plant for normal income but receives no Index credit from it.
 - A planted specimen's effective income tier depends on the player's highest owned axe tier (D56; see Section 6).
 
 The mobile planting interaction is tap-to-plant with a ghost preview that shows valid or invalid ground. This is a UX requirement, not proof that the client preview or server checks are implemented.
@@ -59,9 +60,9 @@ The original approved seed-machine rule (D4) specifies:
 
 **D36 deferral superseded in part by D65:** the seed-conversion machine is now included in the owner/modeler asset schedule because the approved first-session flow requires a new player to convert their first delivered stump before planting. Preserve D4's one machine in front of each plot/base arrangement and the existing 3-second-per-stump conversion. The corresponding machine assets and exact interface must be supplied/placed by the owner/modelers under D38; engineering inspects the placed asset and implements/binds the server system after its interface is confirmed. The system is not yet implemented or verified. This does not authorize AI asset creation/placement.
 
-Conversion must preserve specimen provenance. The stump is not duplicated: the server moves the same specimen identity through the conversion and inventory states. Paid processing skips remain rejected unless an explicit new owner decision reverses that restriction.
+Conversion must preserve specimen provenance. The stump is not duplicated: the server moves the same specimen identity through the conversion and inventory states. Under D67, the specimen's qualifying-returner identity is preserved through conversion and is not changed by any earlier lobby floor-drop/claim. A player may still convert an exchanged specimen for normal gameplay, but only the qualifying returner can receive Tree Index credit by later planting it. Paid processing skips remain rejected unless an explicit new owner decision reverses that restriction.
 
-**D65 first-session use:** the first delivered stump is guided to the player's assigned plot's seed-conversion machine, converted using this same 3-second rule, then planted. The tutorial completes only after the server confirms the first planted tree. D65 does not change conversion duration, provenance, planting rules or size odds. A special first-plant Large/Gigantic result remains an OPEN proposal under C50.
+**D65 first-session use:** the first delivered stump is guided to the player's assigned plot's seed-conversion machine, converted using this same 3-second rule, then planted. The tutorial completes only after the server confirms the first planted tree. D65 does not change conversion duration, provenance, planting rules or size odds. Under D67, the first successful planting also triggers any eligible Tree Index discovery. A special first-plant Large/Gigantic result remains an OPEN proposal under C50.
 
 The exact conversion queue, batch-size behavior, and UI are not further specified here. Do not create extra queue behavior from assumptions.
 
