@@ -46,7 +46,7 @@ The existing profile field `plot.expansion` already stores the expansion level. 
 - Under D67, planting is the Tree Index trigger only when this player is the qualifying returner for this exact specimen; a floor-drop claimant can plant for normal income but receives no Index credit from it.
 - A planted specimen's effective income tier depends on the player's highest owned axe tier (D56; see Section 6).
 
-The mobile planting interaction is tap-to-plant with a ghost preview that shows valid or invalid ground. This is a UX requirement, not proof that the client preview is implemented. The server-side free-placement validation is implemented in the isolated test-place PlantingService; map-bound integration remains unverified because owner-supplied plot models and tree templates are absent.
+The mobile planting interaction is tap-to-plant with a ghost preview that shows valid or invalid ground. This is a UX requirement, not proof that the client preview is implemented. The server-side free-placement validation is implemented in the isolated test-place PlantingService; map-bound integration remains unverified because owner-supplied plot models and tree templates are absent. The current bounds check uses the supplied plot Model's bounding box; before integration, verify that this box matches the actual plantable ground. If decorative geometry makes it larger than the planting surface, the owner/modeler must provide a dedicated invisible plantable-bounds volume for the server to validate against. No such asset is created by AI.
 
 ## 3. Seed machine and specimen conversion
 
