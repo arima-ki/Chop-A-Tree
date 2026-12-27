@@ -77,6 +77,32 @@ The entrance strip is **not** a valid bat-combat area. Bat attacks can target pl
 - Six plots align with the six-player server target.
 - Physical assignment and repaired-map placement must use the repaired map's actual names and hierarchy, not inferred coordinates from the archived map.
 
+### Plot expansion footprint and inter-plot spacing (D69-D70)
+
+Each of the six plots must be laid out to support its full progression before detailed map dressing is accepted:
+
+| State | Capacity |
+|---|---:|
+| Starting plot | 8 trees |
+| After upgrade 1 | 12 trees |
+| After upgrade 2 | 16 trees |
+| After upgrade 3 | 20 trees |
+| After upgrade 4 | 24 trees |
+| After upgrade 5 | 28 trees |
+| After upgrade 6 | 32 trees |
+| After upgrade 7 | 36 trees |
+| After upgrade 8 | **40 trees** |
+
+There are eight sequential capacity upgrades, each adding four planting positions. The map must reserve a complete maximum-capacity envelope for each plot from the start. The actual land area may be revealed or unlocked in stages, but the map must not require a later plot to invade another player's parcel or a shared route to fit the new positions.
+
+**Required spatial relationship:** each plot's maximum 40-tree envelope stays within its own ownership boundary. Every neighboring plot pair must retain a deliberate separation gap at the narrowest point, including corners. That gap is not planting space and cannot be consumed by an expansion. Keep public paths, gates, lobby access, station approaches and service circulation outside all future expansion modules.
+
+The physical shape and direction of the eight expansion modules are **not yet specified**. The map/modeler should propose a consistent arrangement of adjoining four-position modules and show the initial 8-tree state and final 40-tree state. Do not assume a Grow a Garden side/rear arrangement is automatically correct for this map; that game's sequencing informed the progression pattern, not Chop A Tree's exact geometry.
+
+**Measurements still required from the repaired GLB/modeler:** each plot's origin and orientation; starting and final envelope dimensions; the eight module footprints; tree-to-tree spacing; plot-to-plot minimum gap; clear path widths; station and gate clearances; and actual usable ground/bounds. No stud dimensions or minimum gap are approved until measured against supplied tree models, player clearance and the repaired map scale. Planting validation must use the actual plantable surface, not merely a decorative plot model's bounding box.
+
+At full expansion, the six plots support up to **240 planted-tree positions** in total (6 plots × 40). Include that maximum in the map's visual-density and mobile-performance review; it is a capacity target, not verified simultaneous runtime performance.
+
 ## 3. Approved shop building placements
 
 Four in-world building placements are approved:
