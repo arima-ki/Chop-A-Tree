@@ -535,10 +535,10 @@ No system stops every exploiter. The goal is to detect, correct and make cheatin
 
 ### 7.6 Analytics
 One server-side wrapper. The platform limit is 120 + 20 x CCU requests per minute, so log transactions and aggregates, never per-second ticks.
-- **Onboarding funnel:** 1 joined, 2 first swing, 3 first tree felled, 4 stump picked up, 5 reached the lobby, 6 first seed converted, 7 first tree planted, 8 bought the Stone axe, 9 first training session, 10 took part in a spectacle, 11 first stump stolen or lost.
+- **Onboarding funnel:** 1 joined, 2 starter Axe equipped, 3 first axe swing, 4 first tree felled, 5 first stump picked up, 6 first lobby delivery, 7 first seed converted, 8 first tree planted, 9 bought the Stone axe, 10 first training session, 11 took part in a spectacle, 12 first stump stolen or lost.
 - **Economy:** sources TreeIncome (aggregated), OfflineEarnings, GoalReward, CoinProduct; sinks AxeShop, Station, RunMultiplier, Totem, Expansion.
 - **Progression:** path AxeTier, levels 1 to 6.
-- **Custom (at most 100 names):** TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, IndexTreeDiscovery, IndexPetDiscovery, ShopOpened, ProductPrompted, ProductGranted, BoostActivated, BoostExpired, GoalClaimed.
+- **Custom (at most 100 names):** FirstAxeEquipped, TreeFelled, StumpDropped, StumpStolen, StumpDelivered, BatHit, Flung, SpectacleSpawned, SpectacleFelled, WeatherStruck, WeatherPlanted, SpecimenPlanted, IndexTreeDiscovery, IndexPetDiscovery, ShopOpened, ProductPrompted, ProductGranted, BoostActivated, BoostExpired, GoalClaimed.
 - **Health:** a sampled server memory event, and the Error Report checked one hour after every publish.
 
 ## 8. Content
