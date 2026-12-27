@@ -4,13 +4,13 @@ tags:
   - game
   - decisions
 created: 2026-12-12
-source: owner decisions D1-D55 and D59; delegated decisions D56-D58 and 2026-12-26 finalizations recorded in Master Guide v1.4
+source: owner decisions D1-D55 and D59-D62; delegated decisions D56-D58 and 2026-12-26 finalizations recorded in Master Guide v1.4
 ---
 
 # Decisions
 
 > [!important] Current decision authority
-Master Guide v1.4 is the sole active design authority. On 2026-12-26 the owner explicitly approved the 10% chopping contribution threshold and delegated the remaining economy/gameplay decisions in the Economy Owner Decision Review to ChatGPT. D43 and D45-D52 below record the resulting final decisions; D56-D58 add supporting gameplay/economy values. This delegation does not authorize live Config, product, purchase, DataStore or publishing changes.
+Master Guide v1.4 is the sole active design authority. Owner decisions D60-D62 were approved on 2026-12-27: all-tier Legendary stump lifetime, Colossal contest-drop placement, and independent per-biome tree-slot respawn with weighted pools. D62 supersedes the former global D58 tree-spawn percentages; D58 HP/income and size values remain. Design documentation does not authorize live Config, product, purchase, DataStore or production changes.
 
 
 ## Original approvals (D1–D15; superseded rows are marked)
@@ -178,3 +178,14 @@ D32–D33 supersede only the former Encyclopedia naming/presentation and the abs
 | ID | Owner decision | Status / boundary |
 |---|---|---|
 | D59 | The proposed base pedestal/showcase system is rejected and removed from Chop A Tree. It must not be part of gameplay, Index rewards, plot contents, saved data, remotes, models, UI or implementation requirements. | REJECTED / REMOVED. Do not reintroduce without a new explicit owner decision. This does not reject the Tree Index, its discovery/milestone rewards, or specimen information cards. |
+
+
+## Owner approvals — 2026-12-27
+
+| ID | Decision | Status / supersession |
+|---|---|---|
+| D60 | Legendary stumps have an uncarried lifetime of **30 seconds at every biome tier**. The timer starts when Dropped/un-carried, pauses while Held/carried, and resets to a full 30 seconds on each subsequent drop. Common/Uncommon/Rare remain 60 seconds; Mythical/Secret remain 20 seconds; Colossal/event stumps remain 20 seconds. | OWNER-APPROVED 2026-12-27. Supersedes the older Legendary part of D41; event-category stumps other than ordinary Legendary keep the 20-second event lifetime. |
+| D61 | The one physical Colossal specimen is dropped approximately **1–2 meters in front of the highest-damage eligible connected contributor**. This contributor selects the drop location, not guaranteed possession. The specimen remains a single contestable world object and follows normal pickup/carry/delivery. It is not automatically placed in that contributor's inventory and is never cloned. | OWNER-APPROVED 2026-12-27. Clarifies D48 physical specimen handling; D48 coin rewards and event eligibility remain unchanged. |
+| D62 | When a tree is chopped, the tree's biome spawn slot immediately starts its own vacancy timer. After the fixed delay for that biome, the server rolls that biome's weighted spawn pool and replaces the tree in the same slot. Outcomes are Common, Uncommon, Rare, Legendary, Mythical, Secret or the Colossal Tree Event. Replacement happens regardless of whether the previous stump remains uncarried, is carried/delivered, or expires. The slot timer is independent from stump timers; the source tree is never restored. | OWNER-APPROVED 2026-12-27. The 15-second delay is an example only, not a final number. Exact per-biome delays and all seven probabilities per biome remain OPEN; each probability row must total 100%. Colossal remains an event classification, not an ordinary rarity. Supersedes D58's former uniform spawn percentages. |
+
+These are design approvals, not implementation or test evidence.
