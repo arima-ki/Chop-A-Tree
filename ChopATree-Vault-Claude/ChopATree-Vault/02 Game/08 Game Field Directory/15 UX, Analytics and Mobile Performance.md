@@ -2,7 +2,7 @@
 title: Field Specification - UX, Analytics and Mobile Performance
 tags: [game, field, ux, mobile, performance, analytics, accessibility]
 updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D13, D32-D33, D44, D65; supporting UX and Economy Values records
+authority: Master Guide v1.4; Decisions D13, D32-D33, D44, D65-D67; supporting UX and Economy Values records
 ---
 
 # Field 15 — UX, Analytics and Mobile Performance
