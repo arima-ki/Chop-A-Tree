@@ -10,6 +10,17 @@ updated: 2026-12-27
 
 # Phase Tracker
 
+> [!important] 2026-12-27 — D60-D62 and specification synchronization recorded
+> **Owner approvals recorded:** D60 Legendary stump lifetime is 30 seconds at every biome tier. D61 the single Colossal specimen drops approximately 1–2 meters in front of the highest-damage eligible connected contributor and remains contestable; it is not auto-granted. D62 each chopped biome tree slot immediately starts its independent vacancy timer, then rolls that biome's weighted pool (Common, Uncommon, Rare, Legendary, Mythical, Secret or Colossal Event) after the configured delay, regardless of whether the previous stump is carried, delivered or expired.
+>
+> **Specification propagation completed in the current review branch:** Master Guide v1.4, Decisions, Conflicts and Superseded, Field Directory (00, 02, 03, 04, 07), Systems, Content Registry, Economy, Data and Remotes, Phase 1 plan, Economy Foundation, Economy Values and historical simulation/handoff notes, Working Agreement, Operating Rules, AI Start Here and AI Agent Task Protocol were reconciled. Stale OPEN/DRAFT statuses that conflicted with D43/D45-D58 were corrected where appropriate. Historical reports remain historical.
+>
+> **Still OPEN:** six per-biome vacancy delays and seven probability values per biome; each row must total 100%. The 15-second delay was only an example. Colossal concurrency and spawn-over-stump placement constraints remain to resolve. The tree-spawn scheduler remains fail-closed until values and owner/modeler spawn-point interfaces are supplied.
+>
+> **Verification boundary:** this was a documentation/repository synchronization pass. No fresh Rustudio source read was possible in this pass; the connection had timed out in the preceding session. Existing v75 service implementation evidence remains 16/16 compile and 76 MOCK/Edit harness PASS / 0 FAIL / 0 SKIP, not Play or LIVE integration. Test place version 75 is recorded as saved, not published. Production and live player data were not touched.
+>
+> **Repository boundary:** current edits remain on branch `chatgpt/phase1-services-2026-12-27`; main is not to be changed or merged without owner approval. The full changed-file list and current compare result are recorded in the Dev Log checkpoint.
+
 > [!important] 2026-12-27 — Phase 1 backend services saved; specification synchronization is now the active order
 > Owner-directed service sequence completed in the isolated Android Rustudio test place: PlotService; TreeService + ChopService; CarryService + BatService; PlantingService + IncomeService. Target: ChopATree_Phase0_Test, PlaceId 122381743902063, UniverseId 10787052135, saved PlaceVersion **75**, unsaved_changes=false. This was a save, not a publish; the agent did not start Play.
 >
