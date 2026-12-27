@@ -86,7 +86,7 @@ This is the change record from the v0.3 PDF. Each row is APPROVED as a v1.0 deci
 | D22 | Speed product rules decided (section 6.2). | Was undecided |
 | D23 | Coin pack rule decided, value ladder fixed (section 6.4). | Was undecided |
 | D24 | Mutation income multipliers and the x40 income ceiling approved at the values in section 5.7. | Was undecided |
-| D25 | Colossal trees are de-emphasised: Should instead of Must, one hero model, 15% of spectacle successes, thumbnail and hook no longer lead with them. | Owner grant |
+| D25 | HISTORICAL — Colossal trees were de-emphasised: Should instead of Must, one hero model, 15% of spectacle successes. | Superseded by D64: six biome-native Colossal variants above Secret and one globally synchronized 5% chance per UTC hour. |
 | D26 | Bloodmoon is an ordinary launch weather at 20% per hour. Not limited, no scarcity. | Was undecided |
 | D27 | Plot size: starts with room for 4 trees, 10 expansions of 2 trees each, up to 24. | Was undecided |
 | D28 | Coin balance is capped at 9 quadrillion. | Number precision |
@@ -746,6 +746,7 @@ D34–D38 remain active unless explicitly superseded: six fixed plots, six-playe
 | Shop interfaces/layouts | NOT APPROVED | Placement approval is not UI approval |
 | Ordinary tree spawn schedule | APPROVED by D63 | Fixed 15-second vacancy timer in all six biomes; six ordinary rarity probabilities per biome are in §5.6. Safe spawn/stump separation and approved template interfaces remain an implementation dependency. |
 | Colossal event placement and global schedule | PARTLY RESOLVED by D64 | One shared 5% check at each UTC hour boundary; same variant/event ID across servers; local per-server battle copies. Fixed home-biome event anchors and 30–40% target footprint are specified but unverified until map/modelers supply assets. Event timeout/next-hour cleanup remains OPEN (C47). |
+| Colossal HP and fight duration | OPEN (C48) | D64 does not approve a Colossal HP formula or fight-duration guarantee. Do not infer from income multipliers or ordinary-tree HP; keep event combat/HP balancing outside the current implementation contract. |
 | Totem spatial coverage | UNVERIFIED | Prices, bonuses, cooldowns, ownership and non-stacking are approved; physical positions/radii and actual coverage need map validation |
 | Bloodmoon event details | OPEN / DEFERRED | Duration, synchronization, phases, content, rewards and remote contract remain unspecified |
 | Weather size-luck tables | OPEN numerical inputs | Base and Luck ×2 tables exist; ×1.5, ×4 and ×7 tables are still needed before displaying odds |
