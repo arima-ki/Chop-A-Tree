@@ -13,12 +13,14 @@ status: PARTIAL — selected backend services implemented in the isolated test p
 
 ## 1. Authority and entry conditions
 
-> [!important] Owner clarification checkpoint — 2026-12-27 (D60-D64)
+> [!important] Owner clarification checkpoint — 2026-12-27 (D60-D65)
 > Current rules: Legendary stump lifetime is 30 seconds at every biome tier; each chopped logical spawn slot starts its fixed 15-second vacancy timer immediately and independently of the stump; at zero, one of six ordinary rarities is selected from the approved per-biome weighted table and a random valid owner/modeler-authored candidate marker is selected in that biome using actual model footprint and clearance. Colossal is one globally synchronized 5% roll at each UTC hour boundary; all servers derive the same variant and global event ID, then host separate local battle instances at the selected variant's fixed home-biome anchor in front of its gate. The six variants, conditional shares, actual per-hour chances and locked income factors are in Master Guide §5.13. Colossal HP/fight duration and timeout/next-hour cleanup remain OPEN. Do not enable spawning until the repaired map, candidate regions/density, tree templates/model bounds, six event anchors and safe clearances are supplied and validated.
+
+> **D65 first-session and asset update:** the approved opening path requires supplied seed-conversion machines and hauling stations in the map/modeler asset schedule. One seed-conversion machine remains in front of each plot/base under D4; the corresponding hauling station is placed on the opposite side. The first player must complete axe equip → first-biome chop → stump pickup/carry → lobby auto-delivery → 3-second seed conversion → first planting. The first meaningful reward target is within 60 seconds; full-sequence timing remains unverified. D65 partially supersedes D36's earlier deferral of these asset categories only for this onboarding path. D38 still assigns asset creation and placement to the owner/modelers; no AI-created or AI-placed models are authorized.
 
 **Phase 1 is authorized.** The owner explicitly directed implementation on 2026-12-18. Phase 0 is **Accepted for progression, not Fully accepted** under D31. Its remaining live-only checks stay open and must not be silently relabelled as passes.
 
-**Owner's current first work batch:** the owner/modelers handle the repaired map's lobby, all six biome groups and exactly six plots. Four shop building placements are now APPROVED (Axe, Egg, Speed Multiplier, Equipment) and may be scheduled as visual asset work; shop interfaces remain NOT APPROVED. Seed machines and hauling stations remain deferred. Codex is the primary end-to-end engineering executor; ChatGPT independently reviews its work; Claude may provide an assigned second opinion. Visual asset creation and placement remain owner/modeler responsibility under D38. This plan records partial implementation; it does not claim the repaired map has been placed.
+**Owner's current asset batch:** the owner/modelers handle the repaired map's lobby, all six biome groups and exactly six plots, plus one seed-conversion machine in front of each plot/base and the corresponding hauling station on the opposite side as required by D65. Four shop building placements are approved under D53 (Axe, Egg, Speed Multiplier, Equipment); shop interfaces remain NOT APPROVED. D36's seed-machine/hauling-station deferral is superseded only for these D65 first-session requirements. Owner/modelers supply and place the physical assets under D38; engineering binds systems only after their structure and interfaces are inspected. Codex is the primary end-to-end engineering executor; ChatGPT independently reviews its work; Claude may provide an assigned second opinion. This plan records partial implementation; it does not claim the repaired map or these assets have been placed.
 
 ### Place targeting
 
@@ -39,7 +41,8 @@ Deliver one complete, playable vertical slice:
 - Tree fall, stump ownership, pickup, carry, bat contest, and delivery through the lobby gate.
 - Stump conversion at the player's seed machine.
 - Planting in the player's plot and server-authoritative per-second income.
-- The first-session flow, including the scripted Elder Mossroot Secret tree and scripted rival encounter.
+- The D65 first-session path: server-confirmed starter axe equip, first-biome chop, stump pickup/carry and lobby auto-delivery, plot, 3-second seed conversion and first planting; first meaningful reward target within 60 seconds. Full sequence timing must be measured.
+- The previously planned extended first-session content, including the scripted Elder Mossroot Secret tree and scripted rival encounter, remains a later sequence after the D65 opening path.
 - A mobile-first HUD and controls that remain usable on PC and mobile.
 - Greedmark behavior implemented to the approved rule set; no extra biomes or systems are pulled forward.
 
@@ -80,7 +83,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 ### Gate 1 — Small playable geometry slice
 
 1. The owner/modelers create and place the repaired-map lobby, exactly six plot groups and all six biome groups. Four shop building placements are also owner-approved for owner/modeler scheduling; shop UI/interfaces remain unapproved. Preserve the original GLB unchanged as an archive. Codex/ChatGPT do not import, move, position or edit visual map assets.
-2. Seed machines and hauling stations remain outside this batch. The four shop building placements are approved, but their asset schedule is controlled by the owner/modelers. Do not create shop interfaces.
+2. Under D65, seed machines and hauling stations are now part of the owner/modeler asset schedule for the first-session path: one seed converter in front of each plot/base and a corresponding hauling station on the opposite side. The four shop building placements are approved, but their asset schedule is controlled by the owner/modelers. Do not create shop interfaces.
 3. Keep parked temporary assets parked; the owner/modelers handle visual asset imports and replacements.
 4. After the owner/modelers place the approved assets, Codex/ChatGPT performs a read-only technical inspection of the hierarchy, required names, scale, plot spacing, lobby spawn, track entrance, collision, safe-zone boundary, pivots and walk routes. Any visual/model corrections go back to the owner/modelers.
 5. Codex writes and tests gameplay code against the agreed asset names, attributes and interaction points; ChatGPT independently reviews the code and verification evidence. Measure phone performance in a comparable test; do not infer FPS from GLB triangle counts.
@@ -110,12 +113,14 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ### Gate 4 — First-session flow and UI
 
-1. Add the 0–5 minute first extraction loop.
-2. Add the 5–8 minute Elder Mossroot scripted Secret tree.
-3. Add the 8–12 minute scripted rival encounter that teaches bat/dodge without creating a general NPC combat framework.
-4. Add the 12–15 minute Stone axe/training introduction only where supported by the approved Master Guide.
-5. Implement touch-first HUD, responsive PC layout, safe-area handling, clear carry/bat state and non-overlapping notifications.
-6. Add analytics only through the existing wrapper; aggregate events, never per-second ticks.
+1. Implement the D65 first minute route in order: starter Axe highlighted → server-confirmed equip → available Mossroot Glade tree → chop → stump pickup/carry → automatic lobby storage → plot → 3-second seed conversion → first planting. Use one objective and one pointer at a time.
+2. Measure when the first meaningful reward occurs and whether the entire sequence fits within 60 seconds on the repaired map and baseline phone; do not assume the target is achieved.
+3. After first planting, introduce the hauling station as the first optional exploration destination; its modeler-supplied placement is opposite the seed-conversion machine. Introduce the four shops, Tree Index and Pet Index only through optional contextual tips; shop UI remains separately unapproved.
+4. Add the 5–8 minute Elder Mossroot scripted Secret tree after the required D65 opening route.
+5. Add the 8–12 minute scripted rival encounter that teaches bat/dodge without creating a general NPC combat framework.
+6. Add the 12–15 minute Stone axe/training introduction only where supported by the approved Master Guide.
+7. Implement touch-first HUD, responsive PC layout, safe-area handling, highlighted Axe equip state, a single guide pointer, clear carry/bat state and non-overlapping notifications.
+8. Add analytics only through the existing wrapper; aggregate events, never per-second ticks.
 
 **Exit:** first-time tester can complete the loop without verbal coaching; no HUD overlap or inaccessible touch targets on the baseline phone.
 
