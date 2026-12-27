@@ -2,7 +2,7 @@
 title: Game Field Specifications
 tags: [game, specifications, systems, mechanics, economy, content]
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; Decisions D1-D64
+authority: Nugget Concept Master Guide v1.4; Decisions D1-D65
 ---
 
 # Chop A Tree — Game Field Specifications
@@ -91,7 +91,7 @@ Do not use APPROVED as a synonym for implemented or tested.
 
 ## 5. Important latest owner clarifications already included
 
-**Owner clarifications and calculated spawn rules now formalized in D60-D64:**
+**Owner clarifications and calculated spawn rules now formalized in D60-D65:**
 
 1. **Legendary stump lifetime (D60):** 30 seconds after every drop, regardless of biome tier.
 2. **Tree-slot replacement clock (D62-D63):** starts immediately on server-confirmed tree destruction and lasts exactly 15 seconds in all six biomes, independent of stump carry/delivery/expiry.
@@ -101,6 +101,8 @@ Do not use APPROVED as a synonym for implemented or tested.
 6. **Colossal specimen and rewards (D48/D61/D64):** existing shared rewards and eligibility remain; one contestable specimen per local server event instance drops in front of the highest-damage eligible connected contributor, not directly into inventory.
 7. **Colossal HP and event cleanup:** health/fight duration and event timeout/next-hour cleanup remain OPEN. Keep the recurring scheduler disabled until these details and map/model interfaces are resolved.
 8. **Economy:** current 9-quadrillion cap and D49/D51/D52 values remain in Master Guide/Economy; D64 adds the six Colossal specimen income factors.
+9. **First-session onboarding and social progression (D65):** first-time players follow the axe → first-biome tree → stump pickup/delivery → plot → seed conversion → first planting route. Other players' planted trees are an intended visible status surface, with truthful rarity and passive-income information; exact inspection presentation remains open.
+10. **Not approved by D65:** lobby floor-drop/trading remains OPEN under C49; a guaranteed/boosted Large or Gigantic first-plant result remains OPEN under C50. Existing automatic lobby storage and normal size odds remain active.
 
 ## 6. Current known OPEN items
 
@@ -116,6 +118,8 @@ These remain visible in the relevant field pages and Conflict Register:
 - Exact map coordinates and actual totem coverage radii.
 - Detailed growth-slice count/dimensions and asset-specific implementation.
 - Shop interfaces and layouts.
+- First-target availability under concurrent new joins, exact tutorial state persistence/skip/resume, route length and the full first-loop timing target.
+- Lobby stump handoff/trading policy and secure transaction design (C49); first-plant size reward/odds (C50).
 - Runtime implementation and verification for every system; these are tracked in development/evidence records rather than claimed here.
 
 ## 7. Recommended field work order
