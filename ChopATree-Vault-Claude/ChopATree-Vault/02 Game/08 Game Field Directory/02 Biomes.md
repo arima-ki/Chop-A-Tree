@@ -2,7 +2,7 @@
 title: Field Specification - Biomes
 tags: [game, field, biomes, progression, trees]
 updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D34-D38 and D58-D63
+authority: Master Guide v1.4; Decisions D34-D38 and D58-D64
 ---
 
 # Field 02 — Biomes
@@ -32,9 +32,9 @@ The route is Lobby → TO THE WOODS arch → entrance strip → Tier 1 through T
 | 3 | Sunscar Dunes | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | Mirage Baobab |
 | 4 | Glimmervault | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | Prism Colossus |
 | 5 | Moonwhisper Grove | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Eclipse Yew |
-| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Tree of Life |
+| 6 | Seraph Haven | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | OPEN |
 
-**Legendary and Mythical species names remain OPEN owner-led content.** Do not invent replacements or fill these cells with guesses. Colossal event trees are a separate event classification and are not additional ordinary rarity names.
+**Legendary and Mythical species names remain OPEN owner-led content.** The Seraph Haven Secret species name is also OPEN because **Tree of Life is now the Seraph Haven Colossal variant**. Colossal event trees are a separate event-only grade above Secret, not additional ordinary rarity names.
 
 ## 3. Tier scaling formulas
 
@@ -46,17 +46,34 @@ For biome tier t, where t is 1 through 6:
 
 Rarity, size, mutations, effective axe tier and totem bonuses are applied separately in [[03 Trees and Specimens]] and [[05 Plots and Growth]].
 
-## 4. Per-biome tree spawn slots (D62-D63)
+## 4. Per-biome tree spawn slots and randomized ordinary placement (D62-D64)
 
-Each biome has fixed server-owned tree spawn slots. When the server confirms a tree has been chopped and destroyed, that slot's vacancy timer starts immediately and runs for **15 seconds in all six biomes**. At zero, the server makes one weighted roll from the six ordinary rarity probabilities in [[03 Trees and Specimens]] and spawns a new tree in the same slot. The old tree is never restored.
+Each biome has fixed server-owned logical tree spawn slots. When the server confirms a tree has been chopped and destroyed, that logical slot's vacancy timer starts immediately and runs for **15 seconds in all six biomes**. The clock is independent of the stump and continues if the old stump remains uncarried, is picked up/carried, is delivered to the lobby or expires. No stump action may start, stop, reset or delay the slot timer.
 
-The countdown is independent of the stump. It continues if the old stump remains uncarried, is picked up, carried, delivered to the lobby or expires. No stump action may start, stop, reset or delay the slot timer. Each spawn slot has its own timer; a chop in one slot does not affect another.
+At the end of 15 seconds, the server rolls exactly one ordinary rarity from the six-outcome table in [[03 Trees and Specimens]], then randomly selects one valid candidate marker from the modeler-authored spawn region for that biome. This means a slot keeps its own timer and identity, but its replacement tree may appear at a different physical location within the same biome. Do not force every replacement back to the previous tree's exact coordinate.
 
-The six ordinary tiers—Common, Uncommon, Rare, Legendary, Mythical and Secret—all have non-zero spawn probabilities in every biome. Colossal is not an ordinary rarity and is not part of these slot rolls. It uses a separate 5% hourly check per live server and can appear only in Seraph Haven; see [[07 Weather and Events]].
+Candidate markers must be spread through permitted biome areas. The server filters candidates by the selected tree model's projected footprint and safety clearance, and excludes current trees, dropped stumps, players, structures, gate routes, safe areas and reserved Colossal event arenas. Larger models require more spacing and fewer candidate markers will qualify. The owner's approximate Mythical-tree footprint target is **5–20% of usable biome ground area**; the actual footprint is measured from the supplied model's projected bounds, not guessed from model height alone.
 
-The probability table and calculation are maintained in [[03 Trees and Specimens]]. Legendary and Mythical species names remain OPEN until supplied by the owner. Tree spawn positions, stump drop positions and safe clearance must be verified against the repaired map before the scheduler is enabled.
+If no marker safely fits at the 15-second point, the logical slot becomes pending and retries when a candidate becomes free. It must never overlap or delete the old stump, move an old stump to create room, shrink a tree or substitute a different rarity. Enough candidate space must be supplied for the planned maximum ordinary tree population. Exact marker density, model bounds and spatial clearances remain OPEN until map integration and modeler asset inspection.
 
-## 5. Biome combat boundaries
+## 5. Six Colossal event anchors (D64)
+
+Every biome has one fixed Colossal event anchor at the far end of the biome, in the designated clearing **in front of that biome's exit gate**. The globally selected Colossal variant determines which biome anchor is used. This event anchor never rotates with ordinary tree candidates and must be excluded from ordinary spawning.
+
+| Tier | Home biome | Colossal variant | Target ground footprint |
+|---:|---|---|---:|
+| 1 | Mossroot Glade | Natureroot Symph | 30% |
+| 2 | Emberleaf Woods | Emberheart Sovereign | 32% |
+| 3 | Sunscar Dunes | Cactussile Comb | 34% |
+| 4 | Glimmervault | Prismcore Colossus | 36% |
+| 5 | Moonwhisper Grove | Moonveil Elder | 38% |
+| 6 | Seraph Haven | Tree of Life | 40% |
+
+These are design targets for the projected footprint against usable biome ground area, not verified map measurements. The event arena must leave a navigable player approach, attack perimeter and route to/from the gate. Actual marker coordinates, collision clearance, model dimensions and performance can only be verified after the repaired map and owner/modeler models are integrated.
+
+
+
+## 6. Biome combat boundaries
 
 - **Lobby:** safe; bat targets are invalid.
 - **Entrance strip:** safe; bat targets are invalid.
@@ -79,5 +96,5 @@ Weather may affect the size roll of a fresh seed. This is not the same as a tree
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§3, 5.5, 8.1.
 - [[02 Game/01 World and Content/Content Registry|Content Registry]] — species names and content status.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38 and D58–D63.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38 and D58–D64.
 - [[01 World Foundation]], [[03 Trees and Specimens]], [[07 Weather and Events]], [[08 Totems]].
