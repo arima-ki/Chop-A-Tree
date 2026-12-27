@@ -36,13 +36,13 @@ status: PARTIAL — selected backend services implemented in the isolated test p
 Deliver one complete, playable vertical slice:
 
 - One owned plot in the lobby.
-- One functional biome: Mossroot Glade (Tier 1).
+- One functional biome: Woodland (Tier 1).
 - Ordinary tree spawn and server-authoritative chopping.
 - Tree fall, stump ownership, pickup, carry, bat contest, and delivery through the lobby gate.
 - Stump conversion at the player's seed machine.
 - Planting in the player's plot and server-authoritative per-second income.
 - The D65 first-session path: server-confirmed starter axe equip, first-biome chop, stump pickup/carry and lobby auto-delivery, plot, 3-second seed conversion and first planting; first meaningful reward target within 60 seconds. Full sequence timing must be measured.
-- The previously planned extended first-session content, including the scripted Elder Mossroot Secret tree and scripted rival encounter, remains a later sequence after the D65 opening path.
+- The previously planned extended first-session content, including the scripted The Worldroot Secret tree and scripted rival encounter, remains a later sequence after the D65 opening path.
 - A mobile-first HUD and controls that remain usable on PC and mobile.
 - Greedmark behavior implemented to the approved rule set; no extra biomes or systems are pulled forward.
 
@@ -61,7 +61,7 @@ Phase 1 does not include the full six-biome gameplay rollout, paid-product/recei
 | S7 SeedMachine         | Convert owned delivered stumps into seed/specimen inventory using approved rules                                   | Server                                                                                                        |
 | S8 PlotService         | Plant only owned seeds inside owned plot; validate reach, ground and placement; uproot per approved rules          | Server                                                                                                        |
 | S10 IncomeService      | Per-second income from planted trees; server time, caps and persistence-safe accrual                               | Server                                                                                                        |
-| First-session Director | Guided 0–15 minute flow, scripted Elder Mossroot and rival; one scripted instance per player/session as specified  | Server owns state; client presents                                                                            |
+| First-session Director | Guided 0–15 minute flow, scripted The Worldroot and rival; one scripted instance per player/session as specified  | Server owns state; client presents                                                                            |
 | HUD/controllers        | Coins, income rate, carry state, objective, bat action, shop/upgrade prompts, leave; touch-first layout            | Client presentation/input                                                                                     |
 
 Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect actual production-place modules and call sites before adding or changing any system. Do not create a parallel service architecture if an existing module already owns the responsibility.
@@ -113,10 +113,10 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ### Gate 4 — First-session flow and UI
 
-1. Implement the D65 first minute route in order: starter Axe highlighted → server-confirmed equip → available Mossroot Glade tree → chop → stump pickup/carry → automatic lobby storage → plot → 3-second seed conversion → first planting. Use one objective and one pointer at a time.
+1. Implement the D65 first minute route in order: starter Axe highlighted → server-confirmed equip → available Woodland tree → chop → stump pickup/carry → automatic lobby storage → plot → 3-second seed conversion → first planting. Use one objective and one pointer at a time.
 2. Measure when the first meaningful reward occurs and whether the entire sequence fits within 60 seconds on the repaired map and baseline phone; do not assume the target is achieved.
 3. After first planting, introduce the hauling station as the first optional exploration destination; its modeler-supplied placement is opposite the seed-conversion machine. Introduce the four shops, Tree Index and Pet Index only through optional contextual tips; shop UI remains separately unapproved.
-4. Add the 5–8 minute Elder Mossroot scripted Secret tree after the required D65 opening route.
+4. Add the 5–8 minute The Worldroot scripted Secret tree after the required D65 opening route.
 5. Add the 8–12 minute scripted rival encounter that teaches bat/dodge without creating a general NPC combat framework.
 6. Add the 12–15 minute Stone axe/training introduction only where supported by the approved Master Guide.
 7. Implement touch-first HUD, responsive PC layout, safe-area handling, highlighted Axe equip state, a single guide pointer, clear carry/bat state and non-overlapping notifications.
@@ -134,7 +134,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 - Record exact place version, device, player count, test steps, output/log evidence and PASS/FAIL/PARTIAL/SKIP/UNVERIFIED.
 - No test against production player profiles or destructive production DataStore keys.
 
-**Phase 1 exit criteria:** the world foundation (lobby, six plots and six biome groups) is accepted first. Then the first playable extraction slice (one active plot and Mossroot Glade gameplay) must complete the chop-to-plant loop with Greedmark rules; playtest with up to six concurrent players; baseline phone maintains 30 FPS; no duplicated stumps in tests. If kill criteria fail, revise the loop rather than expanding scope.
+**Phase 1 exit criteria:** the world foundation (lobby, six plots and six biome groups) is accepted first. Then the first playable extraction slice (one active plot and Woodland gameplay) must complete the chop-to-plant loop with Greedmark rules; playtest with up to six concurrent players; baseline phone maintains 30 FPS; no duplicated stumps in tests. If kill criteria fail, revise the loop rather than expanding scope.
 
 ## 5. Required design references
 
@@ -277,3 +277,7 @@ Evidence is in [[04 Reports/Phase 1 Gameplay Services Implementation Evidence 20
 This is a **specific test-place engineering exception**, not general permission to use the Phase 0 test place as the production Phase 1 target. It does not waive production preflight, source/dependency inspection, owner/modeler asset ownership, DataStore isolation, owner-operated Play testing, or the prohibition on publishing without approval. The service batch also does not complete the Phase 1 definition of done: Seed Machine conversion, supplied plot/tree/stump assets and zones, first-session flow, client HUD/controls, real save/rejoin, multiplayer, phone performance and phase acceptance remain open.
 
 **Current owner sequence:** specification synchronization is the next required order before additional gameplay implementation. See [[04 Reports/Specification Synchronization Audit 2026-12-27]]. The dated v1.4 and 2026-12-21 plan tables above retain their historical wording where marked; the reconciliation pass must align them without silently rewriting unresolved rules.
+
+## 12. D68 — Owner-approved biome and tree naming revision (2026-12-27)
+
+The public-facing biome labels now follow the D68 order: Woodland, Autumn Grove, Sandstone Valley, Crystal Peaks, Twilight Forest and Heaven's Garden. The first-biome scripted Secret content name is **The Worldroot**. The other selected ordinary Secret names are **The Sunken Sun**, **The Shattered Crown**, **Evernight** and **Icarus' Promise**; Autumn Grove's ordinary Secret name remains OPEN. The Colossal roster is **The Mother Tree**, **The Crimson Harvest**, **The Living Oasis**, **The Crystal Heart**, **The Nightwing Bloom** and **Tree of Life** in biome order. This revision changes names only; all D64 event math and gameplay rules remain unchanged. It does not create or place assets, change the repaired map/GLB, biome appearance, totems, markers, event anchors or runtime code. The active modeler-facing names are in the Master Guide, Field 02, Field 03 and Content Registry.
