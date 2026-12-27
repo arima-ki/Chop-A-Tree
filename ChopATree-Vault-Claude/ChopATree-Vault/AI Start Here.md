@@ -17,10 +17,10 @@ updated: 2026-12-27
 > See [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/Specification Synchronization Audit 2026-12-27]], [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]] and [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Engineering Foundation|Economy Engineering Foundation]].
 
 
-> [!warning] Current checkpoint — 2026-12-21 owner design revision
+> [!warning] Historical checkpoint — 2026-12-21 owner design revision (superseded by D60-D62 and the 2026-12-27 synchronization)
 > R4 live attempt is **PARTIAL and consumed** in the isolated test place (published PlaceVersion 58): B1 and B4 PASS; B6, B7 and B10 remain UNVERIFIED. Exact R4 cleanup state is UNKNOWN; do not replay the R4 marker/key or manually delete it. Another attempt requires a fresh namespace, marker, plan and explicit approval.
 >
-> Owner-approved design revisions D39–D55 are recorded in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]], [[Decisions]] and [[Conflicts and Superseded]]. This is design documentation, not Roblox implementation. At the time this historical checkpoint was written, the reconciliation branch was still under review. PR #65 later merged into `main` on 2026-12-21; see the 2026-12-25 checkpoint and Phase Tracker for the verified merge record.
+> Owner-approved design revisions D39–D55 were recorded in [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]], [[Decisions]] and [[Conflicts and Superseded]]. This is historical design documentation, not Roblox implementation. Later owner approvals D60-D62 and the final specification synchronization are recorded in the current guide, decision log and [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/Specification Synchronization Closeout 2026-12-27]]. PR #65 later merged into `main` on 2026-12-21; see the 2026-12-25 checkpoint and Phase Tracker for the verified merge record.
 
 
 > [!important] 2026-12-24 — Unified backend candidate in the test place
@@ -34,7 +34,7 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole active design authority. Older Master Guide snapshots and the v0.3 PDF are not active workflow inputs.
 - **Codex** is the primary end-to-end engineering executor for assigned tasks: architecture/planning, code writing, GitHub repository edits, Rustudio operation when connected, testing, verification and documentation.
 - **ChatGPT** provides independent technical review, QA and oversight; do not write the same task concurrently with Codex.
-- **Claude** can provide an assigned architecture/design/review second opinion. For the 2026-12-25 Economy Engineering work order, Claude is specifically assigned to derive and document technical formulas, conversions, numerical tables and isolated simulations after closing the in-progress backend review. This scoped assignment does not authorize gameplay implementation. Assume regular Claude only; do not assume Claude Code, terminal or Studio access.
+- **Claude** can provide an assigned architecture/design/review second opinion. Under the 2026-12-25 Economy Engineering work order, Claude was assigned to derive and document technical formulas, conversions, numerical tables and isolated simulations after closing the in-progress backend review. That work order is now PAUSED / NOT ACCEPTED behind the completed specification synchronization; it is not the current execution priority. This scoped assignment does not authorize gameplay implementation. Assume regular Claude only; do not assume Claude Code, terminal or Studio access.
 - The role assignment does not grant external GitHub permissions or Rustudio access. Verify actual accounts, tool connections and session access before claiming capability.
 - One active writer per task. Only one AI edits the live Rustudio place at a time.
 
