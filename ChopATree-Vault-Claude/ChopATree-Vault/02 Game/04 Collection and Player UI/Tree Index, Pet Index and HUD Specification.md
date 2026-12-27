@@ -15,7 +15,7 @@ authority: Master Guide v1.4; Decisions D46-D47, D65-D67 and delegated decisions
 # Tree Index, Pet Index and HUD Specification
 
 > [!important] Current authority
-> The Index consists of a Tree Index and a Pet Index. Design approval does not prove UI, data persistence or rewards are implemented. Master Guide v1.4 and Decisions D39-D65 govern current behavior.
+> The Index consists of a Tree Index and a Pet Index. Design approval does not prove UI, data persistence or rewards are implemented. Master Guide v1.4 and Decisions D39-D67 govern current behavior.
 
 ## 1. Terminology and rarity
 
@@ -32,7 +32,7 @@ Secret is a distinct top rarity. Exact odds and rarity-specific numbers are not 
 
 ## 2. Tree Index
 
-The Tree Index records tree species and mutation discoveries, independent of current inventory or planted specimens.
+The Tree Index is a persistent discovery record for tree species and mutation types. It is not a list of currently held stumps/seeds or currently active planted trees; D67 sets successful planting of a personally return-delivered specimen as the discovery trigger.
 
 ### Locked entry
 - Show a recognizable silhouette or blank/obscured model.
