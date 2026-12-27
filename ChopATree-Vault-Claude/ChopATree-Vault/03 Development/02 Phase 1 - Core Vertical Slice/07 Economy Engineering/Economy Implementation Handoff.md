@@ -2,10 +2,17 @@
 title: Economy Implementation Handoff
 tags: [economy, handoff, config]
 created: 2026-12-26
-status: not approved for implementation; independent review corrections and owner decisions remain open; hauling gameplay service not implemented
+status: HISTORICAL CANDIDATE — superseded by D43-D62; not approved for implementation
 ---
 
 # Economy Implementation Handoff
+
+> [!danger] Historical candidate — not an active implementation contract (2026-12-27)
+> This document preserves an earlier candidate Config mapping and review snapshot. It is **not** a valid source for current design values where it conflicts with Master Guide v1.4, Decisions D39-D62, current Field Directory specifications or the 2026-12-27 owner approvals. Do not implement from its stale OPEN/PROPOSED labels.
+>
+> Supersessions: D43/D56 finalized chopping threshold and axe-tier rules; D45 finalized totem prices/bonuses/cooldowns/logical ownership; D46 finalized Index denominator/reward rules; D47 finalized leaderboard metrics; D48 finalized Colossal eligibility/coin reward distribution; D49 finalized the rarity-specific mutation matrix; D51 finalized six-level hauling, carrying and paid Speed interaction; D52 finalized coin-pack formula and PurchaseId remainder; D58 finalized tree HP/income/size values; D60-D62 finalized Legendary stump lifetime, Colossal specimen contest-drop position and per-biome spawn-slot lifecycle. D62 supersedes the old uniform global tree spawn percentages with six per-biome seven-outcome pools; exact delays and probabilities remain OPEN.
+>
+> The candidate's tests and CI results remain historical evidence for the revisions actually tested. They do not prove that the candidate was accepted, installed, persisted in player profiles, activated in products, or verified in a live game. Economy Engineering remains NOT ACCEPTED / PAUSED pending owner-directed specification synchronization and future explicit implementation approval.
 
 > [!warning] Implementation hold — 2026-12-26
 > This is a candidate mapping, not an implementation authorization.
@@ -36,8 +43,8 @@ Copy values from `economy_model.py`; do not retype them from a document.
 ## Server rules the code must keep
 
 1. Server computes every rate, price, roll and grant. The client sends intent only.
-2. **PROPOSED / OWNER DECISION REQUIRED:** a universal ordinary-tree chopping gate of `axeTier >= treeTier - 1` is new game behavior; the current design source does not establish it for every ordinary tree.
-3. **PROPOSED / OWNER DECISION REQUIRED:** using `min(treeTier, best owned axe tier)` changes the approved income behavior; do not implement without the owner's explicit decision.
+2. **APPROVED D56:** ordinary tree chopping requires `axeTier >= treeTier - 1`. Event-tree eligibility follows its separate approved event rule.
+3. **APPROVED D56:** planted tree income tier is `min(treeTier, highestOwnedAxeTier)`; buying a higher axe raises eligible existing planted-tree income tier without rerolling or replacing the specimen.
 4. The x40 ceiling is applied per tree, totem bonus included.
 5. The 9e15 balance cap is approved. Coin-pack fit checks must be tested separately; the grant schedule, floor, overflow/remainder behavior and offer eligibility remain OPEN under D52.
 6. **PROPOSED / OWNER DECISION REQUIRED:** one counted theft per unordered player pair per 30 minutes is a new anti-farming rule.
