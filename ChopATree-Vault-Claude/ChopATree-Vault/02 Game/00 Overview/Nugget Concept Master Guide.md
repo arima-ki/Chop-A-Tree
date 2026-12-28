@@ -8,12 +8,12 @@ version: 1.4
 created: 2026-12-15
 updated: 2026-12-28
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner decisions D1-D55, D59-D74; owner-delegated decisions D56-D58 and D63-D64; D70 expansion-price calculation candidate through 2026-12-28
+source: owner decisions D1-D55, D59-D75; owner-delegated decisions D56-D58 and D63-D64; D70 expansion-price calculation candidate through 2026-12-28
 ---
 
 # Chop A Tree: Master Guide v1.4
 
-Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates the approved gameplay decisions through D74, including the first-release Bloodmoon event scope, and the owner-approved map-source reset D71 (2026-12-28). D71 supersedes D37 and every earlier GLB-first map instruction: the original and repaired map GLBs are rejected, retired and removed from the current repository tree. The official map direction is a completely new build from a clean Blender scene using the owner-approved Modeler Handoff v1.7. Do not reuse geometry, coordinates, node names, anchors, dimensions or asset identifiers from either retired GLB. The editable Blender scene is the source project; the neutral blockout must receive owner approval before detailed modelling. A new GLB may be exported only from the approved new Blender scene for later Roblox import validation. No new map geometry, import or runtime validation is claimed by this decision.
+Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates the approved gameplay decisions through D75, including the ordinary Egg Shop and pet system, first-release Bloodmoon event scope, and the owner-approved map-source reset D71 (2026-12-28). D71 supersedes D37 and every earlier GLB-first map instruction: the original and repaired map GLBs are rejected, retired and removed from the current repository tree. The official map direction is a completely new build from a clean Blender scene using the owner-approved Modeler Handoff v1.7. Do not reuse geometry, coordinates, node names, anchors, dimensions or asset identifiers from either retired GLB. The editable Blender scene is the source project; the neutral blockout must receive owner approval before detailed modelling. A new GLB may be exported only from the approved new Blender scene for later Roblox import validation. No new map geometry, import or runtime validation is claimed by this decision.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -202,9 +202,9 @@ Trees are the engine; income comes only from planted trees. One currency; coins 
 
 **Sources:** planted-tree passive income (online/offline), approved goal rewards, shared event reward pools and approved coin products.
 
-**Sinks:** coin-only axe purchases, the integrated six-level permanent hauling/speed progression, hidden biome totems, plot expansion and other individually owner-approved deterministic shop items. There is no separate Run Multiplier purchase track.
+**Sinks:** coin-only axe purchases, integrated six-level permanent hauling/speed progression, hidden biome totems, plot expansion and approved shop purchases. The **ordinary Egg Shop is an approved randomized coin-purchase exception** under D75: it uses existing Coins and approved pet hatch tables. No separate currency is created. Since Coin Developer Products can supply Coins, ordinary egg hatching is a Paid Random Item under §6.3 and Field 13.
 
-A late-game sink gap remains an accepted watch item (R3). If coins accumulate excessively after measured playtests, a cosmetic coin shop may be considered in Phase 6; it must not introduce unapproved random outcomes or gameplay advantages.
+A late-game sink gap remains an accepted watch item (R3).
 
 ### 5.3 Formulas (t = biome tier 1 to 6)
 
@@ -470,16 +470,18 @@ The approved product tiers remain 2×, 4×, 6× and 8× at 20, 50, 100 and 200 R
 The effective multiplier applies only to Speed Points earned per completed one-second haul. It does not directly multiply current WalkSpeed, carrying speed, income or combat. Points earned remain permanent, so the paid period accelerates permanent progression rather than granting a temporary direct movement multiplier. The client cannot determine or grant the multiplier. Shop UI and purchase activation remain unapproved.
 
 
-### 6.3 Luck product and Roblox policy (D19)
-Roblox counts luck boosts as paid probability modifiers. Rules the product must meet:
-1. **Numeric disclosure before purchase.** The Robux Shop card shows the size odds without and with the boost (x1: 80 / 15 / 4.5 / 0.5%; x2: 66.7 / 25 / 7.5 / 0.8%), with the rounding line from 5.6.
-2. **Live odds.** While the boost is active the HUD shows "Luck x2 active" and the planting card shows the current odds, updated dynamically.
-3. **Restricted accounts.** The server checks `PolicyService:GetPolicyInfoForPlayerAsync()`. If `ArePaidRandomItemsRestricted` is true, the Luck product is hidden from the shop and any purchase request is refused with a message. Speed and coin products are unaffected.
-4. **Scope.** The boost shifts only the size roll of fresh seeds planted while it is active. It does not touch mutation chance, spawn rates, combat or movement. Effective luck is the larger of the boost and weather luck; sources never multiply.
-5. **No other paid probability modifier.** Totem size luck and mutation chance remain removed (D20). The Egg Shop is now included, but egg currency, contents, odds and acquisition rules remain OPEN. No direct Robux egg purchase or coin-purchaseable randomized egg outcome is approved yet. Because coin packs can supply Robux-purchased currency, the final egg acquisition model must be reviewed against Roblox paid-random-item requirements before implementation. This Luck product remains the only currently approved paid probability modifier.
-6. **Time.** 30 minutes of active time; same product extends; stored time capped at 4 hours; the countdown pauses while away.
+### 6.3 Luck product and Roblox policy (D19; ordinary Egg Shop D75)
 
-Effect size: x2 luck lifts the average size multiplier from x1.16 to x1.27, about 9.5% more income on trees planted during the boost. It is a small advantage by design.
+Random eggs bought with in-game currency that can also be purchased with Robux are Paid Random Items. Existing Coin Developer Products therefore make the ordinary coin-priced Egg Shop a paid-random system, even though eggs are not sold directly for Robux. The approved design retains existing Coins and does not add another currency.
+
+1. **Numeric disclosure:** before Coins are spent, disclose the stocked egg's exact stock chance and every possible final pet outcome with its numerical percentage. Each hatch table totals 100%. Provide a clearly labelled **Odds** or **Details** control on every applicable purchase/hatch surface.
+2. **One source of truth:** displayed odds and the server hatch roll read the same server-owned data.
+3. **Restricted users:** the server checks `PolicyService:GetPolicyInfoForPlayerAsync()` and honors `ArePaidRandomItemsRestricted`. If true, hide/disable the egg interaction and reject requests with a clear unavailable message. If policy lookup fails, fail closed.
+4. **Trading:** pet trading is not approved. A future pet-trading feature needs separate owner approval and the `IsPaidItemTradingAllowed` gate.
+5. **Luck scope:** existing Robux Luck ×2 affects seed size only. It does not modify pet rarity, stock chances or bonus-trait chances. No paid pet luck, bonus-trait boost, reroll, hatch skip or restock is approved.
+6. **No empty outcome:** every hatch grants one defined pet.
+
+The pre-existing size-luck disclosure and Luck ×2 duration/storage rules remain as approved in D19. Totems lose size luck and mutation chance (D20). Effective size luck remains the largest applicable source, not a product of sources.
 
 ### 6.4 Coin packs (D52 — finalized 2026-12-26)
 
@@ -612,17 +614,50 @@ Rarity label, then the name (mutation, size, species), then income per second, t
 
 **UI inventory:** HUD, toasts, specimen/tree cards, Tree Index, Pet Index presentation, equipped-pet display, leaderboards, goals and offline earnings display. Shop interfaces/windows and any Robux catalog screen require separate owner approval; the four shop building placements do not approve their UI.
 
-### 8.7 Egg and pet production status
+### 8.7 Egg and pet production status — APPROVED (D75)
 
-Egg Shop inclusion and placement are APPROVED. Egg names and rarity mappings are APPROVED:
-- Wild — Common
-- Enchanted — Uncommon
-- Ancient — Rare
-- Primal — Legendary
-- Mystic — Mythical
-- Eternal — Secret
+The six ordinary Egg Shop categories, coin-price bands, personal hourly stock probabilities, all 30 ordinary pets, hatch distributions, signature passives, bonus traits and two-passive calculations are approved by D75. Field 13 holds the complete per-pet passive chances, intervals, cooldowns, durations and effect definitions.
 
-Ordinary egg visual designs and ordinary egg contents remain OPEN for owner-led production. Do not invent ordinary pet contents. Separately, the **Bloodmoon Egg** is approved as a dedicated event-only egg for the first public release, outside the six ordinary egg categories. Multiple distinct Bloodmoon-exclusive pet types must be hatchable from it. The exact event pet roster/count/names/rarities/abilities/passives, equip capacity, egg price/currency/acquisition method and hatch odds remain OPEN for owner specification and balancing. The six-tier pet rarity order applies as a category order only; it does not assign Bloodmoon pet rarities or probabilities. Owner/modelers supply all egg and pet visual assets.
+| Egg | Tier | Approved price band (Coins) | Per-player stock chance/hour | Mean wait |
+|---|---|---:|---:|---:|
+| Wild | Common | 600–1,800 | 100% | 1.00 h |
+| Enchanted | Uncommon | 75,000–225,000 | 60% | 1.67 h |
+| Ancient | Rare | 9,375,000–28,125,000 | 30% | 3.33 h |
+| Primal | Legendary | 1,171,875,000–3,515,625,000 | 15% | 6.67 h |
+| Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 h |
+| Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 h |
+
+The price bands are 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=125^(t-1)` Coins/second. One exact fixed price per band must still be selected before implementing a fixed catalog.
+
+**Hatch odds by pet rarity** (each egg row totals 100%; each rarity maps to one pet within that egg):
+| Egg | Common | Rare | Legendary | Mythical | Secret |
+|---|---:|---:|---:|---:|---:|
+| Wild | 70% | 22% | 6% | 1.5% | 0.5% |
+| Enchanted | 62% | 25% | 9% | 3% | 1% |
+| Ancient | 52% | 28% | 14% | 4.5% | 1.5% |
+| Primal | 42% | 30% | 19% | 7% | 2% |
+| Mystic | 32% | 28% | 23% | 14% | 3% |
+| Eternal | 22% | 25% | 27% | 22% | 4% |
+
+**Two-passive chance per hatch** (Secret pets have a guaranteed two-signature-passive pair):
+| Egg | Exactly two passives / hatch | Approx. average |
+|---|---:|---:|
+| Wild | 0.840% | 1 in 119 |
+| Enchanted | 1.399% | 1 in 71.5 |
+| Ancient | 1.974% | 1 in 50.7 |
+| Primal | 2.564% | 1 in 39 |
+| Mystic | 3.714% | 1 in 26.9 |
+| Eternal | 4.879% | 1 in 20.5 |
+
+**Approved roster:** Wild — Acorn Mouse, Mossback Toad, Verdant Stag, Elderbloom Owl, Worldroot Guardian; Enchanted — Dewdrop Fawn, Moonpetal Moth, Glowcap Fox, Willowlight Sprite, Enchanted Warden; Ancient — Rootback Turtle, Amber Lynx, Runestone Ram, Fossil Crown Stag, Elderstone Behemoth; Primal — Emberpaw Wolf, Thunderhorn Elk, Ironbark Bear, Sunscale Drake, Stormcrest Eagle; Mystic — Dreamroot Dryad, Aurora Serpent, Starveil Kitsune, Moonfire Phoenix, Celestial Kirin; Eternal — Everbound Guardian, Chrono Wyrm, Astral Behemoth, Eclipse Sovereign, Voidbloom Dragon. Exact passive values are defined in Field 13.
+
+**Restock:** independent per-player checks on eligible server-UTC hourly checkpoints; at most one saved pending unit per tier; stock never expires; offline missed checks use equivalent cumulative probability but create at most one unit. No shared shelf, paid restock, paid reroll, paid stock slot or countdown pressure.
+
+**Currency/compliance:** existing Coins only, no second currency. Coin Developer Products make ordinary egg hatching a Paid Random Item. Stock and hatch odds must be disclosed, and PolicyService must block restricted accounts. No direct Robux egg sale or paid hatch modifiers.
+
+**Still OPEN / not implementation-ready:** one fixed price within each approved band; maximum equipped pets; inventory capacity/overflow; duplicate handling; hatch presentation/duration; mutation-passive pre-growth target-state and later Tree Index event; Egg Shop UI and visual assets. Owner/modelers supply visuals. No new seed-growth trigger is approved.
+
+**Separate event category:** Bloodmoon Egg remains separate under D74; its acquisition, price, stock, event-pet roster and hatch odds remain OPEN.
 
 ## 9. UX and performance
 
@@ -762,7 +797,7 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | ID | Owner-approved rule |
 |---|---|
 | D39 | Trees and pets use Common, Uncommon, Rare, Legendary, Mythical, Secret in that order. Secret is a distinct top rarity. 0.01% was an example only, not a final probability. |
-| D40 | Egg Shop is officially included. Egg names: Wild/Common, Enchanted/Uncommon, Ancient/Rare, Primal/Legendary, Mystic/Mythical, Eternal/Secret. Egg visual designs are not created; egg contents and pet content remain open owner-led production. |
+| D40 | Egg Shop is officially included. Egg names: Wild/Common, Enchanted/Uncommon, Ancient/Rare, Primal/Legendary, Mystic/Mythical, Eternal/Secret. Original OPEN status is superseded by D75 for ordinary contents, prices, stock, hatch odds and passives; visual assets remain owner/modeler work. |
 | D41 | Historical stump-lifetime baseline: Common/Uncommon/Rare 60 seconds; Valuable and Mythical/Secret 20 seconds; timer pauses while carried and resets on each drop. D60 supersedes the older Legendary duration; D62 defines the independent spawn-slot replacement clock. |
 | D42 | Bat target eligibility is any visible valid player inside a biome, not only stump carriers. Lobby is safe; immunity ends on entering a biome. Line of sight is required. A hit victim has 3-second immunity; a thief has 2-second immunity. Immunity blocks all incoming bat attacks even when not carrying a stump and applies only to the affected player. |
 | D43 | S3 contribution threshold is 10% of maximum tree HP from server-applied damage only (capped at remaining HP). Highest eligible connected contributor receives the one initial stump award; ties go to the contributor who first crossed threshold, with server action sequence resolving same-tick ties. Disconnect before resolution excludes reward and participation credit. |
@@ -780,7 +815,7 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | D55 | Master Guide v1.4 is the single active design authority. Earlier separate guide snapshots are retired from the current repository workflow; the v1.0 snapshot file is removed. Git commit history is retained and is not rewritten. |
 | D56 | Ordinary tree chopping requires an equipped axe tier at least one below the tree tier. A planted specimen earns using the lower of its own tier and the player's highest owned axe tier; buying a higher axe raises eligible existing specimens' income tier without rerolling or losing the specimen. |
 | D57 | A counted theft requires a successful bat-hit transfer and successful lobby delivery. Each unordered player pair may contribute at most one counted theft in a rolling 30-minute window, in either direction. Physical theft remains possible during the window; only Notorious and stolen-board progression credit are suppressed. |
-| D58 | Tree HP multipliers are 1.00/1.25/1.50/2.00/3.00/4.00; base-income multipliers are 1.00/1.25/1.75/2.50/3.50/5.00. Size multipliers remain 1/1.5/2.5/5 with base odds 80/15/4.5/0.5%; paid Luck ×2 odds are 66.7/25/7.5/0.8%. The former uniform tree spawn percentages are superseded by D62's per-biome pools. Pet probabilities and benefits remain OPEN. | DELEGATED DECISION 2026-12-26; spawn-selection portion superseded 2026-12-27. |
+| D58 | Tree HP multipliers are 1.00/1.25/1.50/2.00/3.00/4.00; base-income multipliers are 1.00/1.25/1.75/2.50/3.50/5.00. Size multipliers remain 1/1.5/2.5/5 with base odds 80/15/4.5/0.5%; paid Luck ×2 odds are 66.7/25/7.5/0.8%. The former uniform tree spawn percentages are superseded by D62's per-biome pools. Pet probabilities and benefits were OPEN at D58 and are approved later by D75. | DELEGATED DECISION 2026-12-26; spawn-selection portion superseded 2026-12-27. |
 | D60 | Legendary stump lifetime is **30 seconds at every biome tier**, including Tier 4+ Legendary stumps previously classified as Valuable. Common/Uncommon/Rare remain 60 seconds; Mythical/Secret remain 20 seconds; Colossal/event stumps remain 20 seconds. | OWNER-APPROVED 2026-12-27. Supersedes the earlier Legendary part of D41 only. |
 | D61 | The single physical Colossal specimen is dropped approximately **1–2 meters in front of the highest-damage eligible connected contributor**. This contributor chooses the drop location, not guaranteed possession. The specimen remains a single contestable world object and follows normal pickup/carry/delivery; it is not auto-inserted into inventory. | OWNER-APPROVED 2026-12-27. Clarifies the physical specimen portion of D48; D48 coin rewards and eligibility remain unchanged. |
 | D62 | When a tree is chopped, its biome spawn slot immediately starts an independent vacancy timer. After the fixed delay for that biome, the server rolls the biome's weighted pool and replaces the tree in the same slot. The seven outcomes are Common, Uncommon, Rare, Legendary, Mythical, Secret and Colossal Tree Event. Replacement happens whether the old stump remains uncarried, is picked up, delivered, or expires; the stump timer does not control the slot timer. | OWNER-APPROVED 2026-12-27. Its lifecycle remains active; D63 fixes the delay and separates Colossal from ordinary rarity selection. |
@@ -791,6 +826,7 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | D72 | **Map Brief v1.8.** Replaces handoff v1.7. Plot_01/Plot_02 are nearest the biomes, Plot_05/Plot_06 nearest spawn. Spawn plaza is at the lobby end farthest from the biomes, facing them. No gates between biomes: each Colossal anchor sits just before the biome's far natural edge and the route splits around the clearing. The base map reserves empty pads for seed machines, hauling stations and shops, a totem nook per biome, and includes invisible technical helpers (zones, spawn points, plot planting bounds, tree areas, anchors). Stud sizes in v1.8 are test values until the blockout is approved. | OWNER-APPROVED 2026-12-28 ("yes. Go on" to the proposed choices). Clearing shape at footprint targets remains OPEN (C53). Nothing imported or tested. |
 | D73 | **Assistant roles.** Claude is architect and code constructor; ChatGPT is independent reviewer and verifier and implements only when the owner assigns it; one writer per task. Replaces the earlier Codex-primary wording. | Taken from the owner's Project instructions and applied 2026-12-28 under the owner's repository clean-up authority. Owner may reverse. |
 | D74 | **First-release Bloodmoon themed event.** Bloodmoon is the first themed event included in the initial public release. It is a dedicated, event-only Bloodmoon weather experience and is excluded from the ordinary weather rotation. The separate event catalogue includes one dedicated **Bloodmoon Egg** and multiple distinct Bloodmoon-exclusive pet types that can be hatched from it. Preserve the earlier approved cadence that the event starts exactly once per hour; this is a recurring event start, not a 20% ordinary-weather probability. The event weather retains the approved Crimson identity and ×7 size-luck reference as event-owned effects. Exact event duration, UTC start anchor/cross-server synchronization, phases/objectives, event-weather application/cleanup, event rewards and eligibility, event egg acquisition/currency/price/hatch odds, pet roster/count/names/rarities/abilities/passives/equip capacity, join/rejoin behavior, and server/remote contracts remain OPEN for detailed specification. The event and all supplied visual/audio assets must be integrated and tested before the first public release. Owner/modelers retain responsibility for the Bloodmoon visual/audio assets; this decision creates no assets and proves no implementation. | OWNER-APPROVED DESIGN SCOPE 2026-12-28. Supersedes the ordinary-weather and late-production/deferred status for Bloodmoon only to the extent stated. The former 1.84%-per-five-minute / 20%-per-hour ordinary-weather chance is retired. No code, Config, asset, runtime or release readiness is implied. |
+| D75 | **Ordinary Egg Shop and pet system.** Approves six ordinary egg price bands and independent personal hourly restock chances: Wild 600–1,800 Coins / 100%; Enchanted 75,000–225,000 / 60%; Ancient 9,375,000–28,125,000 / 30%; Primal 1,171,875,000–3,515,625,000 / 15%; Mystic 146,484,375,000–439,453,125,000 / 7.5%; Eternal 18,310,546,875,000–54,931,640,625,000 / 3%. Bands derive from 10–30 minutes of one matching-tier Common Small tree income; one exact fixed price per band remains open. Each player has at most one personal pending stock unit per egg tier; stock persists until purchased and never expires. No shared shelf, paid restock or countdown pressure. Restock checks are independent per tier at server-UTC hourly checkpoints; offline missed checks use equivalent cumulative probability and grant at most one unit per tier. Approves all 30 ordinary pets, rarity assignments and passive chances/intervals/effects in Field 13; hatch distributions Wild 70/22/6/1.5/0.5%, Enchanted 62/25/9/3/1%, Ancient 52/28/14/4.5/1.5%, Primal 42/30/19/7/2%, Mystic 32/28/23/14/3%, Eternal 22/25/27/22/4%; approves bonus-trait rules/chances and two-passive calculations in Field 13 and the owner-approved Pet Passive Design Research Draft v0.1. Uses existing Coins only; no second currency. Coin Developer Products make ordinary egg hatching a Paid Random Item: disclose stock and all final pet outcomes, use the same server-owned source for odds display and rolls, and gate with PolicyService/ArePaidRandomItemsRestricted. Restricted users are blocked; lookup failure fails closed. No direct Robux egg sale, paid pet-odds modifier, bonus reroll, paid restock, pet trade or paid hatch skip. Mutation passives' pre-growth target and later Tree Index event require separate seed-lifecycle integration. Shop UI and visual assets remain unapproved/owner-modeler-supplied. Bloodmoon Egg remains separate under D74 with details OPEN. | OWNER-APPROVED DESIGN APPROVAL 2026-12-28. Supersedes D40 and D58's earlier OPEN ordinary egg/pet boundaries only to the stated extent; no code, Config, UI, assets, save migration, runtime test or live release is implied. |
 
 D34–D38 remain active only to the extent not superseded: six fixed plots, six-player server target and owner/modeler asset ownership remain active; D37's repaired-GLB source selection is superseded and retired by D71. **D36 is partially superseded by D53 and D65:** D53 lifts the earlier shop-building deferral only for the four approved shop placements; D65 lifts the seed-machine and hauling-station deferral to the extent required for the first-session chop-to-plant path. D4's one-seed-machine-in-front-of-each-plot arrangement remains; the hauling station is to be placed on the opposite side of the corresponding seed machine. These assets are added to the owner/modeler schedule, not created or placed by ChatGPT. Shop interfaces remain NOT APPROVED. D38 continues to assign all visual asset creation/placement to the owner and appointed modelers. D21's egg/pet deferral is superseded by D40 only to the extent that Egg Shop is reopened and content is now OPEN for owner-led production; no egg/pet contents, pricing or acquisition method are invented here.
 
@@ -798,30 +834,31 @@ D34–D38 remain active only to the extent not superseded: six fixed plots, six-
 
 | Item | Current status | Boundary |
 |---|---|---|
-| Ordinary egg and pet content | OPEN owner-led production | Six ordinary egg names/mappings remain approved; ordinary contents and pets are still owner-led and unspecified. Bloodmoon Egg and multiple hatchable event pet types are separately approved for first release under D74. |
-| Ordinary and Bloodmoon pet roster details | OPEN | Exact species/count/names/rarities, abilities, passive values, hatch odds and equip capacity remain unspecified; do not invent. |
-| Shop interfaces/layouts | NOT APPROVED | Placement approval is not UI approval |
-| Ordinary tree spawn schedule | APPROVED by D63 | Fixed 15-second vacancy timer in all six biomes; six ordinary rarity probabilities per biome are in §5.6. Safe spawn/stump separation and approved template interfaces remain an implementation dependency. |
-| Colossal event placement and global schedule | PARTLY RESOLVED by D64 | One shared 5% check at each UTC hour boundary; same variant/event ID across servers; local per-server battle copies. Fixed home-biome event anchors and 30–40% target footprint are specified but unverified until map/modelers supply assets. Event timeout/next-hour cleanup remains OPEN (C47). |
-| Colossal HP and fight duration | OPEN (C48) | D64 does not approve a Colossal HP formula or fight-duration guarantee. Do not infer from income multipliers or ordinary-tree HP; keep event combat/HP balancing outside the current implementation contract. |
-| Totem spatial coverage | UNVERIFIED | Prices, bonuses, cooldowns, ownership and non-stacking are approved; physical positions/radii and actual coverage need map validation |
-| Bloodmoon first-release event | APPROVED SCOPE / OPEN DETAILED SPECIFICATION | First themed event on public release; dedicated event-only weather, Bloodmoon Egg and multiple hatchable Bloodmoon pet types; retains once-per-hour start direction. Duration, UTC synchronization, phases/objectives, egg acquisition/odds/pricing, pet roster/abilities/passives, rewards, join/rejoin and remote contract remain OPEN. |
-| Weather size-luck tables | OPEN numerical inputs | Base and Luck ×2 tables exist; ×1.5, ×4 and ×7 tables are still needed before displaying odds |
-| Chop echo sound design | DRAFT | Local-only routing defined; exact sound characteristics/trigger remain open |
-| Egg acquisition and paid-random boundary | OPEN | Contents, currency, prices, odds and acquisition need owner approval and policy review |
-| Legendary/Mythical ordinary species names; Autumn Grove ordinary Secret species | OPEN owner-led production | Do not invent names or assets. The five other Secret names and the six Colossal names are approved under D68; Tree of Life remains the Heaven's Garden Colossal. |
-| First-session onboarding | APPROVED design direction by D65 | First-time spawn/equipment/chop/carry/deliver/convert/plant path and visible planted-tree rarity/income goal are approved; exact target availability, tutorial state persistence, timing and implementation remain to be verified. |
-| Lobby stump floor-drop / player trading | APPROVED concept (D66); lifecycle OPEN under C52 | Voluntary one-specimen public drop/claim is approved after automatic lobby storage. No offer matching or guaranteed reciprocity; define permissions, reclaim, inventory-full behavior, expiry, warnings and recovery before implementation. |
-| First planted tree Large/Gigantic bonus | OPEN proposal (C50) | Do not guarantee a size or alter actual size probabilities until the owner approves the exact reward and economy treatment. |
-| Runtime implementation and verification | Separate development status | Design approval never proves that a service, asset, save, publish or runtime test is complete |
+| Ordinary Egg Shop price bands, stock odds, 30-pet roster, hatch odds and passive design | APPROVED by D75 | Existing Coins only. One fixed price per band and implementation remain separate tasks. |
+| Ordinary egg/pet implementation inputs | PARTLY OPEN | Max equipped pets, inventory/overflow, duplicate handling, hatch presentation/duration and mutation-passive target/Index integration remain open. |
+| Paid-random disclosure and eligibility | REQUIRED before implementation | Coin packs supply the same Coins used for eggs. Disclose stock and hatch odds; PolicyService gate; restricted accounts blocked; lookup failure fails closed. |
+| Egg Shop UI and egg/pet assets | NOT APPROVED / owner-modeler work | Building placement is approved; interface/layout and all egg/pet visuals/models/animations remain owner/modeler-supplied. |
+| Bloodmoon first-release event | APPROVED SCOPE / OPEN DETAIL | Event-only weather, Bloodmoon Egg and multiple exclusive pets; timing, rules, prices, odds, roster and rewards remain open under D74. |
+| Shop interfaces/layouts | NOT APPROVED | Placement approval is not UI approval. |
+| Ordinary tree spawn schedule | APPROVED by D63 | Fixed 15-second vacancy timer and six biome rarity tables remain active. |
+| Colossal event placement and global schedule | PARTLY RESOLVED by D64 | Shared 5% check at each UTC hour boundary; cleanup remains OPEN (C47). |
+| Colossal HP/fight duration | OPEN (C48) | Combat tuning needs separate review. |
+| Totem spatial coverage | UNVERIFIED | Logical values approved; actual positions/radii need map validation. |
+| Weather size-luck tables | OPEN numerical inputs | Base and Luck ×2 exist; ×1.5, ×4, ×7 remain needed. |
+| Chop echo sound design | DRAFT | Exact sound characteristics/trigger remain open. |
+| Legendary/Mythical ordinary tree names; Autumn Grove Secret | OPEN owner-led production | Do not invent names/assets. |
+| First-session onboarding | APPROVED by D65 | Target availability, tutorial persistence and implementation remain to be verified. |
+| Lobby stump floor-drop / player trading | APPROVED concept (D66); lifecycle OPEN under C52 | No pet trading is approved. |
+| First planted tree Large/Gigantic bonus | OPEN proposal (C50) | Do not guarantee a size until approved. |
+| Runtime implementation and verification | Separate development status | Design approval is not implementation or test evidence. |
 
 ### 12.3 Historical contradiction register
 
 CR1–CR19 below record earlier reconciliations from v1.3 and remain historical. They do not override D39–D64. Where those old rows conflict with later owner decisions, the newer dated decision governs.
 
-### 12.4 Reconciliation register — 2026-12-27
+### 12.4 Reconciliation register — 2026-12-28
 
-The detailed, current resolved/open register is maintained in [[02 Game/06 Decisions and Governance/Conflicts and Superseded]]. Do not use the dated 2026-12-21 C20–C36 table as current design status. The active open dependencies are summarized in §12.2 above.
+The detailed resolved/open register is maintained in [[02 Game/06 Decisions and Governance/Conflicts and Superseded]]. D75 resolves ordinary Egg Shop price bands, hourly stock chances, pet roster, hatch odds and passive design. Remaining implementation inputs and Bloodmoon open scope are summarized in §12.2.
 
 ## 13. Risks
 
