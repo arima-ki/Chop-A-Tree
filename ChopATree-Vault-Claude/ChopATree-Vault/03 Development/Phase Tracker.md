@@ -1,3 +1,12 @@
+> [!important] 2026-12-28 — D71 map-source reset (current authority)
+> The owner rejected both previous map GLBs and approved a completely new map from a clean Blender scene under Modeler Handoff v1.7. Both GLB binaries are being removed from the current repository tree. D71 supersedes D37 and every GLB-first instruction below. Older GLB audits and integration reports remain historical evidence only; do not use their geometry, coordinates, node names, anchors or measurements.
+>
+> **Current map status:** no new Blender blockout or export has been delivered or approved. The next map milestone is a neutral blockout, measured area report and required views for owner approval. Detailed modelling waits for that approval. The current base-map delivery excludes shop buildings, seed machines and hauling stations; their D53/D65 asset decisions remain separate and are not cancelled.
+>
+> **Six-plot layout:** exactly Plot_01–Plot_06; two equal banks of three; shared horizontal aisle aligned with the biome route; 8 starting tree capacity plus eight +4 expansions to 40 per plot; free placement; full 40-tree envelopes and separation gaps reserved.
+>
+> ---
+>
 > [!important] 2026-12-28 — D70 plot expansion price calculation
 > **Calculated candidate:** eight prices — **240K, 240K, 90M, 110M, 23B, 4.1T, 700T, 790T** — for the existing D69 capacity states 8→12→16→20→24→28→32→36→40. These are tied to expected axe progression T2/T2/T3/T3/T4/T5/T6/T6 and 4/4/6/6/8/10/12/12 minutes of Common Small plot income. Prices use a 25% next-axe affordability ceiling at T2–T5 and two-significant-figure half-up rounding. Expected stages are price anchors, not hard unlocks.
 >
@@ -250,7 +259,7 @@ updated: 2026-12-28
 | Phase | Name | Exit condition | Status |
 |---|---|---|---|
 | 0 | Foundation | Loader, Net, ProfileStore saves, analytics wrapper, Config, receipt skeleton run on the server, with all live-only acceptance checks proven | Implemented; accepted for progression, not fully accepted. Historical Studio suite 161/0/11; Batch A evidence-limited PASS; Tier B synthetic handoff LIVE PASS for its narrow check; Batch B R2 B1/B2/B3 PASS, B5 UNVERIFIED, B4/B10 not tested; R3 candidate published in test-place v50. Receipt MOCK 15/15 and Analytics MOCK 13/13 PASS; Batch D isolated real DataStore synthetic ledger cases and fresh-session cleanup PASS. An isolated ProfileStore save/load round-trip also passed against live Roblox DataStores in Rustudio Studio Play, using a dedicated synthetic store/key; fresh-session read-back and exact-key cleanup passed. This does not certify the Batch B R3 path or live-server restart, PlayerRemoving, failure/throttling, or shutdown behavior. Actual MarketplaceService delivery, Creator Hub delivery and other live acceptance remain incomplete. |
-| 1 | Core vertical slice | Six-plot lobby and six-biome map foundation first; then one playable plot/biome extraction loop | Local six-plot allocator implemented and tested (2026-12-18); repaired GLB import and physical world are pending. |
+| 1 | Core vertical slice | Six-plot lobby and six-biome map foundation first; then one playable plot/biome extraction loop | Local six-plot allocator implemented and tested; new Blender blockout and physical world remain pending. |
 | 2 | Competitive stability | Bat rules, stump recovery, anti-grief hold in six-player tests; saves survive | Not started; Phase 0 fully accepted criteria remain outstanding; R3 live activity requires a separate renewed approval |
 | 3 | Progression and economy | Six coin-only axes; integrated six-level permanent hauling/speed progression; plot expansion; hidden biome totems; approved Speed, Coin and Luck products; economy re-run | Not started; includes real receipt/retry acceptance before real product rollout |
 
@@ -303,14 +312,14 @@ See [[Phase0 BatchB Data Session Audit and Test Plan]], [[Phase0 BatchB FakeStor
 The R2 approval is historical and single-use. It does not authorize a new R3 run. See [[Decisions]], [[Phase0 BatchB Approval Scope]], [[Dev Log]] and [[03 Development/01 Phase 0 - Foundation/00 Phase 0 Overview|Phase 0 Overview]].
 
 ## Phase 1 acceptance and active blockers
-- [ ] **World foundation first:** import and verify the repaired-map lobby, exactly six physical plots and all six biome groups. This is not complete yet.
+- [ ] **World foundation first:** receive and review the neutral clean-Blender blockout, measured area report and required views; obtain owner approval before detailed modelling. After a new GLB is exported from that approved scene, import and verify the lobby, exactly six physical plots and all six biome groups in the isolated test place.
 - [ ] Connect the six physical plot Models to PlotService; test one unique owner per plot, visitor view-only behavior and server-side plot boundaries.
 - [ ] One plot and Mossroot Glade complete the S2–S8/S10 extraction loop, including Greedmark rules, on PC and Infinix Smart 9.
 - [ ] Six-player playtest passes approved kill criteria: median chop-to-plant loop within 5 minutes; at least half want to continue after 10 minutes; at least half of valuable-stump carriers rate the fight fair; Infinix Smart 9 holds at least 30 FPS after one optimisation pass; no duplicated stumps.
 - [ ] First-session flow and mobile HUD are complete, including the scripted Elder Mossroot and rival sequence.
 - [ ] Replicated systems pass 2+ clients (up to 6), leave/rejoin save round-trip, server authority and remote validation/rate-limit tests.
 
-**Current blockers:** the local candidate is not linked to a Roblox place and its Workspace remains a default baseplate with no lobby, physical plots or biome geometry. The repaired GLB binary is not yet available at a Rustudio-accessible local path. Parked imported meshes include unresolved `rbxtemp://` references and remain parked. The actual Roblox server maximum still reads 60; the six-player setting must be applied in the target place's settings. Plot boundaries, planting validation, map scale/collision, six-client testing and mobile performance remain unverified. Seed machines and hauling stations are now in the owner/modeler schedule under D65; they are not yet verified placed or integrated. Shop building placements are approved under D53; shop UI remains unapproved. See [[02 Phase 1 - Core Vertical Slice/Phase 1 Map GLB Integration Handoff 2026-12-17]] and the 2026-12-18 implementation report.
+**Current blockers:** no new clean-Blender blockout or map export has been delivered. The old GLBs are retired and must not be fetched or re-imported. The local candidate is not linked to a Roblox place and its Workspace still has no approved lobby, physical plots or biome geometry. Parked imported meshes include unresolved `rbxtemp://` references and remain parked. The actual Roblox server maximum still reads 60; the six-player setting must be applied in the target place's settings. Plot boundaries, planting validation, new-map scale/collision, six-client testing and mobile performance remain unverified. Seed machines/hauling stations under D65 and shop buildings under D53 remain separate owner/modeler work, excluded from the current base-map delivery. Shop UI remains unapproved. Use Modeler Handoff v1.7 and Field 01 as current map instructions; the old Phase 1 GLB handoff is historical only.
 
 ## Every feature: definition of done
 Works on PC and phone, and with 2+ clients (up to 6) · server authority kept, remotes validated and rate-limited · saves round-trip on leave and rejoin · feedback on two channels, no self-opening popup · ten minutes on Infinix with no FPS decay and flat memory · analytics added, no number outside Config · no duplicate system, names follow the registry.
@@ -320,7 +329,7 @@ Smoke test · regression list · multi-client test · low-end phone test · save
 
 ## Next action
 
-Do not run R3 live DataStore tests until renewed exact-scope approval is recorded and the configured no-profile keepalive account is verified. Phase 1 is now active: first make the repaired-map lobby, six plots and six biome groups importable and verifiable; then bind plot models and build gameplay. Do not substitute temporary parked meshes or invent scale from GLB-unit coordinates. Do not edit or publish the main experience until an isolated Phase 1 candidate passes its reviewed regression gate. Use this tracker, the Phase 1 Kickoff Audit and the latest Dev Log as navigation/status entry points.
+Do not run R3 live DataStore tests until renewed exact-scope approval is recorded and the configured no-profile keepalive account is verified. Phase 1 is active: first obtain owner approval of the neutral blockout from a clean Blender scene under Modeler Handoff v1.7; only then proceed to detailed modelling, a new GLB export and isolated import/integration checks. Do not use the retired GLBs, their coordinates or their derived anchor inventory. Do not edit or publish the main experience until an isolated Phase 1 candidate passes its reviewed regression gate. Use this tracker, the Phase 1 Kickoff Audit and the latest Dev Log as navigation/status entry points.
 
 Evidence links: Batch A [[Phase 0 Batch A Live Evidence]] · Batch B plan [[Phase0 BatchB Data Session Audit and Test Plan]] · Batch B Studio mock evidence [[Phase0 BatchB FakeStore Live Evidence]].
 
