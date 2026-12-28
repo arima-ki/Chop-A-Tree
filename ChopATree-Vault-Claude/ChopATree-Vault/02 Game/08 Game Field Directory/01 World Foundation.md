@@ -1,8 +1,8 @@
 ---
 title: Field Specification - World Foundation
 tags: [game, field, world, map, lobby, plots]
-updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D34-D38, D53 and D65; later explicit owner instructions
+updated: 2026-12-28
+authority: Master Guide v1.4; Decisions D34-D38, D53, D65 and D71; owner-approved Modeler Handoff v1.7
 ---
 
 # Field 01 — World Foundation
@@ -50,22 +50,21 @@ The guide's model estimate for an average player is approximately **45–130 sec
 
 ### Lobby and spawn
 
-- The lobby is the checkered-grass island and is a **bat-safe zone**.
-- The CHOP A TREE sign and plaza are the general spawn/trail area.
-- For first-time onboarding (D65), place the player spawn on the lobby side facing the front-gate/biome entrance so the first target is immediately legible. Exact spawn transform and visual line of sight are map/modeler integration details; do not use unverified coordinates.
-- The round planter is decoration.
-- A player inside the lobby cannot be hit by a bat.
-- Entering a valid biome area ends lobby immunity immediately.
-- Lobby entry is also the automatic stump-delivery boundary: a carrier entering the lobby has the stump stored by the server without another button or prompt. A public lobby floor-drop/trading feature is not approved; S6 automatic storage remains active (C49).
+- The lobby uses one continuous natural grass-and-earth ground plane; checkerboard, tile-grid and arena-style floors are excluded.
+- Keep the lobby centre and spawn plaza open. Remove the CHOP A TREE title sign, TO THE WOODS sign/arch, circular title/portal feature and round planter/centrepiece.
+- No visible words, letters, numbers, logos, plot plaques, expansion signboards or decorative writing anywhere in the map.
+- The spawn faces the natural entrance opening and first-biome route. The exact transform and line of sight are measured and shown in the new Blender blockout, not copied from either retired GLB.
+- The lobby is a **bat-safe zone**. A player inside cannot be hit by a bat; entering a valid biome ends lobby immunity immediately.
+- Lobby entry remains the automatic stump-delivery boundary: a carrier entering the lobby has the stump stored by the server without another button or prompt. D66 approves a separate voluntary public floor-drop/claim concept for already-Stored specimens; exact lifecycle remains OPEN under C52. It does not replace automatic S6 delivery or transfer Tree Index eligibility.
 
 ### Route from lobby to biomes
 
 The approved route order is:
 
-1. Lobby and spawn plaza.
-2. Wooden arch marked **TO THE WOODS**.
-3. Clearly defined entrance strip.
-4. Six biome areas in the approved order (see [[02 Biomes]]).
+1. Open lobby and spawn plaza.
+2. Broad natural, unlettered landscape opening; no named arch, text sign or portal monument.
+3. Clearly defined **safe entrance strip**.
+4. Six connected biome areas in the approved order (see [[02 Biomes]]).
 
 The entrance strip is **not** a valid bat-combat area. Bat attacks can target players only within valid biome areas.
 
@@ -75,7 +74,8 @@ The entrance strip is **not** a valid bat-combat area. Bat attacks can target pl
 - One player owns each plot.
 - No seventh or eighth plot may be added without a new owner decision.
 - Six plots align with the six-player server target.
-- Physical assignment and repaired-map placement must use the repaired map's actual names and hierarchy, not inferred coordinates from the archived map.
+- Use the clean Blender scene's exact collection/object names `Plot_01` through `Plot_06`; do not carry over any names or hierarchy from the retired GLBs.
+- The approved lobby arrangement is two equal banks of three plots, separated by a **horizontal shared aisle** aligned with the biome route. From the route-side end, the nearest pair is Plot_01 (left) and Plot_02 (right); the middle pair is Plot_03/Plot_04; the farthest pair is Plot_05/Plot_06. All six plots must be equal in footprint, fencing, gate width and general treatment.
 
 **D70 candidate expansion prices (coin values):**
 
@@ -112,13 +112,13 @@ There are eight sequential capacity upgrades, each adding four planting position
 
 **Required spatial relationship:** each plot's maximum 40-tree envelope stays within its own ownership boundary. Every neighboring plot pair must retain a deliberate separation gap at the narrowest point, including corners. That gap is not planting space and cannot be consumed by an expansion. Keep public paths, gates, lobby access, station approaches and service circulation outside all future expansion modules.
 
-The physical shape and direction of the eight expansion modules are **not yet specified**. The map/modeler should propose a consistent arrangement of adjoining four-position modules and show the initial 8-tree state and final 40-tree state. Do not assume a Grow a Garden side/rear arrangement is automatically correct for this map; that game's sequencing informed the progression pattern, not Chop A Tree's exact geometry.
+The internal shape and direction of the eight four-position expansion modules are **not yet specified**. The modeler should propose a consistent adjoining-module arrangement in the new clean Blender blockout and show the initial 8-tree state and final 40-tree state. Do not copy coordinates, dimensions or plot geometry from either retired GLB.
 
-**Measurements still required from the repaired GLB/modeler:** each plot's origin and orientation; starting and final envelope dimensions; the eight module footprints; tree-to-tree spacing; plot-to-plot minimum gap; clear path widths; station and gate clearances; and actual usable ground/bounds. No stud dimensions or minimum gap are approved until measured against supplied tree models, player clearance and the repaired map scale. Planting validation must use the actual plantable surface, not merely a decorative plot model's bounding box.
+**Measurements still required from the new Blender blockout/modeler:** each plot's origin and orientation; starting and final envelope dimensions; the eight module footprints; tree-to-tree spacing; plot-to-plot minimum gap; clear path widths; gate clearances; and actual usable ground/bounds. No stud dimensions or minimum gap are approved until measured against supplied tree models and the avatar reference proxy in the new scene. Planting validation must use the actual plantable surface, not merely a decorative plot model's bounding box.
 
 At full expansion, the six plots support up to **240 planted-tree positions** in total (6 plots × 40). Include that maximum in the map's visual-density and mobile-performance review; it is a capacity target, not verified simultaneous runtime performance.
 
-## 3. Approved shop building placements
+## 3. Approved shop placements — excluded from the current map export
 
 Four in-world building placements are approved:
 
@@ -127,28 +127,39 @@ Four in-world building placements are approved:
 3. Speed Multiplier Shop.
 4. Equipment Shop.
 
-Only the physical placements are approved. Their interfaces, layouts, windows, screens and interaction presentation are **NOT APPROVED** by placement approval. The separate Robux Developer Product catalog is not automatically a fifth physical shop; its physical location and presentation remain open.
+Only their physical placement decisions are approved; interfaces, layouts, windows, screens and interaction presentation are **NOT APPROVED**. However, the current clean-Blender base-map handoff v1.7 explicitly excludes shop buildings and stations. Do not include the four shop building models in that map export. Their separate owner/modeler asset placement is coordinated after the base-map blockout is approved. The separate Robux Developer Product catalog is not automatically a fifth physical shop.
 
 Totems are not Equipment Shop stock. They are hidden in the matching biome and purchased at their discovered locations (see [[08 Totems]]).
 
 ## 4. Map source and asset responsibilities
 
-### Sole current map source
+### Official map creation direction (D71)
 
-Use only:
+There is **no active map GLB source**. The original `ChopATreeTest_Map.glb` and repaired `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` are rejected, retired and removed from the current repository tree. Do not reuse their geometry, transformations, coordinates, dimensions, node names, hierarchy, spawn markers, event anchors or other derived measurements.
 
-**ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb**
+The official direction is to create a **completely new map from a clean Blender scene**, following the owner-approved `Chop_A_Tree_New_Map_Creation_Handoff_v1.7.docx`. The editable `.blend` is the working source. The modeler must first deliver a neutral blockout, top-down and player-eye/elevation views, a measured area report and unresolved assumptions. The owner must approve that blockout before detailed terrain, landmarks, materials or environment dressing begin.
 
-The original GLB remains an unchanged archive. Do not combine source geometry, placement or coordinates from the original with the repaired candidate (D37).
+The v1.7 handoff proposes, but does not yet finalize, the long overall footprint, approximate 1:3.2 width-to-length ratio, central-route share, biome area shares and each biome's 85/15 core-to-transition split. Keep those values labelled **PROPOSED** until the owner approves the measured blockout. Exact stud dimensions and clearances remain open until measured from the new scene and actual supplied asset bounds.
 
-Before relying on map coordinates for gameplay, verify in Studio:
-- scale and orientation;
-- plot and lobby boundaries;
-- player clearance and walkable surfaces;
-- collision and anchoring;
-- biome and entrance-strip boundaries;
-- streaming behavior;
-- device performance, especially on the baseline phone.
+A new GLB may be exported only from the approved new Blender scene. That new GLB is a delivery output for later Roblox import validation, not a source file that currently exists or is already approved for integration. No old GLB geometry or coordinates may be used to fill measurement gaps.
+
+### Current map-delivery boundary
+
+The current v1.7 base-map delivery includes the lobby, six equal plots, natural unlettered entrance and safe strip, continuous route and six connected biome regions. It excludes gameplay tree models, stumps, pets, characters, scripts, UI, shop buildings, seed machines and hauling stations. D53's four shop placements and D65's seed-machine/hauling-station asset schedule remain separate approved/scheduled work; they are not cancelled, but their models are not part of this base-map export and must be coordinated as a later asset-placement pass.
+
+### Validation after the new export
+
+Before relying on new map coordinates for gameplay, verify in the isolated Studio/Rustudio place:
+- scale and orientation against the reference avatar;
+- lobby and all six plot boundaries;
+- actual plantable surfaces and maximum 40-tree envelopes;
+- player clearance, walkable surfaces and continuous route;
+- collision, anchoring and decorative-object collision settings;
+- safe lobby/entrance-strip and six biome boundaries;
+- ordinary tree candidate regions and six Colossal clearings after owner/modeler anchors are supplied;
+- streaming and baseline-phone performance.
+
+No Roblox import, placement, collision, mobile or runtime validation is implied by the Blender blockout or GLB export alone.
 
 ### Asset ownership boundary (D38)
 
@@ -164,12 +175,12 @@ Engineering may inspect owner-provided assets for technical compatibility and co
 
 | Requirement | Design status | Implementation / verification required |
 |---|---|---|
-| Six fixed plot identities | APPROVED | Check repaired map hierarchy and current PlotService |
+| Six fixed plot identities | APPROVED | Check new Blender hierarchy and current PlotService integration |
 | Six-player server target | APPROVED target | Verify actual place setting and real server behavior |
 | Lobby and entrance-strip safe zones | APPROVED | Test server combat-boundary checks |
 | Six-biome route order | APPROVED | Inspect actual map placement and traversal |
-| Four shop building placements | APPROVED | Owner/modeler asset work; no shop UI approval |
-| Repaired GLB as sole map source | APPROVED | Verify imported hierarchy, scale and collision |
+| Four shop building placements | APPROVED, but excluded from v1.7 base-map export | Coordinate as separate owner/modeler assets after map-blockout approval; no shop UI approval |
+| New clean-Blender map source (D71) | OWNER-APPROVED DIRECTION | Review neutral blockout first; later verify new export hierarchy, scale and collision in isolated Studio |
 
 ## 6. Sources and dependencies
 
