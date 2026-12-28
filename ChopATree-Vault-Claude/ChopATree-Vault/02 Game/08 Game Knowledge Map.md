@@ -14,7 +14,6 @@ This is the navigation hub for **what the game is and how its player-facing and 
 
 ## Game identity and vision
 - [[02 Game/00 Overview/Nugget Concept Master Guide]] — sole active design authority.
-- [[02 Game/00 Overview/Game Bible]] — historical concept reference; consult its supersession warning.
 - [[02 Game/00 Overview/Game Identity and Inspirations]] — owner-confirmed inspiration mapping: map from Steal an Egg, bases from Grow a Garden, Greedmark bat-hitting from Steal a Brainrot.
 
 ## Game domains

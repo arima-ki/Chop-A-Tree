@@ -59,4 +59,4 @@ D70 adds a calculated candidate eight-price schedule tied to axe-stage Common Sm
 - Saved PlaceVersion: `79`.
 - Save only; not published.
 - No production place, player profile, DataStore key, live purchase, product, Robux or production configuration was touched.
-- Exact changed-source snapshot: [[D69 Plot Capacity Source Snapshot 2026-12-28]].
+- Exact changed-source snapshot: [[03 Development/02 Phase 1 - Core Vertical Slice/05 Source Snapshots/D69 Plot Capacity 2026-12-28/README]].

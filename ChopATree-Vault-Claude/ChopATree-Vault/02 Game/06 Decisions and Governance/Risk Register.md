@@ -16,7 +16,7 @@ source: nugget_concept.pdf
 |---|---|---|---|---|
 | R1 | Looks like a clone; weak hook | Med/High | Lead with the stump-extraction loop and rare-tree discovery; do not package Colossal as the headline (D25) | Low playthrough rate |
 | R2 | Passive income makes play optional | High/High | Income grows through specimens, events, goals | Active players progress no faster |
-| R3 | Late-game sink gap | High/Med | Price totems, capacity, pedestals for late game | Coins pile up |
+| R3 | Late-game sink gap | High/Med | Price totems and capacity for late game | Coins pile up |
 | R4 | Scale and pack mismatch; number precision | Med/High | Decide scale and packs together | Before Phase 3 |
 | R5 | Weak monetization value | Med/High | Honest catalog, progression highlights | Low conversion |
 | R6 | Pay-to-win perception | Med/High | Deterministic coin sinks; speed changes training gain only; Luck is the sole paid probability modifier and requires disclosed odds and restricted-account gating (D19) | Complaints |

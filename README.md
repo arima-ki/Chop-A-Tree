@@ -4,6 +4,8 @@ This repository contains the approved game-design authority, detailed working sp
 
 ## Start here
 
+- **What is happening now:** [Current Status](ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/Current%20Status.md)
+- **Rules and roles:** [Working Agreement](ChopATree-Vault-Claude/ChopATree-Vault/04%20Process/Working%20Agreement.md)
 - **Obsidian vault users:** [Canonical Vault Home](ChopATree-Vault-Claude/ChopATree-Vault/Home.md)
 - **AI/development contributors:** [AI Start Here](ChopATree-Vault-Claude/ChopATree-Vault/AI%20Start%20Here.md)
 - **Modelers and visual contributors:** [Modeler Handoff](Design/Modeler%20Handoff/README.md)
@@ -25,9 +27,9 @@ See [the container guide](ChopATree-Vault-Claude/README.md) and [the vault READM
 ## Current project boundaries
 
 - The Master Guide v1.4 and later owner-approved decisions are the game-design authority. Older dated reports and source snapshots are historical evidence, not automatically current specifications.
-- The launch world has exactly **six biomes and six plot slots**. D68 updated public-facing biome labels; D71 rejected the original and repaired map GLBs and directs a clean Blender rebuild under Modeler Handoff v1.7.
+- The launch world has exactly **six biomes and six plot slots**. D68 updated public-facing biome labels; D71 rejected the original and repaired map GLBs and directs a clean Blender rebuild; the current brief is [Map Brief v1.8](Design/Modeler%20Handoff/v1.8/Chop%20A%20Tree%20-%20Map%20Brief%20v1.8.md) (D72).
 - **Design approval is not implementation or verification.** A reference image does not prove an asset exists; a saved test place is not a published build; mock tests are not live multiplayer or persistence tests.
-- The owner and appointed modelers own all models, map/world geometry, materials, textures, animations, VFX, importing and placement. ChatGPT does not create or modify visual assets.
+- The owner and appointed modelers own all models, map/world geometry, materials, textures, animations, VFX, importing and placement. AI assistants do not create or modify visual assets.
 - Do not change production places, live configuration, DataStores, player profiles, purchases or published versions without the owner's explicit authorization.
 
 ## Repository and vault organization

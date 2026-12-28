@@ -58,7 +58,7 @@ If no marker safely fits at the 15-second point, the logical slot becomes pendin
 
 ## 5. Six Colossal event anchors (D64)
 
-Every biome has one fixed Colossal event anchor at the far end of the biome, in the designated clearing **in front of that biome's exit gate**. The globally selected Colossal variant determines which biome anchor is used. This event anchor never rotates with ordinary tree candidates and must be excluded from ordinary spawning.
+Every biome has one fixed Colossal event anchor at the far end of the biome, in the designated clearing **just before that biome's far natural edge** (D72: no gates; the route splits around the clearing). The globally selected Colossal variant determines which biome anchor is used. This event anchor never rotates with ordinary tree candidates and must be excluded from ordinary spawning.
 
 | Tier | Home biome | Colossal variant | Target ground footprint |
 |---:|---|---|---:|
@@ -69,7 +69,7 @@ Every biome has one fixed Colossal event anchor at the far end of the biome, in 
 | 5 | Twilight Forest | The Nightwing Bloom | 38% |
 | 6 | Heaven's Garden | Tree of Life | 40% |
 
-These are design targets for the projected footprint against usable biome ground area, not verified map measurements. The event arena must leave a navigable player approach, attack perimeter and route to/from the gate. Actual marker coordinates, collision clearance, model dimensions and performance can only be verified after the new clean Blender blockout is approved, its new export is integrated, and owner/modeler models are supplied.
+These are design targets for the projected footprint against usable biome ground area, not verified map measurements. The event arena must leave a navigable player approach, attack perimeter and route past the clearing. Actual marker coordinates, collision clearance, model dimensions and performance can only be verified after the new clean Blender blockout is approved, its new export is integrated, and owner/modeler models are supplied.
 
 
 
