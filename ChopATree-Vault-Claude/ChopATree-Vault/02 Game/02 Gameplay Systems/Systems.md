@@ -136,4 +136,4 @@ After watering the first Pre-planted Seed, the hauling station—positioned on t
 
 Other players' planted trees are intended as visible social progression. Visitors should be able to see planted specimens and inspect truthful, server-calculated rarity and passive income per second. The exact world/UI inspection presentation remains to be specified; D59 physical pedestals remain rejected.
 
-C49 lobby stump floor-drop/trading and C50 first-tree Large/Gigantic size bonus, resolved at watering under D77 remain OPEN proposals. Neither is authorized by S21. No new shop UI, pet content, models, animations or VFX are approved by this onboarding decision.
+C49 lobby stump floor-drop/trading and C50 first-tree Large/Gigantic size bonus remain OPEN proposals. D77 specifies that ordinary size rolls occur at watering, but it does not approve a first-tree guarantee or boosted odds. Neither is authorized by S21. No new shop UI, pet content, models, animations or VFX are approved by this onboarding decision.
