@@ -2,9 +2,9 @@
 title: World and Biome Asset Production Standard
 tags: [worldbuilding, environment-art, modelling, terrain, performance, mobile]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-28
 status: active-guidance
-authority: Nugget Concept Master Guide v1.4; approved world scope and visual decisions
+authority: Nugget Concept Master Guide v1.4; D71 clean-Blender map-source reset; owner-approved Modeler Handoff v1.7
 ---
 
 # World and Biome Asset Production Standard
