@@ -84,7 +84,7 @@ Axe eligibility for an ordinary tree is **axeTier ≥ treeTier − 1** (D56). Th
 
 ## 3. Size rolls
 
-Size is rolled **once when a Pre-planted Seed is successfully watered** and is then locked for that specimen. Seed placement does not roll size. The Pre-planted Seed displays its current elapsed-time luck multiplier, which continues to increase during offline time until watering. Watering captures the current value and starts growth immediately. A player cannot reroll a watered specimen by replanting it, changing the display or manipulating a client request. The time-luck curve, starting value and cap remain OPEN under D76; the owner's example values are not official.
+Size is rolled **once when a Pre-planted Seed is successfully watered** and is then locked for that specimen. Seed placement does not roll size. The Pre-planted Seed displays its current elapsed-time luck multiplier, which continues to increase during offline time until watering. Watering captures the current value and starts growth immediately. A player cannot reroll a watered specimen by replanting it, changing the display or manipulating a client request. The time-luck curve, starting value and cap remain OPEN under D77; the owner's example values are not official.
 
 | Size | Income multiplier | Base probability (Luck ×1) | Luck ×2 probability |
 |---|---:|---:|---:|
@@ -172,7 +172,7 @@ The owner/modelers create visuals, animations and VFX under D38. These descripti
 
 ## 8. What is a specimen?
 
-A **specimen** is the particular tree/stump/seed identity that is carried through the game loop. It is not just a display card. The specimen carries its tree identity and provenance, including species, ordinary rarity or event classification, current Pre-planted Seed mutations, its elapsed-time luck state, eventual locked size, unique identity and qualifying biome-to-lobby returner. Under D67/D76, the returner identity stays attached through inventory movement, lobby floor-drop/claim, conversion, Pre-planted Seed, watering and growth; it is not transferred to a floor-drop claimant. The same specimen moves through stump → inventory → seed conversion → Pre-planted Seed → Growing tree. The game must not duplicate it during transfer. Tree Index species credit is awarded when the qualifying returner places the seed into Pre-planted Seed; each distinct mutation credit is awarded when that mutation is applied during the same stage.
+A **specimen** is the particular tree/stump/seed identity that is carried through the game loop. It is not just a display card. The specimen carries its tree identity and provenance, including species, ordinary rarity or event classification, current Pre-planted Seed mutations, its elapsed-time luck state, eventual locked size, unique identity and qualifying biome-to-lobby returner. Under D67/D77, the returner identity stays attached through inventory movement, lobby floor-drop/claim, conversion, Pre-planted Seed, watering and growth; it is not transferred to a floor-drop claimant. The same specimen moves through stump → inventory → seed conversion → Pre-planted Seed → Growing tree. The game must not duplicate it during transfer. Tree Index species credit is awarded when the qualifying returner places the seed into Pre-planted Seed; each distinct mutation credit is awarded when that mutation is applied during the same stage.
 
 The exact profile serialization field layout must match the real Data schema. This page defines logical content, not permission to migrate live player data.
 
