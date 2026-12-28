@@ -1,7 +1,7 @@
 ---
 title: Field Specification - Trees and Specimens
 tags: [game, field, trees, specimens, rarity, mutations]
-updated: 2026-12-28
+updated: 2026-12-29
 authority: Master Guide v1.4; Decisions D39, D49, D56-D64, D68 and D71
 ---
 
@@ -84,7 +84,7 @@ Axe eligibility for an ordinary tree is **axeTier ≥ treeTier − 1** (D56). Th
 
 ## 3. Size rolls
 
-Size is rolled **once when the seed is planted** and is then locked for that specimen. A player cannot reroll an already-planted tree by replanting it, changing the display or manipulating a client request.
+Size is rolled **once when a Pre-planted Seed is successfully watered** and is then locked for that specimen. Seed placement does not roll size. The Pre-planted Seed displays its current elapsed-time luck multiplier, which continues to increase during offline time until watering. Watering captures the current value and starts growth immediately. A player cannot reroll a watered specimen by replanting it, changing the display or manipulating a client request. The time-luck curve, starting value and cap remain OPEN under D76; the owner's example values are not official.
 
 | Size | Income multiplier | Base probability (Luck ×1) | Luck ×2 probability |
 |---|---:|---:|---:|
@@ -94,7 +94,7 @@ Size is rolled **once when the seed is planted** and is then locked for that spe
 | Gigantic | ×5.00 | 0.5% | 0.8% |
 | **Total** | — | **100%** | **100%** |
 
-- The paid Luck product affects only fresh seeds planted while the boost is active.
+- The paid Luck product affects only size rolls made when a Pre-planted Seed is watered while the boost is active.
 - Weather and paid Luck are alternative size-luck sources. The **single largest applicable value** is used; the sources do not multiply together.
 - Size luck does not change ordinary tree spawn rates, mutation chance, movement or combat.
 - The average size multiplier is **×1.16** at Luck ×1 and approximately **×1.27** at Luck ×2, about a **9.5%** average increase for trees planted during the boost.
@@ -172,7 +172,7 @@ The owner/modelers create visuals, animations and VFX under D38. These descripti
 
 ## 8. What is a specimen?
 
-A **specimen** is the particular tree/stump/seed identity that is carried through the game loop. It is not just a display card. The specimen carries the tree's relevant identity and provenance, including its species, ordinary rarity or event classification, locked size, mutation records, unique identity and the player who completed its qualifying biome-to-lobby return. Under D67, this qualifying-returner identity remains attached to the specimen through inventory movement, lobby floor-drop/claim and stump-to-seed conversion. It is not transferred to the floor-drop claimant. The same specimen moves through the stump → inventory → seed/conversion → planted-tree pipeline; the game must not duplicate it during transfer. Tree Index credit is granted only when the qualifying returner successfully plants that same specimen's seed.
+A **specimen** is the particular tree/stump/seed identity that is carried through the game loop. It is not just a display card. The specimen carries its tree identity and provenance, including species, ordinary rarity or event classification, current Pre-planted Seed mutations, its elapsed-time luck state, eventual locked size, unique identity and qualifying biome-to-lobby returner. Under D67/D76, the returner identity stays attached through inventory movement, lobby floor-drop/claim, conversion, Pre-planted Seed, watering and growth; it is not transferred to a floor-drop claimant. The same specimen moves through stump → inventory → seed conversion → Pre-planted Seed → Growing tree. The game must not duplicate it during transfer. Tree Index species credit is awarded when the qualifying returner places the seed into Pre-planted Seed; each distinct mutation credit is awarded when that mutation is applied during the same stage.
 
 The exact profile serialization field layout must match the real Data schema. This page defines logical content, not permission to migrate live player data.
 
