@@ -52,7 +52,7 @@ A totem's permanent ownership is separate from whether a tree currently lies ins
 - Only matching-biome-tier trees receive that totem's bonus.
 - If two same-tier copies overlap the same tree, that tree receives the bonus only once; the same-tier bonus does not stack.
 - The six-tree limit is a maximum coverage cap, not a claim that the current map geometry necessarily places six trees inside the radius.
-- Exact world locations, radius measurements and actual coverage require spatial validation against the repaired map in Rustudio.
+- Exact world locations, radius measurements and actual coverage require spatial validation against the new owner-approved map export in isolated Rustudio.
 
 ## 5. Income calculation
 
