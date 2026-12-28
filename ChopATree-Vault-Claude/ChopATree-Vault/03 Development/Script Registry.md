@@ -1,3 +1,12 @@
+> [!important] 2026-12-29 — D77 design status; implementation not verified
+> Current design requires one fixed Watering Pot per player on join and the Pre-planted Seed → Watering Pot → Growing lifecycle. The previous planting-time size roll and bottom-to-top layered-slice growth design are superseded. Species Index records on Pre-planted Seed placement; mutation Index records on each mutation applied during that stage.
+>
+> **Code/source status:** This is a design update only. It does not prove Watering Pot inventory grants, a WaterSeed remote, profile persistence, time-luck calculation, mutation targeting, size rolls, growth presentation or income handling exist in the current Rustudio place. Inspect current scripts, remotes, dependencies and profile schema before implementation. Do not treat the archived D69 PlantingService snapshot as current runtime evidence.
+>
+> **Open design inputs:** Pot reuse/refill/capacity/cooldown/equip; time-luck formula/cap; Colossal compatibility; mutation target selection; size presentation labels/timing; pre-grown shovel behavior and income-start timing.
+>
+> ---
+>
 > [!important] 2026-12-27 — D66/D67 design-only status
 > **Lobby Stump Floor-Drop (Reciprocal Exchange, D66):** the design allows a player to floor-drop one stump already stored by S6 and another eligible lobby player to claim that same specimen. Exact drop/claim lifecycle requirements remain OPEN under C52. This is not implemented by this documentation change.
 >
@@ -9,7 +18,7 @@
 title: Script Registry
 tags: [development, scripts, registry]
 created: 2026-12-13
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Script Registry
