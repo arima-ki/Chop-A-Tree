@@ -186,3 +186,16 @@ Design approval never proves code, UI, assets, saves or live behavior are comple
 ## Source trail
 
 This original readiness guide was informed by the owner's Roblox reference material on pet hatching, inventory identity, RNG, server authority, persistence and mobile rendering. The reference worked build itself labels its code as reviewed but not run; its sample implementation is not imported or treated as verified Chop A Tree code.
+
+## 10. D76 proposal status — pending owner approval
+
+D76 has not been approved. D75 remains the active design specification until an explicit owner decision.
+
+The pending proposal in Field 13 §10 covers:
+- 60 owned pet copies including equipped pets; duplicate hatch copies are allowed.
+- Three starting equip slots and proposed permanent Coin upgrades to four, five and six.
+- Three plot incubation positions and the proposed six-tier hatch schedule.
+- No trait probability/roll proposal. Because Coins can be purchased through Coin Developer Products, adding random traits would extend a paid-random item path. A deterministic trait-acquisition design or a genuinely non-paid reward path is required before new trait acquisition rules are reviewed.
+
+Do not implement proposal values, alter the active D75 rules, or change DataStore schema until the owner has explicitly approved the relevant D76 details. The 36-follower upper bound (six players × six pets) still requires measured mobile-performance testing.
+
