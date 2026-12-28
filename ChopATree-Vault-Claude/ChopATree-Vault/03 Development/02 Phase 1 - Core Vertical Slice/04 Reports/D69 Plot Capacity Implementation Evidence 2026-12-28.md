@@ -38,7 +38,7 @@ D69 approves 8 starting planted-tree capacity, 8 expansion upgrades of +4 each, 
 
 ## Not verified
 
-- GitHub Actions did not return a workflow run or commit status for the economy-model change in this session; Python compilation and `test_economy_noncombat.py` remain **UNVERIFIED** pending a successful CI run.
+- At the time of the original D69 session, no matching GitHub Actions result had returned. Subsequent D70 candidate runs #37 (progression) and #28 (non-combat) passed; run #37 includes the Python compile, 62 integrity checks, 68 unit tests and 200-seed report. This verifies the later combined D69/D70 Python candidate, not a D69-only run or Roblox runtime behaviour.
 - The production gameplay planting request remains fail-closed because `Planting.PlantReachStuds` is intentionally absent pending an approved value.
 - Actual owner/modeler plot Models, their final bounds, planted-tree templates and map integration are absent from this test place.
 - Physical plot expansion/geometry has not been created or changed.
@@ -47,11 +47,11 @@ D69 approves 8 starting planted-tree capacity, 8 expansion upgrades of +4 each, 
 
 ## D70 pricing follow-up
 
-D70 adds a calculated candidate eight-price schedule tied to axe-stage Common Small plot income. See [[D70 Plot Expansion Pricing Calculation 2026-12-28]]. The Config entry is reference data only; the purchase transaction/process remains deferred. Rustudio Config compile and the isolated Luau price derivation check passed; Python CI remains unverified.
+D70 adds a calculated candidate eight-price schedule tied to axe-stage Common Small plot income. See [[D70 Plot Expansion Pricing Calculation 2026-12-28]]. The Config entry is reference data only; the purchase transaction/process remains deferred. Rustudio Config compile and the isolated Luau price derivation check passed; later GitHub Actions run #37 passed the D70 progression report, including the 200-seed step.
 
 ## Repository review
 
-- GitHub PR [#96](https://github.com/arima-ki/Chop-A-Tree/pull/96) is open as a draft on branch `chatgpt/plot-capacity-8-to-40-2026-12-28`; it is not merged.
+- GitHub PR [#96](https://github.com/arima-ki/Chop-A-Tree/pull/96) merged into `main` on 2026-12-27 at merge commit `d130a51e0a4ba8f83d6eda3c01952efbe6db0df4`.
 
 ## Save state and target
 
