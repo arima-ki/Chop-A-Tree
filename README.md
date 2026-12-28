@@ -4,12 +4,23 @@ This repository contains the approved game-design authority, detailed working sp
 
 ## Start here
 
-- **Modelers and visual contributors:** [Modeler Handoff](Design/Modeler%20Handoff/README.md)
+- **Obsidian vault users:** [Canonical Vault Home](ChopATree-Vault-Claude/ChopATree-Vault/Home.md)
 - **AI/development contributors:** [AI Start Here](ChopATree-Vault-Claude/ChopATree-Vault/AI%20Start%20Here.md)
+- **Modelers and visual contributors:** [Modeler Handoff](Design/Modeler%20Handoff/README.md)
 - **Current game-design authority:** [Nugget Concept Master Guide v1.4](ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/00%20Overview/Nugget%20Concept%20Master%20Guide.md)
 - **Biome specification:** [Field 02 — Biomes](ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/02%20Biomes.md)
 - **Tree/specimen specification:** [Field 03 — Trees and Specimens](ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/03%20Trees%20and%20Specimens.md)
 - **Asset production standards:** [World and Biome Asset Production Standard](ChopATree-Vault-Claude/ChopATree-Vault/00%20Admin/World%20and%20Biome%20Asset%20Production%20Standard.md) and [3D Asset, VFX, Audio and Mobile Integration Standard](ChopATree-Vault-Claude/ChopATree-Vault/00%20Admin/3D%20Asset%20VFX%20Audio%20and%20Mobile%20Integration%20Standard.md)
+
+## Obsidian folder selection
+
+The actual Obsidian vault is:
+
+`ChopATree-Vault-Claude/ChopATree-Vault/`
+
+On Android, open that **inner folder** as the vault when you want a clean Obsidian note tree. The repository root is a GitHub project container; it also includes `.github/`, `Design/` and repository-level documentation. It is not the same folder as the inner Obsidian vault.
+
+See [the container guide](ChopATree-Vault-Claude/README.md) and [the vault README](ChopATree-Vault-Claude/ChopATree-Vault/README.md).
 
 ## Current project boundaries
 
@@ -19,17 +30,14 @@ This repository contains the approved game-design authority, detailed working sp
 - The owner and appointed modelers own all models, map/world geometry, materials, textures, animations, VFX, importing and placement. ChatGPT does not create or modify visual assets.
 - Do not change production places, live configuration, DataStores, player profiles, purchases or published versions without the owner's explicit authorization.
 
-## Canonical vault location
+## Repository and vault organization
 
-The active Obsidian project vault is nested under:
-
-`ChopATree-Vault-Claude/ChopATree-Vault/`
-
-This is the single canonical project vault. The former root-level `02 Game/` folder contained four explicitly marked non-canonical copies of documents already maintained in the canonical vault. Those duplicate copies have been removed; use the nested-vault files linked above.
-
-The obsolete root-level Copilot conversation export and three zero-byte Phase 0 Batch B placeholder files have also been removed. The substantive Batch B plans, test evidence, rollback scripts and source snapshots remain in the canonical vault's development records.
+- `ChopATree-Vault-Claude/ChopATree-Vault/` is the single canonical project vault.
+- `Design/` holds modeler handoff documents and owner/modeler reference material that is linked from the vault.
+- `.github/` holds repository automation and validation workflows.
+- The former root-level `02 Game/` duplicate documents, obsolete Copilot export and three zero-byte Phase 0 Batch B placeholders were removed. Substantive Batch B plans, test evidence, rollback scripts and source snapshots remain preserved.
+- Inside the vault, `05 Reference Library` and `05 Sources` are distinct folders: reference material versus provenance/source indexing. Their existing names are retained to avoid breaking Obsidian backlinks.
 
 ## External AI knowledge sources
 
-The external **AI Agent Knowledge**, **AI Agent Skills**, **AI Agent Vault**, and **Complete Agent Optimization** libraries are maintained in Dropbox and are not mirrored into this repository's current tree. Their source files remain external. Do not copy, repackage or redistribute third-party material from those libraries into this public repository unless the required permission is confirmed.
-
+The original external **AI Agent Knowledge**, **AI Agent Skills**, **AI Agent Vault**, and **Complete Agent Optimization** libraries are maintained in Dropbox and are not mirrored into this repository's current tree. The `05 Reference Library/LihFolk Vault V2` folder contains Chop A Tree-specific operating standards, compatibility records and knowledge-application crosswalks, not a wholesale copy of those external libraries. Do not copy, repackage or redistribute third-party source material unless the required permission is confirmed.
