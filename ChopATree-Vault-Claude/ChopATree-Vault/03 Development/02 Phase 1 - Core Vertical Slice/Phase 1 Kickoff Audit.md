@@ -9,6 +9,10 @@ updated: 2026-12-17
 status: KICKOFF — READINESS AUDIT COMPLETE; GAMEPLAY IMPLEMENTATION NOT STARTED
 ---
 
+> [!danger] HISTORICAL — SUPERSEDED BY OWNER DECISION D71 (2026-12-28)
+> This record documents the former GLB-first map direction only. The original and repaired map GLBs have been rejected and removed from the current repository tree. Do not use any geometry, dimensions, coordinates, transforms, node names, hierarchy, markers or anchors in this record as current map instructions. The official direction is a completely new map from a clean Blender scene under Modeler Handoff v1.7; the neutral blockout requires owner approval before detailed modelling. This file is retained only as historical evidence.
+
+
 # Phase 1 Kickoff Audit
 
 ## Current disposition
@@ -119,7 +123,7 @@ Main published PlaceVersion 44 still has `Data.newTemplate` with `encyclopedia =
 
 
 
-## 2026-12-17 — GLB-first map integration update
+## HISTORICAL — 2026-12-17 GLB-first map integration update (superseded by D71)
 
 The owner confirms that the existing model `ChopATreeTest_Map.glb` is already available. Claude #3 also referenced a repaired variant, `ChopATreeTest_Map_REPAIRED_launch_6biomes.glb`. The existing 3D model remains the visual source of truth; the 44-part native builder is not a replacement and must remain separate as an optional placeholder/anchor layer only if justified.
 
