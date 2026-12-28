@@ -65,7 +65,7 @@ Duration behavior:
 Effect:
 - Changes only the size roll when a Pre-planted Seed is watered while the boost is active.
 - Does not change tree spawn probability, mutation chance, movement, combat or damage.
-- Effective size luck is the largest applicable source at the moment of watering. The sources never multiply under the existing rule. The seed's elapsed-time luck is another candidate source; its curve, cap and interaction details remain OPEN under D76.
+- Effective size luck is the largest applicable source at the moment of watering. The sources never multiply under the existing rule. The seed's elapsed-time luck is another candidate source; its curve, cap and interaction details remain OPEN under D77.
 - It is the only currently approved paid probability modifier.
 
 ### Required odds disclosure
