@@ -1,3 +1,31 @@
+# 2026-12-28 — D75 ordinary Egg Shop and pet system approved (ChatGPT / GitHub)
+
+## Approved design
+
+- Approved the six ordinary egg coin-price bands and independent per-player hourly stock probabilities:
+  - Wild — 600–1,800 Coins; 100%.
+  - Enchanted — 75,000–225,000; 60%.
+  - Ancient — 9,375,000–28,125,000; 30%.
+  - Primal — 1,171,875,000–3,515,625,000; 15%.
+  - Mystic — 146,484,375,000–439,453,125,000; 7.5%.
+  - Eternal — 18,310,546,875,000–54,931,640,625,000; 3%.
+- The price bands are 10–30 minutes of passive income from one matching-tier Common Small tree. One exact fixed price within each band remains unselected.
+- Restock rolls are independent by egg tier and player, use server UTC hourly checkpoints, persist as at most one pending unit per tier and never expire. Offline missed checks use the cumulative chance equivalent but can create at most one unit per egg tier. There is no shared first-come-first-served shelf, paid restock or countdown pressure.
+- Approved the full 30 ordinary pet roster, rarity mappings, signature passives/check chances/cooldowns/effects, mutation factor values, bonus-trait rules, egg hatch distributions and two-passive calculations from the owner-approved Pet Passive Design Research Draft v0.1.
+- Added the owner decision as D75 and synchronized Master Guide v1.4, Field 13, Field 09 and Economy. Also aligned the Pet Index, Content Registry, engineering-readiness guide and Phase Tracker.
+- Confirmed that the existing Coins wallet remains the only currency. Because Coin Developer Products can supply the same Coins spent on eggs, ordinary egg hatching is a Paid Random Item. D75 requires numerical stock/hatch odds disclosure and PolicyService restriction handling. Restricted accounts are blocked with a clear message; lookup failure fails closed. Pet trading and paid egg rerolls/restocks/odds boosts are not approved.
+- Bloodmoon Egg remains separate under D74; its own egg/pet design values remain open.
+
+## Boundaries and verification
+
+- Exact single purchase price within each approved band, pet equip capacity, inventory capacity/overflow, duplicate handling and hatch presentation/duration remain open.
+- Mutation-passive pre-growth target state and the later Tree Index event require separate seed-lifecycle integration.
+- Owner/modelers provide egg/pet visual assets. Egg Shop UI remains not approved.
+- No Watering Pot system or new seed-growth trigger was added.
+- Documentation-only work. No Rustudio code, Config, profile schema, DataStore, UI, assets, live economy, purchase product, place version or publication was changed. No compile, MOCK, STUDIO, INTEGRATION or LIVE test was run.
+
+---
+
 # 2026-12-28 — D71 map-source reset and repository alignment
 
 - Owner approved a completely new map built from a clean Blender scene under Modeler Handoff v1.7.
