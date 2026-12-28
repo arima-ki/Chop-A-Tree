@@ -1,3 +1,23 @@
+# 2026-12-29 — D77 Watering Pot and Pre-planted Seed lifecycle approved (ChatGPT / GitHub)
+
+## Approved design
+
+- Every player has exactly one fixed Watering Pot in inventory immediately upon joining. It is neither purchasable nor upgradeable.
+- Seed conversion remains the existing 3-second stump-to-seed process. Placing the resulting seed in the player's own plot creates the **Pre-planted Seed** stage; no automatic growth begins.
+- The Pre-planted Seed HUD shows tree name, rarity, acquired mutations and current luck multiplier. Seed-age luck increases with elapsed time in this stage, including offline time, and remains until watering.
+- Mutations can be acquired only during Pre-planted Seed. Multiple distinct types can accumulate; watering locks the set and ends mutation acquisition.
+- Successful watering captures the current size-luck value, rolls size exactly once and immediately starts growth. The previous planting-time size roll and bottom-to-top layered-slice system are superseded. No top-to-bottom slice system is approved.
+- Tree Index species discovery is recorded when the qualifying returner places the seed into Pre-planted Seed. Each distinct mutation is recorded when it is applied during that stage. D67 qualifying-returner provenance and D46 counting/milestone rules remain.
+- Added OPEN items for time-luck formula/cap, Watering Pot reuse/refill/capacity/cooldown/equip behavior, target selection/offline mutation timing, Colossal compatibility, size labels/growth presentation, Pre-planted Seed shovel behavior and income-start timing.
+- Preserved the pending, unapproved D76 pet-incubation proposal. This new watering mechanic is D77.
+
+## Documentation and verification
+
+- Updated the Master Guide and detailed field specifications, Index/HUD, Systems, Data and Remotes, Decisions, Conflicts, UX, Modeler Handoff, animation/production standard, and supporting reference notes.
+- Marked the old bottom-to-top Tree Growth Vision as superseded rather than retaining it as active guidance.
+- Documentation-only work on branch `docs/pre-planted-seed-watering-system-2026-12-29`. No Luau scripts, Config, physical DataStore schema, player data, visuals, animations, VFX, live configuration, or published place changed.
+- Re-read each updated GitHub file after its write. No Roblox runtime, Studio, integration, persistence or LIVE test was run. Implementation remains unverified.
+
 # 2026-12-28 — D75 ordinary Egg Shop and pet system approved (ChatGPT / GitHub)
 
 ## Approved design
