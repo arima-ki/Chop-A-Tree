@@ -185,5 +185,5 @@ Engineering may inspect owner-provided assets for technical compatibility and co
 ## 6. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§1, 3, 8, 9, 11.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38, D53 and D65.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38, D53, D65 and D71.
 - [[02 Biomes]], [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[14 Data, Remotes, Persistence and Security]], [[15 UX, Analytics and Mobile Performance]].
