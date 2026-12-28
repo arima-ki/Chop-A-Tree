@@ -76,7 +76,7 @@ The payback column is the time for the four added Common Small trees, once all f
 
 - Rustudio Config compile: **PASS**.
 - Rustudio Edit DataModel: **8/8** prices independently re-derived and matched; total and per-upgrade affordability/payback verified.
-- Python 3.12 compile: **PASS**. Economy model integrity checks: **62 PASS / 0 FAIL**. Repository non-combat tests: **68 PASS / 0 FAIL** (workflow run #20). The separate progression-model workflow also passed compile, integrity checks and 68 unit tests; its 200-seed progression-report step is still **IN PROGRESS**, so full timing output is not yet verified.
+- Python 3.12 compile: **PASS**. Economy model integrity checks: **62 PASS / 0 FAIL**. Repository non-combat tests: **68 PASS / 0 FAIL** (workflow run #20). The separate progression-model workflow's later run #37 also passed compile, integrity checks, 68 unit tests and the 200-seed progression-report step. The timing report step is therefore **PASS** for that recorded D70 candidate run; this does not establish live player progression or approve the price schedule.
 - Actual six-player performance, actual plot dimensions and real specimen distributions have not been measured. Common Small pricing is deliberately conservative; better rarity, size, mutations or totems can make prices affordable earlier.
 - Price list is a calculated candidate from the owner's request. **Owner review is pending** before any purchase path or live Config change.
 - Rustudio subsequently confirmed PlaceVersion **80**, Edit mode, and `unsaved_changes=false`; the Config save is verified. It was not published. The exact Config source is captured in the companion snapshot.
