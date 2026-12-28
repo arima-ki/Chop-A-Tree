@@ -998,3 +998,27 @@ No production place, production data, purchase, receipt, product ID, Robux opera
 ## 2026-12-27 — D68 tree and biome name synchronization
 
 Owner-approved labels were synchronized in the Master Guide, Field 02 (Biomes), Field 03 (Trees and Specimens), Content Registry, Systems, Decisions, Conflicts and Superseded, and Phase 1 implementation plan. Five ordinary Secret names are finalized; Autumn Grove's Secret remains OPEN. The six Colossal names are finalized. D64's 5% hourly schedule, variant shares, actual probabilities, multipliers, footprints, rewards and open event HP/timeout rules are unchanged. Biome names are labels only: no map/GLB, atmosphere/theme, totem position, tree marker, event anchor, gameplay mechanic, model, visual, animation, VFX, runtime Config or Roblox place was changed. Asset creation/integration remains owner/modeler work. Documentation sync is on the feature branch pending PR review and merge into main.
+
+
+## 2026-12-28 — D69-D71 and repository maintenance checkpoint
+
+### Current project evidence
+
+- **D71 map reset:** both previous map GLBs are rejected and removed from the current repository tree. The next map milestone is a neutral Blender blockout, measured area report and required views for owner approval. No new blockout or export is recorded.
+- **D69 plot capacity:** the isolated test place was saved at v79 with 8 starting trees, eight +4 expansions and a 40-tree maximum. PlantingService tests report 12 PASS / 0 FAIL. No Play/LIVE acceptance or purchase path is claimed.
+- **D70 price candidate:** Config was saved at test-place v80. The eight candidate prices remain pending owner review. GitHub Actions progression run #37 passed, including its 200-seed report step; non-combat run #28 also passed. This is repository-side calculation verification, not live economy acceptance.
+- **Phase 1 services:** the seven server services are recorded as saved at test-place v75 with 16/16 compile and 76 MOCK/Edit-harness PASS. Play/client transport, six-player contention, real persistence, mobile performance and LIVE behaviour remain unverified.
+
+### Repository maintenance
+
+- PR #103 is merged; current `main` baseline at audit start was `67b5f35e47939019f7a3277c7b47a48dfa6f23c3`.
+- Updated AI Start Here, Technical Debt Register, D69 report, Phase Tracker and D70 report on review branch `chore/reconcile-ai-start-tech-debt-branch-audit-2026-12-28`.
+- Audited 115 branches and 103 PRs. No branch deletion or history rewrite was performed. Full findings are in [[06 Session Log/Repository Maintenance and Branch Audit 2026-12-28]].
+- Checked 40 key navigation/index/README/source-snapshot entry documents and the updated AI Start Here. Two stale links were corrected. This is not a full vault-wide link scan.
+- The public Owner Profile was reviewed but not changed; owner approval is needed before removing personal workflow/preferences details.
+
+### Verification and limits
+
+- GitHub Actions run #37: successful compile, integrity, unit-test and 200-seed report steps. Run #28: successful non-combat workflow.
+- The review branch is not merged to `main`. No Rustudio source inspection, Studio Play, DataStore operation, publish or production change was performed during this repository-maintenance task.
+- The current D70 schedule remains a candidate; D69 purchase handling remains deferred; D71 blockout remains pending.
