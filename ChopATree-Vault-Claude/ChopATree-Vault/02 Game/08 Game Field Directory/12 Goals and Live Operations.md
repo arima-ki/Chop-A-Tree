@@ -17,7 +17,7 @@ These terms describe separate systems:
 | Concept | Meaning | Current treatment |
 |---|---|---|
 | **Season** | A longer content/progression period that may have a theme, schedule, goals or reset/reward structure | Master Guide says 28 days; launch approval needs owner reconfirmation |
-| **Limited-time event** | A temporary themed gameplay window with event-specific content and schedule | Bloodmoon direction is approved as a recurring hourly event; other event windows need their own source |
+| **Limited-time event** | A temporary themed gameplay window with event-specific content and schedule | Bloodmoon is the first themed event in the first public release: its own event weather, dedicated Bloodmoon Egg and multiple hatchable event pets. Other event windows need their own source. |
 | **Daily/Weekly Goal** | A short player objective with a daily or weekly reset and claimable reward | Mentioned in Master Guide and remote list; objective/reward/reset details need owner reconfirmation |
 
 A season is not the same as a one-off event. A timed event is not the same as an individual goal. A goal is not a leaderboard challenge.
@@ -75,20 +75,24 @@ Every limited-time event needs its own separate design record with:
 - performance budgets and mobile presentation;
 - event cleanup and recovery behavior.
 
-Do not assume generic D29's 48-hour minimum applies to Bloodmoon's new hourly recurrence. The owner specified Bloodmoon starts exactly once every hour and is a limited-time event; its duration and schedule synchronization are still open.
+Do not assume generic D29's 48-hour minimum applies to Bloodmoon's hourly recurrence. The approved start cadence is exactly once per hour; the event duration and UTC/cross-server synchronization remain open.
 
-## 5. Bloodmoon special cadence
+## 5. Bloodmoon — first-release event
 
-Bloodmoon is a dedicated limited-time event that begins **exactly once every hour**. It is not the old ordinary weather chance of 20% per hour.
+Bloodmoon is the first themed event included in the first public release. It is separate from ordinary weather and must not be treated as a normal weather event or included in the regular weather roll.
 
-Its event-specific content includes:
-- independent event Egg Shop list;
-- unique event pattern and appearance;
-- event pets;
-- player-facing event behavior;
-- event-specific server state and remotes.
+The approved first-release package includes:
+- its own unique, event-only Bloodmoon weather experience;
+- a dedicated Bloodmoon Egg, separate from ordinary eggs;
+- multiple distinct Bloodmoon-exclusive pet types hatchable from that egg;
+- event-specific player behavior and server-owned event state/remotes;
+- the previously approved event start cadence of **exactly once every hour**. This is a scheduled start, not a 20%-per-hour weather chance.
 
-Full specification and content are intentionally deferred to late production. Do not fill in the egg catalogue, pets, phases, reward rules, exact duration or client/remote behavior without the owner-provided late-production design.
+The event is a release-critical dependency. It must be specified, integrated, and tested before the public release rather than moved to a post-launch update.
+
+Still OPEN: event duration and exact UTC/global schedule; phases and player objective; weather effects and cleanup; event rewards/eligibility/idempotent claims; egg acquisition, currency, price and hatch odds; exact pet roster/count/names/rarities/abilities/passives/equip capacity; join-mid-event/reconnect behavior; server/remote contracts and mobile/performance requirements.
+
+Do not invent these details. Use the detailed event design in [[07 Weather and Events]] and the separate egg/pet content record in [[13 Eggs and Pets]].
 
 ## 6. Colossal events are not ordinary goals or seasons
 
@@ -121,5 +125,5 @@ Daily/weekly personal goals are a different concept from leaderboard challenges 
 ## 9. Sources and dependencies
 
 - Master Guide v1.4 §§6.5, 7.3, 8.7, 10 and 12.2; D29 and D47.
-- Owner clarification 2026-12-26: Bloodmoon is a limited-time event recurring once each hour; event duration and late-production content remain open.
+- Owner directions 2026-12-26 and D74 (2026-12-28): Bloodmoon is event-only, starts exactly once per hour, and is the first themed event in the first public release with its own weather, Bloodmoon Egg and multiple hatchable event pets. Detailed event rules and content values remain open.
 - [[07 Weather and Events]], [[10 Monetization]], [[11 Index and Showcase]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]].
