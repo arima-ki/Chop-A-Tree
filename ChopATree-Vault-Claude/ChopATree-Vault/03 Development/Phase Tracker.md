@@ -1,3 +1,12 @@
+> [!important] 2026-12-28 — D75 ordinary Egg Shop and pet design approval (documentation only)
+> **Design status: APPROVED.** Six ordinary egg price bands, independent per-player hourly stock chances, all 30 pet species/rarities, hatch distributions, passive effects, bonus-trait odds and two-passive calculations are synchronized in Master Guide v1.4, Decisions D75, Field 13, Field 09, Economy, Pet Index, Content Registry and the engineering-readiness record.
+> **Currency:** existing Coins only; no additional currency. Because Coin Developer Products can supply Coins spent on eggs, ordinary egg hatching is a Paid Random Item. Stock/hatch odds disclosure and PolicyService eligibility checks are mandatory before implementation.
+> **Still open:** one fixed purchase price within each approved band; equipped-pet capacity; inventory capacity/overflow; duplicate handling; hatch presentation/duration; mutation-passive target-state and Tree Index event; owner/modeler assets; Egg Shop UI approval.
+> **Explicit exclusion:** no Watering Pot system or new seed-growth trigger was added. Bloodmoon Egg remains separate under D74.
+> **Implementation/verification:** documentation only. No Rustudio code, Config, profile schema, DataStore, UI, assets, save, compile, MOCK/STUDIO/INTEGRATION/LIVE test, place version, publication, live configuration or player data changed.
+
+---
+
 > [!important] 2026-12-28 — D71 map-source reset (current authority)
 > The owner rejected both previous map GLBs and approved a completely new map from a clean Blender scene under Modeler Handoff v1.7. Both GLB binaries have been removed from the current repository tree. D71 supersedes D37 and every GLB-first instruction below. Older GLB audits and integration reports remain historical evidence only; do not use their geometry, coordinates, node names, anchors or measurements.
 >
