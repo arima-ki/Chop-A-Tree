@@ -79,7 +79,7 @@ OFFLINE_BASE_H = 8
 COIN_CAP = 9_000_000_000_000_000
 PRICE_CAP = 5_000_000_000_000_000
 INCOME_CEILING = 40.0
-WEATHER_LUCK = {"Windborne": 1.5, "Gilded": 2.0, "Stormbark": 4.0, "Crimson": 7.0}
+WEATHER_LUCK = {"Windborne": 1.5, "Gilded": 2.0, "Stormbark": 4.0, "Crimson": 7.0}  # Crimson ×7 is event-owned Bloodmoon weather, not ordinary weather
 SIZES = [("Small", 1.0, 80.0), ("Medium", 1.5, 15.0), ("Large", 2.5, 4.5), ("Gigantic", 5.0, 0.5)]
 TOTEM_BONUS = [0.20, 0.30, 0.45, 0.60, 0.80, 1.00]
 TOTEM_NAMES = ["Mossroot Idol", "Emberleaf Pillar", "Sunscar Obelisk", "Glimmervault Spire",
@@ -108,8 +108,8 @@ MUTATION = {
 CELESTIAL_MULT, COLOSSAL_BASE, COLOSSAL_SIZE = 2.5, 3.0, 5.0    # 3 x 5 x 2.5 = 37.5 [MG anchor]
 # weather: chance that each one starts on a 5-minute roll; rarest wins a tie
 WEATHER_ROLL_MIN = 5
-WEATHER = [("Crimson",   1 - 0.8 ** (1 / 12)),   # Bloodmoon: exactly 20% per hour [MG D26]
-           ("Stormbark", 0.06), ("Gilded", 0.12), ("Windborne", 0.25)]
+BLOODMOON_EVENT_STARTS_PER_HOUR = 1  # [Owner D74] scheduled event starts, not a probability
+WEATHER = [("Stormbark", 0.06), ("Gilded", 0.12), ("Windborne", 0.25)]  # ordinary weather only; Bloodmoon excluded [D74]
 STRIKE_CHANCE = 0.25          # [MG]
 STRIKE_AREA_MIN = 5           # [MG]
 # six permanent hauling levels: price, speed points per 1 s haul, starting walk speed
@@ -556,7 +556,9 @@ def run_checks():
     check("Colossal specimen equals the approved x37.5", COLOSSAL_BASE * COLOSSAL_SIZE * CELESTIAL_MULT == 37.5)
     check("mutation multipliers stack multiplicatively",
           tree_multiplier(0, 1.0, ("Windborne", "Gilded")) == 3.0)
-    check("Bloodmoon is exactly 20% per hour", abs(1 - (1 - WEATHER[0][1]) ** 12 - 0.20) < 1e-12)
+    check("Bloodmoon is excluded from ordinary weather", all(name != "Crimson" for name, _ in WEATHER))
+    check("Bloodmoon event start cadence is once per hour", BLOODMOON_EVENT_STARTS_PER_HOUR == 1)
+    check("Bloodmoon event keeps the ×7 size-luck reference", WEATHER_LUCK["Crimson"] == 7.0)
     prices = [p for p, _, _ in SPEED]
     check("speed upgrade prices rise", all(b > a for a, b in zip(prices[1:], prices[2:])))
     check("speed output rises", all(b[1] > a[1] for a, b in zip(SPEED, SPEED[1:])))
