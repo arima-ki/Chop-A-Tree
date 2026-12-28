@@ -2,13 +2,13 @@
 title: Field Specification - Eggs and Pets
 tags: [game, field, eggs, pets, egg-shop, bloodmoon]
 updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D33, D39-D40; owner Bloodmoon direction 2026-12-26
+authority: Master Guide v1.4; Decisions D33, D39-D40 and D74; owner Bloodmoon directions 2026-12-26 and 2026-12-28
 ---
 
 # Field 13 — Eggs and Pets
 
 > [!important] Purpose
-> This page contains the approved egg category names and rarity mapping, the Pet Index and equipped-pet presentation boundaries, and the separate future Bloodmoon event egg/pet system. Egg contents and pet content remain owner-led production; do not invent them.
+> This page contains the six ordinary egg category names/mappings, Pet Index/equipped-pet presentation rules, and the first-release Bloodmoon Egg and event-pet scope. Ordinary and event pet details not explicitly approved remain owner-led production; do not invent them.
 
 ## 1. Ordinary Egg Shop inclusion and names
 
@@ -68,22 +68,30 @@ The right-side equipped-pet HUD is a compact display, not the full collection. I
 
 Actual Pet Index entries, ownership state, abilities and passive calculations cannot be populated until the owner supplies the pet design and acquisition rules.
 
-## 5. Bloodmoon event egg list and pets
+## 5. Bloodmoon Egg and event pets — first-release scope (D74)
 
-Bloodmoon has its own **separate event Egg Shop list** and event-specific pets. It is not an ordinary egg category and must not be folded into the six ordinary egg names above.
+The **Bloodmoon Egg** is a dedicated event-only egg approved for the first public release. It is separate from the six ordinary Egg Shop categories above and must not be folded into or presented as an ordinary egg.
 
 Approved direction:
-- event-only egg list;
-- event pets;
-- unique event pattern and appearance;
-- recurring Bloodmoon event start exactly once every hour;
-- dedicated player-facing and remote/server behavior.
+- one dedicated Bloodmoon Egg category/item for the event;
+- multiple distinct Bloodmoon-exclusive pet types are hatchable from the Bloodmoon Egg;
+- the egg and pets belong to the first-release Bloodmoon themed event, with its separate event-only weather;
+- the previously approved Bloodmoon event start cadence remains exactly once per hour;
+- event-specific server-owned hatch/ownership state and client/remote behavior are required.
 
-The event-specific egg names, contents, rarity, currency, prices, odds, event pets, abilities, passive benefits and acquisition method are all deferred to late production. Do not create placeholders that look like approved content or re-use ordinary Egg Shop entries without owner approval.
+Still OPEN for owner-led definition and balance:
+- exact number and names of Bloodmoon pets/species;
+- pet rarity assignments, abilities, passive benefits and numerical values;
+- pet inventory/equip rules and maximum equip capacity;
+- Bloodmoon Egg acquisition method, event currency/cost, price, hatching rules and hatch odds;
+- whether any special event reward or milestone grants eggs/pets;
+- visual designs, models, icons, animations and other supplied assets.
+
+Do not transfer the ordinary pet/tree rarity weights or ordinary egg contents into Bloodmoon. Do not invent placeholders that look approved. The first-release inclusion is approved; detailed content and implementation are not complete until specified, integrated and tested. Owner/modelers supply the visual assets.
 
 ## 6. Monetization/policy dependency
 
-The Egg Shop's existence does not authorize direct Robux egg sales or random egg outcomes bought using Robux-funded coins. The exact egg currency and acquisition model remain OPEN. If a future egg is randomized and can be purchased using currency supplied by Coin Developer Products, its design must be reviewed against current Roblox paid-random-item requirements and any account restrictions before implementation.
+The Egg Shop's existence and the Bloodmoon Egg approval do not authorize direct Robux egg sales or random egg outcomes bought using Robux-funded coins. The Bloodmoon Egg's currency and acquisition model remain OPEN. If the egg is randomized and can be purchased using currency supplied by Coin Developer Products or another Robux-funded path, its design must be reviewed against current Roblox paid-random-item requirements and any account restrictions before implementation. Do not assume the egg is paid or Robux-funded.
 
 The current approved paid probability modifier is the Luck ×2 Developer Product, which affects only fresh seed size rolls. It does not authorize paid egg randomness.
 
@@ -91,5 +99,5 @@ The current approved paid probability modifier is the Luck ×2 Developer Product
 
 - Master Guide v1.4 S19; §§6.3, 8.7.
 - Decisions D33, D39 and D40.
-- Owner Bloodmoon direction 2026-12-26.
+- Owner Bloodmoon directions 2026-12-26 and D74 (2026-12-28).
 - [[02 Biomes]], [[07 Weather and Events]], [[10 Monetization]], [[11 Index and Showcase]], [[15 UX, Analytics and Mobile Performance]].
