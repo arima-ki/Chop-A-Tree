@@ -68,7 +68,7 @@ The percentage is a target projected ground footprint measured against usable bi
 | 5 | Mythical | APPROVED | APPROVED |
 | 6 | Secret | APPROVED — distinct highest rarity | APPROVED — distinct highest rarity |
 
-D62-D63 supersede the former uniform D58 spawn percentages. Every biome has a fixed **15-second** logical-slot vacancy timer and one weighted categorical roll across exactly six ordinary outcomes: Common, Uncommon, Rare, Legendary, Mythical and Secret. The finalized per-biome percentages and normalized calculation are in Master Guide §5.6 and Field 03; every row totals 100.000%, and all six outcomes are non-zero. D58's former percentages are retained only as the Tier 1 calibration weights. Colossal is excluded from ordinary tree-slot rolls and is handled by D64's separate globally synchronized UTC-hour event. Pet hatch probabilities and benefits remain owner-led OPEN production.
+D62-D63 supersede the former uniform D58 spawn percentages. Every biome has a fixed **15-second** logical-slot vacancy timer and one weighted categorical roll across exactly six ordinary outcomes: Common, Uncommon, Rare, Legendary, Mythical and Secret. The finalized per-biome percentages and normalized calculation are in Master Guide §5.6 and Field 03; every row totals 100.000%, and all six outcomes are non-zero. D58's former percentages are retained only as the Tier 1 calibration weights. Colossal is excluded from ordinary tree-slot rolls and is handled by D64's separate globally synchronized UTC-hour event. Ordinary pet hatch probabilities and passive benefits are approved by D75 and detailed in Field 13. Bonus-trait selection weights, duplicate handling and complete player-specific final-outcome odds remain implementation dependencies.
 
 ## Tree and event visual standard
 
@@ -187,7 +187,7 @@ The owner approved the audio cue inventory below. Asset files, sound IDs, rights
 ## Remaining asset checklists
 
 - **Animations:** swing axe, swing bat, stump carry idle/walk, hauling pose/loop, ragdoll/fling, plant, Colossal event stages/collapse.
-- **UI assets:** HUD, toasts, specimen/tree cards, Index screens, leaderboard display, future shop interfaces (NOT APPROVED yet), Pet Index/equipped-pet presentation (design approved; content open).
+- **UI assets:** HUD, toasts, specimen/tree cards, Index screens, leaderboard display, future shop interfaces (NOT APPROVED yet), Pet Index/equipped-pet presentation (design approved; ordinary pet content approved by D75; equip/inventory rules remain open).
 - **VFX:** hit/fall effects, Greedmark beacon, fling trail, weather/struck area, totem cues, Colossal event pillar/tremor/stages, mutation transformations.
 - **Models:** biome kits, ordinary trees by rarity, stumps, seeds, axes, bat, shovel, hauling station, seed machine, four shop buildings, hidden totems, Colossal event hero assets.
 
