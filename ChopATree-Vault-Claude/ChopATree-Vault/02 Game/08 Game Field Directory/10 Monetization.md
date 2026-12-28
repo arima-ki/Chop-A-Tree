@@ -55,7 +55,7 @@ See [[06 Hauling and Speed]] for the integrated permanent six-level progression.
 
 | Product key | Effect | Price | Active time |
 |---|---|---:|---:|
-| LUCK_2X | ×2 size luck for fresh seed size rolls | 50 Robux | 30 active minutes |
+| LUCK_2X | ×2 size luck for size rolls made when Pre-planted Seeds are watered | 50 Robux | 30 active minutes |
 
 Duration behavior:
 - The timer counts active time and pauses while the player is away.
@@ -63,9 +63,9 @@ Duration behavior:
 - Stored Luck time is capped at **4 hours**.
 
 Effect:
-- Changes only the size roll for fresh seeds planted while the boost is active.
+- Changes only the size roll when a Pre-planted Seed is watered while the boost is active.
 - Does not change tree spawn probability, mutation chance, movement, combat or damage.
-- Effective size luck is the larger of the active Luck product and the current weather luck. The sources never multiply.
+- Effective size luck is the largest applicable source at the moment of watering. The sources never multiply under the existing rule. The seed's elapsed-time luck is another candidate source; its curve, cap and interaction details remain OPEN under D76.
 - It is the only currently approved paid probability modifier.
 
 ### Required odds disclosure
@@ -81,7 +81,7 @@ Before purchase, show the numeric size odds without and with the boost:
 
 While active:
 - HUD shows **Luck ×2 active**.
-- The planting card shows the current odds and updates dynamically.
+- The Pre-planted Seed HUD shows the current luck multiplier. Any displayed size odds must use the server's effective luck value and approved probability calculation.
 - Odds must match the actual server size table.
 
 ### Restricted-account policy gate
@@ -99,7 +99,7 @@ The approved average size multiplier is approximately:
 - Luck ×1: **1.16**.
 - Luck ×2: **1.27**.
 
-That is about **9.5% more average income** on trees planted during the Luck boost, before other modifiers.
+That is about **9.5% more average income** on trees watered during the Luck boost, before other modifiers.
 
 ## 4. Coin Developer Products (D52)
 
