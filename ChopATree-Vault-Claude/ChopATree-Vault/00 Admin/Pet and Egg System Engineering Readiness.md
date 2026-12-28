@@ -195,7 +195,7 @@ The pending proposal in Field 13 §10 covers:
 - 60 owned pet copies including equipped pets; duplicate hatch copies are allowed.
 - Three starting equip slots and proposed permanent Coin upgrades to four, five and six.
 - Three plot incubation positions and the proposed six-tier hatch schedule.
-- No trait probability/roll proposal. Because Coins can be purchased through Coin Developer Products, adding random traits would extend a paid-random item path. A deterministic trait-acquisition design or a genuinely non-paid reward path is required before new trait acquisition rules are reviewed.
+- No trait probability/roll proposal. Because Coins can be purchased through Coin Developer Products, adding random traits would extend a paid-random item path. A deterministic trait-acquisition design is required before new trait acquisition rules are reviewed.
 
 Do not implement proposal values, alter the active D75 rules, or change DataStore schema until the owner has explicitly approved the relevant D76 details. The 36-follower upper bound (six players × six pets) still requires measured mobile-performance testing.
 
