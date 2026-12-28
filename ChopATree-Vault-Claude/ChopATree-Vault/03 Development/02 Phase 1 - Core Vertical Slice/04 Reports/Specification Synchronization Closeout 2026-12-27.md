@@ -71,7 +71,7 @@ Other genuine OPEN or UNVERIFIED items remain:
 - Actual totem world coordinates, radii and six-tree spatial coverage pending repaired-map inspection.
 - Legendary/Mythical ordinary tree species names and owner-led pet/egg contents/values.
 - Weather size-roll probability tables for Luck ×1.5, ×4 and ×7.
-- Bloodmoon event details that were explicitly deferred.
+- Bloodmoon event details were deferred at the time of this 2026-12-27 report. This status is historical and is superseded by D74 (2026-12-28), which moves the event into first-release scope: event-only weather, dedicated Bloodmoon Egg and multiple hatchable event-pet types. Detailed mechanics and content values remain open.
 - Chop echo sound design/trigger and asset.
 - Shop interfaces, which remain not approved.
 
