@@ -270,7 +270,7 @@ Proposed behavior:
 1. Each plot has **three egg incubation positions**, separate from the three starting pet-equip slots and separate from tree-planting capacity. The owner/modeler must reserve those positions; no model or visual design is created by this proposal.
 2. A player can purchase an egg only when an incubation position and a pet-inventory reservation are both available. The purchase places the egg directly into the open plot position; no portable egg inventory is introduced.
 3. The hatch timer starts when the egg is placed. The server stores a UTC ready timestamp, so the timer continues while the player is offline and cannot be changed by the client clock.
-4. The pet result is rolled and saved by the server exactly once when the egg is placed. Rejoining, claiming or repeating an interaction cannot reroll it.
+4. The timing and persistence of the hatch result must be reconciled with the active D75 hatch-transaction contract before implementation. This proposal does not add or change any random-roll behavior.
 5. When ready, the egg stays in its position until the player interacts to claim it. It does not expire. Claiming transfers the reserved pet into the player's 60-copy inventory and frees the egg position.
 6. No hatch animation or special reveal is specified in this proposal.
 
