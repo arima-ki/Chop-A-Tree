@@ -56,7 +56,17 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Do not move test plans, approvals, source archives, test harnesses or evidence into Game Knowledge.
 - Phase 0 already has its own nested batch/evidence/source/rollback structure. Preserve it.
 
-## Current implementation status (2026-12-19)
+## Current implementation and verification status — 2026-12-28
+
+- **Phase 0:** the isolated test-place regression record at v69 reports 279 PASS / 0 FAIL / 12 LIVE-ONLY SKIP. Phase 0 is not fully accepted; skipped live-only cases remain unverified.
+- **Phase 1 services:** PlotService, TreeService, ChopService, CarryService, BatService, PlantingService and IncomeService were saved in the isolated test place at v75. Evidence records 16/16 affected modules compiled and 76 MOCK/Edit-harness PASS / 0 FAIL / 0 SKIP. No client/server Play test, six-player contention, real profile save/rejoin/shutdown, mobile performance or LIVE test is claimed.
+- **D69 planting capacity:** the isolated test-place update was saved at v79. Capacity states are 8/12/16/20/24/28/32/36/40; PlantingService tests report 12 PASS / 0 FAIL. Real planting remains fail-closed while approved reach and owner/modeler plot/tree assets are absent.
+- **D70 pricing candidate:** the data-only price schedule was saved in Config at v80. Rustudio independently matched all eight prices. Python compile, 62 integrity checks, 68 repository unit tests and the later 200-seed progression report passed in the recorded GitHub Actions runs. The price schedule is still a candidate pending owner review. No buying flow or UI was implemented.
+- **D71 map:** both old GLBs are rejected and removed from the current tree. A new clean Blender scene is required; no new blockout, export, import or runtime integration is verified.
+- **Repository/source boundary:** the v75 seven-service source set plus matching Config/Main has not been exported as one complete snapshot on `main`. D69 and D70 source deltas are separately archived. Repository documentation and isolated test-place evidence do not prove production adoption.
+- **Production boundary:** the latest records describe isolated test-place saves, not publication. Do not infer a production update from a test-place save or CI pass.
+
+## Historical Phase 0 / early Phase 1 implementation snapshot — 2026-12-19
 
 - Production place: ChopATree, PlaceId `99568640958553`, UniverseId `10781856284`. Do not open or publish it without a specific approved task.
 - Isolated Phase 0 test place: PlaceId `122381743902063`, UniverseId `10787052135`.
