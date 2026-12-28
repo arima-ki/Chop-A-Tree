@@ -3,6 +3,9 @@
 > [!history] Historical preliminary audit snapshot — 2026-12-17
 > This report records the preliminary findings at its audit date. The later [[04 Reports/Phase 1 GLB Independent Structural Audit 2026-12-17]] independently parsed and compared the committed GLBs, and the repository now contains `asset_file_inventory.csv` plus `repaired_glb_anchor_inventory.csv` under `Assets/04 Manifests`. Therefore the old §2 statement that no manifest files were present is historical, not the current repository inventory. The later structural audit still does **not** certify Roblox/Rustudio import, scale in studs, collisions, gameplay placement or mobile performance. The old eight-plot Game Identity description is also superseded by the current owner-approved six-plot scope. Use the current [[Design/Modeler Handoff/README]] for the consolidated modeler-facing status.
 
+> [!danger] HISTORICAL — SUPERSEDED BY OWNER DECISION D71 (2026-12-28)
+> This record documents the former GLB-first map direction only. The original and repaired map GLBs have been rejected and removed from the current repository tree. Do not use any geometry, dimensions, coordinates, transforms, node names, hierarchy, markers or anchors in this record as current map instructions. The official direction is a completely new map from a clean Blender scene under Modeler Handoff v1.7; the neutral blockout requires owner approval before detailed modelling. This file is retained only as historical evidence.
+
 **Audit date:** 2026-12-17  
 **Repository:** `arima-ki/Chop-A-Tree`  
 **Branch:** `main`  
