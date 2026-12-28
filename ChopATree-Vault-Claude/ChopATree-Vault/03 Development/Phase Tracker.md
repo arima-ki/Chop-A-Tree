@@ -1,3 +1,16 @@
+> [!important] 2026-12-29 — D77 Watering Pot and Pre-planted Seed approved (documentation only)
+> Every player has exactly one fixed, non-purchasable and non-upgradeable Watering Pot immediately upon joining. A converted seed placed in the player's plot enters Pre-planted Seed and does not grow automatically. The HUD shows tree name, rarity, acquired mutations and current luck multiplier. Time-based luck increases during this stage, including offline time, and remains until watering; exact formula/cap remain OPEN. Mutations can be added only while Pre-planted. Successful watering locks mutations/current luck, rolls size once and immediately starts growth. The former bottom-to-top layered-slice system and planting-time size roll are superseded; no top-to-bottom slice system is approved.
+>
+> **Index:** species discovery is recorded on qualifying Pre-planted Seed placement; each distinct mutation is recorded when applied during that stage. D67 qualifying-returner provenance and D46 counting/rewards remain.
+>
+> **Open dependencies:** Watering Pot reuse/consumption/refill/capacity/cooldown/equip; elapsed-time luck values/curve/cap/source interaction; pet/weather mutation target selection/offline timing; Colossal compatibility; size announcement mapping and growth-presentation duration; Pre-planted Seed removal and income-start timing.
+>
+> **Changed:** synchronized Master Guide, Fields 03/05/07/10/11/13/15, Tree Index/HUD, Systems, Data and Remotes, Decisions D77, Conflicts C54-C59, Modeler Handoff, animation/production standard and supporting reference notes. D76 pet-incubation proposal remains pending and unapproved.
+>
+> **Verification:** GitHub documentation writes re-read successfully on `docs/pre-planted-seed-watering-system-2026-12-29`. No Luau, Config, physical profile schema, DataStore, asset, animation, UI, live setting or place changed. No compile, Studio, integration, persistence or LIVE test run. Implementation remains unverified.
+>
+> ---
+>
 > [!important] 2026-12-28 — D75 ordinary Egg Shop and pet design approval (documentation only)
 > **Design status: APPROVED.** Six ordinary egg price bands, independent per-player hourly stock chances, all 30 pet species/rarities, hatch distributions, passive effects, bonus-trait odds and two-passive calculations are synchronized in Master Guide v1.4, Decisions D75, Field 13, Field 09, Economy, Pet Index, Content Registry and the engineering-readiness record.
 > **Currency:** existing Coins only; no additional currency. Because Coin Developer Products can supply Coins spent on eggs, ordinary egg hatching is a Paid Random Item. Stock/hatch odds disclosure and PolicyService eligibility checks are mandatory before implementation.
