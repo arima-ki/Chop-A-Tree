@@ -216,3 +216,71 @@ The Bloodmoon Egg remains separate from the six ordinary eggs. Its own price/cur
 - Decisions D39–D40, D74 and D75.
 - Pet Passive Design Research Draft v0.1, approved by the owner after review.
 - Roblox Creator Hub paid random item guidelines: https://create.roblox.com/docs/production/monetization/paid-random-items.
+
+## 10. D76 proposal — pet slots and egg incubation (PENDING OWNER APPROVAL)
+
+> **Status:** Proposal submitted 2026-12-28. This section is not active design authority. D75 remains the active approved pet/egg specification until the owner explicitly approves a D76 decision. No Config, code, save schema, UI, assets or live settings are changed by this proposal.
+
+### 10.1 Owner-confirmed constraints and proposed inventory behavior
+
+- Pet inventory capacity: **60 owned pet copies per player**. Equipped pets count inside the 60; equipping does not create extra storage.
+- Duplicate hatches are allowed. Each copy is a separate pet instance with a unique server-generated ID. Duplicate copies are not automatically deleted, merged or converted. The Pet Index unlocks a species once; later copies do not create duplicate species entries.
+- Proposed safety rule: one copy of a species may be equipped at a time. Whether duplicate species may be equipped simultaneously remains open for owner confirmation.
+- Egg incubation reserves one future pet-storage space per incubating egg. The proposed capacity check is: **owned pet copies + incubating eggs ≤ 60**. This prevents a completed egg from exceeding the pet inventory limit.
+- The owner has requested a starting equip capacity of **3**, with permanent upgrades to **4, 5 and 6**; **6 is the maximum**. These are design constraints for this proposal. The exact purchase values below remain pending approval.
+
+### 10.2 Pet Equip Upgrade — proposed Coin prices
+
+Add a **Pet Equip Upgrade** section within the existing Equipment Shop. This is a new shop category, not a new physical shop building.
+
+| Purchase | Equip capacity | Proposed price |
+|---|---:|---:|
+| Starting capacity | 3 | Free |
+| Upgrade 1 | 3 → 4 | 240,000 Coins |
+| Upgrade 2 | 4 → 5 | 45,000,000 Coins |
+| Upgrade 3 | 5 → 6 | 5,625,000,000 Coins |
+
+**Total cost to reach six equipped pets:** 5,670,240,000 Coins.
+
+**Calculation basis.** Use the existing plot's eight starting tree positions and the approved Common Small income reference R(t)=125^(t−1) Coins/second. Proposed price = 8 × R(t) × 60 × target minutes.
+
+- Slot 4: Tier 2 benchmark, 4 minutes: 8 × 125 × 240 = 240,000.
+- Slot 5: Tier 3 benchmark, 6 minutes: 8 × 15,625 × 360 = 45,000,000.
+- Slot 6: Tier 4 benchmark, 6 minutes: 8 × 1,953,125 × 360 = 5,625,000,000.
+
+The tier is a pricing benchmark only, not an axe unlock requirement. These are fixed one-time Coin prices if approved; no Robux purchase or second currency is proposed. The method follows the D70 plot-expansion approach of pricing a permanent capacity upgrade against a conservative eight-tree Common Small income benchmark. Actual affordability must be checked through economy simulation and playtests before launch.
+
+**Server-size implication.** Six players × six equipped pets means up to **36 active pet followers** in one server. This is a capacity ceiling, not proof of mobile performance. Local rendering, distance culling and real-device profiling remain required.
+
+### 10.3 Plot egg incubation — proposed simple flow
+
+The following incubation times use the owner's example values for Chop A Tree. They are not claims about Grow a Garden's current timers.
+
+| Egg | Egg tier | Proposed hatch time |
+|---|---|---:|
+| Wild | Common | 10 minutes |
+| Enchanted | Uncommon | 20 minutes |
+| Ancient | Rare | 40 minutes |
+| Primal | Legendary | 60 minutes |
+| Mystic | Mythical | 180 minutes (3 hours) |
+| Eternal | Secret | 360 minutes (6 hours) |
+
+Proposed behavior:
+
+1. Each plot has **three egg incubation positions**, separate from the three starting pet-equip slots and separate from tree-planting capacity. The owner/modeler must reserve those positions; no model or visual design is created by this proposal.
+2. A player can purchase an egg only when an incubation position and a pet-inventory reservation are both available. The purchase places the egg directly into the open plot position; no portable egg inventory is introduced.
+3. The hatch timer starts when the egg is placed. The server stores a UTC ready timestamp, so the timer continues while the player is offline and cannot be changed by the client clock.
+4. The pet result is rolled and saved by the server exactly once when the egg is placed. Rejoining, claiming or repeating an interaction cannot reroll it.
+5. When ready, the egg stays in its position until the player interacts to claim it. It does not expire. Claiming transfers the reserved pet into the player's 60-copy inventory and frees the egg position.
+6. No hatch animation or special reveal is specified in this proposal.
+
+The three incubation positions are a proposal inspired by Grow a Garden's separation of active pet slots, egg slots and stored-pet inventory. Grow a Garden's current guide describes placing an egg on the plot to start its timer and interacting with it when ready; its own egg times differ from the schedule above. See the research references in §11.
+
+### 10.4 Trait probability boundary — not submitted for approval
+
+The owner requested a new three-rarity trait system (six Common, four Rare and three Legendary traits) with random assignment probabilities. **No trait probability table or random trait-roll rule is included in this D76 proposal.** The existing Egg Shop uses Coins that can also be obtained through Coin Developer Products; Roblox classifies eggs purchased with Robux or Robux-purchasable in-game currency as paid random items. Adding random trait outcomes would expand that paid-random reward table. Do not add or tune such a roll under this proposal. A deterministic trait assignment or a genuinely non-paid reward path would need to be defined before a trait-acquisition design can be reviewed. D75's currently approved trait rules remain active unless and until the owner approves a compliant replacement.
+
+### 10.5 Approval boundary
+
+Pending owner review: the exact equip-upgrade prices; one-active-copy-per-species rule; three incubation positions; timer schedule; offline timer behavior; roll timing at placement; reservation/overflow rule; and any future deterministic trait approach. D75's approved egg price bands, stock probabilities, pet roster and hatch distributions are not changed here. Exact fixed egg purchase prices remain open.
+
