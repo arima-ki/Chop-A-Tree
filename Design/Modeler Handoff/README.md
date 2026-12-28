@@ -4,7 +4,7 @@ tags: [modeler, asset-handoff, references, world, trees, mobile]
 created: 2026-12-27
 updated: 2026-12-28
 status: PRELIMINARY — reference inventory and handoff routing; asset inputs remain incomplete
-authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68
+authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68, D71; owner-approved Modeler Handoff v1.7
 ---
 
 # Chop A Tree — Modeler Handoff
@@ -25,7 +25,7 @@ The [Reference Asset Library index](../Reference%20Assets/README%20%28Tree%20ind
 
 ## 2. Current approved biome and tree names
 
-D68 changed the **public-facing labels only**. It did not redesign the map, biome atmosphere, themes, totem locations, GLB hierarchy, source-node names, spawn regions or gameplay mechanics.
+D68 controls the approved public-facing biome and tree labels. D71 separately resets map production: the old GLBs and their node hierarchy are retired. New Blender collection/object names must follow the v1.7 handoff; no legacy GLB node names or asset IDs need to be preserved.
 
 | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret | Colossal |
 |---|---|---|---|---|---|---|---|
@@ -38,28 +38,30 @@ D68 changed the **public-facing labels only**. It did not redesign the map, biom
 
 **Important:** Legendary and Mythical species remain OPEN in all biomes. Autumn Grove's Secret species remains OPEN. Do not create placeholder species or assume the names dictate a specific silhouette, species, color palette, material or animation.
 
-### Legacy GLB source identifiers
+### Retired map-source identifiers
 
-The repaired map and its anchor inventory still contain legacy biome node labels, including the old Woodland source group `Biome_01_MossrootGlade`. D68 is a public-facing naming revision only. Keep source node names and existing asset identifiers stable unless the owner and engineering side approve a separate alias/migration map. Do not rename GLB nodes based only on the new display labels.
+D71 rejects and retires both previous map GLBs. Their legacy node names, hierarchy, coordinates, anchors, markers, transforms and asset identifiers are not part of the new map contract. Build all new collections and object names from the clean Blender scene and the current v1.7 handoff. Do not preserve or import a legacy GLB node identifier solely for compatibility.
 
-## 3. Actual binary files currently in this repository
+## 3. Current map handoff and retained visual references
 
-### World/map files and references
+### Active map authority — D71
 
-- [Original map GLB — archived source](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/01%20Original%20Map/ChopATreeTest_Map.glb)
-- [Repaired six-biome GLB — preferred structural candidate](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/02%20Repaired%20Map/ChopATreeTest_Map_REPAIRED_launch_6biomes%20%281%29.glb)
+The current owner-approved map brief is `Chop_A_Tree_New_Map_Creation_Handoff_v1.7.docx`. It calls for a **completely new map from a clean Blender scene**. The former original and repaired map GLB binaries have been removed from the current repository tree and must not be used as sources, templates or measurement references. Do not reuse their geometry, transforms, coordinates, node names, hierarchy, spawn markers or event anchors.
+
+The new editable `.blend` is the working source. The owner/modelers must deliver a neutral blockout, top-down/elevation/player-eye views and a measured area report for owner approval before detailed modelling. A new GLB is exported only from that approved new scene and must be separately validated before Roblox import or gameplay use. No new map geometry has been delivered or imported by this documentation decision.
+
+### Retained image references — visual context only
+
+The following images remain in the repository as older visual-reference material. They are **not** authoritative map geometry, layout, scale, coordinate or measurement sources. The v1.7 handoff and latest owner decisions override any conflicting details in these images.
+
 - [Base plots reference](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/03%20Map%20References/Base%20Plots%20Reference.jpg)
 - [Map biomes reference](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/03%20Map%20References/Map%27s%20Biomes%20Reference.png)
 - [Map front-view reference](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/03%20Map%20References/Map%27s%20Front%20View.png)
 - [Map top-view reference](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/03%20Map%20References/Map%27s%20Top%20View.png)
 
-**Technical records:** use the [Phase 1 Map GLB Integration Handoff](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Phase%201%20Map%20GLB%20Integration%20Handoff%202026-12-17.md), the [independent GLB structural audit](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/04%20Reports/Phase%201%20GLB%20Independent%20Structural%20Audit%202026-12-17.md), the [asset-file inventory](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/04%20Manifests/asset_file_inventory.csv) and the [repaired-GLB anchor inventory](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/04%20Manifests/repaired_glb_anchor_inventory.csv) for provenance. The preliminary 2026-12-17 map audit is now explicitly marked historical; later structural findings do not equal Roblox import acceptance.
+**Historical technical records:** the Phase 1 GLB handoff, structural audits, comparison report and repaired-GLB anchor inventory are retained only as historical records of the rejected files. They are not current map specifications and must not supply coordinates, geometry, object names or implementation anchors.
 
-**Map status:** the repaired GLB has a structural comparison report, but this is not proof of successful Roblox/Rustudio import, correct Roblox-stud scale, collision, walkability, permanent asset IDs or mobile performance. Treat it as a candidate reference, not an imported/production-approved map. The source GLTF coordinate space has not been verified as Roblox studs; do not derive final model dimensions or positions from raw coordinates.
-
-The structural review also notes a `STAGING_Sources_And_Species_NotPlayfield` group reachable from the GLB default scene. Its source examples are not automatically playable placements. Confirm what should be imported or retained with the map package owner before using staging objects.
-
-**Plot-count authority:** the approved game has exactly six plots, Plot_01 through Plot_06. One older top-view screenshot depicts eight beds; that visual reference is inconsistent with the later six-plot owner decision and must not override the current six-plot requirement.
+**Plot-count authority:** the approved game has exactly six plots, Plot_01 through Plot_06. The current v1.7 handoff's six-plot layout overrides older screenshots that show eight beds or any other earlier plot arrangement.
 
 ### Other design references
 
@@ -91,7 +93,7 @@ This is the main reason the repository alone is **not yet sufficient for accurat
 
 1. **Per-biome visual briefs:** the project has a workflow standard requiring each biome brief (identity, silhouette, palette, lighting/atmosphere, landmark, materials, scale and “not this” constraints), but this handoff has not found six complete owner-approved visual briefs in the current reference library. The biome labels alone are not art direction.
 2. **Tree-growth asset layout:** the approved behavior is bottom-to-top literal layered slices per tree chunk. Field 05 explicitly leaves slice count, slice height, growth duration, chunk layout, easing and asset hierarchy unspecified. A modeler should propose an asset structure for owner review; do not assume those values.
-3. **Model dimensions:** Colossal footprint values are targets (30%, 32%, 34%, 36%, 38%, 40% of usable biome ground area); they are not fixed stud dimensions or verified fit. The Mythical model target is approximately 5–20% of usable biome ground area. Actual projected bounds and usable areas must be measured after map scale/geometry is validated.
+3. **Model dimensions:** Colossal footprint values are targets (30%, 32%, 34%, 36%, 38%, 40% of usable biome ground area); they are not fixed stud dimensions or verified fit. The Mythical model target is approximately 5–20% of usable biome ground area. Actual projected bounds and usable areas must be measured against the new owner-approved Blender blockout and actual supplied models.
 4. **Ordinary tree spawn markers:** the checked-in anchor inventory lists 21 tree-spawn markers under the legacy Woodland/Tier 1 source group only. It does not provide an equivalent documented marker inventory for the other five biomes.
 5. **Colossal anchors:** the checked-in anchor inventory does not list six verified gate-front Colossal anchor coordinates. These remain to be identified and checked against the repaired map and approved model bounds.
 6. **Stump rig interface:** the images communicate a shoulder-mounted horizontal carry pose, but do not define final Roblox attachment names, pivot, weld/constraint, collision/query properties or character-rig interface.
@@ -99,16 +101,11 @@ This is the main reason the repository alone is **not yet sufficient for accurat
 
 ## 6. Approved owner/modeler asset schedule
 
-The owner/modeler schedule includes:
+**Current base-map deliverable:** new clean-Blender lobby, six equal plots, open natural entrance and safe strip, central route and six connected biomes under v1.7. The map export excludes gameplay trees, stumps, pets, characters, scripts, UI, shop buildings, seed machines and hauling stations.
 
-- Repaired-map lobby and entrance.
-- Exactly six plot visuals (Plot_01–Plot_06).
-- Six biome groups/visuals.
-- One seed-conversion machine in front of each plot/base, preserving the existing 3-second stump-to-seed conversion.
-- One corresponding hauling station opposite each seed machine.
-- Four physical shop building placements: Axe Shop, Egg Shop, Speed Multiplier Shop and Equipment Shop.
+**Separate approved/scheduled asset work:** D53's four shop placements and D65's seed-conversion machines/hauling stations remain on the owner/modeler schedule, but their models are delivered and positioned separately after the new map blockout is approved. Their exclusion from the current base-map export does not cancel those approved/scheduled assets. Shop interfaces/windows remain NOT APPROVED; seed-machine queue/interface details still require an approved implementation contract.
 
-These are **approved asset requirements/schedule items**, not evidence that an asset has been created, delivered, imported, placed or verified. The owner/modelers create and place all visuals under D38. Shop interfaces/windows remain NOT APPROVED. Seed-machine queue/interface details still require an approved implementation contract.
+The owner/modelers create and place all visuals under D38. Approval/scheduling is not evidence that an asset has been created, delivered, imported, placed or verified.
 
 ## 7. Required modeler delivery package
 
