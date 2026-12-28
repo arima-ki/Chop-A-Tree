@@ -7,6 +7,9 @@ status: legacy progression tables historical; corrected candidate run is documen
 
 # Economy Simulation Results
 
+> [!warning] D74 Bloodmoon supersession — 2026-12-28
+> The historical model checks and weather tables in this report include the former Bloodmoon 1.84%-per-five-minute / 20%-per-hour ordinary-weather probability. That calculation was internally correct for the superseded assumption at the time, but it is not a current design value or event schedule. D74 removes Bloodmoon from ordinary weather and makes it a dedicated first-release event that starts once per hour. Retain the old result only as historical evidence; use the D74-aware economy model and tests for current ordinary-weather calculations.
+
 > [!warning] 2026-12-28 D69 plot-capacity supersession
 > This report's progression outputs and assumptions predate D69/D70. They use the former 4-start / ten +2 upgrades / 24 maximum progression and the superseded 3,000,000 × 1.9^n expansion curve. D69 sets 8 starting trees, eight +4 upgrades and 40 maximum. D70 adds a progression-priced candidate schedule based on Common Small plot income at the expected axe stage. Treat all old plot-capacity/expansion-affordability outputs below as historical. The active calculation model and its tests now use D70 prices and include a conservative expansion-purchase simulation; these are model outputs, not playtest evidence.
 
