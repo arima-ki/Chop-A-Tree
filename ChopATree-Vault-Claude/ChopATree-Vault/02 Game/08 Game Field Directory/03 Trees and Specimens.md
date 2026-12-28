@@ -152,7 +152,7 @@ The current identity/visual references are:
 - **Windborne / Galewind:** swirling wind and drifting leaves.
 - **Gilded / Midas Rain:** golden rain and metallic leaves.
 - **Stormbark / Thunderstorm:** blue storm, lightning and electric veins.
-- **Crimson / Bloodmoon:** red sky and moon, red foliage. Its future event treatment requires reconciliation with the new Bloodmoon event direction.
+- **Crimson / Bloodmoon:** Crimson remains an approved mutation identity in the mutation matrix. Its red sky, red moon and red foliage presentation belongs to the dedicated, event-only Bloodmoon weather experience in the first release. Bloodmoon is not part of the ordinary weather rotation; the mutation's approved income multiplier is not itself a weather probability.
 - **Notorious:** chain wraps and scarred bark.
 - **Celestial:** stars and a luminous canopy on the Colossal specimen.
 
