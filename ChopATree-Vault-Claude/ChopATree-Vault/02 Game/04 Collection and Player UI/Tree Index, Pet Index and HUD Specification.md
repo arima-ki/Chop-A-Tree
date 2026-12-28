@@ -15,7 +15,7 @@ authority: Master Guide v1.4; Decisions D46-D47, D65-D67 and D75
 # Tree Index, Pet Index and HUD Specification
 
 > [!important] Current authority
-> The Index consists of a Tree Index and a Pet Index. Design approval does not prove UI, data persistence or rewards are implemented. Master Guide v1.4 and Decisions D39-D67 and D76 govern current behavior.
+> The Index consists of a Tree Index and a Pet Index. Design approval does not prove UI, data persistence or rewards are implemented. Master Guide v1.4 and Decisions D39-D67 and D77 govern current behavior.
 
 ## 1. Terminology and rarity
 
@@ -32,7 +32,7 @@ Secret is a distinct top rarity. Ordinary egg outcome odds and pet passive value
 
 ## 2. Tree Index
 
-The Tree Index is a persistent discovery record for tree species and mutation types. It is not a list of currently held stumps/seeds or currently active planted trees. Under D67/D76, species discovery is triggered when the qualifying returner places the converted seed in their plot as a Pre-planted Seed; each mutation discovery is triggered separately when that distinct mutation is applied to the same specimen while it remains Pre-planted.
+The Tree Index is a persistent discovery record for tree species and mutation types. It is not a list of currently held stumps/seeds or currently active planted trees. Under D67/D77, species discovery is triggered when the qualifying returner places the converted seed in their plot as a Pre-planted Seed; each mutation discovery is triggered separately when that distinct mutation is applied to the same specimen while it remains Pre-planted.
 
 ### Locked entry
 - Show a recognizable silhouette or blank/obscured model.
@@ -179,7 +179,7 @@ Server authority:
 - Pet Index presentation: APPROVED.
 - Six-tier rarity ladder for trees and pets: APPROVED.
 - Ordinary Egg Shop names, coin-price bands, per-player hourly stock chances, 30 pet outcomes, hatch odds and passive design: APPROVED by D75. One exact fixed price within each band remains unselected.
-- Maximum equipped pets, inventory capacity/overflow, duplicate handling and exact hatch presentation/duration remain OPEN. D76 defines the mutation-passive target state as Pre-planted Seed and defines mutation Index recording at successful mutation application; target selection, timing and offline event behavior remain open.
+- Maximum equipped pets, inventory capacity/overflow, duplicate handling and exact hatch presentation/duration remain OPEN. D77 defines the mutation-passive target state as Pre-planted Seed and defines mutation Index recording at successful mutation application; target selection, timing and offline event behavior remain open.
 - Egg and pet visual designs, models, icons, rigs and animations remain owner/modeler work; Egg Shop UI is NOT APPROVED.
 - Bloodmoon Egg/event-pet contents and acquisition details remain OPEN under D74.
 - Shop UI and shop interface designs: NOT APPROVED.
