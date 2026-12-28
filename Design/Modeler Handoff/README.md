@@ -4,7 +4,7 @@ tags: [modeler, asset-handoff, references, world, trees, mobile]
 created: 2026-12-27
 updated: 2026-12-28
 status: PRELIMINARY — reference inventory and handoff routing; asset inputs remain incomplete
-authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68, D71; owner-approved Modeler Handoff v1.7
+authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68, D71; Map Brief v1.8 (D72)
 ---
 
 # Chop A Tree — Modeler Handoff
@@ -25,7 +25,7 @@ The [Reference Asset Library index](../Reference%20Assets/README%20%28Tree%20ind
 
 ## 2. Current approved biome and tree names
 
-D68 controls the approved public-facing biome and tree labels. D71 separately resets map production: the old GLBs and their node hierarchy are retired. New Blender collection/object names must follow the v1.7 handoff; no legacy GLB node names or asset IDs need to be preserved.
+D68 controls the approved public-facing biome and tree labels. D71 separately resets map production: the old GLBs and their node hierarchy are retired. New Blender collection/object names must follow the v1.8 brief; no legacy GLB node names or asset IDs need to be preserved.
 
 | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret | Colossal |
 |---|---|---|---|---|---|---|---|
@@ -40,19 +40,19 @@ D68 controls the approved public-facing biome and tree labels. D71 separately re
 
 ### Retired map-source identifiers
 
-D71 rejects and retires both previous map GLBs. Their legacy node names, hierarchy, coordinates, anchors, markers, transforms and asset identifiers are not part of the new map contract. Build all new collections and object names from the clean Blender scene and the current v1.7 handoff. Do not preserve or import a legacy GLB node identifier solely for compatibility.
+D71 rejects and retires both previous map GLBs. Their legacy node names, hierarchy, coordinates, anchors, markers, transforms and asset identifiers are not part of the new map contract. Build all new collections and object names from the clean Blender scene and the v1.8 brief. Do not preserve or import a legacy GLB node identifier solely for compatibility.
 
 ## 3. Current map handoff and retained visual references
 
 ### Active map authority — D71
 
-The current owner-approved map brief is `Chop_A_Tree_New_Map_Creation_Handoff_v1.7.docx`. It calls for a **completely new map from a clean Blender scene**. The former original and repaired map GLB binaries have been removed from the current repository tree and must not be used as sources, templates or measurement references. Do not reuse their geometry, transforms, coordinates, node names, hierarchy, spawn markers or event anchors.
+The current map brief is [Map Brief v1.8](v1.8/Chop%20A%20Tree%20-%20Map%20Brief%20v1.8.md) (D72). It calls for a **completely new map from a clean Blender scene**. The former original and repaired map GLB binaries have been removed from the current repository tree and must not be used as sources, templates or measurement references. Do not reuse their geometry, transforms, coordinates, node names, hierarchy, spawn markers or event anchors.
 
 The new editable `.blend` is the working source. The owner/modelers must deliver a neutral blockout, top-down/elevation/player-eye views and a measured area report for owner approval before detailed modelling. A new GLB is exported only from that approved new scene and must be separately validated before Roblox import or gameplay use. No new map geometry has been delivered or imported by this documentation decision.
 
 ### Retained image references — visual context only
 
-The following images remain in the repository as older visual-reference material. They are **not** authoritative map geometry, layout, scale, coordinate or measurement sources. The v1.7 handoff and latest owner decisions override any conflicting details in these images.
+The following images remain in the repository as older visual-reference material. They are **not** authoritative map geometry, layout, scale, coordinate or measurement sources. The v1.8 brief and latest owner decisions override any conflicting details in these images.
 
 - [Base plots reference](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/03%20Map%20References/Base%20Plots%20Reference.jpg)
 - [Map biomes reference](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/Assets/03%20Map%20References/Map%27s%20Biomes%20Reference.png)
@@ -61,7 +61,7 @@ The following images remain in the repository as older visual-reference material
 
 **Historical technical records:** the Phase 1 GLB handoff, structural audits, comparison report and repaired-GLB anchor inventory are retained only as historical records of the rejected files. They are not current map specifications and must not supply coordinates, geometry, object names or implementation anchors.
 
-**Plot-count authority:** the approved game has exactly six plots, Plot_01 through Plot_06. The current v1.7 handoff's six-plot layout overrides older screenshots that show eight beds or any other earlier plot arrangement.
+**Plot-count authority:** the approved game has exactly six plots, Plot_01 through Plot_06. The v1.8 brief's six-plot layout overrides older screenshots that show eight beds or any other earlier plot arrangement.
 
 ### Other design references
 
@@ -101,7 +101,7 @@ This is the main reason the repository alone is **not yet sufficient for accurat
 
 ## 6. Approved owner/modeler asset schedule
 
-**Current base-map deliverable:** new clean-Blender lobby, six equal plots, open natural entrance and safe strip, central route and six connected biomes under v1.7. The map export excludes gameplay trees, stumps, pets, characters, scripts, UI, shop buildings, seed machines and hauling stations.
+**Current base-map deliverable:** new clean-Blender lobby, six equal plots, open natural entrance and safe strip, central route and six connected biomes under v1.8. The map export excludes gameplay trees, stumps, pets, characters, scripts, UI, shop buildings, seed machines and hauling stations.
 
 **Separate approved/scheduled asset work:** D53's four shop placements and D65's seed-conversion machines/hauling stations remain on the owner/modeler schedule, but their models are delivered and positioned separately after the new map blockout is approved. Their exclusion from the current base-map export does not cancel those approved/scheduled assets. Shop interfaces/windows remain NOT APPROVED; seed-machine queue/interface details still require an approved implementation contract.
 

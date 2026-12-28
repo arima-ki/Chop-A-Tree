@@ -85,7 +85,7 @@ Tree Index:
 
 Pet Index appears below Tree Index and uses left-side navigation. Pet HUD cards appear only when approved pet content and actual ownership/equip state exist.
 
-Specimen cards, Tree Index detail cards and physical pedestals are separate concepts. See [[03 Trees and Specimens]] and [[11 Index and Showcase]].
+Specimen cards and Tree Index detail cards are separate concepts. Physical pedestals are rejected (D59). See [[03 Trees and Specimens]] and [[11 Index and Showcase]].
 
 ## 5. Bat combat readability and safety
 

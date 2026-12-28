@@ -5,7 +5,7 @@ tags:
   - rules
 created: 2026-12-12
 updated: 2026-12-27
-source: Project docs 00–35 and owner decisions D1-D62 through 2026-12-27
+source: Project docs 00–35 and owner decisions D1-D73
 ---
 
 # Operating Rules
@@ -13,7 +13,7 @@ source: Project docs 00–35 and owner decisions D1-D62 through 2026-12-27
 Distilled from the Roblox Team Operating System documents. Details are in the Project Sources; this is the working summary.
 
 ## Priority order
-1. Current user request · 2. Current project files and runtime evidence (for implementation claims) · 3. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and approved entries in [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D1-D62 · 4. Operating and engineering rules · 5. Verified project memory · 6. Current Roblox documentation · 7. Verified tutorial knowledge · 8. General AI knowledge.
+1. Current user request · 2. Current project files and runtime evidence (for implementation claims) · 3. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and approved entries in [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D1-D73 · 4. Operating and engineering rules · 5. Verified project memory · 6. Current Roblox documentation · 7. Verified tutorial knowledge · 8. General AI knowledge.
 Current project behavior shows what exists, not necessarily what is intended. [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] and approved decisions define current design intent unless the owner changes them. Only Master Guide v1.4 is the active design authority. Decisions D60-D62 formally set Legendary stump lifetime to 30 seconds at all biome tiers, the independent per-biome tree-slot vacancy/weighted replacement system and the Colossal contest-drop location. Exact per-biome delays and probability rows remain OPEN. Retired guide snapshots and the v0.3 concept PDF are not active workflow inputs.
 
 ## Default loop
@@ -21,10 +21,7 @@ UNDERSTAND → INSPECT → PLAN/DESIGN → IMPLEMENT → TEST → DEBUG → VERI
 
 ## Agent responsibilities
 
-- **Codex:** primary end-to-end engineering executor for assigned tasks. May plan architecture, write implementation code, edit the repository, operate Rustudio when connected, test, verify and document, subject to owner-approved scope and actual tool permissions.
-- **ChatGPT:** independent technical reviewer/QA and oversight. Do not write the same task concurrently with Codex.
-- **Claude:** optional independent architecture/design/review support when assigned; assume regular Claude capabilities only, not Claude Code or direct Studio access.
-- One active writer per task and one active Studio editor. Project documentation does not itself grant external GitHub or Rustudio access.
+See [[Working Agreement]] (D73).
 
 ## Core rule
 No complexity to look professional. Every script, module, folder, abstraction, remote, plugin, or dependency needs a reason. Search before creating. Make the smallest complete change.

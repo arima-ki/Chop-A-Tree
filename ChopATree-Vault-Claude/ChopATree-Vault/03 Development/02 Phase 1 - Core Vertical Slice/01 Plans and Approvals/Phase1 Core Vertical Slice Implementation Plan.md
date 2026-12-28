@@ -82,11 +82,11 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 
 ### Gate 1 — Small playable geometry slice
 
-1. The owner/modelers create and place the repaired-map lobby, exactly six plot groups and all six biome groups. Four shop building placements are also owner-approved for owner/modeler scheduling; shop UI/interfaces remain unapproved. Preserve the original GLB unchanged as an archive. Codex/ChatGPT do not import, move, position or edit visual map assets.
+1. The owner/modelers create and place the new clean-Blender lobby (Map Brief v1.8, D71-D72), exactly six plot groups and all six biome groups. Four shop building placements are also owner-approved for owner/modeler scheduling; shop UI/interfaces remain unapproved. Preserve the original GLB unchanged as an archive. Codex/ChatGPT do not import, move, position or edit visual map assets.
 2. Under D65, seed machines and hauling stations are now part of the owner/modeler asset schedule for the first-session path: one seed converter in front of each plot/base and a corresponding hauling station on the opposite side. The four shop building placements are approved, but their asset schedule is controlled by the owner/modelers. Do not create shop interfaces.
 3. Keep parked temporary assets parked; the owner/modelers handle visual asset imports and replacements.
-4. After the owner/modelers place the approved assets, Codex/ChatGPT performs a read-only technical inspection of the hierarchy, required names, scale, plot spacing, lobby spawn, track entrance, collision, safe-zone boundary, pivots and walk routes. Any visual/model corrections go back to the owner/modelers.
-5. Codex writes and tests gameplay code against the agreed asset names, attributes and interaction points; ChatGPT independently reviews the code and verification evidence. Measure phone performance in a comparable test; do not infer FPS from GLB triangle counts.
+4. After the owner/modelers place the approved assets, Claude performs a read-only technical inspection of the hierarchy, required names, scale, plot spacing, lobby spawn, track entrance, collision, safe-zone boundary, pivots and walk routes. Any visual/model corrections go back to the owner/modelers.
+5. Claude writes and tests gameplay code against the agreed asset names, attributes and interaction points; ChatGPT independently reviews the code and verification evidence. Measure phone performance in a comparable test; do not infer FPS from GLB triangle counts.
 
 **Exit:** the owner/modelers have placed the lobby, exactly six plots and all six biome groups; technical compatibility and required model interfaces have been inspected; defects are documented for the owner/modelers; server/client code is bound and tested against the supplied structure; phone performance is measured. ChatGPT does not perform visual asset corrections or placement.
 

@@ -704,7 +704,7 @@ Newest first. Add one entry per session. Use the Session Log template.
 - Owner asked to scale the map to avatar (human) scale and remove the stacked-model bug in front of the entrance.
 - Owner then said: "before anything else, implement phase 0" — workplace skeletons from the PDF (Loader, Config, Net, Data/ProfileStore, Analytics, receipt skeleton, anti-exploit basics), production-ready, with Studio kept in the foreground.
 - **Outcome of these requests: not recorded. UNVERIFIED.**
-- Design history: concept doc → GDD v0.2 → v0.3 commercial redesign (see [[Game Bible]], [[Conflicts and Superseded]]).
+- Design history: concept doc → GDD v0.2 → v0.3 commercial redesign (see Game Bible (removed 2026-12-28), [[Conflicts and Superseded]]).
 
 ## Open technical debt
 Tracked in [[Technical Debt Register]]. Keep finding status, severity and next steps in that register rather than duplicating the list here.
@@ -1031,3 +1031,7 @@ Owner-approved labels were synchronized in the Master Guide, Field 02 (Biomes), 
 - PR #14 was closed as superseded, not merged. Its branch remains preserved; no branch deletion or history rewrite occurred.
 - Rechecked the Data rollback source archive: 215 lines and byte-identical to the current Verified Repaired Source Data archive. The Config baseline's historical 85-line byte-match and compile result remain recorded from 2026-12-16; they were not re-run against current Rustudio state.
 - No Roblox place, script, live DataStore, player profile, production setting, or published build was changed by these repository operations.
+
+## 2026-12-28: Map Brief v1.8 and workspace clean-up (Claude)
+
+Docs only; no code, place or asset change. Added D72 (map brief v1.8) and D73 (roles), C53, Current Status. Rewrote Working Agreement, AI Start Here and Home; removed Game Bible, AI Team and Handoffs and the old redirect (all recoverable from Git history). Link check: only three older links to files outside the vault remain.

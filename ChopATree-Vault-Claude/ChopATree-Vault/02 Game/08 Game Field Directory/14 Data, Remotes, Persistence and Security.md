@@ -78,7 +78,7 @@ All time values are server UTC. This is the **logical data inventory**, not a mi
 | purchases | Recent Roblox PurchaseIds and corresponding grant/receipt state |
 | stumps, seeds | Counts per species |
 | specimens | Records for special specimens/provenance |
-| plot | Expansion level, planted specimens, totems and pedestals |
+| plot | Expansion level, planted specimens and totems |
 | treeIndex | Tree species discovery and first-unlocked UTC timestamp |
 | petIndex | Placeholder for future owner-defined pet discovery/equipment data |
 | goals, season | Goal progress, season identifier and points, if these systems are approved |

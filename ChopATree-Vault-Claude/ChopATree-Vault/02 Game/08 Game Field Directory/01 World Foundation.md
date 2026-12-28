@@ -2,7 +2,7 @@
 title: Field Specification - World Foundation
 tags: [game, field, world, map, lobby, plots]
 updated: 2026-12-28
-authority: Master Guide v1.4; Decisions D34-D38, D53, D65 and D71; owner-approved Modeler Handoff v1.7
+authority: Master Guide v1.4; Decisions D34-D38, D53, D65, D71 and D72; Map Brief v1.8
 ---
 
 # Field 01 — World Foundation
@@ -75,7 +75,7 @@ The entrance strip is **not** a valid bat-combat area. Bat attacks can target pl
 - No seventh or eighth plot may be added without a new owner decision.
 - Six plots align with the six-player server target.
 - Use the clean Blender scene's exact collection/object names `Plot_01` through `Plot_06`; do not carry over any names or hierarchy from the retired GLBs.
-- The approved lobby arrangement is two equal banks of three plots, separated by a **horizontal shared aisle** aligned with the biome route. From the route-side end, the nearest pair is Plot_01 (left) and Plot_02 (right); the middle pair is Plot_03/Plot_04; the farthest pair is Plot_05/Plot_06. All six plots must be equal in footprint, fencing, gate width and general treatment.
+- The approved lobby arrangement is two equal banks of three plots, separated by a **horizontal shared aisle** aligned with the biome route. Nearest the biomes are Plot_01 (left) and Plot_02 (right), then Plot_03/Plot_04, with Plot_05/Plot_06 nearest spawn (D72). The spawn plaza is at the lobby end farthest from the biomes. All six plots must be equal in footprint, fencing, gate width and general treatment.
 
 **D70 candidate expansion prices (coin values):**
 
@@ -127,7 +127,7 @@ Four in-world building placements are approved:
 3. Speed Multiplier Shop.
 4. Equipment Shop.
 
-Only their physical placement decisions are approved; interfaces, layouts, windows, screens and interaction presentation are **NOT APPROVED**. However, the current clean-Blender base-map handoff v1.7 explicitly excludes shop buildings and stations. Do not include the four shop building models in that map export. Their separate owner/modeler asset placement is coordinated after the base-map blockout is approved. The separate Robux Developer Product catalog is not automatically a fifth physical shop.
+Only their physical placement decisions are approved; interfaces, layouts, windows, screens and interaction presentation are **NOT APPROVED**. However, the current Map Brief v1.8 explicitly excludes shop buildings and stations. Do not include the four shop building models in that map export. Their separate owner/modeler asset placement is coordinated after the base-map blockout is approved. The separate Robux Developer Product catalog is not automatically a fifth physical shop.
 
 Totems are not Equipment Shop stock. They are hidden in the matching biome and purchased at their discovered locations (see [[08 Totems]]).
 
@@ -137,15 +137,15 @@ Totems are not Equipment Shop stock. They are hidden in the matching biome and p
 
 There is **no active map GLB source**. The original `ChopATreeTest_Map.glb` and repaired `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb` are rejected, retired and removed from the current repository tree. Do not reuse their geometry, transformations, coordinates, dimensions, node names, hierarchy, spawn markers, event anchors or other derived measurements.
 
-The official direction is to create a **completely new map from a clean Blender scene**, following the owner-approved `Chop_A_Tree_New_Map_Creation_Handoff_v1.7.docx`. The editable `.blend` is the working source. The modeler must first deliver a neutral blockout, top-down and player-eye/elevation views, a measured area report and unresolved assumptions. The owner must approve that blockout before detailed terrain, landmarks, materials or environment dressing begin.
+The official direction is to create a **completely new map from a clean Blender scene**, following [Map Brief v1.8](../../../../Design/Modeler%20Handoff/v1.8/Chop%20A%20Tree%20-%20Map%20Brief%20v1.8.md) (D72). The editable `.blend` is the working source. The modeler must first deliver a neutral blockout, top-down and player-eye/elevation views, a measured area report and unresolved assumptions. The owner must approve that blockout before detailed terrain, landmarks, materials or environment dressing begin.
 
-The v1.7 handoff proposes, but does not yet finalize, the long overall footprint, approximate 1:3.2 width-to-length ratio, central-route share, biome area shares and each biome's 85/15 core-to-transition split. Keep those values labelled **PROPOSED** until the owner approves the measured blockout. Exact stud dimensions and clearances remain open until measured from the new scene and actual supplied asset bounds.
+The v1.8 brief proposes, but does not yet finalize, the long overall footprint, approximate 1:3.2 width-to-length ratio, central-route share, biome area shares and each biome's 85/15 core-to-transition split. Keep those values labelled **PROPOSED** until the owner approves the measured blockout. Exact stud dimensions and clearances remain open until measured from the new scene and actual supplied asset bounds.
 
 A new GLB may be exported only from the approved new Blender scene. That new GLB is a delivery output for later Roblox import validation, not a source file that currently exists or is already approved for integration. No old GLB geometry or coordinates may be used to fill measurement gaps.
 
 ### Current map-delivery boundary
 
-The current v1.7 base-map delivery includes the lobby, six equal plots, natural unlettered entrance and safe strip, continuous route and six connected biome regions. It excludes gameplay tree models, stumps, pets, characters, scripts, UI, shop buildings, seed machines and hauling stations. D53's four shop placements and D65's seed-machine/hauling-station asset schedule remain separate approved/scheduled work; they are not cancelled, but their models are not part of this base-map export and must be coordinated as a later asset-placement pass.
+The current v1.8 base-map delivery includes the lobby, six equal plots, natural unlettered entrance and safe strip, continuous route and six connected biome regions. It excludes gameplay tree models, stumps, pets, characters, scripts, UI, shop buildings, seed machines and hauling stations. D53's four shop placements and D65's seed-machine/hauling-station asset schedule remain separate approved/scheduled work; they are not cancelled, but their models are not part of this base-map export and must be coordinated as a later asset-placement pass.
 
 ### Validation after the new export
 
@@ -179,11 +179,11 @@ Engineering may inspect owner-provided assets for technical compatibility and co
 | Six-player server target | APPROVED target | Verify actual place setting and real server behavior |
 | Lobby and entrance-strip safe zones | APPROVED | Test server combat-boundary checks |
 | Six-biome route order | APPROVED | Inspect actual map placement and traversal |
-| Four shop building placements | APPROVED, but excluded from v1.7 base-map export | Coordinate as separate owner/modeler assets after map-blockout approval; no shop UI approval |
+| Four shop building placements | APPROVED, but excluded from v1.8 base-map export | Coordinate as separate owner/modeler assets after map-blockout approval; no shop UI approval |
 | New clean-Blender map source (D71) | OWNER-APPROVED DIRECTION | Review neutral blockout first; later verify new export hierarchy, scale and collision in isolated Studio |
 
 ## 6. Sources and dependencies
 
 - [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§1, 3, 8, 9, 11.
-- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38, D53, D65 and D71.
+- [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38, D53, D65, D71 and D72.
 - [[02 Biomes]], [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[14 Data, Remotes, Persistence and Security]], [[15 UX, Analytics and Mobile Performance]].
