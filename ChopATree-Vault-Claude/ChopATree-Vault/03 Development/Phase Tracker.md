@@ -1,6 +1,8 @@
 > [!important] 2026-12-28 — D71 map-source reset (current authority)
 > The owner rejected both previous map GLBs and approved a completely new map from a clean Blender scene under Modeler Handoff v1.7. Both GLB binaries have been removed from the current repository tree. D71 supersedes D37 and every GLB-first instruction below. Older GLB audits and integration reports remain historical evidence only; do not use their geometry, coordinates, node names, anchors or measurements.
 >
+> **Repository status:** D71 documentation and removal of the two GLB binaries merged through PR [#99](https://github.com/arima-ki/Chop-A-Tree/pull/99) on 2026-12-28 at merge commit `2827a9473d831a83d0acbbf4417f550d8106ef90`.
+>
 > **Current map status:** no new Blender blockout or export has been delivered or approved. The next map milestone is a neutral blockout, measured area report and required views for owner approval. Detailed modelling waits for that approval. The current base-map delivery excludes shop buildings, seed machines and hauling stations; their D53/D65 asset decisions remain separate and are not cancelled.
 >
 > **Six-plot layout:** exactly Plot_01–Plot_06; two equal banks of three; shared horizontal aisle aligned with the biome route; 8 starting tree capacity plus eight +4 expansions to 40 per plot; free placement; full 40-tree envelopes and separation gaps reserved.
@@ -14,11 +16,13 @@
 >
 > **Verified:** Rustudio Config compile PASS; independent Edit DataModel calculation matched all 8 prices, all capacity/stage/affordability/payback rows and total **1,494,123,200,480,000**. Python 3.12 compile PASS; economy integrity checks 62/62 PASS; repository non-combat unit tests 68/68 PASS (Actions run #20). The separate 200-seed progression report subsequently completed successfully in GitHub Actions run #37.
 >
-> **Not verified:** live player progression, actual rarity/size distribution, six-player/mobile performance and Python model run. Price schedule is a calculated candidate awaiting owner review, not a live economy setting. Rustudio later confirmed PlaceVersion **80** in Edit mode with unsaved_changes=false after the Config edit. Save is verified; not published.
+> **Not verified:** live player progression, actual rarity/size distribution and six-player/mobile performance. The 200-seed Python report passed in run #37. Price schedule is a calculated candidate awaiting owner review, not a live economy setting. Rustudio later confirmed PlaceVersion **80** in Edit mode with unsaved_changes=false after the Config edit. Save is verified; not published.
 >
 > **Boundary:** no purchase process, coin deduction, remotes, UI, timers, Robux skips, Play test, LIVE test or publish.
 >
 > See [[02 Phase 1 - Core Vertical Slice/04 Reports/D70 Plot Expansion Pricing Calculation 2026-12-28]] and [[02 Phase 1 - Core Vertical Slice/05 Source Snapshots/D70 Plot Expansion Pricing 2026-12-28/README]].
+>
+> **Repository status:** D70 documentation and calculation changes merged through PR [#97](https://github.com/arima-ki/Chop-A-Tree/pull/97) on 2026-12-27 at merge commit `edaf982d159587d3ca49221a77657bbbbee29df9`.
 >
 > ---
 >
