@@ -163,9 +163,9 @@ Use a shared animation contract for these non-combat presentation categories:
 
 The asset categories above reflect the game specification. They do not prove those clips or controllers are currently implemented.
 
-### 7.1 Tree growth presentation
+### 7.1 Tree growth presentation — D77 supersedes previous notes
 
-The game design calls for bottom-to-top layered growth slices per tree chunk. Keep the authoritative growth amount on the server. The client can render the correct visible slice count based on the replicated growth state.
+**SUPERSEDED BY OWNER DECISION D77 (2026-12-29):** This earlier knowledge-application note was written for the former bottom-to-top layered-slice design and is not an active Chop A Tree requirement. The current design uses a Pre-planted Seed stage; successful Watering Pot use locks mutations/current size luck, rolls size once and immediately starts growth. The server owns the stage, mutation set, time-based luck and size result; the client presents the server-confirmed result. Do not implement slice counts, bottom-up chunk progression or a top-to-bottom substitute. See the active Master Guide and Field 05.
 
 Animation timing should not control the saved growth amount. A missed frame or late join must still render the correct final tree appearance from current server state.
 
