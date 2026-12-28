@@ -8,6 +8,9 @@ authority: Nugget Concept Master Guide v1.4; Economy Engineering Foundation work
 
 # Non-combat Economy Helper Correction and Verification — 2026-12-26
 
+> [!warning] Historical Bloodmoon test assumption — superseded by D74 (2026-12-28)
+> The 37-test report below records a test of the former 20%-per-hour ordinary-weather probability. That was a valid test of the then-current helper, not a current Bloodmoon schedule. D74 removes Bloodmoon from ordinary weather and retains an exactly-once-per-hour event start. The test has been replaced on the D74 branch by an event-only/exclusion assertion.
+
 ## Verdict
 
 **PARTIAL — non-combat helper formulas remain candidates. The isolated formula harness passed 31/31; direct GitHub Actions verification then passed Python compilation, 47/47 model integrity checks, and the actual 37-case repository unittest suite. The full progression/report simulation and owner acceptance remain pending; the Economy Engineering Foundation is still NOT ACCEPTED.**
