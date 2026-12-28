@@ -1,14 +1,14 @@
 ---
-title: Field Specification - Plots and Growth
+title: Field Specification - Plots, Pre-planted Seeds and Growth
 tags: [game, field, plots, planting, growth, income, seeds]
-updated: 2026-12-28
-authority: Master Guide v1.4; Decisions D28, D36, D56, D58, D65, D69; owner clarifications
+updated: 2026-12-29
+authority: Master Guide v1.4; Decisions D28, D36, D56, D58, D65, D69, D76; owner clarifications
 ---
 
 # Field 05 — Plots and Growth
 
 > [!important] Purpose
-> This page defines plot capacity, free-placement planting, seed conversion, size locking, tree growth presentation rules, shovel behavior, income generation and offline credit. The values are the design specification; the implementation and actual map connections must be verified separately.
+> This page defines plot capacity, free-placement seed placement, seed conversion, the Pre-planted Seed stage, Watering Pot rules, watering-time size rolls, tree growth presentation, shovel behavior, income generation and offline credit. D76 supersedes the former planting-time size roll and bottom-up layered growth direction. The values are the design specification; the implementation and actual map connections must be verified separately.
 
 ## 1. Plot ownership and starting capacity
 
@@ -60,21 +60,44 @@ The previous 3,000,000 × 1.9^n formula is superseded. This schedule does not im
 
 The existing profile field `plot.expansion` already stores the expansion level. Its schema compatibility must be preserved; the current gameplay limit is 8.
 
-## 2. Planting rules
+## 2. Seed placement and the Pre-planted Seed stage
 
-- Planting is **free placement** on any clear valid ground within the player's own plot; there are no fixed planting pads.
+- Planting remains **free placement** on any clear valid ground within the player's own plot; there are no fixed planting pads.
 - The server validates that the player owns the plot, owns the seed, is within valid reach and is placing it on clear valid ground inside the owned plot bounds.
 - No planting on another player's plot.
 - Capacity is a separate limit from placement position: the player may choose any valid clear location until the current capacity is reached.
-- Size is rolled exactly once when the seed is planted.
-- That size is locked to the specimen and cannot be rerolled.
-- Mutation records can coexist on one tree when the distinct mutation types are valid; duplicate copies of the same mutation type count once.
-- Under D67, planting is the Tree Index trigger only when this player is the qualifying returner for this exact specimen; a floor-drop claimant can plant for normal income but receives no Index credit from it.
-- A planted specimen's effective income tier depends on the player's highest owned axe tier (D56; see Section 6).
+- A successful seed placement creates the **Pre-planted Seed** stage. It is not yet a growing tree and does not automatically begin growth.
+- The Pre-planted Seed HUD shows exactly these core fields: **tree name, tree rarity, acquired mutations and current luck multiplier**.
+- The Pre-planted Seed state persists when the player leaves and rejoins. Its age-based luck uses elapsed server time since entry into this stage, including time while the player is offline. The multiplier remains intact and continues to increase until the seed is watered; it does not reset merely because the player leaves or changes servers.
+- Mutations can be acquired only during the Pre-planted Seed stage. Multiple distinct mutation types may accumulate on the same specimen. Under the existing mutation rule, each distinct type can appear only once; a duplicate copy of the same type does not add another mutation multiplier.
+- Once watering succeeds, the mutation set is locked. No new mutation can be applied to that specimen after it enters the Growing state.
+- **Species Tree Index discovery:** for a qualifying returner, the server records the species when it confirms placement into Pre-planted Seed. **Mutation Index discovery:** each distinct mutation is recorded when the server confirms that mutation being applied to the same qualifying specimen during this stage. See D67/D76 and [[11 Index and Showcase]].
+- A player who claims an exchanged specimen may still place and grow it for normal gameplay, but the claim does not transfer the original qualifying-returner identity or Tree Index eligibility.
+- A planted specimen's effective income tier depends on the player's highest owned axe tier (D56; see Section 6). Whether a Pre-planted Seed can be removed by the shovel, and its exact pre-growth removal behavior, remain OPEN.
 
-The mobile planting interaction is tap-to-plant with a ghost preview that shows valid or invalid ground. This is a UX requirement, not proof that the client preview is implemented. The server-side free-placement validation is implemented in the isolated test-place PlantingService; map-bound integration remains unverified because owner-supplied plot models and tree templates are absent. The current bounds check uses the supplied plot Model's bounding box; before integration, verify that this box matches the actual plantable ground. If decorative geometry makes it larger than the planting surface, the owner/modeler must provide a dedicated invisible plantable-bounds volume for the server to validate against. No such asset is created by AI.
+### Watering Pot
 
-## 3. Seed machine and specimen conversion
+- Every player has exactly **one fixed Watering Pot** in their inventory immediately upon joining.
+- The Watering Pot is **not upgradeable and cannot be purchased**. No paid or coin purchase path is approved.
+- The inventory must never contain multiple Watering Pot copies for one player. The join grant must be idempotent so reconnects or repeated initialization cannot duplicate it.
+- The player uses the Watering Pot on an eligible Pre-planted Seed. The server must validate pot ownership, seed ownership, the seed's current state and the watering request before changing the specimen.
+- Whether the pot is reusable, consumed, refillable, has a finite water capacity, has a cooldown, needs to be equipped, or can water multiple seeds without replenishment remains **OPEN**. Do not invent those rules.
+- The exact item/tool representation and how a player selects or targets a seed remain implementation/UX dependencies. The owner/modelers provide any required visual asset; no asset is created here.
+
+### Watering transition
+
+On the first valid watering of a Pre-planted Seed, the server must perform one authoritative state transition:
+
+1. Verify the specimen is still in Pre-planted Seed and the watering request is valid.
+2. Capture and lock the specimen's currently acquired distinct mutation set.
+3. Capture the seed's current elapsed-time luck value and resolve the effective size-luck value using the approved source rule and any later finalized integration details.
+4. Roll the size exactly once using the server-owned size table.
+5. Change the specimen to **Growing** and immediately begin the growth transition/presentation.
+6. Reject repeated or stale watering requests without a second size roll, duplicate growth transition or mutation window.
+
+The exact time-luck initial value, growth curve, increment method, cap and final display rounding are OPEN. The example values **×3.4 after 2 hours** and **×9.6 after 2 days** are illustrative only and are not approved launch values. Under the existing highest-source-only rule, the elapsed-time value is another candidate size-luck source; it does not multiply with weather, paid Luck or pet size luck unless the owner later explicitly changes this.
+
+The existing base size probability table and size categories remain in effect until the owner approves any replacement. New announcement examples such as "2× BIG", "4× BIG", "7× HUGE" and "10× GIGANTIC" are not final size tiers, multipliers or probability rows. Their mapping to the existing Small/Medium/Large/Gigantic categories remains OPEN.## 3. Seed machine and specimen conversion
 
 The original approved seed-machine rule (D4) specifies:
 - one seed machine in front of each base/plot;
@@ -89,19 +112,14 @@ Conversion must preserve specimen provenance. The stump is not duplicated: the s
 
 The exact conversion queue, batch-size behavior, and UI are not further specified here. Do not create extra queue behavior from assumptions.
 
-## 4. Tree growth presentation
+## 4. Tree growth presentation after watering
 
-Approved growth presentation rule: tree growth is built **from the bottom upward in literal layered slices**. Each tree chunk grows according to its growth amount; growth is not a single trunk-to-leaves animation or a whole-tree scale effect.
-
-Design intent:
-- represent the tree as ordered growth slices/layers;
-- reveal or extend the layers from the bottom upward;
-- apply growth amount to the relevant chunk/layers;
-- preserve the tree's species, size and mutation identity while it grows.
-
-The exact number of slices, slice height, growth duration, chunk layout, easing and asset hierarchy are not specified in this design field. Those are technical/asset integration details to define against the owner's supplied tree models. Do not invent a universal slice count or author the models/animations; owner/modelers provide the assets under D38.
-
-## 5. Shovel and planted-tree removal
+- A Pre-planted Seed **does not grow by itself**. Successful watering is the required growth trigger.
+- Growth begins immediately after the server confirms the watering transition and locks the mutation set, current luck value and one-time size result.
+- The presentation must communicate the resulting tree size clearly. The owner gave examples such as "2× BIG", "4× BIG", "7× HUGE" and "10× GIGANTIC"; those phrases are examples only, not approved numeric mappings or final size categories.
+- The previous **bottom-to-top literal layered-slice system is REJECTED and superseded by D76**. Do not implement bottom-up slices, chunk-by-chunk slice progression or the old synchronized-layer growth model.
+- A top-to-bottom layered system is not approved either. No directional slice-growth system is active.
+- The precise visual reveal, animation timing, tree appearance transition and the point at which passive income begins remain OPEN until owner-approved. Owner/modelers supply all tree models, animation and VFX. Engineering may connect code to the approved assets but must not create or redesign them.## 5. Shovel and planted-tree removal
 
 - The shovel destroys a planted tree.
 - Destroying a tree returns **nothing**: no seed, stump, coins or storage entry.
