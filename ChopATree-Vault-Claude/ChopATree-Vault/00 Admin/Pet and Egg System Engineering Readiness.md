@@ -22,10 +22,12 @@ This document defines engineering acceptance requirements for the ordinary Egg S
 - All 30 ordinary pet species and their rarity assignments.
 - Egg hatch probabilities, signature passives, passive check/cooldown/effect values.
 - Bonus-trait rules and probabilities, maximum two passives per pet and per-egg combined two-passive calculations.
+- The four bonus-trait definitions and per-rarity chance of receiving any bonus trait are approved. The selection weights among Quickened, Focused, Resonant and Lasting are not specified in the approved PDF and must be decided before producing complete final-outcome odds.
 - Paid-random odds disclosure and PolicyService eligibility boundary.
 
 **Still required before implementation:**
 - Choose one exact fixed coin price within each approved price band.
+- Define the eligible bonus-trait pool and exact selection weights per compatible trait, then calculate complete final hatch outcomes (pet with no bonus trait or with each compatible trait) so the disclosed outcome table totals 100%.
 - Decide maximum equipped pets, pet inventory capacity/overflow and duplicate-pet handling.
 - Define exact hatch presentation/duration without creating or implementing visual assets.
 - Define the mutation-passive pre-growth target state and how later passive-applied mutations are recorded in the Tree Index.
