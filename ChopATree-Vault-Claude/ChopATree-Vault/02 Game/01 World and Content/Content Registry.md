@@ -5,8 +5,8 @@ tags:
   - content
   - assets
 created: 2026-12-12
-updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D68
+updated: 2026-12-28
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D75
 ---
 
 # Content Registry
@@ -109,29 +109,42 @@ Four in-world shop placements are approved:
 
 Only placement is approved. Shop interfaces/layouts/windows are not approved. The purchase-processing capability is approved, but each shop's contents and prices need owner approval unless specifically final in the Master Guide/Economy. Totems are not Equipment Shop stock; they are hidden in biome locations.
 
-## Egg names and category mapping — APPROVED
+## Ordinary Egg Shop catalogue — APPROVED (D75)
 
-| Egg name | Rarity | Name status | Contents | Visual design |
-|---|---|---|---|---|
-| Wild | Common | APPROVED | OPEN owner-led production | Not designed |
-| Enchanted | Uncommon | APPROVED | OPEN owner-led production | Not designed |
-| Ancient | Rare | APPROVED | OPEN owner-led production | Not designed |
-| Primal | Legendary | APPROVED | OPEN owner-led production | Not designed |
-| Mystic | Mythical | APPROVED | OPEN owner-led production | Not designed |
-| Eternal | Secret | APPROVED | OPEN owner-led production | Not designed |
+| Egg | Egg category | Common pet | Rare pet | Legendary pet | Mythical pet | Secret pet |
+|---|---|---|---|---|---|---|
+| Wild | Common | Acorn Mouse | Mossback Toad | Verdant Stag | Elderbloom Owl | Worldroot Guardian |
+| Enchanted | Uncommon | Dewdrop Fawn | Moonpetal Moth | Glowcap Fox | Willowlight Sprite | Enchanted Warden |
+| Ancient | Rare | Rootback Turtle | Amber Lynx | Runestone Ram | Fossil Crown Stag | Elderstone Behemoth |
+| Primal | Legendary | Emberpaw Wolf | Thunderhorn Elk | Ironbark Bear | Sunscale Drake | Stormcrest Eagle |
+| Mystic | Mythical | Dreamroot Dryad | Aurora Serpent | Starveil Kitsune | Moonfire Phoenix | Celestial Kirin |
+| Eternal | Secret | Everbound Guardian | Chrono Wyrm | Astral Behemoth | Eclipse Sovereign | Voidbloom Dragon |
 
-Egg names and rarity mapping are approved. Do not create draft egg contents, pet contents or new pet suggestions in this registry until the owner supplies them.
+The six category names and mappings remain approved. All five pet outcomes for each ordinary egg, their rarities, hatch odds and passive systems are approved by D75 and detailed in [[../08 Game Field Directory/13 Eggs and Pets]]. Egg visual assets are not designed. The Egg Shop building placement is approved; its interface and screen layout are not.
 
-## Pets — OPEN owner-led production
+## Ordinary pets — DESIGN APPROVED / VISUAL ASSETS OPEN (D75)
 
-The six-tier pet rarity ladder is approved. Pet species, visual designs, passive abilities, values, acquisition/egg contents, odds and equip capacity remain OPEN. The Pet Index/equipped-pet presentation is a separate approved UI direction; do not fabricate entries or content.
+All 30 ordinary pets, egg mappings, pet rarity assignments, signature passive values, check chances, cooldowns, effect durations, bonus-trait rules and hatch odds are APPROVED by D75. Complete details are in [[../08 Game Field Directory/13 Eggs and Pets]].
+
+| Egg | Common | Rare | Legendary | Mythical | Secret |
+|---|---|---|---|---|---|
+| Wild | Acorn Mouse | Mossback Toad | Verdant Stag | Elderbloom Owl | Worldroot Guardian |
+| Enchanted | Dewdrop Fawn | Moonpetal Moth | Glowcap Fox | Willowlight Sprite | Enchanted Warden |
+| Ancient | Rootback Turtle | Amber Lynx | Runestone Ram | Fossil Crown Stag | Elderstone Behemoth |
+| Primal | Emberpaw Wolf | Thunderhorn Elk | Ironbark Bear | Sunscale Drake | Stormcrest Eagle |
+| Mystic | Dreamroot Dryad | Aurora Serpent | Starveil Kitsune | Moonfire Phoenix | Celestial Kirin |
+| Eternal | Everbound Guardian | Chrono Wyrm | Astral Behemoth | Eclipse Sovereign | Voidbloom Dragon |
+
+**Asset state:** all pet/egg models, icons, visual designs, rigs and animations remain owner/modeler-supplied. Design approval does not prove assets exist, are imported, integrated or verified.
+
+**Still open:** maximum equipped pets, inventory capacity/overflow, duplicate-pet handling, exact hatch presentation/duration and mutation-passive target/Tree Index integration. These must be specified separately before implementation.
 
 ## Items and price source
 
 - **Axe items and final prices:** [[../03 Economy and Progression/Economy|Economy]] §2.
 - **Integrated six-level hauling/speed progression:** Master Guide §5.9 and Economy §3; six upgrade rows, output and movement formulas are approved under D51. Implementation/runtime remains separate.
 - **Totem names/effects and values:** Master Guide §5.12, Economy §5 and Field 08. Prices, income bonuses, cooldowns, offline extensions and logical ownership limits are approved; physical map locations/radii and actual coverage remain UNVERIFIED.
-- **Egg names:** this registry; egg contents/prices remain OPEN.
+- **Ordinary Egg Shop and pets:** this registry and Field 13; D75 approves the six price bands, personal hourly stock chances, roster, hatch odds and passives. One fixed price per band remains OPEN.
 - **Coin packs:** Master Guide §6.1/§6.4 and Economy §6; D52 payout formula/minimum/overflow handling is approved as design; Product IDs, UI, activation and live grant integration remain gated.
 - **Shop placements/UI status:** Master Guide v1.4 §3 and §5.13.
 
