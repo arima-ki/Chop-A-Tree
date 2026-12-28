@@ -2,13 +2,13 @@
 title: Field Specification - Eggs and Pets
 tags: [game, field, eggs, pets, egg-shop, hatch, restock, bloodmoon]
 updated: 2026-12-29
-authority: Master Guide v1.4; Decisions D39-D40, D74-D76; owner-approved Pet Passive Design Research Draft v0.1
+authority: Master Guide v1.4; Decisions D39-D40, D74-D77; owner-approved Pet Passive Design Research Draft v0.1
 ---
 
 # Field 13 — Eggs and Pets
 
 > [!important] Current status
-> The six ordinary Egg Shop categories, coin-price bands, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. D76 defines the Pre-planted Seed target stage for mutation passives and moves size-luck resolution to watering; exact target-selection priority and the elapsed-time luck formula remain OPEN. This is design approval only. It does not mean the shop UI, visual assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
+> The six ordinary Egg Shop categories, coin-price bands, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. D77 defines the Pre-planted Seed target stage for mutation passives and moves size-luck resolution to watering; exact target-selection priority and the elapsed-time luck formula remain OPEN. This is design approval only. It does not mean the shop UI, visual assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
 
 ## 1. Ordinary Egg Shop catalogue, prices and restock
 
@@ -143,7 +143,7 @@ Formula: `P(two passives) = P(Common)×0.002 + P(Rare)×0.005 + P(Legendary)×0.
 
 The ×3.14 example raises Gigantic from 0.50% to about 1.10%, not to 3.14% or 1.57%. The formula normalizes all four outcomes to 100%.
 
-- Pet-sourced mutation factors are Mossbound ×1.10, Rootsong ×1.20, Aurora Veil ×1.15, Stoneheart ×1.25, Tempest Crown ×1.25, Phoenix Ash ×1.25, Starlit Bloom ×1.30, Eclipse Mark ×1.25 and Breathfire ×1.35. A mutation type may appear only once per specimen; distinct types multiply under the existing ×40 cap. These effects target one eligible Pre-planted Seed and cannot be added after watering. D76 defines the target state and records each distinct mutation in Tree Index when it is successfully applied. Exact target-selection priority when several Pre-planted Seeds exist, tie-breaking, whether pending effects can target a seed already in this stage, and event timing during offline periods remain OPEN.
+- Pet-sourced mutation factors are Mossbound ×1.10, Rootsong ×1.20, Aurora Veil ×1.15, Stoneheart ×1.25, Tempest Crown ×1.25, Phoenix Ash ×1.25, Starlit Bloom ×1.30, Eclipse Mark ×1.25 and Breathfire ×1.35. A mutation type may appear only once per specimen; distinct types multiply under the existing ×40 cap. These effects target one eligible Pre-planted Seed and cannot be added after watering. D77 defines the target state and records each distinct mutation in Tree Index when it is successfully applied. Exact target-selection priority when several Pre-planted Seeds exist, tie-breaking, whether pending effects can target a seed already in this stage, and event timing during offline periods remain OPEN.
 - Cooldown reductions affect remaining cooldown only and never reduce a pet below 50% of its base cooldown. Support affects only the owner's other equipped pets; it cannot target itself, chain or force an immediate check. A pet can receive at most one cooldown reduction in any 10-minute window.
 - Chance support adds percentage points to the target's next scheduled check only; there is no immediate reroll and final chance is capped at 45%.
 - The server owns pet rolls, check cadence, cooldown timestamps, target selection, effect duration and passive results. The client displays state only. Stable unique pet IDs and recoverable save/load behavior are required.
@@ -177,7 +177,7 @@ The owner-approved active example remains ×3.30 total for 30 minutes unless a l
 - Chance in eight hours: `1-(1-0.023)^24 = 42.79%`.
 - Chance in twelve hours: `1-(1-0.023)^36 = 56.73%`.
 
-A mutation check does not consume its chance interval when no valid target exists; it waits until the oldest eligible Pre-planted Seed exists. A target already carrying that mutation is not selected. When an application succeeds, the same server-confirmed event updates the qualifying returner's Tree Index under D76.
+A mutation check does not consume its chance interval when no valid target exists; it waits until the oldest eligible Pre-planted Seed exists. A target already carrying that mutation is not selected. When an application succeeds, the same server-confirmed event updates the qualifying returner's Tree Index under D77.
 
 ### Bonus-trait selection distribution — OPEN
 
@@ -217,9 +217,9 @@ The Bloodmoon Egg remains separate from the six ordinary eggs. Its own price/cur
 - Pet Passive Design Research Draft v0.1, approved by the owner after review.
 - Roblox Creator Hub paid random item guidelines: https://create.roblox.com/docs/production/monetization/paid-random-items.
 
-## 10. D76 proposal — pet slots and egg incubation (PENDING OWNER APPROVAL)
+## 10. D77 proposal — pet slots and egg incubation (PENDING OWNER APPROVAL)
 
-> **Status:** Proposal submitted 2026-12-28. This section is not active design authority. D75 remains the active approved pet/egg specification until the owner explicitly approves a D76 decision. No Config, code, save schema, UI, assets or live settings are changed by this proposal.
+> **Status:** Proposal submitted 2026-12-28. This section is not active design authority. D75 remains the active approved pet/egg specification until the owner explicitly approves a D77 decision. No Config, code, save schema, UI, assets or live settings are changed by this proposal.
 
 ### 10.1 Owner-confirmed constraints and proposed inventory behavior
 
@@ -278,7 +278,7 @@ The three incubation positions are a proposal inspired by Grow a Garden's separa
 
 ### 10.4 Trait probability boundary — not submitted for approval
 
-The owner requested a new three-rarity trait system (six Common, four Rare and three Legendary traits) with random assignment probabilities. **No trait probability table or random trait-roll rule is included in this D76 proposal.** The existing Egg Shop uses Coins that can also be obtained through Coin Developer Products; Roblox classifies eggs purchased with Robux or Robux-purchasable in-game currency as paid random items. Adding random trait outcomes would expand that paid-random reward table. Do not add or tune such a roll under this proposal. A deterministic trait assignment or a genuinely non-paid reward path would need to be defined before a trait-acquisition design can be reviewed. D75's currently approved trait rules remain active unless and until the owner approves a compliant replacement.
+The owner requested a new three-rarity trait system (six Common, four Rare and three Legendary traits) with random assignment probabilities. **No trait probability table or random trait-roll rule is included in this D77 proposal.** The existing Egg Shop uses Coins that can also be obtained through Coin Developer Products; Roblox classifies eggs purchased with Robux or Robux-purchasable in-game currency as paid random items. Adding random trait outcomes would expand that paid-random reward table. Do not add or tune such a roll under this proposal. A deterministic trait assignment or a genuinely non-paid reward path would need to be defined before a trait-acquisition design can be reviewed. D75's currently approved trait rules remain active unless and until the owner approves a compliant replacement.
 
 ### 10.5 Approval boundary
 
