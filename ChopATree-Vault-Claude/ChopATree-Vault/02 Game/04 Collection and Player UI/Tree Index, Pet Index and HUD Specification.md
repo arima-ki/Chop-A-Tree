@@ -7,9 +7,9 @@ tags:
   - collection
   - pets
 created: 2026-12-17
-updated: 2026-12-27
+updated: 2026-12-28
 status: owner-approved design specification; implementation not verified
-authority: Master Guide v1.4; Decisions D46-D47, D65-D67 and delegated decisions 2026-12-26
+authority: Master Guide v1.4; Decisions D46-D47, D65-D67 and D75
 ---
 
 # Tree Index, Pet Index and HUD Specification
@@ -28,7 +28,7 @@ Approved rarity order for trees and pets:
 
 **Common → Uncommon → Rare → Legendary → Mythical → Secret**
 
-Secret is a distinct top rarity. Exact odds and rarity-specific numbers are not defined in this UI specification.
+Secret is a distinct top rarity. Ordinary egg outcome odds and pet passive values are approved in [[../08 Game Field Directory/13 Eggs and Pets]]; the Pet Index should display the approved values for each owned pet.
 
 ## 2. Tree Index
 
@@ -112,7 +112,16 @@ When the owner supplies pet content, show:
 3. Approved passive benefits.
 4. First-discovered/unlocked date, where applicable.
 
-Pet rarity uses the approved six-tier ladder. Pet species, visual designs, abilities, passive values, acquisition rules, hatch contents, rarity weights, odds and equipment capacity remain OPEN for owner-led production. Do not invent pet entries or draft suggestions. The owner will provide the content.
+Ordinary pet species, assigned rarities, signature passives, check/cooldown values, bonus-trait design and hatch odds are APPROVED by D75. The 30-pet roster is:
+
+- **Wild:** Acorn Mouse (Common), Mossback Toad (Rare), Verdant Stag (Legendary), Elderbloom Owl (Mythical), Worldroot Guardian (Secret).
+- **Enchanted:** Dewdrop Fawn (Common), Moonpetal Moth (Rare), Glowcap Fox (Legendary), Willowlight Sprite (Mythical), Enchanted Warden (Secret).
+- **Ancient:** Rootback Turtle (Common), Amber Lynx (Rare), Runestone Ram (Legendary), Fossil Crown Stag (Mythical), Elderstone Behemoth (Secret).
+- **Primal:** Emberpaw Wolf (Common), Thunderhorn Elk (Rare), Ironbark Bear (Legendary), Sunscale Drake (Mythical), Stormcrest Eagle (Secret).
+- **Mystic:** Dreamroot Dryad (Common), Aurora Serpent (Rare), Starveil Kitsune (Legendary), Moonfire Phoenix (Mythical), Celestial Kirin (Secret).
+- **Eternal:** Everbound Guardian (Common), Chrono Wyrm (Rare), Astral Behemoth (Legendary), Eclipse Sovereign (Mythical), Voidbloom Dragon (Secret).
+
+All exact passive values are in Field 13. Maximum equipped pets, inventory capacity/overflow, duplicate handling and deterministic equip ranking remain OPEN. Pet models and visual assets remain owner/modeler-supplied.
 
 ## 4. Equipped-pet HUD
 
@@ -122,7 +131,7 @@ The right-side panel is reserved for a compact equipped-pet summary. Each card/l
 - Rarity.
 - Approved passive benefit.
 
-This is not the full collection. Pet state and benefits are server-owned. No pet should be displayed until actual approved content and player ownership/equip state exist. Equipment capacity remains OPEN.
+This is not the full collection. Pet state and benefits are server-owned. Approved pet content now exists under D75. Display a pet only when server-confirmed ownership/equip state exists. Pet identity, rarity, passive benefits and equip state remain server-owned. Equipment capacity remains OPEN.
 
 ## 5. Visual direction and UI reference
 
@@ -169,8 +178,10 @@ Server authority:
 - Collection completion and Index milestone rewards at 25%, 50%, 75%, 100%: APPROVED; reward values/denominators OPEN.
 - Pet Index presentation: APPROVED.
 - Six-tier rarity ladder for trees and pets: APPROVED.
-- Egg Shop inclusion and egg names/mapping: APPROVED in the Content Registry; the egg contents/visuals/acquisition details remain OPEN.
-- Pet content/designs/abilities/passives/odds/equip capacity: OPEN owner-led production.
+- Ordinary Egg Shop names, coin-price bands, per-player hourly stock chances, 30 pet outcomes, hatch odds and passive design: APPROVED by D75. One exact fixed price within each band remains unselected.
+- Maximum equipped pets, inventory capacity/overflow, duplicate handling and exact hatch presentation/duration remain OPEN. Mutation-passive target/Tree Index integration is deferred until a separate seed-lifecycle decision.
+- Egg and pet visual designs, models, icons, rigs and animations remain owner/modeler work; Egg Shop UI is NOT APPROVED.
+- Bloodmoon Egg/event-pet contents and acquisition details remain OPEN under D74.
 - Shop UI and shop interface designs: NOT APPROVED.
 - No implementation, data migration, UI build or live behavior is implied by this design specification.
 
