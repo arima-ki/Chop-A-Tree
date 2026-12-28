@@ -508,9 +508,10 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | speedBoost, luckBoost | Active tier or luck and remaining time |
 | purchases | Recent PurchaseIds, saved with each grant |
 | stumps, seeds | Counts per species |
-| specimens | Unique specimen records and provenance, including the player who completed the qualifying biome-to-lobby return; preserve this qualifying-returner identity through inventory, floor-drop/claim, seed conversion and planting (D67). The actual serialized field name remains subject to profile-schema inspection. |
+| wateringPot | Logical entitlement/ownership for exactly one fixed Watering Pot per player; granted idempotently on join, never purchasable/upgradable; exact physical serialization shape remains subject to schema review |
+| specimens | Unique specimen records and provenance, including qualifying-returner identity, lifecycle state (PrePlanted/Growing), server UTC Pre-planted entry timestamp, acquired distinct mutations, current age-based luck state or data to derive it, and the eventual locked size. Preserve provenance through inventory, floor-drop/claim, conversion, placement and watering (D67/D77). The actual serialized field names remain subject to profile-schema inspection. |
 | plot | Expansion level, planted specimens and totems |
-| treeIndex | Species/mutation discovery records and first-unlocked UTC timestamps; written only after successful planting of the specimen by its qualifying returner (D67) |
+| treeIndex | Species discovery + first-discovery UTC timestamp at qualifying Pre-planted Seed placement; separate mutation discoveries + timestamps when each distinct mutation is applied during that stage (D77) |
 | petIndex | Logical placeholder for owner-defined pet discovery/equipment records; species/content/passives are OPEN owner-led production, so no fabricated entries or migration assumptions |
 | goals, season | Progress, season id and points |
 | queue | Seed machine queue |
@@ -527,7 +528,8 @@ Every remote goes through Net: check sender, types, ranges, then rate limit. The
 | SwingBat | attacker and target are valid players inside biome areas, server line-of-sight, cooldown, range/cone, target immunity; target need not carry a stump | 1 per 3 s |
 | PickupStump | distance, free stump, empty slot, not ragdolled | 4 per s |
 | ConvertAll | has stumps, at own machine | 1 per s |
-| PlantSeed | owns it, inside own plot, clear ground, in reach | 4 per s |
+| PlantSeed | owns it, inside own plot, clear ground, in reach; success creates Pre-planted Seed only and does not grow or roll size | 4 per s |
+| WaterSeed | owns the one Watering Pot and target specimen, target is Pre-planted in the player's plot, valid range/state; one atomic mutation-lock + luck-capture + size-roll + Growing transition, idempotent against replay | Server-configured; implementation value OPEN |
 | DestroyTree | own tree, shovel, confirm flag | 2 per s |
 | StartTraining, StopTraining | own station, inside lobby | 1 per s |
 | Buy | known owner-approved item, server Config price, eligibility/funds; axe purchases have no sequential unlock gate; previously owned axes may be re-equipped without charge | 2 per s |
@@ -556,7 +558,7 @@ One receipt handler, registered exactly once with the currently supported receip
 | Boost time tampering | Boost state and countdown live on the server |
 | Specimen duplication | Specimens have ids and move in one transaction; size and mutation locked after the first roll |
 | Rerolling size or mutation | Size rolls once on watering; mutation acquisition is limited to the Pre-planted Seed stage |
-| Struck-area abuse | One area per strike, fresh seeds only, expires, checked against own plot |
+| Struck-area abuse | One area per strike, eligible Pre-planted Seeds only, expires, checked against own plot |
 | Event credit farming or AFK | Only validated hits in range count |
 | Spoofed Index or board entries | Only the server writes them |
 | Bat reach, auto-hit, ignoring ragdoll | Server range check, zone and stealable-stump rule |
@@ -655,7 +657,7 @@ The price bands are 10–30 minutes of one matching-tier Common Small tree's pas
 
 **Currency/compliance:** existing Coins only, no second currency. Coin Developer Products make ordinary egg hatching a Paid Random Item. Stock and hatch odds must be disclosed, and PolicyService must block restricted accounts. No direct Robux egg sale or paid hatch modifiers.
 
-**Still OPEN / not implementation-ready:** one fixed price within each approved band; selection weights among Quickened, Focused, Resonant and Lasting (the PDF approves the chance of receiving one bonus trait but does not specify the chance distribution between trait types); maximum equipped pets; inventory capacity/overflow; duplicate handling; hatch presentation/duration; mutation-passive pre-growth target-state and later Tree Index event; Egg Shop UI and visual assets. Owner/modelers supply visuals. No new seed-growth trigger is approved.
+**Still OPEN / not implementation-ready:** one fixed price within each approved band; selection weights among Quickened, Focused, Resonant and Lasting (the PDF approves the chance of receiving one bonus trait but does not specify the chance distribution between trait types); maximum equipped pets; inventory capacity/overflow; duplicate handling; hatch presentation/duration; exact pet mutation-target selection among multiple Pre-planted Seeds, offline event timing and tie-breaking; Egg Shop UI and visual assets. Owner/modelers supply visuals. D77 approves Watering Pot use as the seed-growth trigger; implementation remains unverified.
 
 **Separate event category:** Bloodmoon Egg remains separate under D74; its acquisition, price, stock, event-pet roster and hatch odds remain OPEN.
 
