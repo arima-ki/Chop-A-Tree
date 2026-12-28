@@ -1,18 +1,18 @@
 ---
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
-updated: 2026-12-28
-authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71 and D74
+updated: 2026-12-29
+authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74 and D76
 ---
 
 # Field 07 — Weather and Events
 
 > [!important] Purpose
-> This page separates the three ordinary weather effects from the first-release Bloodmoon themed event and the Colossal events. Bloodmoon is event-only weather and is never part of the ordinary weather rotation. The former 20%-per-hour ordinary-weather chance is superseded by D74.
+> This page separates the three ordinary weather effects from the first-release Bloodmoon themed event and the Colossal events. Ordinary weather and Bloodmoon may assign mutation effects only to an eligible Pre-planted Seed. Size-luck inputs are resolved when the seed is watered; no weather strike starts growth. The former 20%-per-hour ordinary-weather chance is superseded by D74.
 
 ## 1. Core distinction
 
-**Ordinary weather** is a weather roll/strike that can give a mutation and affect the size-luck input for a fresh seed.
+**Ordinary weather** is a weather roll/strike that can apply a mutation to a Pre-planted Seed and provide a size-luck input that is resolved when that seed is watered.
 
 **Limited-time event** is a scheduled themed gameplay period with its own event state and content.
 
@@ -28,7 +28,7 @@ The owner approved the existing mapping of weather to mutation identity and size
 | Midas Rain | Gilded | ×2 | APPROVED |
 | Thunderstorm | Stormbark | ×4 | APPROVED |
 
-Weather luck changes the size roll of a fresh seed only. It does not increase tree spawn rates, mutation chance, movement or combat. If another approved luck source is active, use the single highest applicable luck value. Do not multiply weather luck by the paid Luck product.
+Weather luck affects only the size roll made when a Pre-planted Seed is watered. It does not increase tree spawn rates, mutation chance, movement or combat. If another approved luck source is active, use the single highest applicable luck value; do not multiply weather luck by the paid Luck product. The new per-seed elapsed-time luck value is included as a candidate source under D76, but its exact curve and display remain OPEN.
 
 **Bloodmoon is intentionally absent from this ordinary-weather table.** Its event-owned weather mapping is recorded separately in §5: Crimson identity and ×7 size-luck reference. This is not a normal weather candidate or random five-minute roll.
 
@@ -40,7 +40,7 @@ The supporting Economy Values calculation record contains this ordinary-weather 
 - Only one weather starts per roll.
 - If multiple candidates would tie, the rarer weather wins.
 - When weather starts, each online player has a **25% chance** to be struck.
-- The affected/struck area lasts **5 minutes** and consumes one fresh seed.
+- The affected/struck area lasts **5 minutes** and may apply its mutation to an eligible Pre-planted Seed. Whether a strike is queued or skipped when no eligible seed exists, and whether offline players can receive a strike, remain OPEN.
 - The sky effect lasts **3 minutes**.
 - With the three ordinary-weather candidates only, the current calculation model estimates approximately **1.1388 player strikes per hour of play**. This is a model result from the approved candidate probabilities, not a runtime measurement.
 
@@ -53,7 +53,7 @@ The former Bloodmoon 1.84%-per-five-minute-roll / 20%-per-hour value is **HISTOR
 
 ## 4. Size luck is not mutation income
 
-Weather luck affects only the one-time size roll when the seed is planted. Mutation identity and mutation income multipliers are separate fields.
+Weather luck affects only the one-time size roll when a Pre-planted Seed is watered. Mutation identity and mutation income multipliers are separate fields. A weather mutation can be added only while the specimen remains Pre-planted; watering locks its mutation set.
 
 Examples:
 - A weather effect with ×4 size luck uses the Luck ×4 size table if that table exists in the approved active configuration; the v1.4 numeric table explicitly provides base and Luck ×2 distributions only.
@@ -79,7 +79,7 @@ The Bloodmoon event weather is not a random candidate in the five-minute ordinar
 Still OPEN and required before implementation/release:
 - exact event duration, phase sequence and player objective;
 - exact UTC start anchor, schedule source and global/cross-server synchronization, including join-mid-event and reconnect behavior;
-- how the event weather applies its Crimson and ×7 effects during the event, and its start/end/cleanup behavior;
+- how the event weather applies its Crimson mutation to a Pre-planted Seed and stores/applies its ×7 size-luck reference for the later watering-time size roll, plus its start/end/cleanup behavior;
 - event reward content, eligibility, calculation, claim and idempotency rules;
 - Bloodmoon Egg acquisition method, event currency or other cost, price, hatch odds and catalogue behavior;
 - the exact Bloodmoon pet roster/count/names/rarities, abilities, passive values, equip capacity and Pet Index handling;
@@ -125,7 +125,7 @@ A delivered/planted Colossal specimen uses its home-biome Common Small base-inco
 
 ColossalIncomePerSecond = 125^(homeBiomeTier − 1) × ColossalBaseMultiplier × 5 × 2.5
 
-Final locked factors are ×37.5, ×40.625, ×43.75, ×46.875, ×50.0 and ×53.125. Celestial remains exclusive to Colossal. Ordinary weather mutations, ordinary size rolls, mutation stacking and totem bonuses do not additionally apply to this locked event specimen. The ordinary-tree ×40 complete-modifier cap is unchanged for ordinary trees; Colossal uses its separate event-only formula and is not clipped by that ordinary cap.
+Final locked factors are ×37.5, ×40.625, ×43.75, ×46.875, ×50.0 and ×53.125. Celestial remains exclusive to Colossal. Ordinary weather mutations, ordinary size rolls, mutation stacking and totem bonuses do not additionally apply to this locked event specimen. D76's Pre-planted Seed watering system does not automatically supersede this event-only locked Colossal formula; whether any Colossal event specimen can use the new mutation/age-luck stage remains OPEN under C57. The ordinary-tree ×40 complete-modifier cap is unchanged for ordinary trees; Colossal uses its separate event-only formula and is not clipped by that ordinary cap.
 
 Tree of Life uses the Seraph Haven Common Small base rate (125^5 = 30,517,578,125 coins/second) and ×53.125, approximately **1.621 trillion coins/second**. This is a deliberately exceptional endgame income value and a significant economy-inflation risk. Validate its effect on the coin cap, progression and long-term sinks before release.
 
