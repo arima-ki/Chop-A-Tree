@@ -43,7 +43,7 @@ All servers use the same fixed server-only seed/salt and deterministic selection
 | Economy/Purchase | Derive price/grant from Config and profile; atomically deduct/grant | Request purchase and display server response |
 | Hauling/Speed | Own 6-level permanent progression, fixed 1-second haul cycle, speed points/output and WalkSpeed | Request start/stop and display progress/rate |
 | Totems | Validate totem location/range, price, cooldown and eligibility | Show discovered totem and request purchase |
-| Tree Index (D67/D76) | Award species discovery on server-confirmed entry into Pre-planted Seed by the qualifying returner; award each mutation discovery on its server-confirmed application to that specimen during the Pre-planted Seed stage. Delivery and conversion alone do not count. | Display index state and rewards |
+| Tree Index (D67/D77) | Award species discovery on server-confirmed entry into Pre-planted Seed by the qualifying returner; award each mutation discovery on its server-confirmed application to that specimen during the Pre-planted Seed stage. Delivery and conversion alone do not count. | Display index state and rewards |
 
 | Pet Index | Only after owner supplies pet content and acquisition contract | Display actual unlocked/approved pet content |
 | Global leaderboards | Compute/save global scores; prevent forged values | Read and display ranked results |
@@ -61,7 +61,7 @@ The following is a design-level inventory, not a migration-ready schema. Match f
 | Axe ownership/equipped state | Purchased axes and currently equipped axe | Persistent |
 | Integrated hauling upgrade level | One 6-level permanent progression | Persistent; exact schema name OPEN |
 | Permanent speed points | Total permanent speed progression | Persistent |
-| stumps, seeds, specimens | Inventory and provenance, including logical qualifying-returner identity under D67/D76; preserve it through S6 storage, lobby floor-drop/claim, conversion, Pre-planted Seed, watering and growth. Persist the specimen stage, a server-derived Pre-planted entry timestamp, acquired distinct mutations, current elapsed-time luck state or enough data to calculate it, and the eventual locked size. These are logical requirements, not confirmed physical field names. Offline elapsed time must be calculated from trusted server UTC, not a client clock or session-only timer. | Persistent logical contract; physical schema requires inspection |
+| stumps, seeds, specimens | Inventory and provenance, including logical qualifying-returner identity under D67/D77; preserve it through S6 storage, lobby floor-drop/claim, conversion, Pre-planted Seed, watering and growth. Persist the specimen stage, a server-derived Pre-planted entry timestamp, acquired distinct mutations, current elapsed-time luck state or enough data to calculate it, and the eventual locked size. These are logical requirements, not confirmed physical field names. Offline elapsed time must be calculated from trusted server UTC, not a client clock or session-only timer. | Persistent logical contract; physical schema requires inspection |
 | treeIndex | Species discovery state + first-discovery UTC timestamp, written on confirmed entry into Pre-planted Seed by the qualifying returner | Persistent |
 | treeIndex mutations or equivalent | Mutation discovery state + its own first-discovery UTC timestamp, awarded when a distinct mutation is successfully applied to the qualifying specimen during Pre-planted Seed | Persistent; physical shape requires inspection |
 | petIndex | Pet discovery only when owner-defined pets exist | OPEN; do not fabricate entries |
@@ -99,7 +99,7 @@ Names are logical examples unless they already exist in the current Net module. 
 - A stump must first complete S6 biome-to-lobby delivery and auto-storage before D66 lobby floor-drop is available.
 - Floor-drop and claim move the same unique specimen; they never create a new delivery, theft, Notorious event or leaderboard credit.
 - A floor-drop claimant does not inherit the original qualifying-returner identity and therefore cannot gain Tree Index progress by placing or watering that specimen.
-- D67/D76 Tree Index species discovery occurs when the qualifying returner places that exact specimen into Pre-planted Seed; each distinct mutation is recorded when applied during that stage. Lobby delivery and seed conversion by themselves never unlock the species.
+- D67/D77 Tree Index species discovery occurs when the qualifying returner places that exact specimen into Pre-planted Seed; each distinct mutation is recorded when applied during that stage. Lobby delivery and seed conversion by themselves never unlock the species.
 - The exact floor-drop/claim remote names and detailed validation contract are not approved yet. C52 must define region, claim/reclaim, inventory-full, expiration, disconnect/rejoin recovery and mobile confirmation before implementation.
 - The physical saved-field name for qualifying-returner identity must be decided only after inspecting the actual profile schema. This document defines logical behavior, not a migration or profile write.
 
