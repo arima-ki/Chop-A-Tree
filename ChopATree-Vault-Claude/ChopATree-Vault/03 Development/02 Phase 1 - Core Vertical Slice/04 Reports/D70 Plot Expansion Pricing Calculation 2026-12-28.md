@@ -81,3 +81,6 @@ The payback column is the time for the four added Common Small trees, once all f
 - Price list is a calculated candidate from the owner's request. **Owner review is pending** before any purchase path or live Config change.
 - Rustudio subsequently confirmed PlaceVersion **80**, Edit mode, and `unsaved_changes=false`; the Config save is verified. It was not published. The exact Config source is captured in the companion snapshot.
 
+## Repository status
+
+PR [#97](https://github.com/arima-ki/Chop-A-Tree/pull/97) merged into `main` on 2026-12-27 at merge commit `edaf982d159587d3ca49221a77657bbbbee29df9`. This merged the repository documentation and calculation-model work. It did not publish the Roblox test place, implement purchases or approve the candidate price schedule.
