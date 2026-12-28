@@ -4,8 +4,8 @@ tags:
   - game
   - economy
 created: 2026-12-12
-updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D74
+updated: 2026-12-28
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D75
 ---
 
 # Economy and Progression
@@ -133,6 +133,29 @@ Whole-coin grants round down. The minimum is 600 coins per Robux. If a paid gran
 
 **Approval boundary:** D52 finalizes the design formula and remainder rule. It does not create Product IDs, approve purchase UI/configuration, activate live grants or authorize a live purchase test.
 
+## 6C. Ordinary Egg Shop — APPROVED (D75)
+
+The ordinary Egg Shop uses the existing Coins wallet; no additional currency is created.
+
+| Egg | Egg tier | Approved price band (Coins) | Per-player stock chance/hour | Mean wait |
+|---|---|---:|---:|---:|
+| Wild | Common | 600–1,800 | 100% | 1.00 h |
+| Enchanted | Uncommon | 75,000–225,000 | 60% | 1.67 h |
+| Ancient | Rare | 9,375,000–28,125,000 | 30% | 3.33 h |
+| Primal | Legendary | 1,171,875,000–3,515,625,000 | 15% | 6.67 h |
+| Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 h |
+| Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 h |
+
+Each price band is 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=125^(t-1)` Coins/second. One exact fixed purchase price within each approved band remains unselected.
+
+Each tier has independent server-UTC hourly checks only while the player's own stock is empty. A successful check grants one unit; at most one pending unit per tier per player. Stock is saved and never expires or depends on another player's activity. After purchase, the tier is eligible again at the next UTC hour checkpoint. Missed offline checks use `1-(1-p)^n`, granting at most one pending unit for that tier. No paid restock, paid reroll, extra paid stock slot or countdown pressure is approved.
+
+The detailed ordinary pet roster, rarity assignments, hatch distributions, signature passives, bonus traits and two-passive calculations are in [[../08 Game Field Directory/13 Eggs and Pets]] and Master Guide §8.7.
+
+Coins can be purchased through Coin Developer Products, so ordinary egg hatching is a Paid Random Item. Disclose stock and every possible pet outcome before spending Coins; display odds and server rolls must use the same server-owned data. Gate with `PolicyService:GetPolicyInfoForPlayerAsync()` and `ArePaidRandomItemsRestricted`; restricted users are blocked with a clear message and policy lookup failure fails closed. No direct Robux egg sale, second currency, paid pet luck, paid bonus trait, paid reroll or paid restock is approved.
+
+Maximum equipped pets, inventory capacity/overflow, duplicate handling, exact hatch presentation/duration, exact single price selection and mutation-passive target/Tree Index integration remain open. Bloodmoon Egg remains separate and open under D74.
+
 ## 6A. Existing approved Robux Speed and Luck products
 
 These Developer Products are separate from the permanent coin-purchased six-level hauling progression.
@@ -170,7 +193,7 @@ This answers where the current item and price information lives:
 | Axe Shop — six axes | This file §2; Master Guide v1.4 §5.8 | Prices final/approved; UI not approved |
 | Speed Multiplier Shop — integrated six-level speed progression | This file §3; Master Guide v1.4 §5.9 | Six-level table and formulas APPROVED; shop interface/activation still gated |
 | Equipment Shop | Content Registry and Master Guide v1.4 §5.13 | Placement approved; contents and prices need owner review. Totems removed from this shop |
-| Egg Shop — six approved egg names | Content Registry; Master Guide v1.4 §8.7 | Shop/name mapping approved; egg contents, visual designs, currency and prices OPEN |
+| Egg Shop — six ordinary eggs and pets | Field 13; Master Guide v1.4 §8.7 | D75 approves price bands, personal stock chances, all 30 pets, hatch odds and passives; exact fixed price selection within each band and UI remain open |
 | Hidden biome totems | This file §5; Master Guide v1.4 §5.12 | Price/effect/cooldown/ownership values APPROVED; physical spatial validation UNVERIFIED |
 | Robux coin packs | This file §6; Master Guide v1.4 §6.1/§6.4 | Formula, minimum and pending-remainder design APPROVED by D52; product integration remains gated |
 | Paid speed products | Master Guide v1.4 §6.2 | D51 effect interaction APPROVED; product creation/activation remains gated |
@@ -185,11 +208,11 @@ Coins remain server-owned and subject to the existing balance cap unless a later
 
 Do not infer or invent these from older tables:
 1. Owner/modeler-authored ordinary spawn-candidate regions and marker density for each biome; actual tree model bounds, 5–20% Mythical footprint target validation, stump clearance and gate/safe-path exclusions.
-2. Pet hatch probabilities, species, abilities, passive benefits and equip capacity.
+2. Maximum equipped pets, inventory capacity/overflow, duplicate-pet handling and exact hatch presentation/duration remain OPEN. Ordinary pet species, hatch odds and passive design are approved by D75.
 3. Weather size probability tables for Luck ×1.5, ×4 and ×7; only base and Luck ×2 tables are currently in the Master Guide.
 4. Totem world locations/radius dimensions and actual matching-tier coverage; logical values are approved, geometry is not verified.
 5. Bloodmoon detailed event rules: duration, exact UTC/global schedule synchronization, phases/objectives, how event weather applies Crimson/×7, rewards/claim/idempotency, Bloodmoon Egg acquisition/currency/price/hatch odds, pet roster/rarities/abilities/passives/equip capacity, and remote contract. The first-release event-only weather + Bloodmoon Egg + multiple hatchable pet types are approved by D74; these detailed values/rules remain OPEN.
-6. Egg contents, pet content, acquisition currency/mechanics/prices/odds, and any paid-random eligibility model.
+6. Ordinary mutation-passive target-state and later Tree Index event remain open pending separate seed-lifecycle integration. Bloodmoon Egg acquisition, price, hatch odds and event-pet content remain OPEN under D74.
 7. Colossal event timeout/abandonment and next-UTC-hour cleanup behavior (C47); fixed event-anchor coordinates and 30–40% model-footprint fit remain UNVERIFIED until the repaired map and models are integrated. Colossal HP and fight duration remain OPEN for separate gameplay review.
 8. Runtime implementation and verification: design approval does not prove code, UI, model integration, persistence or live behavior.
 
