@@ -1,8 +1,8 @@
 ---
 title: Field Specification - UX, Analytics and Mobile Performance
 tags: [game, field, ux, mobile, performance, analytics, accessibility]
-updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D13, D32-D33, D44, D65-D67; supporting UX and Economy Values records
+updated: 2026-12-29
+authority: Master Guide v1.4; Decisions D13, D32-D33, D44, D65-D67, D77; supporting UX and Economy Values records
 ---
 
 # Field 15 — UX, Analytics and Mobile Performance
@@ -30,12 +30,15 @@ Approved HUD direction:
 - Index entry point on the left.
 - Currency and passive-income rate at bottom-left.
 - Carry indicator.
+- Watering Pot inventory item (one fixed copy per player).
 - Bat action.
 - Spectacle objective.
 - Contextual mobile action.
 - Compact right-side area reserved for equipped-pet cards when real pet content and ownership/equip state exist.
 
 The Pet Index and equipped-pet presentation are approved as UI directions. Pet content, passive values and equip capacity remain OPEN. Do not populate the HUD with invented pets.
+
+**Pre-planted Seed HUD (D77):** while a seed is waiting in the player's plot, show its tree name, rarity, acquired mutations and current elapsed-time luck multiplier. The multiplier continues to increase while the seed remains in this stage, including offline time, and remains intact until watering. Its exact numeric formula and cap remain OPEN.
 
 ### First-session onboarding and social progression (D65)
 
@@ -44,14 +47,15 @@ For first-time players:
 2. Immediately show the starter Basic Axe (the wooden starter axe), free bat and inventory HUD. Highlight the Axe inventory slot until the player selects it and the server confirms the equip.
 3. Show one guide pointer to an available tree in the first biome (Mossroot Glade). The player must chop this tree; do not award a free tree or clone a specimen.
 4. Guide the player to pick up the stump and carry it into the lobby. The existing automatic lobby-storage rule delivers it to inventory.
-5. Guide the player to their own plot and seed-conversion machine. Convert the delivered stump using the existing 3-second conversion, then plant the first tree. Tutorial completion requires server confirmation of planting.
-6. After planting, point out the hauling station as the first optional exploration target. Its approved owner-directed location is on the opposite side of the seed-conversion machine. The four shops, Tree Index and Pet Index are discovered through optional contextual tips, not a forced tour.
+5. Guide the player to their own plot and seed-conversion machine. Convert the delivered stump using the existing 3-second conversion, then place the seed on valid ground in their own plot. This creates a Pre-planted Seed; it does not start growing automatically.
+6. Show the Watering Pot in inventory and guide the player to use it on the Pre-planted Seed. The server confirms the transition to Growing and rolls size once; tutorial completion occurs only after this confirmed watering transition.
+7. After watering, point out the hauling station as the first optional exploration target. Its approved owner-directed location is on the opposite side of the seed-conversion machine. The four shops, Tree Index and Pet Index are discovered through optional contextual tips, not a forced tour.
 
-Use one objective and one pointer at a time. Target the first meaningful reward within 60 seconds. A full chop-to-plant loop under 60 seconds is an aspiration requiring actual route measurements and low-end mobile playtests; it is not yet verified. The first tree must be reliably available without cloning or bypassing server authority. Exact tutorial state storage, skip/resume and first-target availability still need a technical specification.
+Use one objective and one pointer at a time. Target the first meaningful reward within 60 seconds. A full chop-to-water loop under 60 seconds is an aspiration requiring actual route measurements and low-end mobile playtests; the exact target remains unverified. The first tree must be reliably available without cloning or bypassing server authority. Exact tutorial state storage, skip/resume and first-target availability still need a technical specification.
 
 **Social progression:** other players' planted trees should be visible on their normal plots and serve as a status/progression surface. Visitors should be able to read truthful rarity and server-calculated passive income per second. The exact inspection UI, range and display details remain to be specified. This does not authorize physical pedestals (D59 remains rejected).
 
-**Lobby Stump Floor-Drop (Reciprocal Exchange) and Index rules:** D66 allows a player to public-drop one already-Stored stump in the lobby for another eligible player to claim. Players may repeat separate one-stump drops and claims to reciprocate; no paired offer/matching feature or guaranteed return is included. C52 keeps the exact drop zone, claim/reclaim rules, inventory-full behavior, lifetime/cleanup and warning/confirmation UX OPEN. D67 awards Tree Index progress only after the same player who carried a stump from a biome into the lobby converts it and successfully plants it; a floor-drop claimant receives no Index credit from that specimen. A guaranteed or boosted Large/Gigantic first-plant size remains OPEN (C50).
+**Lobby Stump Floor-Drop (Reciprocal Exchange) and Index rules:** D66 allows a player to public-drop one already-Stored stump in the lobby for another eligible player to claim. Players may repeat separate one-stump drops and claims to reciprocate; no paired offer/matching feature or guaranteed return is included. C52 keeps the exact drop zone, claim/reclaim rules, inventory-full behavior, lifetime/cleanup and warning/confirmation UX OPEN. D77 updates D67: the qualifying returner earns species discovery when the converted seed enters Pre-planted Seed, then earns each distinct mutation discovery when that mutation is applied during the stage. Watering ends mutation acquisition. A floor-drop claimant receives no Index credit from that specimen. A guaranteed or boosted Large/Gigantic first-plant size remains OPEN (C50).
 
 ### Shop UI restriction
 
@@ -72,7 +76,7 @@ Their shop interfaces/windows/layouts are **NOT APPROVED**. Building placement a
 - No extra delivery button or prompt is required.
 - The mobile interface should make a stump drop, bat hit and delivery transition clear without covering the central play area.
 
-The server remains authoritative for plot ownership, placement legality, tree destruction and stump delivery. A client ghost is only a preview; it cannot authorize planting.
+The server remains authoritative for plot ownership, seed placement legality, Watering Pot ownership, seed lifecycle transitions, tree destruction and stump delivery. A client ghost is only a preview; it cannot authorize placement or watering.
 
 ## 4. Index and player display
 
@@ -108,7 +112,8 @@ The owner approved the following inventory for asset production. This approval d
 - fling;
 - lobby entry / automatic stump storage;
 - seed conversion tick;
-- planting;
+- Pre-planted Seed placement;
+- watering / growth-start feedback;
 - income tick;
 - purchase;
 - four weather stings;
@@ -136,7 +141,8 @@ Owner/modelers create and place the assets under D38. This list describes requir
 - stump carry idle and walk;
 - hauling animation;
 - ragdoll/fling;
-- planting;
+- Pre-planted Seed placement;
+- watering-triggered size reveal/growth presentation (D77; exact sequence/duration OPEN);
 - Colossal event stages and collapse.
 
 ### Visual effects
@@ -220,7 +226,7 @@ Log transactions and aggregated state changes, not per-second income ticks or ev
 | 5 | First stump picked up |
 | 6 | First lobby delivery |
 | 7 | First seed converted |
-| 8 | First tree planted (D65 tutorial complete) |
+| 8 | First Pre-planted Seed watered and confirmed Growing (D65 tutorial complete under D77) |
 | 9 | First Stone axe purchased |
 | 10 | First training session |
 | 11 | First spectacle participation |
@@ -260,7 +266,8 @@ The Master Guide also contains the legacy RunMultiplier analytics sink label. Th
 - SpectacleFelled
 - WeatherStruck
 - WeatherPlanted
-- SpecimenPlanted
+- SpecimenPlanted (Pre-planted Seed entry)
+- SpecimenWatered
 - IndexTreeDiscovery
 - IndexPetDiscovery
 - ShopOpened
