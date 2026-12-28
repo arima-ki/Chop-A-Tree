@@ -186,9 +186,11 @@ class NonCombatEconomyTests(unittest.TestCase):
     def test_colossal_top_contributor_receives_thirty_income_minutes(self):
         self.assertEqual(model.colossal_coins(100, 3, 50, 50, 100), model.reward_coins(30, 100, 3))
 
-    def test_bloodmoon_probability_compounds_to_twenty_percent_per_hour(self):
-        per_roll = model.WEATHER[0][1]
-        self.assertAlmostEqual(1 - (1 - per_roll) ** 12, 0.20, places=12)
+    def test_bloodmoon_is_event_only_not_an_ordinary_weather_roll(self):
+        ordinary_names = {name for name, _ in model.WEATHER}
+        self.assertNotIn("Crimson", ordinary_names)
+        self.assertEqual(model.BLOODMOON_EVENT_STARTS_PER_HOUR, 1)
+        self.assertEqual(model.WEATHER_LUCK["Crimson"], 7.0)
 
     def test_totem_prices_match_delegated_payback_formula_under_six_tree_assumption(self):
         for index in range(6):
@@ -207,15 +209,15 @@ class NonCombatEconomyTests(unittest.TestCase):
         self.assertEqual(model.TOTEM_MAX_COPIES, 2)
         # D45 ownership and copy caps are final; map radius and actual coverage remain unverified.
 
-    def test_weather_priority_model_yields_expected_event_rate(self):
+    def test_ordinary_weather_priority_model_yields_expected_event_rate(self):
         miss_probability = 1.0
         events_per_hour = []
         for _, probability in model.WEATHER:
             events_per_hour.append(12 * miss_probability * probability)
             miss_probability *= 1 - probability
         total_events = sum(events_per_hour)
-        self.assertAlmostEqual(total_events, 4.69236, places=5)
-        self.assertAlmostEqual(total_events * model.STRIKE_CHANCE, 1.17309, places=5)
+        self.assertAlmostEqual(total_events, 4.5552, places=5)
+        self.assertAlmostEqual(total_events * model.STRIKE_CHANCE, 1.1388, places=5)
 
     def test_extreme_speed_points_keep_walk_speed_finite_and_bounded(self):
         result = model.walk_speed(0, 1e308)
