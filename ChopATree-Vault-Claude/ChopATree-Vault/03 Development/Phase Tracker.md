@@ -12,7 +12,7 @@
 >
 > **Changed:** synchronized Master Guide §5.4, Field 05, Field 09, Decisions (D70 candidate), Economy Values, Economy Engineering Foundation and historical Simulation Results. Added `Config.Planting.ExpansionPrices` as data-only values in the isolated Edit DataModel. Updated `economy_model.py` / tests to derive the schedule and simulate expansion progress after Amber. Purchase handling remains deferred.
 >
-> **Verified:** Rustudio Config compile PASS; independent Edit DataModel calculation matched all 8 prices, all capacity/stage/affordability/payback rows and total **1,494,123,200,480,000**. Python 3.12 compile PASS; economy integrity checks 62/62 PASS; repository non-combat unit tests 68/68 PASS (Actions run #20). The separate 200-seed progression timing step remains IN PROGRESS.
+> **Verified:** Rustudio Config compile PASS; independent Edit DataModel calculation matched all 8 prices, all capacity/stage/affordability/payback rows and total **1,494,123,200,480,000**. Python 3.12 compile PASS; economy integrity checks 62/62 PASS; repository non-combat unit tests 68/68 PASS (Actions run #20). The separate 200-seed progression report subsequently completed successfully in GitHub Actions run #37.
 >
 > **Not verified:** live player progression, actual rarity/size distribution, six-player/mobile performance and Python model run. Price schedule is a calculated candidate awaiting owner review, not a live economy setting. Rustudio later confirmed PlaceVersion **80** in Edit mode with unsaved_changes=false after the Config edit. Save is verified; not published.
 >
@@ -29,11 +29,11 @@
 >
 > **Saved:** PlaceVersion **79**, Edit mode, unsaved_changes=false at checkpoint; save only, not published. No production place, real profile, DataStore key, purchase, product, Robux, map/model asset or UI was changed.
 >
-> **Verification:** Config, PlantingService, PlantingServiceTests and unchanged ProfileSchema compile **4/4 PASS**. Edit DataModel capacity progression and legacy compatibility PASS. PlantingServiceTests **12 PASS / 0 FAIL**. The calculation model/test now use D69 capacity and D70 prices, stage-specific affordability and a Common Small expansion simulation. Rustudio Config compilation and the independent eight-price formula check PASS. Python 3.12 compile PASS; 62 integrity checks and 68 repository unit tests PASS on the D70 candidate branch. The 200-seed expansion progression report remains IN PROGRESS. No Play session was started.
+> **Verification:** Config, PlantingService, PlantingServiceTests and unchanged ProfileSchema compile **4/4 PASS**. Edit DataModel capacity progression and legacy compatibility PASS. PlantingServiceTests **12 PASS / 0 FAIL**. The calculation model/test now use D69 capacity and D70 prices, stage-specific affordability and a Common Small expansion simulation. Rustudio Config compilation and the independent eight-price formula check PASS. Python 3.12 compile PASS; 62 integrity checks and 68 repository unit tests PASS on the D70 candidate branch. The 200-seed expansion progression report subsequently completed successfully in GitHub Actions run #37. No Play session was started.
 >
 > **Still OPEN / not verified:** purchase transaction/coin deduction/remotes/UI (intentionally deferred); PlantReachStuds (so real PlantSeed remains fail-closed); actual plot Models/bounds, planted-tree templates, physical plot expansion geometry, client controls/preview, six-player contention, mobile performance, real save/rejoin and LIVE behavior. D70 prices are calculated candidates pending owner review and later balance calibration; the old 3,000,000 × 1.9^n curve is superseded and must not be reused.
 >
-> **Repository boundary:** all documentation, source-delta exports and economy-model changes are on `chatgpt/plot-capacity-8-to-40-2026-12-28`; PR [#96](https://github.com/arima-ki/Chop-A-Tree/pull/96) is open as a draft, not merged. No publish performed. See [[02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]].
+> **Repository boundary:** all documentation, source-delta exports and economy-model changes are on `chatgpt/plot-capacity-8-to-40-2026-12-28`; PR [#96](https://github.com/arima-ki/Chop-A-Tree/pull/96) merged into main on 2026-12-27 at merge commit `d130a51e0a4ba8f83d6eda3c01952efbe6db0df4`. No publish performed. See [[02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]].
 >
 > ---
 >
