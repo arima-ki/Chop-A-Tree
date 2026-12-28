@@ -2,13 +2,13 @@
 title: Field Specification - Plots, Pre-planted Seeds and Growth
 tags: [game, field, plots, planting, growth, income, seeds]
 updated: 2026-12-29
-authority: Master Guide v1.4; Decisions D28, D36, D56, D58, D65, D69, D76; owner clarifications
+authority: Master Guide v1.4; Decisions D28, D36, D56, D58, D65, D69, D77; owner clarifications
 ---
 
 # Field 05 — Plots and Growth
 
 > [!important] Purpose
-> This page defines plot capacity, free-placement seed placement, seed conversion, the Pre-planted Seed stage, Watering Pot rules, watering-time size rolls, tree growth presentation, shovel behavior, income generation and offline credit. D76 supersedes the former planting-time size roll and bottom-up layered growth direction. The values are the design specification; the implementation and actual map connections must be verified separately.
+> This page defines plot capacity, free-placement seed placement, seed conversion, the Pre-planted Seed stage, Watering Pot rules, watering-time size rolls, tree growth presentation, shovel behavior, income generation and offline credit. D77 supersedes the former planting-time size roll and bottom-up layered growth direction. The values are the design specification; the implementation and actual map connections must be verified separately.
 
 ## 1. Plot ownership and starting capacity
 
@@ -71,7 +71,7 @@ The existing profile field `plot.expansion` already stores the expansion level. 
 - The Pre-planted Seed state persists when the player leaves and rejoins. Its age-based luck uses elapsed server time since entry into this stage, including time while the player is offline. The multiplier remains intact and continues to increase until the seed is watered; it does not reset merely because the player leaves or changes servers.
 - Mutations can be acquired only during the Pre-planted Seed stage. Multiple distinct mutation types may accumulate on the same specimen. Under the existing mutation rule, each distinct type can appear only once; a duplicate copy of the same type does not add another mutation multiplier.
 - Once watering succeeds, the mutation set is locked. No new mutation can be applied to that specimen after it enters the Growing state.
-- **Species Tree Index discovery:** for a qualifying returner, the server records the species when it confirms placement into Pre-planted Seed. **Mutation Index discovery:** each distinct mutation is recorded when the server confirms that mutation being applied to the same qualifying specimen during this stage. See D67/D76 and [[11 Index and Showcase]].
+- **Species Tree Index discovery:** for a qualifying returner, the server records the species when it confirms placement into Pre-planted Seed. **Mutation Index discovery:** each distinct mutation is recorded when the server confirms that mutation being applied to the same qualifying specimen during this stage. See D67/D77 and [[11 Index and Showcase]].
 - A player who claims an exchanged specimen may still place and grow it for normal gameplay, but the claim does not transfer the original qualifying-returner identity or Tree Index eligibility.
 - A planted specimen's effective income tier depends on the player's highest owned axe tier (D56; see Section 6). Whether a Pre-planted Seed can be removed by the shovel, and its exact pre-growth removal behavior, remain OPEN.
 
@@ -117,7 +117,7 @@ The exact conversion queue, batch-size behavior, and UI are not further specifie
 - A Pre-planted Seed **does not grow by itself**. Successful watering is the required growth trigger.
 - Growth begins immediately after the server confirms the watering transition and locks the mutation set, current luck value and one-time size result.
 - The presentation must communicate the resulting tree size clearly. The owner gave examples such as "2× BIG", "4× BIG", "7× HUGE" and "10× GIGANTIC"; those phrases are examples only, not approved numeric mappings or final size categories.
-- The previous **bottom-to-top literal layered-slice system is REJECTED and superseded by D76**. Do not implement bottom-up slices, chunk-by-chunk slice progression or the old synchronized-layer growth model.
+- The previous **bottom-to-top literal layered-slice system is REJECTED and superseded by D77**. Do not implement bottom-up slices, chunk-by-chunk slice progression or the old synchronized-layer growth model.
 - A top-to-bottom layered system is not approved either. No directional slice-growth system is active.
 - The precise visual reveal, animation timing, tree appearance transition and the point at which passive income begins remain OPEN until owner-approved. Owner/modelers supply all tree models, animation and VFX. Engineering may connect code to the approved assets but must not create or redesign them.## 5. Shovel and planted-tree removal
 
