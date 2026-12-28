@@ -8,6 +8,9 @@ authority: Nugget Concept Master Guide v1.4; Economy Engineering Foundation work
 
 # ChatGPT Independent Economy Review — 2026-12-26
 
+> [!warning] Historical Bloodmoon calculation — superseded by D74 (2026-12-28)
+> The 20% per-hour entry in this dated review describes the former ordinary-weather probability model only. It was superseded by D74: Bloodmoon is event-only, excluded from ordinary weather, and starts once per hour as a dedicated first-release themed event. Do not use the historical 20% value as a current event probability or weather roll.
+
 ## Executive verdict
 
 **Independent review completed. The economy model is useful but is NOT ACCEPTED as an implementation-ready specification.** The core arithmetic has several valid results, but material model defects, incomplete scenario coverage and unresolved game-design decisions prevent the current simulation report from satisfying the Economy Engineering Foundation acceptance gate.
