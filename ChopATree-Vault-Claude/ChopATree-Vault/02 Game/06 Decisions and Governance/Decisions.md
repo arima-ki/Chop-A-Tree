@@ -220,7 +220,7 @@ The owner asked that the following pet progression proposal be placed in the app
 - **Equip capacity:** start at 3; upgrade permanently to 4, 5 and 6; maximum 6. Proposed Coin prices: 240,000; 45,000,000; 5,625,000,000. Total to reach six: 5,670,240,000 Coins. Pricing is derived from the eight-tree Common Small income benchmark using the same general affordability method as D70; see Field 13 §10.
 - **Incubation:** three separate plot egg positions; proposed timers: Wild 10 minutes, Enchanted 20 minutes, Ancient 40 minutes, Primal 60 minutes, Mystic 180 minutes and Eternal 360 minutes. Timer begins on plot placement, continues offline by server timestamp, and the ready egg remains until claimed. No animation/reveal work is included.
 - **Trait probability system:** not submitted for approval. The existing Coin wallet is purchasable through Coin Developer Products, so random extra trait outcomes would expand a paid-random reward system. Do not add probability-based trait rolls under D76. A deterministic trait assignment or a genuinely non-paid acquisition path must be considered before trait acquisition can proceed.
-- **Pending details:** exact upgrade prices, active duplicate-species rule, incubation positions/timer and offline behavior, one-time roll timing, and inventory reservation rule.
+- **Pending details:** exact upgrade prices, active duplicate-species rule, incubation positions/timer and offline behavior, hatch-transaction timing, and inventory reservation rule.
 
 The complete proposal and calculations are in [[02 Game/08 Game Field Directory/13 Eggs and Pets]], §10. This record does not modify D75, Config, scripts, player data, shop UI, visual assets or live settings.
 
