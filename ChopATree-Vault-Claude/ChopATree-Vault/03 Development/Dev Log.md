@@ -1,3 +1,14 @@
+# 2026-12-28 — D71 map-source reset and repository alignment
+
+- Owner approved a completely new map built from a clean Blender scene under Modeler Handoff v1.7.
+- Owner rejected both former map GLBs: `ChopATreeTest_Map.glb` and `ChopATreeTest_Map_REPAIRED_launch_6biomes (1).glb`. They are retired from current use and removed from the current repository tree; Git history is preserved.
+- Canonical Master Guide v1.4, Field 01, Decisions and the map-dependent field specifications/standards/index were aligned to D71. The map modeler index and Phase Tracker now point to the clean Blender blockout workflow.
+- The current base-map delivery excludes shop buildings, seed machines and hauling stations. Their separate D53/D65 owner/modeler asset decisions remain scheduled; this exclusion does not cancel them.
+- **Current status:** documentation and asset-source cleanup only. No new Blender scene, map model, GLB export, Roblox import, placement, collision test, Play test, mobile test or publish was performed. The neutral blockout and measured area report remain the next owner/modeler deliverables.
+- Old GLB audits and integration reports remain historical evidence and must not be used as current geometry, coordinate, hierarchy or anchor sources.
+
+---
+
 # 2026-12-28 — D70 plot expansion pricing calculation (ChatGPT / Rustudio / GitHub)
 
 - Researched public descriptions of Grow a Garden's permanent ordered land expansions and Steal a Brainrot's rebirth-linked capacity/floor milestones. Adopted the transferable pattern only: ordered permanent capacity growth with later steps priced against broader player progression. Did not copy their currencies, rebirth/reset requirements, wait timers, Robux skips or floor rules.
