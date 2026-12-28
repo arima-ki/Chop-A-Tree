@@ -1,5 +1,5 @@
 > [!important] 2026-12-28 — D71 map-source reset (current authority)
-> The owner rejected both previous map GLBs and approved a completely new map from a clean Blender scene under Modeler Handoff v1.7. Both GLB binaries are being removed from the current repository tree. D71 supersedes D37 and every GLB-first instruction below. Older GLB audits and integration reports remain historical evidence only; do not use their geometry, coordinates, node names, anchors or measurements.
+> The owner rejected both previous map GLBs and approved a completely new map from a clean Blender scene under Modeler Handoff v1.7. Both GLB binaries have been removed from the current repository tree. D71 supersedes D37 and every GLB-first instruction below. Older GLB audits and integration reports remain historical evidence only; do not use their geometry, coordinates, node names, anchors or measurements.
 >
 > **Current map status:** no new Blender blockout or export has been delivered or approved. The next map milestone is a neutral blockout, measured area report and required views for owner approval. Detailed modelling waits for that approval. The current base-map delivery excludes shop buildings, seed machines and hauling stations; their D53/D65 asset decisions remain separate and are not cancelled.
 >
