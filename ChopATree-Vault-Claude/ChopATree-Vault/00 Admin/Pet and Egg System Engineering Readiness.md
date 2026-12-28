@@ -2,35 +2,38 @@
 title: Pet and Egg System Engineering Readiness
 tags: [pets, eggs, inventory, rng, persistence, multiplayer, engineering]
 created: 2026-12-25
-updated: 2026-12-25
-status: design-readiness
+updated: 2026-12-28
+status: approved-design; implementation-readiness-remaining
 ---
 
 # Pet and Egg System Engineering Readiness
 
 ## Purpose
 
-This document defines engineering requirements for implementing the approved Egg Shop and future pet systems without inventing missing game design. It is a readiness checklist, not approval of pet abilities, egg contents, odds, models, prices or monetization.
+This document defines engineering acceptance requirements for the ordinary Egg Shop and pet system. D75 now approves the six ordinary egg price bands and personal hourly stock chances, all 30 pet species/rarities/passives, hatch odds and bonus-trait calculations. Those are design decisions only: selecting one exact fixed price in each band, shop UI, pet models, and several inventory/equip rules remain open. No implementation or runtime evidence is implied.
 
-## 1. Design decisions required before implementation
+## 1. Approved design and remaining inputs
 
-The owner-approved status of the Egg Shop does not automatically define its complete gameplay behavior. Before implementation, obtain approved values for:
+**Approved by D75:**
+- Six ordinary Egg Shop categories and rarity mappings.
+- Existing Coins wallet only; no separate egg currency.
+- Each egg's price band and independent per-player hourly stock probability.
+- Personal stock persistence, one pending unit per tier, non-expiring stock and server-UTC checkpoint rules.
+- All 30 ordinary pet species and their rarity assignments.
+- Egg hatch probabilities, signature passives, passive check/cooldown/effect values.
+- Bonus-trait rules and probabilities, maximum two passives per pet and per-egg combined two-passive calculations.
+- Paid-random odds disclosure and PolicyService eligibility boundary.
 
-- Egg catalogue and which biome/shop sells each egg.
-- Pet species and rarity assignment.
-- Server-side hatch odds for every egg.
-- Whether luck modifiers exist and their exact stacking/cap rules.
-- Duplicate handling, conversion or compensation.
-- Pet abilities, passive bonuses and stacking rules.
-- Maximum equipped pets and equip-best ranking formula.
-- Inventory capacity and overflow behavior.
-- Hatch duration, skip behavior and any paid interaction.
-- Whether eggs are coin-only, Robux, or mixed; all monetization requires explicit approval.
-- Pet model/rig requirements and animation set.
-- Whether pets follow, hover, orbit or use another approved presentation.
-- What happens on death, respawn, teleport, disconnect and plot/biome changes.
+**Still required before implementation:**
+- Choose one exact fixed coin price within each approved price band.
+- Decide maximum equipped pets, pet inventory capacity/overflow and duplicate-pet handling.
+- Define exact hatch presentation/duration without creating or implementing visual assets.
+- Define the mutation-passive pre-growth target state and how later passive-applied mutations are recorded in the Tree Index.
+- Obtain owner/modeler-supplied pet/egg models, rigs, icons and animations, then validate them after delivery.
+- Obtain separate owner approval for Egg Shop UI layout, prompts and presentation.
+- Inspect the existing Data profile and plan any required schema additions/migration before changing saved data.
 
-Never infer these decisions from a generic simulator template.
+The Bloodmoon Egg and its event-pet content/acquisition remain separate and OPEN under D74. Do not copy ordinary egg values into Bloodmoon.
 
 ## 2. Data model requirements
 
@@ -55,23 +58,24 @@ Validate profile data after loading:
 
 ## 3. Hatch transaction
 
-The client requests a hatch; it does not choose the pet.
+The client requests a hatch; it does not choose the stock, price, pet, rarity, passive or outcome.
 
 Server flow:
 1. Identify the Player from the remote callback.
-2. Check the profile is loaded and usable.
-3. Validate egg key against the server catalogue.
-4. Validate player access/location and any cooldown.
-5. Validate affordability and inventory capacity/overflow policy.
-6. Apply a per-player rate limit.
-7. Reserve or debit the cost in the same controlled transaction path.
-8. Roll using server-side randomness and the approved odds table.
-9. Create one unique pet record and record the hatch result.
-10. Commit the transaction and publish the result to the client.
+2. Check that the profile is loaded and usable.
+3. Validate the egg key against the approved server catalogue.
+4. Validate the player's own pending stock unit; another player's stock is irrelevant.
+5. Validate the saved last-evaluated UTC hour so reconnecting/server-hopping cannot reroll the same checkpoint.
+6. Check `PolicyService:GetPolicyInfoForPlayerAsync(player)` and `ArePaidRandomItemsRestricted`. If restricted, reject with a clear unavailable message. If policy lookup fails, fail closed.
+7. Validate the selected fixed price (inside its approved D75 band), affordability and inventory capacity.
+8. Apply per-player rate limits.
+9. Use one recoverable transaction for Coins deduction, stock consumption, server-side pet roll, unique pet record and hatch result. It must not debit Coins without granting the result or grant a pet without applying the approved cost.
+10. Commit or durably reserve the operation so a retry returns the original result rather than creating a second hatch.
+11. Replicate the server-confirmed result to the client.
 
-The implementation must define what happens if the grant cannot be committed after the cost is reserved. Do not leave a path where a player pays but receives nothing, or receives a pet without the cost being applied. Keep the mutation non-yielding where possible; if persistence requires asynchronous work, use a transaction/reservation design with recovery.
+Before the player spends Coins, disclose the egg's exact stock probability and all possible final pet outcome percentages. Provide a clearly labelled **Odds** or **Details** control on each purchase/hatch surface. The display and server roll must use the same source table; each egg's pet outcome odds sum to 100%. A stock roll only determines availability, not which pet hatches.
 
-The odds shown to the player must be generated from the exact same configuration used by the server roll. Never maintain a separate UI-only odds table.
+Coin Developer Products can supply the same Coins wallet, so ordinary egg hatching is a Paid Random Item. It must not be treated as exempt because the Egg Shop charges Coins.
 
 ## 4. Duplicate and retry safety
 
@@ -160,15 +164,20 @@ Only after explicit owner approval and using isolated test accounts/configuratio
 ## 9. Acceptance evidence
 
 Do not mark the system complete until:
-- All design decisions above are approved or explicitly marked not applicable.
-- Server-side hatch/equip/income logic is reviewed.
+- D75 tables are imported exactly; each hatch table totals 100%, and stock probabilities/UTC checkpoint rules match Field 13.
+- One fixed price is selected within each approved price band.
+- Server-side stock, hatch, passive, cooldown and equip logic is reviewed.
+- PolicyService restrictions are handled; policy lookup failures fail closed.
+- Every purchase/hatch surface discloses stock and final pet outcome odds before Coins are spent.
+- UI odds and server rolls use the same table.
 - Every client remote has documented validation and rate limiting.
-- Data schema and migrations are reviewed.
-- Duplicate/retry and failure recovery tests pass.
-- Models/rigs/animations are imported and tested.
+- Data schema and any migration are reviewed.
+- Duplicate/retry and failure-recovery tests pass.
+- Owner/modeler assets are supplied and integrated.
 - Mobile performance evidence exists.
-- UI and odds presentation are verified against server config.
-- All remaining risks and skipped tests are reported.
+- Remaining risks and skipped tests are reported.
+
+Design approval never proves code, UI, assets, saves or live behavior are complete.
 
 ## Source trail
 
