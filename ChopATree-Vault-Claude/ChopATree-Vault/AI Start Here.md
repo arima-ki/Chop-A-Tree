@@ -25,7 +25,7 @@ updated: 2026-12-28
 >
 > **Phase 1 service boundary:** seven gameplay services are recorded as saved in the isolated test place at v75, with 16/16 compile checks and 76 MOCK/Edit-harness PASS. This is not Play/LIVE acceptance. The matching full v75 service-source export is not present as one complete repository snapshot; later D69/D70 source deltas are archived separately.
 >
-> **Next map handoff:** modelers provide the neutral blockout, measured area report and required views; the owner approves before detailed modelling. See [[Design/Modeler Handoff/README]], [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]] and [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D70 Plot Expansion Pricing Calculation 2026-12-28]].
+> **Next map handoff:** modelers provide the neutral blockout, measured area report and required views; the owner approves before detailed modelling. See [Modeler Handoff](https://github.com/arima-ki/Chop-A-Tree/blob/main/Design/Modeler%20Handoff/README.md), [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]] and [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D70 Plot Expansion Pricing Calculation 2026-12-28]].
 
 
 
