@@ -2,7 +2,7 @@
 title: Technical Debt Register
 tags: [development, technical-debt]
 created: 2026-12-13
-updated: 2026-12-18
+updated: 2026-12-28
 ---
 
 # Technical Debt Register
@@ -12,7 +12,7 @@ Findings transcribed from [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-1
 | ID | Finding | Severity | Status | Next step |
 |---|---|---|---|---|
 | F2 | Rate-limited calls count as strikes; test estimated about 13 lag stalls in 60 seconds could kick a SwingAxe user | Medium | RESOLVED IN ISOLATED PHASE 1 LOCAL CANDIDATE; MAIN PLACE NOT ADOPTED | Full §7.3 policy is integrated and Studio-verified in the Phase 1 local candidate. Main published PlaceVersion 44 remains untouched. |
-| F3 | Store name `PlayerData` and key prefix `Player_` are production names; Studio flag is current protection | Medium | OPEN / owner approval | Design isolated non-production store naming before live testing |
+| F3 | Store name `PlayerData` and key prefix `Player_` are production names; Studio flag is current protection | Medium | RESOLVED IN ISOLATED TEST-PLACE CANDIDATE (v60 development store names); production adoption not verified | Keep production isolated; verify the exact current test-place Config before any future live test |
 | F5 | Grant atomicity ("validate first, mutate last") is documented but not enforced | Low now | RESOLVED IN CANDIDATE (2026-12-24); not published | ReceiptService rolls back a failing or yielding grant; MOCK tests |
 | F6 | Analytics economy wrapper accepts six Roblox transaction names; game event mapping and additional argument validation incomplete | Low | OPEN | Define mappings and validation when economy events are implemented |
 | F7 | Rate-limit and strike thresholds in Config replicate to clients | Low | OPEN | Review whether values should be server-only |
@@ -24,13 +24,37 @@ Findings transcribed from [[Phase0-Closeout-Dec13|Phase 0 Closeout — 2026-12-1
 Severity is not permission to edit. Assign owner and target phase when prioritized. Reproduce findings against current source before marking them current. Record fixes, tests and regressions in Dev Log.
 
 
+## Current reconciliation — 2026-12-28
+
+This pass reconciles the register against the current repository records and dated test-place evidence. It is **not** a fresh Rustudio source inspection or a production-place audit. The seven Phase 1 services are recorded as saved at test-place v75; D69 planting changes are recorded at v79; D70 Config data is recorded at v80. These are isolated test-place saves, not published production changes. The complete matching v75 service-source set plus Config/Main is not present as one repository snapshot.
+
+### Current implementation blockers
+
+| Area | Current evidence | Remaining debt / acceptance gap |
+|---|---|---|
+| D69 plot capacity | Isolated test-place v79; 8 starting capacity, eight +4 expansions, 40 maximum; 12 PlantingService tests PASS | Purchase transaction and coin deduction are not implemented. PlantReachStuds, plot Models/bounds, planted-tree templates, client UI/preview, six-player contention, mobile performance and LIVE behaviour remain unverified. |
+| D70 expansion prices | Config saved at v80; all 8 prices independently re-derived. GitHub Actions progression run #37 and non-combat run #28 succeeded; run #37's 200-seed report step completed successfully. | Prices remain a calculated candidate pending owner review. No purchase remote, charge, unlock gate, prompt, UI or timer exists. The superseded 3,000,000 × 1.9^n curve must not be reused. |
+| D71 map | Both previous GLBs rejected and removed from the current repository tree. | No new Blender blockout/export has been delivered or approved. Old GLB measurements and anchors are invalid for current production. |
+| Phase 1 service integration | v75 evidence: 16/16 compile and 76 MOCK/Edit-harness PASS | No Play/client transport, six-player contention, real save/rejoin/shutdown, phone performance or LIVE acceptance. |
+
+### CI evidence boundary
+
+The two economy workflows are enabled. The latest recorded D70 progression run (#37) passed its compile, integrity, unit-test and 200-seed report steps; non-combat run #28 also passed. These runs validate the Python calculation/model code on the D70 branch. They do not verify Rustudio gameplay, DataStore persistence, purchases, production Config or live player behaviour. The current main commit has no combined commit-status entries in the inspected GitHub status endpoint.
+
+### Register handling
+
+- Keep candidate-only fixes labelled as candidate-only; do not describe them as production-adopted.
+- Keep OPEN findings open when the current source or required runtime evidence is unavailable.
+- Do not delete the archived backup instances under N3 without a new exact inspection and owner approval.
+- No Roblox code, place, profile, DataStore, live setting or asset was changed by this register update.
+
 ## Phase 1 readiness findings (2026-12-17)
 
 | ID | Finding | Severity | Status | Next step |
 |---|---|---|---|---|
-| P1-A1 | Parked imported meshes/textures contain `rbxtemp://rustudio/import/...` references; Output reports these are not persistent local/cloud asset IDs and placeholders appear. | Blocker for visual integration | OPEN — observed in main-place v44 | Reimport/upload required assets with persistent Roblox IDs; create a manifest and verify visual load before use. Preserve parked originals until rollback evidence exists. |
-| P1-A2 | Main published PlaceVersion 44 has no integrated map in Workspace; official 3D map integration belongs to Claude #3. | Blocker for Phase 1 world integration | OPEN — observed v44 | Obtain approved map integration and verify player-scale paths, biome bounds, lobby safe zone, entrance strip, plot, station, seed-machine and delivery anchors. |
-| P1-A3 | Main v44 has no Phase 1 gameplay services or client HUD/input scripts in the inspected Server/StarterGui/StarterPlayer containers. | High | OPEN — audit baseline | Implement in an isolated candidate after world anchors and asset IDs are stable; do not attach to production boot prematurely. |
+| P1-A1 | Parked imported meshes/textures contain `rbxtemp://rustudio/import/...` references; Output reports these are not persistent local/cloud asset IDs and placeholders appear. | Blocker for visual integration | OPEN — historical v44 observation; D71 retires the old map GLBs but does not prove Studio asset cleanup or new persistent IDs | Re-audit only after the new owner/modeler assets are supplied; require persistent IDs, manifest and visual-load evidence. Preserve any rollback originals until approved. |
+| P1-A2 | Main published PlaceVersion 44 has no integrated map in Workspace; the earlier GLB-first integration route was retired by D71. | Blocker for Phase 1 world integration | SUPERSEDED BY D71 — old GLB-first path rejected; new map blockout still not delivered | Follow Modeler Handoff v1.7: neutral blockout, measured area report and required views for owner approval before detailed modelling or import. |
+| P1-A3 | Main v44 has no Phase 1 gameplay services or client HUD/input scripts in the inspected Server/StarterGui/StarterPlayer containers. | High | PARTIAL — seven server services saved in isolated test-place v75; no client HUD/input or full matching source export in main | Continue only against approved assets/interfaces; export the exact current service set and complete Play/client integration before acceptance. Production adoption is not verified. |
 | P1-A4 | Original `Net.process` routed every token-bucket overage through `reject`; Game Bible v1.1 §7.3 requires drops/logging and strikes only above 3× allowed rate. | High — remote reliability/security | IMPLEMENTED + STUDIO VERIFIED in isolated Phase 1 local candidate; not adopted in main experience | The Phase 1 local candidate contains the policy and its regression suite. Evidence: full Phase 0 suite 170 PASS/0 FAIL/11 SKIP, dedicated Net policy 18/18 PASS, 23/23 source compiles, and client/server transport PASS. Main published PlaceVersion 44 remains untouched. |
 | P1-A5 | Main v44 `Data.newTemplate` includes `encyclopedia`, omits `treeIndex`, and Config profile version is 1; §7.2 specifies Tree Index persistence. | High — persistence/schema | PARTIAL — v1→v2 migration implemented in Phase 1 local candidate; legacy conversion pending; main v44 unchanged | Migration creates `treeIndex`/`petIndex`, preserves any legacy `encyclopedia` value unchanged, validates before writing, and runs before Reconcile. Do not inspect production profiles. Verify exact legacy shape with a non-production fixture before writing a conversion adapter or adopting to live. |
 

@@ -1,29 +1,32 @@
-> [!important] 2026-12-27 — Current repository status after PR #94
-> The D60-D68 specification synchronization and D68 naming updates are merged into `main` through [PR #94](https://github.com/arima-ki/Chop-A-Tree/pull/94), merge commit `4a4daa2a293050abe5b46837bbeb25d1d9b12bd3`. The earlier note below that puts specification synchronization first is now a completed historical work order, not a pending task.
+> [!important] 2026-12-28 — Current repository status after PR #103
+> PR #103's repository and Obsidian navigation improvements are merged. The verified current `main` commit is `67b5f35e47939019f7a3277c7b47a48dfa6f23c3`. The canonical Obsidian vault remains `ChopATree-Vault-Claude/ChopATree-Vault/`; existing paths were preserved.
 >
-> For modelers and visual contributors, start with [[Design/Modeler Handoff/README]]. It identifies the canonical Master Guide/Field specifications, current names, available binary references and missing asset briefs. Owner/modelers still own every visual asset under D38.
+> **Current design authority:** Nugget Concept Master Guide v1.4 and latest owner-approved Decisions. D71 rejects both previous map GLBs and requires a completely new map from a clean Blender scene under Modeler Handoff v1.7. Both GLBs are absent from the current repository tree. No new blockout or export has been delivered or approved.
 >
-> **Implementation boundary:** v75 Phase 1 services are recorded as saved, compiled and MOCK/Edit-harness-tested, but the seven service files and current Config/Main have not been exported to GitHub as a matching source snapshot. No Play/LIVE/asset-integration acceptance is claimed.
+> **Current plot/economy status:** D69 sets 8 starting planted trees, eight +4 expansions and a 40-tree maximum with free placement. D70's eight expansion prices are a calculated candidate pending owner review; no purchase process is implemented.
 >
-> **Public-repository licence warning:** the public repo includes a partial LihFolk source mirror. The included LihFolk license notices restrict redistribution of its notes/skills in whole or substantial part without written permission. The project's mirror statement is not independent proof of third-party rights. Do not mirror more of that source or create derivative knowledge packs until the owner confirms the required rights/permission.
+> **External AI knowledge:** the four original source libraries remain in Dropbox. PR #101 removed raw source copies from the current Git tree. The retained `05 Reference Library/LihFolk Vault V2` folder contains Chop A Tree-specific standards, compatibility records and knowledge-application crosswalks, not the wholesale source libraries. Historical Git objects remain in earlier commits; no history rewrite was performed.
 
 ---
 title: AI Start Here
 tags: [process, ai, handoff]
 created: 2026-12-13
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # AI Start Here — Chop A Tree
 
-> [!important] 2026-12-27 — Current owner work-order priority: specification synchronization first
-> The owner has placed a full specification synchronization and finalization pass ahead of further implementation. Reconcile Master Guide v1.4, Decisions D60-D62, Conflicts and Superseded, Systems, Content Registry, Field Directory, Economy/Technical Architecture, and active work orders. The latest approved spawn system uses an independent per-biome vacancy timer and a fixed weighted pool of Common, Uncommon, Rare, Legendary, Mythical, Secret or Colossal Event. Exact per-biome delays and probabilities remain OPEN; the 15-second example is not final.
+> [!important] 2026-12-28 — Current work and implementation boundaries
+> **D71 map reset:** use only the clean Blender-scene workflow in Modeler Handoff v1.7. The next map milestone is a neutral blockout, measured area report and required views for owner approval. Detailed modelling waits for that approval. Do not reuse either retired GLB's geometry, coordinates, node names, anchors or measurements.
 >
-> The preceding 2026-12-27 PlotService → Tree/Chop → Carry/Bat → Planting/Income service sequence was saved in isolated test-place version 75 and is documented in the gameplay-services evidence report. It is MOCK/Edit evidence, not full Play/live acceptance. The tree-spawn scheduler remains fail-closed until per-biome numbers and owner/modeler spawn interfaces exist.
+> **D69 plot capacity:** the isolated test-place candidate records 8 starting trees, eight +4 upgrades and 40 maximum, with free placement. PlaceVersion 79 was saved in Edit mode; 12 PlantingService tests passed. No Play or LIVE acceptance is claimed.
 >
-> **Economy Engineering remains PAUSED / NOT ACCEPTED**, not cancelled. The 2026-12-25 economy-first work order and prior calculation reports remain historical/currently paused scope; D60-D62 and the current owner's specification-sync priority supersede affected assumptions. No production implementation, product activation, live DataStore, publishing, purchase or Robux-spend authority is implied.
+> **D70 expansion prices:** the candidate schedule is 240K, 240K, 90M, 110M, 23B, 4.1T, 700T and 790T. Config data was saved in test-place PlaceVersion 80. The latest recorded progression and non-combat CI runs (#37 and #28) passed, including the 200-seed model-report step. Prices remain pending owner review; no buying flow is implemented.
 >
-> See [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/Specification Synchronization Audit 2026-12-27]], [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]] and [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Engineering Foundation|Economy Engineering Foundation]].
+> **Phase 1 service boundary:** seven gameplay services are recorded as saved in the isolated test place at v75, with 16/16 compile checks and 76 MOCK/Edit-harness PASS. This is not Play/LIVE acceptance. The matching full v75 service-source export is not present as one complete repository snapshot; later D69/D70 source deltas are archived separately.
+>
+> **Next map handoff:** modelers provide the neutral blockout, measured area report and required views; the owner approves before detailed modelling. See [Modeler Handoff](https://github.com/arima-ki/Chop-A-Tree/blob/main/Design/Modeler%20Handoff/README.md), [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]] and [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D70 Plot Expansion Pricing Calculation 2026-12-28]].
+
 
 
 > [!warning] Historical checkpoint — 2026-12-21 owner design revision (superseded by D60-D62 and the 2026-12-27 synchronization)
@@ -39,13 +42,12 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 
 ## Authority and roles
 
-- Owner is project director and final authority.
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole active design authority. Older Master Guide snapshots and the v0.3 PDF are not active workflow inputs.
-- **Codex** is the primary end-to-end engineering executor for assigned tasks: architecture/planning, code writing, GitHub repository edits, Rustudio operation when connected, testing, verification and documentation.
-- **ChatGPT** provides independent technical review, QA and oversight; do not write the same task concurrently with Codex.
-- **Claude** can provide an assigned architecture/design/review second opinion. Under the 2026-12-25 Economy Engineering work order, Claude was assigned to derive and document technical formulas, conversions, numerical tables and isolated simulations after closing the in-progress backend review. That work order is now PAUSED / NOT ACCEPTED behind the completed specification synchronization; it is not the current execution priority. This scoped assignment does not authorize gameplay implementation. Assume regular Claude only; do not assume Claude Code, terminal or Studio access.
-- The role assignment does not grant external GitHub permissions or Rustudio access. Verify actual accounts, tool connections and session access before claiming capability.
-- One active writer per task. Only one AI edits the live Rustudio place at a time.
+- The owner is project director and final authority over game design, scope, approvals and production changes.
+- **Claude:** architecture, planning, code construction and independent technical opinions when assigned. Assume regular Claude only; do not assume Claude Code, terminal or autonomous editing.
+- **ChatGPT:** independent review, debugging, QA, verification and technical/repository work directly delegated by the owner. Use connected GitHub or Rustudio tools only when actually available; never claim unconfirmed access or test results.
+- The owner may assign another agent. Confirm its actual permissions and avoid parallel edits.
+- **One active writer per task.** Do not have multiple agents edit the same files or live Rustudio place concurrently. An agent's role does not grant permission to publish or change production settings.
+- The owner operates Roblox development through Rustudio on Android/mobile. Do not assume desktop Studio, a PC, terminal or local IDE.
 
 ## Game knowledge navigation
 
@@ -54,7 +56,17 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 - Do not move test plans, approvals, source archives, test harnesses or evidence into Game Knowledge.
 - Phase 0 already has its own nested batch/evidence/source/rollback structure. Preserve it.
 
-## Current implementation status (2026-12-19)
+## Current implementation and verification status — 2026-12-28
+
+- **Phase 0:** the isolated test-place regression record at v69 reports 279 PASS / 0 FAIL / 12 LIVE-ONLY SKIP. Phase 0 is not fully accepted; skipped live-only cases remain unverified.
+- **Phase 1 services:** PlotService, TreeService, ChopService, CarryService, BatService, PlantingService and IncomeService were saved in the isolated test place at v75. Evidence records 16/16 affected modules compiled and 76 MOCK/Edit-harness PASS / 0 FAIL / 0 SKIP. No client/server Play test, six-player contention, real profile save/rejoin/shutdown, mobile performance or LIVE test is claimed.
+- **D69 planting capacity:** the isolated test-place update was saved at v79. Capacity states are 8/12/16/20/24/28/32/36/40; PlantingService tests report 12 PASS / 0 FAIL. Real planting remains fail-closed while approved reach and owner/modeler plot/tree assets are absent.
+- **D70 pricing candidate:** the data-only price schedule was saved in Config at v80. Rustudio independently matched all eight prices. Python compile, 62 integrity checks, 68 repository unit tests and the later 200-seed progression report passed in the recorded GitHub Actions runs. The price schedule is still a candidate pending owner review. No buying flow or UI was implemented.
+- **D71 map:** both old GLBs are rejected and removed from the current tree. A new clean Blender scene is required; no new blockout, export, import or runtime integration is verified.
+- **Repository/source boundary:** the v75 seven-service source set plus matching Config/Main has not been exported as one complete snapshot on `main`. D69 and D70 source deltas are separately archived. Repository documentation and isolated test-place evidence do not prove production adoption.
+- **Production boundary:** the latest records describe isolated test-place saves, not publication. Do not infer a production update from a test-place save or CI pass.
+
+## Historical Phase 0 / early Phase 1 implementation snapshot — 2026-12-19
 
 - Production place: ChopATree, PlaceId `99568640958553`, UniverseId `10781856284`. Do not open or publish it without a specific approved task.
 - Isolated Phase 0 test place: PlaceId `122381743902063`, UniverseId `10787052135`.

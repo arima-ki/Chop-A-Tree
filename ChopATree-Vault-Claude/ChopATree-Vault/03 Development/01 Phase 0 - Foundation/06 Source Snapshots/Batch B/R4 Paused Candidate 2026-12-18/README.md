@@ -21,7 +21,7 @@ Captured from the active Rustudio Edit DataModel on 2026-12-18 after the R4 shut
 
 ## Snapshot relationship
 
-- This folder is separate from [[Batch B/R4 Candidate/]].
+- This folder is separate from the [baseline R4 source snapshot](https://github.com/arima-ki/Chop-A-Tree/tree/main/ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/01%20Phase%200%20-%20Foundation/06%20Source%20Snapshots/Batch%20B/R4%20Candidate).
 - The original `R4 Candidate` folder remains the baseline candidate snapshot from the R4 preparation branch.
 - These `R4 Current` files capture the later shutdown-deferral changes actually present in Rustudio at pause.
 - Do not overwrite either archive. Compare these five files against both the baseline R4 source and a fresh Rustudio read before continuing.
