@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Trees and Specimens
 tags: [game, field, trees, specimens, rarity, mutations]
-updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D39, D49, D56-D64 and D68
+updated: 2026-12-28
+authority: Master Guide v1.4; Decisions D39, D49, D56-D64, D68 and D71
 ---
 
 # Field 03 — Trees and Specimens
