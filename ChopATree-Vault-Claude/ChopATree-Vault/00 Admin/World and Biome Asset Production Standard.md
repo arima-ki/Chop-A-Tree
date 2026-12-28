@@ -81,7 +81,7 @@ Each plot starts with 8 planted-tree positions and receives eight sequential exp
 | Expansion 7 | 36 | Reserve room for 4 additional trees |
 | Expansion 8 | 40 | Final maximum footprint; no later expansion assumed |
 
-The eight expansions are logical capacity steps, **not a prescribed shape or a claim that the plot must grow in a particular direction**. The map/modeler must propose a coherent physical arrangement for the four newly available planting positions at each step. Prefer a planned, readable sequence of adjoining expansion modules rather than scattered isolated pockets. The exact direction, shape, dimensions, tree spacing and expansion presentation remain OPEN until checked against the repaired GLB and owner-approved modeler layout.
+The eight expansions are logical capacity steps, **not a prescribed shape or a claim that the plot must grow in a particular direction**. The map/modeler must propose a coherent physical arrangement for the four newly available planting positions at each step. Prefer a planned, readable sequence of adjoining expansion modules rather than scattered isolated pockets. The exact direction, shape, dimensions, tree spacing and expansion presentation remain OPEN until checked against the new clean Blender blockout, supplied gameplay-tree bounds and owner-approved modeler layout. Neither retired GLB may be used as a measurement source.
 
 ### Separation between neighboring plots
 
@@ -98,7 +98,7 @@ Before accepting the plot blockout, record for each `Plot_01`–`Plot_06`: plot 
 
 Show the six plots in both starting and fully expanded states in the modeler handoff. The final-state check must include 6 × 40 = **240 potential planted-tree positions** across the server, plus player movement and required interactions. This is a worst-case design capacity, not a claim that all 240 trees are currently implemented or measured in performance tests.
 
-**No exact stud spacing is approved by this section.** Derive it from the repaired map scale, supplied tree model bounds, player/avatar clearance, path widths and measured collision. Record the proposed dimensions and get owner approval before treating them as final visual-layout decisions.
+**No exact stud spacing is approved by this section.** Derive it from the new owner-approved Blender blockout, supplied tree model bounds, player/avatar clearance, path widths and measured collision. Do not reuse dimensions or coordinates from the retired GLBs. Record the proposed dimensions and get owner approval before treating them as final visual-layout decisions.
 
 
 - Spawn should face a clear centrepiece or immediately understandable next action.
