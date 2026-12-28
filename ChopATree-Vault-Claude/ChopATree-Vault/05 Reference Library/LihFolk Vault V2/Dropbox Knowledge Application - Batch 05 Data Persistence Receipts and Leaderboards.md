@@ -1,6 +1,6 @@
 # Dropbox Knowledge Application — Batch 05: Data, Persistence, Receipts and Leaderboards
 
-**Status:** Original Chop A Tree engineering crosswalk, paired with the path-preserving Data and Persistence source mirror.
+**Status:** Original Chop A Tree engineering crosswalk. Source notes remain in the owner's Dropbox; raw copies are removed from this repository by the 2026-12-28 cleanup branch.
 **Date:** 2026-12-26.
 **Source section:** LihFolk Vault V2 / AI Agent Knowledge / 04 Data and Persistence.
 **Game design authority:** Nugget Concept Master Guide v1.4.
@@ -10,11 +10,11 @@
 > [!important] Design / candidate / verification boundary
 > Master Guide v1.4 defines the intended schema and purchase rules. GitHub also stores isolated Phase 0/Phase 1 candidate source snapshots. A candidate file in the repository is not proof that the corresponding ModuleScript is installed in the current Roblox place, started by Main, saved in Rustudio, cloud-saved or published. Verify the actual target place before integrating any of this.
 
-## 1. Source transfer status
+## 1. Dropbox source coverage
 
-The source section contains 15 notes. Twelve were added in this batch; three were already mirrored in Batch 02.
+The external Dropbox source section contains 15 notes at `/AI Agent Knowledge/04 Data and Persistence/` in the recorded inventory. Those source files are not stored in this repository after the 2026-12-28 cleanup. Use the [owner's Dropbox source folders](https://www.dropbox.com/scl/fo/2i2s8wk3r6hdmb371pn2n/APDoeh2SPNR3D-6W8lInv4s?rlkey=248leeo603cobtx72pc8uz9id&st=pwysyp9v&dl=0) to retrieve the original notes. This document preserves the Chop A Tree-specific engineering crosswalk, not a copy of those source notes.
 
-**Newly mirrored in this batch:**
+**Source notes referenced by this crosswalk:**
 - `Trading Systems Without Duplication.md`
 - `MemoryStore Service.md`
 - `Purchase Data and Receipts.md`
@@ -28,12 +28,12 @@ The source section contains 15 notes. Twelve were added in this batch; three wer
 - `HttpService and External APIs.md`
 - `Player Privacy and Data Deletion.md`
 
-**Already mirrored:**
+**Other source notes in the same Dropbox section:**
 - `Data Loss Prevention and Recovery.md`
 - `Data Schema Design and Migrations.md`
 - `Saving Correctly - Autosave and BindToClose.md`
 
-All 15 paths are present under the matching source-relative directory. Five representative files from this batch were fetched back from GitHub and compared to the Dropbox extracted text; the checked samples were identical. The remaining successful writes are confirmed by GitHub commit responses, not by individual byte-level comparisons.
+The file names above identify the original Dropbox source notes; they are not repository paths. Any historical GitHub mirror/transfer checks from the 2026-12-26 batch are superseded by this cleanup. The original Dropbox files remain untouched.
 
 ## 2. Chop A Tree's authoritative profile contract
 
@@ -227,7 +227,7 @@ This batch does not authorize a profile migration, production DataStore access, 
 
 ## 12. Source references
 
-All paths are relative to `05 Reference Library/LihFolk Vault V2/AI Agent Knowledge/`:
+All paths are relative to `Dropbox /AI Agent Knowledge/`:
 
 - `04 Data and Persistence/DataStore Fundamentals.md`
 - `04 Data and Persistence/Session Locking and Profile Libraries.md`
@@ -254,6 +254,6 @@ Project references:
 
 ## 13. Verification limits
 
-This is a documentation/reference batch. The 12 missing source notes were fetched and written to matching relative GitHub paths. Five representative files were fetched back and text-compared successfully. The original source files' binary byte identity is not claimed.
+This began as a documentation/reference batch on 2026-12-26. Its historical transfer notes described 12 source notes written to matching GitHub paths and five representative text comparisons. The 2026-12-28 cleanup branch removes those raw source copies; the original Dropbox files remain untouched.
 
 No Rustudio place, runtime script, production DataStore, player profile, receipt, purchase, live config, asset or published experience was changed. No Studio tests, live persistence tests, cross-server tests, real ProcessReceipt tests or leaderboard integration tests were run in this batch.

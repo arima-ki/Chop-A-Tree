@@ -2,11 +2,31 @@
 title: Dropbox AI Library Audit Status
 tags: [ai, research, audit, external-knowledge]
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-28
 status: partial
 ---
 
 # Dropbox AI Library Audit Status
+
+## Repository mirror removal — 2026-12-28
+
+**Status:** Prepared on review branch `chore/remove-external-ai-library-mirrors-2026-12-28`; pending PR review and merge. This does not change `main` yet.
+
+The four source collections remain available in the owner's Dropbox. Current Dropbox metadata confirmed these four folders are present:
+
+- `/AI Agent Knowledge` — 52,061,121 bytes.
+- `/AI Agent Skills` — 3,117,062 bytes.
+- `/AI Agent Vault` — 3,162,214 bytes.
+- `/Complete Agent Optimization` — 5,215,385 bytes.
+
+The cleanup removes three populated raw-source subfolders from the current Git tree: **348 files / 8,302,142 bytes**. The `AI Agent Skills` path had no tracked files or folder entries in the inspected tree, so there was no Git content to delete from that path. It remains an external Dropbox source.
+
+The cleanup retains the original Chop A Tree-specific standards, compatibility register, knowledge-application crosswalks, AI Start Here, and the source integration standard. The historical 2026-12-25 inventory and transfer records below describe earlier states and are not the current repository tree.
+
+**Not changed:** Dropbox originals; Roblox place or scripts; production DataStores/profiles; live configuration; assets outside these raw knowledge folders; or game-design decisions.
+
+**Git history:** no history rewrite is included. Deleted source blobs remain in earlier commits. The byte reduction applies to the new branch's current tree and the latest archive after merge, not necessarily to a full historical clone.
+
 
 ## Scope
 

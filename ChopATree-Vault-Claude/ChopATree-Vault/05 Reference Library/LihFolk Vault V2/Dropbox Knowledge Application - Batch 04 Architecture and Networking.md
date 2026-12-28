@@ -1,6 +1,6 @@
 # Dropbox Knowledge Application — Batch 04: Architecture and Networking
 
-**Status:** Original Chop A Tree engineering crosswalk, paired with a path-preserving source-note mirror.
+**Status:** Original Chop A Tree engineering crosswalk. Source notes remain in the owner's Dropbox; raw copies are removed from this repository by the 2026-12-28 cleanup branch.
 **Date:** 2026-12-26.
 **Source authority:** LihFolk Vault V2, section 03 Architecture and Networking.
 **Game design authority:** Nugget Concept Master Guide v1.4.
@@ -10,9 +10,9 @@
 > [!important] Evidence boundary
 > This document translates reference knowledge into Chop A Tree requirements. It does not claim that Phase 1 gameplay systems are implemented or tested. The latest repository Script Registry records Phase 0 foundation candidates and historical place audits; the 2026-12-17 production-place inventory found no Phase 1 gameplay scripts or client controllers. Reinspect the actual target place before implementation.
 
-## 1. Source notes mirrored
+## 1. Dropbox source coverage
 
-All 18 source notes in `AI Agent Knowledge/03 Architecture and Networking/` are now represented under the same relative paths in this reference library. The earlier Batch 02 mirror already contained `RemoteEvents RemoteFunctions and Unreliable Remotes.md`; this batch added the remaining 17.
+The external Dropbox source section is `/AI Agent Knowledge/03 Architecture and Networking/` (18 source notes in the 2026-12-26 inventory). These source files are not stored in this repository after the 2026-12-28 cleanup. Use the [owner's Dropbox source folders](https://www.dropbox.com/scl/fo/2i2s8wk3r6hdmb371pn2n/APDoeh2SPNR3D-6W8lInv4s?rlkey=248leeo603cobtx72pc8uz9id&st=pwysyp9v&dl=0) to retrieve the original notes. This document preserves the Chop A Tree-specific engineering crosswalk, not a copy of those source notes.
 
 The section covers:
 
@@ -22,7 +22,7 @@ The section covers:
 - Server lifecycle, project bootstrapping and cross-server messaging.
 - Framework selection, Entity Component Systems, and anti-cheat.
 
-Five representative files were fetched back from GitHub and compared with their Dropbox extracted text; all five matched exactly. The other successful writes are confirmed by GitHub commit responses. This verifies extracted text transfer for the checked samples, not byte-level identity of the original Dropbox files.
+Historical transfer verification from the 2026-12-26 batch is superseded by the repository cleanup: the raw source-note copies have been removed from the current review-branch tree. The Dropbox originals were not modified.
 
 ## 2. Chop A Tree trust boundaries
 
@@ -166,7 +166,7 @@ Label evidence `MOCK`, `STUDIO` or `LIVE`; use PASS, FAIL, PARTIAL, SKIP or UNVE
 
 ## 12. Source notes
 
-All paths below are relative to `05 Reference Library/LihFolk Vault V2/AI Agent Knowledge/`:
+All paths below are relative to `Dropbox /AI Agent Knowledge/`:
 
 - `03 Architecture and Networking/Client-Server Model.md`
 - `03 Architecture and Networking/Server Authority and Validation.md`
