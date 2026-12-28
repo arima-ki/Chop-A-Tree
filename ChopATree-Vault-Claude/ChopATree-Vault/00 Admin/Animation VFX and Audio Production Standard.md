@@ -175,7 +175,7 @@ Use these standards where relevant to:
 - Rare mutation, pickup and event presentation.
 - UI feedback and non-gameplay sound.
 
-The approved 0.6-second chopping swing cadence and server-side damage formulas remain game rules; a clip must be authored to fit those rules, not used to change them. Tree-growth visuals must preserve the approved bottom-to-top layered growth behaviour. Do not invent new combat, pet abilities, VFX rarity tiers or audio feedback mechanics without owner approval.
+The approved 0.6-second chopping swing cadence and server-side damage formulas remain game rules; a clip must be authored to fit those rules, not used to change them. Tree-growth presentation must follow D77: a Pre-planted Seed begins growing immediately after successful Watering Pot use, and the presentation communicates the size rolled at that moment. The former bottom-to-top layered-slice behavior is rejected; no top-to-bottom layered-slice system is approved. Exact reveal sequence, duration and easing remain owner/modeler decisions. Do not invent new combat, pet abilities, VFX rarity tiers or audio feedback mechanics without owner approval.
 
 ## Source note
 
