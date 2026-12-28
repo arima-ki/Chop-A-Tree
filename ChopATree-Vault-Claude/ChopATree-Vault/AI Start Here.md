@@ -16,14 +16,17 @@ updated: 2026-12-28
 
 # AI Start Here — Chop A Tree
 
-> [!important] 2026-12-27 — Current owner work-order priority: specification synchronization first
-> The owner has placed a full specification synchronization and finalization pass ahead of further implementation. Reconcile Master Guide v1.4, Decisions D60-D62, Conflicts and Superseded, Systems, Content Registry, Field Directory, Economy/Technical Architecture, and active work orders. The latest approved spawn system uses an independent per-biome vacancy timer and a fixed weighted pool of Common, Uncommon, Rare, Legendary, Mythical, Secret or Colossal Event. Exact per-biome delays and probabilities remain OPEN; the 15-second example is not final.
+> [!important] 2026-12-28 — Current work and implementation boundaries
+> **D71 map reset:** use only the clean Blender-scene workflow in Modeler Handoff v1.7. The next map milestone is a neutral blockout, measured area report and required views for owner approval. Detailed modelling waits for that approval. Do not reuse either retired GLB's geometry, coordinates, node names, anchors or measurements.
 >
-> The preceding 2026-12-27 PlotService → Tree/Chop → Carry/Bat → Planting/Income service sequence was saved in isolated test-place version 75 and is documented in the gameplay-services evidence report. It is MOCK/Edit evidence, not full Play/live acceptance. The tree-spawn scheduler remains fail-closed until per-biome numbers and owner/modeler spawn interfaces exist.
+> **D69 plot capacity:** the isolated test-place candidate records 8 starting trees, eight +4 upgrades and 40 maximum, with free placement. PlaceVersion 79 was saved in Edit mode; 12 PlantingService tests passed. No Play or LIVE acceptance is claimed.
 >
-> **Economy Engineering remains PAUSED / NOT ACCEPTED**, not cancelled. The 2026-12-25 economy-first work order and prior calculation reports remain historical/currently paused scope; D60-D62 and the current owner's specification-sync priority supersede affected assumptions. No production implementation, product activation, live DataStore, publishing, purchase or Robux-spend authority is implied.
+> **D70 expansion prices:** the candidate schedule is 240K, 240K, 90M, 110M, 23B, 4.1T, 700T and 790T. Config data was saved in test-place PlaceVersion 80. The latest recorded progression and non-combat CI runs (#37 and #28) passed, including the 200-seed model-report step. Prices remain pending owner review; no buying flow is implemented.
 >
-> See [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/Specification Synchronization Audit 2026-12-27]], [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/Phase 1 Gameplay Services Implementation Evidence 2026-12-27]] and [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Engineering Foundation|Economy Engineering Foundation]].
+> **Phase 1 service boundary:** seven gameplay services are recorded as saved in the isolated test place at v75, with 16/16 compile checks and 76 MOCK/Edit-harness PASS. This is not Play/LIVE acceptance. The matching full v75 service-source export is not present as one complete repository snapshot; later D69/D70 source deltas are archived separately.
+>
+> **Next map handoff:** modelers provide the neutral blockout, measured area report and required views; the owner approves before detailed modelling. See [[Design/Modeler Handoff/README]], [[03 Development/Phase Tracker|Phase Tracker]], [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D69 Plot Capacity Implementation Evidence 2026-12-28]] and [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D70 Plot Expansion Pricing Calculation 2026-12-28]].
+
 
 
 > [!warning] Historical checkpoint — 2026-12-21 owner design revision (superseded by D60-D62 and the 2026-12-27 synchronization)
@@ -39,13 +42,12 @@ Mandatory entry point for every AI account. This is navigation, not a replacemen
 
 ## Authority and roles
 
-- Owner is project director and final authority.
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole active design authority. Older Master Guide snapshots and the v0.3 PDF are not active workflow inputs.
-- **Codex** is the primary end-to-end engineering executor for assigned tasks: architecture/planning, code writing, GitHub repository edits, Rustudio operation when connected, testing, verification and documentation.
-- **ChatGPT** provides independent technical review, QA and oversight; do not write the same task concurrently with Codex.
-- **Claude** can provide an assigned architecture/design/review second opinion. Under the 2026-12-25 Economy Engineering work order, Claude was assigned to derive and document technical formulas, conversions, numerical tables and isolated simulations after closing the in-progress backend review. That work order is now PAUSED / NOT ACCEPTED behind the completed specification synchronization; it is not the current execution priority. This scoped assignment does not authorize gameplay implementation. Assume regular Claude only; do not assume Claude Code, terminal or Studio access.
-- The role assignment does not grant external GitHub permissions or Rustudio access. Verify actual accounts, tool connections and session access before claiming capability.
-- One active writer per task. Only one AI edits the live Rustudio place at a time.
+- The owner is project director and final authority over game design, scope, approvals and production changes.
+- **Claude:** architecture, planning, code construction and independent technical opinions when assigned. Assume regular Claude only; do not assume Claude Code, terminal or autonomous editing.
+- **ChatGPT:** independent review, debugging, QA, verification and technical/repository work directly delegated by the owner. Use connected GitHub or Rustudio tools only when actually available; never claim unconfirmed access or test results.
+- The owner may assign another agent. Confirm its actual permissions and avoid parallel edits.
+- **One active writer per task.** Do not have multiple agents edit the same files or live Rustudio place concurrently. An agent's role does not grant permission to publish or change production settings.
+- The owner operates Roblox development through Rustudio on Android/mobile. Do not assume desktop Studio, a PC, terminal or local IDE.
 
 ## Game knowledge navigation
 
