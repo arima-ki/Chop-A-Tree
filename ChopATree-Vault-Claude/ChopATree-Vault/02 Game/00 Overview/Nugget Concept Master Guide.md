@@ -474,7 +474,7 @@ The effective multiplier applies only to Speed Points earned per completed one-s
 
 Random eggs bought with in-game currency that can also be purchased with Robux are Paid Random Items. Existing Coin Developer Products therefore make the ordinary coin-priced Egg Shop a paid-random system, even though eggs are not sold directly for Robux. The approved design retains existing Coins and does not add another currency.
 
-1. **Numeric disclosure:** before Coins are spent, disclose the stocked egg's exact stock chance and every possible final pet outcome with its numerical percentage. Each hatch table totals 100%. Provide a clearly labelled **Odds** or **Details** control on every applicable purchase/hatch surface.
+1. **Numeric disclosure:** before Coins are spent, disclose the stocked egg's exact stock chance and every possible final pet outcome with its numerical percentage. Final outcomes include whether a non-Secret pet receives a bonus trait and which compatible trait it receives; selection weights among Quickened, Focused, Resonant and Lasting must be specified before implementation. Each complete hatch-outcome table must total 100%. Provide a clearly labelled **Odds** or **Details** control on every applicable purchase/hatch surface.
 2. **One source of truth:** displayed odds and the server hatch roll read the same server-owned data.
 3. **Restricted users:** the server checks `PolicyService:GetPolicyInfoForPlayerAsync()` and honors `ArePaidRandomItemsRestricted`. If true, hide/disable the egg interaction and reject requests with a clear unavailable message. If policy lookup fails, fail closed.
 4. **Trading:** pet trading is not approved. A future pet-trading feature needs separate owner approval and the `IsPaidItemTradingAllowed` gate.
@@ -655,7 +655,7 @@ The price bands are 10–30 minutes of one matching-tier Common Small tree's pas
 
 **Currency/compliance:** existing Coins only, no second currency. Coin Developer Products make ordinary egg hatching a Paid Random Item. Stock and hatch odds must be disclosed, and PolicyService must block restricted accounts. No direct Robux egg sale or paid hatch modifiers.
 
-**Still OPEN / not implementation-ready:** one fixed price within each approved band; maximum equipped pets; inventory capacity/overflow; duplicate handling; hatch presentation/duration; mutation-passive pre-growth target-state and later Tree Index event; Egg Shop UI and visual assets. Owner/modelers supply visuals. No new seed-growth trigger is approved.
+**Still OPEN / not implementation-ready:** one fixed price within each approved band; selection weights among Quickened, Focused, Resonant and Lasting (the PDF approves the chance of receiving one bonus trait but does not specify the chance distribution between trait types); maximum equipped pets; inventory capacity/overflow; duplicate handling; hatch presentation/duration; mutation-passive pre-growth target-state and later Tree Index event; Egg Shop UI and visual assets. Owner/modelers supply visuals. No new seed-growth trigger is approved.
 
 **Separate event category:** Bloodmoon Egg remains separate under D74; its acquisition, price, stock, event-pet roster and hatch odds remain OPEN.
 
@@ -835,7 +835,7 @@ D34–D38 remain active only to the extent not superseded: six fixed plots, six-
 | Item | Current status | Boundary |
 |---|---|---|
 | Ordinary Egg Shop price bands, stock odds, 30-pet roster, hatch odds and passive design | APPROVED by D75 | Existing Coins only. One fixed price per band and implementation remain separate tasks. |
-| Ordinary egg/pet implementation inputs | PARTLY OPEN | Max equipped pets, inventory/overflow, duplicate handling, hatch presentation/duration and mutation-passive target/Index integration remain open. |
+| Ordinary egg/pet implementation inputs | PARTLY OPEN | Bonus-trait selection weights among Quickened, Focused, Resonant and Lasting; max equipped pets; inventory/overflow; duplicate handling; hatch presentation/duration; and mutation-passive target/Index integration remain open. The approved PDF gives the chance of receiving any bonus trait but does not weight the four trait types. |
 | Paid-random disclosure and eligibility | REQUIRED before implementation | Coin packs supply the same Coins used for eggs. Disclose stock and hatch odds; PolicyService gate; restricted accounts blocked; lookup failure fails closed. |
 | Egg Shop UI and egg/pet assets | NOT APPROVED / owner-modeler work | Building placement is approved; interface/layout and all egg/pet visuals/models/animations remain owner/modeler-supplied. |
 | Bloodmoon first-release event | APPROVED SCOPE / OPEN DETAIL | Event-only weather, Bloodmoon Egg and multiple exclusive pets; timing, rules, prices, odds, roster and rewards remain open under D74. |
