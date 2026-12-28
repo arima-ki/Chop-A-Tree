@@ -2,7 +2,7 @@
 title: Game Field Specifications
 tags: [game, specifications, systems, mechanics, economy, content]
 updated: 2026-12-28
-authority: Nugget Concept Master Guide v1.4; Decisions D1-D71
+authority: Nugget Concept Master Guide v1.4; Decisions D1-D74
 ---
 
 # Chop A Tree — Game Field Specifications
@@ -41,13 +41,13 @@ The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The re
 | [[04 Stump Extraction and Combat]] | Chop validation, 10% contributor threshold, stump state machine, all stump timers, bat combat/immunity, theft credit, delivery and Colossal contest drop |
 | [[05 Plots and Growth]] | Eight-to-40 plot capacity, D70 progression-priced expansion candidate, free-placement planting, 3-second seed conversion, bottom-up layered growth, shovel, tree income and offline credit |
 | [[06 Hauling and Speed]] | Fixed one-second haul, all seven progression rows, 113.136B total upgrade cost, permanent WalkSpeed formula, carry slowdown and paid Speed interaction |
-| [[07 Weather and Events]] | Weather-to-mutation/luck mapping, ordinary strike behavior, hourly Bloodmoon direction, globally synchronized UTC Colossal roll, six variants, event income and existing reward rules; Colossal HP/timeout remain OPEN |
+| [[07 Weather and Events]] | Three ordinary weather effects; first-release Bloodmoon event-only weather, dedicated Bloodmoon Egg and multiple hatchable event pets; globally synchronized UTC Colossal roll and six variants; open Bloodmoon/Colossal implementation details |
 | [[08 Totems]] | All six totem names, prices, income bonuses, purchase cooldowns, ownership caps, six-tree coverage and offline extensions |
 | [[09 Shops and Coin Economy]] | Approved physical shops, final axe catalog, permanent speed catalog, totem/expansion prices, income formula, coin sources/sinks, cap and purchase validation |
 | [[10 Monetization]] | Rejected Gamepasses, approved Speed/Coin/Luck products, prices, durations, coin grant formula, examples, cap remainder and receipt safeguards |
 | [[11 Index and Showcase]] | Tree/Pet Index, discovery/denominator rules, milestone reward formula and four permanent global leaderboard metrics |
 | [[12 Goals and Live Operations]] | Seasons vs limited-time events vs daily/weekly goals, approval audit, event operation requirements and removed challenge leaderboards |
-| [[13 Eggs and Pets]] | Approved six egg names/mappings, pet rarity and Index/UI direction, owner-led content gaps and Bloodmoon-only egg/pet scope |
+| [[13 Eggs and Pets]] | Six ordinary egg names/mappings, pet rarity and Index/UI direction, plus first-release Bloodmoon Egg and multiple hatchable event-pet types; detailed contents and odds remain open |
 | [[14 Data, Remotes, Persistence and Security]] | Server/client ownership, service build order, ProfileStore v2 logical data, v1→v2 migration contract, every remote/rate limit, receipts and exploit matrix |
 | [[15 UX, Analytics and Mobile Performance]] | Mobile HUD/interaction, audio and visual asset requirements, performance/accessibility rules and analytics funnel/event allowlist |
 
@@ -113,7 +113,7 @@ These remain visible in the relevant field pages and Conflict Register:
 - Colossal event timeout/abandonment and next-UTC-hour cleanup behavior; Colossal event HP and intended fight duration.
 - Legendary and Mythical ordinary tree species names; the Seraph Haven ordinary Secret species name is also OPEN because Tree of Life is reserved for Colossal.
 - Egg contents/acquisition/currency/prices/odds; pet species, abilities/passives, hatch odds and equip capacity.
-- Bloodmoon event duration, server synchronization, phases, event egg/pet contents, remote details and event reward rules.
+- Bloodmoon is first-release scope: its event-only weather, dedicated egg and multiple hatchable pet types are approved; duration, UTC synchronization, phases, detailed egg/pet catalogue and odds, remote details and rewards remain open.
 - Whether Seasons and daily/weekly goals are launch features; objectives, reset timing and reward catalogue where not yet defined.
 - Weather size-luck probability tables beyond base and Luck ×2, before displaying ×1.5/×4/×7 odds.
 - Exact map coordinates and actual totem coverage radii.
@@ -133,7 +133,7 @@ When selecting the next system to implement, use dependencies rather than treati
 3. **Specimen and planting loop:** inventory/provenance, conversion, planting, growth and passive income.
 4. **Progression and economy:** axe ownership, six-level hauling progression, plot expansion, totems and safe balance calculations.
 5. **Collection:** Index discoveries, milestones and leaderboards.
-6. **Weather and spectacles:** ordinary weather, Colossal and late-production Bloodmoon.
+6. **Weather and spectacles:** ordinary weather, first-release Bloodmoon themed event and Colossal events.
 7. **Monetization:** only after the product/data/receipt and current Roblox policy checks are ready.
 8. **Live operations and goals:** only after owner approval of the still-open season/goal scope.
 
