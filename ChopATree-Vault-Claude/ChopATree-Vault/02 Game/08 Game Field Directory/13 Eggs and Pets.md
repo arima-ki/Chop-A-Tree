@@ -1,103 +1,171 @@
 ---
 title: Field Specification - Eggs and Pets
-tags: [game, field, eggs, pets, egg-shop, bloodmoon]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D33, D39-D40 and D74; owner Bloodmoon directions 2026-12-26 and 2026-12-28
+tags: [game, field, eggs, pets, egg-shop, hatch, restock, bloodmoon]
+updated: 2026-12-28
+authority: Master Guide v1.4; Decisions D39-D40, D74-D75; owner-approved Pet Passive Design Research Draft v0.1
 ---
 
 # Field 13 — Eggs and Pets
 
-> [!important] Purpose
-> This page contains the six ordinary egg category names/mappings, Pet Index/equipped-pet presentation rules, and the first-release Bloodmoon Egg and event-pet scope. Ordinary and event pet details not explicitly approved remain owner-led production; do not invent them.
+> [!important] Current status
+> The six ordinary Egg Shop categories, coin-price bands, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. This is design approval only. It does not mean the shop UI, visual assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
 
-## 1. Ordinary Egg Shop inclusion and names
+## 1. Ordinary Egg Shop catalogue, prices and restock
 
-Egg Shop is officially included. Its physical placement is approved. The following names and rarity mappings are approved:
+The Egg Shop uses the existing **Coins** balance. No second currency, token, gem balance or egg-only wallet is created.
 
-| Egg name | Rarity | Name/mapping status | Contents | Visual design |
-|---|---|---|---|---|
-| Wild | Common | APPROVED | OPEN owner-led production | Not designed |
-| Enchanted | Uncommon | APPROVED | OPEN owner-led production | Not designed |
-| Ancient | Rare | APPROVED | OPEN owner-led production | Not designed |
-| Primal | Legendary | APPROVED | OPEN owner-led production | Not designed |
-| Mystic | Mythical | APPROVED | OPEN owner-led production | Not designed |
-| Eternal | Secret | APPROVED | OPEN owner-led production | Not designed |
+| Egg | Egg tier | Approved price band (Coins) | Per-player stock chance per eligible hour | Mean wait while eligible |
+|---|---|---:|---:|---:|
+| Wild | Common | 600–1,800 | 100% | 1 hour |
+| Enchanted | Uncommon | 75,000–225,000 | 60% | 1.67 hours |
+| Ancient | Rare | 9,375,000–28,125,000 | 30% | 3.33 hours |
+| Primal | Legendary | 1,171,875,000–3,515,625,000 | 15% | 6.67 hours |
+| Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 hours |
+| Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 hours |
 
-Egg names and category mapping are approved. The Egg Shop building placement is approved; its interface/window/layout is not approved.
+**Price calculation.** The egg tier maps to its corresponding biome/tree tier (t=1..6). Common Small reference income is `R(t)=125^(t-1)` Coins per second. The approved price band is 10–30 minutes of one matching-tier Common Small tree's passive income:
+- Minimum = `R(t) × 60 × 10`.
+- Maximum = `R(t) × 60 × 30`.
 
-## 2. Ordinary egg and pet content — OPEN
+The price bands are approved. One exact fixed purchase price within each band must be selected before implementing fixed shop prices. A player's price must not randomly change between visits.
 
-The owner has not supplied:
-- which pets are inside each egg;
-- pet species names or species-to-egg mapping;
-- pet visual designs or animations;
-- pet abilities and passive benefits;
-- numerical pet benefit values;
-- hatch odds and rarity weights;
-- egg price, currency and acquisition/hatching rules;
-- maximum equipped pets;
-- pet inventory/equip behavior;
-- how pet benefits interact with tree income, mutations, totems or progression.
+**Restock contract.**
+- Each egg tier has an independent per-player probability roll at each eligible hourly check. The chances do not sum to 100%; multiple tiers may stock in the same check.
+- A check runs only while that player's saved stock for the tier is empty. A successful check grants exactly one stock unit. Each player can hold at most one pending stock unit per egg tier.
+- Stock is personal and saved, not shared across a server. Another player's purchase does not affect it.
+- Stock never expires or disappears at a later hourly check. It remains until that player buys it.
+- After purchase, that tier next becomes eligible at the next exact UTC-hour checkpoint, not again in the same check.
+- The first evaluation occurs when the player's personal shop data is initialized. Later checks use server UTC checkpoints. Client clocks and server hopping cannot create extra rolls.
+- For (n) missed eligible hourly checks while a player is offline and that tier has no pending stock, the equivalent cumulative chance is `1-(1-p)^n`. A successful catch-up creates at most one unit for that tier, not one unit per missed hour. Persist the last evaluated UTC hour.
+- Stock odds and pet hatch odds are separate. Both must be disclosed before Coins are spent.
+- No paid restock, paid reroll, paid extra stock slot or Robux-based stock boost is approved.
 
-Do not create proposed pet names, eggs' contents, odds, abilities or benefits in this specification. The owner will supply those decisions.
+Mean waits are statistical averages, not deadlines or guarantees. This model avoids disappearing stock, countdown pressure and first-come-first-served competition.
 
-## 3. Pet rarity
+## 2. Pet rarity and hatch odds
 
-The approved pet rarity order is:
+Egg tier and pet rarity are separate. Each ordinary egg has one Common, Rare, Legendary, Mythical and Secret pet outcome. There is no Uncommon pet outcome in these 30 ordinary eggs.
 
-**Common → Uncommon → Rare → Legendary → Mythical → Secret**
+| Egg | Common | Rare | Legendary | Mythical | Secret |
+|---|---:|---:|---:|---:|---:|
+| Wild | 70% | 22% | 6% | 1.5% | 0.5% |
+| Enchanted | 62% | 25% | 9% | 3% | 1% |
+| Ancient | 52% | 28% | 14% | 4.5% | 1.5% |
+| Primal | 42% | 30% | 19% | 7% | 2% |
+| Mystic | 32% | 28% | 23% | 14% | 3% |
+| Eternal | 22% | 25% | 27% | 22% | 4% |
 
-This is a category order only. Tree spawn probabilities and tree income multipliers do **not** transfer to pets. Pet probabilities and benefits remain OPEN.
+Each rarity maps to the single pet of that rarity for the same egg in §3. These percentages are therefore also the final individual-pet outcome chances; each egg row totals exactly 100%. Server rolls and player-facing disclosures must use the same approved data.
 
-## 4. Pet Index and equipped-pet presentation
+## 3. Approved ordinary pet roster and signature passives
 
-The Pet Index presentation is approved:
-- appears below Tree Index in the overall Index interface;
-- uses a left-side navigation control to switch between Tree Index and Pet Index;
-- groups pet entries by rarity;
-- shows a silhouette while locked;
-- reveals approved content only when unlocked.
+| Egg | Pet | Rarity | Signature passive(s) | Success chance / check interval | Approved effect |
+|---|---|---|---|---|---|
+| Wild | Acorn Mouse | Common | Pocket Harvest | 30% / 8 min | Tree passive coin income ×1.15 for 3 min. |
+| Wild | Mossback Toad | Rare | Mossbound Mark | 8% / 15 min | Applies Mossbound ×1.10 to one eligible pre-growth seed. |
+| Wild | Verdant Stag | Legendary | Canopy Dividend | 20% / 14 min | Tree passive coin income ×1.35 for 3 min. |
+| Wild | Elderbloom Owl | Mythical | Oracle's Nudge | 20% / 18 min | Adds +8 percentage points to one other equipped pet's next passive check. |
+| Wild | Worldroot Guardian | Secret | Worldroot's Favor; Rootsong | 25% / 24 min; 4% / 30 min | First: ×2.00 size luck on next eligible planting. Second: applies Rootsong ×1.20 to one eligible pre-growth seed. |
+| Enchanted | Dewdrop Fawn | Common | Dewdash | 25% / 10 min | Speed Points per completed 1-second haul ×1.15 for 3 min; no direct WalkSpeed change. |
+| Enchanted | Moonpetal Moth | Rare | Moonlit Seed | 18% / 12 min | ×1.40 size luck on next eligible planting. |
+| Enchanted | Glowcap Fox | Legendary | Glowlink | 25% / 14 min | Adds +6 percentage points to one other equipped pet's next passive check. |
+| Enchanted | Willowlight Sprite | Mythical | Willow Relay | 20% / 18 min | Reduces remaining cooldown of every other equipped pet by 12%; 50% base-cooldown floor. |
+| Enchanted | Enchanted Warden | Secret | Warden's Chorus; Arcane Focus | 20% / 24 min; 15% / 30 min | First: reduces up to two other pets' remaining cooldowns by 30%, respecting the 50% floor. Second: adds +12 percentage points to one other pet's next scheduled check. |
+| Ancient | Rootback Turtle | Common | Shellbreaker | 25% / 10 min | Axe damage against trees ×1.15 for 3 min; no bat/player-combat effect. |
+| Ancient | Amber Lynx | Rare | Keen Instinct | 20% / 12 min | Adds +8 percentage points to one other equipped pet's next passive check. |
+| Ancient | Runestone Ram | Legendary | Runic Force | 20% / 14 min | Axe damage against trees ×1.30 for 4 min; no bat/player-combat effect. |
+| Ancient | Fossil Crown Stag | Mythical | Primordial Measure | 15% / 20 min | ×1.75 size luck on next eligible planting. |
+| Ancient | Elderstone Behemoth | Secret | Bedrock Breaker; Stoneheart | 20% / 24 min; 4% / 30 min | First: axe tree-damage ×1.60 for 4 min. Second: applies Stoneheart ×1.25 to one eligible pre-growth seed. |
+| Primal | Emberpaw Wolf | Common | Pack Momentum | 25% / 10 min | Speed Points per completed 1-second haul ×1.15 for 4 min. |
+| Primal | Thunderhorn Elk | Rare | Thunderstride | 20% / 12 min | Speed Points per completed 1-second haul ×1.30 for 4 min. |
+| Primal | Ironbark Bear | Legendary | Ironbound | 18% / 15 min | Reduces one other equipped pet's remaining cooldown by 25%, respecting the 50% floor. |
+| Primal | Sunscale Drake | Mythical | Solar Pulse | 15% / 20 min | Tree passive coin income ×1.50 for 4 min. |
+| Primal | Stormcrest Eagle | Secret | Tempest Flight; Tempest Crown | 20% / 24 min; 4% / 30 min | First: Speed Points per completed 1-second haul ×1.80 for 6 min. Second: applies Tempest Crown ×1.25 to one eligible pre-growth seed. |
+| Mystic | Dreamroot Dryad | Common | Dreamseed | 20% / 12 min | ×1.25 size luck on next eligible planting. |
+| Mystic | Aurora Serpent | Rare | Aurora Veil | 10% / 18 min | Applies Aurora Veil ×1.15 to one eligible pre-growth seed. |
+| Mystic | Starveil Kitsune | Legendary | Foxfire Fortune | 20% / 15 min | Tree passive coin income ×1.30 for 4 min. |
+| Mystic | Moonfire Phoenix | Mythical | Phoenix Ash | 7% / 20 min | Applies Phoenix Ash ×1.25 to one eligible pre-growth seed. |
+| Mystic | Celestial Kirin | Secret | Celestial Measure; Starlit Bloom | 20% / 25 min; 4% / 30 min | First: ×3.14 size luck on next planting. Second: applies Starlit Bloom ×1.30 to one eligible pre-growth seed. |
+| Eternal | Everbound Guardian | Common | Steadfast Guard | 20% / 14 min | Axe tree-damage ×1.20 for 3 min; no bat/player-combat effect. |
+| Eternal | Chrono Wyrm | Rare | Chrono Thread | 20% / 14 min | Reduces one other equipped pet's remaining cooldown by 20%, respecting the 50% floor. |
+| Eternal | Astral Behemoth | Legendary | Astral Momentum | 15% / 18 min | Speed Points per completed 1-second haul ×1.35 for 5 min. |
+| Eternal | Eclipse Sovereign | Mythical | Eclipse Mark | 8% / 22 min | Applies Eclipse Mark ×1.25 to one eligible pre-growth seed. |
+| Eternal | Voidbloom Dragon | Secret | Breath of Fortune; Breathfire | 30% / 20 min; 2.3% / 20 min | First: tree passive coin income ×3.30 total for 30 min (not ×3.30 on top of ×2). Second: applies Breathfire ×1.35 to one eligible pre-growth seed. |
 
-An unlocked pet entry may show:
-1. pet name;
-2. rarity;
-3. approved passive benefits;
-4. first-discovered/unlocked date where applicable.
+## 4. Bonus traits and two-passive outcomes
 
-The right-side equipped-pet HUD is a compact display, not the full collection. It is intended to show pet image/icon, name, rarity and approved passive benefit. Do not show a fabricated pet or assume an equip count.
+Secret pets are guaranteed exactly their two named signature passives. They do not roll a bonus trait and cannot receive a third passive. Each non-Secret pet makes one separate bonus-trait check at hatch; a success grants exactly one compatible support trait.
 
-Actual Pet Index entries, ownership state, abilities and passive calculations cannot be populated until the owner supplies the pet design and acquisition rules.
+| Pet rarity | Bonus-trait chance |
+|---|---:|
+| Common | 0.20% |
+| Rare | 0.50% |
+| Legendary | 1.00% |
+| Mythical | 2.00% |
+| Secret | Guaranteed two-signature-passive pair; no bonus roll |
 
-## 5. Bloodmoon Egg and event pets — first-release scope (D74)
+There is no Uncommon pet outcome in the ordinary egg tables, so no Uncommon-pet bonus rate is defined.
 
-The **Bloodmoon Egg** is a dedicated event-only egg approved for the first public release. It is separate from the six ordinary Egg Shop categories above and must not be folded into or presented as an ordinary egg.
+- **Quickened:** reduces this pet's own passive cooldown by 10%; never below 50% of its original cooldown.
+- **Focused:** adds +3 percentage points to this pet's passive activation chance; final chance capped at 45%.
+- **Resonant:** on this pet's signature-passive success, reduces one other equipped pet's remaining cooldown by 8%; no chain; respects the 50% floor.
+- **Lasting:** increases this pet's timed-buff duration by 12%; does not increase mutation multipliers or target count.
 
-Approved direction:
-- one dedicated Bloodmoon Egg category/item for the event;
-- multiple distinct Bloodmoon-exclusive pet types are hatchable from the Bloodmoon Egg;
-- the egg and pets belong to the first-release Bloodmoon themed event, with its separate event-only weather;
-- the previously approved Bloodmoon event start cadence remains exactly once per hour;
-- event-specific server-owned hatch/ownership state and client/remote behavior are required.
+Exactly one bonus trait can be granted. A bonus trait cannot duplicate the pet's existing effect category. No third passive, bonus rerolls or Robux/paid-currency bonus-trait boosts are approved.
 
-Still OPEN for owner-led definition and balance:
-- exact number and names of Bloodmoon pets/species;
-- pet rarity assignments, abilities, passive benefits and numerical values;
-- pet inventory/equip rules and maximum equip capacity;
-- Bloodmoon Egg acquisition method, event currency/cost, price, hatching rules and hatch odds;
-- whether any special event reward or milestone grants eggs/pets;
-- visual designs, models, icons, animations and other supplied assets.
+| Egg | Chance of a pet with exactly two passives per hatch | Approximate average |
+|---|---:|---:|
+| Wild | 0.840% | 1 in 119.0 |
+| Enchanted | 1.399% | 1 in 71.5 |
+| Ancient | 1.974% | 1 in 50.7 |
+| Primal | 2.564% | 1 in 39.0 |
+| Mystic | 3.714% | 1 in 26.9 |
+| Eternal | 4.879% | 1 in 20.5 |
 
-Do not transfer the ordinary pet/tree rarity weights or ordinary egg contents into Bloodmoon. Do not invent placeholders that look approved. The first-release inclusion is approved; detailed content and implementation are not complete until specified, integrated and tested. Owner/modelers supply the visual assets.
+Formula: `P(two passives) = P(Common)×0.002 + P(Rare)×0.005 + P(Legendary)×0.010 + P(Mythical)×0.020 + P(Secret)×1.000`. The 1-in-N values are averages, not guarantees or pity thresholds. No pity system is approved.
 
-## 6. Monetization/policy dependency
+## 5. Shared passive behavior and limits
 
-The Egg Shop's existence and the Bloodmoon Egg approval do not authorize direct Robux egg sales or random egg outcomes bought using Robux-funded coins. The Bloodmoon Egg's currency and acquisition model remain OPEN. If the egg is randomized and can be purchased using currency supplied by Coin Developer Products or another Robux-funded path, its design must be reviewed against current Roblox paid-random-item requirements and any account restrictions before implementation. Do not assume the egg is paid or Robux-funded.
+- Each passive has its own success chance and check interval. For example, 25% every 10 minutes means one independent 25% check every 10 minutes; a failed check still consumes that interval.
+- Reapplying the same timed buff refreshes its duration; it does not add a second copy. Within the same stat category, only the strongest active multiplier applies; same-category pet buffs do not multiply together.
+- Coin-income buffs affect the owner's planted-tree passive income only. They do not increase stump value, hauling rewards or Robux coin-pack grants. Pet coin effects count inside the existing per-tree ×40 modifier cap.
+- Speed buffs affect Speed Points earned from completed one-second haul intervals only. They do not directly change WalkSpeed, carrying speed or haul frequency.
+- Axe-damage buffs affect tree chopping only, not bat hits or player combat.
+- Size luck affects one fresh planting/size roll. Effective luck is the strongest active source: `max(1, weather luck, active paid Luck ×2, pet size luck)`. Sources do not multiply. Tree size remains locked at planting.
+- Pet-sourced mutation factors are Mossbound ×1.10, Rootsong ×1.20, Aurora Veil ×1.15, Stoneheart ×1.25, Tempest Crown ×1.25, Phoenix Ash ×1.25, Starlit Bloom ×1.30, Eclipse Mark ×1.25 and Breathfire ×1.35. A mutation type may appear only once per specimen; distinct types multiply under the existing ×40 cap. These effects target one eligible pre-growth seed. Exact target-state handling and the later Tree Index recording event require separate seed-lifecycle integration. This part is design-approved but not ready for implementation until that dependency is defined.
+- Cooldown reductions affect remaining cooldown only and never reduce a pet below 50% of its base cooldown. Support affects only the owner's other equipped pets; it cannot target itself, chain or force an immediate check. A pet can receive at most one cooldown reduction in any 10-minute window.
+- Chance support adds percentage points to the target's next scheduled check only; there is no immediate reroll and final chance is capped at 45%.
+- The server owns pet rolls, check cadence, cooldown timestamps, target selection, effect duration and passive results. The client displays state only. Stable unique pet IDs and recoverable save/load behavior are required.
 
-The current approved paid probability modifier is the Luck ×2 Developer Product, which affects only fresh seed size rolls. It does not authorize paid egg randomness.
+## 6. Paid-random-item eligibility and disclosure
 
-## 7. Sources and dependencies
+Because existing Coin Developer Products can supply Coins, and the same Coins buy eggs that hatch into random pets, ordinary egg hatching is a **Paid Random Item** under Roblox policy even though the Egg Shop itself charges Coins. The existing Coins wallet is retained; no additional currency is introduced.
 
-- Master Guide v1.4 S19; §§6.3, 8.7.
-- Decisions D33, D39 and D40.
-- Owner Bloodmoon directions 2026-12-26 and D74 (2026-12-28).
-- [[02 Biomes]], [[07 Weather and Events]], [[10 Monetization]], [[11 Index and Showcase]], [[15 UX, Analytics and Mobile Performance]].
+Before a player spends Coins:
+1. Disclose the stocked egg's exact stock probability and every possible final pet outcome with its numerical percentage. Each egg's hatch outcomes total 100%.
+2. Provide a clearly labelled **Odds** or **Details** control on each applicable purchase/hatch surface; do not rely on a standalone information symbol.
+3. Generate displayed odds and server rolls from the same server-owned tables.
+4. Check `PolicyService:GetPolicyInfoForPlayerAsync(player)` on the server and honor `ArePaidRandomItemsRestricted`. If true, hide/disable the egg interaction and reject requests with a clear unavailable message. If policy retrieval fails, fail closed.
+5. Do not add pet trading. Any future pet-trading feature requires separate owner approval and must respect `IsPaidItemTradingAllowed`.
+6. Every hatch grants one defined pet outcome; no empty/no-reward outcome is approved.
+
+No direct Robux egg sale, paid pet-rarity luck, paid bonus-trait boost, paid reroll, paid hatch skip or paid restock is approved. Existing Luck ×2 affects seed size only, not pet rarity, stock chances or bonus-trait odds.
+
+## 7. Pet Index, assets and shop presentation
+
+Pet Index presentation remains approved: it appears below Tree Index; a left-side control switches between them; locked entries show silhouettes; unlocked entries show pet name, rarity, approved passive and first-discovered/unlocked date where applicable. The equipped-pet HUD is a compact display of server-confirmed owned/equipped pets and their approved benefits.
+
+Pet and egg visual designs, models, icons, rigs and animations remain owner/modeler-supplied. Egg Shop building placement is approved; its screen/interface/layout is not approved.
+
+Maximum equipped pets, inventory capacity/overflow, duplicate-pet handling, exact hatch presentation/duration and one exact fixed price per band remain open before implementation.
+
+## 8. Bloodmoon Egg — separate first-release event category (D74)
+
+The Bloodmoon Egg remains separate from the six ordinary eggs. Its own price/currency/acquisition, pet roster, pet rarities/passives, hatch odds, event reward rules and detailed integration remain OPEN. Do not copy ordinary egg price, stock, hatch or passive values into Bloodmoon.
+
+## 9. Sources and approval trail
+
+- Master Guide v1.4 §§5.2–5.3, 6.3–6.5, 8.7 and 12.
+- Decisions D39–D40, D74 and D75.
+- Pet Passive Design Research Draft v0.1, approved by the owner after review.
+- Roblox Creator Hub paid random item guidelines: https://create.roblox.com/docs/production/monetization/paid-random-items.
