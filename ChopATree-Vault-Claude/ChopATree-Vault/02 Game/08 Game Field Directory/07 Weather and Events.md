@@ -120,7 +120,7 @@ Roblox documents Workspace:GetServerTimeNow() as a synchronized server-time esti
 
 Every biome has one fixed Colossal event anchor at the **far end of that biome, in front of its exit gate**, in a dedicated event clearing. The selected variant appears only at its own biome's anchor; it never uses the randomized ordinary spawn-marker pool. Reserve the full target footprint so ordinary tree candidates cannot occupy it.
 
-Footprint targets are projected horizontal ground area relative to the usable area of each biome: 30%, 32%, 34%, 36%, 38% and 40% from Mossroot through Seraph Haven. These are design targets, not verified model or map measurements. Keep the approach, attack perimeter, escape route and gate access navigable around the model. Model dimensions, collision, terrain fit and mobile performance remain UNVERIFIED until owner/modeler assets and the repaired map are supplied. AI does not create or position the models.
+Footprint targets are projected horizontal ground area relative to the usable area of each biome: 30%, 32%, 34%, 36%, 38% and 40% from Mossroot through Seraph Haven. These are design targets, not verified model or map measurements. Keep the approach, attack perimeter, escape route and gate access navigable around the model. Model dimensions, collision, terrain fit and mobile performance remain UNVERIFIED until owner/modeler assets and the new owner-approved Blender map/export are supplied. AI does not create or position the models.
 
 ### Colossal specimen income
 
