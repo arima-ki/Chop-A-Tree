@@ -11,6 +11,10 @@ updated: 2026-12-27
 status: PARTIAL — structural audit available; Roblox import, scale, collision, placement and mobile performance remain UNVERIFIED
 ---
 
+> [!danger] HISTORICAL — SUPERSEDED BY OWNER DECISION D71 (2026-12-28)
+> This record documents the former GLB-first map direction only. The original and repaired map GLBs have been rejected and removed from the current repository tree. Do not use any geometry, dimensions, coordinates, transforms, node names, hierarchy, markers or anchors in this record as current map instructions. The official direction is a completely new map from a clean Blender scene under Modeler Handoff v1.7; the neutral blockout requires owner approval before detailed modelling. This file is retained only as historical evidence.
+
+
 # Phase 1 Map GLB Integration Handoff
 
 > [!important] Current asset-schedule and naming supersession — 2026-12-27
