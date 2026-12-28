@@ -188,12 +188,13 @@ The approved PDF defines four bonus traits and the rarity-specific chance of rec
 Because existing Coin Developer Products can supply Coins, and the same Coins buy eggs that hatch into random pets, ordinary egg hatching is a **Paid Random Item** under Roblox policy even though the Egg Shop itself charges Coins. The existing Coins wallet is retained; no additional currency is introduced.
 
 Before a player spends Coins:
-1. Disclose the stocked egg's exact stock probability and every possible final pet outcome with its numerical percentage. Each egg's hatch outcomes total 100%.
+1. Disclose the stocked egg's exact stock probability and every possible final pet outcome with its numerical percentage. The final outcomes must include no-bonus and each possible bonus-trait variant once the bonus-trait selection weights are defined. Each complete hatch-outcome table must total 100%.
 2. Provide a clearly labelled **Odds** or **Details** control on each applicable purchase/hatch surface; do not rely on a standalone information symbol.
 3. Generate displayed odds and server rolls from the same server-owned tables.
-4. Check `PolicyService:GetPolicyInfoForPlayerAsync(player)` on the server and honor `ArePaidRandomItemsRestricted`. If true, hide/disable the egg interaction and reject requests with a clear unavailable message. If policy retrieval fails, fail closed.
+4. Query `PolicyService:GetPolicyInfoForPlayerAsync(player)` on the server, wrap the yielding call in `pcall`, and honor `ArePaidRandomItemsRestricted`. Cache the result for that player/session so the service is not repeatedly queried. If true, hide/disable the egg interaction and reject hatch requests with a clear unavailable message. If policy retrieval fails, fail closed and do not allow the paid-random interaction until a valid policy result is available.
 5. Do not add pet trading. Any future pet-trading feature requires separate owner approval and must respect `IsPaidItemTradingAllowed`.
 6. Every hatch grants one defined pet outcome; no empty/no-reward outcome is approved.
+7. If duplicate pets or owned-outcome exclusions mean a player cannot obtain a second copy of an outcome, the displayed odds must be recalculated for that player's remaining obtainable outcomes before each purchase. The duplicate-pet rule is still OPEN, so the final player-specific odds behavior cannot be implemented until it is decided.
 
 No direct Robux egg sale, paid pet-rarity luck, paid bonus-trait boost, paid reroll, paid hatch skip or paid restock is approved. Existing Luck ×2 affects seed size only, not pet rarity, stock chances or bonus-trait odds.
 
