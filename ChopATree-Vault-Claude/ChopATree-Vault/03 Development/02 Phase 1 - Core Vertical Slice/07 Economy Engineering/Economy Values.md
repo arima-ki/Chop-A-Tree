@@ -4,7 +4,7 @@ tags: [economy, decisions, formulas]
 created: 2026-12-25
 updated: 2026-12-28
 status: delegated economy values finalized in documentation; model synchronization and independent acceptance pending; not in the game
-authority: Master Guide v1.4; owner economy delegation 2026-12-25 and explicit 2026-12-26 approval
+authority: Master Guide v1.4; owner economy delegation 2026-12-25, explicit 2026-12-26 approval and Bloodmoon D74 (2026-12-28)
 ---
 
 # Economy Values
@@ -98,16 +98,17 @@ The Common column is already owner-approved under D24. The remaining rarity-spec
 
 The game rolls for weather every 5 minutes. Only one starts per roll; the rarer one wins a tie.
 
-| Weather | Mutation given | Chance per roll | Times per hour | Size luck (APPROVED) |
+| Ordinary weather | Mutation given | Chance per 5-minute roll | Times per hour (model) | Size luck |
 |---|---|---:|---:|---:|
-| Galewind | Windborne | 25% | about 2.4 | ×1.5 |
-| Midas Rain | Gilded | 12% | about 1.3 | ×2 |
-| Thunderstorm | Stormbark | 6% | about 0.7 | ×4 |
-| Bloodmoon | Crimson | 1.84% | about 0.2 (**exactly 20% per hour**, APPROVED) | ×7 |
+| Galewind | Windborne | 25% | 2.4816 | ×1.5 |
+| Midas Rain | Gilded | 12% | 1.3536 | ×2 |
+| Thunderstorm | Stormbark | 6% | 0.72 | ×4 |
+
+Bloodmoon is **not** an ordinary-weather candidate and has no ordinary-weather roll probability. Under D74, it is a dedicated event-only weather experience included in the first public release. Its event-owned mapping retains the Crimson mutation identity and ×7 size-luck reference, while its scheduled start cadence remains exactly once per hour. The previous 1.84%-per-five-minute / 20%-per-hour value is historical and superseded. The ×7 size-odds distribution remains an open numerical dependency until finalized; do not infer hatch odds or event weather odds from that mapping.
 
 - When weather starts, each online player has a **25%** chance to be struck (APPROVED).
 - The struck area lasts **5 minutes** (APPROVED) and takes **one** fresh seed (SET).
-- Result: a player is struck about **1.17 times per hour** of play. The weather sky effect lasts 3 minutes (SET).
+- Based on the three ordinary candidates only, the model estimates about **1.1388 player strikes per hour** of play. The prior 1.17 estimate included the retired Bloodmoon ordinary-weather row and is historical. The ordinary-weather sky effect lasts 3 minutes (SET).
 - Luck changes only the size roll. Luck sources never multiply each other (APPROVED).
 
 ## 5. Permanent speed: six levels (D51)
