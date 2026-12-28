@@ -90,7 +90,7 @@ Totem price, income bonus, cooldown, personal ownership cap and offline extensio
 
 ## 8. Weather and events in biome context
 
-Weather may affect the size roll of a fresh seed. This is not the same as a tree's mutation income multiplier. Bloodmoon is no longer ordinary weather: the owner redirected it on 2026-12-26 into its own recurring limited-time event, scheduled to begin exactly once per hour. Its separate pattern, appearance, event eggs, pets and player/remote behavior belong in [[07 Weather and Events]] and [[13 Eggs and Pets]]; those event details are intentionally deferred for late production.
+Weather may affect the size roll of a fresh seed; this is not the same as a tree's mutation income multiplier. Bloodmoon is excluded from ordinary weather and is the first themed event in the first public release. It has its own unique event weather, a dedicated Bloodmoon Egg and multiple distinct event-pet types hatchable from that egg. The previously approved event start cadence is exactly once per hour; duration and UTC/cross-server schedule details remain open. Full event rules belong in [[07 Weather and Events]] and [[13 Eggs and Pets]], and must be finalized before launch.
 
 ## 9. Sources and dependencies
 

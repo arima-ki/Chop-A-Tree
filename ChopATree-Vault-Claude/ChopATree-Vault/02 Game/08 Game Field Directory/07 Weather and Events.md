@@ -2,13 +2,13 @@
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
 updated: 2026-12-28
-authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64 and D71
+authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71 and D74
 ---
 
 # Field 07 — Weather and Events
 
 > [!important] Purpose
-> This page separates ordinary weather strikes from limited-time events. The old Master Guide classified Bloodmoon as ordinary weather; the owner changed that on 2026-12-26. The existing weather-to-luck mapping is approved, but Bloodmoon now belongs to a separate hourly event system.
+> This page separates the three ordinary weather effects from the first-release Bloodmoon themed event and the Colossal events. Bloodmoon is event-only weather and is never part of the ordinary weather rotation. The former 20%-per-hour ordinary-weather chance is superseded by D74.
 
 ## 1. Core distinction
 
@@ -16,7 +16,7 @@ authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D
 
 **Limited-time event** is a scheduled themed gameplay period with its own event state and content.
 
-Bloodmoon is no longer an ordinary weather occurrence. It is a recurring limited-time event that begins **exactly once every hour**. Do not treat the old 20%-per-hour ordinary-weather chance as its new schedule.
+Bloodmoon is not ordinary or regular weather. It is the first themed event included in the first public release, with a dedicated event-weather state and event-only content. The previously approved cadence remains: the event begins **exactly once every hour**. This is an hourly scheduled start, not a 20%-per-hour chance or a row in the ordinary weather roll. The exact UTC anchor and cross-server synchronization remain open.
 
 ## 2. Ordinary weather mapping
 
@@ -27,11 +27,10 @@ The owner approved the existing mapping of weather to mutation identity and size
 | Galewind | Windborne | ×1.5 | APPROVED |
 | Midas Rain | Gilded | ×2 | APPROVED |
 | Thunderstorm | Stormbark | ×4 | APPROVED |
-| Bloodmoon | Crimson | ×7 | APPROVED mapping; now event-owned |
 
 Weather luck changes the size roll of a fresh seed only. It does not increase tree spawn rates, mutation chance, movement or combat. If another approved luck source is active, use the single highest applicable luck value. Do not multiply weather luck by the paid Luck product.
 
-**Bloodmoon mapping interpretation:** Crimson and ×7 remain its approved mapping/effect reference. Its use is part of the dedicated Bloodmoon event specification now, not the old ordinary-weather 20%-per-hour lottery. Its exact event presentation and how the mapping is applied inside the event should be finalized in the late-production event specification.
+**Bloodmoon is intentionally absent from this ordinary-weather table.** Its event-owned weather mapping is recorded separately in §5: Crimson identity and ×7 size-luck reference. This is not a normal weather candidate or random five-minute roll.
 
 ## 3. Ordinary weather strike mechanics
 
@@ -43,14 +42,14 @@ The supporting Economy Values calculation record contains this ordinary-weather 
 - When weather starts, each online player has a **25% chance** to be struck.
 - The affected/struck area lasts **5 minutes** and consumes one fresh seed.
 - The sky effect lasts **3 minutes**.
-- The model estimates approximately **1.17 player strikes per hour of play** across its schedule.
+- With the three ordinary-weather candidates only, the current calculation model estimates approximately **1.1388 player strikes per hour of play**. This is a model result from the approved candidate probabilities, not a runtime measurement.
 
-The old ordinary-weather chance row for Bloodmoon is excluded from ordinary weather now. The hourly Bloodmoon event is separately scheduled. Exact ordinary-weather probability rows remain:
+Bloodmoon is excluded from the ordinary-weather schedule. Its separate event start is scheduled once per hour under §5. Exact ordinary-weather probability rows remain:
 - Galewind: 25% per five-minute roll; approximately 2.4 per hour.
 - Midas Rain: 12% per five-minute roll; approximately 1.3 per hour.
 - Thunderstorm: 6% per five-minute roll; approximately 0.7 per hour.
 
-The old Bloodmoon 1.84%-per-roll / 20%-per-hour value is **SUPERSEDED** as an ordinary-weather schedule.
+The former Bloodmoon 1.84%-per-five-minute-roll / 20%-per-hour value is **HISTORICAL AND SUPERSEDED**; it must not be used as a current weather probability or event schedule.
 
 ## 4. Size luck is not mutation income
 
@@ -63,32 +62,30 @@ Examples:
 
 **Open implementation/data dependency:** Master Guide v1.4 explicitly prints the base and Luck ×2 size probability tables. The full probability distribution for ×1.5, ×4 and ×7 must be available in the approved current Config/model before a client displays those odds. Do not invent additional probability rows.
 
-## 5. Bloodmoon — owner-approved direction (2026-12-26)
+## 5. Bloodmoon — first-release themed event (D74)
 
-Bloodmoon is a **limited-time event**, not ordinary weather.
+Bloodmoon is the **first themed event included in the first public release**. It is a dedicated limited-time event with its own unique Bloodmoon event weather. It is not ordinary or regular weather and must never appear in the standard weather rotation.
 
-Approved direction:
-- It begins **exactly once per hour**.
-- It has its own dedicated event content and systems.
-- It has its own event-specific Egg Shop list.
-- It has a unique event pattern and appearance.
-- It has its own pets.
-- It includes player-facing event behavior and corresponding remote/server events.
-- It is not merely a modifier that changes the planted-seed roll.
-- Its full content and detailed specification are intentionally deferred until late production.
+Approved first-release scope:
+- a unique, event-only Bloodmoon weather experience with its own event state and appearance;
+- the event-owned Crimson mutation identity and ×7 size-luck reference, kept separate from ordinary weather;
+- a dedicated **Bloodmoon Egg**, separate from the six ordinary Egg Shop categories;
+- multiple distinct Bloodmoon-exclusive pet types hatchable from the Bloodmoon Egg;
+- player-facing event behavior and the required server-owned state/remotes;
+- the previously approved start cadence of **exactly once per hour**. This is a scheduled event start, not a 20% chance.
 
-Still not specified:
-- exact event duration;
-- whether the one-hour cadence means an event begins on the hour or runs on a repeating 60-minute timer from server/world start;
-- whether all servers synchronize to one global schedule or run independently;
-- event-specific egg contents, names/prices/odds/currency;
-- event pets and abilities;
-- event phases and exact player objective;
-- full remote/state contract;
-- event reward calculation and claim conditions;
-- what happens for players who join midway or leave/rejoin.
+The Bloodmoon event weather is not a random candidate in the five-minute ordinary-weather roll. Ordinary Galewind, Midas Rain and Thunderstorm remain the only current ordinary weather candidates.
 
-Do not invent or implement those missing event rules. The recurring start cadence is approved; a complete Bloodmoon game loop is not yet specified.
+Still OPEN and required before implementation/release:
+- exact event duration, phase sequence and player objective;
+- exact UTC start anchor, schedule source and global/cross-server synchronization, including join-mid-event and reconnect behavior;
+- how the event weather applies its Crimson and ×7 effects during the event, and its start/end/cleanup behavior;
+- event reward content, eligibility, calculation, claim and idempotency rules;
+- Bloodmoon Egg acquisition method, event currency or other cost, price, hatch odds and catalogue behavior;
+- the exact Bloodmoon pet roster/count/names/rarities, abilities, passive values, equip capacity and Pet Index handling;
+- server/remote contracts, rate limits, persistence, failure recovery and mobile performance budgets.
+
+Do not invent any of these open values or mechanics. The first-release event scope is approved, but the detailed event loop must be specified and tested before public launch. All models, egg/pet visuals, weather visuals, animations, VFX and audio assets are supplied by the owner/modelers; this document does not create or implement assets.
 
 ## 6. Six Colossal Tree Events — D64
 
