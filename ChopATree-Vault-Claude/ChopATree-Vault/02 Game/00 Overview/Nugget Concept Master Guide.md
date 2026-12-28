@@ -852,6 +852,16 @@ D34–D38 remain active only to the extent not superseded: six fixed plots, six-
 | First planted tree Large/Gigantic bonus | OPEN proposal (C50) | Do not guarantee a size until approved. |
 | Runtime implementation and verification | Separate development status | Design approval is not implementation or test evidence. |
 
+### D76 proposal — pending owner approval (2026-12-28; not active)
+
+The owner requested a pet progression proposal after D75. The full proposal is in [[02 Game/08 Game Field Directory/13 Eggs and Pets]], §10. D75 remains the active design authority until an explicit owner approval replaces it.
+
+- Pet inventory target: 60 owned copies, including equipped pets; duplicate hatches are allowed and each copy has a stable unique identity.
+- Requested equip progression: start with 3 slots, purchase upgrades to 4, 5 and 6; maximum 6. Proposed Coin prices: **240,000; 45,000,000; 5,625,000,000** respectively (total **5,670,240,000**).
+- Proposed plot incubation: three separate egg positions, with Wild 10m, Enchanted 20m, Ancient 40m, Primal 60m, Mystic 180m and Eternal 360m hatch times. See Field 13 for the proposed server-timestamp and claim behavior.
+- Trait-rarity probabilities are not included. The current Coins wallet is Robux-purchasable through Coin Developer Products, so adding random trait outcomes would expand a paid-random item system. A deterministic trait method or genuinely non-paid reward path is required before that design can be reviewed.
+- These are proposals, not approved final values, implementation instructions or runtime evidence. No code, Config, DataStore schema, assets, shop UI or live settings were changed.
+
 ### 12.3 Historical contradiction register
 
 CR1–CR19 below record earlier reconciliations from v1.3 and remain historical. They do not override D39–D64. Where those old rows conflict with later owner decisions, the newer dated decision governs.
