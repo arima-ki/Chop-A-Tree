@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Biomes
 tags: [game, field, biomes, progression, trees]
-updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D34-D38, D58-D64 and D68
+updated: 2026-12-28
+authority: Master Guide v1.4; Decisions D34-D38, D58-D64, D68 and D71
 ---
 
 # Field 02 — Biomes
