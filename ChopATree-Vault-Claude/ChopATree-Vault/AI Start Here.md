@@ -1,11 +1,11 @@
-> [!important] 2026-12-27 — Current repository status after PR #94
-> The D60-D68 specification synchronization and D68 naming updates are merged into `main` through [PR #94](https://github.com/arima-ki/Chop-A-Tree/pull/94), merge commit `4a4daa2a293050abe5b46837bbeb25d1d9b12bd3`. The earlier note below that puts specification synchronization first is now a completed historical work order, not a pending task.
+> [!important] 2026-12-28 — Current repository status after PR #103
+> PR #103's repository and Obsidian navigation improvements are merged. The verified current `main` commit is `67b5f35e47939019f7a3277c7b47a48dfa6f23c3`. The canonical Obsidian vault remains `ChopATree-Vault-Claude/ChopATree-Vault/`; existing paths were preserved.
 >
-> For modelers and visual contributors, start with [[Design/Modeler Handoff/README]]. It identifies the canonical Master Guide/Field specifications, current names, available binary references and missing asset briefs. Owner/modelers still own every visual asset under D38.
+> **Current design authority:** Nugget Concept Master Guide v1.4 and latest owner-approved Decisions. D71 rejects both previous map GLBs and requires a completely new map from a clean Blender scene under Modeler Handoff v1.7. Both GLBs are absent from the current repository tree. No new blockout or export has been delivered or approved.
 >
-> **Implementation boundary:** v75 Phase 1 services are recorded as saved, compiled and MOCK/Edit-harness-tested, but the seven service files and current Config/Main have not been exported to GitHub as a matching source snapshot. No Play/LIVE/asset-integration acceptance is claimed.
+> **Current plot/economy status:** D69 sets 8 starting planted trees, eight +4 expansions and a 40-tree maximum with free placement. D70's eight expansion prices are a calculated candidate pending owner review; no purchase process is implemented.
 >
-> **Public-repository licence warning:** the public repo includes a partial LihFolk source mirror. The included LihFolk license notices restrict redistribution of its notes/skills in whole or substantial part without written permission. The project's mirror statement is not independent proof of third-party rights. Do not mirror more of that source or create derivative knowledge packs until the owner confirms the required rights/permission.
+> **External AI knowledge:** the four original source libraries remain in Dropbox. PR #101 removed raw source copies from the current Git tree. The retained `05 Reference Library/LihFolk Vault V2` folder contains Chop A Tree-specific standards, compatibility records and knowledge-application crosswalks, not the wholesale source libraries. Historical Git objects remain in earlier commits; no history rewrite was performed.
 
 ---
 title: AI Start Here
