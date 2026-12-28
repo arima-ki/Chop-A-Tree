@@ -14,7 +14,7 @@ This repository contains the approved game-design authority, detailed working sp
 ## Current project boundaries
 
 - The Master Guide v1.4 and later owner-approved decisions are the game-design authority. Older dated reports and source snapshots are historical evidence, not automatically current specifications.
-- The launch world has exactly **six biomes and six plot slots**. D68 updated public-facing biome labels; it did not redesign the map or rename the original GLB's internal source-node identifiers.
+- The launch world has exactly **six biomes and six plot slots**. D68 updated public-facing biome labels; D71 rejected the original and repaired map GLBs and directs a clean Blender rebuild under Modeler Handoff v1.7.
 - **Design approval is not implementation or verification.** A reference image does not prove an asset exists; a saved test place is not a published build; mock tests are not live multiplayer or persistence tests.
 - The owner and appointed modelers own all models, map/world geometry, materials, textures, animations, VFX, importing and placement. ChatGPT does not create or modify visual assets.
 - Do not change production places, live configuration, DataStores, player profiles, purchases or published versions without the owner's explicit authorization.
@@ -25,8 +25,11 @@ The active Obsidian project vault is nested under:
 
 `ChopATree-Vault-Claude/ChopATree-Vault/`
 
-Four older root-level game documents are marked **NON-CANONICAL DUPLICATES**. Use the nested-vault files linked above; do not edit or delete those duplicates as a shortcut.
+This is the single canonical project vault. The former root-level `02 Game/` folder contained four explicitly marked non-canonical copies of documents already maintained in the canonical vault. Those duplicate copies have been removed; use the nested-vault files linked above.
 
-## Public-repository and third-party material notice
+The obsolete root-level Copilot conversation export and three zero-byte Phase 0 Batch B placeholder files have also been removed. The substantive Batch B plans, test evidence, rollback scripts and source snapshots remain in the canonical vault's development records.
 
-This repository is public. It contains a partial mirrored copy of the external **LihFolk Vault V2 / Complete Agent Optimization** material. The included source license notices restrict re-uploading or redistributing the notes/skills in whole or substantial part without written permission. The project mirror's ownership statement is not independent proof of rights over separately identified third-party material. Do not copy, repackage or redistribute that external material further until the owner confirms the required permission. This is a provenance warning, not a legal determination.
+## External AI knowledge sources
+
+The external **AI Agent Knowledge**, **AI Agent Skills**, **AI Agent Vault**, and **Complete Agent Optimization** libraries are maintained in Dropbox and are not mirrored into this repository's current tree. Their source files remain external. Do not copy, repackage or redistribute third-party material from those libraries into this public repository unless the required permission is confirmed.
+
