@@ -5,7 +5,7 @@ tags:
   - economy
 created: 2026-12-12
 updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D64
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D74
 ---
 
 # Economy and Progression
@@ -188,7 +188,7 @@ Do not infer or invent these from older tables:
 2. Pet hatch probabilities, species, abilities, passive benefits and equip capacity.
 3. Weather size probability tables for Luck ×1.5, ×4 and ×7; only base and Luck ×2 tables are currently in the Master Guide.
 4. Totem world locations/radius dimensions and actual matching-tier coverage; logical values are approved, geometry is not verified.
-5. Bloodmoon duration, global/server schedule synchronization, phases, objectives, event eggs/pets and reward/remote contract.
+5. Bloodmoon detailed event rules: duration, exact UTC/global schedule synchronization, phases/objectives, how event weather applies Crimson/×7, rewards/claim/idempotency, Bloodmoon Egg acquisition/currency/price/hatch odds, pet roster/rarities/abilities/passives/equip capacity, and remote contract. The first-release event-only weather + Bloodmoon Egg + multiple hatchable pet types are approved by D74; these detailed values/rules remain OPEN.
 6. Egg contents, pet content, acquisition currency/mechanics/prices/odds, and any paid-random eligibility model.
 7. Colossal event timeout/abandonment and next-UTC-hour cleanup behavior (C47); fixed event-anchor coordinates and 30–40% model-footprint fit remain UNVERIFIED until the repaired map and models are integrated. Colossal HP and fight duration remain OPEN for separate gameplay review.
 8. Runtime implementation and verification: design approval does not prove code, UI, model integration, persistence or live behavior.
