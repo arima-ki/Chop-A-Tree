@@ -11,7 +11,7 @@
 title: AI Start Here
 tags: [process, ai, handoff]
 created: 2026-12-13
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # AI Start Here — Chop A Tree
