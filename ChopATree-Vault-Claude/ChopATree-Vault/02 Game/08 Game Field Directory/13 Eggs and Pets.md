@@ -113,14 +113,14 @@ There is no Uncommon pet outcome in the ordinary egg tables, so no Uncommon-pet 
 
 Exactly one bonus trait can be granted. A bonus trait cannot duplicate the pet's existing effect category. No third passive, bonus rerolls or Robux/paid-currency bonus-trait boosts are approved.
 
-| Egg | Chance of a pet with exactly two passives per hatch | Approximate average |
-|---|---:|---:|
-| Wild | 0.840% | 1 in 119.0 |
-| Enchanted | 1.399% | 1 in 71.5 |
-| Ancient | 1.974% | 1 in 50.7 |
-| Primal | 2.564% | 1 in 39.0 |
-| Mystic | 3.714% | 1 in 26.9 |
-| Eternal | 4.879% | 1 in 20.5 |
+| Egg | Chance of exactly two passives per hatch | Mean hatches | Median hatches | 90th percentile |
+|---|---:|---:|---:|---:|
+| Wild | 0.840% | 119.0 | 83 | 273 |
+| Enchanted | 1.399% | 71.5 | 50 | 164 |
+| Ancient | 1.974% | 50.7 | 35 | 116 |
+| Primal | 2.564% | 39.0 | 27 | 89 |
+| Mystic | 3.714% | 26.9 | 19 | 61 |
+| Eternal | 4.879% | 20.5 | 14 | 47 |
 
 Formula: `P(two passives) = P(Common)×0.002 + P(Rare)×0.005 + P(Legendary)×0.010 + P(Mythical)×0.020 + P(Secret)×1.000`. The 1-in-N values are averages, not guarantees or pity thresholds. No pity system is approved.
 
@@ -131,11 +131,57 @@ Formula: `P(two passives) = P(Common)×0.002 + P(Rare)×0.005 + P(Legendary)×0.
 - Coin-income buffs affect the owner's planted-tree passive income only. They do not increase stump value, hauling rewards or Robux coin-pack grants. Pet coin effects count inside the existing per-tree ×40 modifier cap.
 - Speed buffs affect Speed Points earned from completed one-second haul intervals only. They do not directly change WalkSpeed, carrying speed or haul frequency.
 - Axe-damage buffs affect tree chopping only, not bat hits or player combat.
-- Size luck affects one fresh planting/size roll. Effective luck is the strongest active source: `max(1, weather luck, active paid Luck ×2, pet size luck)`. Sources do not multiply. Tree size remains locked at planting.
+- Size luck affects one fresh planting/size roll. Base distribution: Small 80%, Medium 15%, Large 4.5%, Gigantic 0.5%. For effective luck `L`, use weights `[80, 15×L, 4.5×L, 0.5×L]`, then divide each weight by `(80 + 20×L)` to obtain the final probability. Only non-Small weights are multiplied. `L` is the single strongest active source: `max(1, weather luck, active paid Luck ×2, pet size luck)`; sources never multiply. Size is rolled once at planting and locked. Pet examples: Dreamroot ×1.25, Moonpetal ×1.40, Fossil Crown ×1.75, Worldroot Guardian ×2.00 and Celestial Kirin ×3.14.
+| Active source | Small | Medium | Large | Gigantic |
+|---|---:|---:|---:|---:|
+| Base ×1.00 | 80.00% | 15.00% | 4.50% | 0.50% |
+| Dreamroot Dryad ×1.25 | 76.19% | 17.86% | 5.36% | 0.60% |
+| Moonpetal Moth ×1.40 | 74.07% | 19.44% | 5.83% | 0.65% |
+| Fossil Crown Stag ×1.75 | 69.57% | 22.83% | 6.85% | 0.76% |
+| Worldroot Guardian ×2.00 / paid Luck ×2.00 | 66.67% | 25.00% | 7.50% | 0.83% |
+| Celestial Kirin ×3.14 | 56.02% | 32.98% | 9.89% | 1.10% |
+
+The ×3.14 example raises Gigantic from 0.50% to about 1.10%, not to 3.14% or 1.57%. The formula normalizes all four outcomes to 100%.
+
 - Pet-sourced mutation factors are Mossbound ×1.10, Rootsong ×1.20, Aurora Veil ×1.15, Stoneheart ×1.25, Tempest Crown ×1.25, Phoenix Ash ×1.25, Starlit Bloom ×1.30, Eclipse Mark ×1.25 and Breathfire ×1.35. A mutation type may appear only once per specimen; distinct types multiply under the existing ×40 cap. These effects target one eligible pre-growth seed. Exact target-state handling and the later Tree Index recording event require separate seed-lifecycle integration. This part is design-approved but not ready for implementation until that dependency is defined.
 - Cooldown reductions affect remaining cooldown only and never reduce a pet below 50% of its base cooldown. Support affects only the owner's other equipped pets; it cannot target itself, chain or force an immediate check. A pet can receive at most one cooldown reduction in any 10-minute window.
 - Chance support adds percentage points to the target's next scheduled check only; there is no immediate reroll and final chance is capped at 45%.
 - The server owns pet rolls, check cadence, cooldown timestamps, target selection, effect duration and passive results. The client displays state only. Stable unique pet IDs and recoverable save/load behavior are required.
+
+### Voidbloom Dragon calculation details
+
+The active approved example remains **Breath of Fortune: 30% every 20 minutes to grant ×3.30 total tree passive income for 30 minutes**, plus **Breathfire: 2.3% every 20 minutes** to apply Breathfire ×1.35 to the oldest eligible pre-growth seed. Both passives have independent checks on the same 20-minute cadence.
+
+**Breath of Fortune calculations:**
+- Checks per hour: `60 ÷ 20 = 3`.
+- Expected activations per hour: `3 × 30% = 0.9`.
+- Chance of at least one activation in one hour: `1-(1-0.30)^3 = 65.70%`.
+- Mean wait to first activation: `20 ÷ 0.30 = 66.7 minutes`.
+- Approximate steady-state active-time fraction: **40.5%**.
+- Approximate average multiplier before the existing cap: `1+(3.30-1)×0.405 = ×1.93`.
+- Uptime calculation: `0.5×[1-(0.70²)] + 0.5×0.30 = 0.405`.
+
+A successful repeat refreshes the same 30-minute buff; it does not stack another ×3.30 multiplier.
+
+**Balancing alternatives from the approved review, not selected as the active default:**
+1. Keep ×3.30 but reduce duration to 10 minutes: approximately 15% expected uptime and ×1.35 average multiplier before caps.
+2. Keep the 30-minute duration but restrict the effect to one selected planted tree instead of the whole plot.
+
+The owner-approved active example remains ×3.30 total for 30 minutes unless a later owner decision selects one of these alternatives. The full-plot version is a high-balance-risk effect and needs economy simulation before launch.
+
+**Breathfire calculations:**
+- Checks per hour: `60 ÷ 20 = 3`.
+- Expected applications per hour: `3 × 2.3% = 0.069`.
+- Mean time to first success: `20 ÷ 0.023 = 869.6 minutes`, approximately **14 hours 29 minutes**.
+- Chance of at least one application in one hour: `1-(1-0.023)^3 = 6.74%`.
+- Chance in eight hours: `1-(1-0.023)^24 = 42.79%`.
+- Chance in twelve hours: `1-(1-0.023)^36 = 56.73%`.
+
+A mutation check does not consume its chance interval when no valid target exists; it waits until the oldest eligible pre-growth seed exists. A target already carrying that mutation is not selected. A separate Tree Index discovery event is required because the current Index records mutations at successful planting.
+
+### Bonus-trait selection distribution — OPEN
+
+The approved PDF defines four bonus traits and the rarity-specific chance of receiving one bonus trait, but it does not specify the selection probabilities among Quickened, Focused, Resonant and Lasting after that roll succeeds. Do not assume equal weights or invent a distribution. Before implementation, define the compatible trait pool and each trait's selection probability, then calculate and disclose complete final outcome odds. The passive concepts and rarity-specific chance of any extra trait are approved; the final trait-selection distribution remains an open dependency for compliant implementation.
 
 ## 6. Paid-random-item eligibility and disclosure
 
