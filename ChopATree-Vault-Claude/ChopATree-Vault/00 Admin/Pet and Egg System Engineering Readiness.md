@@ -68,14 +68,14 @@ Server flow:
 3. Validate the egg key against the approved server catalogue.
 4. Validate the player's own pending stock unit; another player's stock is irrelevant.
 5. Validate the saved last-evaluated UTC hour so reconnecting/server-hopping cannot reroll the same checkpoint.
-6. Check `PolicyService:GetPolicyInfoForPlayerAsync(player)` and `ArePaidRandomItemsRestricted`. If restricted, reject with a clear unavailable message. If policy lookup fails, fail closed.
+6. Query `PolicyService:GetPolicyInfoForPlayerAsync(player)` on the server inside `pcall`, cache the result for that player/session, and honor `ArePaidRandomItemsRestricted`. If restricted, hide/disable the purchase interaction and reject any server hatch request with a clear unavailable message. If policy retrieval fails, fail closed until a valid result is available.
 7. Validate the selected fixed price (inside its approved D75 band), affordability and inventory capacity.
 8. Apply per-player rate limits.
 9. Use one recoverable transaction for Coins deduction, stock consumption, server-side pet roll, unique pet record and hatch result. It must not debit Coins without granting the result or grant a pet without applying the approved cost.
 10. Commit or durably reserve the operation so a retry returns the original result rather than creating a second hatch.
 11. Replicate the server-confirmed result to the client.
 
-Before the player spends Coins, disclose the egg's exact stock probability and all possible final pet outcome percentages. Provide a clearly labelled **Odds** or **Details** control on each purchase/hatch surface. The display and server roll must use the same source table; each egg's pet outcome odds sum to 100%. A stock roll only determines availability, not which pet hatches.
+Before the player spends Coins, disclose the egg's exact stock probability and all possible final pet outcome percentages. Final outcomes must include no-bonus and each compatible bonus-trait variant once selection weights are defined. If duplicate pets or owned-outcome exclusions are used, recalculate remaining outcome odds for that player before each purchase. Provide a clearly labelled **Odds** or **Details** control on each purchase/hatch surface. The display and server roll must use the same source table; each complete final-outcome table must sum to 100%. A stock roll only determines availability, not which pet hatches.
 
 Coin Developer Products can supply the same Coins wallet, so ordinary egg hatching is a Paid Random Item. It must not be treated as exempt because the Egg Shop charges Coins.
 
@@ -169,7 +169,9 @@ Do not mark the system complete until:
 - D75 tables are imported exactly; each hatch table totals 100%, and stock probabilities/UTC checkpoint rules match Field 13.
 - One fixed price is selected within each approved price band.
 - Server-side stock, hatch, passive, cooldown and equip logic is reviewed.
-- PolicyService restrictions are handled; policy lookup failures fail closed.
+- PolicyService restrictions are handled; policy lookup uses `pcall`, results are cached per player/session, and failures fail closed.
+- If pet duplicates are blocked or some results become unobtainable after a hatch, the player's remaining odds are recalculated and re-disclosed before the next purchase.
+- Bonus-trait type selection weights are defined for all compatible traits, so the complete final outcome table can be calculated and disclosed.
 - Every purchase/hatch surface discloses stock and final pet outcome odds before Coins are spent.
 - UI odds and server rolls use the same table.
 - Every client remote has documented validation and rate limiting.
