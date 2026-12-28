@@ -69,7 +69,7 @@ Every biome has one fixed Colossal event anchor at the far end of the biome, in 
 | 5 | Twilight Forest | The Nightwing Bloom | 38% |
 | 6 | Heaven's Garden | Tree of Life | 40% |
 
-These are design targets for the projected footprint against usable biome ground area, not verified map measurements. The event arena must leave a navigable player approach, attack perimeter and route to/from the gate. Actual marker coordinates, collision clearance, model dimensions and performance can only be verified after the repaired map and owner/modeler models are integrated.
+These are design targets for the projected footprint against usable biome ground area, not verified map measurements. The event arena must leave a navigable player approach, attack perimeter and route to/from the gate. Actual marker coordinates, collision clearance, model dimensions and performance can only be verified after the new clean Blender blockout is approved, its new export is integrated, and owner/modeler models are supplied.
 
 
 
@@ -80,13 +80,13 @@ These are design targets for the projected footprint against usable biome ground
 - **Biome areas:** valid bat-combat regions, subject to server checks for area membership, range/cone, line of sight, cooldown and target immunity.
 - Entering a valid biome ends lobby immunity immediately.
 
-The physical map's exact zone boundaries must be validated against the repaired GLB in Studio. Do not make up coordinates from the archived map.
+The physical map's exact zone boundaries must be authored from the new clean Blender scene and validated against its later approved export in isolated Studio. Do not reuse coordinates from either retired GLB.
 
 ## 7. Hidden biome totems
 
 Each biome has a hidden purchase location corresponding to the totem named in the table. A player discovers the location and purchases that biome's totem there with coins. Totems are not Equipment Shop stock.
 
-Totem price, income bonus, cooldown, personal ownership cap and offline extension are in [[08 Totems]]. Their exact world coordinates and coverage radius must be tested against the repaired map; the approved maximum of six matching-tier trees per copy is a design cap, not proof that the current geometry fits six trees inside the radius.
+Totem price, income bonus, cooldown, personal ownership cap and offline extension are in [[08 Totems]]. Their exact world coordinates and coverage radius must be tested against the new owner-approved map build; the approved maximum of six matching-tier trees per copy is a design cap, not proof that the current geometry fits six trees inside the radius.
 
 ## 8. Weather and events in biome context
 
