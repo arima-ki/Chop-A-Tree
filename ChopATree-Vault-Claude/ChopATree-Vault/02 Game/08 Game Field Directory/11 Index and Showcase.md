@@ -27,7 +27,7 @@ Tree Index records:
 - first-discovery UTC timestamp;
 - rarity and catalogue reference data.
 
-A species discovery is earned when the same qualifying returner who **carries a specimen from a biome into the lobby, receives S6 automatic storage, converts it into a seed and successfully places it in their own plot as a Pre-planted Seed** (D67/D76). Each distinct mutation discovery is recorded later, when the server confirms that mutation being applied to the same qualifying specimen while it is still Pre-planted. Watering is not required for mutation discovery, but it closes the mutation-acquisition window.
+A species discovery is earned when the same qualifying returner who **carries a specimen from a biome into the lobby, receives S6 automatic storage, converts it into a seed and successfully places it in their own plot as a Pre-planted Seed** (D67/D77). Each distinct mutation discovery is recorded later, when the server confirms that mutation being applied to the same qualifying specimen while it is still Pre-planted. Watering is not required for mutation discovery, but it closes the mutation-acquisition window.
 
 Rules:
 - Merely seeing a tree does not unlock it.
