@@ -79,9 +79,10 @@ This test is a real DataStore operation and will create persistent test data. It
 
 ## Rollback source evidence
 
-- Original Data baseline is archived from the repository's Phase 0 Repaired Source on main (215 lines).
-- Config rollback draft compiles (2 functions, 361 instructions), but its exact byte identity against the pre-Batch-B Config has not been independently verified. It must be checked before any restored-build publication.
+- Original Data baseline is archived at `09 Rollback and Recovery/Batch B/Phase0-Batch-B-Data-Rollback-Baseline-2026-12-16.luau` (215 lines). The file is byte-identical to `06 Source Snapshots/Verified Repaired Source/ServerScriptService/Server/Data.luau`; this repository-side blob comparison was repeated during the 2026-12-28 reconciliation.
+- Original Config baseline is archived at `09 Rollback and Recovery/Batch B/Phase0-Batch-B-Config-Rollback-Draft-2026-12-16.luau` (85 lines). The 2026-12-16 verification record states that the reconstructed pre-Batch-B Config matched the archived file byte-for-byte after reversing only the temporary `BatchBTest` block and restoring `StoreName = PlayerData` / `KeyPrefix = Player_` in the saved Config. The archived Config compiles (2 functions, 139 instructions at optimization level 1 / 361 at O0).
 - Original Main is the current unchanged 11-line Tier A + Tier B boot.
+- These checks establish the archived source baselines only. Before any future rollback publication, re-read the exact active Rustudio sources and compare them against these baselines; if either differs, stop. This historical R2 approval does not authorize any new live DataStore operation or rollback publication.
 
 ## Current readiness
 
@@ -237,3 +238,13 @@ The owner reported accidentally tapping Publish twice. PlaceVersion 55 is the ve
 The R3 single-use marker is consumed. Do not reuse it, manually delete the key, or rerun the same scope. B6/B7 and all other excluded operations remain outside this approval. This sequential PlayerRemoving-release/fresh-JobId-rejoin test does not prove simultaneous second-server contention or server-shutdown release.
 
 Detailed results and evidence qualifications: [[05 R3 Live Evidence and Closeout/Batch B R3 Live Evidence and Closeout 2026-12-18]].
+
+
+## 2026-12-28 — Archived rollback baseline reconciliation
+
+This dated note ports the source-verification clarification originally recorded in PR [#14](https://github.com/arima-ki/Chop-A-Tree/pull/14). The original PR targets two pre-reorganization file paths that no longer exist in the canonical vault; the equivalent current documents are maintained at the paths above.
+
+- Data rollback source: 215 lines and byte-identical to the repository's Verified Repaired Source Data archive (confirmed by comparing the current Git blobs on 2026-12-28).
+- Config rollback source: 85 lines. The 2026-12-16 source-verification record documents the byte-for-byte comparison against the reconstructed pre-Batch-B Config and records its compile result. This historical comparison was not re-run against a current Rustudio Edit DataModel in this reconciliation.
+- Original Main remains the unchanged 11-line Tier A + Tier B boot, as recorded in the historical source evidence.
+- This documentation reconciliation does not restore or publish a place, touch player data, or authorize a new live test. The historical R2 run and its data-key status remain governed by the later R2/R3/R4 evidence records.
