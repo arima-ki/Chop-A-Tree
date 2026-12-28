@@ -6,8 +6,8 @@ tags:
   - governance
   - reconciliation
 created: 2026-12-12
-updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4 and Decisions D39-D68
+updated: 2026-12-29
+authority: Nugget Concept Master Guide v1.4 and Decisions D39-D77
 ---
 
 # Conflicts and Superseded
@@ -53,7 +53,7 @@ Important new supersessions:
 
 ## 4. Resolved conflicts and current open dependencies — 2026-12-27
 
-The IDs below are retained for traceability. **RESOLVED** means the design rule is settled; implementation, map fit, tests or account access may still be unverified. **OPEN** means the design or required numeric input is genuinely absent. **DRAFT** means a proposal only.
+The IDs below are retained for traceability. **RESOLVED** means the design rule is settled; implementation, map fit, tests or account access may still be unverified. **OPEN** means the design or required numeric input is genuinely absent. **DRAFT** means a proposal only. D77 supersedes the former planting-time size roll and bottom-to-top layered-slice growth direction.
 
 | ID | Topic | Current status | Current disposition / remaining work |
 |---|---|---|---|
@@ -91,6 +91,12 @@ The IDs below are retained for traceability. **RESOLVED** means the design rule 
 | C51 | First-session target availability and timing | OPEN implementation dependency under D65 | The onboarding route is approved, but the first eligible Tier 1 tree must be available to a new player without cloning a specimen or granting a free bypass. Exact first-target allocation/protection, safe shared-tree behavior, route length and full-loop timing must be specified and measured on the repaired map/mobile device. |
 | C52 | Lobby floor-drop implementation details | OPEN implementation specification under D66 | Define the safe lobby drop region, whether the dropper can reclaim an unclaimed specimen, claim eligibility/range and first-claim behavior, inventory-full response, drop lifetime/cleanup, disconnect/rejoin recovery, user warning/confirmation and mobile interaction. Preserve one unique specimen ID and server-authoritative atomic removal/create/claim; do not create duplicate stumps or automatically match a dropped stump with a return item. No code or live behavior is authorized until this specification is completed and reviewed. |
 | C53 | Colossal clearing depth | OPEN layout check | At the D64 footprint targets a round footprint nearly fills the depth of a biome. Map Brief v1.8 §4: blockout shows the fit; owner picks oval clearing, deeper biome or larger map. |
+| C54 | Pre-planted Seed and watering-triggered growth lifecycle | RESOLVED core flow by D77 | A placed seed waits in Pre-planted Seed; mutation acquisition is allowed only in this state; watering locks mutations/current size luck, rolls size once and immediately starts growth. The former bottom-to-top layered-slice system is rejected; no top-to-bottom system is approved. Implementation remains unverified. |
+| C55 | Watering Pot use lifecycle | OPEN under D77 | One fixed, non-upgradeable, non-purchasable copy is granted/visible on join. Reuse vs consumption, refill, capacity, cooldown, equip/selection, watering multiple seeds, and behavior after invalid/failed use remain undefined. Do not infer them. |
+| C56 | Elapsed-time seed luck formula | OPEN under D77 | Luck increases with elapsed time in Pre-planted Seed, including offline time, and remains until watering. Initial value, curve, increments, cap, precision and interaction with weather/paid/pet luck remain undefined. The ×3.4/2-hour and ×9.6/2-day examples are explicitly non-final. |
+| C57 | Colossal specimens and Icarus' Promise example | OPEN compatibility conflict under D77 | Active D68 identity remains: Icarus' Promise is the ordinary Heaven's Garden Secret; Tree of Life is the Heaven's Garden Colossal. The new example calls Icarus' Promise Colossal and implies Bloodmoon/Gilded mutations and time-luck. Do not reclassify it or change D64's locked Gigantic/Celestial formula until the owner clarifies whether Colossal specimens use the new lifecycle. |
+| C58 | Size announcement labels and growth presentation | PARTLY OPEN under D77 | Existing Small/Medium/Large/Gigantic categories and current multipliers remain active. "2× BIG", "4× BIG", "7× HUGE" and "10× GIGANTIC" are examples, not approved labels, odds, size factors or animation timings. Owner/modelers supply the growth presentation assets. |
+| C59 | Pre-planted Seed removal and post-watering income start | OPEN under D77 | The existing shovel rule covers growing planted trees. Whether a Pre-planted Seed can be removed and whether passive income starts immediately on watering or after the growth presentation remain unspecified. |
 
 ## 5. Reconciliation rules for supporting notes
 
