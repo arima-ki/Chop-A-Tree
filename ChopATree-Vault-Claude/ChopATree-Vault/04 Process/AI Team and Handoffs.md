@@ -120,13 +120,13 @@ Do not accept or reject another agent's recommendation based on identity. Compar
 If a tool is unavailable, continue independent work where possible, record the handoff, and mark blocked work accurately. Never claim an unavailable tool succeeded.
 
 
-## 2026-12-17 — Phase 1 map integration follow-up assignments
+## HISTORICAL — 2026-12-17 Phase 1 GLB-first assignments (superseded by D71 on 2026-12-28)
 
-The current map handoff and exact scope are recorded in [[03 Development/02 Phase 1 - Core Vertical Slice/Phase 1 Map GLB Integration Handoff 2026-12-17]]. Use that note as the task packet; do not create competing versions of the map or edit Claude #3's package.
+The instructions below are retained only as a record of the former GLB-first task. D71 rejected and removed both old map GLBs and supersedes this entire assignment. Do not preserve, compare, inspect, derive anchors from or integrate either retired GLB. Current map authority is the canonical Master Guide, Field 01 and owner-approved Modeler Handoff v1.7: start from a clean Blender scene, submit the neutral blockout/measurements/views for owner approval, then proceed only after approval.
 
 | Agent | Follow-up | Allowed work | Forbidden / coordination |
 |---|---|---|---|
-| Claude #3 | Own the GLB-first integration package. Preserve `ChopATreeTest_Map.glb`, compare the repaired variant, derive geometry-backed anchors, and document the Android/Rustudio import path and permanent asset-ID gaps. | Package preparation and source analysis; no Roblox place write unless separately authorized. | Do not treat the 44-part native builder as the visual map; do not edit/publish main experience. |
+| Claude #3 | Historical assignment: prepare the GLB-first package. | RETIRED BY D71. No current map-source work is authorized against either old GLB. | Follow the clean-Blender v1.7 handoff instead; do not reuse old geometry, coordinates, anchors or hierarchy. |
 | Claude #1 | Independent technical review of Android/Rustudio GLB import feasibility, asset upload constraints, manifest uniqueness/deduplication and traceability. | Read-only technical review; return evidence and PASS / FAIL / PARTIAL / UNVERIFIED findings. | Do not modify Claude #3 files, Studio, or GitHub package. |
 | Claude #2 | Independent design/geometry QA of the 9 reported anchors against Master Guide v1.1, approved Decisions and available map references. | Read-only anchor review; identify unsupported assumptions and missing placements with source paths. | Do not redesign the map or modify Claude #3 files or Studio. |
 
