@@ -35,7 +35,7 @@ The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The re
 
 | File | What is actually specified inside |
 |---|---|
-| [[01 World Foundation]] | Game loop, six-player target, lobby, safe zones, world route, six fixed plots, shop building placement, repaired map source and asset ownership |
+| [[01 World Foundation]] | Game loop, six-player target, lobby, safe zones, world route, six fixed plots, shop building placement, clean-Blender map source (D71) and asset ownership |
 | [[02 Biomes]] | Six-biome order, tier HP/base income, ordinary species roster, biome boundaries and totem relationship |
 | [[03 Trees and Specimens]] | Six ordinary rarity HP/income values, six per-biome ordinary spawn probability tables, fixed 15-second logical-slot timer, randomized model-footprint-aware candidate markers, size odds and mutation matrix; six Colossal variants and event income are specified in Fields 03/07 |
 | [[04 Stump Extraction and Combat]] | Chop validation, 10% contributor threshold, stump state machine, all stump timers, bat combat/immunity, theft credit, delivery and Colossal contest drop |
@@ -109,7 +109,7 @@ Do not use APPROVED as a synonym for implemented or tested.
 
 These remain visible in the relevant field pages and Conflict Register:
 - Owner/modeler-authored ordinary spawn-candidate regions, marker density, actual tree-model bounds and safe clearances from stumps, structures, players, gate paths and protected areas.
-- Six fixed Colossal event anchors, actual model dimensions and 30–40% usable-biome footprint fit, approach/attack clearance and mobile performance after repaired-map integration.
+- Six fixed Colossal event anchors, actual model dimensions and 30–40% usable-biome footprint fit, approach/attack clearance and mobile performance after the new clean-Blender map is exported and integrated.
 - Colossal event timeout/abandonment and next-UTC-hour cleanup behavior; Colossal event HP and intended fight duration.
 - Legendary and Mythical ordinary tree species names; the Seraph Haven ordinary Secret species name is also OPEN because Tree of Life is reserved for Colossal.
 - Egg contents/acquisition/currency/prices/odds; pet species, abilities/passives, hatch odds and equip capacity.
