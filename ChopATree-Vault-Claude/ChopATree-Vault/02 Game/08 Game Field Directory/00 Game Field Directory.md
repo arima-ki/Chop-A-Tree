@@ -1,7 +1,7 @@
 ---
 title: Game Field Specifications
 tags: [game, specifications, systems, mechanics, economy, content]
-updated: 2026-12-28
+updated: 2026-12-29
 authority: Nugget Concept Master Guide v1.4; Decisions D1-D74
 ---
 
@@ -39,7 +39,7 @@ The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The re
 | [[02 Biomes]] | Six-biome order, tier HP/base income, ordinary species roster, biome boundaries and totem relationship |
 | [[03 Trees and Specimens]] | Six ordinary rarity HP/income values, six per-biome ordinary spawn probability tables, fixed 15-second logical-slot timer, randomized model-footprint-aware candidate markers, size odds and mutation matrix; six Colossal variants and event income are specified in Fields 03/07 |
 | [[04 Stump Extraction and Combat]] | Chop validation, 10% contributor threshold, stump state machine, all stump timers, bat combat/immunity, theft credit, delivery and Colossal contest drop |
-| [[05 Plots and Growth]] | Eight-to-40 plot capacity, D70 progression-priced expansion candidate, free-placement planting, 3-second seed conversion, bottom-up layered growth, shovel, tree income and offline credit |
+| [[05 Plots and Growth]] | Eight-to-40 plot capacity, D70 progression-priced expansion candidate, free-placement seed placement, 3-second conversion, Pre-planted Seed, Watering Pot, watering-time size roll and growth presentation, shovel, income and offline credit |
 | [[06 Hauling and Speed]] | Fixed one-second haul, all seven progression rows, 113.136B total upgrade cost, permanent WalkSpeed formula, carry slowdown and paid Speed interaction |
 | [[07 Weather and Events]] | Three ordinary weather effects; first-release Bloodmoon event-only weather, dedicated Bloodmoon Egg and multiple hatchable event pets; globally synchronized UTC Colossal roll and six variants; open Bloodmoon/Colossal implementation details |
 | [[08 Totems]] | All six totem names, prices, income bonuses, purchase cooldowns, ownership caps, six-tree coverage and offline extensions |
@@ -101,9 +101,9 @@ Do not use APPROVED as a synonym for implemented or tested.
 6. **Colossal specimen and rewards (D48/D61/D64):** existing shared rewards and eligibility remain; one contestable specimen per local server event instance drops in front of the highest-damage eligible connected contributor, not directly into inventory.
 7. **Colossal HP and event cleanup:** health/fight duration and event timeout/next-hour cleanup remain OPEN. Keep the recurring scheduler disabled until these details and map/model interfaces are resolved.
 8. **Economy:** current 9-quadrillion cap and D49/D51/D52 values remain in Master Guide/Economy; D64 adds the six Colossal specimen income factors.
-9. **First-session onboarding and social progression (D65):** first-time players follow the axe → first-biome tree → stump pickup/delivery → plot → seed conversion → first planting route. Other players' planted trees are an intended visible status surface, with truthful rarity and passive-income information; exact inspection presentation remains open.
+9. **First-session onboarding and social progression (D65):** first-time players follow the axe → first-biome tree → stump pickup/delivery → plot → seed conversion → first seed-placement and Watering Pot route. Other players' planted trees are an intended visible status surface, with truthful rarity and passive-income information; exact inspection presentation remains open.
 10. **Lobby Stump Floor-Drop (Reciprocal Exchange, D66):** a delivered and auto-stored stump may be public-dropped in the safe lobby for another eligible player to claim. Separate one-stump handoffs may be repeated to reciprocate; the game does not pair or match offers or guarantee a return stump. Drop/claim lifecycle details remain OPEN under C52.
-11. **Tree Index qualification (D67):** Index progress occurs only after the same player carries a specimen from biome to lobby, converts it to a seed and server-successfully plants it in their own plot. Floor-drop/claim does not transfer Index eligibility. The first-plant Large/Gigantic bonus remains OPEN under C50.
+11. **Tree Index qualification (D67):** Index progress occurs only after the same player carries a specimen from biome to lobby, converts it to a seed and server-successfully places it in their own plot as a Pre-planted Seed; mutation discoveries are recorded when each distinct mutation is added during that stage. Floor-drop/claim does not transfer Index eligibility. The first-tree Large/Gigantic size reward remains OPEN under C50; its roll would occur at watering under D76.
 
 ## 6. Current known OPEN items
 
@@ -117,7 +117,7 @@ These remain visible in the relevant field pages and Conflict Register:
 - Whether Seasons and daily/weekly goals are launch features; objectives, reset timing and reward catalogue where not yet defined.
 - Weather size-luck probability tables beyond base and Luck ×2, before displaying ×1.5/×4/×7 odds.
 - Exact map coordinates and actual totem coverage radii.
-- Detailed growth-slice count/dimensions and asset-specific implementation.
+- The final Watering Pot reuse/refill/cooldown rules; time-based seed-luck formula/cap; final size-announcement labels; and growth-reveal presentation/timing.
 - Shop interfaces and layouts.
 - First-target availability under concurrent new joins, exact tutorial state persistence/skip/resume, route length and the full first-loop timing target.
 - Lobby floor-drop implementation details under C52: exact drop region, claim/reclaim behavior, inventory-full handling, expiry/cleanup, disconnect/rejoin recovery and mobile warning/confirmation UX.
