@@ -21,7 +21,7 @@ authority: Master Guide v1.4; Decisions D34-D38, D58-D64, D68 and D71
 | 5 | Twilight Forest | 4,050 | 244 million | Moonwhisper Shrine |
 | 6 | Heaven's Garden | 12,150 | 30.5 billion | Seraph Crown |
 
-The route is Lobby → TO THE WOODS arch → entrance strip → Tier 1 through Tier 6 in the order shown. No different biome order is approved.
+The route is Lobby → natural, unlettered entrance opening → safe entrance strip → Tier 1 through Tier 6 in the order shown. No different biome order is approved.
 
 ## 2. Ordinary tree species roster
 

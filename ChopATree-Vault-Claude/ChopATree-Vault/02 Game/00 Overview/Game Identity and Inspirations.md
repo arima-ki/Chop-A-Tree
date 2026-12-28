@@ -47,6 +47,9 @@ SEE → WANT → RACE → COMPETE → EXTRACT → SECURE → GROW → DISPLAY �
 
 ## 3. Owner-provided map reference
 
+> [!warning] Historical description (superseded by D71, 2026-12-28)
+> The screenshot description below records the retired map. Its checkered lobby, central planter, CHOP A TREE sign, TO THE WOODS gateway, raised route and repaired-map layout are **not** current. Use Master Guide v1.4 §3 and Field 01.
+
 The owner supplied a 3D overview screenshot of the current intended map layout in the project conversation on 2026-12-17. The visible arrangement can be described as follows:
 
 - A broad, fenced, checkered-grass lobby island forms the central shared space.

@@ -55,7 +55,7 @@ Only this guide is the current design authority. Do not use older Master Guide v
 | RACE | Run the track; speed matters | S11 |
 | COMPETE | Damage race, then bat fights over the stump | S3, S5 |
 | EXTRACT | The tree falls and the stump drops | S3, S4 |
-| SECURE | Carry the stump through the lobby gate | S4, S6 |
+| SECURE | Carry the stump across the lobby boundary | S4, S6 |
 | GROW | Seed machine, plant, income per second | S7, S8, S10 |
 | DISCOVER | Index entries and global boards | S16, S17 |
 | UPGRADE | Axes, training, totems, expansion | S11, S13, S14 |
