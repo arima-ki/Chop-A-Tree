@@ -118,3 +118,13 @@ These are **possible cleanup candidates only**. No deletion is authorized or per
 ## Next step
 
 Owner review of this branch and its PR. After approval, decide whether to remove the three no-unique-commit branch candidates and whether to minimize public owner-profile details. Do not bulk-delete merged or historical branches.
+
+## Follow-up — merge and superseded PR disposition (2026-12-28)
+
+The initial audit above was captured before the owner approved the follow-up work. Subsequent verified actions:
+
+- PR #104 merged into `main` at `a8be1cfbb6e545827f56e48ed57b96f2bc6b6c6a`.
+- PR #14 was found to target two paths removed by the later canonical-vault reorganization. Its branch was dirty against current `main`; direct merge was not safe.
+- The substantive source-baseline evidence was ported to the current canonical Batch B records in PR #105 and merged at `c39856bd48728b289fddf52bbd53f1a57a0fdae8`.
+- PR #14 is now closed without merge as superseded by PR #105. Its branch is preserved. No branch was deleted.
+- Current `main` was read back at `c39856bd48728b289fddf52bbd53f1a57a0fdae8`. PR #104 and #105 are merged; PR #14 is closed unmerged.

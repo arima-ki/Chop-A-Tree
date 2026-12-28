@@ -1022,3 +1022,12 @@ Owner-approved labels were synchronized in the Master Guide, Field 02 (Biomes), 
 - GitHub Actions run #37: successful compile, integrity, unit-test and 200-seed report steps. Run #28: successful non-combat workflow.
 - The review branch is not merged to `main`. No Rustudio source inspection, Studio Play, DataStore operation, publish or production change was performed during this repository-maintenance task.
 - The current D70 schedule remains a candidate; D69 purchase handling remains deferred; D71 blockout remains pending.
+
+## 2026-12-28 — PR #104 / #105 merged; PR #14 superseded
+
+- PR [#104](https://github.com/arima-ki/Chop-A-Tree/pull/104) merged successfully. It refreshes AI Start Here, reconciles the Technical Debt Register and D69/D70/Phase Tracker evidence, records the 115-branch audit, and fixes two stale links. Merge commit: `a8be1cfbb6e545827f56e48ed57b96f2bc6b6c6a`.
+- The owner noted that PR #14 had been awaiting merge since 2026-12-16. Review found it could not merge cleanly because its two target files had moved during the vault reorganization; GitHub reported the branch as dirty.
+- The substantive PR #14 rollback-baseline clarification was ported into the current canonical Batch B plan and historical R2 approval scope through PR [#105](https://github.com/arima-ki/Chop-A-Tree/pull/105). PR #105 merged successfully at `c39856bd48728b289fddf52bbd53f1a57a0fdae8`.
+- PR #14 was closed as superseded, not merged. Its branch remains preserved; no branch deletion or history rewrite occurred.
+- Rechecked the Data rollback source archive: 215 lines and byte-identical to the current Verified Repaired Source Data archive. The Config baseline's historical 85-line byte-match and compile result remain recorded from 2026-12-16; they were not re-run against current Rustudio state.
+- No Roblox place, script, live DataStore, player profile, production setting, or published build was changed by these repository operations.
