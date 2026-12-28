@@ -18,7 +18,7 @@
 
 ## Boundaries and verification
 
-- Exact single purchase price within each approved band, pet equip capacity, inventory capacity/overflow, duplicate handling and hatch presentation/duration remain open.
+- Exact single purchase price within each approved band, the selection weights among Quickened/Focused/Resonant/Lasting bonus traits, pet equip capacity, inventory capacity/overflow, duplicate handling and hatch presentation/duration remain open. The approved PDF gives the rarity-specific chance of receiving any bonus trait but not the distribution across trait types.
 - Mutation-passive pre-growth target state and the later Tree Index event require separate seed-lifecycle integration.
 - Owner/modelers provide egg/pet visual assets. Egg Shop UI remains not approved.
 - No Watering Pot system or new seed-growth trigger was added.
