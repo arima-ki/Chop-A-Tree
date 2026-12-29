@@ -496,7 +496,7 @@ ColossalMutationProduct is not yet numerically defined. Weather/pet mutation ide
 | Twilight Forest | ×10.00 | ×11.752 | ×14.162 |
 | Heaven's Garden | ×10.625 | ×12.487 | ×15.047 |
 
-These factors multiply the home-biome Common Small base income. They are **expected values across many specimens**, not a fixed multiplier on an individual tree; every specimen receives one discrete size result. At starting Seed Luck, expected Colossal factors are about 71.7% below D64's old fixed-Gigantic factors. This is a material progression/economy change. Do not raise Colossal base multipliers or invent mutation values to restore old payouts without C61's separate simulation and owner approval. Colossal remains outside the ordinary-tree ×40 cap.
+These factors multiply the home-biome Common Small base income. They are **expected values across many specimens**, not a fixed multiplier on an individual tree; every specimen receives one discrete size result. At starting Seed Luck ×1.10, expected Colossal factors are about **76.5% below** D64's old fixed-Gigantic factors. At the maximum Seed Luck ×4.20, they are about **71.7% below** the old fixed factors. This is a material progression/economy change. Do not raise Colossal base multipliers or invent mutation values to restore old payouts without C61's separate simulation and owner approval. Colossal remains outside the ordinary-tree ×40 cap.
 
 The Colossal scheduler, global 5% chance, conditional variant selection, event IDs, anchors and event rewards remain D64/D48/D61 rules. D77 changes the post-delivery specimen lifecycle, watering-time size roll and mutation window.
 
