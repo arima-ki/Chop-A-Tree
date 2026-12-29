@@ -359,7 +359,7 @@ L_seed is capped at ×4.20.
 | 9 hours online | 540 | 0 | 540 | ×4.20 |
 | 24 hours offline | 0 | 480 credited | 144 | ×2.30 |
 
-The offline allowance is cumulative per seed and cannot refresh by reconnecting. Online and offline minutes accumulate across sessions. Seed Luck never decays or resets. Displayed Seed Luck is rounded to two decimals; the server uses full precision. The client never supplies elapsed time or luck. Persisted field names, save cadence and crash/rejoin accounting require profile-schema review before implementation.
+The offline allowance is cumulative per seed and cannot refresh by reconnecting. Online and offline minutes accumulate across sessions. Seed Luck never decays or resets. Displayed Seed Luck is rounded to two decimals; the server uses full precision. The client never supplies elapsed time or luck. C60 approves the logical fields OnlineSeconds, actual OfflineSecondsCredited (max 28,800), LastCheckpointAtUnix and the saved Watering result fields, plus conservative offline treatment of an unknown crash gap and the existing session-locked writer/save strategy. Before code, inspect the actual ProfileSchema/ProfileStore and map these logical fields to the real schema; prepare an additive versioned migration only if the inspected schema requires it.
 
 For effective size-luck value L_final, multiply only the non-Small weights, then normalize:
 
