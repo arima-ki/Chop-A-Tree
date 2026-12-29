@@ -128,18 +128,24 @@ These are expected-value calculations, not guarantees for an individual specimen
 - It cannot be dropped, traded or duplicated. Join-time reconciliation ensures one copy without creating extras.
 - The simple pot model and water-pour VFX are supplied by the owner/modelers; no asset is created here.
 
-### Watering transition and timing
+### Watering transition and timing (D77 C58-C60 — APPROVED)
 
 On the first valid server-confirmed Watering Pot action:
 
-1. Validate the one-pot entitlement, specimen identity, own-plot ownership, range and PrePlanted state.
+1. Validate the one-pot entitlement/tool, specimen identity, own-plot ownership, range, profile Ready/session lock and PrePlanted state.
 2. Atomically change the specimen to Watering. This immediately closes its mutation window.
-3. Capture full-precision Seed Luck and eligible external size-luck sources. Use the highest applicable source only: L_final = max(1.00, L_seed, L_weather, L_paid, L_pet). Luck sources do not multiply together. The ×7 Bloodmoon source remains stronger than the ×4.20 Seed Luck cap when valid for that seed.
-4. Roll and persist exactly one size result using the server-owned size-probability function. A repeated, stale or concurrent request cannot cause a second roll.
-5. Play the initial **2.0-second water-pour presentation target**. After it completes, transition to Growing and begin the size-reveal/tree-growth presentation using the stored result.
-6. Begin passive income when the server enters Growing. The visual size reveal does not delay income beyond that state transition.
+3. Capture full-precision Seed Luck and eligible external size-luck sources. Use the highest applicable source only: L_final = max(1.00, L_seed, L_weather, L_paid, L_pet). Luck sources do not multiply. Bloodmoon ×7 remains a higher source when valid.
+4. Make and store exactly one server-side size roll using the existing normalized probability function. Store the final luck source/value and size result with the Watering state.
+5. Durably save the Watering state, mutation lock and single size result through the existing session-locked profile writer **before** starting the presentation. A repeated, stale or concurrent request cannot reroll or reopen mutations.
+6. After the save is confirmed, play the **2.0-second water-pour presentation**.
+7. Immediately after the pour, play the **2.4-second decelerating silhouette roll**. Cycle the four size silhouettes quickly at first, then slow down. The reel must stop on the already-stored server result; it is not another RNG roll.
+8. When the reel stops, display the approved announcement label and transition to Growing. **Passive income begins at this Growing transition.** Play the **1.2-second full-tree reveal/growth presentation** using the final owner/modeler-approved tree size.
 
-The 2.0-second pour is a presentation target, not a cooldown; exact timing should be checked on mobile. If the server closes during Watering, the saved roll is reused to finish the transition after rejoin. Mutations never reopen and size is never rerolled.
+Approved display labels: Small = **2× BIG!**; Medium = **4× BIG!**; Large = **7× HUGE!**; Gigantic = **10× GIGANTIC!** These labels do not change the underlying income multipliers, size odds or physical-scale numbers. The 2.4-second roll and 1.2-second reveal are initial presentation targets for mobile validation. The uploaded reference clip shows a central light/ring contraction and flash followed by a tree reveal; the owner's described cycling silhouettes define the roulette requirement because the intermediate silhouettes are not individually clear in the captured footage. Ignore the reference game's rarity, luck, 1/n odds, XP, currency and reward rules.
+
+If the server closes while the specimen is in a saved Watering state, recovery completes Growing from the stored size result. Do not reroll or replay the full silhouette reel. If the animation asset is missing or fails, show the correct final tree and size immediately; presentation failure must not block income. Mutations never reopen.
+
+The silhouette reel is presentation of a size result already chosen and saved by the server. A missing or interrupted animation never changes specimen state or the stored result. Reduced-motion settings may replace cycling movement with a short fade to the same server-locked result.
 
 ## 3. Seed machine and specimen conversion
 
@@ -152,31 +158,35 @@ The original approved seed-machine rule (D4) specifies:
 
 Conversion must preserve specimen provenance. The stump is not duplicated: the server moves the same specimen identity through the conversion and inventory states. Under D67, the specimen's qualifying-returner identity is preserved through conversion and is not changed by any earlier lobby floor-drop/claim. A player may still convert an exchanged specimen for normal gameplay, but only the qualifying returner can receive Tree Index credit by later planting it. Paid processing skips remain rejected unless an explicit new owner decision reverses that restriction.
 
-**D65 first-session use, updated by D77:** the first delivered stump is guided to the player's assigned plot's seed-conversion machine, converted using this same 3-second rule and placed in the plot as a Pre-planted Seed. Species Tree Index discovery occurs at confirmed placement for the qualifying returner. The tutorial then introduces the Watering Pot and completes only after the server confirms the 2.0-second water-pour presentation and transition into Growing. Distinct mutation Index entries are recorded when each mutation is applied during Pre-planted Seed. D77 does not approve a guaranteed first-tree size or boosted odds; C50 remains OPEN.
+**D65 first-session use, updated by D77/C58:** the first delivered stump is guided to the player's assigned plot's seed-conversion machine, converted using this same 3-second rule and placed in the plot as a Pre-planted Seed. Species Tree Index discovery occurs at confirmed placement for the qualifying returner. The tutorial then introduces the permanent Watering Pot and completes only after the server confirms the water pour, silhouette reel stop and transition into Growing. Distinct mutation Index entries are recorded when each mutation is applied during Pre-planted Seed. D77/C58 do not approve a guaranteed first-tree size or boosted odds; C50 remains OPEN.
 
 The exact conversion queue, batch-size behavior, and UI are not further specified here. Do not create extra queue behavior from assumptions.
 
-## 4. Tree growth presentation after watering
+## 4. Tree growth presentation after watering — C58 APPROVED
 
 - A Pre-planted Seed does not grow by itself. Successful watering is the only growth trigger.
-- After the initial 2.0-second water-pour presentation, the specimen enters Growing and the owner/modeler-supplied animation reveals its locked size result.
-- Examples such as “2× BIG”, “4× BIG”, “7× HUGE” and “10× GIGANTIC” remain illustrative copy. Their mapping to Small/Medium/Large/Gigantic and the final growth-animation duration remain OPEN under C58.
-- The former **bottom-to-top literal layered-slice system is REJECTED and superseded by D77**. Do not implement bottom-up slices, chunk-by-chunk slice progression or synchronized layered growth. No top-to-bottom layered-slice alternative is approved.
-- The server owns the final size result; the client only displays it. Owner/modelers supply the simple Watering Pot model, water VFX, tree models and growth animation. Engineering connects to supplied assets and must not create or redesign them.
+- The sequence is 2.0-second water pour → 2.4-second decelerating silhouette roll → stop on the stored size and show its announcement → enter Growing/passive income → 1.2-second full-tree reveal.
+- Labels: Small **2× BIG!**; Medium **4× BIG!**; Large **7× HUGE!**; Gigantic **10× GIGANTIC!**. These are display labels only; existing size income multipliers remain ×1.00/×1.50/×2.50/×5.00 and the size probability formula remains unchanged.
+- The reel rapidly cycles among four candidate size silhouettes, slows progressively and stops exactly on the one server-rolled result. It does not make another random roll and the client cannot choose or alter the outcome.
+- Passive income begins at the Growing state transition when the reel stops, not when the 1.2-second reveal completes.
+- The captured reference clip visibly shows a central light/ring contraction and flash followed by a tree reveal. Intermediate silhouette changes are not individually clear at the captured resolution; the silhouette-cycle requirement is based on the owner's explicit description.
+- The former **bottom-to-top literal layered-slice system is REJECTED**. No top-to-bottom layered-slice alternative is approved.
+- If the presentation asset is missing or interrupted, show the correct final tree and size without delaying income. Reduced-motion settings may replace the moving reel with a short fade to the same result.
+- Owner/modelers supply the Pot model, water VFX, four silhouette states/presentation, tree models and full-tree reveal animation. Engineering connects supplied assets and must not create or redesign them.
 
-## 5. Shovel and planted-tree removal
+## 5. Shovel and planted-tree removal — C59 APPROVED
 
-- The shovel destroys a planted tree.
-- Destroying a tree returns **nothing**: no seed, stump, coins or storage entry.
-- Specimen discovery history remains in the Tree Index even after a planted tree is destroyed.
-- Stump storage is removed from the design.
-- Mobile UX requires one confirmation tap before destroying a planted tree.
+- The shovel can remove an eligible **Pre-planted Seed** or **Growing** tree in the player's own plot.
+- Removal permanently destroys the specimen. It returns **nothing**: no seed, stump, coins, refund, rollback or restoration. Its mutations and remaining Seed Luck are lost with it.
+- The removed specimen frees plot capacity. Tree Index species/mutation discovery history remains permanently recorded.
+- A specimen in Watering is locked and cannot be shoveled. If shovel removal commits first, WaterSeed is rejected; if WaterSeed commits first, shovel removal is rejected. The first durable transition wins.
+- Mobile UX requires one confirmation before removal.
 
-The server validates tree ownership, shovel eligibility and confirmation before destruction. The client cannot ask to destroy another player's tree.
+The server validates player/profile readiness, specimen ownership, own-plot membership, range, shovel eligibility and confirmation. It durably saves removal through the existing profile writer before confirming success to the client. A failed or ambiguous save does not acknowledge destruction; the same removal is retried idempotently. A removed specimen ID is never reused. The client cannot remove another player's specimen.
 
 ## 6. Passive income and effective income tier
 
-Only a specimen that has entered Growing produces coins per second. A Pre-planted Seed and the water-pour presentation produce no income. Plot income is the sum of the current income rates of all Growing trees in that plot.
+Only a specimen that has entered Growing after its silhouette reel resolves produces coins per second. A Pre-planted Seed, water-pour presentation and silhouette-roll presentation produce no income. Plot income is the sum of the current income rates of all Growing trees in that plot.
 
 For a tree:
 - its biome tier determines the base income rate;
