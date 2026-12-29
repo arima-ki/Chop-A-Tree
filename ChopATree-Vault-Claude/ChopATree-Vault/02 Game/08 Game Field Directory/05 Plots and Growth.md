@@ -44,7 +44,7 @@ authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79; 
 | 8 | 36 → 40 | Amber (T6) | 12.00 min | 11.98 min | 790,000,000,000,000 | 107.9 min |
 
 **D70 pricing method — calculated candidate.** Use the conservative Common Small income baseline so the schedule does not depend on the still-open per-biome rarity distribution:
-- Common Small income at axe/biome tier t: `125^(t − 1)` coins per second.
+- Common Small income at axe/biome tier t: `10^(t − 1)` coins per second.
 - Plot income benchmark: capacity before the upgrade × that tier's Common Small income.
 - Raw price: benchmark plot income × target affordability minutes × 60.
 - At tiers 2–5, cap the raw price at 25% of the next axe's price so a plot expansion does not crowd out the next axe. Tier 6 has no next axe, so this cap does not apply.
@@ -74,7 +74,7 @@ The existing profile field `plot.expansion` already stores the expansion level. 
 - A claimant of an exchanged specimen may place and grow it for normal gameplay, but does not inherit the original qualifying-returner identity or Tree Index eligibility.
 - Whether a Pre-planted Branch can be removed by the shovel remains OPEN under C59.
 
-### Branch Luck formula (D77, terminology amended by D79 — APPROVED)
+### Branch Luck formula (D77 terms; active curve is D81, labels D83)
 
 Let A be cumulative **connected online minutes** while the specimen is Pre-planted and the player's profile is loaded in a live game server. This deliberately counts online idle time; the design rewards being in-game while waiting and does not require movement or repeated button presses. Let O be cumulative disconnected/offline minutes during the same stage, capped at 480 minutes (8 hours) per specimen.
 
@@ -144,7 +144,7 @@ On the first valid server-confirmed Watering Pot action:
 7. Immediately after the pour, play the **2.4-second decelerating silhouette roll**. Cycle the four size silhouettes quickly at first, then slow down. The reel must stop on the already-stored server result; it is not another RNG roll.
 8. When the reel stops, display the approved announcement label and transition to Growing. **Passive income begins at this Growing transition.** Play the **1.2-second full-tree reveal/growth presentation** using the final owner/modeler-approved tree size.
 
-Approved display labels: Small = **×1**; Medium = **×1.5 BIG!**; Large = **×2.5 HUGE!**; Gigantic = **×5 GIGANTIC!** (D81: labels show the size multipliers the grant uses) These labels do not change the underlying income multipliers, size odds or physical-scale numbers. The 2.4-second roll and 1.2-second reveal are initial presentation targets for mobile validation. The uploaded reference clip shows a central light/ring contraction and flash followed by a tree reveal; the owner's described cycling silhouettes define the roulette requirement because the intermediate silhouettes are not individually clear in the captured footage. Ignore the reference game's rarity, luck, 1/n odds, XP, currency and reward rules.
+Approved display labels: Small = **×1**; Medium = **BIG! (income ×1.5)**; Large = **HUGE! (income ×2.5)**; Gigantic = **GIGANTIC! (income ×5)** (D81: labels show the size multipliers the grant uses) These labels do not change the underlying income multipliers, size odds or physical-scale numbers. The 2.4-second roll and 1.2-second reveal are initial presentation targets for mobile validation. The uploaded reference clip shows a central light/ring contraction and flash followed by a tree reveal; the owner's described cycling silhouettes define the roulette requirement because the intermediate silhouettes are not individually clear in the captured footage. Ignore the reference game's rarity, luck, 1/n odds, XP, currency and reward rules.
 
 If the server closes while the specimen is in a saved Watering state, recovery completes Growing from the stored size result. Do not reroll or replay the full silhouette reel. If the animation asset is missing or fails, show the correct final tree and size immediately; presentation failure must not block income. Mutations never reopen.
 
@@ -169,7 +169,7 @@ The exact conversion queue, batch-size behavior, and UI are not further specifie
 
 - A Pre-planted Branch does not grow by itself. Successful watering is the only growth trigger.
 - The sequence is 2.0-second water pour → 2.4-second decelerating silhouette roll → stop on the stored size and show its announcement → enter Growing/passive income → 1.2-second full-tree reveal.
-- Labels: Small **×1**; Medium **×1.5 BIG!**; Large **×2.5 HUGE!**; Gigantic **×5 GIGANTIC!** (D81). These are display labels only; existing size income multipliers remain ×1.00/×1.50/×2.50/×5.00 and the size probability formula remains unchanged.
+- Labels: Small **×1**; Medium **BIG! (income ×1.5)**; Large **HUGE! (income ×2.5)**; Gigantic **GIGANTIC! (income ×5)** (D81). These are display labels only; existing size income multipliers remain ×1.00/×1.50/×2.50/×5.00 and the size probability formula remains unchanged.
 - The reel rapidly cycles among four candidate size silhouettes, slows progressively and stops exactly on the one server-rolled result. It does not make another random roll and the client cannot choose or alter the outcome.
 - Passive income begins at the Growing state transition when the reel stops, not when the 1.2-second reveal completes.
 - The captured reference clip visibly shows a central light/ring contraction and flash followed by a tree reveal. Intermediate silhouette changes are not individually clear at the captured resolution; the silhouette-cycle requirement is based on the owner's explicit description.

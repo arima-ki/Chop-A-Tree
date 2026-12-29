@@ -88,9 +88,9 @@ The full combined modifier is capped after multiplication:
 
 EffectiveModifier = min(40, rarity × size × mutation product × (1 + applicable totem bonus))
 
-Celestial is not an ordinary mutation-matrix row. It is exclusive to Colossal event specimens. D64 defines six biome-native Colossal base-income multipliers: ×3.00, ×3.25, ×3.50, ×3.75, ×4.00 and ×4.25 from Mossroot through Seraph Haven. With locked Gigantic size ×5 and Celestial ×2.5, the final event specimen factors are ×37.5, ×40.625, ×43.75, ×46.875, ×50 and ×53.125. These event-only factors are not clipped by the ordinary tree's complete-modifier ×40 ceiling. Ordinary weather mutations, ordinary size rolls, mutation stacking and totem bonuses do not also apply to a locked Colossal specimen.
+Celestial is not an ordinary mutation-matrix row. It is exclusive to Colossal event specimens. D64 defines six biome-native Colossal base-income multipliers: ×3.00, ×3.25, ×3.50, ×3.75, ×4.00 and ×4.25 from Mossroot through Seraph Haven. Under D77 and D84, a Colossal specimen rolls size once at watering (Small through Gigantic, the same table as ordinary trees) and uses Celestial ×2.50. Its mutation product uses the Secret column of the mutation matrix, and the complete Colossal modifier is capped at ×80 (D84). Totem bonuses stay excluded (D64).
 
-Tree of Life uses Seraph Haven's Common Small base rate (125^5 = 30,517,578,125 coins/second) ×53.125, about **1.621 trillion coins/second**. This is an exceptional endgame income value and must be included in progression/coin-cap simulation before release.
+Tree of Life uses Seraph Haven's Common Small base rate (10^5 = 100,000 coins/second). Its expected value before extra mutations is ×17.06 at the 9-hour Branch Luck cap, about **1.71 million coins/second**. With one Secret-column Stormbark strike it reaches the ×80 Colossal ceiling, about **8.0 million coins/second**. These are endgame values and must be included in the coin-cap simulation before release.
 
 Weather luck is a separate size-roll input and does not multiply mutation income.
 
@@ -146,7 +146,7 @@ The ordinary Egg Shop uses the existing Coins wallet; no additional currency is 
 | Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 h |
 | Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 h |
 
-Each price band is 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=125^(t-1)` Coins/second. One exact fixed purchase price within each approved band remains unselected.
+Each price band is 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=10^(t-1)` Coins/second. One exact fixed purchase price within each approved band remains unselected.
 
 Each tier has independent server-UTC hourly checks only while the player's own stock is empty. A successful check grants one unit; at most one pending unit per tier per player. Stock is saved and never expires or depends on another player's activity. After purchase, the tier is eligible again at the next UTC hour checkpoint. Missed offline checks use `1-(1-p)^n`, granting at most one pending unit for that tier. No paid restock, paid reroll, extra paid stock slot or countdown pressure is approved.
 

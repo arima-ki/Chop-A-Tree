@@ -62,7 +62,7 @@ For biome tier t, where t is 1 through 6:
 
 - Tree HP: **50 × 3^(t − 1)**.
 - Tier 1 Common Small base income: **1 coin/second**.
-- Common Small base income by tier: **125^(t − 1) coins/second**.
+- Common Small base income by tier: **10^(t − 1) coins/second**.
 
 Rarity, size, mutations, effective axe tier and totem bonuses are applied separately in [[03 Trees and Specimens]] and [[05 Plots and Growth]].
 
