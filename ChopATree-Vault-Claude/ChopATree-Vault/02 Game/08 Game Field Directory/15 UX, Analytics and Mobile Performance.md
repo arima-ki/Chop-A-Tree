@@ -38,7 +38,7 @@ Approved HUD direction:
 
 The Pet Index and equipped-pet presentation are approved as UI directions. Pet content, passive values and equip capacity remain OPEN. Do not populate the HUD with invented pets.
 
-**Pre-planted Seed HUD (D77):** while a seed is waiting in the player's plot, show its tree name, rarity, acquired mutations and current elapsed-time luck multiplier. The multiplier continues to increase while the seed remains in this stage, including offline time, and remains intact until watering. Its exact numeric formula and cap remain OPEN.
+**Pre-planted Seed HUD (D77):** while a seed is waiting in the player's plot, show tree name, rarity, acquired mutations and current Seed Luck multiplier. Seed Luck starts ×1.10; connected online profile-loaded time counts at full rate, offline time at 30% for up to 8 cumulative hours per seed; the multiplier caps at ×4.20 after 9 active-equivalent hours. It does not decay or reset. The same panel uses server-calculated data rounded to two decimals.
 
 ### First-session onboarding and social progression (D65)
 
@@ -48,7 +48,7 @@ For first-time players:
 3. Show one guide pointer to an available tree in the first biome (Mossroot Glade). The player must chop this tree; do not award a free tree or clone a specimen.
 4. Guide the player to pick up the stump and carry it into the lobby. The existing automatic lobby-storage rule delivers it to inventory.
 5. Guide the player to their own plot and seed-conversion machine. Convert the delivered stump using the existing 3-second conversion, then place the seed on valid ground in their own plot. This creates a Pre-planted Seed; it does not start growing automatically.
-6. Show the Watering Pot in inventory and guide the player to use it on the Pre-planted Seed. The server confirms the transition to Growing and rolls size once; tutorial completion occurs only after this confirmed watering transition.
+6. Show the single reusable Watering Pot in inventory and guide the player to equip it and tap the Pre-planted Seed. The server locks mutations and size luck, rolls size exactly once when WaterSeed is accepted, then plays the initial 2.0-second water-pour presentation target before entering Growing. Tutorial completion occurs only after the server confirms Growing.
 7. After watering, point out the hauling station as the first optional exploration target. Its approved owner-directed location is on the opposite side of the seed-conversion machine. The four shops, Tree Index and Pet Index are discovered through optional contextual tips, not a forced tour.
 
 Use one objective and one pointer at a time. Target the first meaningful reward within 60 seconds. A full chop-to-water loop under 60 seconds is an aspiration requiring actual route measurements and low-end mobile playtests; the exact target remains unverified. The first tree must be reliably available without cloning or bypassing server authority. Exact tutorial state storage, skip/resume and first-target availability still need a technical specification.
@@ -67,16 +67,16 @@ The four physical shop building placements are approved:
 
 Their shop interfaces/windows/layouts are **NOT APPROVED**. Building placement approval does not authorize implementation of a shop screen or purchase catalog UI. The purchase-processing capability is approved separately.
 
-## 3. Planting, destruction and delivery interaction
+## 3. Seed placement, watering, destruction and delivery interaction
 
-- Planting uses tap-to-plant.
+- Seed placement uses tap-to-place on clear valid ground in the player's own plot.
 - A ghost preview shows valid versus invalid ground.
-- Destroying a planted tree requires one confirmation tap.
-- Lobby entry automatically stores the stump currently carried.
-- No extra delivery button or prompt is required.
-- The mobile interface should make a stump drop, bat hit and delivery transition clear without covering the central play area.
+- Successful placement enters Pre-planted Seed; it does not start growth or income.
+- To water, equip the permanent reusable Watering Pot and tap/click an eligible Pre-planted Seed in the player's own plot. It has no capacity, refill or gameplay cooldown.
+- A basic water-pour presentation has an initial 2.0-second target. Once it completes, the specimen enters Growing and passive income begins; the stored size result is then shown through the owner/modeler-supplied growth reveal.
+- Destroying a Growing tree requires one confirmation tap. Whether a Pre-planted Seed can be removed remains OPEN.
 
-The server remains authoritative for plot ownership, seed placement legality, Watering Pot ownership, seed lifecycle transitions, tree destruction and stump delivery. A client ghost is only a preview; it cannot authorize placement or watering.
+The server remains authoritative for plot ownership, seed placement legality, Watering Pot entitlement, watering state, mutation lock, size roll, tree destruction and stump delivery. A client ghost and client button press are intent/presentation only; neither can authorize placement or watering.
 
 ## 4. Index and player display
 
