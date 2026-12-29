@@ -56,14 +56,14 @@ The concept identities are approved high-level direction only. Final geometry, p
 
 ### Six biome-native Colossal variants — APPROVED D64; names revised by D68
 
-| Home biome | Colossal identity | Share after global Colossal success | Actual chance per UTC hour | Base-income multiplier | Final locked specimen factor | Target usable-biome footprint |
+| Home biome | Colossal identity | Share after global Colossal success | Actual chance per UTC hour | Base-income multiplier | D77 size roll | Target usable-biome footprint |
 |---|---|---:|---:|---:|---:|---:|
-| Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | ×37.500 | 30% |
-| Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | ×40.625 | 32% |
-| Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | ×43.750 | 34% |
-| Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | ×46.875 | 36% |
-| Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | ×50.000 | 38% |
-| Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** |
+| Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | size roll (D77) | 30% |
+| Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | size roll (D77) | 32% |
+| Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | size roll (D77) | 34% |
+| Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | size roll (D77) | 36% |
+| Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | size roll (D77) | 38% |
+| Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **size roll (D77)** | **40%** |
 
 The global Colossal trigger is 5% once per UTC hour. The variant shares are conditional on that trigger succeeding and total 100%; the actual hourly chance is 5% multiplied by the listed share. Tree of Life is the rarest, highest-income Colossal. Each variant uses a fixed event anchor at the far end of its home biome, in front of that biome's gate. This is an event anchor, not an ordinary random spawn point.
 

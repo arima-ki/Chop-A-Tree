@@ -68,12 +68,12 @@ D62 requires one fixed vacancy delay and a separate seven-outcome weighted pool 
 Legendary and Mythical tree **names** remain OPEN owner-led content.
 
 - **Sizes (APPROVED, now confirmed as final):** Small ×1 (80%), Medium ×1.5 (15%), Large ×2.5 (4.5%), Gigantic ×5 (0.5%). Keeping them means the published luck odds stay true.
-- **Base income and health (APPROVED):** `125^(tier−1)` coins per second and `50 × 3^(tier−1)` health.
+- **Base income and health (APPROVED):** `10^(tier−1)` coins per second and `50 × 3^(tier−1)` health.
 - **Limit (APPROVED):** rarity × size × mutations × (1 + totem) can never pass **×40**. All 5,376 combinations were tested.
 
 **Income formula**
 
-`coins per second = 125^(paying tier − 1) × smaller of (40, rarity × size × each mutation × (1 + totem bonus))`
+`coins per second = 10^(paying tier − 1) × smaller of (40, rarity × size × each mutation × (1 + totem bonus))`
 
 *Example:* tier 3, Rare (1.75), Large (2.5), Gilded on a Rare tree (2.2), no totem: 15,625 × 1.75 × 2.5 × 2.2 = **150,390 per second**.
 
