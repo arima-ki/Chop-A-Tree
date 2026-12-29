@@ -74,7 +74,7 @@ The percentage is a target projected ground footprint measured against usable bi
 - A stump must first be carried into the lobby and automatically stored under S6.
 - Its owner may then public-drop that one stored specimen in the safe lobby; another player may claim the same unique specimen.
 - Players may repeat separate item drops/claims to reciprocate. This is not a paired trade function, auction, shop, market listing or guaranteed exchange.
-- No specimen model, visual treatment or special exchange UI is approved here. Exact lobby zone, claim/reclaim and lifetime/cleanup behavior remain OPEN under C52.
+- No specimen model, visual treatment or special exchange UI is approved here. Lobby zone, claim, take-back and lifetime are set by D88.
 - This is a gameplay/content rule only; it does not approve a new stump model, visual treatment or separate exchange UI.
 
 ## Approved rarity order
