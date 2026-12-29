@@ -34,6 +34,8 @@ Secret is a distinct top rarity. Ordinary egg outcome odds and pet passive value
 
 The Tree Index is a persistent discovery record for tree species and mutation types. It is not a list of currently held stumps/seeds or currently active planted trees. Under D67/D77, species discovery is triggered when the qualifying returner places the converted seed in their plot as a Pre-planted Seed; each mutation discovery is triggered separately when that distinct mutation is applied to the same specimen while it remains Pre-planted.
 
+**Pre-planted Seed status display (D77):** while a specimen is waiting in Pre-planted Seed, show its tree name, rarity, acquired mutation list and current Seed Luck multiplier. The Seed Luck value is calculated by the server and is the current value at the time the panel refreshes; it is not a mutation, rarity tier or guaranteed size. The value is rounded to two decimals for display. Watering locks the mutation list and effective size-luck source; after the specimen enters Growing, the Seed Luck panel is replaced by the final rolled size/specimen display. Exact visual layout remains a UI/modeler task.
+
 ### Locked entry
 - Show a recognizable silhouette or blank/obscured model.
 - Keep the entry visible.
