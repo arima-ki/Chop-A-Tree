@@ -125,7 +125,7 @@ Each plot starts with capacity for **8 trees**. Eight expansions add **4 trees e
 | 8 | 36 → 40 | Amber (T6) | 12.00 min | 11.98 min | 790,000,000,000,000 | 107.9 min |
 
 **D70 pricing method — calculated candidate.** Use the conservative Common Small income baseline so the schedule does not depend on the still-open per-biome rarity distribution:
-- Common Small income at axe/biome tier t: `125^(t − 1)` coins per second.
+- Common Small income at axe/biome tier t: `10^(t − 1)` coins per second.
 - Plot income benchmark: capacity before the upgrade × that tier's Common Small income.
 - Raw price: benchmark plot income × target affordability minutes × 60.
 - At tiers 2–5, cap the raw price at 25% of the next axe's price so a plot expansion does not crowd out the next axe. Tier 6 has no next axe, so this cap does not apply.
@@ -150,7 +150,7 @@ The Egg Shop uses the existing Coins wallet. No second currency, token or egg-on
 | Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 h |
 | Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 h |
 
-Each price band is 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=125^(t-1)` Coins/second. The ranges are approved; choose one exact fixed Config price inside each range before enabling purchases.
+Each price band is 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=10^(t-1)` Coins/second. The ranges are approved; choose one exact fixed Config price inside each range before enabling purchases.
 
 **Stock contract:** independent server-UTC hourly chance checks are made for each egg tier only while that player's saved stock for the tier is empty. A success grants one stock unit; each player can hold at most one pending unit per tier. Stock is personal, saved and never expires. Another player's purchase does not affect it. After purchase, the tier next rolls at the next exact UTC hour. First evaluation occurs when personal shop data is initialized. Missed offline checks use `1-(1-p)^n` and can create at most one unit per tier. Persist the last evaluated UTC checkpoint so reconnects/server hops cannot reroll a checkpoint. Multiple egg tiers may restock in one check. No paid restock, reroll, paid extra stock slot or countdown pressure is approved.
 
@@ -161,7 +161,7 @@ The price bands and stock chances are approved. One exact fixed price per band, 
 ## 7. Tree-income equation and examples
 
 For biome tier t:
-- base Common Small income is **125^(t − 1) coins per second**;
+- base Common Small income is **10^(t − 1) coins per second**;
 - rarity and size multipliers are taken from [[03 Trees and Specimens]];
 - each distinct mutation type multiplies income;
 - the applicable matching-tier totem adds its approved income bonus;

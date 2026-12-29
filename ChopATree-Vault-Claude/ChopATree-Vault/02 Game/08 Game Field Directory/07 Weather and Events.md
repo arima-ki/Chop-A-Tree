@@ -94,14 +94,14 @@ Colossal is a rare, event-only tree grade **above all six ordinary rarities**. I
 
 ### Global chance and six variants
 
-| Home biome | Colossal variant | Share after global success | Actual chance per UTC hour | Base-income multiplier | Final locked specimen factor | Target ground footprint |
+| Home biome | Colossal variant | Share after global success | Actual chance per UTC hour | Base-income multiplier | D77 size roll | Target ground footprint |
 |---|---|---:|---:|---:|---:|---:|
-| Mossroot Glade | Natureroot Symph | 40% | 2.00% | ×3.00 | ×37.500 | 30% |
-| Emberleaf Woods | Emberheart Sovereign | 25% | 1.25% | ×3.25 | ×40.625 | 32% |
-| Sunscar Dunes | Cactussile Comb | 15% | 0.75% | ×3.50 | ×43.750 | 34% |
-| Glimmervault | Prismcore Colossus | 10% | 0.50% | ×3.75 | ×46.875 | 36% |
-| Moonwhisper Grove | Moonveil Elder | 7% | 0.35% | ×4.00 | ×50.000 | 38% |
-| Seraph Haven | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** |
+| Mossroot Glade | Natureroot Symph | 40% | 2.00% | ×3.00 | size roll (D77) | 30% |
+| Emberleaf Woods | Emberheart Sovereign | 25% | 1.25% | ×3.25 | size roll (D77) | 32% |
+| Sunscar Dunes | Cactussile Comb | 15% | 0.75% | ×3.50 | size roll (D77) | 34% |
+| Glimmervault | Prismcore Colossus | 10% | 0.50% | ×3.75 | size roll (D77) | 36% |
+| Moonwhisper Grove | Moonveil Elder | 7% | 0.35% | ×4.00 | size roll (D77) | 38% |
+| Seraph Haven | **Tree of Life** | 3% | **0.15%** | **×4.25** | **size roll (D77)** | **40%** |
 | **Total** | | **100%** | **5.00%** | | | |
 
 The conditional shares total 100%. Actual per-hour variant chance equals 5% multiplied by its conditional share. Tree of Life is the rarest and highest-income Colossal. It is no longer the ordinary Secret species name; the Seraph Haven ordinary Secret name is OPEN.
@@ -126,13 +126,33 @@ Under D77, a delivered Colossal specimen is converted and placed as a Pre-plante
 
 Colossal income now uses its home-biome Common Small base-income rate, its variant's Colossal base multiplier, the actual rolled size multiplier, Celestial ×2.50 and a Colossal mutation-income product that is **not yet numerically defined**:
 
-ColossalIncomePerSecond = 125^(homeBiomeTier − 1) × ColossalBaseMultiplier × RolledSizeMultiplier × 2.50 × ColossalMutationProduct
+ColossalIncomePerSecond = 10^(homeBiomeTier − 1) × ColossalBaseMultiplier × RolledSizeMultiplier × 2.50 × ColossalMutationProduct (D84; total ≤ ×80)
 
-The old fixed-Gigantic size and fixed event final factors ×37.5/×40.625/×43.75/×46.875/×50/×53.125 are superseded. The event base multipliers ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25 and Celestial ×2.50 remain. The ordinary Common-to-Secret mutation matrix does not define Colossal mutation income factors; C61 requires a separate Colossal mutation mapping and economy simulation. Totem bonuses remain excluded under D64 unless separately changed. Colossal remains outside the ordinary-tree ×40 cap.
+The old fixed-Gigantic size and fixed event final factors ×37.5/×40.625/×43.75/×46.875/×50/×53.125 are superseded. The event base multipliers ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25 and Celestial ×2.50 remain. The ordinary Common-to-Secret mutation matrix does not define Colossal mutation income factors; D84 defines the Colossal mutation mapping (Secret-column product; total capped at ×80). Totem bonuses remain excluded under D64 unless separately changed. Colossal remains outside the ordinary-tree ×40 cap.
 
-Before any extra Colossal mutations, expected size factors are ×1.1752 at Branch Luck ×1.10 and ×1.6055 at Branch Luck ×11.70 (9 hours). Tree of Life's expected factor before extra mutations is therefore ×12.487 at initial Branch Luck and ×17.059 at the 9-hour cap (Colossal base ×4.25 × Celestial ×2.50 × expected size factor). These multiply the Heaven's Garden Common Small base rate of 125^5 = 30,517,578,125 coins/second. These are cohort expected values, not fixed guarantees for one tree. This is materially lower than the old locked-Gigantic value; do not raise Colossal base multipliers to compensate without C61 simulation and separate owner approval.
+Before any extra Colossal mutations, expected size factors are ×1.1752 at Branch Luck ×1.10 and ×1.6055 at Branch Luck ×11.70 (9 hours). Tree of Life's expected factor before extra mutations is therefore ×12.487 at initial Branch Luck and ×17.059 at the 9-hour cap (Colossal base ×4.25 × Celestial ×2.50 × expected size factor). These multiply the Heaven's Garden Common Small base rate of 10^5 = 100,000 coins/second. These are cohort expected values, not fixed guarantees for one tree. This is materially lower than the old locked-Gigantic value; do not raise Colossal base multipliers to compensate without C61 simulation and separate owner approval.
 
-### Colossal health and fight duration — OPEN
+### Colossal event lifecycle (D85, proposed, delegated 2026-12-30)
+
+- **Event window:** 30 minutes from the UTC hour (D86). The event instance ID is the UTC hour key. Every server derives the same variant and ID (D64).
+- **Expiry at 30 minutes (D86):** an unfinished battle despawns. It grants no specimen, no coins and no reward. Progress does not carry over and is not replayed.
+- **Empty servers:** no instance is kept for a server with no eligible players. When a player joins mid-hour, the server derives the current hour's variant and starts a fresh instance at zero progress. Nothing is saved between servers (D64).
+- **Despawn:** the local Colossal model is removed when its instance closes. Tree Index history is not affected.
+- **Shutdown:** a server shutdown closes its instances silently. Nothing is persisted.
+- **Scheduler:** the recurring scheduler stays off until this rule is implemented and verified in the test place.
+
+### Colossal window, HP and damage eligibility (D86, delegated, owner-directed 2026-12-30)
+
+- **Window:** 30 minutes from the UTC hour. At 30 minutes an unfinished Colossal despawns with no specimen, no coins and no reward. The owner's 20–30 minute range is met at its upper bound.
+- **Event HP:** 600 × 50 × 3^(t−1) = **30,000 × 3^(t−1)** for home tier t. Tier 1–6: 30,000 / 90,000 / 270,000 / 810,000 / 2,430,000 / 7,290,000.
+- **Derivation:** ordinary HP(t) = 50 × 3^(t−1); axe damage(a) = 10 × 3^(a−1); swing cooldown 0.6 s. For N players at matched axe tier t and uptime u, fight time = 1,800 / (N × u) seconds.
+- **Group check (matched axe):** at 50% uptime, 4 players finish in 15 minutes (15-minute margin), 3 in 20, 2 in 30 (edge, fails). At 30% uptime, 4 players finish in 25 minutes; 3 do not finish.
+- **Damage eligibility:** Colossal damage counts only from axes of tier ≥ home tier t, not t−1. At t−1 the damage is one-third, so the reference 4-player group would need 45 minutes and fail.
+- **Reward eligibility:** unchanged, 10% of maximum event HP (Field 07 §6).
+- **Supersedes:** the 10–20 minute target in Field 07, and D85's one-UTC-hour expiry.
+- **Design parameter:** 600 is a balance constant. Playtest in the test place (LIVE, owner-run) before adoption.
+
+### Colossal health and fight duration — RESOLVED by D86 (history below)
 
 The owner wants the Colossal battle to be a substantial 10–20-minute group encounter. Exact event health, combat contribution limits and completion-time calculations remain OPEN for a separate safe gameplay review. Do not derive the event's final health from ordinary tree HP or assume that the income multiplier is also an HP multiplier. Keep the event implementation gated until the event combat specification and owner/modeler assets are reviewed.
 

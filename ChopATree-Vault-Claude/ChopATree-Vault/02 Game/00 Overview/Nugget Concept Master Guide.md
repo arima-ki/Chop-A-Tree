@@ -159,7 +159,7 @@ Every player receives exactly one permanent Watering Pot immediately upon joinin
 
 On the first valid WaterSeed request, the server atomically moves the specimen from PrePlanted to Watering, closes mutation eligibility, captures the highest applicable size-luck source only, rolls size exactly once using §5.6 and stores the result. The locked result and Watering state must be durably saved before the client begins the reveal. The presentation sequence is: **2.0-second water-pour**, then a **2.4-second decelerating silhouette roll** cycling the four size silhouettes, then the reel stops on the already-locked result and displays its approved label, then a **1.2-second tree reveal/growth presentation**. The timings are initial presentation targets and must be checked on mobile. The visual reel never generates or changes the result.
 
-Approved size announcement labels: Small = **×1**; Medium = **×1.5 BIG!**; Large = **×2.5 HUGE!**; Gigantic = **×5 GIGANTIC!** (D81: each label shows the same size multiplier the grant uses) These are presentation labels only. They do not alter the existing size income factors ×1.00/×1.50/×2.50/×5.00, probability table, physical scale numbers or income formula. The modelers supply the species silhouette/reveal assets and animation; ChatGPT only connects the approved assets to the server-owned result.
+Approved size announcement labels: Small = **×1**; Medium = **BIG! (income ×1.5)**; Large = **HUGE! (income ×2.5)**; Gigantic = **GIGANTIC! (income ×5)** (D81: each label shows the same size multiplier the grant uses) These are presentation labels only. They do not alter the existing size income factors ×1.00/×1.50/×2.50/×5.00, probability table, physical scale numbers or income formula. The modelers supply the species silhouette/reveal assets and animation; ChatGPT only connects the approved assets to the server-owned result.
 
 When the silhouette reel stops on the stored result, the specimen enters Growing and passive income begins. The 1.2-second reveal presents the full tree at its approved final size; failure or absence of an animation must fall back to the correct static final tree and cannot block income. A player who rejoins during a saved Watering state does not reroll or replay the full reel: the server completes Growing from the persisted size result.
 
@@ -243,7 +243,7 @@ A late-game sink gap remains an accepted watch item (R3).
 
 ### 5.3 Formulas (t = biome tier 1 to 6)
 
-- Common Small base income rate: `R(t) = 125^(t-1)` coins per second.
+- Common Small base income rate: `R(t) = 10^(t-1)` coins per second.
 - Tree income: `R(t) × rarityMultiplier × sizeMultiplier × mutationMultiplier₁ × mutationMultiplier₂ × ... × (1 + applicable totem income bonus)`. Mutation multipliers stack multiplicatively and use the owner-approved rarity-specific matrix. Apply the existing approved D24 income ceiling after calculating the combined multipliers; do not use the old additive mutation expression.
 - Tree HP: `50 × 3^(t-1)`. Axe damage: `10 × 3^(axeTier-1)`. Swing cooldown: 0.6 s unless a later approved latency-tolerance rule changes the effective server validation.
 - Size odds retain the current size table in §5.6 until rebalanced against the six-rarity system. Luck changes the size distribution only; the effective size-luck source is the single largest source (weather or approved Luck product), not their product.
@@ -269,7 +269,7 @@ Each plot starts with capacity for **8 planted trees**. There are **8 expansion 
 | 8 | 36 → 40 | Amber (T6) | 12.00 min | 11.98 min | 790,000,000,000,000 | 107.9 min |
 
 **D70 pricing method — calculated candidate.** Use the conservative Common Small income baseline so the schedule does not depend on the still-open per-biome rarity distribution:
-- Common Small income at axe/biome tier t: `125^(t − 1)` coins per second.
+- Common Small income at axe/biome tier t: `10^(t − 1)` coins per second.
 - Plot income benchmark: capacity before the upgrade × that tier's Common Small income.
 - Raw price: benchmark plot income × target affordability minutes × 60.
 - At tiers 2–5, cap the raw price at 25% of the next axe's price so a plot expansion does not crowd out the next axe. Tier 6 has no next axe, so this cap does not apply.
@@ -520,7 +520,7 @@ Each biome reserves one **fixed Colossal event anchor at the far end of the biom
 
 A delivered Colossal specimen uses its home biome's Common Small base-income rate and its variant's Colossal base-income multiplier. Under D77 it then receives the actual size rolled when the Colossal Pre-planted Branch is watered and the event-exclusive Celestial signature factor ×2.50:
 
-ColossalIncomePerSecond = 125^(homeBiomeTier − 1) × ColossalBaseMultiplier × RolledSizeMultiplier × 2.50 × ColossalMutationProduct
+ColossalIncomePerSecond = 10^(homeBiomeTier − 1) × ColossalBaseMultiplier × RolledSizeMultiplier × 2.50 × ColossalMutationProduct (D84; total ≤ ×80)
 
 ColossalMutationProduct is not yet numerically defined. Weather/pet mutation identities may be applied while the Colossal specimen remains Pre-planted, but the ordinary Common-to-Secret mutation matrix does not contain a Colossal column. C61 requires a separate mapping and balance simulation before extra Colossal mutation income values are approved. Totem bonuses remain excluded from Colossal specimens under the existing D64 rule.
 
@@ -539,7 +539,27 @@ These factors multiply the home-biome Common Small base income. They are **expec
 
 The Colossal scheduler, global 5% chance, conditional variant selection, event IDs, anchors and event rewards remain D64/D48/D61 rules. D77 changes the post-delivery specimen lifecycle, watering-time size roll and mutation window.
 
-### Colossal health and fight duration — OPEN
+### Colossal event lifecycle (D85, proposed, delegated 2026-12-30)
+
+- **Event window:** 30 minutes from the UTC hour (D86). The event instance ID is the UTC hour key. Every server derives the same variant and ID (D64).
+- **Expiry at 30 minutes (D86):** an unfinished battle despawns. It grants no specimen, no coins and no reward. Progress does not carry over and is not replayed.
+- **Empty servers:** no instance is kept for a server with no eligible players. When a player joins mid-hour, the server derives the current hour's variant and starts a fresh instance at zero progress. Nothing is saved between servers (D64).
+- **Despawn:** the local Colossal model is removed when its instance closes. Tree Index history is not affected.
+- **Shutdown:** a server shutdown closes its instances silently. Nothing is persisted.
+- **Scheduler:** the recurring scheduler stays off until this rule is implemented and verified in the test place.
+
+### Colossal window, HP and damage eligibility (D86, delegated, owner-directed 2026-12-30)
+
+- **Window:** 30 minutes from the UTC hour. At 30 minutes an unfinished Colossal despawns with no specimen, no coins and no reward. The owner's 20–30 minute range is met at its upper bound.
+- **Event HP:** 600 × 50 × 3^(t−1) = **30,000 × 3^(t−1)** for home tier t. Tier 1–6: 30,000 / 90,000 / 270,000 / 810,000 / 2,430,000 / 7,290,000.
+- **Derivation:** ordinary HP(t) = 50 × 3^(t−1); axe damage(a) = 10 × 3^(a−1); swing cooldown 0.6 s. For N players at matched axe tier t and uptime u, fight time = 1,800 / (N × u) seconds.
+- **Group check (matched axe):** at 50% uptime, 4 players finish in 15 minutes (15-minute margin), 3 in 20, 2 in 30 (edge, fails). At 30% uptime, 4 players finish in 25 minutes; 3 do not finish.
+- **Damage eligibility:** Colossal damage counts only from axes of tier ≥ home tier t, not t−1. At t−1 the damage is one-third, so the reference 4-player group would need 45 minutes and fail.
+- **Reward eligibility:** unchanged, 10% of maximum event HP (Field 07 §6).
+- **Supersedes:** the 10–20 minute target in Field 07, and D85's one-UTC-hour expiry.
+- **Design parameter:** 600 is a balance constant. Playtest in the test place (LIVE, owner-run) before adoption.
+
+### Colossal health and fight duration — RESOLVED by D86 (history below)
 
 The owner wants the Colossal encounter to feel like a substantial 10–20-minute group event. Exact event health, contribution limits and completion-time values are not finalized in this design record. Do not infer Colossal HP from ordinary tree HP, ordinary rarity multipliers or income multipliers. The combat specification must be separately reviewed before any event-damage tuning is accepted. Keep the Colossal scheduler fail-closed until event health, completion/timeout behavior and map/model interfaces are approved.
 
@@ -768,7 +788,7 @@ The six ordinary Egg Shop categories, coin-price bands, personal hourly stock pr
 | Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 h |
 | Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 h |
 
-The price bands are 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=125^(t-1)` Coins/second. One exact fixed price per band must still be selected before implementing a fixed catalog.
+The price bands are 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=10^(t-1)` Coins/second. One exact fixed price per band must still be selected before implementing a fixed catalog.
 
 **Hatch odds by pet rarity** (each egg row totals 100%; each rarity maps to one pet within that egg):
 | Egg | Common | Rare | Legendary | Mythical | Secret |

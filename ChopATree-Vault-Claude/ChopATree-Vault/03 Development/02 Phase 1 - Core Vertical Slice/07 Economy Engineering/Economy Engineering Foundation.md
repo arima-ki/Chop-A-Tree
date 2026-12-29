@@ -97,7 +97,7 @@ These are known inputs from Master Guide v1.4. They are starting points for deri
 | Area | Existing approved rule |
 |---|---|
 | Biome base income | Common Small Tier 1 tree starts at 1 coin/second; each biome tier pays 125 times the previous tier. |
-| Base-income function | R(t) = 125^(t - 1), where t is biome tier 1–6. |
+| Base-income function | R(t) = 10^(t - 1), where t is biome tier 1–6. |
 | Tree HP | 50 × 3^(t - 1). |
 | Axe damage | 10 × 3^(axeTier - 1). |
 | Swing cadence | 0.6 seconds, subject to the existing approved server validation rules. |
