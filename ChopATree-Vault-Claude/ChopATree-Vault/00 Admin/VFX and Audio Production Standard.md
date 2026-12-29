@@ -4,14 +4,14 @@ tags: [vfx, audio, sound, animation, mobile, performance, assets]
 created: 2026-12-25
 updated: 2026-12-25
 status: active-guidance
-authority: Nugget Concept Master Guide v1.4; approved gameplay and visual direction
+authority: Nugget Concept Master Guide v1.5; approved gameplay and visual direction
 ---
 
 # VFX and Audio Production Standard
 
 ## Purpose
 
-This standard governs visual effects, sounds, music and their timing in Chop A Tree. It adapts external VFX/audio methods into project-specific requirements. It does not approve new monetization, weather, combat, social or gameplay features.
+This standard governs visual effects, sounds, music and their timing in Steal a Stump. It adapts external VFX/audio methods into project-specific requirements. It does not approve new monetization, weather, combat, social or gameplay features.
 
 ## 1. Gameplay authority versus presentation
 
@@ -118,10 +118,10 @@ Blender preview renders are only a design aid. They must match Roblox's colour s
 - [ ] Tested with multiple players/effects on a low-end phone.
 - [ ] Live/private experience playback verified before production acceptance.
 
-## 10. Chop A Tree boundaries
+## 10. Steal a Stump boundaries
 
 This standard does not authorise new weather, global announcements, combat, paid effects, music packs or any new gameplay feature. Use VFX/SFX only to improve feedback for owner-approved actions and the approved visual style.
 
 ## Source note
 
-Original Chop A Tree-specific synthesis of the owner-supplied VFX, sound, collectible pickup effects, audio licensing, animation timing, weather presentation and mobile rendering references. Verify current platform audio/API/policy details against official Roblox documentation before implementation.
+Original Steal a Stump-specific synthesis of the owner-supplied VFX, sound, collectible pickup effects, audio licensing, animation timing, weather presentation and mobile rendering references. Verify current platform audio/API/policy details against official Roblox documentation before implementation.

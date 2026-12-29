@@ -4,14 +4,14 @@ tags: [gameplay, networking, zones, interaction, inventory, physics, state-machi
 created: 2026-12-25
 updated: 2026-12-25
 status: active-guidance
-authority: Nugget Concept Master Guide v1.4; current approved interaction and state decisions
+authority: Nugget Concept Master Guide v1.5; current approved interaction and state decisions
 ---
 
 # Gameplay Interaction and World-State Standard
 
 ## Purpose
 
-This standard describes safe engineering patterns for Chop A Tree's world interactions: biome/plot membership, prompts, chopping requests, stump handling, inventory, pet/world interactions and related state transitions.
+This standard describes safe engineering patterns for Steal a Stump's world interactions: biome/plot membership, prompts, chopping requests, stump handling, inventory, pet/world interactions and related state transitions.
 
 It does not create new mechanics or redefine owner-approved behaviour. The Master Guide and approved decisions remain the authority for what the player is allowed to do.
 
@@ -50,7 +50,7 @@ For important interaction, use a cheap broad phase followed by an exact narrow p
 
 Choose include/exclude filters deliberately. Ground checks should target approved ground/terrain, not arbitrary props. Raycasts beginning inside a target may miss it; pair an initial overlap test with a cast where appropriate. Guard zero-length directions and non-finite values.
 
-For Chop A Tree, use these principles on chopping range, prompt range, stump pickup/drop/steal, seed machine interactions, plot interactions and biome transitions. Exact distances and geometry remain design/config values from approved sources; do not invent them in UI code.
+For Steal a Stump, use these principles on chopping range, prompt range, stump pickup/drop/steal, seed machine interactions, plot interactions and biome transitions. Exact distances and geometry remain design/config values from approved sources; do not invent them in UI code.
 
 ## 3. Prompts, ClickDetectors and Touched
 
@@ -76,7 +76,7 @@ For each state, define:
 - What is saved.
 - What happens on death, disconnect, timeout, server shutdown and failed persistence.
 
-For Chop A Tree, keep the already-approved stump states and behaviour definitions authoritative: Standing, Dropped, Held and Stored. Do not introduce a parallel state vocabulary or reinterpret theft, expiry, lobby entry or seed conversion rules in an interaction controller.
+For Steal a Stump, keep the already-approved stump states and behaviour definitions authoritative: Standing, Dropped, Held and Stored. Do not introduce a parallel state vocabulary or reinterpret theft, expiry, lobby entry or seed conversion rules in an interaction controller.
 
 Every transition is performed by one server service. All actions such as pickup, drop, steal, store, convert or cleanup call that same state-transition path rather than each writing fields independently.
 
@@ -151,9 +151,9 @@ Every world interaction needs tests for:
 
 Run MOCK for pure state/transaction logic, STUDIO for real Instances/remotes/lifecycle, and LIVE only under a separate explicit owner-approved test scope. Never reuse production DataStore keys or real player profiles.
 
-## 10. Chop A Tree integration boundaries
+## 10. Steal a Stump integration boundaries
 
-These patterns apply to the approved Chop A Tree mechanics, but do not themselves approve new features, values or implementation:
+These patterns apply to the approved Steal a Stump mechanics, but do not themselves approve new features, values or implementation:
 - Plot and biome ownership/membership.
 - Tree chopping and server-side damage progression.
 - Stump state transitions and carrying/stealing.
@@ -167,7 +167,7 @@ Any generic recommendation in this document must yield to the active design auth
 
 ## Source note
 
-Original Chop A Tree-specific synthesis of the owner-supplied Gameplay Systems, Architecture/Networking, Data/Persistence, Physics, Anti-Exploit and AI-agent references. All version-sensitive API claims require current official Roblox documentation checks before implementation.
+Original Steal a Stump-specific synthesis of the owner-supplied Gameplay Systems, Architecture/Networking, Data/Persistence, Physics, Anti-Exploit and AI-agent references. All version-sensitive API claims require current official Roblox documentation checks before implementation.
 
 
 ## 11. Carrying world objects is not player-to-player carrying
