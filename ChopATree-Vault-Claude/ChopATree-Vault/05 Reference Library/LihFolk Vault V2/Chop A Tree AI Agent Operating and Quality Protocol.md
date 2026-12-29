@@ -1,4 +1,4 @@
-# Chop A Tree — AI Agent Operating and Quality Protocol
+# Steal a Stump — AI Agent Operating and Quality Protocol
 
 **Updated:** 2026-12-26  
 **Applies to:** ChatGPT, regular Claude, GitHub, Dropbox reference integration, and Android Rustudio.  
@@ -6,7 +6,7 @@
 
 ## 1. Purpose
 
-This protocol adapts the Dropbox library's knowledge-routing, code-review, testing and quality ideas to Chop A Tree's actual development environment.
+This protocol adapts the Dropbox library's knowledge-routing, code-review, testing and quality ideas to Steal a Stump's actual development environment.
 
 The goal is not fast code generation. The goal is an **accepted result**: a change that matches approved design, fits existing architecture, passes appropriate checks, is integrated safely, and has recorded evidence.
 
@@ -27,7 +27,7 @@ When sources disagree, use this order:
 7. Dropbox LihFolk Vault V2 / Complete Agent Optimization references.
 8. General model knowledge and assumptions.
 
-An external example cannot silently become a Chop A Tree design decision.
+An external example cannot silently become a Steal a Stump design decision.
 
 Keep these separate:
 
@@ -83,7 +83,7 @@ Before meaningful work, search the reference library for the exact system, Roblo
 Source labels mean different things:
 
 - **Roblox docs:** official platform reference as of the note's stated date; still recheck current docs.
-- **Measured:** measured in the source author's reference project, not in Chop A Tree.
+- **Measured:** measured in the source author's reference project, not in Steal a Stump.
 - **Rule of thumb:** useful engineering judgement, not a platform guarantee.
 - **Unverified:** requires further evidence.
 
@@ -153,7 +153,7 @@ A local backup is not a publish. A GitHub PR is not a deployment. Code sync is n
 
 The client sends intent and displays results. The server validates and decides valuable or competitive outcomes.
 
-Chop A Tree server-owned examples:
+Steal a Stump server-owned examples:
 
 - Coins, income, prices, purchases and rewards.
 - Axe ownership/equip, swing cadence and damage.
@@ -236,7 +236,7 @@ Use the isolated test place and safe mock/test DataStore keys. Test actual Insta
 
 Only under a separately approved, narrowly scoped test plan. Never infer LIVE success from MOCK/STUDIO evidence.
 
-Required Chop A Tree test themes include remote fuzzing, duplicate rewards, concurrent chop/pickup/delivery/purchase/hatch, stump carrier exclusivity, bat LOS and lobby safety, immunity, death/disconnect cleanup, load/save failures, migration, receipt idempotency, six-player contention and baseline Android performance.
+Required Steal a Stump test themes include remote fuzzing, duplicate rewards, concurrent chop/pickup/delivery/purchase/hatch, stump carrier exclusivity, bat LOS and lobby safety, immunity, death/disconnect cleanup, load/save failures, migration, receipt idempotency, six-player contention and baseline Android performance.
 
 ## 9. Agent roles
 

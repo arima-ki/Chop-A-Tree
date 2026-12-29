@@ -21,12 +21,12 @@ sources:
 
 # Reference Study — Tree Extraction, Stump Delivery, Index, Inventory and Axe Shop
 
-> **Status:** Detailed reference study and adaptation blueprint. This document records what is visibly demonstrated in the two owner-supplied gameplay videos, maps it to Chop A Tree, and specifies the intended design direction. It does not claim that any reference-game feature or any new Chop A Tree gameplay/UI system is implemented.
+> **Status:** Detailed reference study and adaptation blueprint. This document records what is visibly demonstrated in the two owner-supplied gameplay videos, maps it to Steal a Stump, and specifies the intended design direction. It does not claim that any reference-game feature or any new Steal a Stump gameplay/UI system is implemented.
 >
 > [!important] Owner-approved overrides — 2026-12-21
 > [[ChopATree-Vault-Claude/ChopATree-Vault/02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole active design authority. This study is secondary evidence/adaptation material. Decisions D39–D55 supersede conflicting older statements below. In particular: six rarity tiers; Egg Shop and egg names approved but contents/pets OPEN; four shop building placements approved but shop UI NOT approved; old Run Multiplier model superseded by an integrated six-level permanent speed progression; and general visible-player BatSwing targeting with line of sight replaces carrier-only targeting. Treat older examples, wireframes, checklists and implementation plans below as historical unless reconciled with v1.4.
 >
-> **D77/C58-C60 owner-approved lifecycle — 2026-12-29:** The active pipeline is stump → 3-second seed conversion → Pre-planted Seed → permanent reusable Watering Pot → Growing. Pre-planted Seeds do not grow or earn income automatically. Their HUD shows tree name, rarity, acquired mutations and Seed Luck. Seed Luck starts ×1.10, counts connected online profile-Ready time at 100% (idle counts), credits offline time at 30% up to 8 cumulative hours per seed and caps at ×4.20 after 9 active-equivalent hours. Mutations may be applied only while Pre-planted. On accepted WaterSeed, the server closes mutation eligibility, captures the highest valid luck source and stores exactly one size result. C58's presentation is 2.0-second water pour → 2.4-second decelerating silhouette reel cycling Small/Medium/Large/Gigantic and stopping on the stored result → approved label (Small 2× BIG!, Medium 4× BIG!, Large 7× HUGE!, Gigantic 10× GIGANTIC!) → Growing/income begins → 1.2-second full-tree reveal. Labels and timings are presentation only; probabilities and income factors remain unchanged. The reel is not another RNG roll. C59 allows shovel removal of Pre-planted or Growing specimens; it permanently destroys them with no item/coin/refund/rollback, frees capacity, preserves Tree Index history and locks Watering against removal; first durable transition wins. C60 approves per-specimen online/offline seconds and timestamps, conservative crash-gap offline accounting, the existing session-locked writer, staggered autosave/save-soon/leave/BindToClose, and durable/idempotent Watering/shovel saves. Logical schema is approved; physical profile mapping must be inspected before code. All six Colossal variants use this lifecycle. The former planting-time size roll and bottom-to-top layered-slice system are rejected; no top-to-bottom slice system is approved. C61 (additional Colossal mutation-income mapping and payout simulation) remains OPEN. This study is secondary reference material; the active Master Guide v1.4, Field 05 and Decision D77 control.
+> **D77/C58-C60 owner-approved lifecycle — 2026-12-29:** The active pipeline is stump → 3-second Branch conversion → Pre-planted Branch → permanent reusable Watering Pot → Growing. Pre-planted Branches do not grow or earn income automatically. Their HUD shows tree name, rarity, acquired mutations and Branch Luck. Branch Luck starts ×1.10, counts connected online profile-Ready time at 100% (idle counts), credits offline time at 30% up to 8 cumulative hours per branch and caps at ×4.20 after 9 active-equivalent hours. Mutations may be applied only while Pre-planted. On accepted WaterBranch, the server closes mutation eligibility, captures the highest valid luck source and stores exactly one size result. C58's presentation is 2.0-second water pour → 2.4-second decelerating silhouette reel cycling Small/Medium/Large/Gigantic and stopping on the stored result → approved label (Small 2× BIG!, Medium 4× BIG!, Large 7× HUGE!, Gigantic 10× GIGANTIC!) → Growing/income begins → 1.2-second full-tree reveal. Labels and timings are presentation only; probabilities and income factors remain unchanged. The reel is not another RNG roll. C59 allows shovel removal of Pre-planted or Growing specimens; it permanently destroys them with no item/coin/refund/rollback, frees capacity, preserves Tree Index history and locks Watering against removal; first durable transition wins. C60 approves per-specimen online/offline seconds and timestamps, conservative crash-gap offline accounting, the existing session-locked writer, staggered autosave/save-soon/leave/BindToClose, and durable/idempotent Watering/shovel saves. Logical schema is approved; physical profile mapping must be inspected before code. All six Colossal variants use this lifecycle. The former planting-time size roll and bottom-to-top layered-slice system are rejected; no top-to-bottom slice system is approved. C61 (additional Colossal mutation-income mapping and payout simulation) remains OPEN. This study is secondary reference material; the active Master Guide v1.4, Field 05 and Decision D77 control.
 >
 > **Visual-asset boundary:** The owner and appointed modelers create and place all tree models, stump models, shop models, UI artwork, animations and VFX. Engineering connects code to the delivered, agreed assets. This study does not authorize ChatGPT to create, import, move, position, or modify visual assets.
 
@@ -34,13 +34,13 @@ sources:
 
 The owner-supplied 43-second reference clip was inspected at 30 fps, 576×1024. Around the relevant reveal, the visible sequence is a central light/ring contraction, a narrow bright flash and then a tree reveal. At the captured resolution, individual intermediate silhouette frames cannot be reliably distinguished. Therefore the visual observations are limited to the reveal contraction/flash and final reveal. The owner's written description is the authority for the missing intermediate behavior: a four-silhouette size reel cycles and progressively slows until the randomly generated size is reached.
 
-**Chop A Tree's approved adaptation (C58):** the server rolls and durably saves size once when WaterSeed is accepted. The client then presents 2.0 seconds of water pouring, 2.4 seconds of a decelerating silhouette reel, the approved size announcement, transition to Growing/income, and a 1.2-second full-tree reveal. The reel always stops on the already saved server result; it never rerolls or changes gameplay state. The announcement labels are Small 2× BIG!, Medium 4× BIG!, Large 7× HUGE!, and Gigantic 10× GIGANTIC!. These are labels only, not size multipliers or odds.
+**Steal a Stump's approved adaptation (C58):** the server rolls and durably saves size once when WaterBranch is accepted. The client then presents 2.0 seconds of water pouring, 2.4 seconds of a decelerating silhouette reel, the approved size announcement, transition to Growing/income, and a 1.2-second full-tree reveal. The reel always stops on the already saved server result; it never rerolls or changes gameplay state. The announcement labels are Small 2× BIG!, Medium 4× BIG!, Large 7× HUGE!, and Gigantic 10× GIGANTIC!. These are labels only, not size multipliers or odds.
 
 Do not copy the reference game's rarity, 1/n odds, luck multipliers, currency, XP, price, reward or progression systems. The video is a motion/presentation reference only. Owner/modelers supply the actual four silhouette assets, tree meshes, water VFX and reveal animation; engineering only connects supplied assets to the authoritative result.
 
 ## 1. Executive direction
 
-The owner identifies a strong gameplay relationship between the reference game and Chop A Tree:
+The owner identifies a strong gameplay relationship between the reference game and Steal a Stump:
 
 - The reference player chops a tree.
 - The tree produces a distinct collectible reward.
@@ -48,30 +48,30 @@ The owner identifies a strong gameplay relationship between the reference game a
 - Returning to the safe home/base area produces a secured/delivery feedback moment.
 - The second recording shows how the game presents progression through an axe shop, a collection index, and a backpack-style inventory.
 
-**Chop A Tree's equivalent reward is the tree's fallen trunk/stump, not a fruit.**
+**Steal a Stump's equivalent reward is the tree's fallen trunk/stump, not a fruit.**
 
-This is a particularly good fit because Chop A Tree already has the extraction fantasy: find a valuable tree, compete for it, fell it, secure the stump, bring it home, convert it to a seed, plant it, and grow a valuable tree on the player's plot.
+This is a particularly good fit because Steal a Stump already has the extraction fantasy: find a valuable tree, compete for it, fell it, secure the stump, bring it home, convert it to a Branch, plant it, and grow a valuable tree on the player's plot.
 
 The reference therefore informs the *presentation and clarity* of the loop, while our game keeps its own identity:
 
-| Reference-game concept | Chop A Tree equivalent |
+| Reference-game concept | Steal a Stump equivalent |
 |---|---|
 | Tree that can be chopped | One of our biome-specific trees |
 | White/shiny tree presentation | Our six ordinary rarity tiers: Common, Uncommon, Rare, Legendary, Mythical, Secret; event trees are separate |
 | Fruit reward dropped by the tree | The actual collectible fallen trunk/stump |
 | Fruit pickup | Server-validated stump pickup |
 | Fruit carried by avatar | Physical stump carry, with the approved tier-specific carry slowdown |
-| Return to base/home | Enter the Chop A Tree lobby delivery zone |
+| Return to base/home | Enter the Steal a Stump lobby delivery zone |
 | Fruit secured feedback | Stump secured/delivered feedback |
 | Fruit enters a backpack category | Stump is transferred to the server-owned Stumps inventory |
-| Incubator/fruit processing loop | Our seed-machine conversion, Pre-planted Seed stage, Watering Pot and watering-triggered growth loop |
+| Incubator/fruit processing loop | Our branch-machine conversion, Pre-planted Branch stage, Watering Pot and watering-triggered growth loop |
 | Pet Index | Our Tree Index and separately approved Pet Index presentation; pet content and gameplay remain OPEN for owner-led production |
 | Axe Shop | Our six-tier axe progression: Basic, Stone, Arcane, Obsidian, Supreme, Amber |
-| Backpack inventory | Our Stumps, Seeds, and equipment presentation, without copying pet/egg/fruit categories or capacities |
+| Backpack inventory | Our Stumps, Branches, and equipment presentation, without copying pet/egg/fruit categories or capacities |
 
 ### What must not be copied
 
-The reference videos are not a request to import another game's assets, names, fruit economy, pet economy, shop prices, stat multipliers, map style, UI artwork, or code. The useful reference is the interaction pattern and information hierarchy. Chop A Tree uses its own original tree species, six biomes, stump-theft loop, Index rules, axe progression, seed machine, Pre-planted Seed stage, Watering Pot, watering-triggered growth and income design.
+The reference videos are not a request to import another game's assets, names, fruit economy, pet economy, shop prices, stat multipliers, map style, UI artwork, or code. The useful reference is the interaction pattern and information hierarchy. Steal a Stump uses its own original tree species, six biomes, stump-theft loop, Index rules, axe progression, Branch Converter, Pre-planted Branch stage, Watering Pot, watering-triggered growth and income design.
 
 ## 2. Source inspection and evidence limits
 
@@ -91,10 +91,10 @@ The footage is a screen recording. It can show player-facing feedback and visibl
 This document uses three labels:
 
 - **OBSERVED:** directly visible/readable in one or both recordings.
-- **OWNER-DIRECTED ADAPTATION:** the behavior the owner explicitly wants Chop A Tree to use.
+- **OWNER-DIRECTED ADAPTATION:** the behavior the owner explicitly wants Steal a Stump to use.
 - **ENGINEERING RECOMMENDATION:** a proposed implementation or quality improvement that must respect approved project rules and modeler asset boundaries.
 
-The distinction matters. For example, the first video shows a “Shiny Apple secured!” toast, but it does not provide a clean before/after inventory counter close-up that proves the exact internal transfer operation. The owner's desired Chop A Tree rule is unambiguous: server-detect lobby entry and transfer the carried stump to inventory automatically.
+The distinction matters. For example, the first video shows a “Shiny Apple secured!” toast, but it does not provide a clean before/after inventory counter close-up that proves the exact internal transfer operation. The owner's desired Steal a Stump rule is unambiguous: server-detect lobby entry and transfer the carried stump to inventory automatically.
 
 ## 3. Video 1 — gameplay and rare-tree extraction
 
@@ -110,9 +110,9 @@ Approximate timestamps are from the supplied recording and are used only to loca
 | About 6.8–7.4 s | A contextual **Pick up** prompt appears near the dropped reward. | The player should understand exactly what can be collected and how to collect it. Our interaction remains a server-validated pickup. |
 | About 7.2–9.5 s | The reward label is readable as **Apple Shiny** with **+10.9K XP**. A large red, blocky fruit-like object with a green top is visible near the player/reward position. | Reward identity, rarity, and value should be readable immediately. Our stump should visually retain the identity and provenance of the tree it came from. |
 | About 10.8–12.4 s | The avatar visibly carries the large red fruit-like object while moving away from the tree area. A top-center message reads **“Run out of the trees to keep it!”** | The reward remains a physical carried object during the return trip. The carry state should be obvious to the player and other players. |
-| About 14.0 s | A green top message reads **“Shiny Apple secured!”** A lower instruction reads **“Bring it to your incubator”** while the player is near the base/home-side area. | A return/delivery moment deserves clear confirmation. For Chop A Tree, crossing into the lobby delivery zone will automatically secure the stump in inventory. |
+| About 14.0 s | A green top message reads **“Shiny Apple secured!”** A lower instruction reads **“Bring it to your incubator”** while the player is near the base/home-side area. | A return/delivery moment deserves clear confirmation. For Steal a Stump, crossing into the lobby delivery zone will automatically secure the stump in inventory. |
 | About 15–18 s | The player continues moving around the home/zone area; the visible UI returns to the general gameplay HUD. | Successful delivery should transition the player cleanly back to normal movement and the next gameplay decision. |
-| About 18–55 s | The player moves through multiple themed zones/areas, with different environmental palettes and signage. | Biome/zone progression should be visually clear. Chop A Tree keeps its six approved biomes and their original visual identities rather than adopting the reference game's fruit-themed zones. |
+| About 18–55 s | The player moves through multiple themed zones/areas, with different environmental palettes and signage. | Biome/zone progression should be visually clear. Steal a Stump keeps its six approved biomes and their original visual identities rather than adopting the reference game's fruit-themed zones. |
 
 ### 3.2 The white “shiny” tree and its reward
 
@@ -129,7 +129,7 @@ Approximate timestamps are from the supplied recording and are used only to loca
 
 The text “Apple Shiny” is clearly associated with the reward label in the footage. The recording does not clearly establish that the tree itself is formally named “Shiny Tree,” nor does it expose the reference game's internal rarity enum or reward table. This document therefore calls it the **white-canopy target / Apple Shiny reward sequence**, not a verified internal tree class.
 
-### 3.3 The Chop A Tree adaptation
+### 3.3 The Steal a Stump adaptation
 
 The owner-directed adaptation is:
 
@@ -146,7 +146,7 @@ Our existing approved rules already support this:
 7. The player carries it through the track and may be contested by other players under the approved BatSwing rules.
 8. Entering the lobby delivery zone moves the stump into inventory.
 9. Delivery triggers the Tree Index discovery check and analytics event.
-10. The player later converts the stump into a seed at the seed machine, plants it, and grows a tree.
+10. The player later converts the stump into a Branch at the Branch Converter, plants it, and grows a tree.
 
 There is no fruit inventory, incubator, fruit collection, or fruit income system in this adaptation.
 
@@ -174,7 +174,7 @@ The target white-canopy tree changes from standing to a felled/cleared state in 
 
 Therefore, no exact fall timing or movement values are copied from the reference.
 
-### 4.2 Chop A Tree's intended fall experience
+### 4.2 Steal a Stump's intended fall experience
 
 **OWNER-DIRECTED ADAPTATION:** The tree fall should be a major readable moment. The player must see that the tree they worked to chop has actually fallen and produced the stump they are about to carry.
 
@@ -205,7 +205,7 @@ Do not detach random model parts or let clients decide the final fall position.
 
 ### 4.4 Rarity and visual readability
 
-The current Content Registry already defines the Chop A Tree visual language:
+The current Content Registry already defines the Steal a Stump visual language:
 
 | Class | Current design direction |
 |---|---|
@@ -246,7 +246,7 @@ The first recording communicates three distinct player moments:
 
 This works because the player can visually understand both the risk and the result of the return journey.
 
-### 5.2 Chop A Tree's approved delivery rule
+### 5.2 Steal a Stump's approved delivery rule
 
 The owner specifically wants the delivery behavior to be:
 
@@ -354,7 +354,7 @@ The second recording shows an **Axe Shop** window opened from a persistent Shop 
 
 The video exposes multiple axe names and stat examples, including Lumberjack, Bronze, Jungle, Frost, Magma, Crystal, Shadow, Storm, Celestial, and Spirit. Visible stat lines are framed as Strength and Cash multipliers. The exact first row is partly clipped in the recording.
 
-These are reference-game details only. They are not Chop A Tree axe names or approved stats.
+These are reference-game details only. They are not Steal a Stump axe names or approved stats.
 
 ### 6.2 What the interaction teaches
 
@@ -369,11 +369,11 @@ The best part of this shop is not the exact colors or panel artwork. It is the i
 
 This reduces guesswork. The player does not need to close the shop, remember a price, and walk back to inspect a separate display board.
 
-### 6.3 Chop A Tree's Axe Shop
+### 6.3 Steal a Stump's Axe Shop
 
 Our Axe Shop uses the already approved six-axe ladder. Do not copy the reference game's axe names, currency, cash bonus, or strength multipliers.
 
-| Order | Chop A Tree axe | Approved damage | Approved price |
+| Order | Steal a Stump axe | Approved damage | Approved price |
 |---:|---|---:|---:|
 | 1 | Basic | 10 | Free |
 | 2 | Stone | 30 | 2,000 coins |
@@ -386,9 +386,9 @@ The damage values follow the approved project model: axe damage = 10 × 3^(axe t
 
 Axes increase chopping power. They do not grant the reference game's separate Cash multiplier. Tree coins come from planted-tree income under S10, not from an unapproved axe cash bonus.
 
-### 6.4 Chop A Tree shop interface status — NOT APPROVED
+### 6.4 Steal a Stump shop interface status — NOT APPROVED
 
-The reference recording's Axe Shop panel is an OBSERVED reference-game interface only. It is not an approved Chop A Tree UI design.
+The reference recording's Axe Shop panel is an OBSERVED reference-game interface only. It is not an approved Steal a Stump UI design.
 
 Under owner decision D53, the four shop building placements are approved:
 - Axe Shop
@@ -457,18 +457,18 @@ The index panel explains collection progress in three layers:
 
 This makes the collection goal visible without needing the player to own every item at that moment.
 
-### 7.3 Chop A Tree Tree Index adaptation
+### 7.3 Steal a Stump Tree Index adaptation
 
 Our existing owner-approved Tree Index design already requires:
 
-- Every tree type currently in Chop A Tree to have an entry.
+- Every tree type currently in Steal a Stump to have an entry.
 - Locked entries to show a silhouette or obscured shape.
 - The normal appearance and identifying information to remain hidden until unlocked.
 - Unlocked entries to show the proper tree image/model preview.
 - Selecting an unlocked entry to open its detail panel.
 - Detail fields: tree name, description, first-unlocked date, rarity, and passive income per second as a general base/reference rate.
 - First-unlocked history to persist permanently; destroying a planted specimen must not erase the discovery.
-- Index history to remain separate from current stump/seed inventory and current planted trees.
+- Index history to remain separate from current stump/Branch inventory and current planted trees.
 
 The reference video's category/progress layout can strengthen the presentation without replacing those rules.
 
@@ -534,7 +534,7 @@ The income shown in the Index must not masquerade as the player's current plot r
 
 The reference panel is a **Pet Index**, not a Tree Index. We borrow the collection presentation pattern only.
 
-Chop A Tree's Pet Index presentation is approved. Pet species, content, visual designs, abilities, passive values, rarity weights, acquisition/hatching rules and equipment capacity remain OPEN for owner-led production. The approved rarity order is Common, Uncommon, Rare, Legendary, Mythical, Secret. Do not create invented pets, hatch rewards or Pet Index bonuses. The Egg Shop and six egg names/mappings are approved, but egg contents and visuals remain OPEN; no content has been supplied yet.
+Steal a Stump's Pet Index presentation is approved. Pet species, content, visual designs, abilities, passive values, rarity weights, acquisition/hatching rules and equipment capacity remain OPEN for owner-led production. The approved rarity order is Common, Uncommon, Rare, Legendary, Mythical, Secret. Do not create invented pets, hatch rewards or Pet Index bonuses. The Egg Shop and six egg names/mappings are approved, but egg contents and visuals remain OPEN; no content has been supplied yet.
 
 ## 8. Video 2 — inventory/backpack study
 
@@ -557,7 +557,7 @@ The panel shows:
 - A lower selected-item information area.
 - The hotbar remains visible below the panel.
 
-The recording shows the Equipment section containing tools/items. Selecting the Bat displays a lower description: **“Tap to swing - steal fruit outside the plots.”** This is a reference-game control description, not a Chop A Tree rule.
+The recording shows the Equipment section containing tools/items. Selecting the Bat displays a lower description: **“Tap to swing - steal fruit outside the plots.”** This is a reference-game control description, not a Steal a Stump rule.
 
 ### 8.2 What is useful
 
@@ -573,12 +573,12 @@ The strongest elements for our inventory are:
 
 The inventory window should remain an optional interface opened by the player. It should not block the world continuously or open itself after delivery.
 
-### 8.3 Chop A Tree inventory categories
+### 8.3 Steal a Stump inventory categories
 
-The current Chop A Tree save design has three relevant data areas:
+The current Steal a Stump save design has three relevant data areas:
 
 - **stumps:** ordinary stump counts per species.
-- **seeds:** seed counts per species.
+- **branches:** Branch counts per species.
 - **specimens:** individual records for special stumps/specimens.
 
 The display should reflect that real data structure instead of importing Pets/Eggs/Fruits.
@@ -586,7 +586,7 @@ The display should reflect that real data structure instead of importing Pets/Eg
 **Recommended primary categories:**
 
 1. **Stumps** — ordinary counts grouped by species, with the special/unique stump records visible as individual entries in the same category or a clearly labeled special subsection.
-2. **Seeds** — counts grouped by species, retaining the provenance needed for later planting/mutation rules.
+2. **Branches** — counts grouped by species, retaining the provenance needed for later planting/mutation rules.
 
 The current axe and bat remain part of the gameplay tool/hotbar presentation. Do not invent a separate general equipment inventory, equipment slot cap, or collectible tool catalog unless the owner separately approves it.
 
@@ -595,7 +595,7 @@ The current axe and bat remain part of the gameplay tool/hotbar presentation. Do
 ~~~text
                     INVENTORY
 
-     STUMPS       SEEDS
+     STUMPS       Branches
 
      Search species/name...
      Sort: Rarity / Tier / Newest
@@ -634,12 +634,12 @@ For special stumps/specimens:
 - Do not merge distinct special records into one anonymous count if that would erase provenance.
 - Keep the Index discovery record separate from this inventory record.
 
-### 8.6 Seed inventory presentation
+### 8.6 Branch inventory presentation
 
-- Group seeds by species as defined by the current profile schema.
+- Group branches by species as defined by the current profile schema.
 - Preserve their origin/provenance as required by S7/S8.
-- Show mutation/origin information only when the seed record actually contains it.
-- Do not add a second seed-processing queue to the UI; the seed machine owns its queue.
+- Show mutation/origin information only when the branch record actually contains it.
+- Do not add a second Branch Converter processing queue to the UI; the Branch Converter owns its queue.
 - No paid processing-skip action is introduced.
 
 ### 8.7 Sorting and search
@@ -660,7 +660,7 @@ The search/filter bar must not reveal hidden Tree Index entries in the inventory
 
 Do **not** copy the reference game's Pets 0/100, Eggs 0/100, Fruits 3/200, or Equipment 5/100 capacities.
 
-The current Chop A Tree Master Guide does not define those reference capacity limits. Stump and seed inventory is designed as counts per species, with special item records stored individually. Any future limit requires its own explicit owner decision and save/economy design.
+The current Steal a Stump Master Guide does not define those reference capacity limits. Stump and Branch inventory is designed as counts per species, with special item records stored individually. Any future limit requires its own explicit owner decision and save/economy design.
 
 ## 9. HUD and interaction hierarchy
 
@@ -678,7 +678,7 @@ The two recordings show a persistent gameplay HUD with:
 
 The open inventory does not erase the underlying world or hotbar.
 
-### 9.2 Chop A Tree's current approved HUD rules
+### 9.2 Steal a Stump's current approved HUD rules
 
 The existing UX/Feel specification already says:
 
@@ -697,16 +697,16 @@ The existing UX/Feel specification already says:
 
 This reference study does not authorize a shop interface or invented pet data. The right-side pet area remains a presentation reference only; pet content/equipment is OPEN for owner-led production. No shop interface/window has been approved.
 
-### 9.3 Recommended Chop A Tree HUD mapping
+### 9.3 Recommended Steal a Stump HUD mapping
 
-| Reference role | Chop A Tree role |
+| Reference role | Steal a Stump role |
 |---|---|
 | Shop button | Four shop building placements are approved (Axe, Egg, Speed Multiplier, Equipment), but shop interfaces/windows and their interaction presentation are NOT APPROVED |
 | Index button | Opens Tree Index/Pet Index navigation; Tree Index is the active tree collection surface |
 | Bottom-left currency | Coins and actual plot income/s, as approved |
 | Reward carry visual | Physical carried stump plus a compact carry indicator |
 | Contextual pickup | Valid stump pickup prompt |
-| Backpack button | Opens Stumps/Seeds inventory |
+| Backpack button | Opens Stumps/Branches inventory |
 | Bottom hotbar | Current axe and bat controls, plus only approved quick-use items |
 | Secured toast | Server-confirmed “Stump secured” delivery toast |
 | Reference Auto Swing | Not adopted automatically; preserve approved SwingAxe input/cooldown and later S20 tap-chop timing decision |
@@ -723,7 +723,7 @@ Added to Stumps
 
 The actual text must be generated from the server's committed inventory result. It must never announce a delivery if the stump was not stored.
 
-## 10. Chop A Tree's complete adapted loop
+## 10. Steal a Stump's complete adapted loop
 
 The reference gameplay is strongest when described as a complete chain. Our loop should be equally understandable but retain the stump-to-tree fantasy.
 
@@ -766,19 +766,19 @@ ENTER THE LOBBY
 SERVER STORES THE STUMP IN INVENTORY
   |
   v
-CONVERT STUMP INTO SAME-SPECIES SEED
+CONVERT STUMP INTO SAME-SPECIES Branch
   |
   v
-PLACE SEED ON THE PLAYER'S OWN PLOT
+PLACE Branch ON THE PLAYER'S OWN PLOT
   |
   v
-PRE-PLANTED SEED STAGE (NO AUTOMATIC GROWTH)
+Pre-planted Branch STAGE (NO AUTOMATIC GROWTH)
   |
   +--> SPECIES TREE INDEX DISCOVERY ON QUALIFYING PLACEMENT
   |
   +--> MUTATIONS MAY BE APPLIED; EACH DISTINCT MUTATION GETS ITS OWN INDEX CHECK
   |
-  +--> SEED-AGE LUCK CONTINUES UNTIL WATERING, INCLUDING OFFLINE TIME
+  +--> Branch-age LUCK CONTINUES UNTIL WATERING, INCLUDING OFFLINE TIME
   |
   v
 USE THE FIXED WATERING POT
@@ -835,7 +835,7 @@ The client must never send final damage, a selected winner, a stump owner, stump
 
 ### 11.4 Inventory
 
-- Server owns all stump/seed counts and special records.
+- Server owns all stump/Branch counts and special records.
 - Client requests inventory display data and submits only legitimate actions that are validated on the server.
 - Client cannot increment counts, create specimens, edit provenance, change a mutation, or duplicate a stored stump.
 - Delivery must update inventory before showing success.
@@ -855,31 +855,31 @@ The older v1.3 schema contained fields that are superseded by D51. This study re
 
 | Project data | Intended use in this reference-inspired experience |
 |---|---|
-| axeTier | Current Chop A Tree axe progression, 1–6 |
+| axeTier | Current Steal a Stump axe progression, 1–6 |
 | stumps | Ordinary stump counts grouped by species |
-| seeds | Seed counts grouped by species |
+| branches | Branch counts grouped by species |
 | specimens | Individual records for special stumps/specimens and their provenance |
 | treeIndex | Lifetime tree discovery state and first-unlocked UTC timestamp |
 | coins | Server-owned balance used for deterministic upgrades |
 | plot | Player's planted specimens and plot state |
 | integrated speed progression | One permanent six-level speed/hauling upgrade path; exact persisted field identifiers require inspection of current code |
 
-A delivered stump does not give coins. It becomes inventory. A seed is produced later by the seed machine. A planted tree is the source of per-second plot income. Keep these economic steps separate.
+A delivered stump does not give coins. It becomes inventory. A branch is produced later by the Branch Converter. A planted tree is the source of per-second plot income. Keep these economic steps separate.
 
 ### 12.1 Ordinary and special stump representation
 
-- Ordinary stumps and seeds use aggregate species counts.
+- Ordinary stumps and branches use aggregate species counts.
 - Special stumps remain individual records when required by the Master Guide.
 - Special record provenance must survive delivery, conversion, planting, and relevant Index/history operations according to the existing approved lifecycle.
 - A Tree Index entry is a discovery record, not ownership of a stump.
-- A planted specimen is not an inventory stump or seed.
+- A planted specimen is not an inventory stump or branch.
 - A base pedestal is a non-producing display replica; it does not consume or duplicate the original specimen.
 
 Do not introduce a new saved field or data migration solely for the reference UI without first checking the current schema and producing a migration/rollback plan.
 
 ## 13. Originality and quality direction
 
-The owner wants Chop A Tree to feel more deliberate and visually authored than the reference. The project should use the reference for interaction clarity, not reproduce its visual identity.
+The owner wants Steal a Stump to feel more deliberate and visually authored than the reference. The project should use the reference for interaction clarity, not reproduce its visual identity.
 
 ### 13.1 Tree art and world quality
 
@@ -914,7 +914,7 @@ The owner wants Chop A Tree to feel more deliberate and visually authored than t
 
 ## 14. Mobile-first performance and usability
 
-The reference is a phone gameplay recording, so its layout is useful for understanding screen pressure. Chop A Tree must still follow its own Infinix Smart 9 baseline.
+The reference is a phone gameplay recording, so its layout is useful for understanding screen pressure. Steal a Stump must still follow its own Infinix Smart 9 baseline.
 
 ### 14.1 World and tree performance
 
@@ -960,15 +960,15 @@ This document does not silently alter the following:
 | Bat rules | Any valid visible player inside a biome may be hit; line of sight required; lobby and entrance strip are safe; per-player immunity applies |
 | Lobby entry delivers stump into inventory | Kept and made central to the UI flow |
 | Delivery gives no coins | Kept |
-| Ordinary stumps/seeds are counts per species; special stumps are records | Kept |
+| Ordinary stumps/branches are counts per species; special stumps are records | Kept |
 | Tree Index is lifetime discovery history | Kept |
-| Seed machine converts stump to same-species seed in 3 seconds | Kept |
+| Branch Converter converts stump to same-species branch in 3 seconds | Kept |
 | Tree income | Associated with the watered/growing specimen; whether income begins immediately at watering or after a later growth-presentation point remains OPEN under D77 |
-| Six Chop A Tree axes and their approved damage/prices | Kept |
+| Six Steal a Stump axes and their approved damage/prices | Kept |
 | Tree Index and Pet Index | Tree species/mutation discovery, permanent first timestamps, and 25/50/75/100% rewards approved; pet presentation approved but pet contents remain OPEN |
 | Visual asset ownership under D38 | Kept |
 | Auto Swing in the reference game | Not adopted |
-| Reference fruit, reference-game pet/egg content, incubator, hatch speed, cash axe multipliers, and item capacities | Not adopted; Chop A Tree's own Egg Shop and egg names are approved, but content/acquisition remains OPEN |
+| Reference fruit, reference-game pet/egg content, incubator, hatch speed, cash axe multipliers, and item capacities | Not adopted; Steal a Stump's own Egg Shop and egg names are approved, but content/acquisition remains OPEN |
 
 ### 15.1 Main open questions for later implementation
 
@@ -994,7 +994,7 @@ The reference should guide the order of presentation work, but it does not overr
 4. Implement stump pickup, carry, drop, theft, and lobby storage.
 5. Implement ordinary/special stump inventory updates and Tree Index discovery hooks.
 6. Implement the minimum HUD needed to understand chop, carry, pickup, delivery, and Index discovery.
-7. Complete the chop-to-water loop: convert the stump, place the Pre-planted Seed, then water it to begin growth.
+7. Complete the chop-to-water loop: convert the stump, place the Pre-planted Branch, then water it to begin growth.
 8. Verify the core loop with multiple clients and mobile input.
 
 ### Phase 3 — progression and economy
@@ -1057,8 +1057,8 @@ The reference should guide the order of presentation work, but it does not overr
 
 ### Inventory and HUD
 
-- [ ] Stumps and Seeds categories map to actual saved data.
-- [ ] Ordinary stump/seed counts are grouped by species.
+- [ ] Stumps and Branches categories map to actual saved data.
+- [ ] Ordinary stump/Branch counts are grouped by species.
 - [ ] Special individual records retain provenance.
 - [ ] No unapproved capacity cap is shown.
 - [ ] Search/sort results match actual data.
@@ -1078,7 +1078,7 @@ The repository and production records show that these are still planned gameplay
 | Stump lifecycle/carry | Defined in S4 | Not present in inspected main v44 gameplay baseline |
 | Bat rules | Defined in S5 and separate BatSwing design reference | Not present in inspected main v44 gameplay baseline |
 | Lobby delivery/inventory | Defined in S6 | Not present in inspected main v44 gameplay baseline |
-| Seed machine / Pre-planted Seed / Watering Pot | Seed conversion remains 3 seconds; D77 defines the waiting stage and watering-triggered size/growth transition | Gameplay implementation and Watering Pot inventory behavior not verified |
+| Branch Converter / Pre-planted Branch / Watering Pot | Branch conversion remains 3 seconds; D77 defines the waiting stage and watering-triggered size/growth transition | Gameplay implementation and Watering Pot inventory behavior not verified |
 | Tree Index | Owner-approved presentation design | Not implemented in inspected main v44 HUD/UI baseline |
 | Inventory HUD/window | This document's supporting design proposal | Not implemented in inspected main v44 HUD/UI baseline |
 | Axe Shop | Six final coin-only axe prices approved; no sequential unlock requirement; previously purchased axes can be re-equipped without another charge | Building placement approved; shop interface not approved; server purchase functionality is approved as a capability but code implementation remains unverified |
@@ -1088,10 +1088,10 @@ The inspected main experience v44 had no TreeService, ChopService, CarryService,
 
 No runtime gameplay test, inventory save/load test, multi-client tree-fall test, lobby-delivery test, axe-purchase test, or mobile-performance test is claimed by this document.
 
-## 19. Related Chop A Tree references
+## 19. Related Steal a Stump references
 
 - Nugget Concept Master Guide v1.4 — primary game design authority.
-- Systems S2–S8 and S10 — tree spawn, chop, stump lifecycle, bats, lobby delivery, seed conversion, planting, and income.
+- Systems S2–S8 and S10 — tree spawn, chop, stump lifecycle, bats, lobby delivery, Branch conversion, planting, and income.
 - Tree Index, Pet Index and HUD Specification — approved Index fields and presentation.
 - UX and Feel — mobile-first HUD, action feedback, delivery effect, and performance guidance.
 - Economy — six axes, damage model, station progression, and tree economy.
@@ -1102,12 +1102,12 @@ No runtime gameplay test, inventory save/load test, multi-client tree-fall test,
 
 ---
 
-**Core design statement:** A valuable Chop A Tree tree is not a dispenser for a secondary fruit. The tree itself is the prize. The player fells it, claims its stump, physically carries that stump through the competitive route, and secures it automatically by reaching the lobby. The stump then becomes the inventory item that feeds our own seed conversion, Pre-planted Seed, mutation, watering, growth, collection and economy systems.
+**Core design statement:** A valuable Steal a Stump tree is not a dispenser for a secondary fruit. The tree itself is the prize. The player fells it, claims its stump, physically carries that stump through the competitive route, and secures it automatically by reaching the lobby. The stump then becomes the inventory item that feeds our own Branch conversion, Pre-planted Branch, mutation, watering, growth, collection and economy systems.
 
 
 ## 20. Verification plan and evidence boundary
 
-No Chop A Tree code was changed by this reference-study task. No MOCK, STUDIO, or LIVE gameplay tests were performed for tree spawning, felling, stump pickup, lobby storage, Axe Shop purchases, Tree Index rendering, or inventory persistence.
+No Steal a Stump code was changed by this reference-study task. No MOCK, STUDIO, or LIVE gameplay tests were performed for tree spawning, felling, stump pickup, lobby storage, Axe Shop purchases, Tree Index rendering, or inventory persistence.
 
 The following checks are required when implementation is authorized:
 

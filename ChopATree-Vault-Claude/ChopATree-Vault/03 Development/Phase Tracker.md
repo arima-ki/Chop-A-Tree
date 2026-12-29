@@ -1,3 +1,6 @@
+> [!important] 2026-12-29 — D79 identity update
+> **Official identity:** Steal a Stump. **Plantable item:** Branch / Pre-planted Branch / Branch Luck / Branch Converter. D79 changes item identity and supplied model requirements only; D77/C58-C60 behavior and every approved value remain unchanged. Repository documentation is being synchronized. Current Rustudio PlaceVersion 80 runtime is not updated by this documentation work; export its complete source and safely plan/test a versioned profile migration before adopting Branch code. No place save or publish is included.
+
 > [!important] 2026-12-29 — D77 amended: C58-C60 owner-approved (documentation / implementation-ready)
 > **Owner approval:** C58, C59 and C60 are now officially approved under D77. These are specifications ready to implement, not evidence of implemented code.
 >

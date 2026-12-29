@@ -1,5 +1,5 @@
 ---
-title: Chop A Tree — Reference Asset Library
+title: Steal a Stump — Reference Asset Library
 tags:
   - design
   - reference-assets
@@ -8,9 +8,9 @@ created: 2026-12-18
 status: reference-library-scaffold
 ---
 
-# Chop A Tree — Reference Asset Library
+# Steal a Stump — Reference Asset Library
 
-This directory stores **visual references** used to communicate appearance, layout, presentation, and modeling intent for Chop A Tree.
+This directory stores **visual references** used to communicate appearance, layout, presentation, and modeling intent for Steal a Stump.
 
 It is a reference library, not a collection of finished Roblox assets. An image here does not prove that a model, UI, animation, or gameplay system has been implemented or approved for release.
 
@@ -26,7 +26,7 @@ It is a reference library, not a collection of finished Roblox assets. An image 
 | [Player-GUI](Player-GUI/) | In-game HUD, currency/income, carry indicators, prompts, buttons, notifications and mobile controls |
 | [Tree-and-Biome-Visuals](Tree-and-Biome-Visuals/) | Tree species, rarity appearance, canopy silhouettes, materials and six-biome visual references |
 | [Tree-Felling-and-Animations](Tree-Felling-and-Animations/) | Tree fall poses, pivot diagrams, animation references and impact presentation |
-| [Stump-and-Seed-Machine](Stump-and-Seed-Machine/) | Stump appearance/state references, seed-machine presentation and stump-to-seed interaction visuals |
+| [Stump-and-Branch-Machine](Stump-and-Branch-Machine/) | Stump appearance/state references, branch-machine presentation and stump-to-Branch interaction visuals |
 | [Hauling-Station](Hauling-Station/) | Hauling station appearance, training presentation and speed-upgrade UI references |
 | [Lobby-and-Plots](Lobby-and-Plots/) | Lobby, delivery area, spawn, plot layout and world-navigation references |
 | [Gameplay-Screenshots](Gameplay-Screenshots/) | Selected still screenshots extracted from gameplay recordings or captured in Studio |
@@ -76,7 +76,7 @@ For each important image, record these details in the category README or an adja
 - Prefer clear, cropped images over full-screen phone captures with large unused borders.
 - Keep original source context and attribution notes for external references.
 - Do not upload confidential information, credentials, private player data, or personal information.
-- Do not treat third-party screenshots or artwork as permission to copy another game's assets, UI artwork, names, or code into Chop A Tree.
+- Do not treat third-party screenshots or artwork as permission to copy another game's assets, UI artwork, names, or code into Steal a Stump.
 - Do not place raw MP4 recordings, GLB models, RBXL/RBXM files, or production assets here by default. Use the project's established asset workflow and discuss large media storage separately.
 
 ## Project authority and status

@@ -1,6 +1,6 @@
-# Chop A Tree — Project Repository
+# Steal a Stump — Project Repository
 
-This repository contains the approved game-design authority, detailed working specifications, development records, technical evidence and owner/modeler-supplied reference assets for **Chop A Tree**.
+This repository contains the approved game-design authority, detailed working specifications, development records, technical evidence and owner/modeler-supplied reference assets for **Steal a Stump**.
 
 ## Start here
 
@@ -42,4 +42,4 @@ See [the container guide](ChopATree-Vault-Claude/README.md) and [the vault READM
 
 ## External AI knowledge sources
 
-The original external **AI Agent Knowledge**, **AI Agent Skills**, **AI Agent Vault**, and **Complete Agent Optimization** libraries are maintained in Dropbox and are not mirrored into this repository's current tree. The `05 Reference Library/LihFolk Vault V2` folder contains Chop A Tree-specific operating standards, compatibility records and knowledge-application crosswalks, not a wholesale copy of those external libraries. Do not copy, repackage or redistribute third-party source material unless the required permission is confirmed.
+The original external **AI Agent Knowledge**, **AI Agent Skills**, **AI Agent Vault**, and **Complete Agent Optimization** libraries are maintained in Dropbox and are not mirrored into this repository's current tree. The `05 Reference Library/LihFolk Vault V2` folder contains Steal a Stump-specific operating standards, compatibility records and knowledge-application crosswalks, not a wholesale copy of those external libraries. Do not copy, repackage or redistribute third-party source material unless the required permission is confirmed.

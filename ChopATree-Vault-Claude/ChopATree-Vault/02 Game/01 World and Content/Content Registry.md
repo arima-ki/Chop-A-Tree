@@ -106,16 +106,16 @@ D62-D63 supersede the former uniform D58 spawn percentages. Every biome has a fi
 ## First-session physical asset schedule — APPROVED D65
 
 The owner/modeler asset schedule includes:
-- **Seed conversion:** one seed-conversion machine in front of each plot/base, preserving the existing D4 arrangement and 3-second stump-to-seed conversion.
-- **Hauling:** the corresponding hauling station on the opposite side of the seed-conversion machine, as directed by D65.
+- **Branch conversion:** one Branch Converter in front of each plot/base, preserving the existing D4 arrangement and 3-second stump-to-Branch conversion.
+- **Hauling:** the corresponding hauling station on the opposite side of the Branch Converter, as directed by D65.
 
 These placements support the first-session chop-to-plant path and the first optional exploration prompt after planting. D65 partially supersedes D36's earlier deferral of these asset categories. Owner/modelers create, import and place the physical assets under D38. Actual asset files, positions, hierarchy/interfaces and integration status remain unverified until supplied and inspected. This is not authorization for ChatGPT to create or place assets, and it does not approve shop UI.
 
 ## First-session physical asset schedule — APPROVED D65
 
 The owner/modeler asset schedule includes:
-- **Seed conversion:** one seed-conversion machine in front of each plot/base, preserving the existing D4 arrangement and 3-second stump-to-seed conversion.
-- **Hauling:** the corresponding hauling station on the opposite side of the seed-conversion machine, as directed by D65.
+- **Branch conversion:** one Branch Converter in front of each plot/base, preserving the existing D4 arrangement and 3-second stump-to-Branch conversion.
+- **Hauling:** the corresponding hauling station on the opposite side of the Branch Converter, as directed by D65.
 
 These placements support the first-session chop-to-plant path and the first optional exploration prompt after planting. D65 partially supersedes D36's earlier deferral of these asset categories. Owner/modelers create, import and place the physical assets under D38. Actual asset files, positions, hierarchy/interfaces and integration status remain unverified until supplied and inspected. This is not authorization for ChatGPT to create or place assets, and it does not approve shop UI.
 
@@ -191,7 +191,7 @@ The owner approved the audio cue inventory below. Asset files, sound IDs, rights
 - Bat hit.
 - Fling.
 - Lobby entry / automatic stump storage.
-- Seed conversion tick.
+- Branch conversion tick.
 - Plant.
 - Income tick.
 - Purchase.
@@ -209,6 +209,10 @@ The owner approved the audio cue inventory below. Asset files, sound IDs, rights
 - **Animations:** swing axe, swing bat, stump carry idle/walk, hauling pose/loop, ragdoll/fling, plant, Colossal event stages/collapse.
 - **UI assets:** HUD, toasts, specimen/tree cards, Index screens, leaderboard display, future shop interfaces (NOT APPROVED yet), Pet Index/equipped-pet presentation (design approved; ordinary pet content approved by D75; equip/inventory rules remain open).
 - **VFX:** hit/fall effects, Greedmark beacon, fling trail, weather/struck area, totem cues, Colossal event pillar/tremor/stages, mutation transformations.
-- **Models:** biome kits, ordinary trees by rarity, stumps, seeds, axes, bat, shovel, hauling station, seed machine, four shop buildings, hidden totems, Colossal event hero assets.
+- **Models:** biome kits, ordinary trees by rarity, stumps, branches, axes, bat, shovel, hauling station, Branch Converter, four shop buildings, hidden totems, Colossal event hero assets.
 
 Visual models, placement, animation and VFX remain owner/modeler work under D38. Use the appropriate asset review and approval workflow before importing, uploading or saving assets.
+
+## Branch item identity — D79 APPROVED
+
+The plantable inventory item is **Branch**, a prepared viable branch cutting that represents the exact unique specimen carried home as a stump. One existing Branch Converter per plot converts one delivered stump into one Branch in the unchanged 3-second background process. Preserve the same specimen ID, species, biome, rarity, mutations and qualifying-returner provenance. The Branch is then free-placed as a Pre-planted Branch, where the unchanged D77 Branch Luck/mutation/watering lifecycle applies. Modelers supply the Branch and Converter assets; no model geometry, palette, materials, animation or VFX are created by ChatGPT. D79 does not claim code, save schema or assets are implemented.

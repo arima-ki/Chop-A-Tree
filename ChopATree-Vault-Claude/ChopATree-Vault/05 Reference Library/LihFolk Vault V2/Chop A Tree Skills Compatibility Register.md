@@ -1,5 +1,5 @@
 ---
-title: Chop A Tree — Roblox Skills Compatibility Register
+title: Steal a Stump — Roblox Skills Compatibility Register
 tags:
   - reference
   - engineering
@@ -10,13 +10,13 @@ updated: 2026-12-26
 status: active
 ---
 
-# Chop A Tree — Roblox Skills Compatibility Register
+# Steal a Stump — Roblox Skills Compatibility Register
 
 ## Purpose
 
 This is an original project-specific guide to using selected skills from the Dropbox `AI Agent Skills` source library. It is **not** a wholesale copy of that library and does not install any external skill, framework, source module or tool.
 
-The goal is to bring useful engineering practices into Chop A Tree without importing incompatible architecture, stale platform facts, desktop-only workflows or unapproved game features.
+The goal is to bring useful engineering practices into Steal a Stump without importing incompatible architecture, stale platform facts, desktop-only workflows or unapproved game features.
 
 ## Authority and precedence
 
@@ -85,7 +85,7 @@ Do not assume every similarly named folder or example file is a duplicate. Prese
 | `roblox-monetization-compliance/SKILL.md` | CONDITIONAL — HIGH RISK | Use it as a reminder checklist for server-owned grants, idempotent receipts, honest purchase presentation and per-player platform policy. Verify every platform-policy and API detail against current official Roblox documentation before implementation. Current product scope and open decisions in Master Guide v1.4 take precedence. |
 | `lihfolk/SKILL.md` | REFERENCE ROUTER ONLY | Its principle of searching relevant knowledge before complex work is useful. Its specific Claude Code plugin paths, Python launcher, local filesystem assumptions and sub-agent delegation are not available as written in this mobile ChatGPT/Rustudio workflow. Use repository search and read only the relevant note sections instead. |
 
-## Chop A Tree integration rules
+## Steal a Stump integration rules
 
 ### Architecture and server authority
 

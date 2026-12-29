@@ -1,4 +1,4 @@
-# Chop A Tree: Map Brief v1.8
+# Steal a Stump: Map Brief v1.8
 
 **Date:** 28 December 2026. **Replaces:** v1.7. **Authority:** Master Guide v1.4 and Decisions D34–D72. If this brief and the Guide disagree, the Guide wins; tell the owner.
 
@@ -12,7 +12,7 @@ One new map made from an empty Blender scene: a lobby with six player plots, a s
 
 **Included:** ground, lobby, plots and fences, walkway, static scenery and landmarks, the hidden helper objects in section 6.
 
-**Not included:** shop buildings, seed machines, hauling stations, totems, gameplay trees and stumps, pets, characters, screens or menus, effects, animations, scripts. Their **space** is still reserved (section 3).
+**Not included:** shop buildings, Branch Converters, hauling stations, totems, gameplay trees and stumps, pets, characters, screens or menus, effects, animations, scripts. Their **space** is still reserved (section 3).
 
 **No visible text anywhere.** No signs, plaques, logos, numbers or named gates. No round planter or centre monument. No checkerboard or tiled floor. No gates between biomes: each biome blends into the next with a natural edge.
 
@@ -52,7 +52,7 @@ Shares are TEST VALUES. The biome order is CONFIRMED.
 
 - Plot planting area 65 × 26 studs. Walkway 30 wide.
 - Put the 8-tree starting area next to the gate, so a new player plants quickly.
-- **Empty pads:** 8 × 8 for a seed machine in front of each plot, 8 × 8 for its hauling station on the other side of the gate, and four 14 × 14 shop pads (Axe, Egg, Speed Multiplier, Equipment) beside the spawn plaza. Keep pads clear of the gates and walking line.
+- **Empty pads:** 8 × 8 for a Branch Converter in front of each plot, 8 × 8 for its hauling station on the other side of the gate, and four 14 × 14 shop pads (Axe, Egg, Speed Multiplier, Equipment) beside the spawn plaza. Keep pads clear of the gates and walking line.
 
 **Check in the blockout:** show 40 stand-in discs in one plot. At 65 × 26 each tree gets about 6 × 7 studs. If real trees are bigger, report it.
 
@@ -92,7 +92,7 @@ Names must be exact. Use simple boxes or points. They are not scenery.
 | `TreeArea_01` … `_06` (add `_A`, `_B` if split) | open ground where normal trees may appear |
 | `ColossalAnchor_01` … `_06` | centre of each giant tree clearing |
 | `TotemSpot_01` … `_06` | each totem nook |
-| `SeedPad_01` … `_06`, `HaulPad_01` … `_06`, `ShopPad_Axe`, `ShopPad_Egg`, `ShopPad_Speed`, `ShopPad_Equipment` | the empty pads |
+| `BranchConverterPad_01` … `_06`, `HaulPad_01` … `_06`, `ShopPad_Axe`, `ShopPad_Egg`, `ShopPad_Speed`, `ShopPad_Equipment` | the empty pads |
 
 Visible groups: `World_Lobby`, `World_EntranceStrip`, `Biome_01_Woodland` … `Biome_06_HeavensGarden`, `World_MainRoute`. Keep reference objects under `REF_`.
 

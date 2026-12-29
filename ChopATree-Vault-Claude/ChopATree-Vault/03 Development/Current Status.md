@@ -1,3 +1,7 @@
+# Current Status — Steal a Stump
+
+> **D79 identity:** official game title Steal a Stump; plantable item Branch. Existing D77 planting/growth mechanics are unchanged. Documentation synchronization is in progress; current Rustudio PlaceVersion 80 remains pre-D79 and has not been edited, saved or published by this task. Branch assets remain owner/modeler supplied. Runtime Branch implementation and safe data migration remain unverified.
+
 ---
 title: Current Status
 tags: [status]

@@ -1,5 +1,5 @@
 ---
-title: Chop A Tree — Modeler Handoff
+title: Steal a Stump — Modeler Handoff
 tags: [modeler, asset-handoff, references, world, trees, mobile]
 created: 2026-12-27
 updated: 2026-12-29
@@ -7,7 +7,7 @@ status: PRELIMINARY — reference inventory and handoff routing; asset inputs re
 authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68, D71, D77/C58-C60; Map Brief v1.8 (D72)
 ---
 
-# Chop A Tree — Modeler Handoff
+# Steal a Stump — Modeler Handoff
 
 > [!warning] Read this before modelling
 > This page routes modelers to the current design authority and lists the files actually present in the public repository. It is **not** a complete per-asset art brief. Several required visual-reference categories are empty, and critical measurements/interfaces remain unverified. Do not invent biome themes, species identities/silhouettes, color palettes, dimensions, Watering Pot visuals or gameplay placement to fill gaps. The tree-growth sequence and label mapping are now owner-approved under D77/C58: 2.0s pour, 2.4s decelerating reel across four size silhouettes, stop on the stored result and show the approved label, enter Growing/start income, then 1.2s full-tree reveal. Modelers still own the actual silhouette artwork, Pot model, water VFX, final tree scale/meshes and reveal animation. Use the exact C58 sequence; do not independently alter gameplay timings or labels. Request missing art direction before finalizing a model.
@@ -17,7 +17,7 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68,
 1. [Nugget Concept Master Guide v1.4](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/00%20Overview/Nugget%20Concept%20Master%20Guide.md) — single active game-design authority.
 2. [Field 02 — Biomes](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/02%20Biomes.md) — six-biome order, ordinary species roster, spawn and event-area requirements.
 3. [Field 03 — Trees and Specimens](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/03%20Trees%20and%20Specimens.md) — rarity, tree data and footprint targets.
-4. [Field 05 — Plots and Growth](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/05%20Plots%20and%20Growth.md) — free-placement seed placement, 3-second conversion, Pre-planted Seed, Watering Pot and watering-triggered growth presentation; the old bottom-up layered-slice direction is rejected by D77.
+4. [Field 05 — Plots and Growth](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/05%20Plots%20and%20Growth.md) — free-placement Branch placement, 3-second conversion, Pre-planted Branch, Watering Pot and watering-triggered growth presentation; the old bottom-up layered-slice direction is rejected by D77.
 5. [World and Biome Asset Production Standard](../../ChopATree-Vault-Claude/ChopATree-Vault/00%20Admin/World%20and%20Biome%20Asset%20Production%20Standard.md) and [3D Asset, VFX, Audio and Mobile Integration Standard](../../ChopATree-Vault-Claude/ChopATree-Vault/00%20Admin/3D%20Asset%20VFX%20Audio%20and%20Mobile%20Integration%20Standard.md) — asset brief, export, collision, material and mobile review expectations.
 6. [Production Responsibilities and Asset Handoff Agreement](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/Production%20Responsibilities%20and%20Asset%20Handoff%20Agreement.md) — ownership and code-facing handoff.
 
@@ -82,7 +82,7 @@ The following folders currently contain README files but no image/blueprint atta
 - [Tree Felling and Animations](../Reference%20Assets/Tree-Felling-and-Animations/) — no tree-fall/animation reference images.
 - [Tree Index](../Reference%20Assets/Tree-Index/) — no Tree Index screenshots.
 - [Lobby and Plots](../Reference%20Assets/Lobby-and-Plots/) — no dedicated lobby/plot references in this category; use the four map-reference files above as current layout context.
-- [Stump and Seed Machine](../Reference%20Assets/Stump-and-Seed-Machine/) — no seed-machine or stump-presentation image in this folder.
+- [Stump and Branch Converter](../Reference%20Assets/Stump-and-Branch-Machine/) — no branch-machine or stump-presentation image in this folder.
 - [Hauling Station](../Reference%20Assets/Hauling-Station/) — no hauling-station model/presentation images.
 - [Player GUI](../Reference%20Assets/Player-GUI/) — no player-HUD/control references.
 - [Gameplay Screenshots](../Reference%20Assets/Gameplay-Screenshots/) — no gameplay stills.
@@ -97,13 +97,13 @@ This is the main reason the repository alone is **not yet sufficient for accurat
 4. **Ordinary tree spawn markers:** the checked-in anchor inventory lists 21 tree-spawn markers under the legacy Woodland/Tier 1 source group only. It does not provide an equivalent documented marker inventory for the other five biomes.
 5. **Colossal anchors:** the checked-in anchor inventory does not list six verified gate-front Colossal anchor coordinates. These must be authored in the new clean Blender scene and checked against the new owner-approved map blockout and approved model bounds.
 6. **Stump rig interface:** the images communicate a shoulder-mounted horizontal carry pose, but do not define final Roblox attachment names, pivot, weld/constraint, collision/query properties or character-rig interface.
-7. **Physical building references:** D53 approves four shop building placements; D65 schedules a seed-conversion machine in front of each plot/base and a hauling station opposite it. The repository currently lacks dedicated building-model image references for those assets. Shop UI is not approved.
+7. **Physical building references:** D53 approves four shop building placements; D65 schedules a Branch Converter in front of each plot/base and a hauling station opposite it. The repository currently lacks dedicated building-model image references for those assets. Shop UI is not approved.
 
 ## 6. Approved owner/modeler asset schedule
 
-**Current base-map deliverable:** new clean-Blender lobby, six equal plots, open natural entrance and safe strip, central route and six connected biomes under v1.8. The map export excludes gameplay trees, stumps, pets, characters, scripts, UI, shop buildings, seed machines and hauling stations.
+**Current base-map deliverable:** new clean-Blender lobby, six equal plots, open natural entrance and safe strip, central route and six connected biomes under v1.8. The map export excludes gameplay trees, stumps, pets, characters, scripts, UI, shop buildings, Branch Converters and hauling stations.
 
-**Separate approved/scheduled asset work:** D53's four shop placements and D65's seed-conversion machines/hauling stations remain on the owner/modeler schedule, but their models are delivered and positioned separately after the new map blockout is approved. Their exclusion from the current base-map export does not cancel those approved/scheduled assets. Shop interfaces/windows remain NOT APPROVED; seed-machine queue/interface details still require an approved implementation contract.
+**Separate approved/scheduled asset work:** D53's four shop placements and D65's Branch Converters/hauling stations remain on the owner/modeler schedule, but their models are delivered and positioned separately after the new map blockout is approved. Their exclusion from the current base-map export does not cancel those approved/scheduled assets. Shop interfaces/windows remain NOT APPROVED; branch-machine queue/interface details still require an approved implementation contract.
 
 The owner/modelers create and place all visuals under D38. Approval/scheduling is not evidence that an asset has been created, delivered, imported, placed or verified.
 
@@ -130,7 +130,7 @@ This GitHub repository is public, so anyone with the link can view and download 
 
 **Engineering source status:** the isolated Rustudio test place has since been saved as PlaceVersion 79 (save only, not published). A focused D69 delta snapshot now archives the exact Config, PlantingService and PlantingServiceTests sources from v79, including the 8-to-40 capacity rules and free-placement footprint check. This is not a full export of all Phase 1 services or Main; the remaining service-source parity work is still open. The code snapshot does not establish map/plot geometry or model integration. See the [Script Registry](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/Script%20Registry.md), [D69 source snapshot](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/05%20Source%20Snapshots/D69%20Plot%20Capacity%202026-12-28/README.md) and [D69 implementation evidence](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/02%20Phase%201%20-%20Core%20Vertical%20Slice/04%20Reports/D69%20Plot%20Capacity%20Implementation%20Evidence%202026-12-28.md).
 
-**External reference boundary:** an earlier repository snapshot contained partial copies of the owner's LihFolk-related external AI knowledge collections. The 2026-12-28 cleanup review branch removes those raw source folders; the original collections remain in the owner's Dropbox. The repository retains only Chop A Tree-specific standards and summaries. Modelers should use the project design and asset links above, not external AI knowledge collections. Follow the source licensing and attribution requirements recorded in the project's AI Agent Knowledge Integration Standard.
+**External reference boundary:** an earlier repository snapshot contained partial copies of the owner's LihFolk-related external AI knowledge collections. The 2026-12-28 cleanup review branch removes those raw source folders; the original collections remain in the owner's Dropbox. The repository retains only Steal a Stump-specific standards and summaries. Modelers should use the project design and asset links above, not external AI knowledge collections. Follow the source licensing and attribution requirements recorded in the project's AI Agent Knowledge Integration Standard.
 
 ## 9. Current handoff verdict
 
@@ -139,3 +139,8 @@ This GitHub repository is public, so anyone with the link can view and download 
 The repo gives a modeler a useful starting point for the map structure, six-plot scope, selected names, some UI presentation and stump-carry concept. It does **not** yet provide enough visual direction to accurately reproduce all six biomes and every tree species without owner-supplied briefs/reference boards. The main missing inputs are tree/biome visuals, six biome art briefs, actual Pot/water VFX/silhouette/reveal assets, model dimensions/scale and machine/station/building visual references. The growth sequence and labels are now specified under C58; the visual assets and mobile validation are not delivered or verified.
 
 Do not treat modeler delivery as accepted until the owner approves appearance and the asset is technically inspected/imported/tested under the existing project acceptance standards.
+
+
+## D79 — Branch assets
+
+The active plantable-item identity is Branch. See [Branch Cutting and Converter Asset Requirements D79](Branch%20Cutting%20and%20Converter%20Asset%20Requirements%20D79.md). The item is a prepared viable branch cutting representing the same unique specimen as the delivered stump; the existing one-to-one 3-second conversion and D77 growth function remain unchanged. All models, visual design, animations and VFX are owner/modeler supplied.

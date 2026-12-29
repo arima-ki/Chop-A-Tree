@@ -141,7 +141,7 @@ When a carrier enters the lobby:
 - the carried stump is removed from the character's carry state;
 - the player does not need another delivery button or prompt.
 
-Delivery does **not** directly award coins. It records the specimen's qualifying-returner provenance, but does not itself unlock the Tree Index; D67/D77 require that same returner to convert the specimen and place its seed in their own plot as a Pre-planted Seed. Species discovery is recorded at that transition, while each distinct mutation discovery is recorded when the mutation is applied during the Pre-planted Seed stage. Watering later closes the mutation window. A player who delivers a stolen specimen may qualify as its returner. First-discovery timestamps are recorded at the relevant server-confirmed event and do not erase when the specimen is later consumed or destroyed.
+Delivery does **not** directly award coins. It records the specimen's qualifying-returner provenance, but does not itself unlock the Tree Index; D67/D77 require that same returner to convert the specimen and place its branch in their own plot as a Pre-planted Branch. Species discovery is recorded at that transition, while each distinct mutation discovery is recorded when the mutation is applied during the Pre-planted Branch stage. Watering later closes the mutation window. A player who delivers a stolen specimen may qualify as its returner. First-discovery timestamps are recorded at the relevant server-confirmed event and do not erase when the specimen is later consumed or destroyed.
 
 ### Lobby Stump Floor-Drop (Reciprocal Exchange) — APPROVED concept (D66); lifecycle details OPEN (C52)
 

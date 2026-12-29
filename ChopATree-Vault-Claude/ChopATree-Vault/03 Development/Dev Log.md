@@ -1,3 +1,9 @@
+# D79 — Steal a Stump / Branch identity (2026-12-29)
+
+**Owner-approved:** the official title is Steal a Stump; the plantable item is Branch. The existing 3-second stump conversion, specimen identity/provenance, Pre-planted waiting stage, Branch Luck (same D77 formula), Watering Pot, size roll, reveal, mutation, shovel, income, offline and Tree Index behavior remain unchanged. Current gameplay assets are owner/modeler supplied. This GitHub documentation update does not change Roblox code, ProfileSchema, DataStore, place version or published experience. Version 80 runtime remains pre-D79 and requires complete source export plus an isolated versioned migration review before Branch implementation.
+
+---
+
 # 2026-12-29 — D77 amended: C58-C60 tree reveal, shovel and persistence approved (ChatGPT / GitHub)
 
 ## Owner-approved specification

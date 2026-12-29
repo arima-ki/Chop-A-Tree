@@ -16,7 +16,7 @@ The server owns:
 - tree spawns, HP, damage and chopping contribution;
 - stump state, holder, drops, pickup, delivery and expiry;
 - bat validation, immunity, knockback and theft credit;
-- inventory, seeds, specimens and plot state;
+- inventory, branches, specimens and plot state;
 - coins, income, purchases and progression;
 - totem ownership, cooldowns and effects;
 - Index discoveries, milestones and leaderboards;
@@ -76,13 +76,13 @@ All time values are server UTC. This is the **logical data inventory**, not a mi
 | integrated speed progression | Permanent six-level upgrade state and permanent Speed Points |
 | speedBoost, luckBoost | Active paid tier/luck and remaining stored time |
 | purchases | Recent Roblox PurchaseIds and corresponding grant/receipt state |
-| stumps, seeds | Counts per species |
+| stumps, branches | Counts per species |
 | specimens | Records for special specimens/provenance |
 | plot | Expansion level, planted specimens and totems |
 | treeIndex | Tree species discovery and first-unlocked UTC timestamp |
 | petIndex | Placeholder for future owner-defined pet discovery/equipment data |
 | goals, season | Goal progress, season identifier and points, if these systems are approved |
-| queue | Seed-machine processing queue |
+| queue | Branch-machine processing queue |
 | onboarding, stats | Onboarding step and player counters |
 
 Not saved as active session state:
@@ -112,8 +112,8 @@ Every remote goes through Net. The server checks sender identity, payload types/
 | SwingAxe | Equipped axe, ownership/tier, cooldown, range, tree alive and request validity | 2 per second |
 | SwingBat | Attacker and target are valid players inside biome areas, line of sight, cooldown, range/cone and immunity; target need not carry a stump | 1 per 3 seconds |
 | PickupStump | Distance, stump is free/dropped, empty carry slot and player not ragdolled | 4 per second |
-| ConvertAll | Player has stumps and is at their own seed machine | 1 per second |
-| PlantSeed | Owns seed, inside own plot, clear ground and within reach | 4 per second |
+| ConvertAll | Player has stumps and is at their own Branch Converter | 1 per second |
+| PlantBranch | Owns branch, inside own plot, clear ground and within reach | 4 per second |
 | DestroyTree | Owns tree, valid shovel, confirmation flag | 2 per second |
 | PlacePedestal / RemovePedestal | Owns the plot/tree/pedestal as required and pedestal is unlocked | 4 per second |
 | StartTraining / StopTraining | Owns station, inside lobby and valid session state | 1 per second |
@@ -174,8 +174,8 @@ The purchase UI, Product IDs and live grants are separate approval gates.
 | Duplicate/forged purchase | PurchaseId cache and single receipt handler; grant once. |
 | Boost time tampering | Server owns boost state and active-time countdown. |
 | Specimen duplication | Unique specimen IDs and atomic movement; size and mutation locked after the first roll. |
-| Rerolling size/mutation | Only fresh seeds roll size/mutation; an existing specimen cannot be rerolled. |
-| Struck-area abuse | One area per strike, fresh seeds only, expiry and own-plot validation. |
+| Rerolling size/mutation | Only fresh branches roll size/mutation; an existing specimen cannot be rerolled. |
+| Struck-area abuse | One area per strike, fresh branches only, expiry and own-plot validation. |
 | Event credit farming / AFK | Only validated hits in range contribute. |
 | Spoofed Index or board entries | Server is the only writer. |
 | Bat reach / auto-hit / ignoring ragdoll | Server range and zone checks, valid state and stump transition rules. |

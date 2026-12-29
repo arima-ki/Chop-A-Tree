@@ -1,10 +1,10 @@
 ---
-title: Chop A Tree Vault Home
+title: Steal a Stump Vault Home
 tags: [home, moc]
 updated: 2026-12-28
 ---
 
-# Chop A Tree
+# Steal a Stump
 
 - [[AI Start Here]]: start here
 - [[Current Status]]: what is happening now
