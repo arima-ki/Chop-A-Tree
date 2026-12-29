@@ -21,19 +21,19 @@ class NonCombatEconomyTests(unittest.TestCase):
         self.assertEqual(model.PLOT_START + model.PLOT_STEP * model.EXPANSIONS, 40)
         self.assertEqual(
             model.EXPANSION_PRICES,
-            (240_000, 240_000, 90_000_000, 110_000_000, 23_000_000_000,
-             4_100_000_000_000, 700_000_000_000_000, 790_000_000_000_000),
+            (19_000, 19_000, 580_000, 720_000, 12_000_000,
+             170_000_000, 2_300_000_000, 2_600_000_000),  # [D80] tier ratio 10
         )
         self.assertEqual(model.derive_expansion_prices(), model.EXPANSION_PRICES)
         self.assertEqual(model.round_significant_half_up(22_500_000_000, 2), 23_000_000_000)
         self.assertEqual(model.round_significant_half_up(242_500, 2), 240_000)
-        self.assertEqual(sum(model.EXPANSION_PRICES), 1_494_123_200_480_000)
+        self.assertEqual(sum(model.EXPANSION_PRICES), 5_083_338_000)  # [D80] was 1_494_123_200_480_000 under ratio 125
         self.assertLessEqual(max(model.EXPANSION_PRICES), model.PRICE_CAP)
         self.assertEqual(model.EXPANSION_EXPECTED_AXE_TIERS, (2, 2, 3, 3, 4, 5, 6, 6))
         self.assertEqual(model.EXPANSION_TARGET_AFFORD_MINUTES, (4, 4, 6, 6, 8, 10, 12, 12))
         details = model.expansion_price_details()
-        self.assertAlmostEqual(details[0]["affordability_minutes"], 4.0)
-        self.assertAlmostEqual(details[-1]["marginal_payback_minutes"], 107.8613333333)
+        self.assertAlmostEqual(details[0]["affordability_minutes"], 4.0, delta=0.1)  # [D80] 2-significant-figure rounding
+        self.assertAlmostEqual(details[-1]["marginal_payback_minutes"], 108.3333333333)  # [D80] recalculated at tier ratio 10
         self.assertIsNone(model.expansion_price(-1))
         self.assertIsNone(model.expansion_price(8))
 

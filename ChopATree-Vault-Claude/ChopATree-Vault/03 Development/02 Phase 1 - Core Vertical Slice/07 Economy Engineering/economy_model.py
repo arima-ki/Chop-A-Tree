@@ -16,11 +16,11 @@ import itertools, math, random, statistics, sys
 
 # ------------------------------------------------------------------ approved anchors [MG]
 TIERS = range(1, 7)
-def base_rate(t):  return 125 ** (t - 1)                 # coins/s, Common Small
+def base_rate(t):  return 10 ** (t - 1)                  # coins/s, Common Small [D80 tier ratio 10]
 def tree_hp(t):    return 50 * 3 ** (t - 1)
 def axe_damage(a): return 10 * 3 ** (a - 1)
 SWING = 0.6
-AXE_PRICE = [0, 2_000, 970_000, 7_300_000_000, 9_700_000_000_000, 2_300_000_000_000_000]
+AXE_PRICE = [0, 2_000, 77_600, 46_720_000, 4_966_400_000, 94_208_000_000]  # [D80] ratio-scaled from D50 prices
 # NOT ACTIVE. Alternative set that restores the approved pacing days; needs the owner's yes,
 # because the prices above are recorded as final [MG D50]. Amber is held at the 5Qa price limit.
 AXE_PRICE_OPTION_B = [0, 2_000, 970_000, 27_000_000_000, 22_000_000_000_000, 5_000_000_000_000_000]
@@ -30,9 +30,9 @@ PLOT_START, PLOT_STEP, EXPANSIONS = 8, 4, 8
 EXPANSION_EXPECTED_AXE_TIERS = (2, 2, 3, 3, 4, 5, 6, 6)
 EXPANSION_TARGET_AFFORD_MINUTES = (4, 4, 6, 6, 8, 10, 12, 12)
 EXPANSION_PRICES = (
-    240_000, 240_000, 90_000_000, 110_000_000,
-    23_000_000_000, 4_100_000_000_000,
-    700_000_000_000_000, 790_000_000_000_000,
+    19_000, 19_000, 580_000, 720_000,
+    12_000_000, 170_000_000,
+    2_300_000_000, 2_600_000_000,  # [D80] re-derived from the model with tier ratio 10
 )
 
 def round_significant_half_up(value, digits=2):
@@ -114,9 +114,9 @@ STRIKE_CHANCE = 0.25          # [MG]
 STRIKE_AREA_MIN = 5           # [MG]
 # six permanent hauling levels: price, speed points per 1 s haul, starting walk speed
 SPEED = [(0, 1, 16), (36_000_000, 2, 17), (200_000_000, 5, 18), (900_000_000, 12, 19),
-         (4_000_000_000, 30, 20), (18_000_000_000, 80, 21), (90_000_000_000, 240, 22)]
+         (4_000_000_000, 30, 20), (18_000_000_000, 80, 21), (90_000_000_000, 240, 22)]  # [D51] unchanged by D80: not tied to tree tiers
 TOTEM_PAYBACK_H = [2, 3, 4, 5, 6, 6]
-TOTEM_PRICE = [8_600, 2_400_000, 610_000_000, 130_000_000_000, 25_000_000_000_000, 4_000_000_000_000_000]
+TOTEM_PRICE = [8_600, 192_000, 3_904_000, 66_560_000, 1_024_000_000, 13_107_200_000]  # [D80] ratio-scaled by biome tier
 TOTEM_COOLDOWN_H = [2, 3, 4, 6, 8, 12]
 TOTEM_MAX_COPIES = 2          # [MG D45] maximum permanent copies per biome totem, per player
 TOTEM_TREES = 6               # [MG D45] maximum matching-tier trees per copy; radius remains unverified
