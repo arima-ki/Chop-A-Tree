@@ -317,7 +317,53 @@ Pet hatch probabilities, species and pet-benefit multipliers remain owner-led OP
 | Large | ×2.50 | 4.5% | 7.5% |
 | Gigantic | ×5.00 | 0.5% | 0.8% |
 
-Base size probabilities and the ×2 Luck distribution remain the approved reference tables, but the size roll now occurs exactly once when a Pre-planted Seed is successfully watered—not when it is placed. The server reads the seed's stored age-based luck value at that moment and combines it with eligible weather, paid Luck and pet size-luck sources under the existing highest-source-only rule; luck sources do not multiply together. The time-based value must increase with elapsed time in the Pre-planted Seed stage, including offline time, and remain intact until watering. Its initial value, growth formula, step/continuous behavior, cap, display rounding and interaction details remain OPEN; the owner's 3.4×/2-hour and 9.6×/2-day examples are explicitly non-final examples. The paid Luck product affects a size roll only when a seed is watered while the boost is active; it does not change mutation chances, spawn rates, movement or combat. Existing size categories/multipliers remain active pending an approved mapping for any new BIG/HUGE/GIGANTIC announcement labels. Displayed odds must be truthful and derived from the actual server tables.
+Base size probabilities remain Small 80%, Medium 15%, Large 4.5% and Gigantic 0.5%. Size is rolled exactly once when a Pre-planted Seed is watered, not when it is placed. Seed Luck is finalized under D77.
+
+Let A be cumulative connected online minutes while the specimen remains Pre-planted and the player's profile is loaded in a live game server. Online idle time counts; no movement or input detector is required. Let O be cumulative disconnected/offline minutes during the same stage, capped at 480 minutes (8 hours) per specimen.
+
+Active-equivalent time T = min(540, A + 0.30 × min(O, 480)).
+
+Seed Luck is continuous and has diminishing growth rates:
+
+0 ≤ T ≤ 20:   L_seed = 1.10 + 0.015 × T
+20 < T ≤ 60:  L_seed = 1.40 + 0.0125 × (T − 20)
+60 < T ≤ 540: L_seed = 1.90 + (2.30 / 480) × (T − 60)
+
+L_seed is capped at ×4.20.
+
+| Time example | A online min | O offline min | T | Seed Luck |
+|---|---:|---:|---:|---:|
+| Just placed | 0 | 0 | 0 | ×1.10 |
+| 20 minutes online | 20 | 0 | 20 | ×1.40 |
+| 1 hour online | 60 | 0 | 60 | ×1.90 |
+| 2 hours online | 120 | 0 | 120 | ×2.19 |
+| 4 hours online | 240 | 0 | 240 | ×2.76 |
+| 8 hours offline | 0 | 480 | 144 | ×2.30 |
+| 1 hour online + 8 hours offline | 60 | 480 | 204 | ×2.59 |
+| 9 hours online | 540 | 0 | 540 | ×4.20 |
+| 24 hours offline | 0 | 480 credited | 144 | ×2.30 |
+
+The offline allowance is cumulative per seed and cannot refresh by reconnecting. Online and offline minutes accumulate across sessions. Seed Luck never decays or resets. Displayed Seed Luck is rounded to two decimals; the server uses full precision. The client never supplies elapsed time or luck. Persisted field names, save cadence and crash/rejoin accounting require profile-schema review before implementation.
+
+For effective size-luck value L_final, multiply only the non-Small weights, then normalize:
+
+Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
+Total = 80 + 20 × L_final
+Probability(size) = that size's weight / Total
+
+Use the **highest applicable source only**: L_final = max(1.00, L_seed, L_weather, L_paid, L_pet). Weather, paid Luck and pet size-luck sources do not multiply together or stack on top of Seed Luck. Bloodmoon ×7 remains a possible event-owned size-luck source and therefore exceeds the ×4.20 Seed Luck cap when valid for that seed.
+
+| Luck source at size roll | Chance Large or Gigantic | Expected size factor |
+|---|---:|---:|
+| Seed just placed ×1.10 | 5.39% | ×1.1752 |
+| 20 min online ×1.40 | 6.48% | ×1.2106 |
+| 1 h online ×1.90 | 8.05% | ×1.2617 |
+| 8 h offline ×2.3025 | 9.13% | ×1.2968 |
+| 9 h online cap ×4.20 | 12.80% | ×1.4162 |
+
+These are probability/expected-value calculations, not guarantees for an individual specimen. Expected size factor rises about 20.5% from initial Seed Luck to the online cap. Eight offline hours alone raise it about 10.4% from initial Seed Luck.
+
+The paid Luck product affects only a size roll accepted while that boost is active. It does not alter mutation chance, tree-spawn chance, movement or combat. The same probability function must power both the server roll and any displayed odds.
 
 Legendary and Mythical ordinary tree species names remain OPEN for owner-led content production. Event trees, including Colossal Trees, are separate from ordinary rarity classifications.
 
@@ -334,7 +380,12 @@ Ordinary mutation multipliers apply to the tree's base income and stack multipli
 | Crimson | ×4.00 | ×4.30 | ×4.60 | ×4.90 | ×5.20 | ×5.50 |
 | Notorious | ×1.25 | ×1.30 | ×1.35 | ×1.40 | ×1.45 | ×1.50 |
 
-The Common column is owner-approved under D24. The additional rarity-specific values are finalized under the 2026-12-26 delegation. Notorious is assigned after two qualifying completed thefts of the same specimen, subject to D57. Celestial is not an ordinary mutation-matrix row: it is exclusive to Colossal specimens. Its locked combined event factor varies by home-biome variant, from ×37.5 (The Mother Tree) through ×53.125 (Tree of Life), as defined in §5.13 and D64; it is not one universal ×37.5 factor. These event factors remain outside the ordinary-tree ×40 cap. Weather luck remains an independent size-roll input, not a mutation income multiplier.
+The Common mutation column is owner-approved under D24. Additional rarity-specific values are finalized under the 2026-12-26 delegation. Notorious is assigned after two qualifying completed thefts of the same specimen, subject to D57.
+
+Celestial is the event-exclusive Colossal signature mutation with factor ×2.50. Under D77, Colossal size is rolled through the same Pre-planted Seed/watering lifecycle; the old locked-Gigantic assumption and fixed final specimen multipliers are superseded. Additional weather/pet mutation identities may be applied to a Colossal Pre-planted Seed, but their Colossal income factors are not defined by the ordinary Common-to-Secret table and require C61 review.
+
+Colossal specimens remain outside the ordinary-tree ×40 cap. Weather size luck is a separate roll input, not a mutation income multiplier.
+
 
 
 ### 5.8 Axes
@@ -406,17 +457,17 @@ Colossal is a rare, event-only tree grade **above all six ordinary rarities**. I
 
 ### Global event and variant probabilities
 
-| Biome tier | Home biome | Colossal variant | Share if a Colossal event succeeds | Actual chance per UTC hour | Colossal base-income multiplier | Final locked specimen multiplier | Target footprint of usable biome area | HP factor |
-|---:|---|---|---:|---:|---:|---:|---:|---:|
-| 1 | Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | ×37.500 | 30% | ×1.00 |
-| 2 | Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | ×40.625 | 32% | ×1.05 |
-| 3 | Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | ×43.750 | 34% | ×1.10 |
-| 4 | Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | ×46.875 | 36% | ×1.15 |
-| 5 | Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | ×50.000 | 38% | ×1.20 |
-| 6 | Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** | **×1.25** |
-| | **Total** | | **100%** | **5.00%** | | | | |
+| Biome tier | Home biome | Colossal variant | Share if a Colossal event succeeds | Actual chance per UTC hour | Colossal base-income multiplier | Target footprint of usable biome area | HP factor |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 1 | Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | 30% | ×1.00 |
+| 2 | Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | 32% | ×1.05 |
+| 3 | Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | 34% | ×1.10 |
+| 4 | Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | 36% | ×1.15 |
+| 5 | Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | 38% | ×1.20 |
+| 6 | Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **40%** | **×1.25** |
+| | **Total** | | **100%** | **5.00%** | | |
 
-The “actual chance per UTC hour” is the global 5% chance multiplied by the conditional share. The six variants are ordered from the least rare/least valuable Colossal to the rarest/highest-income Colossal. **Tree of Life is the rarest and highest-income Colossal**, reserved for Heaven's Garden. These are event variants of one Colossal grade, not additional ordinary rarities.
+The old final locked multiplier column is removed: D77 means Colossal specimens roll Small/Medium/Large/Gigantic size at watering instead of always receiving Gigantic. The six event base-income multipliers, global event probabilities, footprints and HP factors remain unchanged.
 
 ### Synchronized UTC roll
 
@@ -426,15 +477,28 @@ Define the hour key as the Unix timestamp of the start of the current UTC hour: 
 
 Each biome reserves one **fixed Colossal event anchor at the far end of the biome, just before its far natural edge (D72: there are no gates between biomes)**, in a dedicated event clearing. The selected variant uses only its home biome's anchor; it is never placed at a random ordinary-tree marker. The model's target projected ground footprint is the percentage in the table, measured against the usable ground area of that biome. This is an owner/modeler scale target, not proof of fit in the new map; fit remains unverified until the owner approves the new Blender blockout and the supplied model bounds are checked. Keep the player approach, attack perimeter, escape route and the route past it navigable (the route splits around the clearing, D72) around the model. Reserve the entire event footprint so ordinary tree candidates cannot occupy it. Model bounds, route clearance, terrain fit and mobile performance remain unverified until the new Blender blockout and actual model are supplied.
 
-### Colossal base income
+### Colossal base income and D77 size lifecycle
 
-A delivered/planted Colossal specimen uses its **home biome's Common Small base income rate** and the variant's Colossal base-income multiplier in the table, then the locked Gigantic size and Celestial event factor:
+A delivered Colossal specimen uses its home biome's Common Small base-income rate and its variant's Colossal base-income multiplier. Under D77 it then receives the actual size rolled when the Colossal Pre-planted Seed is watered and the event-exclusive Celestial signature factor ×2.50:
 
-ColossalIncomePerSecond = 125^(homeBiomeTier − 1) × ColossalBaseMultiplier × 5 × 2.5
+ColossalIncomePerSecond = 125^(homeBiomeTier − 1) × ColossalBaseMultiplier × RolledSizeMultiplier × 2.50 × ColossalMutationProduct
 
-The final locked specimen multipliers are therefore ×37.5, ×40.625, ×43.75, ×46.875, ×50.0 and ×53.125. Celestial remains exclusive to the Colossal specimen. Ordinary weather mutations, ordinary size rolls, mutation stacking and totem bonuses do not additionally apply to this locked event specimen. The ordinary-tree ×40 complete-modifier cap remains unchanged for ordinary trees; Colossal uses its separately defined event formula and is not clipped by that ordinary cap. No other Colossal bonuses or passives are implied.
+ColossalMutationProduct is not yet numerically defined. Weather/pet mutation identities may be applied while the Colossal specimen remains Pre-planted, but the ordinary Common-to-Secret mutation matrix does not contain a Colossal column. C61 requires a separate mapping and balance simulation before extra Colossal mutation income values are approved. Totem bonuses remain excluded from Colossal specimens under the existing D64 rule.
 
-At the current Heaven's Garden Common Small base rate (125^5 = 30,517,578,125 coins/second), Tree of Life's ×53.125 locked factor is approximately **1.621 trillion coins/second**. This is an intentionally exceptional endgame value and an economy-inflation risk that must be monitored in progression simulation and playtests before release.
+**Expected-factor check before any additional Colossal mutations:**
+
+| Home biome | Colossal base × Celestial | Expected factor at Seed Luck ×1.10 | Expected factor at Seed Luck ×4.20 |
+|---|---:|---:|---:|
+| Woodland | ×7.50 | ×8.814 | ×10.621 |
+| Autumn Grove | ×8.125 | ×9.549 | ×11.506 |
+| Sandstone Valley | ×8.75 | ×10.283 | ×12.391 |
+| Crystal Peaks | ×9.375 | ×11.018 | ×13.276 |
+| Twilight Forest | ×10.00 | ×11.752 | ×14.162 |
+| Heaven's Garden | ×10.625 | ×12.487 | ×15.047 |
+
+These factors multiply the home-biome Common Small base income. They are **expected values across many specimens**, not a fixed multiplier on an individual tree; every specimen receives one discrete size result. At starting Seed Luck, expected Colossal factors are about 71.7% below D64's old fixed-Gigantic factors. This is a material progression/economy change. Do not raise Colossal base multipliers or invent mutation values to restore old payouts without C61's separate simulation and owner approval. Colossal remains outside the ordinary-tree ×40 cap.
+
+The Colossal scheduler, global 5% chance, conditional variant selection, event IDs, anchors and event rewards remain D64/D48/D61 rules. D77 changes the post-delivery specimen lifecycle, watering-time size roll and mutation window.
 
 ### Colossal health and fight duration — OPEN
 
@@ -497,7 +561,7 @@ Random eggs bought with in-game currency that can also be purchased with Robux a
 5. **Luck scope:** existing Robux Luck ×2 affects seed size only. It does not modify pet rarity, stock chances or bonus-trait chances. No paid pet luck, bonus-trait boost, reroll, hatch skip or restock is approved.
 6. **No empty outcome:** every hatch grants one defined pet.
 
-The pre-existing size-luck disclosure and Luck ×2 duration/storage rules remain as approved in D19. The roll is evaluated when the Pre-planted Seed is watered; a boost that is no longer active at that moment does not apply unless a later owner decision changes the rule. Totems lose size luck and mutation chance (D20). Effective size luck remains the largest applicable source, not a product of sources. The new per-seed elapsed-time multiplier participates as a candidate source; its exact numeric curve and cap remain OPEN.
+The pre-existing size-luck disclosure and Luck ×2 duration/storage rules remain as approved in D19. A paid Luck boost applies only if active when the server accepts the WaterSeed request. Totems lose size luck and mutation chance (D20). Effective size luck is the highest applicable source, not a product of sources. Seed Luck is finalized by D77 at ×1.10 starting, diminishing growth rates, 30% offline credit, an 8-hour cumulative offline cap and a ×4.20 Seed Luck cap.
 
 ### 6.4 Coin packs (D52 — finalized 2026-12-26)
 
@@ -524,8 +588,8 @@ Not saved: a carried stump, a struck area, a training session. All times are ser
 | speedBoost, luckBoost | Active tier or luck and remaining time |
 | purchases | Recent PurchaseIds, saved with each grant |
 | stumps, seeds | Counts per species |
-| wateringPot | Logical entitlement/ownership for exactly one fixed Watering Pot per player; granted idempotently on join, never purchasable/upgradable; exact physical serialization shape remains subject to schema review |
-| specimens | Unique specimen records and provenance, including qualifying-returner identity, lifecycle state (PrePlanted/Growing), server UTC Pre-planted entry timestamp, acquired distinct mutations, current age-based luck state or data to derive it, and the eventual locked size. Preserve provenance through inventory, floor-drop/claim, conversion, placement and watering (D67/D77). The actual serialized field names remain subject to profile-schema inspection. |
+| wateringPot | Logical entitlement for exactly one permanent reusable Watering Pot per player; ensure/grant idempotently on join. No purchase, upgrade, consumption, refill, capacity, charge or gameplay cooldown. The equipped tool targets any owned Pre-planted Seed. Exact physical representation requires schema review. |
+| specimens | Unique specimen records and provenance, including qualifying-returner identity, lifecycle state (PrePlanted/Watering/Growing), server UTC stage timestamp, cumulative connected-online minutes, cumulative offline minutes credited (0–480 per specimen), last server UTC accounting timestamp, acquired distinct mutations, current/locked effective luck and final locked size. Preserve provenance through inventory, floor-drop/claim, conversion, placement and watering (D67/D77). These are logical fields only; physical names and save cadence require profile-schema review. |
 | plot | Expansion level, planted specimens and totems |
 | treeIndex | Species discovery + first-discovery UTC timestamp at qualifying Pre-planted Seed placement; separate mutation discoveries + timestamps when each distinct mutation is applied during that stage (D77) |
 | petIndex | Logical placeholder for owner-defined pet discovery/equipment records; species/content/passives are OPEN owner-led production, so no fabricated entries or migration assumptions |
@@ -545,7 +609,7 @@ Every remote goes through Net: check sender, types, ranges, then rate limit. The
 | PickupStump | distance, free stump, empty slot, not ragdolled | 4 per s |
 | ConvertAll | has stumps, at own machine | 1 per s |
 | PlantSeed | owns it, inside own plot, clear ground, in reach; success creates Pre-planted Seed only and does not grow or roll size | 4 per s |
-| WaterSeed | owns the one Watering Pot and target specimen, target is Pre-planted in the player's plot, valid range/state; one atomic mutation-lock + luck-capture + size-roll + Growing transition, idempotent against replay | Server-configured; implementation value OPEN |
+| WaterSeed | owns exactly one Watering Pot and target specimen; target is Pre-planted in own plot and in range. Atomically enter Watering and close mutation eligibility, capture final highest-source-only luck and persist one size roll. After the 2.0-second water-pour presentation target, enter Growing and start income. Replays/stale requests cannot reroll or reopen mutations. | Bounded technical spam limit; no gameplay cooldown |
 | DestroyTree | own tree, shovel, confirm flag | 2 per s |
 | StartTraining, StopTraining | own station, inside lobby | 1 per s |
 | Buy | known owner-approved item, server Config price, eligibility/funds; axe purchases have no sequential unlock gate; previously owned axes may be re-equipped without charge | 2 per s |
@@ -572,7 +636,7 @@ One receipt handler, registered exactly once with the currently supported receip
 | Clock tampering | Server UTC only, capped credit |
 | Duplicate or forged purchase | PurchaseId cache, grant once, only from the receipt handler |
 | Boost time tampering | Boost state and countdown live on the server |
-| Specimen duplication | Specimens have ids and move in one transaction; size and mutation locked after the first roll |
+| Specimen duplication | Unique specimen IDs move atomically; watering immediately locks mutations and persists one size roll; Watering-state recovery reuses that result without rerolling |
 | Rerolling size or mutation | Size rolls once on watering; mutation acquisition is limited to the Pre-planted Seed stage |
 | Struck-area abuse | One area per strike, eligible Pre-planted Seeds only, expires, checked against own plot |
 | Event credit farming or AFK | Only validated hits in range count |
