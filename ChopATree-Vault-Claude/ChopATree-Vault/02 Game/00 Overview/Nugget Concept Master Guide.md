@@ -151,7 +151,7 @@ The stump timer starts when the stump becomes Dropped/un-carried, stops while He
 
 **S8 Plots, Pre-planted Branches, Watering Pot and tree growth (D69, D77; C58-C60 finalized 2026-12-29).** There are six fixed plots, one per player. Each plot starts with capacity for 8 planted specimens and has 8 expansion upgrades, each adding 4 capacity, for a maximum of 40. A converted Branch is placed by free placement on any clear valid ground inside its owner's plot; there are no fixed planting pads. The server validates plot ownership, branch ownership, reach, bounds and clear ground. Successful placement creates a **Pre-planted Branch**; it does not start growth or passive income. Its HUD shows tree name, rarity, acquired mutations and current **Branch Luck**.
 
-Branch Luck starts at ×1.10 and follows §5.6: connected online profile-loaded time counts at 100% (online idle time counts); disconnected time counts at 30% up to 8 cumulative offline hours per specimen; active-equivalent time caps at 9 hours; Branch Luck caps at ×4.20. It never decays or resets. Every Pre-planted Branch accrues independently and simultaneously while the player's profile is Ready; there is no shared timer or one-branch-at-a-time restriction.
+Branch Luck starts at ×1.10 and follows §5.6: connected online profile-loaded time counts at 100% (online idle time counts); disconnected time counts at 30% up to 8 cumulative offline hours per specimen; active-equivalent time caps at 9 hours; Branch Luck caps at ×12.00 (the curve reaches about ×11.70 at 9 hours). It never decays or resets. Every Pre-planted Branch accrues independently and simultaneously while the player's profile is Ready; there is no shared timer or one-branch-at-a-time restriction.
 
 Mutations may be added only while a specimen is in Pre-planted Branch. Multiple distinct mutation types may coexist; duplicate copies of the same type count once. Weather and pet mutation effects require a live server and an eligible Pre-planted target. Missed offline weather/pet checks are not replayed on rejoin. Growing specimens cannot receive new mutations.
 
@@ -159,7 +159,7 @@ Every player receives exactly one permanent Watering Pot immediately upon joinin
 
 On the first valid WaterSeed request, the server atomically moves the specimen from PrePlanted to Watering, closes mutation eligibility, captures the highest applicable size-luck source only, rolls size exactly once using §5.6 and stores the result. The locked result and Watering state must be durably saved before the client begins the reveal. The presentation sequence is: **2.0-second water-pour**, then a **2.4-second decelerating silhouette roll** cycling the four size silhouettes, then the reel stops on the already-locked result and displays its approved label, then a **1.2-second tree reveal/growth presentation**. The timings are initial presentation targets and must be checked on mobile. The visual reel never generates or changes the result.
 
-Approved size announcement labels: Small = **2× BIG!**; Medium = **4× BIG!**; Large = **7× HUGE!**; Gigantic = **10× GIGANTIC!** These are presentation labels only. They do not alter the existing size income factors ×1.00/×1.50/×2.50/×5.00, probability table, physical scale numbers or income formula. The modelers supply the species silhouette/reveal assets and animation; ChatGPT only connects the approved assets to the server-owned result.
+Approved size announcement labels: Small = **×1**; Medium = **×1.5 BIG!**; Large = **×2.5 HUGE!**; Gigantic = **×5 GIGANTIC!** (D81: each label shows the same size multiplier the grant uses) These are presentation labels only. They do not alter the existing size income factors ×1.00/×1.50/×2.50/×5.00, probability table, physical scale numbers or income formula. The modelers supply the species silhouette/reveal assets and animation; ChatGPT only connects the approved assets to the server-owned result.
 
 When the silhouette reel stops on the stored result, the specimen enters Growing and passive income begins. The 1.2-second reveal presents the full tree at its approved final size; failure or absence of an animation must fall back to the correct static final tree and cannot block income. A player who rejoins during a saved Watering state does not reroll or replay the full reel: the server completes Growing from the persisted size result.
 
@@ -191,7 +191,7 @@ The old bottom-to-top literal layered-slice system is **REJECTED** and supersede
 
 Ordinary-tree income uses the full modifier product rarity × size × mutation product × (1 + applicable totem bonus), capped after multiplication at ×40. Colossal specimens use their event base-income multiplier, the size rolled at watering, and the event-exclusive Celestial signature factor ×2.50. They use the same Pre-planted Branch and watering lifecycle, but ordinary mutation income factors are not automatically applied to Colossal rarity; C61 requires a separate Colossal mutation-income and economy review.
 
-Notorious is assigned after two qualifying completed thefts of the same specimen. A qualifying theft requires a successful bat-hit transfer followed by successful lobby delivery. Each unordered player pair contributes at most one counted theft per rolling 30-minute period, in either direction; physical theft remains possible during the cooldown, but Notorious and leaderboard progression credit do not increase. Weather size luck remains separate from mutation income.
+Notorious is assigned when one stump accumulates two qualifying steals while it is still in the biome chain (D81). A qualifying steal is a successful bat-hit transfer of that stump. The stump may be dropped and carried again inside the biome between steals. The count stays with the stump and Notorious is assigned at its successful lobby delivery. Each unordered player pair contributes at most one counted theft per rolling 30-minute period, in either direction; physical theft remains possible during the cooldown, but Notorious and leaderboard progression credit do not increase. Weather size luck remains separate from mutation income.
 
 
 
@@ -342,24 +342,24 @@ Let A be cumulative connected online minutes while the specimen remains Pre-plan
 
 Active-equivalent time T = min(540, A + 0.30 × min(O, 480)).
 
-Branch Luck is continuous and has diminishing growth rates:
+Branch Luck is continuous and has diminishing growth rates (D81 curve):
 
-0 ≤ T ≤ 20:   L_branch = 1.10 + 0.015 × T
-20 < T ≤ 60:  L_branch = 1.40 + 0.0125 × (T − 20)
-60 < T ≤ 540: L_branch = 1.90 + (2.30 / 480) × (T − 60)
+L_branch(T) = 1.10 + 10.90 × (1 − e^(−T / 150)), for 0 ≤ T ≤ 540 minutes.
 
-L_branch is capped at ×4.20.
+L_branch is capped at ×12.00. The curve reaches ×11.70 at T = 540, so the cap is a safety ceiling only.
 
-| Time example | A online min | O offline min | T | Branch Luck |
-|---|---:|---:|---:|---:|
-| Just placed | 0 | 0 | 0 | ×1.10 |
-| 20 minutes online | 20 | 0 | 20 | ×1.40 |
-| 1 hour online | 60 | 0 | 60 | ×1.90 |
-| 2 hours online | 120 | 0 | 120 | ×2.19 |
-| 4 hours online | 240 | 0 | 240 | ×2.76 |
-| 8 hours offline | 0 | 480 | 144 | ×2.30 |
-| 1 hour online + 8 hours offline | 60 | 480 | 204 | ×2.59 |
-| 9 hours online | 540 | 0 | 540 | ×4.20 |
+| Time example | A online min | O offline min | T | Branch Luck | Expected size factor |
+|---|---:|---:|---:|---:|---:|
+| Just placed | 0 | 0 | 0 | ×1.10 | ×1.18 |
+| 20 minutes online | 20 | 0 | 20 | ×2.46 | ×1.31 |
+| 1 hour online | 60 | 0 | 60 | ×4.69 | ×1.44 |
+| 2 hours online | 120 | 0 | 120 | ×7.10 | ×1.52 |
+| 8 hours offline | 0 | 480 | 144 | ×7.83 | ×1.54 |
+| 1 hour online + 8 hours offline | 60 | 480 | 204 | ×9.20 | ×1.57 |
+| 4 hours online | 240 | 0 | 240 | ×9.80 | ×1.58 |
+| 9 hours online | 540 | 0 | 540 | ×11.70 | ×1.61 |
+
+Compared with the just-placed value (×1.10, factor ×1.18): 1 hour online adds 22.4%, 9 hours online adds 36.6%, and 8 offline hours add 30.8%.
 | 24 hours offline | 0 | 480 credited | 144 | ×2.30 |
 
 The offline allowance is cumulative per branch and cannot refresh by reconnecting. Online and offline minutes accumulate across sessions. Branch Luck never decays or resets. Displayed Branch Luck is rounded to two decimals; the server uses full precision. The client never supplies elapsed time or luck. C60 approves the logical fields OnlineSeconds, actual OfflineSecondsCredited (max 28,800), LastCheckpointAtUnix and the saved Watering result fields, plus conservative offline treatment of an unknown crash gap and the existing session-locked writer/save strategy. Before code, inspect the actual ProfileSchema/ProfileStore and map these logical fields to the real schema; prepare an additive versioned migration only if the inspected schema requires it.
@@ -370,15 +370,15 @@ Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
 Total = 80 + 20 × L_final
 Probability(size) = that size's weight / Total
 
-Use the **highest applicable source only**: L_final = max(1.00, L_branch, L_weather, L_paid, L_pet). Weather, paid Luck and pet size-luck sources do not multiply together or stack on top of Branch Luck. Bloodmoon ×7 remains a possible event-owned size-luck source and therefore exceeds the ×4.20 Branch Luck cap when valid for that branch.
+Use the **highest applicable source only**: L_final = max(1.00, L_branch, L_weather, L_pet), where L_branch is replaced by 2 × L_branch while paid Luck ×2 is active (D81). Weather and pet sources never multiply each other. Bloodmoon ×7 remains a possible event-owned size-luck source and can exceed a Branch's Luck when it is the higher valid source; with the D81 curve, a Branch passes ×7 after about 117 active-equivalent minutes.
 
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
 | Branch just placed ×1.10 | 5.39% | ×1.1752 |
-| 20 min online ×1.40 | 6.48% | ×1.2106 |
-| 1 h online ×1.90 | 8.05% | ×1.2617 |
-| 8 h offline ×2.3025 | 9.13% | ×1.2968 |
-| 9 h online cap ×4.20 | 12.80% | ×1.4162 |
+| 20 min online ×2.46 | 9.52% | ×1.3095 |
+| 1 h online ×4.69 | 13.50% | ×1.4387 |
+| 8 h offline ×7.83 | 16.54% | ×1.5377 |
+| 9 h online ×11.70 | 18.63% | ×1.6055 |
 
 These are probability/expected-value calculations, not guarantees for an individual specimen. Expected size factor rises about 20.5% from initial Branch Luck to the online cap. Eight offline hours alone raise it about 10.4% from initial Branch Luck.
 
@@ -419,7 +419,7 @@ Ordinary mutation multipliers apply to the tree's base income and stack multipli
 | Crimson | ×4.00 | ×4.30 | ×4.60 | ×4.90 | ×5.20 | ×5.50 |
 | Notorious | ×1.25 | ×1.30 | ×1.35 | ×1.40 | ×1.45 | ×1.50 |
 
-The Common mutation column is owner-approved under D24. Additional rarity-specific values are finalized under the 2026-12-26 delegation. Notorious is assigned after two qualifying completed thefts of the same specimen, subject to D57.
+The Common mutation column is owner-approved under D24. Additional rarity-specific values are finalized under the 2026-12-26 delegation. Notorious is assigned after two qualifying steals of one stump before its lobby delivery, subject to D57 (D81).
 
 Celestial is the event-exclusive Colossal signature mutation with factor ×2.50. Under D77, Colossal size is rolled through the same Pre-planted Branch/watering lifecycle; the old locked-Gigantic assumption and fixed final specimen multipliers are superseded. Additional weather/pet mutation identities may be applied to a Colossal Pre-planted Branch, but their Colossal income factors are not defined by the ordinary Common-to-Secret table and require C61 review.
 
@@ -526,16 +526,16 @@ ColossalMutationProduct is not yet numerically defined. Weather/pet mutation ide
 
 **Expected-factor check before any additional Colossal mutations:**
 
-| Home biome | Colossal base × Celestial | Expected factor at Branch Luck ×1.10 | Expected factor at Branch Luck ×4.20 |
+| Home biome | Colossal base × Celestial | Expected factor at Branch Luck ×1.10 | Expected factor at Branch Luck ×11.70 (9 hours) |
 |---|---:|---:|---:|
-| Woodland | ×7.50 | ×8.814 | ×10.621 |
-| Autumn Grove | ×8.125 | ×9.549 | ×11.506 |
-| Sandstone Valley | ×8.75 | ×10.283 | ×12.391 |
-| Crystal Peaks | ×9.375 | ×11.018 | ×13.276 |
-| Twilight Forest | ×10.00 | ×11.752 | ×14.162 |
-| Heaven's Garden | ×10.625 | ×12.487 | ×15.047 |
+| Woodland | ×7.5 | ×8.814 | ×12.041 |
+| Autumn Grove | ×8.125 | ×9.549 | ×13.045 |
+| Sandstone Valley | ×8.75 | ×10.283 | ×14.048 |
+| Crystal Peaks | ×9.375 | ×11.018 | ×15.052 |
+| Twilight Forest | ×10 | ×11.752 | ×16.055 |
+| Heaven's Garden | ×10.625 | ×12.487 | ×17.059 |
 
-These factors multiply the home-biome Common Small base income. They are **expected values across many specimens**, not a fixed multiplier on an individual tree; every specimen receives one discrete size result. At starting Branch Luck ×1.10, expected Colossal factors are about **76.5% below** D64's old fixed-Gigantic factors. At the maximum Branch Luck ×4.20, they are about **71.7% below** the old fixed factors. This is a material progression/economy change. Do not raise Colossal base multipliers or invent mutation values to restore old payouts without C61's separate simulation and owner approval. Colossal remains outside the ordinary-tree ×40 cap.
+These factors multiply the home-biome Common Small base income. They are **expected values across many specimens**, not a fixed multiplier on an individual tree; every specimen receives one discrete size result. At starting Branch Luck ×1.10, expected Colossal factors are about **76.5% below** D64's old fixed-Gigantic factors. At the 9-hour Branch Luck ×11.70, they are about **67.9% below** the old fixed factors. This is a material progression/economy change. Do not raise Colossal base multipliers or invent mutation values to restore old payouts without C61's separate simulation and owner approval. Colossal remains outside the ordinary-tree ×40 cap.
 
 The Colossal scheduler, global 5% chance, conditional variant selection, event IDs, anchors and event rewards remain D64/D48/D61 rules. D77 changes the post-delivery specimen lifecycle, watering-time size roll and mutation window.
 
@@ -600,7 +600,7 @@ Random eggs bought with in-game currency that can also be purchased with Robux a
 5. **Luck scope:** existing Robux Luck ×2 affects Branch size only. It does not modify pet rarity, stock chances or bonus-trait chances. No paid pet luck, bonus-trait boost, reroll, hatch skip or restock is approved.
 6. **No empty outcome:** every hatch grants one defined pet.
 
-The pre-existing size-luck disclosure and Luck ×2 duration/storage rules remain as approved in D19. A paid Luck boost applies only if active when the server accepts the WaterSeed request. Totems lose size luck and mutation chance (D20). Effective size luck is the highest applicable source, not a product of sources. Branch Luck is finalized by D77 at ×1.10 starting, diminishing growth rates, 30% offline credit, an 8-hour cumulative offline cap and a ×4.20 Branch Luck cap.
+The pre-existing size-luck disclosure and Luck ×2 duration/storage rules remain as approved in D19. A paid Luck boost applies only if active when the server accepts the WaterSeed request. Totems lose size luck and mutation chance (D20). Effective size luck is the highest applicable source, not a product of sources. Branch Luck is finalized by D77 at ×1.10 starting, diminishing growth rates, 30% offline credit, an 8-hour cumulative offline cap and a ×12.00 Branch Luck ceiling (about ×11.70 at 9 hours, D81).
 
 ### 6.4 Coin packs (D52 — finalized 2026-12-26)
 
@@ -789,6 +789,8 @@ The price bands are 10–30 minutes of one matching-tier Common Small tree's pas
 | Primal | 2.564% | 1 in 39 |
 | Mystic | 3.714% | 1 in 26.9 |
 | Eternal | 4.879% | 1 in 20.5 |
+
+**Passive balance (D82):** the time-based income, axe and speed passives use the rarity uplift targets and the 3.00 active cap in Field 13 §5A. Voidbloom Dragon changes from ×3.30 to ×1.20 active, averaging about +8%.
 
 **Approved roster:** Wild — Acorn Mouse, Mossback Toad, Verdant Stag, Elderbloom Owl, Worldroot Guardian; Enchanted — Dewdrop Fawn, Moonpetal Moth, Glowcap Fox, Willowlight Sprite, Enchanted Warden; Ancient — Rootback Turtle, Amber Lynx, Runestone Ram, Fossil Crown Stag, Elderstone Behemoth; Primal — Emberpaw Wolf, Thunderhorn Elk, Ironbark Bear, Sunscale Drake, Stormcrest Eagle; Mystic — Dreamroot Dryad, Aurora Serpent, Starveil Kitsune, Moonfire Phoenix, Celestial Kirin; Eternal — Everbound Guardian, Chrono Wyrm, Astral Behemoth, Eclipse Sovereign, Voidbloom Dragon. Exact passive values are defined in Field 13.
 
