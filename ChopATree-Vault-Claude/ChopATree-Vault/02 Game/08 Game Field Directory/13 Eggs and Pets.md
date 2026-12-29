@@ -135,13 +135,15 @@ Formula: `P(two passives) = P(Common)×0.002 + P(Rare)×0.005 + P(Legendary)×0.
 | Highest source used | Small | Medium | Large | Gigantic |
 |---|---:|---:|---:|---:|
 | Seed just placed ×1.10 | 78.43% | 16.18% | 4.85% | 0.54% |
-| Dreamroot Dryad ×1.25 | 76.19% | 17.86% | 5.36% | 0.60% |
-| Moonpetal Moth ×1.40 | 74.07% | 19.44% | 5.83% | 0.65% |
-| Fossil Crown Stag ×1.75 | 69.57% | 22.83% | 6.85% | 0.76% |
+| Dreamroot Dryad ×1.25 | 76.18% | 17.86% | 5.36% | 0.60% |
+| Moonpetal Moth ×1.40 | 74.08% | 19.44% | 5.83% | 0.65% |
+| Fossil Crown Stag ×1.75 | 69.56% | 22.83% | 6.85% | 0.76% |
 | Worldroot Guardian ×2.00 / paid Luck ×2.00 | 66.67% | 25.00% | 7.50% | 0.83% |
-| Celestial Kirin ×3.14 | 56.02% | 32.98% | 9.89% | 1.10% |
-| Seed Luck cap ×4.20 | 48.78% | 38.41% | 11.52% | 1.28% |
+| Celestial Kirin ×3.14 | 56.03% | 32.98% | 9.89% | 1.10% |
+| Seed Luck cap ×4.20 | 48.79% | 38.41% | 11.52% | 1.28% |
 | Bloodmoon ×7.00 (when eligible) | 36.36% | 47.73% | 14.32% | 1.59% |
+
+Displayed Small values are adjusted by at most 0.01 percentage point as the remainder so each displayed row totals exactly 100.00%; server rolls use full-precision values.
 
 The ×3.14 example raises Gigantic from 0.50% to about 1.10%, not to 3.14% or 1.57%. The formula normalizes all four outcomes to 100%.
 
