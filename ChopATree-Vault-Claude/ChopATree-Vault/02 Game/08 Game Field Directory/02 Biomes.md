@@ -1,14 +1,14 @@
 ---
 title: Field Specification - Biomes
 tags: [game, field, biomes, progression, trees]
-updated: 2026-12-28
-authority: Master Guide v1.4; Decisions D34-D38, D58-D64, D68 and D71
+updated: 2026-12-29
+authority: Master Guide v1.4; Decisions D34-D38, D58-D64, D68, D71 and D78
 ---
 
 # Field 02 — Biomes
 
 > [!important] Purpose
-> The six-biome order and D68 public-facing names, tier values, ordinary-tree species roster, combat boundaries and biome-linked totem locations are recorded here. D68 changes labels only; it does not change map appearance, GLB assets, biome atmosphere, totem placements, spawn regions, markers, event anchors or mechanics. Values are design specifications, not proof of imported geometry or live spawns.
+> The six-biome order, approved tree species names and concept identities, tier values, combat boundaries and biome-linked totem locations are recorded here. D78 completes the ordinary species-name roster and approves high-level concept identity directions; it does not approve or prove any model, asset, map appearance, import or runtime spawn. Values are design specifications, not proof of imported geometry or live spawns.
 
 ## 1. Approved biome order and tier data
 
@@ -27,14 +27,34 @@ The route is Lobby → natural, unlettered entrance opening → safe entrance st
 
 | Tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret |
 |---:|---|---|---|---|---|---|---|
-| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot |
-| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN |
-| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun |
-| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown |
-| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight |
-| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise |
+| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | **Thorncrown Oak** | **Elderlight Yew** | The Worldroot |
+| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | **Copperflame Maple** | **Saffronveil Elm** | **The Last Ember** |
+| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | **Sirocco Acacia** | **Sunspire Tamarisk** | The Sunken Sun |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | **Facetspire Pine** | **Starlattice Yew** | The Shattered Crown |
+| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | **Gloamthorn Willow** | **Eclipseveil Cypress** | Evernight |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | **Suncrest Laurel** | **Empyrean Cypress** | Icarus' Promise |
 
-**Legendary and Mythical species names remain OPEN owner-led content in every biome.** The Autumn Grove Secret species name also remains OPEN. D68 approves the ordinary Secret names for Woodland (**The Worldroot**), Sandstone Valley (**The Sunken Sun**), Crystal Peaks (**The Shattered Crown**), Twilight Forest (**Evernight**) and Heaven's Garden (**Icarus' Promise**). **Tree of Life** remains the Heaven's Garden Colossal variant. Colossal event trees are a separate event-only grade above Secret, not additional ordinary rarity names.
+D68 approves the ordinary Secret names for Woodland (**The Worldroot**), Sandstone Valley (**The Sunken Sun**), Crystal Peaks (**The Shattered Crown**), Twilight Forest (**Evernight**) and Heaven's Garden (**Icarus' Promise**). D78 approves all six Legendary names, all six Mythical names and the Autumn Grove Secret name (**The Last Ember**), completing the ordinary species-name roster. **Tree of Life** remains the Heaven's Garden Colossal variant. Colossal event trees are a separate event-only grade above Secret, not additional ordinary rarity names.
+
+#### 2.1 Approved high-level species concept identities — D78
+
+| Biome | Rarity | Approved species name | Approved concept identity |
+|---|---|---|---|
+| Woodland | Legendary | **Thorncrown Oak** | Ancient oak with a broad crown of upward-reaching thorn-like branches and moss-heavy limbs. |
+| Woodland | Mythical | **Elderlight Yew** | Ancient yew with a tall sculptural trunk, arching roots and luminous foliage clusters. |
+| Autumn Grove | Legendary | **Copperflame Maple** | Broad maple with a flame-shaped canopy and layered copper-red foliage. |
+| Autumn Grove | Mythical | **Saffronveil Elm** | Towering elm with sweeping branches and layered curtains of golden-orange foliage. |
+| Autumn Grove | Secret | **The Last Ember** | Ancient fire-survivor tree with a dark trunk contrasted against a brilliant ember-colored crown. |
+| Sandstone Valley | Legendary | **Sirocco Acacia** | Wind-sculpted acacia with a broad uneven canopy and roots gripping exposed sandstone. |
+| Sandstone Valley | Mythical | **Sunspire Tamarisk** | Towering desert tree with multiple upward-reaching crowns and a sculptural trunk. |
+| Crystal Peaks | Legendary | **Facetspire Pine** | Pine with sharply defined tiered branches resembling naturally formed crystal spires. |
+| Crystal Peaks | Mythical | **Starlattice Yew** | Tree with intricate lattice-like branches and star-shaped crystalline structures throughout its crown. |
+| Twilight Forest | Legendary | **Gloamthorn Willow** | Twisted willow with arching branches, hanging foliage and thorn-like branch formations. |
+| Twilight Forest | Mythical | **Eclipseveil Cypress** | Towering cypress whose upper branches curve outward like a vast veil around its crown. |
+| Heaven's Garden | Legendary | **Suncrest Laurel** | Majestic laurel with a balanced radiant crown and upward-reaching branches. |
+| Heaven's Garden | Mythical | **Empyrean Cypress** | Graceful towering cypress with a tall silhouette and layered cloud-like upper branches. |
+
+These are approved concept directions for modeler interpretation. They do not prescribe final geometry, palette, materials, textures, dimensions, effects or technical asset construction. Actual 3D models and visual execution remain owner/modeler production under D38; no model or visual asset is created or verified by this approval.
 
 ## 3. Tier scaling formulas
 
