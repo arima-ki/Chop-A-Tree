@@ -552,9 +552,11 @@ The Colossal scheduler, global 5% chance, conditional variant selection, event I
 
 - **Window:** 30 minutes from the UTC hour. At 30 minutes an unfinished Colossal despawns with no specimen, no coins and no reward. The owner's 20–30 minute range is met at its upper bound.
 - **Event HP:** 600 × 50 × 3^(t−1) = **30,000 × 3^(t−1)** for home tier t. Tier 1–6: 30,000 / 90,000 / 270,000 / 810,000 / 2,430,000 / 7,290,000.
-- **Derivation:** ordinary HP(t) = 50 × 3^(t−1); axe damage(a) = 10 × 3^(a−1); swing cooldown 0.6 s. For N players at matched axe tier t and uptime u, fight time = 1,800 / (N × u) seconds.
-- **Group check (matched axe):** at 50% uptime, 4 players finish in 15 minutes (15-minute margin), 3 in 20, 2 in 30 (edge, fails). At 30% uptime, 4 players finish in 25 minutes; 3 do not finish.
-- **Damage eligibility:** Colossal damage counts only from axes of tier ≥ home tier t, not t−1. At t−1 the damage is one-third, so the reference 4-player group would need 45 minutes and fail.
+- **Derivation:** ordinary HP(t) = 50 × 3^(t−1); axe damage(a) = 10 × 3^(a−1); swing cooldown 0.6 s. For N players with axes of tier t or higher and uptime u, fight time = 1,800 / (N × u) seconds.
+- **Group check (axes at the Colossal's tier or higher):** at 50% uptime, 4 players finish in 15 minutes (15-minute margin), 3 in 20, 2 in 30 (edge, fails). At 30% uptime, 4 players finish in 25 minutes; 3 do not finish.
+- **Damage (D87):** no axe tier is required. Every axe damages a Colossal with its normal damage, 10 × 3^(a−1). Against a matched hit, an axe one tier lower does one third and two tiers lower one ninth, so weak axes barely move the health bar.
+- **Strong-axe cap (D87):** one swing never does more than a tier-t axe (the Colossal's home tier). Without this, a tier 6 axe would fell a tier 1 Colossal in 13 swings, about 8 seconds.
+- **Reward reach:** at 50% uptime, reaching 10% takes 6 minutes with a matched or better axe, 18 minutes one tier below and 54 minutes two tiers below (outside the 30-minute window).
 - **Reward eligibility:** unchanged, 10% of maximum event HP (Field 07 §6).
 - **Supersedes:** the 10–20 minute target in Field 07, and D85's one-UTC-hour expiry.
 - **Design parameter:** 600 is a balance constant. Playtest in the test place (LIVE, owner-run) before adoption.
