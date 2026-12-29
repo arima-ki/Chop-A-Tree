@@ -43,7 +43,7 @@ The training rhythm is fixed:
 - The cycle never becomes 3, 4, or more seconds at higher levels.
 - The cycle never becomes shorter as an upgrade reward.
 - Upgrades increase the amount of Speed Points awarded by each one-second haul.
-- Training awards speed progression only. It grants no coins, stumps, seeds, specimens, or other items.
+- Training awards speed progression only. It grants no coins, stumps, Branches, specimens, or other items.
 
 The action stays consistent: one haul every second; stronger upgrades make each haul more productive.
 
@@ -252,7 +252,7 @@ Fractional output must be preserved by the server's SP accounting. The UI may fo
 
 The reference video visibly shows +2, +30, and +3,000. Those values are preserved as the requested reference reward examples and as the source for the new /haul unit.
 
-They are **not** a complete Chop A Tree upgrade table. The currently approved Chop A Tree station rates are 1, 2.5, 6, 15, and 40 SP/s, with a separate Run Multiplier. The video examples must not be hard-coded over the current Config values without a separate owner-approved economy decision.
+They are **not** a complete Steal a Stump upgrade table. The currently approved Steal a Stump station rates are 1, 2.5, 6, 15, and 40 SP/s, with a separate Run Multiplier. The video examples must not be hard-coded over the current Config values without a separate owner-approved economy decision.
 
 If the owner later chooses to replace the current rate table with a new +2 → +30 → +3,000 progression, that is a separate numerical economy revision. It needs a complete level/rate table, prices, pacing simulation, and recorded decision before implementation.
 
@@ -318,7 +318,7 @@ It is not:
 - A stump picked up from a tree.
 - A stored specimen.
 - A stump eligible for theft or StumpDropped.
-- A stump that can be converted into a seed.
+- A stump that can be converted into a Branch.
 - An item that can be saved or duplicated.
 
 The player does not need to own a real stump to train. The visual training stump is attached for the stationary carry pose and removed when training ends.

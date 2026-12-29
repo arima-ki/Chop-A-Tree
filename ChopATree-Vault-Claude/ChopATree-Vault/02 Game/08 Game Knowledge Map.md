@@ -5,7 +5,7 @@ created: 2026-12-17
 updated: 2026-12-21
 ---
 
-# Chop A Tree — Game Knowledge Map
+# Steal a Stump — Game Knowledge Map
 
 This is the navigation hub for **what the game is and how its player-facing and technical systems relate**. It is separate from production tracking, phase execution, test evidence, and operational process.
 
