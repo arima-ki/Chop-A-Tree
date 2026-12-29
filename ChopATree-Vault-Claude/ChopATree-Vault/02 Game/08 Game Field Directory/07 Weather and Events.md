@@ -134,14 +134,25 @@ Before any extra Colossal mutations, expected size factors are ×1.1752 at Branc
 
 ### Colossal event lifecycle (D85, proposed, delegated 2026-12-30)
 
-- **Event window:** one UTC hour. The event instance ID is the UTC hour key. Every server derives the same variant and ID (D64).
-- **Expiry at the next UTC hour:** an unfinished local battle is closed by the server. It grants no specimen, no coins and no reward. Its progress does not carry into the next hour and is not replayed. Credit for finished events is unchanged.
+- **Event window:** 30 minutes from the UTC hour (D86). The event instance ID is the UTC hour key. Every server derives the same variant and ID (D64).
+- **Expiry at 30 minutes (D86):** an unfinished battle despawns. It grants no specimen, no coins and no reward. Progress does not carry over and is not replayed.
 - **Empty servers:** no instance is kept for a server with no eligible players. When a player joins mid-hour, the server derives the current hour's variant and starts a fresh instance at zero progress. Nothing is saved between servers (D64).
 - **Despawn:** the local Colossal model is removed when its instance closes. Tree Index history is not affected.
 - **Shutdown:** a server shutdown closes its instances silently. Nothing is persisted.
 - **Scheduler:** the recurring scheduler stays off until this rule is implemented and verified in the test place.
 
-### Colossal health and fight duration — OPEN
+### Colossal window, HP and damage eligibility (D86, delegated, owner-directed 2026-12-30)
+
+- **Window:** 30 minutes from the UTC hour. At 30 minutes an unfinished Colossal despawns with no specimen, no coins and no reward. The owner's 20–30 minute range is met at its upper bound.
+- **Event HP:** 600 × 50 × 3^(t−1) = **30,000 × 3^(t−1)** for home tier t. Tier 1–6: 30,000 / 90,000 / 270,000 / 810,000 / 2,430,000 / 7,290,000.
+- **Derivation:** ordinary HP(t) = 50 × 3^(t−1); axe damage(a) = 10 × 3^(a−1); swing cooldown 0.6 s. For N players at matched axe tier t and uptime u, fight time = 1,800 / (N × u) seconds.
+- **Group check (matched axe):** at 50% uptime, 4 players finish in 15 minutes (15-minute margin), 3 in 20, 2 in 30 (edge, fails). At 30% uptime, 4 players finish in 25 minutes; 3 do not finish.
+- **Damage eligibility:** Colossal damage counts only from axes of tier ≥ home tier t, not t−1. At t−1 the damage is one-third, so the reference 4-player group would need 45 minutes and fail.
+- **Reward eligibility:** unchanged, 10% of maximum event HP (Field 07 §6).
+- **Supersedes:** the 10–20 minute target in Field 07, and D85's one-UTC-hour expiry.
+- **Design parameter:** 600 is a balance constant. Playtest in the test place (LIVE, owner-run) before adoption.
+
+### Colossal health and fight duration — RESOLVED by D86 (history below)
 
 The owner wants the Colossal battle to be a substantial 10–20-minute group encounter. Exact event health, combat contribution limits and completion-time calculations remain OPEN for a separate safe gameplay review. Do not derive the event's final health from ordinary tree HP or assume that the income multiplier is also an HP multiplier. Keep the event implementation gated until the event combat specification and owner/modeler assets are reviewed.
 
