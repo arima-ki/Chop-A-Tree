@@ -73,8 +73,8 @@ Their shop interfaces/windows/layouts are **NOT APPROVED**. Building placement a
 - A ghost preview shows valid versus invalid ground.
 - Successful placement enters Pre-planted Seed; it does not start growth or income.
 - To water, equip the permanent reusable Watering Pot and tap/click an eligible Pre-planted Seed in the player's own plot. It has no capacity, refill or gameplay cooldown.
-- A basic water-pour presentation has an initial 2.0-second target. Once it completes, the specimen enters Growing and passive income begins; the stored size result is then shown through the owner/modeler-supplied growth reveal.
-- Destroying a Growing tree requires one confirmation tap. Whether a Pre-planted Seed can be removed remains OPEN.
+- The approved D77/C58 sequence is 2.0-second water pour → 2.4-second decelerating silhouette reel → stop on the single server-locked size and show the size label → enter Growing/start passive income → 1.2-second full-tree reveal. The silhouette reel is presentation only; it does not roll or change size. Labels: Small 2× BIG!, Medium 4× BIG!, Large 7× HUGE!, Gigantic 10× GIGANTIC! These labels do not change size odds or income factors.
+- Shovel removal of either a Pre-planted Seed or Growing tree requires one confirmation. It permanently destroys the specimen with no returns/refund/rollback; capacity is freed and Tree Index history persists. A Watering specimen is locked. The server confirms removal only after the existing profile save succeeds.
 
 The server remains authoritative for plot ownership, seed placement legality, Watering Pot entitlement, watering state, mutation lock, size roll, tree destruction and stump delivery. A client ghost and client button press are intent/presentation only; neither can authorize placement or watering.
 
@@ -142,7 +142,7 @@ Owner/modelers create and place the assets under D38. This list describes requir
 - hauling animation;
 - ragdoll/fling;
 - Pre-planted Seed placement;
-- watering-triggered size reveal/growth presentation (D77; exact sequence/duration OPEN);
+- watering-triggered presentation (D77/C58): 2.0-second pour, 2.4-second decelerating four-silhouette reel, size label, Growing/income transition, then 1.2-second final tree reveal;
 - Colossal event stages and collapse.
 
 ### Visual effects
@@ -227,7 +227,7 @@ Log transactions and aggregated state changes, not per-second income ticks or ev
 | 6 | First lobby delivery |
 | 7 | First seed converted |
 | 8 | First Pre-planted Seed placed |
-| 9 | First WaterSeed accepted and specimen confirmed Growing (D65 tutorial complete under D77) |
+| 9 | First WaterSeed accepted, silhouette reel resolved and specimen confirmed Growing (D65 tutorial complete under D77/C58) |
 | 10 | First Stone axe purchased |
 | 11 | First training session |
 | 12 | First spectacle participation |
@@ -268,7 +268,8 @@ The Master Guide also contains the legacy RunMultiplier analytics sink label. Th
 - WeatherStruck
 - WeatherPlanted
 - SpecimenPlanted (Pre-planted Seed entry)
-- SpecimenWatered (Growing transition confirmed)
+- SpecimenWatered (silhouette reel resolved; Growing transition confirmed)
+- SpecimenRemoved (durable shovel removal of a PrePlanted or Growing specimen)
 - IndexTreeDiscovery
 - IndexPetDiscovery
 - ShopOpened

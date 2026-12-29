@@ -4,13 +4,13 @@ tags: [modeler, asset-handoff, references, world, trees, mobile]
 created: 2026-12-27
 updated: 2026-12-29
 status: PRELIMINARY — reference inventory and handoff routing; asset inputs remain incomplete
-authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68, D71, D77; Map Brief v1.8 (D72)
+authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68, D71, D77/C58-C60; Map Brief v1.8 (D72)
 ---
 
 # Chop A Tree — Modeler Handoff
 
 > [!warning] Read this before modelling
-> This page routes modelers to the current design authority and lists the files actually present in the public repository. It is **not** a complete per-asset art brief. Several required visual-reference categories are empty, and critical measurements/interfaces remain unverified. Do not invent biome themes, species silhouettes, colors, dimensions, Watering Pot visuals, growth animation timing or gameplay placement to fill those gaps. Request the missing owner-approved reference or specification before finalizing a model.
+> This page routes modelers to the current design authority and lists the files actually present in the public repository. It is **not** a complete per-asset art brief. Several required visual-reference categories are empty, and critical measurements/interfaces remain unverified. Do not invent biome themes, species identities/silhouettes, color palettes, dimensions, Watering Pot visuals or gameplay placement to fill gaps. The tree-growth sequence and label mapping are now owner-approved under D77/C58: 2.0s pour, 2.4s decelerating reel across four size silhouettes, stop on the stored result and show the approved label, enter Growing/start income, then 1.2s full-tree reveal. Modelers still own the actual silhouette artwork, Pot model, water VFX, final tree scale/meshes and reveal animation. Use the exact C58 sequence; do not independently alter gameplay timings or labels. Request missing art direction before finalizing a model.
 
 ## 1. Read in this order
 
@@ -92,7 +92,7 @@ This is the main reason the repository alone is **not yet sufficient for accurat
 ## 5. Known technical/asset inputs still incomplete
 
 1. **Per-biome visual briefs:** the project has a workflow standard requiring each biome brief (identity, silhouette, palette, lighting/atmosphere, landmark, materials, scale and “not this” constraints), but this handoff has not found six complete owner-approved visual briefs in the current reference library. The biome labels alone are not art direction.
-2. **Tree-growth presentation:** D77 rejects the former bottom-to-top literal layered-slice system. A Pre-planted Seed begins growing immediately after successful Watering Pot use, and the presentation communicates its rolled final size. Exact reveal sequence, animation duration, easing and asset hierarchy remain owner/modeler decisions; do not recreate the retired slice system.
+2. **Tree-growth presentation (D77/C58 approved):** after server-confirmed watering and a durable one-time size roll, the supplied water-pour presentation runs for 2.0 seconds; then a 2.4-second decelerating silhouette reel cycles Small/Medium/Large/Gigantic and stops on the saved result; the matching announcement appears (Small 2× BIG!, Medium 4× BIG!, Large 7× HUGE!, Gigantic 10× GIGANTIC!); the specimen enters Growing and passive income begins; a 1.2-second full-tree reveal follows. Labels and timings are presentation only; size odds and income multipliers are unchanged. The reel is not another random roll. Modelers provide the four silhouette states and final tree reveal; reduced-motion/static fallbacks must preserve the same saved result. The old bottom-to-top layered-slice system is rejected; no top-to-bottom layered-slice system is approved.
 3. **Model dimensions:** Colossal footprint values are targets (30%, 32%, 34%, 36%, 38%, 40% of usable biome ground area); they are not fixed stud dimensions or verified fit. The Mythical model target is approximately 5–20% of usable biome ground area. Actual projected bounds and usable areas must be measured against the new owner-approved Blender blockout and actual supplied models.
 4. **Ordinary tree spawn markers:** the checked-in anchor inventory lists 21 tree-spawn markers under the legacy Woodland/Tier 1 source group only. It does not provide an equivalent documented marker inventory for the other five biomes.
 5. **Colossal anchors:** the checked-in anchor inventory does not list six verified gate-front Colossal anchor coordinates. These must be authored in the new clean Blender scene and checked against the new owner-approved map blockout and approved model bounds.
@@ -136,6 +136,6 @@ This GitHub repository is public, so anyone with the link can view and download 
 
 **PRELIMINARY — NOT MODEL-COMPLETE**
 
-The repo gives a modeler a useful starting point for the map structure, six-plot scope, selected names, some UI presentation and stump-carry concept. It does **not** yet provide enough visual direction to accurately reproduce all six biomes and every tree species without owner-supplied briefs/reference boards. The main missing inputs are tree/biome visuals, six biome art briefs, final watering-triggered growth presentation, model dimensions/scale and machine/station/building visual references.
+The repo gives a modeler a useful starting point for the map structure, six-plot scope, selected names, some UI presentation and stump-carry concept. It does **not** yet provide enough visual direction to accurately reproduce all six biomes and every tree species without owner-supplied briefs/reference boards. The main missing inputs are tree/biome visuals, six biome art briefs, actual Pot/water VFX/silhouette/reveal assets, model dimensions/scale and machine/station/building visual references. The growth sequence and labels are now specified under C58; the visual assets and mobile validation are not delivered or verified.
 
 Do not treat modeler delivery as accepted until the owner approves appearance and the asset is technically inspected/imported/tested under the existing project acceptance standards.

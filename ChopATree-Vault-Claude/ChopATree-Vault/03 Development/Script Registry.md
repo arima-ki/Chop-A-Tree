@@ -1,13 +1,12 @@
-> [!important] 2026-12-29 — D77 design contract; implementation not verified
-> The approved lifecycle is stump conversion → Pre-planted Seed → Watering Pot → 2.0-second pour presentation target → Growing. Each player receives one permanent reusable Watering Pot. Seed Luck starts ×1.10, credits connected online profile-loaded time at 100% and offline time at 30% up to 8 hours per seed, and caps at ×4.20 / 9 active-equivalent hours. Mutation acquisition ends when WaterSeed is accepted; size rolls once and is persisted before Growing.
->
-> **Code/source status:** documentation only. This does not prove Pot entitlement, WaterSeed remote, save fields, online/offline accounting, mutation service, size roll or growth presentation exist in the current Rustudio place. Inspect current source, dependencies, remotes and profile schema before implementation. Never use production player data for tests.
->
-> **Open implementation gates:** profile schema and save/rejoin accounting (C60); exact client/server Pot selection and water-pour event binding; modeler-supplied Pot, water VFX and growth reveal; C58 announcement-label/growth-animation mapping; C59 Pre-planted shovel removal; C61 Colossal mutation-income mapping and payout simulation.
+> [!important] 2026-12-29 — D77/C58-C60 approved design contract; implementation not verified
+> **Approved lifecycle:** stump conversion → Pre-planted Seed → permanent inventory Watering Pot → Watering (mutation window closes, one server size result saved) → 2.0-second pour → 2.4-second decelerating four-silhouette reel → show matching label → Growing/income begins → 1.2-second full-tree reveal. Labels: Small 2× BIG!, Medium 4× BIG!, Large 7× HUGE!, Gigantic 10× GIGANTIC!. Labels and timings are presentation only; size probabilities/income factors are unchanged. The reel is not a second RNG roll.
+> **C59:** shovel removal permanently destroys Pre-planted or Growing specimens with no return/refund/rollback; frees capacity; preserves Tree Index history. Watering is locked; first durable Watering/Destroyed transition wins.
+> **C60:** each Pre-planted specimen accumulates OnlineSeconds while a profile is Ready/session-locked (idle counts) and actual OfflineSecondsCredited (max 28,800), with LastCheckpointAtUnix. Watering saves AcceptedAtUnix, LockedLuckValue/Source and one RolledSize. Use existing single session-locked profile writer, staggered dirty-gated autosave, save-soon for Watering/Growing/shovel transitions, leave save and parallel BindToClose. Unknown uncheckpointed crash gap is conservatively offline. No per-second writes, new DataStore or client-supplied time. Watering/shovel outcomes are acknowledged only after durable save; retries are idempotent.
+> **Implementation gates:** no physical schema names are assumed. Inspect actual current inventory service, ProfileSchema/ProfileStore, writer, loader and remote list before code. Plan an additive migration only if the inspected schema needs it. Use isolated test data only. C61 Colossal mutation-income mapping/payout simulation remains OPEN.
+> **Code/source status:** documentation only. No scripts, Config, physical profile schema, DataStore, player data, assets, animation, VFX, live setting or Roblox place was changed. No compile, Play, MOCK, STUDIO, INTEGRATION or LIVE test was run. Current Rustudio behavior remains unverified.
 >
 > ---
 >
-
 
 > [!important] 2026-12-27 — D66/D67 design-only status
 > **Lobby Stump Floor-Drop (Reciprocal Exchange, D66):** the design allows a player to floor-drop one stump already stored by S6 and another eligible lobby player to claim that same specimen. Exact drop/claim lifecycle requirements remain OPEN under C52. This is not implemented by this documentation change.
