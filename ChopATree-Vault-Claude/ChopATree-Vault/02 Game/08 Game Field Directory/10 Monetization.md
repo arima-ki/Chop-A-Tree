@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Monetization
 tags: [game, field, monetization, developer-products, robux]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D10, D19, D22, D28, D52; later owner clarification
+updated: 2026-12-29
+authority: Master Guide v1.4; Decisions D10, D19, D22, D28, D52, D77; later owner clarification
 ---
 
 # Field 10 — Monetization
@@ -65,7 +65,7 @@ Duration behavior:
 Effect:
 - Changes only the size roll when a Pre-planted Seed is watered while the boost is active.
 - Does not change tree spawn probability, mutation chance, movement, combat or damage.
-- Effective size luck is the largest applicable source at the moment of watering. The sources never multiply under the existing rule. The seed's elapsed-time luck is another candidate source; its curve, cap and interaction details remain OPEN under D77.
+- Effective size luck is resolved when the server accepts the WaterSeed request using the highest applicable source only: max(1.00, Seed Luck, weather luck, active paid Luck, pet size luck). Sources never multiply. D77 Seed Luck starts at ×1.10, grows with connected online profile-loaded time, credits offline time at 30% up to 8 cumulative hours per seed, and caps at ×4.20 after 9 active-equivalent hours. The paid ×2 boost therefore wins only when it exceeds the other valid sources, and it must still be active when WaterSeed is accepted.
 - It is the only currently approved paid probability modifier.
 
 ### Required odds disclosure
