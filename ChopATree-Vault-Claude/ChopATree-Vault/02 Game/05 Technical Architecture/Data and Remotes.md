@@ -36,7 +36,7 @@ All servers use the same fixed server-only seed/salt and deterministic selection
 |---|---|---|
 | Tree/Chop | Spawn, validate swings, apply damage, track S3 contribution, resolve fall/reward | Send swing intent, show approved feedback |
 | Stump/Carry | Own stump lifecycle and timers; validate pickup/drop/store; preserve immutable specimen provenance and qualifying-returner identity; prevent duplicates | Request approved actions and show server-owned carry/inventory state |
-| Lobby reciprocal exchange (D66; details C52 OPEN) | After S6 storage, remove one eligible stored specimen from its owner and expose one unique public lobby object; allow at most one valid claim into another inventory; prevent duplicate claims/transfers. Exact permissions, reclaim, expiry and recovery remain unspecified until C52 is completed. | Display server-approved floor-drop/claim state and send action intent only; no client-supplied specimen ownership or inventory edits |
+| Lobby reciprocal exchange (D66; rules in D88) | After S6 storage, remove one eligible stored specimen from its owner and expose one unique public lobby object; allow at most one valid claim into another inventory; prevent duplicate claims/transfers. Permissions, take-back, expiry and the three-step save and recovery are set by D88. | Display server-approved floor-drop/claim state and send action intent only; no client-supplied specimen ownership or inventory edits |
 | Bat | Validate biome zone, line of sight, cooldown, target and immunity; apply hit/ragdoll/knockback; drop stump if carried | Send bat intent; show local hit/response feedback |
 | Delivery | Detect player entering lobby and automatically store carried stump under S6; record the qualifying biome-to-lobby returner on the unique specimen | Display inventory/carry transition |
 
@@ -116,7 +116,7 @@ Names are logical examples unless they already exist in the current Net module. 
 - Floor-drop and claim move the same unique specimen; they never create a new delivery, theft, Notorious event or leaderboard credit.
 - A floor-drop claimant does not inherit the original qualifying-returner identity and therefore cannot gain Tree Index progress by placing or watering that specimen.
 - D67/D77 Tree Index species discovery occurs when the qualifying returner places that exact specimen into Pre-planted Branch; each distinct mutation is recorded when applied during that stage. Lobby delivery and Branch conversion by themselves never unlock the species.
-- The exact floor-drop/claim remote names and detailed validation contract are not approved yet. C52 must define region, claim/reclaim, inventory-full, expiration, disconnect/rejoin recovery and mobile confirmation before implementation.
+- D88 defines region, claim and take-back, expiry, recovery and mobile confirmation. Exact remote names are chosen at implementation.
 - The physical saved-field name for qualifying-returner identity must be decided only after inspecting the actual profile schema. This document defines logical behavior, not a migration or profile write.
 
 ## Bat hit and immunity contract
