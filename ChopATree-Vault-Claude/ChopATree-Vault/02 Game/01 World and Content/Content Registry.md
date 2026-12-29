@@ -5,8 +5,8 @@ tags:
   - content
   - assets
 created: 2026-12-12
-updated: 2026-12-28
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D75
+updated: 2026-12-29
+authority: Nugget Concept Master Guide v1.4; owner decisions D39-D78
 ---
 
 # Content Registry
@@ -25,14 +25,34 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D39-D75
 
 | Biome tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret | Hidden totem |
 |---:|---|---|---|---|---|---|---|---|
-| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot | Mossroot Idol |
-| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN | Emberleaf Pillar |
-| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun | Sunscar Obelisk |
-| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown | Glimmervault Spire |
-| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight | Moonwhisper Shrine |
-| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise | Seraph Crown |
+| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | **Thorncrown Oak** | **Elderlight Yew** | The Worldroot | Mossroot Idol |
+| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | **Copperflame Maple** | **Saffronveil Elm** | **The Last Ember** | Emberleaf Pillar |
+| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | **Sirocco Acacia** | **Sunspire Tamarisk** | The Sunken Sun | Sunscar Obelisk |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | **Facetspire Pine** | **Starlattice Yew** | The Shattered Crown | Glimmervault Spire |
+| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | **Gloamthorn Willow** | **Eclipseveil Cypress** | Evernight | Moonwhisper Shrine |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | **Suncrest Laurel** | **Empyrean Cypress** | Icarus' Promise | Seraph Crown |
 
-The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical, Secret**. D68 approves the following Secret species names: Woodland — **The Worldroot**; Sandstone Valley — **The Sunken Sun**; Crystal Peaks — **The Shattered Crown**; Twilight Forest — **Evernight**; Heaven's Garden — **Icarus' Promise**. Autumn Grove's Secret name remains **OPEN**. Legendary and Mythical names remain OPEN in every biome. **Tree of Life** remains the Heaven's Garden Colossal, a separate event-only grade above Secret and not an ordinary tree-slot outcome. The six ordinary spawn outcomes and per-biome odds remain in Field 03; the Colossal event schedule remains D64.
+The six ordinary rarity tiers are **Common, Uncommon, Rare, Legendary, Mythical, Secret**. D68 approves the five existing ordinary Secret names; D78 approves all six Legendary names, all six Mythical names and the Autumn Grove Secret name (**The Last Ember**), completing the ordinary species-name roster. **Tree of Life** remains the Heaven's Garden Colossal, a separate event-only grade above Secret and not an ordinary tree-slot outcome. The six ordinary spawn outcomes and per-biome odds remain in Field 03; the Colossal event schedule remains D64.
+
+### Approved ordinary tree concept identities — D78
+
+| Biome | Rarity | Approved species name | Approved concept identity |
+|---|---|---|---|
+| Woodland | Legendary | **Thorncrown Oak** | Ancient oak with a broad crown of upward-reaching thorn-like branches and moss-heavy limbs. |
+| Woodland | Mythical | **Elderlight Yew** | Ancient yew with a tall sculptural trunk, arching roots and luminous foliage clusters. |
+| Autumn Grove | Legendary | **Copperflame Maple** | Broad maple with a flame-shaped canopy and layered copper-red foliage. |
+| Autumn Grove | Mythical | **Saffronveil Elm** | Towering elm with sweeping branches and layered curtains of golden-orange foliage. |
+| Autumn Grove | Secret | **The Last Ember** | Ancient fire-survivor tree with a dark trunk contrasted against a brilliant ember-colored crown. |
+| Sandstone Valley | Legendary | **Sirocco Acacia** | Wind-sculpted acacia with a broad uneven canopy and roots gripping exposed sandstone. |
+| Sandstone Valley | Mythical | **Sunspire Tamarisk** | Towering desert tree with multiple upward-reaching crowns and a sculptural trunk. |
+| Crystal Peaks | Legendary | **Facetspire Pine** | Pine with sharply defined tiered branches resembling naturally formed crystal spires. |
+| Crystal Peaks | Mythical | **Starlattice Yew** | Tree with intricate lattice-like branches and star-shaped crystalline structures throughout its crown. |
+| Twilight Forest | Legendary | **Gloamthorn Willow** | Twisted willow with arching branches, hanging foliage and thorn-like branch formations. |
+| Twilight Forest | Mythical | **Eclipseveil Cypress** | Towering cypress whose upper branches curve outward like a vast veil around its crown. |
+| Heaven's Garden | Legendary | **Suncrest Laurel** | Majestic laurel with a balanced radiant crown and upward-reaching branches. |
+| Heaven's Garden | Mythical | **Empyrean Cypress** | Graceful towering cypress with a tall silhouette and layered cloud-like upper branches. |
+
+The concept identities are approved high-level direction only. Final geometry, palette, materials, textures, effects, dimensions and 3D asset production remain owner/modeler work; this approval does not mean any model exists or has been integrated.
 
 ### Six biome-native Colossal variants — APPROVED D64; names revised by D68
 
@@ -77,9 +97,9 @@ D62-D63 supersede the former uniform D58 spawn percentages. Every biome has a fi
 | Common | Shared low-cost tree kit per biome | Not started / asset status requires verification |
 | Uncommon | Shared base mesh with distinct canopy/material detail | Not started / asset status requires verification |
 | Rare | Distinct silhouette and restrained effects | Not started / asset status requires verification |
-| Legendary | Visual standard and species content not yet supplied | OPEN production |
-| Mythical | Visual standard and species content not yet supplied | OPEN production |
-| Secret | Highest ordinary rarity; five species names approved by D68; Autumn Grove remains OPEN; visual attributes/passive treatment and VFX package remain owner/modeler production | Selected names APPROVED by D68; models/assets not supplied or verified |
+| Legendary | Six species names and high-level concept identities approved by D78; final model geometry, visual execution and effects remain owner/modeler production | Names/concepts APPROVED by D78; models/assets not supplied or verified |
+| Mythical | Six species names and high-level concept identities approved by D78; final model geometry, visual execution and effects remain owner/modeler production | Names/concepts APPROVED by D78; models/assets not supplied or verified |
+| Secret | Six ordinary Secret names approved across D68 and D78; The Last Ember's high-level concept identity approved by D78; final models, attributes/passive treatment and VFX remain owner/modeler production | Names/concepts APPROVED; models/assets not supplied or verified |
 | Colossal Tree Events | Six biome-native event variants above Secret, one globally selected variant at each successful D64 UTC-hour roll; ~20-second warning, five stages (arrival, 70% bark, 40% branches, 15% roots, collapse), dramatic fall, valuable stump/column beam. Each has a fixed end-of-biome anchor; footprint targets rise from 30% to 40% of usable biome area. Tree of Life is the Heaven's Garden variant and the rarest/highest-income Colossal. | D64's event values remain unchanged; D68 approves the current Colossal names. Actual model dimensions, anchor positions, map fit, event HP and runtime remain separate/gated. AI does not create assets. |
 | Mutation transformation | Per-mutation visual transformation when applicable | Asset state requires verification |
 
