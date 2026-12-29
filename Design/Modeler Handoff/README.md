@@ -2,22 +2,22 @@
 title: Chop A Tree — Modeler Handoff
 tags: [modeler, asset-handoff, references, world, trees, mobile]
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 status: PRELIMINARY — reference inventory and handoff routing; asset inputs remain incomplete
-authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68, D71; Map Brief v1.8 (D72)
+authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68, D71, D77; Map Brief v1.8 (D72)
 ---
 
 # Chop A Tree — Modeler Handoff
 
 > [!warning] Read this before modelling
-> This page routes modelers to the current design authority and lists the files actually present in the public repository. It is **not** a complete per-asset art brief. Several required visual-reference categories are empty, and critical measurements/interfaces remain unverified. Do not invent biome themes, species silhouettes, colors, dimensions, growth slice counts or gameplay placement to fill those gaps. Request the missing owner-approved reference or specification before finalizing a model.
+> This page routes modelers to the current design authority and lists the files actually present in the public repository. It is **not** a complete per-asset art brief. Several required visual-reference categories are empty, and critical measurements/interfaces remain unverified. Do not invent biome themes, species silhouettes, colors, dimensions, Watering Pot visuals, growth animation timing or gameplay placement to fill those gaps. Request the missing owner-approved reference or specification before finalizing a model.
 
 ## 1. Read in this order
 
 1. [Nugget Concept Master Guide v1.4](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/00%20Overview/Nugget%20Concept%20Master%20Guide.md) — single active game-design authority.
 2. [Field 02 — Biomes](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/02%20Biomes.md) — six-biome order, ordinary species roster, spawn and event-area requirements.
 3. [Field 03 — Trees and Specimens](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/03%20Trees%20and%20Specimens.md) — rarity, tree data and footprint targets.
-4. [Field 05 — Plots and Growth](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/05%20Plots%20and%20Growth.md) — planting, 3-second seed conversion and layered growth presentation.
+4. [Field 05 — Plots and Growth](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/05%20Plots%20and%20Growth.md) — free-placement seed placement, 3-second conversion, Pre-planted Seed, Watering Pot and watering-triggered growth presentation; the old bottom-up layered-slice direction is rejected by D77.
 5. [World and Biome Asset Production Standard](../../ChopATree-Vault-Claude/ChopATree-Vault/00%20Admin/World%20and%20Biome%20Asset%20Production%20Standard.md) and [3D Asset, VFX, Audio and Mobile Integration Standard](../../ChopATree-Vault-Claude/ChopATree-Vault/00%20Admin/3D%20Asset%20VFX%20Audio%20and%20Mobile%20Integration%20Standard.md) — asset brief, export, collision, material and mobile review expectations.
 6. [Production Responsibilities and Asset Handoff Agreement](../../ChopATree-Vault-Claude/ChopATree-Vault/03%20Development/Production%20Responsibilities%20and%20Asset%20Handoff%20Agreement.md) — ownership and code-facing handoff.
 
@@ -92,7 +92,7 @@ This is the main reason the repository alone is **not yet sufficient for accurat
 ## 5. Known technical/asset inputs still incomplete
 
 1. **Per-biome visual briefs:** the project has a workflow standard requiring each biome brief (identity, silhouette, palette, lighting/atmosphere, landmark, materials, scale and “not this” constraints), but this handoff has not found six complete owner-approved visual briefs in the current reference library. The biome labels alone are not art direction.
-2. **Tree-growth asset layout:** the approved behavior is bottom-to-top literal layered slices per tree chunk. Field 05 explicitly leaves slice count, slice height, growth duration, chunk layout, easing and asset hierarchy unspecified. A modeler should propose an asset structure for owner review; do not assume those values.
+2. **Tree-growth presentation:** D77 rejects the former bottom-to-top literal layered-slice system. A Pre-planted Seed begins growing immediately after successful Watering Pot use, and the presentation communicates its rolled final size. Exact reveal sequence, animation duration, easing and asset hierarchy remain owner/modeler decisions; do not recreate the retired slice system.
 3. **Model dimensions:** Colossal footprint values are targets (30%, 32%, 34%, 36%, 38%, 40% of usable biome ground area); they are not fixed stud dimensions or verified fit. The Mythical model target is approximately 5–20% of usable biome ground area. Actual projected bounds and usable areas must be measured against the new owner-approved Blender blockout and actual supplied models.
 4. **Ordinary tree spawn markers:** the checked-in anchor inventory lists 21 tree-spawn markers under the legacy Woodland/Tier 1 source group only. It does not provide an equivalent documented marker inventory for the other five biomes.
 5. **Colossal anchors:** the checked-in anchor inventory does not list six verified gate-front Colossal anchor coordinates. These must be authored in the new clean Blender scene and checked against the new owner-approved map blockout and approved model bounds.
@@ -136,6 +136,6 @@ This GitHub repository is public, so anyone with the link can view and download 
 
 **PRELIMINARY — NOT MODEL-COMPLETE**
 
-The repo gives a modeler a useful starting point for the map structure, six-plot scope, selected names, some UI presentation and stump-carry concept. It does **not** yet provide enough visual direction to accurately reproduce all six biomes and every tree species without owner-supplied briefs/reference boards. The main missing inputs are tree/biome visuals, six biome art briefs, detailed growth-slice interface, model dimensions/scale and machine/station/building visual references.
+The repo gives a modeler a useful starting point for the map structure, six-plot scope, selected names, some UI presentation and stump-carry concept. It does **not** yet provide enough visual direction to accurately reproduce all six biomes and every tree species without owner-supplied briefs/reference boards. The main missing inputs are tree/biome visuals, six biome art briefs, final watering-triggered growth presentation, model dimensions/scale and machine/station/building visual references.
 
 Do not treat modeler delivery as accepted until the owner approves appearance and the asset is technically inspected/imported/tested under the existing project acceptance standards.

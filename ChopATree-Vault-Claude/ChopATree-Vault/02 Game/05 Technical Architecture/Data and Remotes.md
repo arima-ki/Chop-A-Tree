@@ -5,14 +5,14 @@ tags:
   - technical
   - security
 created: 2026-12-12
-updated: 2026-12-27
-authority: Nugget Concept Master Guide v1.4; Decisions D60-D67
+updated: 2026-12-29
+authority: Nugget Concept Master Guide v1.4; Decisions D60-D67, D77, D77
 ---
 
 # Data and Remotes
 
 > [!important] Current authority
-> This note records logical data/remote contracts. It is not evidence that the fields, remotes or systems exist in the current Roblox place. Master Guide v1.4 and Decisions D39–D67 control design intent. Inspect the actual profile schema and Net implementation before making code changes or migrations.
+> This note records logical data/remote contracts. It is not evidence that the fields, remotes or systems exist in the current Roblox place. Master Guide v1.4 and Decisions D39–D77 control design intent. Inspect the actual profile schema and Net implementation before making code changes or migrations.
 
 ## Server rules
 
@@ -24,7 +24,7 @@ authority: Nugget Concept Master Guide v1.4; Decisions D60-D67
 
 ## Synchronized event time — Colossal D64
 
-The server derives the UTC hour key from `Workspace:GetServerTimeNow()` (server Unix time in seconds):
+The server derives the UTC hour key from `Workspace:GetServerTimeNow()` (server Unix time in seconds). The same trusted server-time source is used for Pre-planted Seed online/offline accounting; clients never submit a Seed Luck value or elapsed duration:
 
 `hourKey = floor(serverUnixTime / 3600) × 3600`
 
@@ -43,7 +43,7 @@ All servers use the same fixed server-only seed/salt and deterministic selection
 | Economy/Purchase | Derive price/grant from Config and profile; atomically deduct/grant | Request purchase and display server response |
 | Hauling/Speed | Own 6-level permanent progression, fixed 1-second haul cycle, speed points/output and WalkSpeed | Request start/stop and display progress/rate |
 | Totems | Validate totem location/range, price, cooldown and eligibility | Show discovered totem and request purchase |
-| Tree Index (D67) | Award species/mutation discoveries and first-discovery timestamps only after server-confirmed planting of the same specimen by its qualifying biome-to-lobby returner; delivery and seed conversion alone do not count | Display index state and rewards |
+| Tree Index (D67/D77) | Award species discovery on server-confirmed entry into Pre-planted Seed by the qualifying returner; award each mutation discovery on its server-confirmed application to that specimen during the Pre-planted Seed stage. Delivery and conversion alone do not count. | Display index state and rewards |
 
 | Pet Index | Only after owner supplies pet content and acquisition contract | Display actual unlocked/approved pet content |
 | Global leaderboards | Compute/save global scores; prevent forged values | Read and display ranked results |
@@ -61,9 +61,10 @@ The following is a design-level inventory, not a migration-ready schema. Match f
 | Axe ownership/equipped state | Purchased axes and currently equipped axe | Persistent |
 | Integrated hauling upgrade level | One 6-level permanent progression | Persistent; exact schema name OPEN |
 | Permanent speed points | Total permanent speed progression | Persistent |
-| stumps, seeds, specimens | Inventory and provenance, including a logical qualifying-returner identity for each specimen under D67; preserve it through S6 storage, any lobby floor-drop/claim, stump-to-seed conversion and planting. This is a logical requirement, not a confirmed physical field name. | Persistent logical contract; physical schema requires inspection |
-| treeIndex | Species discovery state + first-discovery UTC timestamp, written only on successful planting by the qualifying returner | Persistent |
-| treeIndex mutations or equivalent | Mutation discovery state + first-discovery timestamp, awarded at the same qualifying planting event as the species | Persistent; final shape OPEN |
+| stumps, seeds, specimens | Unique specimen identity and qualifying-returner provenance; stage enum PrePlanted/Watering/Growing; server UTC stage timestamps; cumulative connected-online minutes while profile-loaded; cumulative offline minutes credited (0–480 per specimen); last trusted server UTC accounting timestamp; acquired distinct mutations; captured final luck source/value; one persisted size result. Preserve provenance through inventory, floor-drop/claim, conversion, placement, watering and growth. These are logical fields only; physical field names and save cadence require profile-schema review. | Persistent logical contract; physical schema requires inspection |
+| Watering Pot | Exactly one permanent reusable item/entitlement per player; ensure/grant idempotently immediately on join. No purchase, upgrade, consumption, refill, capacity, charge or gameplay cooldown. Equipped pot can target any owned Pre-planted Seed. Exact serialized representation remains subject to schema inspection. | Persistent logical contract; physical schema requires inspection |
+| treeIndex | Species discovery state + first-discovery UTC timestamp, written on confirmed entry into Pre-planted Seed by the qualifying returner | Persistent |
+| treeIndex mutations or equivalent | Mutation discovery state + its own first-discovery UTC timestamp, awarded when a distinct mutation is successfully applied to the qualifying specimen during Pre-planted Seed | Persistent; physical shape requires inspection |
 | petIndex | Pet discovery only when owner-defined pets exist | OPEN; do not fabricate entries |
 | Totem state | Discovered/purchased biome totems and cooldown timestamps | Persistent; D45 logical ownership/cap/cooldown rules APPROVED; map coordinates/radii UNVERIFIED |
 | Lifetime stump statistics | Carried and stolen counters for global leaderboards | Persistent; D47 metric definitions APPROVED; actual profile/schema implementation requires inspection |
@@ -86,6 +87,9 @@ Names are logical examples unless they already exist in the current Net module. 
 | SwingBat | Cooldown, attacker and target both inside valid biome area, target is another valid player, line of sight, range/cone and target immunity; target need not carry a stump |
 | PickupStump | Stump exists and is Dropped, server distance, empty carry slot, valid character/state, active timer not expired |
 | Lobby auto-delivery | Server zone detection; validate current carrier/stump link and commit inventory storage; no client delivery claim |
+| ConvertAll | Validate owned stump quantity and machine/plot access; convert each stump to the same-species seed in 3 seconds, preserve the unique specimen ID and qualifying-returner provenance; idempotent per specimen | Rate limit and batch size require implementation review |
+| PlantSeed | Validate seed ownership, own plot bounds, valid ground, reach and capacity; create PrePlanted state only, with no size roll or automatic growth. Persist trusted server stage timestamp. | Bounded server rate; numeric anti-spam value is implementation detail |
+| WaterSeed | Validate exactly one owned Pot and target specimen; target must be PrePlanted, in own plot and in valid range. Atomically enter Watering, close mutation eligibility, capture full-precision Seed Luck and highest external source, and persist one size roll. After the 2.0-second water-pour presentation target, enter Growing and begin passive income. Replays/stale/concurrent requests cannot reroll or reopen mutations. Watering recovery reuses the stored result. | Bounded technical anti-spam rate; no gameplay cooldown |
 | Buy | Item exists in approved catalog, server price, purchase eligibility, funds, no yielding between balance check/deduction/grant; axe purchase has no sequential unlock gate; re-equip requires existing ownership and no second charge |
 | Totem purchase | Player is at the discovered biome totem location, price/cooldown/ownership checked by server |
 | Start/Stop training | Own station, valid lobby location/state, one active session, one-second server-owned reward scheduler |
@@ -98,8 +102,8 @@ Names are logical examples unless they already exist in the current Net module. 
 
 - A stump must first complete S6 biome-to-lobby delivery and auto-storage before D66 lobby floor-drop is available.
 - Floor-drop and claim move the same unique specimen; they never create a new delivery, theft, Notorious event or leaderboard credit.
-- A floor-drop claimant does not inherit the original qualifying-returner identity and therefore cannot gain Tree Index progress by planting that specimen.
-- D67 Tree Index discovery occurs only on server-confirmed planting of that exact specimen by the player recorded as its qualifying returner. Lobby delivery and seed conversion by themselves never unlock the species/mutation.
+- A floor-drop claimant does not inherit the original qualifying-returner identity and therefore cannot gain Tree Index progress by placing or watering that specimen.
+- D67/D77 Tree Index species discovery occurs when the qualifying returner places that exact specimen into Pre-planted Seed; each distinct mutation is recorded when applied during that stage. Lobby delivery and seed conversion by themselves never unlock the species.
 - The exact floor-drop/claim remote names and detailed validation contract are not approved yet. C52 must define region, claim/reclaim, inventory-full, expiration, disconnect/rejoin recovery and mobile confirmation before implementation.
 - The physical saved-field name for qualifying-returner identity must be decided only after inspecting the actual profile schema. This document defines logical behavior, not a migration or profile write.
 

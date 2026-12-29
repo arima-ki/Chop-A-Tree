@@ -7,7 +7,7 @@ tags:
   - collection
   - pets
 created: 2026-12-17
-updated: 2026-12-28
+updated: 2026-12-29
 status: owner-approved design specification; implementation not verified
 authority: Master Guide v1.4; Decisions D46-D47, D65-D67 and D75
 ---
@@ -15,7 +15,7 @@ authority: Master Guide v1.4; Decisions D46-D47, D65-D67 and D75
 # Tree Index, Pet Index and HUD Specification
 
 > [!important] Current authority
-> The Index consists of a Tree Index and a Pet Index. Design approval does not prove UI, data persistence or rewards are implemented. Master Guide v1.4 and Decisions D39-D67 govern current behavior.
+> The Index consists of a Tree Index and a Pet Index. Design approval does not prove UI, data persistence or rewards are implemented. Master Guide v1.4 and Decisions D39-D67 and D77 govern current behavior.
 
 ## 1. Terminology and rarity
 
@@ -32,7 +32,9 @@ Secret is a distinct top rarity. Ordinary egg outcome odds and pet passive value
 
 ## 2. Tree Index
 
-The Tree Index is a persistent discovery record for tree species and mutation types. It is not a list of currently held stumps/seeds or currently active planted trees; D67 sets successful planting of a personally return-delivered specimen as the discovery trigger.
+The Tree Index is a persistent discovery record for tree species and mutation types. It is not a list of currently held stumps/seeds or currently active planted trees. Under D67/D77, species discovery is triggered when the qualifying returner places the converted seed in their plot as a Pre-planted Seed; each mutation discovery is triggered separately when that distinct mutation is applied to the same specimen while it remains Pre-planted.
+
+**Pre-planted Seed status display (D77):** while a specimen is waiting in Pre-planted Seed, show its tree name, rarity, acquired mutation list and current Seed Luck multiplier. The Seed Luck value is calculated by the server and is the current value at the time the panel refreshes; it is not a mutation, rarity tier or guaranteed size. The value is rounded to two decimals for display. Watering locks the mutation list and effective size-luck source; after the specimen enters Growing, the Seed Luck panel is replaced by the final rolled size/specimen display. Exact visual layout remains a UI/modeler task.
 
 ### Locked entry
 - Show a recognizable silhouette or blank/obscured model.
@@ -54,14 +56,14 @@ Show:
 
 ### Mutation discovery
 
-Species and mutation discovery are separate records. Under D67, a species and its mutation types are counted only after the same player who carried that specimen from a biome into the lobby converts it to a seed and successfully plants it in their own plot. The confirmed planting triggers the Index record; lobby delivery and seed conversion alone do not. If a stump is stolen, the player who carries it into the lobby may qualify, but that same player must later convert and plant it. A specimen acquired through lobby floor-drop/claim can still be converted and planted for normal gameplay/income, but it does not grant the claimant Tree Index progress. The specimen's qualifying-returner identity is not transferred by a floor-drop. Merely damaging a tree, picking up a stump without securing it, exchanging/claiming a lobby floor-drop, or seeing another player's specimen does not unlock the record.
+Species and mutation discovery are separate records. The same qualifying returner must carry the specimen from a biome into the lobby, receive its automatic storage, convert it to a seed and place it in their own plot as a Pre-planted Seed. That confirmed transition records the species. Each later distinct mutation is recorded when the server confirms its application to that same specimen during the Pre-planted Seed stage. Watering is not required for mutation discovery; it ends the mutation-acquisition window. Lobby delivery and seed conversion alone do not unlock the species. If a stump is stolen, the player who carries it into the lobby may qualify, but that same player must later convert and place it. A specimen acquired through lobby floor-drop/claim can still be converted, placed and watered for normal gameplay/income, but it does not grant the claimant Tree Index progress. The specimen's qualifying-returner identity is not transferred by a floor-drop. Merely damaging a tree, picking up a stump without securing it, exchanging/claiming a lobby floor-drop, or seeing another player's specimen does not unlock the record.
 
-Each species entry and each distinct mutation type is tracked once. A single specimen with several mutations can unlock its species plus each previously undiscovered mutation type, but it never counts as several species.
+Each species entry and each distinct mutation type is tracked once. A qualifying specimen can unlock its species on Pre-planted Seed placement, then unlock each previously undiscovered mutation type as each mutation is applied during that stage. It never counts as several species.
 
 
 ### Persistence and milestones
 
-- First-discovery UTC timestamps are written when a qualifying specimen is successfully planted and persist; later rediscoveries do not overwrite them.
+- First-discovery UTC timestamps persist: the species timestamp is written when a qualifying specimen enters Pre-planted Seed, and each mutation timestamp is written when that distinct mutation is applied. Later rediscoveries do not overwrite them.
 - Destroying/removing a planted specimen does not erase discovery history.
 - Discovery history is separate from current stump/seed inventory and planted specimens. A lobby floor-drop/claim changes item possession but never transfers the Index-qualified-returner identity.
 - The launch Tree Index completion denominator is frozen to the approved launch species and mutation-type catalog. Each distinct species counts once and each distinct mutation type counts once; the denominator is not every possible species × mutation combination.
@@ -179,7 +181,7 @@ Server authority:
 - Pet Index presentation: APPROVED.
 - Six-tier rarity ladder for trees and pets: APPROVED.
 - Ordinary Egg Shop names, coin-price bands, per-player hourly stock chances, 30 pet outcomes, hatch odds and passive design: APPROVED by D75. One exact fixed price within each band remains unselected.
-- Maximum equipped pets, inventory capacity/overflow, duplicate handling and exact hatch presentation/duration remain OPEN. Mutation-passive target/Tree Index integration is deferred until a separate seed-lifecycle decision.
+- Maximum equipped pets, inventory capacity/overflow, duplicate handling and exact hatch presentation/duration remain OPEN. D77 defines the mutation-passive target state as Pre-planted Seed and defines mutation Index recording at successful mutation application; target selection, timing and offline event behavior remain open.
 - Egg and pet visual designs, models, icons, rigs and animations remain owner/modeler work; Egg Shop UI is NOT APPROVED.
 - Bloodmoon Egg/event-pet contents and acquisition details remain OPEN under D74.
 - Shop UI and shop interface designs: NOT APPROVED.

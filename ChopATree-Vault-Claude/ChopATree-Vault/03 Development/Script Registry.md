@@ -1,3 +1,14 @@
+> [!important] 2026-12-29 — D77 design contract; implementation not verified
+> The approved lifecycle is stump conversion → Pre-planted Seed → Watering Pot → 2.0-second pour presentation target → Growing. Each player receives one permanent reusable Watering Pot. Seed Luck starts ×1.10, credits connected online profile-loaded time at 100% and offline time at 30% up to 8 hours per seed, and caps at ×4.20 / 9 active-equivalent hours. Mutation acquisition ends when WaterSeed is accepted; size rolls once and is persisted before Growing.
+>
+> **Code/source status:** documentation only. This does not prove Pot entitlement, WaterSeed remote, save fields, online/offline accounting, mutation service, size roll or growth presentation exist in the current Rustudio place. Inspect current source, dependencies, remotes and profile schema before implementation. Never use production player data for tests.
+>
+> **Open implementation gates:** profile schema and save/rejoin accounting (C60); exact client/server Pot selection and water-pour event binding; modeler-supplied Pot, water VFX and growth reveal; C58 announcement-label/growth-animation mapping; C59 Pre-planted shovel removal; C61 Colossal mutation-income mapping and payout simulation.
+>
+> ---
+>
+
+
 > [!important] 2026-12-27 — D66/D67 design-only status
 > **Lobby Stump Floor-Drop (Reciprocal Exchange, D66):** the design allows a player to floor-drop one stump already stored by S6 and another eligible lobby player to claim that same specimen. Exact drop/claim lifecycle requirements remain OPEN under C52. This is not implemented by this documentation change.
 >
@@ -9,7 +20,7 @@
 title: Script Registry
 tags: [development, scripts, registry]
 created: 2026-12-13
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Script Registry

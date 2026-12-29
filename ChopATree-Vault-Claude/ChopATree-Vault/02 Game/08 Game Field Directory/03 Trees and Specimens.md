@@ -1,7 +1,7 @@
 ---
 title: Field Specification - Trees and Specimens
 tags: [game, field, trees, specimens, rarity, mutations]
-updated: 2026-12-28
+updated: 2026-12-29
 authority: Master Guide v1.4; Decisions D39, D49, D56-D64, D68 and D71
 ---
 
@@ -84,7 +84,7 @@ Axe eligibility for an ordinary tree is **axeTier ≥ treeTier − 1** (D56). Th
 
 ## 3. Size rolls
 
-Size is rolled **once when the seed is planted** and is then locked for that specimen. A player cannot reroll an already-planted tree by replanting it, changing the display or manipulating a client request.
+Size is rolled **exactly once when a Pre-planted Seed is watered** and is then locked for that specimen. Seed placement does not roll size. Seed Luck begins at ×1.10 and follows D77: connected online profile-loaded time counts at 100% rate (online idle time counts); disconnected time counts at 30% rate up to 8 cumulative offline hours per specimen; active-equivalent time is capped at 9 hours; Seed Luck is capped at ×4.20. The full curve and checkpoint values are in Field 05 and Master Guide §5.6. The multiplier never decays or resets. A player cannot reroll a watered specimen by replanting it, changing the display or manipulating a client request. The server uses full precision and trusted server timestamps.
 
 | Size | Income multiplier | Base probability (Luck ×1) | Luck ×2 probability |
 |---|---:|---:|---:|
@@ -94,10 +94,10 @@ Size is rolled **once when the seed is planted** and is then locked for that spe
 | Gigantic | ×5.00 | 0.5% | 0.8% |
 | **Total** | — | **100%** | **100%** |
 
-- The paid Luck product affects only fresh seeds planted while the boost is active.
+- The paid Luck product affects only size rolls made when a Pre-planted Seed is watered while the boost is active.
 - Weather and paid Luck are alternative size-luck sources. The **single largest applicable value** is used; the sources do not multiply together.
 - Size luck does not change ordinary tree spawn rates, mutation chance, movement or combat.
-- The average size multiplier is **×1.16** at Luck ×1 and approximately **×1.27** at Luck ×2, about a **9.5%** average increase for trees planted during the boost.
+- The average size multiplier is about **×1.1752** at Seed Luck ×1.10, **×1.2106** at ×1.40, **×1.2617** at ×1.90, **×1.2968** at ×2.3025 (8 hours offline) and **×1.4162** at the Seed Luck cap ×4.20. These values are probability-weighted expectations across many rolls, not guaranteed sizes.
 - Displayed odds must match the actual server probability tables. A visible 1-in-N value must be derived from the real table, not hand-entered marketing text.
 
 ## 4. Mutation income matrix
@@ -127,11 +127,7 @@ Notorious is awarded after **two qualifying completed thefts of the same specime
 
 ### Celestial — Colossal-only
 
-Celestial is not an ordinary mutation-matrix row. It is exclusive to the Colossal event specimen and uses the fixed combined factor:
-
-**Colossal base × locked Gigantic size × Celestial factor varies by biome:** The Mother Tree ×37.5, The Crimson Harvest ×40.625, The Living Oasis ×43.75, The Crystal Heart ×46.875, The Nightwing Bloom ×50.0 and Tree of Life ×53.125 (D64 values, names updated by D68). These are fixed event-specimen factors outside the ordinary-tree ×40 cap; ordinary weather, ordinary size rolls, mutation stacking and totem modifiers do not also apply.
-
-Ordinary weather mutations do not also apply to that Colossal specimen.
+Celestial is not an ordinary mutation-matrix row. It remains the event-exclusive Colossal signature mutation with factor ×2.50. Under D77, all Colossal variants use the same Pre-planted Seed → Watering → Growing lifecycle and receive the same watering-time size roll using Seed Luck and any higher eligible size-luck source. The former locked-Gigantic size and fixed final factors ×37.5/×40.625/×43.75/×46.875/×50/×53.125 are superseded. Colossal event base multipliers remain ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25. Additional Colossal mutation-income mappings are not represented by the ordinary Common-to-Secret mutation matrix and remain OPEN under C61. Colossal specimens remain outside the ordinary-tree ×40 cap. Weather/pet mutation identities may be applied only during the Pre-planted Seed stage; no new mutations apply after watering.
 
 ## 5. Species roster
 
@@ -172,7 +168,7 @@ The owner/modelers create visuals, animations and VFX under D38. These descripti
 
 ## 8. What is a specimen?
 
-A **specimen** is the particular tree/stump/seed identity that is carried through the game loop. It is not just a display card. The specimen carries the tree's relevant identity and provenance, including its species, ordinary rarity or event classification, locked size, mutation records, unique identity and the player who completed its qualifying biome-to-lobby return. Under D67, this qualifying-returner identity remains attached to the specimen through inventory movement, lobby floor-drop/claim and stump-to-seed conversion. It is not transferred to the floor-drop claimant. The same specimen moves through the stump → inventory → seed/conversion → planted-tree pipeline; the game must not duplicate it during transfer. Tree Index credit is granted only when the qualifying returner successfully plants that same specimen's seed.
+A **specimen** is the particular tree/stump/seed identity that is carried through the game loop. It is not just a display card. The specimen carries its tree identity and provenance, including species, ordinary rarity or event classification, current Pre-planted Seed mutations, its elapsed-time luck state, eventual locked size, unique identity and qualifying biome-to-lobby returner. Under D67/D77, the returner identity stays attached through inventory movement, lobby floor-drop/claim, conversion, Pre-planted Seed, watering and growth; it is not transferred to a floor-drop claimant. The same specimen moves through stump → inventory → seed conversion → Pre-planted Seed → Growing tree. The game must not duplicate it during transfer. Tree Index species credit is awarded when the qualifying returner places the seed into Pre-planted Seed; each distinct mutation credit is awarded when that mutation is applied during the same stage.
 
 The exact profile serialization field layout must match the real Data schema. This page defines logical content, not permission to migrate live player data.
 

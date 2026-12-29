@@ -9,8 +9,8 @@ tags:
   - inventory
   - axe-shop
 created: 2026-12-18
-updated: 2026-12-21
-status: supporting reference study; implementation not started; owner overrides recorded
+updated: 2026-12-29
+status: supporting reference study; implementation not started; D77 lifecycle override recorded
 sources:
   - owner-supplied gameplay video 1000031812.mp4
   - owner-supplied UI video 1000031814.mp4
@@ -24,6 +24,8 @@ sources:
 >
 > [!important] Owner-approved overrides — 2026-12-21
 > [[ChopATree-Vault-Claude/ChopATree-Vault/02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole active design authority. This study is secondary evidence/adaptation material. Decisions D39–D55 supersede conflicting older statements below. In particular: six rarity tiers; Egg Shop and egg names approved but contents/pets OPEN; four shop building placements approved but shop UI NOT approved; old Run Multiplier model superseded by an integrated six-level permanent speed progression; and general visible-player BatSwing targeting with line of sight replaces carrier-only targeting. Treat older examples, wireframes, checklists and implementation plans below as historical unless reconciled with v1.4.
+>
+> **D77 lifecycle override — 2026-12-29:** The active pipeline is stump → 3-second seed conversion → Pre-planted Seed → reusable Watering Pot → Growing. The seed does not grow or earn income automatically. Its status panel shows tree name, rarity, acquired mutations and Seed Luck. Seed Luck starts ×1.10, counts connected online profile-loaded time at 100%, credits offline time at 30% up to 8 cumulative hours per seed, and caps at ×4.20 after 9 active-equivalent hours. Mutations are eligible only while Pre-planted. Watering closes the mutation window and stores one size roll using the highest eligible luck source only; an initial 2.0-second water-pour presentation target precedes Growing and passive income. All six Colossal variants use this lifecycle. The former planting-time size roll and bottom-to-top layered-slice system are rejected; no top-to-bottom slice system is approved. Remaining OPEN details are the announcement-label/growth-animation mapping (C58), Pre-planted shovel removal (C59), physical profile persistence/recovery implementation (C60), and Colossal mutation-income mapping/payout simulation (C61). This study is secondary reference material; the active Master Guide v1.4, Field 05 and Decision D77 control.
 >
 > **Visual-asset boundary:** The owner and appointed modelers create and place all tree models, stump models, shop models, UI artwork, animations and VFX. Engineering connects code to the delivered, agreed assets. This study does not authorize ChatGPT to create, import, move, position, or modify visual assets.
 
@@ -53,14 +55,14 @@ The reference therefore informs the *presentation and clarity* of the loop, whil
 | Return to base/home | Enter the Chop A Tree lobby delivery zone |
 | Fruit secured feedback | Stump secured/delivered feedback |
 | Fruit enters a backpack category | Stump is transferred to the server-owned Stumps inventory |
-| Incubator/fruit processing loop | Our seed-machine conversion, planting, and bottom-to-top tree-growth loop |
+| Incubator/fruit processing loop | Our seed-machine conversion, Pre-planted Seed stage, Watering Pot and watering-triggered growth loop |
 | Pet Index | Our Tree Index and separately approved Pet Index presentation; pet content and gameplay remain OPEN for owner-led production |
 | Axe Shop | Our six-tier axe progression: Basic, Stone, Arcane, Obsidian, Supreme, Amber |
 | Backpack inventory | Our Stumps, Seeds, and equipment presentation, without copying pet/egg/fruit categories or capacities |
 
 ### What must not be copied
 
-The reference videos are not a request to import another game's assets, names, fruit economy, pet economy, shop prices, stat multipliers, map style, UI artwork, or code. The useful reference is the interaction pattern and information hierarchy. Chop A Tree uses its own original tree species, six biomes, stump-theft loop, Index rules, axe progression, seed machine, planting, income, and tree growth design.
+The reference videos are not a request to import another game's assets, names, fruit economy, pet economy, shop prices, stat multipliers, map style, UI artwork, or code. The useful reference is the interaction pattern and information hierarchy. Chop A Tree uses its own original tree species, six biomes, stump-theft loop, Index rules, axe progression, seed machine, Pre-planted Seed stage, Watering Pot, watering-triggered growth and income design.
 
 ## 2. Source inspection and evidence limits
 
@@ -755,19 +757,31 @@ ENTER THE LOBBY
 SERVER STORES THE STUMP IN INVENTORY
   |
   v
-TREE INDEX DISCOVERY CHECK
-  |
-  v
 CONVERT STUMP INTO SAME-SPECIES SEED
   |
   v
-PLANT ON THE PLAYER'S OWN PLOT
+PLACE SEED ON THE PLAYER'S OWN PLOT
   |
   v
-TREE GROWS USING OUR BOTTOM-TO-TOP LAYERED DESIGN
+PRE-PLANTED SEED STAGE (NO AUTOMATIC GROWTH)
+  |
+  +--> SPECIES TREE INDEX DISCOVERY ON QUALIFYING PLACEMENT
+  |
+  +--> MUTATIONS MAY BE APPLIED; EACH DISTINCT MUTATION GETS ITS OWN INDEX CHECK
+  |
+  +--> SEED-AGE LUCK CONTINUES UNTIL WATERING, INCLUDING OFFLINE TIME
   |
   v
-TREE PRODUCES COINS PER SECOND
+USE THE FIXED WATERING POT
+  |
+  v
+LOCK MUTATIONS + CURRENT LUCK; ROLL SIZE ONCE
+  |
+  v
+GROWTH STARTS IMMEDIATELY
+  |
+  v
+TREE INCOME (EXACT START TIMING REMAINS OPEN)
   |
   v
 BUY AXE / STATION / RUN MULTIPLIER / PLOT UPGRADES
@@ -776,7 +790,7 @@ BUY AXE / STATION / RUN MULTIPLIER / PLOT UPGRADES
 RETURN TO THE BIOME WITH BETTER PROGRESSION
 ~~~
 
-This loop uses our already approved design. It does not add fruit, incubators, or pets.
+This loop reflects the current D77 design. It does not add fruit, incubators, or pets. The former bottom-to-top layered-slice growth is superseded and must not be implemented.
 
 ## 11. Server/client and data contracts
 
@@ -940,7 +954,7 @@ This document does not silently alter the following:
 | Ordinary stumps/seeds are counts per species; special stumps are records | Kept |
 | Tree Index is lifetime discovery history | Kept |
 | Seed machine converts stump to same-species seed in 3 seconds | Kept |
-| Trees pay coins per second after planting | Kept |
+| Tree income | Associated with the watered/growing specimen; whether income begins immediately at watering or after a later growth-presentation point remains OPEN under D77 |
 | Six Chop A Tree axes and their approved damage/prices | Kept |
 | Tree Index and Pet Index | Tree species/mutation discovery, permanent first timestamps, and 25/50/75/100% rewards approved; pet presentation approved but pet contents remain OPEN |
 | Visual asset ownership under D38 | Kept |
@@ -971,7 +985,7 @@ The reference should guide the order of presentation work, but it does not overr
 4. Implement stump pickup, carry, drop, theft, and lobby storage.
 5. Implement ordinary/special stump inventory updates and Tree Index discovery hooks.
 6. Implement the minimum HUD needed to understand chop, carry, pickup, delivery, and Index discovery.
-7. Complete the chop-to-plant loop with seed conversion and planting.
+7. Complete the chop-to-water loop: convert the stump, place the Pre-planted Seed, then water it to begin growth.
 8. Verify the core loop with multiple clients and mobile input.
 
 ### Phase 3 — progression and economy
@@ -1055,7 +1069,7 @@ The repository and production records show that these are still planned gameplay
 | Stump lifecycle/carry | Defined in S4 | Not present in inspected main v44 gameplay baseline |
 | Bat rules | Defined in S5 and separate BatSwing design reference | Not present in inspected main v44 gameplay baseline |
 | Lobby delivery/inventory | Defined in S6 | Not present in inspected main v44 gameplay baseline |
-| Seed machine/planting | Defined in S7/S8 | Deferred from current world asset batch; gameplay implementation not verified |
+| Seed machine / Pre-planted Seed / Watering Pot | Seed conversion remains 3 seconds; D77 defines the waiting stage and watering-triggered size/growth transition | Gameplay implementation and Watering Pot inventory behavior not verified |
 | Tree Index | Owner-approved presentation design | Not implemented in inspected main v44 HUD/UI baseline |
 | Inventory HUD/window | This document's supporting design proposal | Not implemented in inspected main v44 HUD/UI baseline |
 | Axe Shop | Six final coin-only axe prices approved; no sequential unlock requirement; previously purchased axes can be re-equipped without another charge | Building placement approved; shop interface not approved; server purchase functionality is approved as a capability but code implementation remains unverified |
@@ -1074,12 +1088,12 @@ No runtime gameplay test, inventory save/load test, multi-client tree-fall test,
 - Economy — six axes, damage model, station progression, and tree economy.
 - Content Registry — six biomes, species roster, rarity appearance rules, stump models, and animation/VFX checklists.
 - Data and Remotes — server-authoritative state, remotes, profile schema, and exploit rules.
-- Tree Growth Vision — Bottom-to-Top Layered Growth — the planned tree-growing behavior after stump conversion/planting.
+- Tree Growth Vision — Bottom-to-Top Layered Growth — **historical/superseded by D77**. Do not use its former slice-growth requirements; current behavior is in Field 05 and the Master Guide.
 - BatSwing and StumpDropped — Combat and Stump-Displacement Design Reference — the approved bat-hit/drop adaptation.
 
 ---
 
-**Core design statement:** A valuable Chop A Tree tree is not a dispenser for a secondary fruit. The tree itself is the prize. The player fells it, claims its stump, physically carries that stump through the competitive route, and secures it automatically by reaching the lobby. The stump then becomes the inventory item that feeds our own seed, planting, growth, collection, and economy systems.
+**Core design statement:** A valuable Chop A Tree tree is not a dispenser for a secondary fruit. The tree itself is the prize. The player fells it, claims its stump, physically carries that stump through the competitive route, and secures it automatically by reaching the lobby. The stump then becomes the inventory item that feeds our own seed conversion, Pre-planted Seed, mutation, watering, growth, collection and economy systems.
 
 
 ## 20. Verification plan and evidence boundary

@@ -1,14 +1,14 @@
 ---
-title: Field Specification - Plots and Growth
+title: Field Specification - Plots, Pre-planted Seeds and Growth
 tags: [game, field, plots, planting, growth, income, seeds]
-updated: 2026-12-28
-authority: Master Guide v1.4; Decisions D28, D36, D56, D58, D65, D69; owner clarifications
+updated: 2026-12-29
+authority: Master Guide v1.4; Decisions D28, D36, D56, D58, D65, D69, D77; owner clarifications
 ---
 
 # Field 05 — Plots and Growth
 
 > [!important] Purpose
-> This page defines plot capacity, free-placement planting, seed conversion, size locking, tree growth presentation rules, shovel behavior, income generation and offline credit. The values are the design specification; the implementation and actual map connections must be verified separately.
+> This page defines plot capacity, free-placement seed placement, seed conversion, the Pre-planted Seed stage, Watering Pot rules, watering-time size rolls, tree growth presentation, shovel behavior, income generation and offline credit. D77 supersedes the former planting-time size roll and bottom-up layered growth direction. The values are the design specification; the implementation and actual map connections must be verified separately.
 
 ## 1. Plot ownership and starting capacity
 
@@ -60,19 +60,86 @@ The previous 3,000,000 × 1.9^n formula is superseded. This schedule does not im
 
 The existing profile field `plot.expansion` already stores the expansion level. Its schema compatibility must be preserved; the current gameplay limit is 8.
 
-## 2. Planting rules
+## 2. Seed placement and the Pre-planted Seed stage
 
-- Planting is **free placement** on any clear valid ground within the player's own plot; there are no fixed planting pads.
-- The server validates that the player owns the plot, owns the seed, is within valid reach and is placing it on clear valid ground inside the owned plot bounds.
-- No planting on another player's plot.
-- Capacity is a separate limit from placement position: the player may choose any valid clear location until the current capacity is reached.
-- Size is rolled exactly once when the seed is planted.
-- That size is locked to the specimen and cannot be rerolled.
-- Mutation records can coexist on one tree when the distinct mutation types are valid; duplicate copies of the same mutation type count once.
-- Under D67, planting is the Tree Index trigger only when this player is the qualifying returner for this exact specimen; a floor-drop claimant can plant for normal income but receives no Index credit from it.
-- A planted specimen's effective income tier depends on the player's highest owned axe tier (D56; see Section 6).
+- Planting remains **free placement** on any clear valid ground within the player's own plot; there are no fixed planting pads.
+- The server validates plot ownership, seed ownership, reach, capacity, bounds and clear ground.
+- Successful placement creates a **Pre-planted Seed**. It does not start growth or passive income.
+- Its compact in-world HUD/card shows **tree name, rarity, acquired mutations and current Seed Luck multiplier**. The uploaded game screenshot is an information-hierarchy reference only; do not copy its egg odds, XP/level fields, art or layout.
+- The stage persists across sessions. Seed Luck starts at **×1.10** and rises with cumulative connected online time while the player's profile is loaded in a live server. Online idle time counts; no movement/input detector is required.
+- Offline time contributes at 30% of the online rate, capped at 8 cumulative offline hours per specimen. Active-equivalent time caps at 9 hours. Seed Luck never decays, resets or expires.
+- Mutations can be applied only while the specimen is Pre-planted. Multiple distinct mutation types may accumulate, but each type counts once.
+- Weather and pet mutation effects may target eligible Pre-planted Seeds only while a live server is processing the event/check. Growing trees cannot be mutated. Missed offline weather/pet checks are not replayed on rejoin; only reduced-rate offline Seed Luck advances.
+- **Species Tree Index discovery** is recorded when the qualifying returner places the converted seed into Pre-planted Seed. **Mutation Index discovery** is recorded when each distinct mutation is successfully applied during that stage. Watering ends mutation acquisition.
+- A claimant of an exchanged specimen may place and grow it for normal gameplay, but does not inherit the original qualifying-returner identity or Tree Index eligibility.
+- Whether a Pre-planted Seed can be removed by the shovel remains OPEN under C59.
 
-The mobile planting interaction is tap-to-plant with a ghost preview that shows valid or invalid ground. This is a UX requirement, not proof that the client preview is implemented. The server-side free-placement validation is implemented in the isolated test-place PlantingService; map-bound integration remains unverified because owner-supplied plot models and tree templates are absent. The current bounds check uses the supplied plot Model's bounding box; before integration, verify that this box matches the actual plantable ground. If decorative geometry makes it larger than the planting surface, the owner/modeler must provide a dedicated invisible plantable-bounds volume for the server to validate against. No such asset is created by AI.
+### Seed Luck formula (D77 — APPROVED)
+
+Let A be cumulative **connected online minutes** while the specimen is Pre-planted and the player's profile is loaded in a live game server. This deliberately counts online idle time; the design rewards being in-game while waiting and does not require movement or repeated button presses. Let O be cumulative disconnected/offline minutes during the same stage, capped at 480 minutes (8 hours) per specimen.
+
+T = min(540, A + 0.30 × min(O, 480))
+
+T is active-equivalent time in minutes. Seed Luck is continuous, with diminishing growth rates:
+
+0 ≤ T ≤ 20:   L_seed = 1.10 + 0.015 × T
+20 < T ≤ 60:  L_seed = 1.40 + 0.0125 × (T − 20)
+60 < T ≤ 540: L_seed = 1.90 + (2.30 / 480) × (T − 60)
+
+L_seed is capped at ×4.20.
+
+| Example | A online min | O offline min | T | Seed Luck |
+|---|---:|---:|---:|---:|
+| Just placed | 0 | 0 | 0 | ×1.10 |
+| 20 min online | 20 | 0 | 20 | ×1.40 |
+| 1 h online | 60 | 0 | 60 | ×1.90 |
+| 2 h online | 120 | 0 | 120 | ×2.19 |
+| 4 h online | 240 | 0 | 240 | ×2.76 |
+| 8 h offline | 0 | 480 | 144 | ×2.30 |
+| 1 h online + 8 h offline | 60 | 480 | 204 | ×2.59 |
+| 9 h online | 540 | 0 | 540 | ×4.20 |
+| 24 h offline | 0 | 480 credited | 144 | ×2.30 |
+
+The offline allowance is cumulative per seed and cannot refresh on rejoin. Online minutes accumulate across sessions. Seed Luck never decays or resets. The displayed value is rounded to two decimals; the server uses full precision. The client never supplies elapsed time or luck. Persisted field names, autosave cadence and crash/rejoin accounting require profile-schema review before implementation.
+
+For effective size-luck value L_final, multiply only the non-Small weights, then normalize:
+
+Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
+Total = 80 + 20 × L_final
+Probability(size) = size weight / Total
+
+Use the highest applicable source only: L_final = max(1.00, L_seed, L_weather, L_paid, L_pet). Weather, paid Luck and pet size-luck sources do not multiply together. Bloodmoon ×7 remains a possible event-owned size-luck source and exceeds the ×4.20 Seed Luck cap when valid for that seed.
+
+| Luck source at size roll | Chance Large or Gigantic | Expected size factor |
+|---|---:|---:|
+| Seed just placed ×1.10 | 5.39% | ×1.1752 |
+| 20 min online ×1.40 | 6.48% | ×1.2106 |
+| 1 h online ×1.90 | 8.05% | ×1.2617 |
+| 8 h offline ×2.3025 | 9.13% | ×1.2968 |
+| 9 h online cap ×4.20 | 12.80% | ×1.4162 |
+
+These are expected-value calculations, not guarantees for an individual specimen. Expected size factor rises about 20.5% from initial Seed Luck to the online cap. Eight offline hours alone raise it about 10.4% from initial Seed Luck.
+
+### Watering Pot — permanent reusable tool (D77 — APPROVED)
+
+- Every player receives exactly **one Watering Pot** in their inventory immediately upon joining.
+- It is permanent and reusable. It is not purchasable, upgradeable, consumable, refillable, charge-limited or subject to a gameplay cooldown. It has no water capacity.
+- The player equips the pot and taps/clicks any eligible Pre-planted Seed inside their own plot. The same pot can water any number of their seeds, one at a time.
+- It cannot be dropped, traded or duplicated. Join-time reconciliation ensures one copy without creating extras.
+- The simple pot model and water-pour VFX are supplied by the owner/modelers; no asset is created here.
+
+### Watering transition and timing
+
+On the first valid server-confirmed Watering Pot action:
+
+1. Validate the one-pot entitlement, specimen identity, own-plot ownership, range and PrePlanted state.
+2. Atomically change the specimen to Watering. This immediately closes its mutation window.
+3. Capture full-precision Seed Luck and eligible external size-luck sources. Use the highest applicable source only: L_final = max(1.00, L_seed, L_weather, L_paid, L_pet). Luck sources do not multiply together. The ×7 Bloodmoon source remains stronger than the ×4.20 Seed Luck cap when valid for that seed.
+4. Roll and persist exactly one size result using the server-owned size-probability function. A repeated, stale or concurrent request cannot cause a second roll.
+5. Play the initial **2.0-second water-pour presentation target**. After it completes, transition to Growing and begin the size-reveal/tree-growth presentation using the stored result.
+6. Begin passive income when the server enters Growing. The visual size reveal does not delay income beyond that state transition.
+
+The 2.0-second pour is a presentation target, not a cooldown; exact timing should be checked on mobile. If the server closes during Watering, the saved roll is reused to finish the transition after rejoin. Mutations never reopen and size is never rerolled.
 
 ## 3. Seed machine and specimen conversion
 
@@ -85,21 +152,17 @@ The original approved seed-machine rule (D4) specifies:
 
 Conversion must preserve specimen provenance. The stump is not duplicated: the server moves the same specimen identity through the conversion and inventory states. Under D67, the specimen's qualifying-returner identity is preserved through conversion and is not changed by any earlier lobby floor-drop/claim. A player may still convert an exchanged specimen for normal gameplay, but only the qualifying returner can receive Tree Index credit by later planting it. Paid processing skips remain rejected unless an explicit new owner decision reverses that restriction.
 
-**D65 first-session use:** the first delivered stump is guided to the player's assigned plot's seed-conversion machine, converted using this same 3-second rule, then planted. The tutorial completes only after the server confirms the first planted tree. D65 does not change conversion duration, provenance, planting rules or size odds. Under D67, the first successful planting also triggers any eligible Tree Index discovery. A special first-plant Large/Gigantic result remains an OPEN proposal under C50.
+**D65 first-session use, updated by D77:** the first delivered stump is guided to the player's assigned plot's seed-conversion machine, converted using this same 3-second rule and placed in the plot as a Pre-planted Seed. Species Tree Index discovery occurs at confirmed placement for the qualifying returner. The tutorial then introduces the Watering Pot and completes only after the server confirms the 2.0-second water-pour presentation and transition into Growing. Distinct mutation Index entries are recorded when each mutation is applied during Pre-planted Seed. D77 does not approve a guaranteed first-tree size or boosted odds; C50 remains OPEN.
 
 The exact conversion queue, batch-size behavior, and UI are not further specified here. Do not create extra queue behavior from assumptions.
 
-## 4. Tree growth presentation
+## 4. Tree growth presentation after watering
 
-Approved growth presentation rule: tree growth is built **from the bottom upward in literal layered slices**. Each tree chunk grows according to its growth amount; growth is not a single trunk-to-leaves animation or a whole-tree scale effect.
-
-Design intent:
-- represent the tree as ordered growth slices/layers;
-- reveal or extend the layers from the bottom upward;
-- apply growth amount to the relevant chunk/layers;
-- preserve the tree's species, size and mutation identity while it grows.
-
-The exact number of slices, slice height, growth duration, chunk layout, easing and asset hierarchy are not specified in this design field. Those are technical/asset integration details to define against the owner's supplied tree models. Do not invent a universal slice count or author the models/animations; owner/modelers provide the assets under D38.
+- A Pre-planted Seed does not grow by itself. Successful watering is the only growth trigger.
+- After the initial 2.0-second water-pour presentation, the specimen enters Growing and the owner/modeler-supplied animation reveals its locked size result.
+- Examples such as “2× BIG”, “4× BIG”, “7× HUGE” and “10× GIGANTIC” remain illustrative copy. Their mapping to Small/Medium/Large/Gigantic and the final growth-animation duration remain OPEN under C58.
+- The former **bottom-to-top literal layered-slice system is REJECTED and superseded by D77**. Do not implement bottom-up slices, chunk-by-chunk slice progression or synchronized layered growth. No top-to-bottom layered-slice alternative is approved.
+- The server owns the final size result; the client only displays it. Owner/modelers supply the simple Watering Pot model, water VFX, tree models and growth animation. Engineering connects to supplied assets and must not create or redesign them.
 
 ## 5. Shovel and planted-tree removal
 
@@ -113,7 +176,7 @@ The server validates tree ownership, shovel eligibility and confirmation before 
 
 ## 6. Passive income and effective income tier
 
-Each planted tree generates coins per second. Plot income is the sum of the current income rates of all planted trees in that plot.
+Only a specimen that has entered Growing produces coins per second. A Pre-planted Seed and the water-pour presentation produce no income. Plot income is the sum of the current income rates of all Growing trees in that plot.
 
 For a tree:
 - its biome tier determines the base income rate;
