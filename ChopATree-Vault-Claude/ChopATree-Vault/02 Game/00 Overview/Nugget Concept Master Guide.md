@@ -8,12 +8,12 @@ version: 1.4
 created: 2026-12-15
 updated: 2026-12-29
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner decisions D1-D55, D59-D77; owner-delegated decisions D56-D58 and D63-D64; D70 expansion-price calculation candidate through 2026-12-29
+source: owner decisions D1-D55, D59-D78; owner-delegated decisions D56-D58 and D63-D64; D70 expansion-price calculation candidate through 2026-12-29
 ---
 
 # Chop A Tree: Master Guide v1.4
 
-Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates the approved gameplay decisions through D77 (2026-12-29), including the permanent reusable Watering Pot, Pre-planted Seed mutation window, final Seed Luck curve, server-locked watering-time size roll, silhouette-roll reveal, permanent shovel removal and crash-safe profile contract. C58-C60 are owner-approved under D77. D77 supersedes the former planting-time size roll, bottom-to-top layered growth and locked-Gigantic Colossal size. It also retains the ordinary Egg Shop and pet system, first-release Bloodmoon event scope, and the owner-approved map-source reset D71 (2026-12-28). D71 supersedes D37 and every earlier GLB-first map instruction: the original and repaired map GLBs are rejected, retired and removed from the current repository tree. The official map direction is a completely new build from a clean Blender scene using the owner-approved Modeler Handoff v1.7. Do not reuse geometry, coordinates, node names, anchors, dimensions or asset identifiers from either retired GLB. The editable Blender scene is the source project; the neutral blockout must receive owner approval before detailed modelling. A new GLB may be exported only from the approved new Blender scene for later Roblox import validation. No new map geometry, import or runtime validation is claimed by this decision.
+Version 1.4 remains the sole active readable design authority for Chop A Tree. It incorporates the approved gameplay decisions through D78 (2026-12-29), including the finalized ordinary-tree species names and approved conceptual identity directions across all six biomes, as well as the permanent reusable Watering Pot, Pre-planted Seed mutation window, final Seed Luck curve, server-locked watering-time size roll, silhouette-roll reveal, permanent shovel removal and crash-safe profile contract. C58-C60 are owner-approved under D77. D77 supersedes the former planting-time size roll, bottom-to-top layered growth and locked-Gigantic Colossal size. It also retains the ordinary Egg Shop and pet system, first-release Bloodmoon event scope, and the owner-approved map-source reset D71 (2026-12-28). D71 supersedes D37 and every earlier GLB-first map instruction: the original and repaired map GLBs are rejected, retired and removed from the current repository tree. The official map direction is a completely new build from a clean Blender scene using the owner-approved Modeler Handoff v1.7. Do not reuse geometry, coordinates, node names, anchors, dimensions or asset identifiers from either retired GLB. The editable Blender scene is the source project; the neutral blockout must receive owner approval before detailed modelling. A new GLB may be exported only from the approved new Blender scene for later Roblox import validation. No new map geometry, import or runtime validation is claimed by this decision.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -699,18 +699,38 @@ Status of every asset is Not started unless the Script Registry or an asset reco
 
 | Tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret | Hidden biome totem |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot | Mossroot Idol |
-| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN | Emberleaf Pillar |
-| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun | Sunscar Obelisk |
-| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown | Glimmervault Spire |
-| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight | Moonwhisper Shrine |
-| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise | Seraph Crown |
+| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | **Thorncrown Oak** | **Elderlight Yew** | The Worldroot | Mossroot Idol |
+| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | **Copperflame Maple** | **Saffronveil Elm** | **The Last Ember** | Emberleaf Pillar |
+| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | **Sirocco Acacia** | **Sunspire Tamarisk** | The Sunken Sun | Sunscar Obelisk |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | **Facetspire Pine** | **Starlattice Yew** | The Shattered Crown | Glimmervault Spire |
+| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | **Gloamthorn Willow** | **Eclipseveil Cypress** | Evernight | Moonwhisper Shrine |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | **Suncrest Laurel** | **Empyrean Cypress** | Icarus' Promise | Seraph Crown |
 
-Legendary and Mythical ordinary species names remain OPEN across all six biomes. The Autumn Grove ordinary Secret species name also remains OPEN. D68 approves these ordinary Secret names: Woodland — **The Worldroot**; Sandstone Valley — **The Sunken Sun**; Crystal Peaks — **The Shattered Crown**; Twilight Forest — **Evernight**; Heaven's Garden — **Icarus' Promise**. **Tree of Life** remains reserved for the Heaven's Garden Colossal event variant and must not appear in the ordinary Secret roster. Colossal event trees are separate event content, not an ordinary rarity column.
+D68 approves the ordinary Secret names for Woodland (**The Worldroot**), Sandstone Valley (**The Sunken Sun**), Crystal Peaks (**The Shattered Crown**), Twilight Forest (**Evernight**) and Heaven's Garden (**Icarus' Promise**). D78 approves the six-biome Legendary and Mythical names and the Autumn Grove Secret name (**The Last Ember**), completing the ordinary species-name roster. **Tree of Life** remains reserved for the Heaven's Garden Colossal event variant and must not appear in the ordinary Secret roster. Colossal event trees are separate event content, not an ordinary rarity column.
+
+#### D78 — approved species concept identities
+
+| Biome | Rarity | Approved species name | Approved concept identity |
+|---|---|---|---|
+| Woodland | Legendary | **Thorncrown Oak** | Ancient oak with a broad crown of upward-reaching thorn-like branches and moss-heavy limbs. |
+| Woodland | Mythical | **Elderlight Yew** | Ancient yew with a tall sculptural trunk, arching roots and luminous foliage clusters. |
+| Autumn Grove | Legendary | **Copperflame Maple** | Broad maple with a flame-shaped canopy and layered copper-red foliage. |
+| Autumn Grove | Mythical | **Saffronveil Elm** | Towering elm with sweeping branches and layered curtains of golden-orange foliage. |
+| Autumn Grove | Secret | **The Last Ember** | Ancient fire-survivor tree with a dark trunk contrasted against a brilliant ember-colored crown. |
+| Sandstone Valley | Legendary | **Sirocco Acacia** | Wind-sculpted acacia with a broad uneven canopy and roots gripping exposed sandstone. |
+| Sandstone Valley | Mythical | **Sunspire Tamarisk** | Towering desert tree with multiple upward-reaching crowns and a sculptural trunk. |
+| Crystal Peaks | Legendary | **Facetspire Pine** | Pine with sharply defined tiered branches resembling naturally formed crystal spires. |
+| Crystal Peaks | Mythical | **Starlattice Yew** | Tree with intricate lattice-like branches and star-shaped crystalline structures throughout its crown. |
+| Twilight Forest | Legendary | **Gloamthorn Willow** | Twisted willow with arching branches, hanging foliage and thorn-like branch formations. |
+| Twilight Forest | Mythical | **Eclipseveil Cypress** | Towering cypress whose upper branches curve outward like a vast veil around its crown. |
+| Heaven's Garden | Legendary | **Suncrest Laurel** | Majestic laurel with a balanced radiant crown and upward-reaching branches. |
+| Heaven's Garden | Mythical | **Empyrean Cypress** | Graceful towering cypress with a tall silhouette and layered cloud-like upper branches. |
+
+The concept identity column records the approved high-level silhouette and theme direction, not final geometry, palette, materials, textures, effects, dimensions or production modelling instructions. Owner-appointed modelers retain visual-asset creation and execution under D38.
 
 ### 8.2 Visual standard by rarity
 
-Common: shared kit mesh per biome and low-cost ambient effects. Uncommon: shared base mesh with distinct canopy material and one small particle. Rare: unique silhouette and restrained glow/fall effects. Legendary and Mythical: visual/attribute/effect standards OPEN until owner content is supplied. Secret: the highest distinct rarity, with the strongest unique visual design, attributes/passive treatment and overall VFX package; exact species-specific design remains open. Colossal event trees use their separate approved event-hero model/stage treatment and are not Secret rarity.
+Common: shared kit mesh per biome and low-cost ambient effects. Uncommon: shared base mesh with distinct canopy material and one small particle. Rare: unique silhouette and restrained glow/fall effects. Legendary and Mythical: species names and high-level concept identities are APPROVED by D78; final model geometry, palette, materials, textures, attributes, effects and asset production remain owner/modeler work. Secret: the highest distinct rarity; five ordinary Secret names were approved by D68 and The Last Ember by D78, with its high-level concept identity approved; final species-specific models, attributes/passive treatment and VFX package remain owner/modeler production. Colossal event trees use their separate approved event-hero model/stage treatment and are not Secret rarity.
 
 ### 8.3 Items and progression
 Axes: Basic, Stone, Arcane, Obsidian, Supreme, Amber (final coin-only prices in §5.8). Hauling/speed: one integrated permanent six-level upgrade path; fixed 1-second haul interval; no separate Run Multiplier track. Exact six-level cost/output table is not yet present in the vault. Totems: six biome-specific hidden purchase points, not Equipment Shop stock. Four approved building placements: Axe Shop, Egg Shop, Speed Multiplier Shop, Equipment Shop. Shop UI is not approved. Starter bat and shovel remain free; plot includes fence, planting ground and Expand Plot signboard. Under D65, the owner/modeler placement schedule includes one seed-conversion machine in front of each plot/base (the existing D4 arrangement) and the corresponding hauling station on the opposite side of that machine. The first-session path uses these supplied assets; engineering binds systems only after the owner/modeler assets and interfaces are inspected. D36's earlier deferral is superseded only for these onboarding-required machines/stations. The four shop building placements remain approved by D53; shop UI is still not approved.
