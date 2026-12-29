@@ -141,7 +141,7 @@ When a carrier enters the lobby:
 
 Delivery does **not** directly award coins. It records the specimen's qualifying-returner provenance, but does not itself unlock the Tree Index; D67/D77 require that same returner to convert the specimen and place its branch in their own plot as a Pre-planted Branch. Species discovery is recorded at that transition, while each distinct mutation discovery is recorded when the mutation is applied during the Pre-planted Branch stage. Watering later closes the mutation window. A player who delivers a stolen specimen may qualify as its returner. First-discovery timestamps are recorded at the relevant server-confirmed event and do not erase when the specimen is later consumed or destroyed.
 
-### Lobby Stump Floor-Drop (Reciprocal Exchange) — APPROVED concept (D66); details set by D88
+### Lobby Stump Floor-Drop (Reciprocal Exchange) — APPROVED concept (D66); details set by D88 and D89
 
 After S6 automatically stores a delivered stump, its owner may voluntarily floor-drop that stored specimen as one public claimable object inside the safe lobby. Another player may claim that exact specimen into their inventory. Players can create a reciprocal item-for-item sequence by repeating separate one-item drops and claims. The game does not pair or match players, reserve the item for a named recipient or guarantee a return stump. This is a public handoff; another eligible lobby player may claim the object before an intended recipient, and the game does not guarantee recovery. Only already-Stored specimens may be dropped, so this cannot bypass the biome-to-lobby carry and S6 auto-storage.
 
@@ -149,30 +149,28 @@ The lobby handoff is not a bat-hit steal and does not count as a new stump deliv
 
 **Implementation boundary:** one unique specimen ID must move atomically from inventory to one lobby object and from that object to one claimant's inventory. A claim can succeed only once; never clone or duplicate a specimen. This remains a server-owned inventory/world-state transition. The game does not match separate stump drops or guarantee a return stump.
 
-#### Lobby floor-drop rules (D88, delegated 2026-12-30; resolves C52)
+#### Lobby floor-drop rules (D88, amended by D89 on 2026-12-30)
 
 **Player rules**
 - **Where:** on walkable lobby ground, about 4 studs in front of the owner. Not inside a plot and not within 8 studs of the entrance strip. No new map asset is needed.
-- **What:** one Stored stump at a time per player, with 10 seconds between drops.
-- **Warning:** every drop asks to confirm: "Anyone can take this. You may get nothing back." For Mythical, Secret and Colossal, the Drop button must be held for 2 seconds.
+- **Warning:** every drop asks to confirm: "Anyone can take this. It stays on the floor until someone does." For Mythical, Secret and Colossal, the Drop button must be held for 2 seconds.
 - **Label:** species, rarity, owner name, and Notorious if it has it.
-- **Take back:** the owner can take it back at any time before someone claims it.
-- **Claim:** any other player with a loaded profile, standing in the lobby within 8 studs, using a 1-second hold prompt. The first valid request wins; others see "Already claimed". At most one claim attempt per second per player. The stump goes straight into the claimer's Stored list.
-- **Lifetime:** 60 seconds, then the object disappears and the stump stays with its owner. The D60 biome lifetimes do not apply.
-- **Full inventory:** there is no stored-stump limit today, so this cannot happen. If a limit is approved later, a full claimer is refused and the owner keeps the stump.
-- **Disconnect or shutdown:** the object is removed. The stump has not left the owner's save.
-- **Credit:** a claim is not a theft, delivery, Notorious step, leaderboard point or Index unlock (D66, D67, D81).
+- **Retrieve (D89):** a ProximityPrompt is attached to the stump (E on a keyboard, press and hold on a phone). Any player within 8 studs, the owner included, holds it for **5 seconds**. Letting go or walking away restarts the hold. The stump goes straight into that player's Stored list.
+- **No time limit (D89):** an unclaimed stump stays on the floor until someone gets it or the server closes. It does not despawn or return by itself, even if the owner leaves.
+- **Server closes:** an unclaimed stump returns to its owner's Stored list.
+- **Limits:** one floor stump per owner in a server, and at most 24 in a server. A drop over the limit is refused; nothing is ever removed to make room.
+- **Full inventory:** there is no stored-stump limit today. If one is approved later, a full player is refused and the stump stays on the floor.
+- **Credit:** a retrieval is not a theft, delivery, Notorious step, leaderboard point or Index unlock (D66, D67, D81).
+- **Scope:** lobby floor-drops only. Stumps dropped in a biome keep the D60 timers.
 
-**Safe hand-off (server)**
-1. **Lock:** mark the owner's specimen `pendingTransfer` (transfer ID, claimer, time) and save. If the save is not confirmed within 10 seconds, unlock and cancel.
-2. **Grant:** add the specimen to the claimer, locked, and record the transfer ID in `receivedTransfers`; save. Unlock it once the save is confirmed. If not confirmed within 5 minutes, remove it from the claimer.
-3. **Finish:** delete the owner's copy and save. This happens only after step 2 is confirmed.
+**Server rules**
+1. **Drop:** remove the specimen from the owner's save and wait for the save to be confirmed; only then create the floor stump. If not confirmed within 10 seconds, put it back and cancel.
+2. **Hold check:** the server times the hold itself and accepts it only after 5 seconds (0.2-second tolerance), with the player still in range and their profile loaded. A client can fake a prompt trigger, so the client's hold is never trusted.
+3. **Retrieve:** the first valid hold wins. Remove the floor stump and add the specimen to that player in one step, then save at once. Add by specimen ID, so it can never be added twice.
+4. **Server close:** take every floor stump off the floor, then queue its return to the owner with `ProfileStore:MessageAsync`. The owner's message handler adds it once, by specimen ID.
 
-- **Recovery:** when the owner's profile loads, and every 60 seconds while a lock is pending, read the claimer's saved profile (read-only). Transfer ID found: delete the owner's copy. Not found and the lock is at least 10 minutes old: unlock. Otherwise, or if the read fails: stay locked.
-- A locked specimen cannot be dropped, converted or claimed. ConvertAll skips it.
-- `receivedTransfers` keeps the newest 1,000 entries.
-- **Known limit:** Roblox cannot save two players in one step. A claimer save delayed more than 10 minutes during a DataStore outage, or a log trimmed before the owner returns, could duplicate one stump. The order of the steps is chosen so a server crash does not lose one.
-- **Needed before adoption:** a versioned profile field for `pendingTransfer` and `receivedTransfers`, tested on isolated data, then a two-server LIVE test in the test place.
+- **Known limit:** floor stumps live in server memory. A server crash (not a normal shutdown), or a return message that fails during a DataStore outage, loses the stump. This design has no path that creates a second copy.
+- **Needed before adoption:** isolated-data tests, then a two-player LIVE test in the test place covering retrieval, owner leaving and server shutdown.
 
 
 

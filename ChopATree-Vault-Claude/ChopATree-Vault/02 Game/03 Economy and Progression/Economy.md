@@ -181,7 +181,7 @@ The lobby floor-drop is an item-transfer feature, not a coin market or formal tr
 - Another player can claim the same unique specimen into inventory; the game does not create a second copy.
 - Players may voluntarily repeat separate one-item drops/claims to reciprocate, but the game does not pair offers, guarantee the other side, show prices/fairness estimates, or provide market listings/escrow.
 - The handoff does not create coins, affect passive income directly, count as a fresh biome delivery, or count as theft/Notorious progress.
-- Lifetime, take-back, claim and recovery rules are set by D88 (Field 04). The system must be server-authoritative and duplicate-safe.
+- Retrieval (5-second hold), no-time-limit and server-close rules are set by D88 as amended by D89 (Field 04). The system must be server-authoritative and duplicate-safe.
 - This is an in-game specimen handoff. It does not create coins, a price, a listing, a matched offer or a guaranteed return item.
 
 ## 7. Item and price approval map

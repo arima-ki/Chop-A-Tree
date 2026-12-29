@@ -55,7 +55,7 @@ The guide's model estimate for an average player is approximately **45–130 sec
 - No visible words, letters, numbers, logos, plot plaques, expansion signboards or decorative writing anywhere in the map.
 - The spawn faces the natural entrance opening and first-biome route. The exact transform and line of sight are measured and shown in the new Blender blockout, not copied from either retired GLB.
 - The lobby is a **bat-safe zone**. A player inside cannot be hit by a bat; entering a valid biome ends lobby immunity immediately.
-- Lobby entry remains the automatic stump-delivery boundary: a carrier entering the lobby has the stump stored by the server without another button or prompt. D66 approves a separate voluntary public floor-drop/claim concept for already-Stored specimens; its rules are set by D88. It does not replace automatic S6 delivery or transfer Tree Index eligibility.
+- Lobby entry remains the automatic stump-delivery boundary: a carrier entering the lobby has the stump stored by the server without another button or prompt. D66 approves a separate voluntary public floor-drop/claim concept for already-Stored specimens; its rules are set by D88 and D89. It does not replace automatic S6 delivery or transfer Tree Index eligibility.
 
 ### Route from lobby to biomes
 
