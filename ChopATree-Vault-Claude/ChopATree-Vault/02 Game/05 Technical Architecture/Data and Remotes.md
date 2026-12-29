@@ -6,13 +6,13 @@ tags:
   - security
 created: 2026-12-12
 updated: 2026-12-29
-authority: Nugget Concept Master Guide v1.4; Decisions D60-D67, D77, D77
+authority: Steal a Stump Master Guide v1.5; Decisions D60-D67, D77, D79
 ---
 
 # Data and Remotes
 
 > [!important] Current authority
-> This note records logical data/remote contracts. It is not evidence that the fields, remotes or systems exist in the current Roblox place. Master Guide v1.4 and Decisions D39–D77 control design intent. Inspect the actual profile schema and Net implementation before making code changes or migrations.
+> This note records logical data/remote contracts. It is not evidence that the fields, remotes or systems exist in the current Roblox place. Master Guide v1.5 and Decisions D39–D79 control design intent. Inspect the actual profile schema and Net implementation before making code changes or migrations.
 
 ## Server rules
 

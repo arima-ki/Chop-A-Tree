@@ -7,7 +7,7 @@ tags: [development, gameplay, tree-growth, silhouette-roll, persistence, datasto
 created: 2026-12-29
 updated: 2026-12-29
 status: OWNER-APPROVED DESIGN — READY TO IMPLEMENT; implementation unverified
-authority: Owner D77/C58-C60; Master Guide v1.4; Field 05; Data and Remotes
+authority: Owner D77/C58-C60; Master Guide v1.5; Field 05; Data and Remotes
 ---
 
 # D77 C58-C60 — Tree Growth Roll, Shovel and Persistence Contract

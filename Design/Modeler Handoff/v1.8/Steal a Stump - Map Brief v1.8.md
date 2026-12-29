@@ -1,6 +1,6 @@
 # Steal a Stump: Map Brief v1.8
 
-**Date:** 28 December 2026. **Replaces:** v1.7. **Authority:** Master Guide v1.4 and Decisions D34–D72. If this brief and the Guide disagree, the Guide wins; tell the owner.
+**Date:** 28 December 2026. **Replaces:** v1.7. **Authority:** Master Guide v1.5 and Decisions D34–D79. If this brief and the Guide disagree, the Guide wins; tell the owner.
 
 **Words used here:** CONFIRMED = decided by the owner. TEST VALUE = a starting number for the blockout, expected to change. OPEN = not decided; do not guess.
 

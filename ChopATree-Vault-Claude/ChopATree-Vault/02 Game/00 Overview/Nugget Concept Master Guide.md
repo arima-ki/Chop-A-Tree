@@ -1,5 +1,5 @@
 ---
-title: Nugget Concept Master Guide
+title: Steal a Stump Master Guide
 tags:
   - game
   - master-guide
@@ -9,7 +9,7 @@ created: 2026-12-15
 updated: 2026-12-29
 revision: D79 — Steal a Stump / Branch identity
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner decisions D1-D55, D59-D78; owner-delegated decisions D56-D58 and D63-D64; D70 expansion-price calculation candidate through 2026-12-29
+source: owner decisions D1-D55, D59-D79; owner-delegated decisions D56-D58 and D63-D64; D70 expansion-price calculation candidate through 2026-12-29
 ---
 
 # Steal a Stump: Master Guide v1.5
@@ -43,7 +43,7 @@ Only this guide is the current design authority. Do not use older Master Guide v
 
 **D79 planting identity.** The plantable item is a **Branch**: a prepared, viable branch cutting that represents the same unique tree specimen carried home as a stump. The existing converter produces one Branch from one delivered stump in 3 seconds in the background. The Branch inherits the specimen's exact species, biome, rarity, mutations, unique identity and qualifying-returner provenance. No second specimen, random species selection, extra crafting step, new reward, probability change or economy change is introduced. The owner/modelers supply the Branch and Branch Converter visual assets; this guide does not prescribe geometry, palette, materials or animation. All D77/C58-C60 behavior is unchanged.
 
-**Placeholder title:** Steal a Stump. Roblox, PC and mobile, 6 players per server (D35).
+**Official title:** Steal a Stump. Roblox, PC and mobile, 6 players per server (D35).
 
 **The hook.** Race the server to rare trees, compete for the physical stump, carry it home, convert it to a Branch, hold it in the Pre-planted Branch stage, and water it to begin growth and passive income. Other players' planted trees make rarity and income progress visible; the Tree Index records discoveries. Colossal events add shared spectacle around this extraction loop. D25's earlier one-hero framing is historical and superseded by D64.
 
@@ -59,7 +59,7 @@ Only this guide is the current design authority. Do not use older Master Guide v
 | COMPETE | Damage race, then bat fights over the stump | S3, S5 |
 | EXTRACT | The tree falls and the stump drops | S3, S4 |
 | SECURE | Carry the stump across the lobby boundary | S4, S6 |
-| GROW | Branch Converter, place as a Pre-planted Branch, manage mutations and Branch-age luck, water to begin growth, then earn income per second | S7, S8, S10 |
+| GROW | Branch Converter, place as a Pre-planted Branch, manage mutations and Branch Luck, water to begin growth, then earn income per second | S7, S8, S10 |
 | DISCOVER | Index entries and global boards | S16, S17 |
 | UPGRADE | Axes, training, totems, expansion | S11, S13, S14 |
 | DISCOVER MORE | Mutations, species, events, seasons | S15, S18 |

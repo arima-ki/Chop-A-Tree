@@ -7,13 +7,13 @@ tags:
   - reconciliation
 created: 2026-12-12
 updated: 2026-12-29
-authority: Nugget Concept Master Guide v1.4 and Decisions D39-D78
+authority: Steal a Stump Master Guide v1.5 and Decisions D39-D79
 ---
 
 # Conflicts and Superseded
 
 > [!important] Active authority
-> [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole active Master Guide. [[Decisions]] records owner-approved changes. Supporting notes must match these records. Retired guide versions and the v0.3 PDF are not active design inputs.
+> [[02 Game/00 Overview/Nugget Concept Master Guide|Steal a Stump Master Guide v1.5]] is the sole active Master Guide. [[Decisions]] records owner-approved changes. Supporting notes must match these records. Retired guide versions and the v0.3 PDF are not active design inputs.
 
 ## 1. Rules for resolving conflicts
 
@@ -53,7 +53,7 @@ Important new supersessions:
 
 ## 4. Resolved conflicts and current open dependencies — 2026-12-27
 
-The IDs below are retained for traceability. **RESOLVED** means the design rule is settled; implementation, map fit, tests or account access may still be unverified. **OPEN** means the design or required numeric input is genuinely absent. **DRAFT** means a proposal only. D77 supersedes the former planting-time size roll and bottom-to-top layered-slice growth direction.
+The IDs below are retained for traceability. **RESOLVED** means the design rule is settled; implementation, map fit, tests or account access may still be unverified. **OPEN** means the design or required numeric input is genuinely absent. **DRAFT** means a proposal only. D77 supersedes the former planting-time size roll and bottom-to-top layered-slice growth direction; D79 changes the plantable-item identity to Branch without changing D77 behavior.
 
 | ID | Topic | Current status | Current disposition / remaining work |
 |---|---|---|---|
@@ -99,14 +99,13 @@ The IDs below are retained for traceability. **RESOLVED** means the design rule 
 | C59 | Pre-planted Branch removal | RESOLVED / OWNER-APPROVED under D77 (2026-12-29) | Shovel may permanently destroy a PrePlanted Branch or Growing tree. No branch, stump, coins, refund, rollback or restoration. Removed specimen frees plot capacity; Tree Index history persists; specimen ID is never reused. Watering is locked against shovel removal. WaterBranch and shovel requests race by first durable state transition: committed shovel first rejects WaterBranch; committed Watering first rejects shovel. Server saves removal through the existing profile writer before success acknowledgement. Failure/ambiguous save is not acknowledged; retry is idempotent. No production player data or migration implied. |
 | C60 | Branch Luck connected-time accounting, profile saving and crash recovery | OWNER-APPROVED / READY TO IMPLEMENT under D77 (2026-12-29); code/schema unverified | Logical per-specimen saved state: Stage; OnlineSeconds; actual OfflineSecondsCredited capped at 28,800; LastCheckpointAtUnix; during Watering AcceptedAtUnix, LockedLuckValue, LockedLuckSource, RolledSize; GrowingStartedAtUnix. A Ready/session-locked profile accrues online time; idle counts and each PrePlanted Branch accrues independently. Clean leave flushes/checkpoints online time. Rejoin credits elapsed time since the last successful checkpoint as offline, at 30% formula rate and within remaining 8-hour allowance. Unknown uncheckpointed crash gap is conservatively offline. No client clock/time/luck. Use existing single session-locked profile writer only; staggered dirty-gated autosave, existing save-soon on Watering/result/Growing/shovel transitions, leave release and parallel BindToClose. No per-second writes/new DataStore. Watering mutation lock + one roll must be durably saved before presentation/ack; recovery goes straight to Growing from stored result, no reroll/reel replay. Shovel removal is acknowledged only after durable save; ambiguous writes retry same operation idempotently and cannot resurrect destruction. Inspect actual schema/inventory service before code, map logical fields to physical schema and add an additive versioned migration only if required. Isolated tests only; implementation/runtime remain unverified. |
 | C61 | Colossal income and mutation balance after watering-time size roll | OPEN balance gate under D77 | D77 removes locked Gigantic size and the old fixed final factors ×37.5/×40.625/×43.75/×46.875/×50/×53.125. Colossal base-income multipliers and Celestial ×2.50 remain; size uses the D77 size table and Branch Luck. The expected factor before additional mutations ranges from ×8.814 to ×15.047 for Tree of Life depending on Branch Luck. Ordinary Common-to-Secret mutation multipliers do not define Colossal mutation-income values. Build a separate simulation for all six Colossal variants, Branch Luck values, size results and each eligible Colossal mutation before any new Colossal mutation-income value or compensating base-rate change is approved. Do not reuse the old locked-Gigantic payout assumptions. |
+| C62 | Plantable-item identity and conversion model | RESOLVED by D79 | The current plantable item is Branch, a prepared viable branch cutting representing the same unique specimen carried home as a stump. The Branch Converter preserves the existing one-to-one, 3-second background conversion and all D77 behavior. Model/asset delivery is owner/modeler work. Current v80 implementation remains pre-D79 and requires exact-source inspection plus isolated, versioned profile migration before runtime adoption. |
 
 ## 5. Reconciliation rules for supporting notes
 
 - Keep supporting notes short enough to avoid becoming competing master specifications.
-- Each supporting note must link to Master Guide v1.4 and state its own scope.
+- Each supporting note must link to Master Guide v1.5 and state its own scope.
 - If a note repeats a number, copy it exactly from the Master Guide/Economy and include its approval status.
 - If a value is absent, label it OPEN; do not preserve an outdated table as if it were current.
 - Historical Phase 0/Phase 1 test reports keep their original dates and evidence labels. Do not rewrite past test results to reflect new design decisions.
 - Design approval, code implementation, saving, publishing and test verification remain separate states.
-
-| C62 | Plantable-item identity and conversion model | RESOLVED by D79 | The current plantable item is Branch, a prepared viable branch cutting representing the same unique specimen carried home as a stump. The Branch Converter preserves the existing one-to-one, 3-second background conversion and all D77 behavior. Model/asset delivery is owner/modeler work. Current v80 implementation remains pre-D79 and requires exact-source inspection plus isolated, versioned profile migration before runtime adoption. |

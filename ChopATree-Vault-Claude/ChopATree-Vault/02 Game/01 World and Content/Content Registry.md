@@ -6,13 +6,13 @@ tags:
   - assets
 created: 2026-12-12
 updated: 2026-12-29
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D78
+authority: Steal a Stump Master Guide v1.5; owner decisions D39-D79
 ---
 
 # Content Registry
 
 > [!important] Current authority
-> [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] governs all design rules. This registry tracks content identity and asset state. A named or approved asset requirement is not evidence that an asset has been created, imported, integrated or verified.
+> [[02 Game/00 Overview/Nugget Concept Master Guide|Steal a Stump Master Guide v1.5]] governs all design rules. This registry tracks content identity and asset state. A named or approved asset requirement is not evidence that an asset has been created, imported, integrated or verified.
 
 ## Status vocabulary
 

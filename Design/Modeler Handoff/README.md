@@ -4,7 +4,7 @@ tags: [modeler, asset-handoff, references, world, trees, mobile]
 created: 2026-12-27
 updated: 2026-12-29
 status: PRELIMINARY — reference inventory and handoff routing; asset inputs remain incomplete
-authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68, D71, D77/C58-C60; Map Brief v1.8 (D72)
+authority: Steal a Stump Master Guide v1.5; owner decisions D38, D53, D65, D68, D71, D77/C58-C60; Map Brief v1.8 (D72)
 ---
 
 # Steal a Stump — Modeler Handoff
@@ -14,7 +14,7 @@ authority: Nugget Concept Master Guide v1.4; owner decisions D38, D53, D65, D68,
 
 ## 1. Read in this order
 
-1. [Nugget Concept Master Guide v1.4](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/00%20Overview/Nugget%20Concept%20Master%20Guide.md) — single active game-design authority.
+1. [Steal a Stump Master Guide v1.5](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/00%20Overview/Nugget%20Concept%20Master%20Guide.md) — single active game-design authority.
 2. [Field 02 — Biomes](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/02%20Biomes.md) — six-biome order, ordinary species roster, spawn and event-area requirements.
 3. [Field 03 — Trees and Specimens](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/03%20Trees%20and%20Specimens.md) — rarity, tree data and footprint targets.
 4. [Field 05 — Plots and Growth](../../ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/05%20Plots%20and%20Growth.md) — free-placement Branch placement, 3-second conversion, Pre-planted Branch, Watering Pot and watering-triggered growth presentation; the old bottom-up layered-slice direction is rejected by D77.
