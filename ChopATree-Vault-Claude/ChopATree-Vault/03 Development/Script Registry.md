@@ -1,12 +1,14 @@
-> [!important] 2026-12-29 — D77 design status; implementation not verified
-> Current design requires one fixed Watering Pot per player on join and the Pre-planted Seed → Watering Pot → Growing lifecycle. The previous planting-time size roll and bottom-to-top layered-slice growth design are superseded. Species Index records on Pre-planted Seed placement; mutation Index records on each mutation applied during that stage.
+> [!important] 2026-12-29 — D77 design contract; implementation not verified
+> The approved lifecycle is stump conversion → Pre-planted Seed → Watering Pot → 2.0-second pour presentation target → Growing. Each player receives one permanent reusable Watering Pot. Seed Luck starts ×1.10, credits connected online profile-loaded time at 100% and offline time at 30% up to 8 hours per seed, and caps at ×4.20 / 9 active-equivalent hours. Mutation acquisition ends when WaterSeed is accepted; size rolls once and is persisted before Growing.
 >
-> **Code/source status:** This is a design update only. It does not prove Watering Pot inventory grants, a WaterSeed remote, profile persistence, time-luck calculation, mutation targeting, size rolls, growth presentation or income handling exist in the current Rustudio place. Inspect current scripts, remotes, dependencies and profile schema before implementation. Do not treat the archived D69 PlantingService snapshot as current runtime evidence.
+> **Code/source status:** documentation only. This does not prove Pot entitlement, WaterSeed remote, save fields, online/offline accounting, mutation service, size roll or growth presentation exist in the current Rustudio place. Inspect current source, dependencies, remotes and profile schema before implementation. Never use production player data for tests.
 >
-> **Open design inputs:** Pot reuse/refill/capacity/cooldown/equip; time-luck formula/cap; Colossal compatibility; mutation target selection; size presentation labels/timing; pre-grown shovel behavior and income-start timing.
+> **Open implementation gates:** profile schema and save/rejoin accounting (C60); exact client/server Pot selection and water-pour event binding; modeler-supplied Pot, water VFX and growth reveal; C58 announcement-label/growth-animation mapping; C59 Pre-planted shovel removal; C61 Colossal mutation-income mapping and payout simulation.
 >
 > ---
 >
+
+
 > [!important] 2026-12-27 — D66/D67 design-only status
 > **Lobby Stump Floor-Drop (Reciprocal Exchange, D66):** the design allows a player to floor-drop one stump already stored by S6 and another eligible lobby player to claim that same specimen. Exact drop/claim lifecycle requirements remain OPEN under C52. This is not implemented by this documentation change.
 >
