@@ -761,14 +761,14 @@ For a first-time player, the intended path is:
 2. Show the starter Basic Axe (the wooden starter axe), the free bat and inventory HUD immediately. Highlight the Axe slot until the player selects it and the server confirms that the axe is equipped.
 3. Show one world pointer to an available tree in Woodland. The player must complete the first chop rather than being given a free specimen.
 4. Guide the player to pick up and carry the stump into the lobby. The existing S6 rule automatically stores it on lobby entry.
-5. Guide the player to their assigned plot, the seed-conversion machine, and the first planting. The existing stump-to-seed conversion duration remains 3 seconds. Complete onboarding only after the server confirms the planted tree.
-6. After planting, make the hauling station the first optional exploration prompt. It is positioned on the opposite side of the seed-conversion machine. The four shops, Tree Index and Pet Index should be discovered through optional contextual tips, not a mandatory tour.
+5. Guide the player to their assigned plot and seed-conversion machine. The existing stump-to-seed conversion remains 3 seconds. Place the seed as a Pre-planted Seed; it does not automatically grow or earn income. Show its tree name, rarity, mutations and Seed Luck.
+6. Show the one permanent reusable Watering Pot in inventory and guide the player to equip it and tap/click the Pre-planted Seed. The server closes mutation eligibility, captures the highest applicable luck source and stores one size roll. Play the initial 2.0-second water-pour presentation target; after it completes, the specimen enters Growing and passive income begins. Complete onboarding only after the server confirms this Growing transition. The hauling station then becomes the first optional exploration prompt, positioned on the opposite side of the seed-conversion machine. The four shops, Tree Index and Pet Index remain optional contextual discoveries.
 
 Use one objective and one pointer at a time. The first meaningful reward should arrive within the first 60 seconds. Completing the entire chop-to-plant path within 60 seconds is a target to validate against real route length, tree availability and mobile playtests; do not claim it is achieved until measured. A new-player first tree must be reliably available without silently creating a second copy or bypassing normal server authority. Tutorial save/resume/skip behavior and exact first-target availability are implementation specifications still to be completed.
 
 **Social progression:** other players' planted trees should provide visible status. Visitors should be able to identify a planted tree's rarity and inspect its truthful, server-calculated passive income per second. This uses the existing planted-tree/plot system; it does not reintroduce D59 physical pedestals. The exact in-world inspection presentation remains to be specified and approved. The display is actual game income, not an invented trade price or guaranteed exchange value.
 
-**D66/D67 follow-on rules:** D66 approves the public lobby floor-drop/claim sequence described under S6; players may repeat separate handoffs, but the game does not match the exchange or guarantee a return item. C52 keeps the detailed drop/claim lifecycle and player-facing warning open. D67 makes confirmed planting by the original qualifying returner the Tree Index trigger; a floor-drop claimant receives no Index credit from that specimen. The guaranteed/boosted Large/Gigantic first-plant bonus remains OPEN under C50, and existing size odds remain active.
+**D66/D67/D77 follow-on rules:** D66 approves the public lobby floor-drop/claim sequence described under S6; players may repeat separate handoffs, but the game does not match the exchange or guarantee a return item. C52 keeps detailed drop/claim behavior open. D77 updates D67's discovery timing: species discovery occurs when the qualifying returner places the seed as Pre-planted Seed, and each distinct mutation is recorded when applied during that stage. A floor-drop claimant receives no Index credit. D77 moves the size roll to Watering Pot use but does not approve a first-tree Large/Gigantic guarantee or boosted odds; C50 remains open.
 
 ## 10. Growth and live operations
 
@@ -931,7 +931,7 @@ D34–D38 remain active only to the extent not superseded: six fixed plots, six-
 | Legendary/Mythical ordinary tree names; Autumn Grove Secret | OPEN owner-led production | Do not invent names/assets. |
 | First-session onboarding | APPROVED by D65 | Target availability, tutorial persistence and implementation remain to be verified. |
 | Lobby stump floor-drop / player trading | APPROVED concept (D66); lifecycle OPEN under C52 | No pet trading is approved. |
-| First planted tree Large/Gigantic bonus | OPEN proposal (C50) | Do not guarantee a size until approved. |
+| First planted tree Large/Gigantic bonus | OPEN proposal (C50) | D77 moves the ordinary size roll to watering but does not guarantee or boost the first tree's size. Keep normal odds until a separate precise approval. |
 | Runtime implementation and verification | Separate development status | Design approval is not implementation or test evidence. |
 
 ### D77 proposal — pending owner approval (2026-12-28; not active)
