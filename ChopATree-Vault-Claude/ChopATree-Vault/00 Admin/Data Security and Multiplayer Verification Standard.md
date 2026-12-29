@@ -1,7 +1,7 @@
 # Data, Security and Multiplayer Verification Standard
 
 **Status:** Project-specific engineering standard  
-**Scope:** Chop A Tree development and test environments  
+**Scope:** Steal a Stump development and test environments  
 **Authority:** Subordinate to the Nugget Concept Master Guide, Approved Decisions and current owner instructions.  
 **Source basis:** Reviewed external AI Agent Knowledge references in Data and Persistence, Anti-Exploit and Security, Multiplayer Services, Gameplay Systems, and Performance Testing. API limits and platform-specific facts must be rechecked against current Roblox documentation before implementation.
 
@@ -190,7 +190,7 @@ Do not collect player information that the game does not need. Keep secrets outs
 
 The external reference contains a detailed two-profile trade design. Its general lessons are useful: server-owned offers, stable item UIDs, versioned offers, shared inventory locks, idempotent operation IDs, explicit transaction states and recovery journals.
 
-However, player trading, gifting, auctions and cross-server transfers are not currently approved Chop A Tree features. Do not implement them or add UI for them without an explicit product decision. If approved later, design the transaction protocol before writing code; a single DataStore cannot atomically commit two different player keys.
+However, player trading, gifting, auctions and cross-server transfers are not currently approved Steal a Stump features. Do not implement them or add UI for them without an explicit product decision. If approved later, design the transaction protocol before writing code; a single DataStore cannot atomically commit two different player keys.
 
 
 ## 14. Duplication and rollback invariants
@@ -203,7 +203,7 @@ Every inventory mutation must preserve a unique-item invariant:
 - Retries return the prior result rather than re-granting.
 - A failed rollback must not mint value. If the player has already spent proceeds, do not restore the sold item while retaining the proceeds.
 
-For Chop A Tree, this applies to axes, pets, seeds, stumps, inventory entries and any future unique collectibles. It does not approve player trading or gifting.
+For Steal a Stump, this applies to axes, pets, seeds, stumps, inventory entries and any future unique collectibles. It does not approve player trading or gifting.
 
 Required negative-path tests include:
 - Two requests for the same item at nearly the same time.

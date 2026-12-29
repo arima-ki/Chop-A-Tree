@@ -86,7 +86,7 @@ Treat the HUD as one coordinated layout, not independent features placing contro
 - Check overlap at multiple real viewport aspect ratios and safe-area configurations.
 - Re-run the full layout check whenever a new persistent HUD element is introduced.
 
-The external reference's zero-overlap target across five viewports is a useful acceptance concept, not evidence that Chop A Tree has passed it. Record our own viewport set and evidence.
+The external reference's zero-overlap target across five viewports is a useful acceptance concept, not evidence that Steal a Stump has passed it. Record our own viewport set and evidence.
 
 ## 10. Input modes and touch gestures
 
