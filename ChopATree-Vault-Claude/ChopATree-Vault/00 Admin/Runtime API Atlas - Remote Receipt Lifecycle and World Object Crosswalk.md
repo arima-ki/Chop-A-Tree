@@ -1,6 +1,6 @@
 # Runtime API Atlas — Remote, Receipt, Lifecycle and World-Object Crosswalk
 
-**Status:** Original Chop A Tree application notes from a selected deep-review batch of the owner-provided API and Concept Atlas. This is not a copy of the source notes.
+**Status:** Original Steal a Stump application notes from a selected deep-review batch of the owner-provided API and Concept Atlas. This is not a copy of the source notes.
 
 ## Source notes reviewed
 
@@ -23,7 +23,7 @@ The source atlas is dated in places to an October 2026 API snapshot. Verify vers
 
 Use `RemoteEvent` for asynchronous client/server requests and server-to-client notifications. Treat every client payload as untrusted.
 
-For Chop A Tree requests (chop, pickup, drop, store, steal, shop purchase, equip, upgrade), the server must validate:
+For Steal a Stump requests (chop, pickup, drop, store, steal, shop purchase, equip, upgrade), the server must validate:
 - Player identity from the remote's supplied `player` argument, never from a client-supplied user ID.
 - Argument types and structure; reject unexpected instances and oversized strings/tables.
 - Finite numeric values and domain-specific bounds.
@@ -57,7 +57,7 @@ Prefer RemoteEvents plus explicit request IDs/response messages for asynchronous
 
 ## 3. Profile libraries and DataStore ownership
 
-A profile library such as ProfileStore is a wrapper around DataStore operations that adds profile/session ownership and save lifecycle behavior. Its presence in the atlas is not proof it is installed in Chop A Tree.
+A profile library such as ProfileStore is a wrapper around DataStore operations that adds profile/session ownership and save lifecycle behavior. Its presence in the atlas is not proof it is installed in Steal a Stump.
 
 Before using or changing a profile library:
 1. Inspect the current project for its actual dependency, version, initialization and callers.
@@ -80,7 +80,7 @@ These are complementary lifecycle paths, not independent permission to write the
 - Save multiple independent profiles concurrently within a bounded shutdown deadline rather than serially waiting on every player.
 - A shutdown hook has a finite platform time window. It cannot guarantee recovery from every crash or forced termination.
 
-**Chop A Tree application:** profile lifecycle must cover coins, inventory, owned axes, pets, upgrades, plots and other persisted progression. A test that only exercises a mock profile does not prove actual DataStore/session behavior.
+**Steal a Stump application:** profile lifecycle must cover coins, inventory, owned axes, pets, upgrades, plots and other persisted progression. A test that only exercises a mock profile does not prove actual DataStore/session behavior.
 
 ## 5. HttpService and external requests
 
@@ -114,7 +114,7 @@ Network ownership affects who simulates an unanchored physics assembly. It is no
 - A client-owned character or assembly can report physics/touch outcomes that the server must not trust blindly.
 - Validate gameplay-critical interactions independently: server-side range, state, target, line of sight, and legal movement checks as applicable.
 
-**Chop A Tree application:** stump carrying, bat hits, tree interaction, and any physics-driven object need a deliberate ownership policy. A weld or touch event alone does not prove a legitimate interaction.
+**Steal a Stump application:** stump carrying, bat hits, tree interaction, and any physics-driven object need a deliberate ownership policy. A weld or touch event alone does not prove a legitimate interaction.
 
 ## 8. Review checklist
 
@@ -134,4 +134,4 @@ Network ownership affects who simulates an unanchored physics assembly. It is no
 
 ## Limits
 
-This crosswalk documents review requirements. It does not establish that the corresponding systems are present in the current Chop A Tree place, nor that any runtime or live-platform test has passed. No production data, place, monetization, external service, or asset was modified.
+This crosswalk documents review requirements. It does not establish that the corresponding systems are present in the current Steal a Stump place, nor that any runtime or live-platform test has passed. No production data, place, monetization, external service, or asset was modified.
