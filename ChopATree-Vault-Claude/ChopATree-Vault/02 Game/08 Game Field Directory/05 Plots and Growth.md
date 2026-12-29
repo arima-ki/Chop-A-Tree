@@ -1,14 +1,14 @@
 ---
-title: Field Specification - Plots, Pre-planted Seeds and Growth
-tags: [game, field, plots, planting, growth, income, seeds]
+title: Field Specification - Plots, Branches and Growth
+tags: [game, field, plots, planting, growth, income, branches]
 updated: 2026-12-29
-authority: Master Guide v1.4; Decisions D28, D36, D56, D58, D65, D69, D77; owner clarifications
+authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79; owner clarifications
 ---
 
 # Field 05 — Plots and Growth
 
 > [!important] Purpose
-> This page defines plot capacity, free-placement seed placement, seed conversion, the Pre-planted Seed stage, Watering Pot rules, watering-time size rolls, tree growth presentation, shovel behavior, income generation and offline credit. D77 supersedes the former planting-time size roll and bottom-up layered growth direction. The values are the design specification; the implementation and actual map connections must be verified separately.
+> This page defines plot capacity, free-placement Branch placement, Branch conversion, the Pre-planted Branch stage, Watering Pot rules, watering-time size rolls, tree growth presentation, shovel behavior, income generation and offline credit. D79 changes the plantable item's identity and supplied model only; all D77/C58-C60 behavior and values remain unchanged. D77 supersedes the former planting-time size roll and bottom-up layered growth direction. The values are the design specification; the implementation and actual map connections must be verified separately.
 
 ## 1. Plot ownership and starting capacity
 
@@ -60,35 +60,35 @@ The previous 3,000,000 × 1.9^n formula is superseded. This schedule does not im
 
 The existing profile field `plot.expansion` already stores the expansion level. Its schema compatibility must be preserved; the current gameplay limit is 8.
 
-## 2. Seed placement and the Pre-planted Seed stage
+## 2. Branch placement and the Pre-planted Branch stage
 
 - Planting remains **free placement** on any clear valid ground within the player's own plot; there are no fixed planting pads.
-- The server validates plot ownership, seed ownership, reach, capacity, bounds and clear ground.
-- Successful placement creates a **Pre-planted Seed**. It does not start growth or passive income.
-- Its compact in-world HUD/card shows **tree name, rarity, acquired mutations and current Seed Luck multiplier**. The uploaded game screenshot is an information-hierarchy reference only; do not copy its egg odds, XP/level fields, art or layout.
-- The stage persists across sessions. Seed Luck starts at **×1.10** and rises with cumulative connected online time while the player's profile is loaded in a live server. Online idle time counts; no movement/input detector is required.
-- Offline time contributes at 30% of the online rate, capped at 8 cumulative offline hours per specimen. Active-equivalent time caps at 9 hours. Seed Luck never decays, resets or expires.
+- The server validates plot ownership, branch ownership, reach, capacity, bounds and clear ground.
+- Successful placement creates a **Pre-planted Branch**. It does not start growth or passive income.
+- Its compact in-world HUD/card shows **tree name, rarity, acquired mutations and current Branch Luck multiplier**. The uploaded game screenshot is an information-hierarchy reference only; do not copy its egg odds, XP/level fields, art or layout.
+- The stage persists across sessions. Branch Luck starts at **×1.10** and rises with cumulative connected online time while the player's profile is loaded in a live server. Online idle time counts; no movement/input detector is required.
+- Offline time contributes at 30% of the online rate, capped at 8 cumulative offline hours per specimen. Active-equivalent time caps at 9 hours. Branch Luck never decays, resets or expires.
 - Mutations can be applied only while the specimen is Pre-planted. Multiple distinct mutation types may accumulate, but each type counts once.
-- Weather and pet mutation effects may target eligible Pre-planted Seeds only while a live server is processing the event/check. Growing trees cannot be mutated. Missed offline weather/pet checks are not replayed on rejoin; only reduced-rate offline Seed Luck advances.
-- **Species Tree Index discovery** is recorded when the qualifying returner places the converted seed into Pre-planted Seed. **Mutation Index discovery** is recorded when each distinct mutation is successfully applied during that stage. Watering ends mutation acquisition.
+- Weather and pet mutation effects may target eligible Pre-planted Branches only while a live server is processing the event/check. Growing trees cannot be mutated. Missed offline weather/pet checks are not replayed on rejoin; only reduced-rate offline Branch Luck advances.
+- **Species Tree Index discovery** is recorded when the qualifying returner places the converted Branch into Pre-planted Branch. **Mutation Index discovery** is recorded when each distinct mutation is successfully applied during that stage. Watering ends mutation acquisition.
 - A claimant of an exchanged specimen may place and grow it for normal gameplay, but does not inherit the original qualifying-returner identity or Tree Index eligibility.
-- Whether a Pre-planted Seed can be removed by the shovel remains OPEN under C59.
+- Whether a Pre-planted Branch can be removed by the shovel remains OPEN under C59.
 
-### Seed Luck formula (D77 — APPROVED)
+### Branch Luck formula (D77, terminology amended by D79 — APPROVED)
 
 Let A be cumulative **connected online minutes** while the specimen is Pre-planted and the player's profile is loaded in a live game server. This deliberately counts online idle time; the design rewards being in-game while waiting and does not require movement or repeated button presses. Let O be cumulative disconnected/offline minutes during the same stage, capped at 480 minutes (8 hours) per specimen.
 
 T = min(540, A + 0.30 × min(O, 480))
 
-T is active-equivalent time in minutes. Seed Luck is continuous, with diminishing growth rates:
+T is active-equivalent time in minutes. Branch Luck is continuous, with diminishing growth rates:
 
-0 ≤ T ≤ 20:   L_seed = 1.10 + 0.015 × T
-20 < T ≤ 60:  L_seed = 1.40 + 0.0125 × (T − 20)
-60 < T ≤ 540: L_seed = 1.90 + (2.30 / 480) × (T − 60)
+0 ≤ T ≤ 20:   L_branch = 1.10 + 0.015 × T
+20 < T ≤ 60:  L_branch = 1.40 + 0.0125 × (T − 20)
+60 < T ≤ 540: L_branch = 1.90 + (2.30 / 480) × (T − 60)
 
-L_seed is capped at ×4.20.
+L_branch is capped at ×4.20.
 
-| Example | A online min | O offline min | T | Seed Luck |
+| Example | A online min | O offline min | T | Branch Luck |
 |---|---:|---:|---:|---:|
 | Just placed | 0 | 0 | 0 | ×1.10 |
 | 20 min online | 20 | 0 | 20 | ×1.40 |
@@ -100,7 +100,7 @@ L_seed is capped at ×4.20.
 | 9 h online | 540 | 0 | 540 | ×4.20 |
 | 24 h offline | 0 | 480 credited | 144 | ×2.30 |
 
-The offline allowance is cumulative per seed and cannot refresh on rejoin. Online minutes accumulate across sessions. Seed Luck never decays or resets. The displayed value is rounded to two decimals; the server uses full precision. The client never supplies elapsed time or luck. C60 approves the logical persisted fields (OnlineSeconds, actual OfflineSecondsCredited capped at 28,800, LastCheckpointAtUnix and the saved Watering roll fields), conservative offline treatment of an unknown crash gap, and the existing session-locked writer/save strategy. Before code, inspect the actual ProfileSchema/ProfileStore and map these logical fields to the real schema; use an additive versioned migration only if the inspected schema requires it.
+The offline allowance is cumulative per branch and cannot refresh on rejoin. Online minutes accumulate across sessions. Branch Luck never decays or resets. The displayed value is rounded to two decimals; the server uses full precision. The client never supplies elapsed time or luck. C60 keeps the existing internal logical persistence namespace `SeedLuck` (OnlineSeconds, actual OfflineSecondsCredited capped at 28,800, LastCheckpointAtUnix and the saved Watering roll fields); the player-facing label is Branch Luck, conservative offline treatment of an unknown crash gap, and the existing session-locked writer/save strategy. Before code, inspect the actual ProfileSchema/ProfileStore and map these logical fields to the real schema; use an additive versioned migration only if the inspected schema requires it.
 
 For effective size-luck value L_final, multiply only the non-Small weights, then normalize:
 
@@ -108,25 +108,25 @@ Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
 Total = 80 + 20 × L_final
 Probability(size) = size weight / Total
 
-Use the highest applicable source only: L_final = max(1.00, L_seed, L_weather, L_paid, L_pet). Weather, paid Luck and pet size-luck sources do not multiply together. Bloodmoon ×7 remains a possible event-owned size-luck source and exceeds the ×4.20 Seed Luck cap when valid for that seed.
+Use the highest applicable source only: L_final = max(1.00, L_branch, L_weather, L_paid, L_pet). Weather, paid Luck and pet size-luck sources do not multiply together. Bloodmoon ×7 remains a possible event-owned size-luck source and exceeds the ×4.20 Branch Luck cap when valid for that branch.
 
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
-| Seed just placed ×1.10 | 5.39% | ×1.1752 |
+| Branch just placed ×1.10 | 5.39% | ×1.1752 |
 | 20 min online ×1.40 | 6.48% | ×1.2106 |
 | 1 h online ×1.90 | 8.05% | ×1.2617 |
 | 8 h offline ×2.3025 | 9.13% | ×1.2968 |
 | 9 h online cap ×4.20 | 12.80% | ×1.4162 |
 
-These are expected-value calculations, not guarantees for an individual specimen. Expected size factor rises about 20.5% from initial Seed Luck to the online cap. Eight offline hours alone raise it about 10.4% from initial Seed Luck.
+These are expected-value calculations, not guarantees for an individual specimen. Expected size factor rises about 20.5% from initial Branch Luck to the online cap. Eight offline hours alone raise it about 10.4% from initial Branch Luck.
 
 ### Watering Pot — permanent reusable tool (D77 — APPROVED)
 
 - Every player receives exactly **one Watering Pot** in their inventory immediately upon joining.
 - It is permanent and reusable. It is not purchasable, upgradeable, consumable, refillable, charge-limited or subject to a gameplay cooldown. It has no water capacity.
-- The player equips the pot and taps/clicks any eligible Pre-planted Seed inside their own plot. The same pot can water any number of their seeds, one at a time.
+- The player equips the pot and taps/clicks any eligible Pre-planted Branch inside their own plot. The same pot can water any number of their branches, one at a time.
 - It cannot be dropped, traded or duplicated. Join-time reconciliation ensures one copy without creating extras.
-- The simple pot model and water-pour VFX are supplied by the owner/modelers; no asset is created here.
+- The Branch model, Branch Converter model, Watering Pot model and water-pour VFX are supplied by the owner/modelers; no asset is created here.
 
 ### Watering transition and timing (D77 C58-C60 — APPROVED)
 
@@ -134,7 +134,7 @@ On the first valid server-confirmed Watering Pot action:
 
 1. Validate the one-pot entitlement/tool, specimen identity, own-plot ownership, range, profile Ready/session lock and PrePlanted state.
 2. Atomically change the specimen to Watering. This immediately closes its mutation window.
-3. Capture full-precision Seed Luck and eligible external size-luck sources. Use the highest applicable source only: L_final = max(1.00, L_seed, L_weather, L_paid, L_pet). Luck sources do not multiply. Bloodmoon ×7 remains a higher source when valid.
+3. Capture full-precision Branch Luck and eligible external size-luck sources. Use the highest applicable source only: L_final = max(1.00, L_branch, L_weather, L_paid, L_pet). Luck sources do not multiply. Bloodmoon ×7 remains a higher source when valid.
 4. Make and store exactly one server-side size roll using the existing normalized probability function. Store the final luck source/value and size result with the Watering state.
 5. Durably save the Watering state, mutation lock and single size result through the existing session-locked profile writer **before** starting the presentation. A repeated, stale or concurrent request cannot reroll or reopen mutations.
 6. After the save is confirmed, play the **2.0-second water-pour presentation**.
@@ -147,24 +147,24 @@ If the server closes while the specimen is in a saved Watering state, recovery c
 
 The silhouette reel is presentation of a size result already chosen and saved by the server. A missing or interrupted animation never changes specimen state or the stored result. Reduced-motion settings may replace cycling movement with a short fade to the same server-locked result.
 
-## 3. Seed machine and specimen conversion
+## 3. Branch Converter and specimen conversion
 
-The original approved seed-machine rule (D4) specifies:
-- one seed machine in front of each base/plot;
-- a stump-to-seed conversion duration of **3 seconds per stump**;
+The original approved branch-machine rule (D4) specifies:
+- one Branch Converter in front of each base/plot;
+- a delivered-stump-to-Branch conversion duration of **3 seconds per stump**;
 - conversion works in the background.
 
-**D36 deferral superseded in part by D65:** the seed-conversion machine is now included in the owner/modeler asset schedule because the approved first-session flow requires a new player to convert their first delivered stump before planting. Preserve D4's one machine in front of each plot/base arrangement and the existing 3-second-per-stump conversion. The corresponding machine assets and exact interface must be supplied/placed by the owner/modelers under D38; engineering inspects the placed asset and implements/binds the server system after its interface is confirmed. The system is not yet implemented or verified. This does not authorize AI asset creation/placement.
+**D36 deferral superseded in part by D65:** the Branch Converter is now included in the owner/modeler asset schedule because the approved first-session flow requires a new player to convert their first delivered stump before planting. Preserve D4's one machine in front of each plot/base arrangement and the existing 3-second-per-stump conversion. The corresponding machine assets and exact interface must be supplied/placed by the owner/modelers under D38; engineering inspects the placed asset and implements/binds the server system after its interface is confirmed. The system is not yet implemented or verified. This does not authorize AI asset creation/placement.
 
 Conversion must preserve specimen provenance. The stump is not duplicated: the server moves the same specimen identity through the conversion and inventory states. Under D67, the specimen's qualifying-returner identity is preserved through conversion and is not changed by any earlier lobby floor-drop/claim. A player may still convert an exchanged specimen for normal gameplay, but only the qualifying returner can receive Tree Index credit by later planting it. Paid processing skips remain rejected unless an explicit new owner decision reverses that restriction.
 
-**D65 first-session use, updated by D77/C58:** the first delivered stump is guided to the player's assigned plot's seed-conversion machine, converted using this same 3-second rule and placed in the plot as a Pre-planted Seed. Species Tree Index discovery occurs at confirmed placement for the qualifying returner. The tutorial then introduces the permanent Watering Pot and completes only after the server confirms the water pour, silhouette reel stop and transition into Growing. Distinct mutation Index entries are recorded when each mutation is applied during Pre-planted Seed. D77/C58 do not approve a guaranteed first-tree size or boosted odds; C50 remains OPEN.
+**D65 first-session use, updated by D77/C58:** the first delivered stump is guided to the player's assigned plot's Branch Converter, converted using this same 3-second rule and placed in the plot as a Pre-planted Branch. Species Tree Index discovery occurs at confirmed placement for the qualifying returner. The tutorial then introduces the permanent Watering Pot and completes only after the server confirms the water pour, silhouette reel stop and transition into Growing. Distinct mutation Index entries are recorded when each mutation is applied during Pre-planted Branch. D77/C58 do not approve a guaranteed first-tree size or boosted odds; C50 remains OPEN.
 
 The exact conversion queue, batch-size behavior, and UI are not further specified here. Do not create extra queue behavior from assumptions.
 
 ## 4. Tree growth presentation after watering — C58 APPROVED
 
-- A Pre-planted Seed does not grow by itself. Successful watering is the only growth trigger.
+- A Pre-planted Branch does not grow by itself. Successful watering is the only growth trigger.
 - The sequence is 2.0-second water pour → 2.4-second decelerating silhouette roll → stop on the stored size and show its announcement → enter Growing/passive income → 1.2-second full-tree reveal.
 - Labels: Small **2× BIG!**; Medium **4× BIG!**; Large **7× HUGE!**; Gigantic **10× GIGANTIC!**. These are display labels only; existing size income multipliers remain ×1.00/×1.50/×2.50/×5.00 and the size probability formula remains unchanged.
 - The reel rapidly cycles among four candidate size silhouettes, slows progressively and stops exactly on the one server-rolled result. It does not make another random roll and the client cannot choose or alter the outcome.
@@ -176,8 +176,8 @@ The exact conversion queue, batch-size behavior, and UI are not further specifie
 
 ## 5. Shovel and planted-tree removal — C59 APPROVED
 
-- The shovel can remove an eligible **Pre-planted Seed** or **Growing** tree in the player's own plot.
-- Removal permanently destroys the specimen. It returns **nothing**: no seed, stump, coins, refund, rollback or restoration. Its mutations and remaining Seed Luck are lost with it.
+- The shovel can remove an eligible **Pre-planted Branch** or **Growing** tree in the player's own plot.
+- Removal permanently destroys the specimen. It returns **nothing**: no branch, stump, coins, refund, rollback or restoration. Its mutations and remaining Branch Luck are lost with it.
 - The removed specimen frees plot capacity. Tree Index species/mutation discovery history remains permanently recorded.
 - A specimen in Watering is locked and cannot be shoveled. If shovel removal commits first, WaterSeed is rejected; if WaterSeed commits first, shovel removal is rejected. The first durable transition wins.
 - Mobile UX requires one confirmation before removal.
@@ -186,7 +186,7 @@ The server validates player/profile readiness, specimen ownership, own-plot memb
 
 ## 6. Passive income and effective income tier
 
-Only a specimen that has entered Growing after its silhouette reel resolves produces coins per second. A Pre-planted Seed, water-pour presentation and silhouette-roll presentation produce no income. Plot income is the sum of the current income rates of all Growing trees in that plot.
+Only a specimen that has entered Growing after its silhouette reel resolves produces coins per second. A Pre-planted Branch, water-pour presentation and silhouette-roll presentation produce no income. Plot income is the sum of the current income rates of all Growing trees in that plot.
 
 For a tree:
 - its biome tier determines the base income rate;
@@ -245,6 +245,6 @@ Base offline credit is **8 hours**. Approved totems can extend this to a maximum
 
 ## 9. Sources and dependencies
 
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] S7–S10; §§5.1–5.5, 5.14, 7.2.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.5]] S7–S10; §§5.1–5.5, 5.14, 7.2.
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D27, D28, D36, D56 and D65.
 - [[03 Trees and Specimens]], [[06 Hauling and Speed]], [[08 Totems]], [[09 Shops and Coin Economy]], [[10 Monetization]], [[14 Data, Remotes, Persistence and Security]].

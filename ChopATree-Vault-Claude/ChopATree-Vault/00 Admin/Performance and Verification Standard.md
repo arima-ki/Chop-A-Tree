@@ -1,6 +1,6 @@
 # Performance and Verification Standard
 
-Status: Engineering standard for Chop A Tree. Performance claims require measured evidence on the target device class.
+Status: Engineering standard for Steal a Stump. Performance claims require measured evidence on the target device class.
 
 ## 1. Measure before optimizing
 

@@ -10,7 +10,7 @@ status: active-guidance
 
 ## Purpose
 
-Chop A Tree is developed and tested with a mobile-first constraint. This standard translates UI, accessibility, device testing and performance practices into measurable acceptance requirements. It complements the existing AI Production Quality Gates and project QA rules.
+Steal a Stump is developed and tested with a mobile-first constraint. This standard translates UI, accessibility, device testing and performance practices into measurable acceptance requirements. It complements the existing AI Production Quality Gates and project QA rules.
 
 ## 1. Mobile-first layout
 
@@ -126,7 +126,7 @@ Before release recommendation, review:
 
 Use MOCK, STUDIO or LIVE and PASS, FAIL, PARTIAL, SKIP or UNVERIFIED. A local compile pass, import pass, mock test, Studio test or screenshot does not establish live platform behaviour unless that is what was actually tested.
 
-## 10. Chop A Tree-specific safeguards
+## 10. Steal a Stump-specific safeguards
 
 - The owner's Android/Rustudio workflow is the supported development path; do not require a desktop-only QA operation.
 - Do not save, revert, publish or alter a shared place merely because a review task is underway.
@@ -154,7 +154,7 @@ Build the settings foundation before adding many individual toggles.
 
 QoL requirements to consider during future design approval include a single notification queue with priority and limits, clear server-driven saving/retrying/failure indicators, camera FOV/shake controls, reduced motion and flash controls, optional damage-number density, audio category controls, mobile button placement, hold/toggle controls, and stable inventory sort/filter/lock behaviour.
 
-These are architecture recommendations, not a decision that every listed setting or menu is part of Chop A Tree's approved UI scope. Owner-approved design and current phase work orders still control what is built.
+These are architecture recommendations, not a decision that every listed setting or menu is part of Steal a Stump's approved UI scope. Owner-approved design and current phase work orders still control what is built.
 
 
 ## 12. Notifications, localization and large inventories

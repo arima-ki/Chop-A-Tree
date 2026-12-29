@@ -10,7 +10,7 @@ status: active-guidance
 
 ## Purpose
 
-This document defines how ChatGPT, Claude and other approved agents use external Roblox-development knowledge while working on Chop A Tree. It captures project-relevant methods as original project guidance. It is not a copy or replacement of any external vault.
+This document defines how ChatGPT, Claude and other approved agents use external Roblox-development knowledge while working on Steal a Stump. It captures project-relevant methods as original project guidance. It is not a copy or replacement of any external vault.
 
 ## External reference library
 
@@ -26,7 +26,7 @@ The supplied LihFolk Vault V2 licence permits reading and using knowledge and co
 
 - Do not bulk-copy, mirror, republish or repackage the external vault, skills, benchmark files, plugin, or asset pack into this repository.
 - Do not remove or obscure source copyright/licence notices.
-- Apply general methods learned from the material by writing original Chop A Tree-specific rules, checklists, tests and implementation.
+- Apply general methods learned from the material by writing original Steal a Stump-specific rules, checklists, tests and implementation.
 - Short quotations require attribution to **LihFolk Vault V2** and a source link. Prefer paraphrase and original project-specific wording.
 - Assets have a separate licence. Read the exact asset-pack terms before using, modifying, uploading or redistributing any asset. Use inside the finished game is not the same as redistributing the asset pack.
 - If the owner obtains written permission for broader redistribution, record its scope and evidence before changing this boundary.
@@ -36,7 +36,7 @@ The supplied LihFolk Vault V2 licence permits reading and using knowledge and co
 External reference material never overrides project authority. Resolve conflicts in this order:
 
 1. Latest explicit owner instruction and approval.
-2. Nugget Concept Master Guide v1.4 and approved decisions.
+2. Nugget Concept Master Guide v1.5 and approved decisions.
 3. Current project operating rules and engineering standards.
 4. Current Roblox place, scripts, Config, runtime and test evidence.
 5. Phase Tracker, Dev Log, test reports and recovery records.
@@ -51,7 +51,7 @@ Keep these categories separate in every meaningful technical report:
 
 - **Official platform fact:** verified against current Roblox Creator documentation or API reference. Include the verification date where it may change.
 - **Project evidence:** observed in the current repository, Rustudio, Studio Output, test run or approved live test. Name the exact environment and evidence.
-- **Measured reference:** measured in an external example project; useful evidence, but not automatically a Chop A Tree result.
+- **Measured reference:** measured in an external example project; useful evidence, but not automatically a Steal a Stump result.
 - **Engineering recommendation:** reasoned advice or a rule of thumb, not a platform guarantee.
 - **Unverified / disputed:** incomplete, conflicting, dated or not independently confirmed.
 
@@ -138,7 +138,7 @@ Use explicit acceptance criteria for each system or asset. Review high-impact wo
 
 ## Project-specific application
 
-For Chop A Tree, external methods must preserve:
+For Steal a Stump, external methods must preserve:
 
 - The server-authoritative economy and player profile architecture.
 - The six-plot/lobby/six-biome scope and current approved game rules.
@@ -151,7 +151,7 @@ For Chop A Tree, external methods must preserve:
 ## Known limitations of the source package
 
 - The source material states that many platform facts are dated October 2026. Verify current API names, engine limits, Creator policies, monetization rules and Studio capabilities before relying on them.
-- External example-project measurements are not Chop A Tree benchmarks.
+- External example-project measurements are not Steal a Stump benchmarks.
 - The external vault itself lists disputed or unverified facts. Read its open-question records before using a contested number.
 - Tooling written for Claude Code, shell, Python, local filesystem or desktop Studio is not automatically available in regular Claude, ChatGPT or Android Rustudio.
 - An instruction file or skill description does not prove the corresponding plugin or skill is installed or executable.
@@ -162,7 +162,7 @@ This integration document is a project-specific synthesis, not a completion cert
 
 ## Source attribution
 
-Primary external reference: **LihFolk Vault V2**, supplied by the owner through Dropbox under its included LICENSE.md. The owner-provided Dropbox folder is the source location linked above. This document contains original Chop A Tree process rules and paraphrased engineering lessons; it does not reproduce the external vault or plugin.
+Primary external reference: **LihFolk Vault V2**, supplied by the owner through Dropbox under its included LICENSE.md. The owner-provided Dropbox folder is the source location linked above. This document contains original Steal a Stump process rules and paraphrased engineering lessons; it does not reproduce the external vault or plugin.
 
 
 ## 10. Static-analysis and agent-hook limits
@@ -186,12 +186,12 @@ For the supplied Complete Agent Optimization hook specifically:
 - The POSIX AWK and PowerShell implementations are intended to match, with a separate parity test script. They were not executed during the Dropbox audit.
 - It is not a full Luau parser/type checker, security verifier, unit test or runtime test. It can miss validation hidden in helpers and can flag safe code.
 
-For Chop A Tree, a static finding must be investigated in its full call path and dependencies before changing code. A clean scan never replaces typed boundary validation, code review, isolated testing or runtime evidence.
+For Steal a Stump, a static finding must be investigated in its full call path and dependencies before changing code. A clean scan never replaces typed boundary validation, code review, isolated testing or runtime evidence.
 
 
 ## Current project-specific standards added from the reference audit
 
-The following original Chop A Tree documents are the operational outputs of the audit. Agents should consult the relevant standard before planning or reviewing a related change:
+The following original Steal a Stump documents are the operational outputs of the audit. Agents should consult the relevant standard before planning or reviewing a related change:
 
 - [[Luau Architecture and Runtime Reliability Standard]] — module layout, strict typing, event/task cleanup, yielding, serialization and performance discipline.
 - [[Data Security and Multiplayer Verification Standard]] — remote contracts, server authority, idempotency, profile sessions, receipts, migrations, recovery, leaderboards, privacy and fair enforcement.

@@ -1,12 +1,12 @@
-# Chop A Tree — AI Agent Operating and Quality Protocol
+# Steal a Stump — AI Agent Operating and Quality Protocol
 
 **Updated:** 2026-12-26  
 **Applies to:** ChatGPT, regular Claude, GitHub, Dropbox reference integration, and Android Rustudio.  
-**Authority:** Subordinate to the latest owner instructions, Nugget Concept Master Guide v1.4, Approved Decisions, current place/code/runtime evidence, and project engineering records.
+**Authority:** Subordinate to the latest owner instructions, Nugget Concept Master Guide v1.5, Approved Decisions, current place/code/runtime evidence, and project engineering records.
 
 ## 1. Purpose
 
-This protocol adapts the Dropbox library's knowledge-routing, code-review, testing and quality ideas to Chop A Tree's actual development environment.
+This protocol adapts the Dropbox library's knowledge-routing, code-review, testing and quality ideas to Steal a Stump's actual development environment.
 
 The goal is not fast code generation. The goal is an **accepted result**: a change that matches approved design, fits existing architecture, passes appropriate checks, is integrated safely, and has recorded evidence.
 
@@ -19,7 +19,7 @@ This protocol uses the principles without claiming unavailable runtime integrati
 When sources disagree, use this order:
 
 1. Latest explicit owner instruction or approval.
-2. Nugget Concept Master Guide v1.4.
+2. Nugget Concept Master Guide v1.5.
 3. Latest Approved Decisions and decision records.
 4. Current Roblox place, scripts, Config, remotes and fresh Rustudio runtime/output.
 5. Current Phase Tracker, Dev Log, Script Registry and test evidence.
@@ -27,7 +27,7 @@ When sources disagree, use this order:
 7. Dropbox LihFolk Vault V2 / Complete Agent Optimization references.
 8. General model knowledge and assumptions.
 
-An external example cannot silently become a Chop A Tree design decision.
+An external example cannot silently become a Steal a Stump design decision.
 
 Keep these separate:
 
@@ -83,7 +83,7 @@ Before meaningful work, search the reference library for the exact system, Roblo
 Source labels mean different things:
 
 - **Roblox docs:** official platform reference as of the note's stated date; still recheck current docs.
-- **Measured:** measured in the source author's reference project, not in Chop A Tree.
+- **Measured:** measured in the source author's reference project, not in Steal a Stump.
 - **Rule of thumb:** useful engineering judgement, not a platform guarantee.
 - **Unverified:** requires further evidence.
 
@@ -92,7 +92,7 @@ Source labels mean different things:
 Do not start by copying a reference implementation into the game.
 
 1. Confirm the exact place, universe, version and whether Rustudio has unsaved changes.
-2. Read Master Guide v1.4 and relevant Approved Decisions.
+2. Read Master Guide v1.5 and relevant Approved Decisions.
 3. Inspect current Config and profile schema.
 4. Inspect Main/Loader start order and service initialization.
 5. Find existing services, ModuleScripts, remotes and all callers of the proposed interface.
@@ -153,7 +153,7 @@ A local backup is not a publish. A GitHub PR is not a deployment. Code sync is n
 
 The client sends intent and displays results. The server validates and decides valuable or competitive outcomes.
 
-Chop A Tree server-owned examples:
+Steal a Stump server-owned examples:
 
 - Coins, income, prices, purchases and rewards.
 - Axe ownership/equip, swing cadence and damage.
@@ -236,7 +236,7 @@ Use the isolated test place and safe mock/test DataStore keys. Test actual Insta
 
 Only under a separately approved, narrowly scoped test plan. Never infer LIVE success from MOCK/STUDIO evidence.
 
-Required Chop A Tree test themes include remote fuzzing, duplicate rewards, concurrent chop/pickup/delivery/purchase/hatch, stump carrier exclusivity, bat LOS and lobby safety, immunity, death/disconnect cleanup, load/save failures, migration, receipt idempotency, six-player contention and baseline Android performance.
+Required Steal a Stump test themes include remote fuzzing, duplicate rewards, concurrent chop/pickup/delivery/purchase/hatch, stump carrier exclusivity, bat LOS and lobby safety, immunity, death/disconnect cleanup, load/save failures, migration, receipt idempotency, six-player contention and baseline Android performance.
 
 ## 9. Agent roles
 

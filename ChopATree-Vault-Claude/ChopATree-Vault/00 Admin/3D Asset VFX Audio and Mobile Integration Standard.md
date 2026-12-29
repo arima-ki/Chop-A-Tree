@@ -10,7 +10,7 @@ status: active-guidance
 
 ## Purpose
 
-This standard governs production and integration of world models, props, trees, pets, rigs, visual effects and sound for Chop A Tree. It converts the external reference library's transferable production methods into project controls. It does not prescribe an unapproved art style or replace the Master Guide.
+This standard governs production and integration of world models, props, trees, pets, rigs, visual effects and sound for Steal a Stump. It converts the external reference library's transferable production methods into project controls. It does not prescribe an unapproved art style or replace the Master Guide.
 
 ## 1. Asset brief before modelling
 
@@ -132,7 +132,7 @@ Before implementation, define:
 - Maximum simultaneous instances.
 - Distance/quality scaling and fallback.
 
-For Chop A Tree, effects may communicate chopping contact, tree growth, stump pickup/drop, rarity, coin collection, pet presentation and shop feedback. These are presentation cues only. The server's accepted gameplay event determines whether an effect should play.
+For Steal a Stump, effects may communicate chopping contact, tree growth, stump pickup/drop, rarity, coin collection, pet presentation and shop feedback. These are presentation cues only. The server's accepted gameplay event determines whether an effect should play.
 
 Performance controls:
 - Avoid unbounded emitters and continuous per-frame instance creation.
@@ -198,7 +198,7 @@ At minimum:
 7. Record graphics settings, device model, player count, duration, FPS/frame pacing if available, memory, errors and stutter.
 8. Compare with a baseline build.
 
-The reference library includes numerical budgets measured on one other production game. Those numbers are not automatically Chop A Tree budgets. Establish our own measured limits from the actual target device and actual map.
+The reference library includes numerical budgets measured on one other production game. Those numbers are not automatically Steal a Stump budgets. Establish our own measured limits from the actual target device and actual map.
 
 ## 11. Production safety
 
@@ -211,7 +211,7 @@ The reference library includes numerical budgets measured on one other productio
 
 ## Source trail and uncertainty
 
-This original standard was informed by owner-supplied reference notes on game modelling, export validation, mesh optimization, rigging, VFX design, sound pipelines, responsive UI, safe areas and large inventories. Some reference values are based on another game's measurements or platform documentation checked in October 2026. They are not project-verified budgets and must be rechecked against current Roblox documentation and real Chop A Tree mobile tests.
+This original standard was informed by owner-supplied reference notes on game modelling, export validation, mesh optimization, rigging, VFX design, sound pipelines, responsive UI, safe areas and large inventories. Some reference values are based on another game's measurements or platform documentation checked in October 2026. They are not project-verified budgets and must be rechecked against current Roblox documentation and real Steal a Stump mobile tests.
 
 
 ## 12. World building and six-biome readability
@@ -250,7 +250,7 @@ Track more than triangle count:
 
 Atlases, trim sheets and shared material variants can reduce unique texture/material use. Repeated props should usually be one uploaded mesh cloned many times. Do not create a unique texture for every copy.
 
-The source library contains a 20,000-triangle per-object recommendation and texture-size rules from another project and platform snapshot. These are not universal guarantees or Chop A Tree acceptance limits. Validate current Roblox import constraints and profile the actual six-biome map on the target Android device.
+The source library contains a 20,000-triangle per-object recommendation and texture-size rules from another project and platform snapshot. These are not universal guarantees or Steal a Stump acceptance limits. Validate current Roblox import constraints and profile the actual six-biome map on the target Android device.
 
 ## 15. Level of detail and instance streaming
 

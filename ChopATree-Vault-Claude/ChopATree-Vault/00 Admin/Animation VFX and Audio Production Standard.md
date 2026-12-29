@@ -4,14 +4,14 @@ tags: [animation, rigging, vfx, audio, assets, production]
 created: 2026-12-25
 updated: 2026-12-25
 status: active-guidance
-authority: Nugget Concept Master Guide v1.4; current rig/asset decisions and owner approvals
+authority: Nugget Concept Master Guide v1.5; current rig/asset decisions and owner approvals
 ---
 
 # Animation VFX and Audio Production Standard
 
 ## Purpose
 
-This standard governs AI-assisted animation, rigging, VFX, SFX and audio integration for Chop A Tree. The owner authorizes active AI assistance in these disciplines. The standard does not change the approved game design, art direction, rig choice or gameplay timing.
+This standard governs AI-assisted animation, rigging, VFX, SFX and audio integration for Steal a Stump. The owner authorizes active AI assistance in these disciplines. The standard does not change the approved game design, art direction, rig choice or gameplay timing.
 
 ## 1. Design before authoring
 
@@ -163,7 +163,7 @@ Before accepting an animation/VFX/SFX asset:
 - [ ] Published test server confirms the assets load and play.
 - [ ] Mobile performance and readability verified.
 
-## 10. Chop A Tree integration priorities
+## 10. Steal a Stump integration priorities
 
 Use these standards where relevant to:
 - Axe equip, swing, impact and recovery.
@@ -179,4 +179,4 @@ The approved 0.6-second chopping swing cadence and server-side damage formulas r
 
 ## Source note
 
-Original Chop A Tree-specific synthesis of the owner-supplied Animation, Rigs/Skeletons, VFX Design, Sound Fundamentals, Pickup FX and Weather Architecture references. API names, import behaviours and platform asset rules must be verified against current official Roblox/Blender documentation during implementation.
+Original Steal a Stump-specific synthesis of the owner-supplied Animation, Rigs/Skeletons, VFX Design, Sound Fundamentals, Pickup FX and Weather Architecture references. API names, import behaviours and platform asset rules must be verified against current official Roblox/Blender documentation during implementation.

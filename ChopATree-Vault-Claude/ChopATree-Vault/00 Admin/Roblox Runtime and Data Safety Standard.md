@@ -4,12 +4,12 @@ tags: [engineering, architecture, luau, networking, persistence, security]
 created: 2026-12-25
 updated: 2026-12-25
 status: active-guidance
-authority: Chop A Tree project rules; Master Guide v1.4; current implementation evidence
+authority: Steal a Stump project rules; Master Guide v1.5; current implementation evidence
 ---
 
 # Roblox Runtime and Data Safety Standard
 
-This document adapts useful Roblox engineering practices into Chop A Tree's architecture. It is not a replacement for the current scripts, system contracts or Master Guide.
+This document adapts useful Roblox engineering practices into Steal a Stump's architecture. It is not a replacement for the current scripts, system contracts or Master Guide.
 
 ## 1. Runtime ownership model
 
@@ -83,7 +83,7 @@ For every important transition, define:
 - What happens if the player disconnects.
 - What happens if a retry arrives after a partial failure.
 
-Use explicit state machines for multi-step objects instead of several loosely related booleans. For Chop A Tree, preserve the approved stump states and constraints in the active design and system specifications; do not create a second parallel state vocabulary.
+Use explicit state machines for multi-step objects instead of several loosely related booleans. For Steal a Stump, preserve the approved stump states and constraints in the active design and system specifications; do not create a second parallel state vocabulary.
 
 ## 5. Player-data integrity
 
@@ -99,7 +99,7 @@ Use explicit state machines for multi-step objects instead of several loosely re
 - Keep DataStore test keys and mock data separate from production player data.
 - Verify persistence with a fresh/uncached read where appropriate; a cached read can temporarily show an older value.
 
-These are design rules, not a claim that Chop A Tree's current profile implementation has passed all live persistence scenarios. Check current Phase Tracker and test evidence.
+These are design rules, not a claim that Steal a Stump's current profile implementation has passed all live persistence scenarios. Check current Phase Tracker and test evidence.
 
 ## 6. Schema migration and recovery
 
@@ -185,7 +185,7 @@ If the experience ever uses player chat, reports, staff tools or user-generated 
 - Provide an escalation path to Roblox platform reporting for safety issues; an in-game report flow is not a replacement for Roblox moderation.
 - Review age-related eligibility and platform requirements from current official documentation before granting any staff permission or enabling communication feature.
 
-These are conditional safety requirements. They do not authorize new chat channels, voice features, external communities, staff tools or moderation roles for Chop A Tree.
+These are conditional safety requirements. They do not authorize new chat channels, voice features, external communities, staff tools or moderation roles for Steal a Stump.
 
 
 ## 12. Inventory and item identity
@@ -203,7 +203,7 @@ Treat inventory ownership as saved data, not as a folder full of visible Roblox 
 - Client inventory views receive only the data that client needs. Do not publish all players' private inventories in public Player attributes, leaderstats or ReplicatedStorage. Choose an owner-only replication channel and verify its current Roblox behaviour.
 - Content removal/renaming is a schema migration decision. Do not drop an unknown item or invent a flat refund; use an explicit old-ID mapping or documented compensation based on the prior authoritative value.
 
-This standard applies to Chop A Tree axes, pets, seeds, stored stumps and any future persistent items, while the exact item schema remains defined by the Master Guide and the current backend.
+This standard applies to Steal a Stump axes, pets, seeds, stored stumps and any future persistent items, while the exact item schema remains defined by the Master Guide and the current backend.
 
 
 ## 13. Multi-resource transactions must be all-or-nothing

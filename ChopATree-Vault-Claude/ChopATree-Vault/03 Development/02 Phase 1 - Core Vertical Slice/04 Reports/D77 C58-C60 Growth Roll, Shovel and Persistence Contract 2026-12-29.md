@@ -1,10 +1,13 @@
+> [!important] D79 terminology amendment — 2026-12-29
+> The player-facing plantable-item identity in this report is now Branch, and the conversion asset is the Branch Converter. This amendment changes UI terminology and model requirements only. Preserve technical identifiers `profile.seeds`, `PlantSeed`, `WaterSeed`, and `SeedLuck.*` as internal compatibility names; they are not shown to players. The D77/C58-C60 behaviors, formulas, data-accounting rules, timing, odds, mutation window, shovel outcomes and income start remain unchanged. This remains a design/engineering contract; it is not proof of implementation.
+
 ---
 title: D77 C58-C60 Tree Growth Roll, Shovel and Persistence Contract
 tags: [development, gameplay, tree-growth, silhouette-roll, persistence, datastores, C58, C59, C60]
 created: 2026-12-29
 updated: 2026-12-29
 status: OWNER-APPROVED DESIGN — READY TO IMPLEMENT; implementation unverified
-authority: Owner D77/C58-C60; Master Guide v1.4; Field 05; Data and Remotes
+authority: Owner D77/C58-C60; Master Guide v1.5; Field 05; Data and Remotes
 ---
 
 # D77 C58-C60 — Tree Growth Roll, Shovel and Persistence Contract
@@ -17,13 +20,13 @@ authority: Owner D77/C58-C60; Master Guide v1.4; Field 05; Data and Remotes
 Delivered stump
     | existing 3-second conversion; preserve same SpecimenId/provenance
     v
-Seed in inventory
+Branch in inventory
     | owner places on valid clear ground in own plot
     v
 PrePlanted
     | no growth and no passive income
-    | Seed Luck rises; weather/pet mutation checks may add distinct mutations
-    | owner equips permanent Watering Pot and taps/clicks this seed
+    | Branch Luck rises; weather/pet mutation checks may add distinct mutations
+    | owner equips permanent Watering Pot and taps/clicks this branch
     v
 Watering
     | mutation window closes atomically
@@ -47,7 +50,7 @@ Growing
 Growing tree remains active until shovel removal
 ```
 
-Growth is not automatic on seed placement. The Watering Pot is the only growth trigger. The former bottom-to-top layered-slice system is rejected; no top-to-bottom layered-slice system is approved.
+Growth is not automatic on Branch placement. The Watering Pot is the only growth trigger. The former bottom-to-top layered-slice system is rejected; no top-to-bottom layered-slice system is approved.
 
 ## 2. C58 — Approved silhouette-roll presentation
 
@@ -55,7 +58,7 @@ Growth is not automatic on seed placement. The Watering Pot is the only growth t
 
 | Order | Presentation/state | Approved target |
 |---:|---|---:|
-| 1 | Water pouring into PrePlanted seed | 2.0 seconds |
+| 1 | Water pouring into PrePlanted branch | 2.0 seconds |
 | 2 | Four-size silhouette reel, fast initially then decelerating | 2.4 seconds |
 | 3 | Stop on saved server result and show size announcement | At reel stop |
 | 4 | Enter Growing and start passive income | At reel stop |
@@ -88,7 +91,7 @@ The announcement labels are presentation copy only. They do not replace physical
 
 The owner-supplied file `1000092702.mp4` is 43.03 seconds, 576×1024 at 30 fps. The relevant reveal visibly contains a central light/ring contraction, a narrow bright flash and then a tree reveal. At this resolution, intermediate silhouette frames are not individually clear enough to describe with confidence. The cycling of tree silhouettes is therefore taken from the owner's explicit description, while the clip supplies the reveal/flash motion reference.
 
-Ignore the reference game's rarity text, 1/n odds, luck multipliers, XP, currency, prices, rewards and progression. None of those mechanics are imported into Chop A Tree.
+Ignore the reference game's rarity text, 1/n odds, luck multipliers, XP, currency, prices, rewards and progression. None of those mechanics are imported into Steal a Stump.
 
 ### Asset ownership
 
@@ -96,17 +99,17 @@ Owner/modelers supply the Watering Pot model, pouring VFX, four silhouette state
 
 ## 3. C59 — Approved permanent shovel destruction
 
-- Shovel may remove an eligible PrePlanted seed or Growing tree in the player's own plot.
-- Removal is permanent. It returns no seed, stump, coins, refund or replacement and has no rollback/restore path.
+- Shovel may remove an eligible PrePlanted branch or Growing tree in the player's own plot.
+- Removal is permanent. It returns no branch, stump, coins, refund or replacement and has no rollback/restore path.
 - The removed specimen leaves the active plot/inventory record and plot capacity is freed.
 - Its unique specimen ID is never reused.
 - Tree Index species/mutation discovery history remains. Removing a specimen does not erase previously earned discovery records.
 - A specimen in Stage=Watering is locked and cannot be shovel-removed.
-- If a shovel removal commits durably before WaterSeed, WaterSeed is rejected. If WaterSeed commits durably first, shovel removal is rejected. The first durable Stage transition wins.
+- If a shovel removal commits durably before WaterSeed, WaterBranch is rejected. If WaterBranch commits durably first, shovel removal is rejected. The first durable Stage transition wins.
 - Server validates profile Ready/session ownership, shovel entitlement/equip, specimen ownership, own plot, reach, confirmation and Stage.
 - Server must durably save specimen removal through the existing profile writer before confirming success. A failed or ambiguous save is not shown as a completed destruction; retry the same idempotent operation. A durably acknowledged removal must never be resurrected on rejoin.
 
-## 4. C60 — Approved Seed Luck accounting and persistence
+## 4. C60 — Approved Branch Luck accounting and persistence
 
 ### Logical saved fields per specimen
 
@@ -116,7 +119,7 @@ Owner/modelers supply the Watering Pot model, pouring VFX, four silhouette state
 | SeedLuck.OnlineSeconds | Cumulative connected online seconds while the profile is Ready and specimen is PrePlanted |
 | SeedLuck.OfflineSecondsCredited | Actual disconnected seconds credited; cap 28,800 seconds per specimen |
 | SeedLuck.LastCheckpointAtUnix | Trusted server UTC timestamp of last successfully saved accounting checkpoint |
-| Watering.AcceptedAtUnix | Trusted server timestamp at WaterSeed acceptance |
+| Watering.AcceptedAtUnix | Trusted server timestamp at WaterBranch acceptance |
 | Watering.LockedLuckValue | Full-precision effective source value captured for the roll |
 | Watering.LockedLuckSource | Server-defined identifier for the selected highest applicable source |
 | Watering.RolledSize | Exactly one persisted size result |
@@ -126,7 +129,7 @@ These are approved logical field names for the implementation contract, not clai
 
 ### Units and formula mapping
 
-The existing Seed Luck formula uses minutes. Store elapsed time as seconds and convert only when evaluating the formula:
+The existing Branch Luck formula uses minutes. Store elapsed time as seconds and convert only when evaluating the formula:
 
 ```text
 A_minutes = OnlineSeconds / 60
@@ -134,22 +137,22 @@ O_minutes = OfflineSecondsCredited / 60
 T = min(540, A_minutes + 0.30 × min(O_minutes, 480))
 ```
 
-The already-approved piecewise Seed Luck curve remains unchanged: start ×1.10; reach ×1.40 at 20 active-equivalent minutes; ×1.90 at 60 minutes; cap ×4.20 at 540 minutes. Offline time is credited at 30% and actual offline seconds are capped at 28,800 per specimen. Do not pre-multiply the saved OfflineSecondsCredited; the formula applies 0.30 once.
+The already-approved piecewise Branch Luck curve remains unchanged: start ×1.10; reach ×1.40 at 20 active-equivalent minutes; ×1.90 at 60 minutes; cap ×4.20 at 540 minutes. Offline time is credited at 30% and actual offline seconds are capped at 28,800 per specimen. Do not pre-multiply the saved OfflineSecondsCredited; the formula applies 0.30 once.
 
 ### Connected and disconnected accounting
 
 1. Only a successfully Ready/session-locked profile accrues online time. A Loading, Locked, Failed, Lost or Released profile accrues nothing.
-2. Every PrePlanted specimen accrues independently and simultaneously. The player's online time is not divided between seeds. Online idle time counts; no movement/input detector is required.
-3. The active connected segment may remain in server memory between saves. Add it to each eligible seed's OnlineSeconds when checkpointing through the existing profile writer.
+2. Every PrePlanted specimen accrues independently and simultaneously. The player's online time is not divided between branches. Online idle time counts; no movement/input detector is required.
+3. The active connected segment may remain in server memory between saves. Add it to each eligible branch's OnlineSeconds when checkpointing through the existing profile writer.
 4. On clean leave, flush the active online segment and save the final trusted server checkpoint before releasing the session.
-5. On rejoin, after a successful Ready/session-locked load, calculate elapsed disconnected time from the last successfully saved checkpoint. Credit only the remaining portion of the 28,800-second per-seed offline allowance, then checkpoint the current trusted server time.
+5. On rejoin, after a successful Ready/session-locked load, calculate elapsed disconnected time from the last successfully saved checkpoint. Credit only the remaining portion of the 28,800-second per-branch offline allowance, then checkpoint the current trusted server time.
 6. If a server crashes and the exact disconnect boundary is unknown, treat the uncheckpointed gap since the last successful checkpoint conservatively as offline. This may under-credit some interrupted online time but cannot award more online progress or double-credit an interval.
-7. Once WaterSeed is accepted, Seed Luck accounting stops for that specimen. Offline mutation checks are not replayed; only already-acquired mutations remain.
-8. Never accept client-supplied timestamps, elapsed seconds, Seed Luck or profile state.
+7. Once WaterBranch is accepted, Branch Luck accounting stops for that specimen. Offline mutation checks are not replayed; only already-acquired mutations remain.
+8. Never accept client-supplied timestamps, elapsed seconds, Branch Luck or profile state.
 
 ### Saving strategy
 
-- Use the project's existing single session-locked profile writer. Do not create a new DataStore for Seed Luck or specimen lifecycle state.
+- Use the project's existing single session-locked profile writer. Do not create a new DataStore for Branch Luck or specimen lifecycle state.
 - Do not write every second or every frame. Use the existing staggered, dirty-gated autosave to checkpoint accumulated OnlineSeconds and timestamps.
 - Use the existing save-soon path for high-value lifecycle transitions: Watering acceptance + saved roll, Growing transition, and shovel destruction.
 - On PlayerRemoving, flush the active online segment, save and release through the existing profile/session path.
@@ -160,10 +163,10 @@ The already-approved piecewise Seed Luck curve remains unchanged: start ×1.10; 
 
 1. Validate profile Ready/session ownership, Pot entitlement, specimen owner, own plot, range and PrePlanted state.
 2. Without yielding between validation and commit, change Stage to Watering and close mutation eligibility.
-3. Capture full-precision Seed Luck and highest valid external source only.
+3. Capture full-precision Branch Luck and highest valid external source only.
 4. Roll once on the server and store LockedLuckValue, LockedLuckSource and RolledSize with Stage=Watering.
 5. Durably save the stage, mutation lock and rolled result through the existing profile writer.
-6. Only after successful durable confirmation, acknowledge WaterSeed and begin the 2.0-second pour plus silhouette reel.
+6. Only after successful durable confirmation, acknowledge WaterBranch and begin the 2.0-second pour plus silhouette reel.
 7. When the reel stops on the stored result, transition Stage to Growing, save the transition through the existing save-soon path, begin passive income and play the 1.2-second reveal.
 8. If the server restarts during committed Watering, recover directly to Growing using the saved RolledSize. Do not roll again and do not replay the full pour/reel.
 9. If the save result is ambiguous, retry the same specimen transition and stored result idempotently. Never generate a second result.
@@ -174,7 +177,7 @@ The already-approved piecewise Seed Luck curve remains unchanged: start ×1.10; 
 - Commit specimen removal through the existing profile mutation/writer path.
 - Acknowledge destruction only after the removal is durably saved.
 - If save status is ambiguous, retry the same removal idempotently. Do not restore a previously confirmed removal.
-- For a concurrent WaterSeed/Shovel request, serialize the server state transition; first durable commit wins.
+- For a concurrent WaterBranch/Shovel request, serialize the server state transition; first durable commit wins.
 
 ## 5. Required implementation and QA checklist
 
@@ -182,24 +185,24 @@ The already-approved piecewise Seed Luck curve remains unchanged: start ×1.10; 
 - [ ] Confirm there is exactly one player-profile writer and a Ready/session-locked mutation API.
 - [ ] Map logical fields to the actual schema; write a reviewed additive migration only if required. Test migrations against anonymized/fixture shapes, never production profiles.
 - [ ] Reconcile exactly one permanent Watering Pot on successful profile load and after respawn; duplicate/drop/trade paths must not create multiple tools.
-- [ ] Test simultaneous per-seed OnlineSeconds accumulation for multiple PrePlanted seeds.
-- [ ] Test clean leave checkpoint and offline rejoin calculation, including the 8-hour per-seed cap.
+- [ ] Test simultaneous per-branch OnlineSeconds accumulation for multiple PrePlanted branches.
+- [ ] Test clean leave checkpoint and offline rejoin calculation, including the 8-hour per-branch cap.
 - [ ] Test crash gap is conservatively offline and cannot exceed remaining allowance.
-- [ ] Test Seed Luck boundary continuity at T=20, T=60 and cap T=540.
-- [ ] Test WaterSeed validation, concurrent duplicate requests, profile save failure and ambiguous response.
+- [ ] Test Branch Luck boundary continuity at T=20, T=60 and cap T=540.
+- [ ] Test WaterBranch validation, concurrent duplicate requests, profile save failure and ambiguous response.
 - [ ] Confirm the saved RolledSize is generated once; the client cannot choose or reroll it.
 - [ ] Confirm C58 reel always stops on the saved result; missing asset/reduced motion shows the same outcome.
 - [ ] Confirm Growing/income begins at reel stop, not after the 1.2-second reveal.
 - [ ] Test Watering recovery across a fresh isolated session: stored result reused, no reroll/full-reel replay.
 - [ ] Test shovel remove PrePlanted and Growing, no return/refund, freed capacity, persistent Tree Index history.
-- [ ] Test Watering shovel rejection and both WaterSeed/Shovel race orders; first durable state wins.
+- [ ] Test Watering shovel rejection and both WaterBranch/Shovel race orders; first durable state wins.
 - [ ] Use isolated Studio test data only. Never use production profiles or production DataStore keys.
 - [ ] Label evidence MOCK/STUDIO/INTEGRATION/LIVE. A mock does not prove DataStore persistence or cross-server recovery.
 - [ ] Owner-operated Play testing is required where Studio Play is needed; agent tools do not start/stop Play.
 
 ## 6. Status and open gates
 
-**Owner-approved / ready to implement:** C58 presentation sequence and labels; C59 permanent shovel destruction; C60 Seed Luck persistence, save strategy and crash-safe Watering/shovel behavior.
+**Owner-approved / ready to implement:** C58 presentation sequence and labels; C59 permanent shovel destruction; C60 Branch Luck persistence, save strategy and crash-safe Watering/shovel behavior.
 
 **Not implemented or verified:** actual Luau services/remotes, inventory Pot entitlement, profile field mapping/migration, autosave/save-soon integration, reel playback and assets, size roll runtime, shovel handler, real DataStore behavior, mobile timing and all acceptance tests.
 

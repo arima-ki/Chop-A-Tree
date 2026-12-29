@@ -185,7 +185,7 @@ Design approval never proves code, UI, assets, saves or live behavior are comple
 
 ## Source trail
 
-This original readiness guide was informed by the owner's Roblox reference material on pet hatching, inventory identity, RNG, server authority, persistence and mobile rendering. The reference worked build itself labels its code as reviewed but not run; its sample implementation is not imported or treated as verified Chop A Tree code.
+This original readiness guide was informed by the owner's Roblox reference material on pet hatching, inventory identity, RNG, server authority, persistence and mobile rendering. The reference worked build itself labels its code as reviewed but not run; its sample implementation is not imported or treated as verified Steal a Stump code.
 
 ## 10. D76 proposal status — pending owner approval
 

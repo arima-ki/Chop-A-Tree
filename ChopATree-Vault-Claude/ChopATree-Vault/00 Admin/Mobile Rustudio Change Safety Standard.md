@@ -10,7 +10,7 @@ status: active-guidance
 
 ## Purpose
 
-The external Studio workflow references assume desktop Roblox Studio, keyboard shortcuts, Command Bar, plugins, Rojo or local project files. Chop A Tree is operated through Rustudio on the owner's mobile device. This standard adapts the transferable safety principles without pretending desktop-only workflows are available.
+The external Studio workflow references assume desktop Roblox Studio, keyboard shortcuts, Command Bar, plugins, Rojo or local project files. Steal a Stump is operated through Rustudio on the owner's mobile device. This standard adapts the transferable safety principles without pretending desktop-only workflows are available.
 
 ## 1. Capability check before every operation
 

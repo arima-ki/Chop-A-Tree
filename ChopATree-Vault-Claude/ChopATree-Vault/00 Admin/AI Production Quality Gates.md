@@ -209,4 +209,4 @@ Before approving the design of a player-facing feature, check:
 - Free progression remains a reasonable way to enjoy the game. A player is not deliberately made miserable to sell a skip or multiplier.
 - Random reward outcomes are accurately represented by the actual server-side roll data. Do not add real-money random reward systems through AI initiative; any such proposal would require separate owner review and current Roblox policy/safety verification.
 
-This gate does not add new retention, daily reward, social, purchase or random-reward features to Chop A Tree. It evaluates only features already approved for the current project.
+This gate does not add new retention, daily reward, social, purchase or random-reward features to Steal a Stump. It evaluates only features already approved for the current project.

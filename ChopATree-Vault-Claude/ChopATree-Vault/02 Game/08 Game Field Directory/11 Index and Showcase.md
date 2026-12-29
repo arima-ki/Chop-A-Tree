@@ -15,7 +15,7 @@ authority: Master Guide v1.4; Decisions D32-D33, D46-D47, D65-D67; later owner c
 | Term | What it is | What it is not |
 |---|---|---|
 | **Specimen card** | Compact UI card summarizing one current specimen | Not a physical stand, inventory slot or planted tree |
-| **Tree Index** | Persistent collection record of species and mutation discoveries | Not the current stump/seed inventory |
+| **Tree Index** | Persistent collection record of species and mutation discoveries | Not the current stump/Branch inventory |
 | **Pet Index** | Collection presentation for owner-supplied pet content | Not permission to invent pets |
 | **Leaderboard** | Global ranked display of approved player metrics | Not a seasonal/server challenge board |
 
@@ -27,7 +27,7 @@ Tree Index records:
 - first-discovery UTC timestamp;
 - rarity and catalogue reference data.
 
-A species discovery is earned when the same qualifying returner who **carries a specimen from a biome into the lobby, receives S6 automatic storage, converts it into a seed and successfully places it in their own plot as a Pre-planted Seed** (D67/D77). Each distinct mutation discovery is recorded later, when the server confirms that mutation being applied to the same qualifying specimen while it is still Pre-planted. Watering is not required for mutation discovery, but it closes the mutation-acquisition window.
+A species discovery is earned when the same qualifying returner who **carries a specimen from a biome into the lobby, receives S6 automatic storage, converts it into a Branch and successfully places it in their own plot as a Pre-planted Branch** (D67/D77). Each distinct mutation discovery is recorded later, when the server confirms that mutation being applied to the same qualifying specimen while it is still Pre-planted. Watering is not required for mutation discovery, but it closes the mutation-acquisition window.
 
 Rules:
 - Merely seeing a tree does not unlock it.
@@ -36,11 +36,11 @@ Rules:
 - If the stump is stolen in a biome, the player who carries it into the lobby may qualify, provided that same player later converts and plants it.
 - A specimen acquired through lobby floor-drop/claim does not qualify its claimant for Index progress. The original qualifying-returner identity remains attached to the specimen and is not transferred by a lobby handoff.
 - A delivered and exchanged specimen can still be converted and planted by its recipient for normal gameplay/income; the recipient receives no Tree Index credit from it.
-- A qualifying Pre-planted Seed can unlock its species on placement and each previously undiscovered mutation type as that mutation is applied.
+- A qualifying Pre-planted Branch can unlock its species on placement and each previously undiscovered mutation type as that mutation is applied.
 - Each species and each mutation type is counted once.
-- First-discovery timestamps are UTC. The species timestamp is written at confirmed entry into Pre-planted Seed; each mutation timestamp is written when that distinct mutation is successfully applied during this stage. Later rediscovery never overwrites an earlier timestamp.
+- First-discovery timestamps are UTC. The species timestamp is written at confirmed entry into Pre-planted Branch; each mutation timestamp is written when that distinct mutation is successfully applied during this stage. Later rediscovery never overwrites an earlier timestamp.
 - Destroying a planted tree does not erase Index history.
-- Discovery history persists independently of stump/seed inventory and planted specimens.
+- Discovery history persists independently of stump/Branch inventory and planted specimens.
 
 ## 3. Locked and unlocked Tree Index entries
 
@@ -100,7 +100,7 @@ The exact final launch species/mutation denominator must be snapshotted from the
 
 ### Other-player planted-tree status inspection (D65)
 
-Other players' Pre-planted Seeds and growing trees are intended visible social-progression surfaces. Visitors should be able to inspect the planted specimen's identity/rarity and its **actual server-calculated income per second**. This value is the planted tree's current effective rate, not the Tree Index's general base-income catalogue reference and not an invented market price. Seeing the planted tree does not grant ownership, inventory access or Tree Index discovery.
+Other players' Pre-planted Branches and growing trees are intended visible social-progression surfaces. Visitors should be able to inspect the planted specimen's identity/rarity and its **actual server-calculated income per second**. This value is the planted tree's current effective rate, not the Tree Index's general base-income catalogue reference and not an invented market price. Seeing the planted tree does not grant ownership, inventory access or Tree Index discovery.
 
 D65 approves the information goal only. Exact inspection interaction, display treatment and range remain open for owner review and mobile testing. Do not reintroduce the rejected D59 physical pedestal/showcase system.
 

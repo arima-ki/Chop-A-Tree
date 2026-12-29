@@ -6,7 +6,7 @@ updated: 2026-12-28
 
 # Working Agreement
 
-The one rule page for everyone working on Chop A Tree. It holds rules only. For what works today, see [[Current Status]]. Older revisions of this page are in Git history.
+The one rule page for everyone working on Steal a Stump. It holds rules only. For what works today, see [[Current Status]]. Older revisions of this page are in Git history.
 
 ## Who does what (D73)
 | Who | Job |

@@ -1,6 +1,6 @@
-# Chop A Tree — Canonical Obsidian Vault
+# Steal a Stump — Canonical Obsidian Vault
 
-This folder is the canonical Obsidian vault for the Chop A Tree project.
+This folder is the canonical Obsidian vault for the Steal a Stump project.
 
 - [Vault Home](Home.md) — human navigation hub.
 - [AI Start Here](AI%20Start%20Here.md) — mandatory AI onboarding and source routing.

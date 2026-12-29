@@ -4,14 +4,14 @@ tags: [worldbuilding, environment-art, modelling, terrain, performance, mobile]
 created: 2026-12-25
 updated: 2026-12-28
 status: active-guidance
-authority: Nugget Concept Master Guide v1.4; D71 clean-Blender map-source reset; owner-approved Modeler Handoff v1.7
+authority: Nugget Concept Master Guide v1.5; D71 clean-Blender map-source reset; owner-approved Modeler Handoff v1.7
 ---
 
 # World and Biome Asset Production Standard
 
 ## Purpose
 
-This standard applies to the lobby, six biome areas, vegetation, landmarks, structures, terrain, gates and environmental props in Chop A Tree. It adapts useful external world-building and modelling lessons into project-specific acceptance rules.
+This standard applies to the lobby, six biome areas, vegetation, landmarks, structures, terrain, gates and environmental props in Steal a Stump. It adapts useful external world-building and modelling lessons into project-specific acceptance rules.
 
 It does not approve a new map layout, biome theme, building, visual style or gameplay feature. The Master Guide and owner decisions remain authoritative.
 
@@ -223,7 +223,7 @@ Before accepting a world or biome asset:
 - [ ] Source file, export settings and returned asset ID recorded.
 - [ ] Rollback/replacement path documented.
 
-## 12. Chop A Tree boundaries
+## 12. Steal a Stump boundaries
 
 - Current world scope remains the approved lobby and six biome areas.
 - No additional plot/biome count or new gameplay feature is introduced by this standard.
@@ -234,7 +234,7 @@ Before accepting a world or biome asset:
 
 ## Source note
 
-Original Chop A Tree-specific synthesis of the owner-supplied references on world building, terrain, materials, modular kits, foliage, collision, streaming, mobile art budgets and environment composition. Any version-sensitive Roblox API claim must be checked against current official documentation.
+Original Steal a Stump-specific synthesis of the owner-supplied references on world building, terrain, materials, modular kits, foliage, collision, streaming, mobile art budgets and environment composition. Any version-sensitive Roblox API claim must be checked against current official documentation.
 
 
 ## 13. Contributor and third-party asset handoff

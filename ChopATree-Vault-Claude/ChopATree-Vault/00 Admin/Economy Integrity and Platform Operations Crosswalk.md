@@ -1,6 +1,6 @@
 # Economy Integrity and Platform Operations Crosswalk
 
-**Status:** Original Chop A Tree application notes from a selected deep-review batch of the owner-provided API and Concept Atlas.
+**Status:** Original Steal a Stump application notes from a selected deep-review batch of the owner-provided API and Concept Atlas.
 
 ## Source notes reviewed
 
@@ -25,7 +25,7 @@ The source atlas includes dated platform snapshots. Verify current Roblox API, p
 - Stagger autosaves and batch leaderboard/counter work so every player or server does not create a synchronized burst.
 - Do not hard-code quota values copied from a dated atlas note.
 
-**Chop A Tree application:** passive-income tracking, global leaderboard updates, and periodic analytics must not cause a write on every frame or every coin tick. Aggregate changes in memory and persist on a deliberate cadence, while preserving recovery and data-loss requirements.
+**Steal a Stump application:** passive-income tracking, global leaderboard updates, and periodic analytics must not cause a write on every frame or every coin tick. Aggregate changes in memory and persist on a deliberate cadence, while preserving recovery and data-loss requirements.
 
 ## 2. Atomic counters and ordered leaderboards
 
@@ -35,7 +35,7 @@ The source atlas includes dated platform snapshots. Verify current Roblox API, p
 - Batch and stagger writes. Plan deletion/privacy handling for ranking data as well as the main profile.
 - If a counter is sharded, define the aggregation/reconciliation process and document its consistency delay.
 
-**Chop A Tree application:** the planned highest-speed, most-stumps-carried, most-stumps-stolen and highest-passive-income boards need precise metric definitions, server-owned source data, anti-abuse rules, and a separate ranking projection. The exact storage architecture is not approved by this note.
+**Steal a Stump application:** the planned highest-speed, most-stumps-carried, most-stumps-stolen and highest-passive-income boards need precise metric definitions, server-owned source data, anti-abuse rules, and a separate ranking projection. The exact storage architecture is not approved by this note.
 
 ## 3. RNG and drop-rate integrity
 
@@ -45,7 +45,7 @@ The source atlas includes dated platform snapshots. Verify current Roblox API, p
 - Treat drop-rate and price configuration as reviewed data, not casual code constants.
 - Never silently alter player-facing odds; keep odds truthful and consistent with applicable Roblox policy.
 
-**Chop A Tree application:** tree species, stump rarity, pet/egg outcomes, mutations and any future random reward must be rolled on the server. Keep the approved rarity order and approved configuration in one server-owned source. Paid-random-item mechanics require separate policy and owner review.
+**Steal a Stump application:** tree species, stump rarity, pet/egg outcomes, mutations and any future random reward must be rolled on the server. Keep the approved rarity order and approved configuration in one server-owned source. Paid-random-item mechanics require separate policy and owner review.
 
 ## 4. Duplication and transaction failure testing
 

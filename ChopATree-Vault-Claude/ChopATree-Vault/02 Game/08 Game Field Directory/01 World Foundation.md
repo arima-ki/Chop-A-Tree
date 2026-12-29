@@ -14,7 +14,7 @@ authority: Master Guide v1.4; Decisions D34-D38, D53, D65, D71 and D72; Map Brie
 
 ## 1. Game identity and core loop
 
-**Game:** Chop A Tree  
+**Game:** Steal a Stump  
 **Platform:** Roblox, PC and mobile  
 **Target server size:** 6 concurrent players (D35), one player per fixed plot.
 
@@ -32,7 +32,7 @@ authority: Master Guide v1.4; Decisions D34-D38, D53, D65, D71 and D72; Map Brie
 | COMPETE | Contribute damage, then contest the dropped stump | Stump Extraction and Combat |
 | EXTRACT | Fell the tree and release the stump | Stump Extraction and Combat |
 | SECURE | Carry the stump through the lobby boundary | Stump Extraction and Combat |
-| GROW | Convert to a seed, plant it and earn coins per second | Plots and Growth |
+| GROW | Convert to a Branch, plant it and earn coins per second | Plots and Growth |
 | DISPLAY | Show planted-tree rarity/income progress, discoveries and ranks | Plots, Index and Leaderboards |
 | UPGRADE | Buy axes, train permanent speed, obtain totems and expand | Economy and Totems |
 | DISCOVER MORE | Find species, mutations, events and collection progress | Trees, Events and Index |
@@ -51,7 +51,7 @@ The guide's model estimate for an average player is approximately **45–130 sec
 ### Lobby and spawn
 
 - The lobby uses one continuous natural grass-and-earth ground plane; checkerboard, tile-grid and arena-style floors are excluded.
-- Keep the lobby centre and spawn plaza open. Remove the CHOP A TREE title sign, TO THE WOODS sign/arch, circular title/portal feature and round planter/centrepiece.
+- Keep the lobby centre and spawn plaza open. Remove the STEAL A STUMP title sign, TO THE WOODS sign/arch, circular title/portal feature and round planter/centrepiece.
 - No visible words, letters, numbers, logos, plot plaques, expansion signboards or decorative writing anywhere in the map.
 - The spawn faces the natural entrance opening and first-biome route. The exact transform and line of sight are measured and shown in the new Blender blockout, not copied from either retired GLB.
 - The lobby is a **bat-safe zone**. A player inside cannot be hit by a bat; entering a valid biome ends lobby immunity immediately.
@@ -145,7 +145,7 @@ A new GLB may be exported only from the approved new Blender scene. That new GLB
 
 ### Current map-delivery boundary
 
-The current v1.8 base-map delivery includes the lobby, six equal plots, natural unlettered entrance and safe strip, continuous route and six connected biome regions. It excludes gameplay tree models, stumps, pets, characters, scripts, UI, shop buildings, seed machines and hauling stations. D53's four shop placements and D65's seed-machine/hauling-station asset schedule remain separate approved/scheduled work; they are not cancelled, but their models are not part of this base-map export and must be coordinated as a later asset-placement pass.
+The current v1.8 base-map delivery includes the lobby, six equal plots, natural unlettered entrance and safe strip, continuous route and six connected biome regions. It excludes gameplay tree models, stumps, pets, characters, scripts, UI, shop buildings, Branch Converters and hauling stations. D53's four shop placements and D65's seed-machine/hauling-station asset schedule remain separate approved/scheduled work; they are not cancelled, but their models are not part of this base-map export and must be coordinated as a later asset-placement pass.
 
 ### Validation after the new export
 
@@ -166,7 +166,7 @@ No Roblox import, placement, collision, mobile or runtime validation is implied 
 The owner and appointed modelers own creation and in-Studio placement of:
 - 3D models and environment/map geometry;
 - buildings and shop models;
-- seed machines and hauling stations;
+- Branch Converters and hauling stations;
 - visual design, animations and VFX.
 
 Engineering may inspect owner-provided assets for technical compatibility and connect code to their agreed names, attributes and hierarchy after the owner/modelers place them. Engineering must not create, redesign, animate, author VFX, import, move or position those assets.

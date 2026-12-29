@@ -8,6 +8,10 @@ status: partial
 
 # Dropbox AI Library Audit Status
 
+> [!important] D79 — current project identity (2026-12-29)
+> The owner has renamed the game to **Steal a Stump** and the plantable item to **Branch**. This audit was originally written under the former project name **Chop A Tree**. References below to Chop A Tree are historical audit provenance and are intentionally preserved; they do not describe a separate/current game. Current design authority is the **Steal a Stump Master Guide v1.5** and owner decision D79. The Branch item preserves the existing D77 gameplay function; internal technical identifiers are documented as compatibility-only and are not player-facing labels.
+
+
 ## Repository mirror removal — 2026-12-28
 
 **Status:** Prepared on review branch `chore/remove-external-ai-library-mirrors-2026-12-28`; pending PR review and merge. This does not change `main` yet.

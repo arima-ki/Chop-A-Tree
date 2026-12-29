@@ -1,6 +1,6 @@
 # World Interaction and Presentation API Crosswalk
 
-**Status:** Original Chop A Tree application notes from a selected deep-review batch of the owner-provided API and Concept Atlas. This document does not copy the source notes.
+**Status:** Original Steal a Stump application notes from a selected deep-review batch of the owner-provided API and Concept Atlas. This document does not copy the source notes.
 
 ## Source notes reviewed
 
@@ -27,7 +27,7 @@ Use the interaction mechanism that matches the player's intention:
 
 For every important prompt, the server must still validate the player, target identity, distance, ownership, current state, cooldown and rate limit. A visible prompt is an input affordance, not an authorization system.
 
-**Chop A Tree application:** axe-shop, egg-shop, plot, seed-machine, and hauling-station interactions should be designed for touch-first use. Avoid requiring a keyboard key or tiny click target.
+**Steal a Stump application:** axe-shop, egg-shop, plot, seed-machine, and hauling-station interactions should be designed for touch-first use. Avoid requiring a keyboard key or tiny click target.
 
 ## 2. Spatial queries and exact hit validation
 
@@ -42,7 +42,7 @@ For a raycast-based interaction, configure the filter deliberately and validate:
 - The hit is legal for the current tool/action/state.
 - The request is within its server cooldown and rate limit.
 
-**Chop A Tree application:** a client saying “my axe hit this tree” is not enough. The server must determine whether the selected tree/chunk is valid and reachable. A bat attack also needs server-side target/range/line-of-sight checks consistent with the approved gameplay rules.
+**Steal a Stump application:** a client saying “my axe hit this tree” is not enough. The server must determine whether the selected tree/chunk is valid and reachable. A bat attack also needs server-side target/range/line-of-sight checks consistent with the approved gameplay rules.
 
 ## 3. Workspace and streaming
 
@@ -76,7 +76,7 @@ A map of six biomes can still have a large asset and instance footprint. Decide 
 - Confirm rig type, joints, animation ownership/permissions, and runtime replication in a real multi-client test.
 - Animation markers may trigger presentation effects, but must not independently authorize damage, currency, drops, or purchases.
 
-**Chop A Tree application:** axe swing, carrying, bat, pet idle/follow, and tree growth presentation must use the correct rig/controller setup. The server remains authoritative for gameplay outcomes.
+**Steal a Stump application:** axe swing, carrying, bat, pet idle/follow, and tree growth presentation must use the correct rig/controller setup. The server remains authoritative for gameplay outcomes.
 
 ## 6. MeshPart and SurfaceAppearance
 
@@ -114,4 +114,4 @@ TweenService is useful for simple transitions, but it is not a general spring/ph
 
 ## Limits
 
-These notes define engineering review criteria, not proof that any feature exists in Chop A Tree. No map import, model replacement, asset upload, animation publish, place save, or runtime test was performed.
+These notes define engineering review criteria, not proof that any feature exists in Steal a Stump. No map import, model replacement, asset upload, animation publish, place save, or runtime test was performed.

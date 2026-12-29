@@ -21,7 +21,7 @@
 
 ## 1. Purpose
 
-This document translates the owner's gameplay reference and the existing approved Chop A Tree rules into a durable engineering specification for the bat-hit interaction.
+This document translates the owner's gameplay reference and the existing approved Steal a Stump rules into a durable engineering specification for the bat-hit interaction.
 
 The defining player-facing result is:
 
@@ -200,7 +200,7 @@ Do not leave the character permanently ragdolled if a delayed callback runs afte
 
 ### 5.3 Feel and readability
 
-The reference suggests a clear, readable knockdown rather than a subtle health/damage response. For Chop A Tree, the player should immediately understand:
+The reference suggests a clear, readable knockdown rather than a subtle health/damage response. For Steal a Stump, the player should immediately understand:
 - they were hit;
 - their movement was interrupted;
 - the carried stump is no longer attached to them;
@@ -315,7 +315,7 @@ The video visibly shows a large red circular boundary around an encounter. This 
 
 What is supported:
 - a visible circular boundary/range cue appears in the footage;
-- the approved Chop A Tree design already specifies a bat range and forward cone;
+- the approved Steal a Stump design already specifies a bat range and forward cone;
 - mobile and PC must use the same gameplay range and cone.
 
 What is not established by the footage:

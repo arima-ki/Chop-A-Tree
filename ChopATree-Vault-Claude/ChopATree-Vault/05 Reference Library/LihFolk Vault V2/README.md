@@ -1,8 +1,8 @@
-# Dropbox AI Knowledge Sources — Chop A Tree
+# Dropbox AI Knowledge Sources — Steal a Stump
 
 **Status:** External source index; raw source collections are maintained in Dropbox, not in this repository.
 **Last checked:** 2026-12-28.
-**Purpose:** Point agents to the owner's external AI knowledge collections and identify the original Chop A Tree documents that apply those references.
+**Purpose:** Point agents to the owner's external AI knowledge collections and identify the original Steal a Stump documents that apply those references.
 
 ## External source of truth
 
@@ -34,12 +34,12 @@ The review branch `chore/remove-external-ai-library-mirrors-2026-12-28` removes 
 
 The `AI Agent Skills` folder had no tracked contents in the inspected Git tree, so there was nothing to delete from that path. These figures describe the branch's current-tree deletion, not a rewrite of Git history. Earlier commits still retain historical Git objects. The cleanup is not on `main` unless and until its review PR is merged.
 
-## Chop A Tree documents retained in this folder
+## Steal a Stump documents retained in this folder
 
 The following files are original project-specific work and remain in this repository:
 
-- `Chop A Tree AI Agent Operating and Quality Protocol.md`
-- `Chop A Tree Skills Compatibility Register.md`
+- `Steal a Stump AI Agent Operating and Quality Protocol.md`
+- `Steal a Stump Skills Compatibility Register.md`
 - `Dropbox Knowledge Application - Batch 02 Gameplay Inventory RNG Pets and Progression.md`
 - `Dropbox Knowledge Application - Batch 03 World Assets Animation VFX Audio and Mobile.md`
 - `Dropbox Knowledge Application - Batch 04 Architecture and Networking.md`
@@ -49,16 +49,16 @@ The following files are original project-specific work and remain in this reposi
 - `Dropbox Knowledge Application - Batch 07 3D Asset Budgets Rigging LOD and Procedural Blender.md`
 - `Dropbox Knowledge Application - Batch 08 Animation Runtime Markers Permissions and Performance.md`
 
-These are Chop A Tree-specific summaries, rules, and engineering crosswalks. They are not copies of the full Dropbox source collections and do not replace them.
+These are Steal a Stump-specific summaries, rules, and engineering crosswalks. They are not copies of the full Dropbox source collections and do not replace them.
 
 ## How agents should use the sources
 
-1. Start with `AI Start Here.md` and `00 Admin/AI Agent Knowledge Integration Standard.md` in the canonical Chop A Tree vault.
+1. Start with `AI Start Here.md` and `00 Admin/AI Agent Knowledge Integration Standard.md` in the canonical Steal a Stump vault.
 2. Use the Dropbox folders when a task needs a deeper source reference. Retrieve only the relevant topic and section; do not load the entire library by default.
-3. Treat external material as technical reference, never as game-design authority. The current owner decisions and Nugget Concept Master Guide v1.4 control the game.
+3. Treat external material as technical reference, never as game-design authority. The current owner decisions and Steal a Stump Master Guide v1.5 control the game.
 4. Preserve source trust labels such as official documentation, measured reference-project evidence, rule of thumb, and unverified.
 5. Verify dated Roblox APIs, limits, prices and policies against current official Roblox documentation before implementation.
-6. Apply compatible ideas through original Chop A Tree-specific documentation and code. Do not re-copy or repackage the raw source library into this repository.
+6. Apply compatible ideas through original Steal a Stump-specific documentation and code. Do not re-copy or repackage the raw source library into this repository.
 
 ## Scope and review limits
 
@@ -66,4 +66,4 @@ The Dropbox audit remains **PARTIAL**. The inventory does not mean every file, s
 
 ## Authority and licensing
 
-The source hierarchy in `00 Admin/AI Agent Knowledge Integration Standard.md` remains controlling. External knowledge cannot override the owner's latest instructions, Master Guide v1.4, approved decisions, actual implementation or test evidence. Follow the source licences and keep the original Dropbox files in their original location. Do not mirror substantial portions of external notes, skills, tools or assets into GitHub without confirmed permission.
+The source hierarchy in `00 Admin/AI Agent Knowledge Integration Standard.md` remains controlling. External knowledge cannot override the owner's latest instructions, Steal a Stump Master Guide v1.5, approved decisions, actual implementation or test evidence. Follow the source licences and keep the original Dropbox files in their original location. Do not mirror substantial portions of external notes, skills, tools or assets into GitHub without confirmed permission.

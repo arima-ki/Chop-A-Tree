@@ -1,21 +1,21 @@
 ---
-title: Chop A Tree Roblox Engineering Field Manual
+title: Steal a Stump Roblox Engineering Field Manual
 tags: [roblox, luau, engineering, architecture, security, persistence, economy, performance, qa, production]
 created: 2026-12-25
 updated: 2026-12-25
 status: active-reference
 ---
 
-# Chop A Tree Roblox Engineering Field Manual
+# Steal a Stump Roblox Engineering Field Manual
 
 ## Purpose and authority
 
-This is an original, project-specific engineering reference for ChatGPT, Claude and human contributors. It distils transferable engineering principles from the owner's external reference library and adapts them to Chop A Tree. It is not a replacement for the Nugget Concept Master Guide, approved decisions, current place evidence or current Roblox documentation.
+This is an original, project-specific engineering reference for ChatGPT, Claude and human contributors. It distils transferable engineering principles from the owner's external reference library and adapts them to Steal a Stump. It is not a replacement for the Nugget Concept Master Guide, approved decisions, current place evidence or current Roblox documentation.
 
 Apply this authority order:
 
 1. Latest explicit owner instruction and approval.
-2. Nugget Concept Master Guide v1.4.
+2. Nugget Concept Master Guide v1.5.
 3. Approved Decisions.
 4. Current Roblox place, scripts and runtime evidence.
 5. Phase Tracker, Dev Log and test evidence.
@@ -120,7 +120,7 @@ Do not trust a ProximityPrompt's or Touched event's client-facing appearance as 
 
 For high-value actions, use server-generated action identifiers or one-time tokens so replayed requests cannot apply the same mutation twice.
 
-### Chop A Tree examples
+### Steal a Stump examples
 
 - Axe swing: client requests a swing; server checks equipped axe, cooldown, range, target tree, tree state and plot/biome rules; server computes damage and updates authoritative tree state; client receives the result and plays feedback.
 - Stump pickup: server verifies the stump exists, is available, is within range, is not already held/stored and that the player can carry it; then transitions it to Held and replicates the new state.
@@ -170,7 +170,7 @@ The autosave interval must be shorter than the session lease. Shutdown must wait
 
 ### The profile is the source of truth
 
-Coins, owned axes, inventory, pets, seeds, stumps stored in inventory, upgrades, unlocks, pity counters and receipt history belong in the server-owned profile. Tool instances are representations of equipped items, not the inventory database.
+Coins, owned axes, inventory, pets, branches, stumps stored in inventory, upgrades, unlocks, pity counters and receipt history belong in the server-owned profile. Tool instances are representations of equipped items, not the inventory database.
 
 Every item should have a stable catalogue key. Unique items need stable unique IDs; stackable items need validated integer counts. Define maximum capacity and explicit behavior when full.
 
@@ -186,7 +186,7 @@ List every currency source (faucet) and spending path (sink). Model the relation
 
 Use one authoritative formula for each multiplier and progression curve. Avoid balancing prices one at a time without considering the whole income model. Simulate progression over time before applying major economy changes.
 
-For Chop A Tree, preserve the approved Master Guide values and formulas. Any economy rebalance is a separate owner-approved change, not an automatic consequence of reading an external reference.
+For Steal a Stump, preserve the approved Master Guide values and formulas. Any economy rebalance is a separate owner-approved change, not an automatic consequence of reading an external reference.
 
 ### Atomic inventory and currency actions
 
@@ -224,7 +224,7 @@ Keep one authoritative drop table for both actual rolls and displayed odds. Defi
 
 Run deterministic boundary tests and large offline simulations for probability distributions. A simulation checks statistical behavior; it does not replace server validation or persistence tests.
 
-For Chop A Tree, use the approved rarity order and approved species/mutation rules. Any paid random reward must be reviewed against current Roblox policy and disclosure requirements before release.
+For Steal a Stump, use the approved rarity order and approved species/mutation rules. Any paid random reward must be reviewed against current Roblox policy and disclosure requirements before release.
 
 ## 7. Gameplay state machines and cleanup
 
@@ -359,7 +359,7 @@ After editing:
 
 Automated source scanners are advisory. A clean scan is not a Luau type check, security proof or runtime test. A warning is a lead to investigate, not automatic proof of a defect.
 
-## 12. Chop A Tree application map
+## 12. Steal a Stump application map
 
 | System | Primary engineering concerns |
 |---|---|
@@ -379,7 +379,7 @@ Do not implement a system simply because this manual describes it. The Master Gu
 
 ## 13. External reference handling
 
-External libraries are research inputs, not project authority. Keep original source links and attribution where useful. Translate transferable ideas into original Chop A Tree procedures, acceptance criteria, test plans and code reviews. Mark dated API facts for current official-documentation verification. Do not treat source-reported benchmarks, sample code or unexecuted scripts as independently verified.
+External libraries are research inputs, not project authority. Keep original source links and attribution where useful. Translate transferable ideas into original Steal a Stump procedures, acceptance criteria, test plans and code reviews. Mark dated API facts for current official-documentation verification. Do not treat source-reported benchmarks, sample code or unexecuted scripts as independently verified.
 
 ## Acceptance checklist
 

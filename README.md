@@ -1,6 +1,6 @@
-# Chop A Tree — Project Repository
+# Steal a Stump — Project Repository
 
-This repository contains the approved game-design authority, detailed working specifications, development records, technical evidence and owner/modeler-supplied reference assets for **Chop A Tree**.
+This repository contains the approved game-design authority, detailed working specifications, development records, technical evidence and owner/modeler-supplied reference assets for **Steal a Stump**.
 
 ## Start here
 
@@ -9,7 +9,7 @@ This repository contains the approved game-design authority, detailed working sp
 - **Obsidian vault users:** [Canonical Vault Home](ChopATree-Vault-Claude/ChopATree-Vault/Home.md)
 - **AI/development contributors:** [AI Start Here](ChopATree-Vault-Claude/ChopATree-Vault/AI%20Start%20Here.md)
 - **Modelers and visual contributors:** [Modeler Handoff](Design/Modeler%20Handoff/README.md)
-- **Current game-design authority:** [Nugget Concept Master Guide v1.4](ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/00%20Overview/Nugget%20Concept%20Master%20Guide.md)
+- **Current game-design authority:** [Steal a Stump Master Guide v1.5](ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/00%20Overview/Nugget%20Concept%20Master%20Guide.md)
 - **Biome specification:** [Field 02 — Biomes](ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/02%20Biomes.md)
 - **Tree/specimen specification:** [Field 03 — Trees and Specimens](ChopATree-Vault-Claude/ChopATree-Vault/02%20Game/08%20Game%20Field%20Directory/03%20Trees%20and%20Specimens.md)
 - **Asset production standards:** [World and Biome Asset Production Standard](ChopATree-Vault-Claude/ChopATree-Vault/00%20Admin/World%20and%20Biome%20Asset%20Production%20Standard.md) and [3D Asset, VFX, Audio and Mobile Integration Standard](ChopATree-Vault-Claude/ChopATree-Vault/00%20Admin/3D%20Asset%20VFX%20Audio%20and%20Mobile%20Integration%20Standard.md)
@@ -42,4 +42,4 @@ See [the container guide](ChopATree-Vault-Claude/README.md) and [the vault READM
 
 ## External AI knowledge sources
 
-The original external **AI Agent Knowledge**, **AI Agent Skills**, **AI Agent Vault**, and **Complete Agent Optimization** libraries are maintained in Dropbox and are not mirrored into this repository's current tree. The `05 Reference Library/LihFolk Vault V2` folder contains Chop A Tree-specific operating standards, compatibility records and knowledge-application crosswalks, not a wholesale copy of those external libraries. Do not copy, repackage or redistribute third-party source material unless the required permission is confirmed.
+The original external **AI Agent Knowledge**, **AI Agent Skills**, **AI Agent Vault**, and **Complete Agent Optimization** libraries are maintained in Dropbox and are not mirrored into this repository's current tree. The `05 Reference Library/LihFolk Vault V2` folder contains Steal a Stump-specific operating standards, compatibility records and knowledge-application crosswalks, not a wholesale copy of those external libraries. Do not copy, repackage or redistribute third-party source material unless the required permission is confirmed.

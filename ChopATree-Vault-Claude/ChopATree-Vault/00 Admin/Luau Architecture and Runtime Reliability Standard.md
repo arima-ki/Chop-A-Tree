@@ -10,7 +10,7 @@ status: active-guidance
 
 ## Purpose
 
-This standard turns the source library's Luau language, type-system, module, scheduling, error-handling, event-lifecycle and performance lessons into Chop A Tree code-review rules.
+This standard turns the source library's Luau language, type-system, module, scheduling, error-handling, event-lifecycle and performance lessons into Steal a Stump code-review rules.
 
 ## 1. Luau is not identical to standard Lua
 
@@ -131,7 +131,7 @@ Parallel Luau is advanced. Use Actors only after profiling proves a compute-heav
 
 ## 8. Project-specific application
 
-For Chop A Tree:
+For Steal a Stump:
 - Tree growth and stump transitions should be event/state-driven, not a per-frame scan of every tree and stump.
 - Axe swing input can be locally responsive, but server validation and damage resolution remain authoritative.
 - Carrying/hauling should use one managed state/update path and clean up on death, drop, store and disconnect.
@@ -159,7 +159,7 @@ For Chop A Tree:
 
 ## Source trail and uncertainty
 
-This original Chop A Tree standard was informed by owner-supplied Luau language, strict typing, ModuleScript caching, task scheduling, event lifecycle, error handling, parallel execution and benchmark references. Several technical details in the source were checked against October 2026 documentation; current APIs and engine behavior must be verified before implementation.
+This original Steal a Stump standard was informed by owner-supplied Luau language, strict typing, ModuleScript caching, task scheduling, event lifecycle, error handling, parallel execution and benchmark references. Several technical details in the source were checked against October 2026 documentation; current APIs and engine behavior must be verified before implementation.
 
 
 ## 10. Serialization and table metatables

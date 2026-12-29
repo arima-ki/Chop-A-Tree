@@ -8,7 +8,7 @@ authority: Master Guide v1.4; Decisions D39-D40, D74-D77; owner-approved Pet Pas
 # Field 13 — Eggs and Pets
 
 > [!important] Current status
-> The six ordinary Egg Shop categories, coin-price bands, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. D77 finalizes Seed Luck and confirms that size is rolled once when the Watering Pot action is accepted. Pet size-luck passives use the highest-source-only rule alongside Seed Luck; pet mutation passives may target only live-server Pre-planted Seeds and cannot mutate Growing trees. Exact target-selection priority among multiple eligible seeds remains OPEN. This is design approval only; it does not prove the shop UI, assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
+> The six ordinary Egg Shop categories, coin-price bands, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. D77 finalizes Branch Luck and confirms that size is rolled once when the Watering Pot action is accepted. Pet size-luck passives use the highest-source-only rule alongside Branch Luck; pet mutation passives may target only live-server Pre-planted Branches and cannot mutate Growing trees. Exact target-selection priority among multiple eligible branches remains OPEN. This is design approval only; it does not prove the shop UI, assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
 
 ## 1. Ordinary Egg Shop catalogue, prices and restock
 
@@ -62,10 +62,10 @@ Each rarity maps to the single pet of that rarity for the same egg in §3. These
 | Egg | Pet | Rarity | Signature passive(s) | Success chance / check interval | Approved effect |
 |---|---|---|---|---|---|
 | Wild | Acorn Mouse | Common | Pocket Harvest | 30% / 8 min | Tree passive coin income ×1.15 for 3 min. |
-| Wild | Mossback Toad | Rare | Mossbound Mark | 8% / 15 min | Applies Mossbound ×1.10 to one eligible Pre-planted Seed. |
+| Wild | Mossback Toad | Rare | Mossbound Mark | 8% / 15 min | Applies Mossbound ×1.10 to one eligible Pre-planted Branch. |
 | Wild | Verdant Stag | Legendary | Canopy Dividend | 20% / 14 min | Tree passive coin income ×1.35 for 3 min. |
 | Wild | Elderbloom Owl | Mythical | Oracle's Nudge | 20% / 18 min | Adds +8 percentage points to one other equipped pet's next passive check. |
-| Wild | Worldroot Guardian | Secret | Worldroot's Favor; Rootsong | 25% / 24 min; 4% / 30 min | First: ×2.00 size luck on next eligible watering/size roll. Second: applies Rootsong ×1.20 to one eligible Pre-planted Seed. |
+| Wild | Worldroot Guardian | Secret | Worldroot's Favor; Rootsong | 25% / 24 min; 4% / 30 min | First: ×2.00 size luck on next eligible watering/size roll. Second: applies Rootsong ×1.20 to one eligible Pre-planted Branch. |
 | Enchanted | Dewdrop Fawn | Common | Dewdash | 25% / 10 min | Speed Points per completed 1-second haul ×1.15 for 3 min; no direct WalkSpeed change. |
 | Enchanted | Moonpetal Moth | Rare | Moonlit Seed | 18% / 12 min | ×1.40 size luck on next eligible watering/size roll. |
 | Enchanted | Glowcap Fox | Legendary | Glowlink | 25% / 14 min | Adds +6 percentage points to one other equipped pet's next passive check. |
@@ -75,22 +75,22 @@ Each rarity maps to the single pet of that rarity for the same egg in §3. These
 | Ancient | Amber Lynx | Rare | Keen Instinct | 20% / 12 min | Adds +8 percentage points to one other equipped pet's next passive check. |
 | Ancient | Runestone Ram | Legendary | Runic Force | 20% / 14 min | Axe damage against trees ×1.30 for 4 min; no bat/player-combat effect. |
 | Ancient | Fossil Crown Stag | Mythical | Primordial Measure | 15% / 20 min | ×1.75 size luck on next eligible watering/size roll. |
-| Ancient | Elderstone Behemoth | Secret | Bedrock Breaker; Stoneheart | 20% / 24 min; 4% / 30 min | First: axe tree-damage ×1.60 for 4 min. Second: applies Stoneheart ×1.25 to one eligible Pre-planted Seed. |
+| Ancient | Elderstone Behemoth | Secret | Bedrock Breaker; Stoneheart | 20% / 24 min; 4% / 30 min | First: axe tree-damage ×1.60 for 4 min. Second: applies Stoneheart ×1.25 to one eligible Pre-planted Branch. |
 | Primal | Emberpaw Wolf | Common | Pack Momentum | 25% / 10 min | Speed Points per completed 1-second haul ×1.15 for 4 min. |
 | Primal | Thunderhorn Elk | Rare | Thunderstride | 20% / 12 min | Speed Points per completed 1-second haul ×1.30 for 4 min. |
 | Primal | Ironbark Bear | Legendary | Ironbound | 18% / 15 min | Reduces one other equipped pet's remaining cooldown by 25%, respecting the 50% floor. |
 | Primal | Sunscale Drake | Mythical | Solar Pulse | 15% / 20 min | Tree passive coin income ×1.50 for 4 min. |
-| Primal | Stormcrest Eagle | Secret | Tempest Flight; Tempest Crown | 20% / 24 min; 4% / 30 min | First: Speed Points per completed 1-second haul ×1.80 for 6 min. Second: applies Tempest Crown ×1.25 to one eligible Pre-planted Seed. |
+| Primal | Stormcrest Eagle | Secret | Tempest Flight; Tempest Crown | 20% / 24 min; 4% / 30 min | First: Speed Points per completed 1-second haul ×1.80 for 6 min. Second: applies Tempest Crown ×1.25 to one eligible Pre-planted Branch. |
 | Mystic | Dreamroot Dryad | Common | Dreamseed | 20% / 12 min | ×1.25 size luck on next eligible watering/size roll. |
-| Mystic | Aurora Serpent | Rare | Aurora Veil | 10% / 18 min | Applies Aurora Veil ×1.15 to one eligible Pre-planted Seed. |
+| Mystic | Aurora Serpent | Rare | Aurora Veil | 10% / 18 min | Applies Aurora Veil ×1.15 to one eligible Pre-planted Branch. |
 | Mystic | Starveil Kitsune | Legendary | Foxfire Fortune | 20% / 15 min | Tree passive coin income ×1.30 for 4 min. |
-| Mystic | Moonfire Phoenix | Mythical | Phoenix Ash | 7% / 20 min | Applies Phoenix Ash ×1.25 to one eligible Pre-planted Seed. |
-| Mystic | Celestial Kirin | Secret | Celestial Measure; Starlit Bloom | 20% / 25 min; 4% / 30 min | First: ×3.14 size luck on next eligible watering/size roll. Second: applies Starlit Bloom ×1.30 to one eligible Pre-planted Seed. |
+| Mystic | Moonfire Phoenix | Mythical | Phoenix Ash | 7% / 20 min | Applies Phoenix Ash ×1.25 to one eligible Pre-planted Branch. |
+| Mystic | Celestial Kirin | Secret | Celestial Measure; Starlit Bloom | 20% / 25 min; 4% / 30 min | First: ×3.14 size luck on next eligible watering/size roll. Second: applies Starlit Bloom ×1.30 to one eligible Pre-planted Branch. |
 | Eternal | Everbound Guardian | Common | Steadfast Guard | 20% / 14 min | Axe tree-damage ×1.20 for 3 min; no bat/player-combat effect. |
 | Eternal | Chrono Wyrm | Rare | Chrono Thread | 20% / 14 min | Reduces one other equipped pet's remaining cooldown by 20%, respecting the 50% floor. |
 | Eternal | Astral Behemoth | Legendary | Astral Momentum | 15% / 18 min | Speed Points per completed 1-second haul ×1.35 for 5 min. |
-| Eternal | Eclipse Sovereign | Mythical | Eclipse Mark | 8% / 22 min | Applies Eclipse Mark ×1.25 to one eligible Pre-planted Seed. |
-| Eternal | Voidbloom Dragon | Secret | Breath of Fortune; Breathfire | 30% / 20 min; 2.3% / 20 min | First: tree passive coin income ×3.30 total for 30 min (not ×3.30 on top of ×2). Second: applies Breathfire ×1.35 to one eligible Pre-planted Seed. |
+| Eternal | Eclipse Sovereign | Mythical | Eclipse Mark | 8% / 22 min | Applies Eclipse Mark ×1.25 to one eligible Pre-planted Branch. |
+| Eternal | Voidbloom Dragon | Secret | Breath of Fortune; Breathfire | 30% / 20 min; 2.3% / 20 min | First: tree passive coin income ×3.30 total for 30 min (not ×3.30 on top of ×2). Second: applies Breathfire ×1.35 to one eligible Pre-planted Branch. |
 
 ## 4. Bonus traits and two-passive outcomes
 
@@ -131,30 +131,30 @@ Formula: `P(two passives) = P(Common)×0.002 + P(Rare)×0.005 + P(Legendary)×0.
 - Coin-income buffs affect the owner's planted-tree passive income only. They do not increase stump value, hauling rewards or Robux coin-pack grants. Pet coin effects count inside the existing per-tree ×40 modifier cap.
 - Speed buffs affect Speed Points earned from completed one-second haul intervals only. They do not directly change WalkSpeed, carrying speed or haul frequency.
 - Axe-damage buffs affect tree chopping only, not bat hits or player combat.
-- Size luck affects one eligible watering/size roll for a Pre-planted Seed. Base distribution: Small 80%, Medium 15%, Large 4.5%, Gigantic 0.5%. For effective luck `L`, use weights `[80, 15×L, 4.5×L, 0.5×L]`, then divide each weight by `(80 + 20×L)`. Only non-Small weights are multiplied. `L` is the single strongest applicable source: `max(1, Seed Luck, weather luck, active paid Luck ×2, pet size luck)`; sources never multiply. Seed Luck starts at ×1.10, counts connected online profile-loaded time at 100%, credits disconnected time at 30% up to 8 cumulative offline hours per specimen, caps active-equivalent time at 9 hours and caps at ×4.20. The full continuous curve and examples are defined in Master Guide §5.6 / Field 05. The size roll occurs exactly once when the WaterSeed request is accepted and then stays locked. Pet examples: Dreamroot ×1.25, Moonpetal ×1.40, Fossil Crown ×1.75, Worldroot Guardian ×2.00 and Celestial Kirin ×3.14. Bloodmoon ×7 remains a higher candidate source when valid.
+- Size luck affects one eligible watering/size roll for a Pre-planted Branch. Base distribution: Small 80%, Medium 15%, Large 4.5%, Gigantic 0.5%. For effective luck `L`, use weights `[80, 15×L, 4.5×L, 0.5×L]`, then divide each weight by `(80 + 20×L)`. Only non-Small weights are multiplied. `L` is the single strongest applicable source: `max(1, Branch Luck, weather luck, active paid Luck ×2, pet size luck)`; sources never multiply. Branch Luck starts at ×1.10, counts connected online profile-loaded time at 100%, credits disconnected time at 30% up to 8 cumulative offline hours per specimen, caps active-equivalent time at 9 hours and caps at ×4.20. The full continuous curve and examples are defined in Master Guide §5.6 / Field 05. The size roll occurs exactly once when the WaterBranch request is accepted and then stays locked. Pet examples: Dreamroot ×1.25, Moonpetal ×1.40, Fossil Crown ×1.75, Worldroot Guardian ×2.00 and Celestial Kirin ×3.14. Bloodmoon ×7 remains a higher candidate source when valid.
 | Highest source used | Small | Medium | Large | Gigantic |
 |---|---:|---:|---:|---:|
-| Seed just placed ×1.10 | 78.43% | 16.18% | 4.85% | 0.54% |
+| Branch just placed ×1.10 | 78.43% | 16.18% | 4.85% | 0.54% |
 | Dreamroot Dryad ×1.25 | 76.18% | 17.86% | 5.36% | 0.60% |
 | Moonpetal Moth ×1.40 | 74.08% | 19.44% | 5.83% | 0.65% |
 | Fossil Crown Stag ×1.75 | 69.56% | 22.83% | 6.85% | 0.76% |
 | Worldroot Guardian ×2.00 / paid Luck ×2.00 | 66.67% | 25.00% | 7.50% | 0.83% |
 | Celestial Kirin ×3.14 | 56.03% | 32.98% | 9.89% | 1.10% |
-| Seed Luck cap ×4.20 | 48.79% | 38.41% | 11.52% | 1.28% |
+| Branch Luck cap ×4.20 | 48.79% | 38.41% | 11.52% | 1.28% |
 | Bloodmoon ×7.00 (when eligible) | 36.36% | 47.73% | 14.32% | 1.59% |
 
 Displayed Small values are adjusted by at most 0.01 percentage point as the remainder so each displayed row totals exactly 100.00%; server rolls use full-precision values.
 
 The ×3.14 example raises Gigantic from 0.50% to about 1.10%, not to 3.14% or 1.57%. The formula normalizes all four outcomes to 100%.
 
-- Pet-sourced mutation factors are Mossbound ×1.10, Rootsong ×1.20, Aurora Veil ×1.15, Stoneheart ×1.25, Tempest Crown ×1.25, Phoenix Ash ×1.25, Starlit Bloom ×1.30, Eclipse Mark ×1.25 and Breathfire ×1.35. A mutation type may appear only once per specimen; distinct types multiply under the existing ordinary-tree ×40 cap. These effects target one eligible Pre-planted Seed and cannot be added after watering. D77 records a distinct mutation in Tree Index when successfully applied. Mutation checks run only while a live server can process them; offline missed pet mutation checks are not replayed. The oldest eligible Pre-planted Seed remains the selection priority where currently specified. Whether a pending effect may target a seed already in Pre-planted at the time the check first becomes due, and tie-breaking between equal-age seeds, remain OPEN.
+- Pet-sourced mutation factors are Mossbound ×1.10, Rootsong ×1.20, Aurora Veil ×1.15, Stoneheart ×1.25, Tempest Crown ×1.25, Phoenix Ash ×1.25, Starlit Bloom ×1.30, Eclipse Mark ×1.25 and Breathfire ×1.35. A mutation type may appear only once per specimen; distinct types multiply under the existing ordinary-tree ×40 cap. These effects target one eligible Pre-planted Branch and cannot be added after watering. D77 records a distinct mutation in Tree Index when successfully applied. Mutation checks run only while a live server can process them; offline missed pet mutation checks are not replayed. The oldest eligible Pre-planted Branch remains the selection priority where currently specified. Whether a pending effect may target a branch already in Pre-planted at the time the check first becomes due, and tie-breaking between equal-age branches, remain OPEN.
 - Cooldown reductions affect remaining cooldown only and never reduce a pet below 50% of its base cooldown. Support affects only the owner's other equipped pets; it cannot target itself, chain or force an immediate check. A pet can receive at most one cooldown reduction in any 10-minute window.
 - Chance support adds percentage points to the target's next scheduled check only; there is no immediate reroll and final chance is capped at 45%.
 - The server owns pet rolls, check cadence, cooldown timestamps, target selection, effect duration and passive results. The client displays state only. Stable unique pet IDs and recoverable save/load behavior are required.
 
 ### Voidbloom Dragon calculation details
 
-The active approved example remains **Breath of Fortune: 30% every 20 minutes to grant ×3.30 total tree passive income for 30 minutes**, plus **Breathfire: 2.3% every 20 minutes** to apply Breathfire ×1.35 to the oldest eligible Pre-planted Seed. Watering closes that seed's mutation window. Both passives have independent checks on the same 20-minute cadence.
+The active approved example remains **Breath of Fortune: 30% every 20 minutes to grant ×3.30 total tree passive income for 30 minutes**, plus **Breathfire: 2.3% every 20 minutes** to apply Breathfire ×1.35 to the oldest eligible Pre-planted Branch. Watering closes that branch's mutation window. Both passives have independent checks on the same 20-minute cadence.
 
 **Breath of Fortune calculations:**
 - Checks per hour: `60 ÷ 20 = 3`.
@@ -181,7 +181,7 @@ The owner-approved active example remains ×3.30 total for 30 minutes unless a l
 - Chance in eight hours: `1-(1-0.023)^24 = 42.79%`.
 - Chance in twelve hours: `1-(1-0.023)^36 = 56.73%`.
 
-A mutation check does not consume its chance interval when no valid target exists; it waits until the oldest eligible Pre-planted Seed exists. A target already carrying that mutation is not selected. When an application succeeds, the same server-confirmed event updates the qualifying returner's Tree Index under D77.
+A mutation check does not consume its chance interval when no valid target exists; it waits until the oldest eligible Pre-planted Branch exists. A target already carrying that mutation is not selected. When an application succeeds, the same server-confirmed event updates the qualifying returner's Tree Index under D77.
 
 ### Bonus-trait selection distribution — OPEN
 
@@ -200,7 +200,7 @@ Before a player spends Coins:
 6. Every hatch grants one defined pet outcome; no empty/no-reward outcome is approved.
 7. If duplicate pets or owned-outcome exclusions mean a player cannot obtain a second copy of an outcome, the displayed odds must be recalculated for that player's remaining obtainable outcomes before each purchase. The duplicate-pet rule is still OPEN, so the final player-specific odds behavior cannot be implemented until it is decided.
 
-No direct Robux egg sale, paid pet-rarity luck, paid bonus-trait boost, paid reroll, paid hatch skip or paid restock is approved. Existing Luck ×2 affects seed size only, not pet rarity, stock chances or bonus-trait odds.
+No direct Robux egg sale, paid pet-rarity luck, paid bonus-trait boost, paid reroll, paid hatch skip or paid restock is approved. Existing Luck ×2 affects Branch size only, not pet rarity, stock chances or bonus-trait odds.
 
 ## 7. Pet Index, assets and shop presentation
 
@@ -258,7 +258,7 @@ The tier is a pricing benchmark only, not an axe unlock requirement. These are f
 
 ### 10.3 Plot egg incubation — proposed simple flow
 
-The following incubation times use the owner's example values for Chop A Tree. They are not claims about Grow a Garden's current timers.
+The following incubation times use the owner's example values for Steal a Stump. They are not claims about Grow a Garden's current timers.
 
 | Egg | Egg tier | Proposed hatch time |
 |---|---|---:|

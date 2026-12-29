@@ -38,7 +38,7 @@ Approved HUD direction:
 
 The Pet Index and equipped-pet presentation are approved as UI directions. Pet content, passive values and equip capacity remain OPEN. Do not populate the HUD with invented pets.
 
-**Pre-planted Seed HUD (D77):** while a seed is waiting in the player's plot, show tree name, rarity, acquired mutations and current Seed Luck multiplier. Seed Luck starts ×1.10; connected online profile-loaded time counts at full rate, offline time at 30% for up to 8 cumulative hours per seed; the multiplier caps at ×4.20 after 9 active-equivalent hours. It does not decay or reset. The same panel uses server-calculated data rounded to two decimals.
+**Pre-planted Branch HUD (D77):** while a branch is waiting in the player's plot, show tree name, rarity, acquired mutations and current Branch Luck multiplier. Branch Luck starts ×1.10; connected online profile-loaded time counts at full rate, offline time at 30% for up to 8 cumulative hours per branch; the multiplier caps at ×4.20 after 9 active-equivalent hours. It does not decay or reset. The same panel uses server-calculated data rounded to two decimals.
 
 ### First-session onboarding and social progression (D65)
 
@@ -47,15 +47,15 @@ For first-time players:
 2. Immediately show the starter Basic Axe (the wooden starter axe), free bat and inventory HUD. Highlight the Axe inventory slot until the player selects it and the server confirms the equip.
 3. Show one guide pointer to an available tree in the first biome (Mossroot Glade). The player must chop this tree; do not award a free tree or clone a specimen.
 4. Guide the player to pick up the stump and carry it into the lobby. The existing automatic lobby-storage rule delivers it to inventory.
-5. Guide the player to their own plot and seed-conversion machine. Convert the delivered stump using the existing 3-second conversion, then place the seed on valid ground in their own plot. This creates a Pre-planted Seed; it does not start growing automatically.
-6. Show the single reusable Watering Pot in inventory and guide the player to equip it and tap the Pre-planted Seed. The server locks mutations and size luck, rolls size exactly once when WaterSeed is accepted, then plays the initial 2.0-second water-pour presentation target before entering Growing. Tutorial completion occurs only after the server confirms Growing.
-7. After watering, point out the hauling station as the first optional exploration target. Its approved owner-directed location is on the opposite side of the seed-conversion machine. The four shops, Tree Index and Pet Index are discovered through optional contextual tips, not a forced tour.
+5. Guide the player to their own plot and Branch Converter. Convert the delivered stump using the existing 3-second conversion, then place the branch on valid ground in their own plot. This creates a Pre-planted Branch; it does not start growing automatically.
+6. Show the single reusable Watering Pot in inventory and guide the player to equip it and tap the Pre-planted Branch. The server locks mutations and size luck, rolls size exactly once when WaterBranch is accepted, then plays the initial 2.0-second water-pour presentation target before entering Growing. Tutorial completion occurs only after the server confirms Growing.
+7. After watering, point out the hauling station as the first optional exploration target. Its approved owner-directed location is on the opposite side of the Branch Converter. The four shops, Tree Index and Pet Index are discovered through optional contextual tips, not a forced tour.
 
 Use one objective and one pointer at a time. Target the first meaningful reward within 60 seconds. A full chop-to-water loop under 60 seconds is an aspiration requiring actual route measurements and low-end mobile playtests; the exact target remains unverified. The first tree must be reliably available without cloning or bypassing server authority. Exact tutorial state storage, skip/resume and first-target availability still need a technical specification.
 
 **Social progression:** other players' planted trees should be visible on their normal plots and serve as a status/progression surface. Visitors should be able to read truthful rarity and server-calculated passive income per second. The exact inspection UI, range and display details remain to be specified. This does not authorize physical pedestals (D59 remains rejected).
 
-**Lobby Stump Floor-Drop (Reciprocal Exchange) and Index rules:** D66 allows a player to public-drop one already-Stored stump in the lobby for another eligible player to claim. Players may repeat separate one-stump drops and claims to reciprocate; no paired offer/matching feature or guaranteed return is included. C52 keeps the exact drop zone, claim/reclaim rules, inventory-full behavior, lifetime/cleanup and warning/confirmation UX OPEN. D77 updates D67: the qualifying returner earns species discovery when the converted seed enters Pre-planted Seed, then earns each distinct mutation discovery when that mutation is applied during the stage. Watering ends mutation acquisition. A floor-drop claimant receives no Index credit from that specimen. A guaranteed or boosted Large/Gigantic first-plant size remains OPEN (C50).
+**Lobby Stump Floor-Drop (Reciprocal Exchange) and Index rules:** D66 allows a player to public-drop one already-Stored stump in the lobby for another eligible player to claim. Players may repeat separate one-stump drops and claims to reciprocate; no paired offer/matching feature or guaranteed return is included. C52 keeps the exact drop zone, claim/reclaim rules, inventory-full behavior, lifetime/cleanup and warning/confirmation UX OPEN. D77 updates D67: the qualifying returner earns species discovery when the converted Branch enters Pre-planted Branch, then earns each distinct mutation discovery when that mutation is applied during the stage. Watering ends mutation acquisition. A floor-drop claimant receives no Index credit from that specimen. A guaranteed or boosted Large/Gigantic first-plant size remains OPEN (C50).
 
 ### Shop UI restriction
 
@@ -67,16 +67,16 @@ The four physical shop building placements are approved:
 
 Their shop interfaces/windows/layouts are **NOT APPROVED**. Building placement approval does not authorize implementation of a shop screen or purchase catalog UI. The purchase-processing capability is approved separately.
 
-## 3. Seed placement, watering, destruction and delivery interaction
+## 3. Branch placement, watering, destruction and delivery interaction
 
-- Seed placement uses tap-to-place on clear valid ground in the player's own plot.
+- Branch placement uses tap-to-place on clear valid ground in the player's own plot.
 - A ghost preview shows valid versus invalid ground.
-- Successful placement enters Pre-planted Seed; it does not start growth or income.
-- To water, equip the permanent reusable Watering Pot and tap/click an eligible Pre-planted Seed in the player's own plot. It has no capacity, refill or gameplay cooldown.
+- Successful placement enters Pre-planted Branch; it does not start growth or income.
+- To water, equip the permanent reusable Watering Pot and tap/click an eligible Pre-planted Branch in the player's own plot. It has no capacity, refill or gameplay cooldown.
 - The approved D77/C58 sequence is 2.0-second water pour → 2.4-second decelerating silhouette reel → stop on the single server-locked size and show the size label → enter Growing/start passive income → 1.2-second full-tree reveal. The silhouette reel is presentation only; it does not roll or change size. Labels: Small 2× BIG!, Medium 4× BIG!, Large 7× HUGE!, Gigantic 10× GIGANTIC! These labels do not change size odds or income factors.
-- Shovel removal of either a Pre-planted Seed or Growing tree requires one confirmation. It permanently destroys the specimen with no returns/refund/rollback; capacity is freed and Tree Index history persists. A Watering specimen is locked. The server confirms removal only after the existing profile save succeeds.
+- Shovel removal of either a Pre-planted Branch or Growing tree requires one confirmation. It permanently destroys the specimen with no returns/refund/rollback; capacity is freed and Tree Index history persists. A Watering specimen is locked. The server confirms removal only after the existing profile save succeeds.
 
-The server remains authoritative for plot ownership, seed placement legality, Watering Pot entitlement, watering state, mutation lock, size roll, tree destruction and stump delivery. A client ghost and client button press are intent/presentation only; neither can authorize placement or watering.
+The server remains authoritative for plot ownership, Branch placement legality, Watering Pot entitlement, watering state, mutation lock, size roll, tree destruction and stump delivery. A client ghost and client button press are intent/presentation only; neither can authorize placement or watering.
 
 ## 4. Index and player display
 
@@ -111,8 +111,8 @@ The owner approved the following inventory for asset production. This approval d
 - bat hit;
 - fling;
 - lobby entry / automatic stump storage;
-- seed conversion tick;
-- Pre-planted Seed placement;
+- Branch conversion tick;
+- Pre-planted Branch placement;
 - watering / growth-start feedback;
 - income tick;
 - purchase;
@@ -141,7 +141,7 @@ Owner/modelers create and place the assets under D38. This list describes requir
 - stump carry idle and walk;
 - hauling animation;
 - ragdoll/fling;
-- Pre-planted Seed placement;
+- Pre-planted Branch placement;
 - watering-triggered presentation (D77/C58): 2.0-second pour, 2.4-second decelerating four-silhouette reel, size label, Growing/income transition, then 1.2-second final tree reveal;
 - Colossal event stages and collapse.
 
@@ -159,9 +159,9 @@ Owner/modelers create and place the assets under D38. This list describes requir
 
 - six biome kits;
 - ordinary trees by species and rarity;
-- stumps and seeds;
+- stumps and branches;
 - axes, bat and shovel;
-- hauling station and seed machine;
+- hauling station and Branch Converter;
 - four shop buildings;
 - hidden biome totems;
 - Colossal hero tree and shared event kit.
@@ -225,9 +225,9 @@ Log transactions and aggregated state changes, not per-second income ticks or ev
 | 4 | First tree felled |
 | 5 | First stump picked up |
 | 6 | First lobby delivery |
-| 7 | First seed converted |
-| 8 | First Pre-planted Seed placed |
-| 9 | First WaterSeed accepted, silhouette reel resolved and specimen confirmed Growing (D65 tutorial complete under D77/C58) |
+| 7 | first Branch converted |
+| 8 | First Pre-planted Branch placed |
+| 9 | First WaterBranch accepted, silhouette reel resolved and specimen confirmed Growing (D65 tutorial complete under D77/C58) |
 | 10 | First Stone axe purchased |
 | 11 | First training session |
 | 12 | First spectacle participation |
@@ -267,7 +267,7 @@ The Master Guide also contains the legacy RunMultiplier analytics sink label. Th
 - SpectacleFelled
 - WeatherStruck
 - WeatherPlanted
-- SpecimenPlanted (Pre-planted Seed entry)
+- SpecimenPlanted (Pre-planted Branch entry)
 - SpecimenWatered (silhouette reel resolved; Growing transition confirmed)
 - SpecimenRemoved (durable shovel removal of a PrePlanted or Growing specimen)
 - IndexTreeDiscovery

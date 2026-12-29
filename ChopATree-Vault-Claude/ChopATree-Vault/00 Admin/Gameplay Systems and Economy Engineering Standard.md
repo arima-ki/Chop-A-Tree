@@ -1,6 +1,6 @@
 # Gameplay Systems and Economy Engineering Standard
 
-Status: Engineering standard for Chop A Tree. This document describes implementation rules, not approval to add features or change game design.
+Status: Engineering standard for Steal a Stump. This document describes implementation rules, not approval to add features or change game design.
 
 ## 1. System ownership
 

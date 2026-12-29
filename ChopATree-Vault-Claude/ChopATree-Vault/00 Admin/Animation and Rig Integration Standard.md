@@ -4,14 +4,14 @@ tags: [animation, rigging, blender, asset-pipeline, gameplay, mobile]
 created: 2026-12-25
 updated: 2026-12-25
 status: active-guidance
-authority: Nugget Concept Master Guide v1.4; approved gameplay/asset decisions
+authority: Nugget Concept Master Guide v1.5; approved gameplay/asset decisions
 ---
 
 # Animation and Rig Integration Standard
 
 ## Purpose
 
-This standard governs animation work for Chop A Tree's player characters, axes/tools, pets, creatures and other animated assets. It adapts external animation and rigging references into project-specific rules. It does not approve new combat mechanics, rigs, art direction or animation scope.
+This standard governs animation work for Steal a Stump's player characters, axes/tools, pets, creatures and other animated assets. It adapts external animation and rigging references into project-specific rules. It does not approve new combat mechanics, rigs, art direction or animation scope.
 
 ## 1. Separate gameplay state from animation presentation
 
@@ -78,7 +78,7 @@ Every clip should have a written spec before production:
 - Whether the clip loops, can be interrupted or blends into another clip.
 - Required fallback if the clip cannot load.
 
-For Chop A Tree, likely relevant clip families include idle/locomotion, axe equip/hold, chopping anticipation/swing/recovery, stump carrying/holding, seed/egg/pet presentation and short UI/effect transitions. These are examples of likely asset categories, not approval of new gameplay.
+For Steal a Stump, likely relevant clip families include idle/locomotion, axe equip/hold, chopping anticipation/swing/recovery, stump carrying/holding, seed/egg/pet presentation and short UI/effect transitions. These are examples of likely asset categories, not approval of new gameplay.
 
 ## 6. Markers and event handling
 
@@ -150,7 +150,7 @@ Animation LOD may reduce pose-writing and cosmetic procedural layers at distance
 - Verify every clip in a private/published test experience before production use.
 - Keep a rollback mapping to the previous clip version.
 
-## 12. Chop A Tree boundaries
+## 12. Steal a Stump boundaries
 
 - This document does not add new gameplay mechanics or change chopping cadence, axe damage, tree health, growth or stump rules.
 - The current owner-approved axe/tree formulas and server-authoritative gameplay architecture remain the authority.
@@ -159,7 +159,7 @@ Animation LOD may reduce pose-writing and cosmetic procedural layers at distance
 
 ## Source note
 
-Original Chop A Tree-specific synthesis of owner-supplied animation, rigging, Blender export, marker, replication, animation asset permission, LOD and performance references. Many source API details are dated October 2026 and must be independently checked against current Roblox documentation.
+Original Steal a Stump-specific synthesis of owner-supplied animation, rigging, Blender export, marker, replication, animation asset permission, LOD and performance references. Many source API details are dated October 2026 and must be independently checked against current Roblox documentation.
 
 
 ## 13. Supplied rig-source inventory (Dropbox snapshot 2026-12-25)
@@ -302,7 +302,7 @@ Joint resolution must not assume every animated joint is a Motor6D. Where the se
 
 ## 18. Gameplay timing and animation markers
 
-Markers are presentation events. For Chop A Tree:
+Markers are presentation events. For Steal a Stump:
 - The client may use markers for local trail visibility, swing sound, camera feedback and particles.
 - The server independently validates and applies the chop request using approved server-side cadence and damage logic.
 - If a hit/contact needs synchronization, use an explicit server-owned timing/configuration table; compare the marker to that data during QA, never use the marker as the authority.
@@ -321,7 +321,7 @@ For Blender-authored rigs:
 - Test FBX and GLB separately. A calibration asset must prove the exact exporter/importer chain before batch export.
 - Keep source .blend, textures, export settings and clip manifest. Do not replace the only editable source with an imported result.
 
-Specific numeric limits and exporter presets in the Dropbox notes belong to that reference pipeline. Treat them as candidate checks, not Chop A Tree constants, until validated against current Roblox importer behavior and our target rigs.
+Specific numeric limits and exporter presets in the Dropbox notes belong to that reference pipeline. Treat them as candidate checks, not Steal a Stump constants, until validated against current Roblox importer behavior and our target rigs.
 
 ## 20. Import is a staged, reversible operation
 
@@ -361,7 +361,7 @@ Use staggered LOD tier updates and hysteresis to avoid synchronized spikes and b
 
 ## 23. Project-specific first animation batch
 
-Before producing a large animation set for Chop A Tree, validate one small representative batch:
+Before producing a large animation set for Steal a Stump, validate one small representative batch:
 - Player idle/locomotion transition.
 - One axe equip/hold pose.
 - One chopping swing with presentation markers.

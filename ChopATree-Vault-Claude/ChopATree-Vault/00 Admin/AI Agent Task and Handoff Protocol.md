@@ -29,7 +29,7 @@ Use the project's source hierarchy first. Search the external reference library 
 
 Keep source claims labelled. Recheck current Roblox platform facts against official documentation, particularly API names, deprecations, limits, policy, pricing and paid-random-item requirements.
 
-A source example is a pattern to evaluate, not a production-ready drop-in. Check its assumptions against the current Chop A Tree architecture and Master Guide.
+A source example is a pattern to evaluate, not a production-ready drop-in. Check its assumptions against the current Steal a Stump architecture and Master Guide.
 
 ## 3. Implementation planning
 
@@ -95,7 +95,7 @@ For performance work, capture a baseline and post-change measurement on the targ
 
 When the owner approves or rejects a gameplay/content decision, do not leave it only in chat or a development log. In the same documentation task:
 1. Append a dated decision row to the canonical Decisions record.
-2. Update the relevant rule/value in Master Guide v1.4.
+2. Update the relevant rule/value in Master Guide v1.5.
 3. Update the corresponding detailed field specification and affected Systems, Content Registry, Economy, or Technical Architecture documents.
 4. Resolve or narrow the relevant row in Conflicts and Superseded.
 5. Update active work orders, Phase Tracker and Dev Log when priorities, implementation scope or acceptance criteria change.

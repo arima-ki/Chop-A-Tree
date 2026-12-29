@@ -4,16 +4,16 @@ tags: [economy, simulation, balance, analytics, progression]
 created: 2026-12-25
 updated: 2026-12-25
 status: active-guidance
-authority: Nugget Concept Master Guide v1.4; owner-approved economy decisions
+authority: Nugget Concept Master Guide v1.5; owner-approved economy decisions
 ---
 
 # Economy Simulation and Progression Analysis Standard
 
 ## Purpose
 
-This document defines how to model and review Chop A Tree's economy before gameplay implementation. It reinforces the owner's current priority: derive and test economy mathematics first, then obtain owner review before implementation.
+This document defines how to model and review Steal a Stump's economy before gameplay implementation. It reinforces the owner's current priority: derive and test economy mathematics first, then obtain owner review before implementation.
 
-It does not approve new mechanics, prices, probabilities, Robux products or balance values. The active design authority remains Nugget Concept Master Guide v1.4 and approved owner decisions.
+It does not approve new mechanics, prices, probabilities, Robux products or balance values. The active design authority remains Nugget Concept Master Guide v1.5 and approved owner decisions.
 
 ## 1. One source of truth for model inputs
 
@@ -77,7 +77,7 @@ For every faucet and sink, record:
 
 Do not judge inflation from raw balances alone. In an exponential game, a large balance can be normal. Measure balances as hours of income, time-to-afford bands, currency velocity where available, and the amount of value held relative to meaningful purchase prices.
 
-Chop A Tree's current approved design uses the existing currency model. The general practice of introducing multiple currencies is not permission to add another currency.
+Steal a Stump's current approved design uses the existing currency model. The general practice of introducing multiple currencies is not permission to add another currency.
 
 ## 5. Random rewards and rarity pacing
 
@@ -116,7 +116,7 @@ Model stuck points and time-to-next-goal. A curve that looks mathematically smoo
 
 Use server-authoritative time. Test exact boundaries, negative elapsed time, missing timestamps, future timestamps and maximum caps with an injectable clock.
 
-Keep distinct rules distinct. Chop A Tree's approved base offline-income cap and its totem extensions must not be conflated with any separate coin-product income-hour proposal. The 8-hour base cap and any proposed 9-hour paid-product basis are different concepts and must be calculated independently.
+Keep distinct rules distinct. Steal a Stump's approved base offline-income cap and its totem extensions must not be conflated with any separate coin-product income-hour proposal. The 8-hour base cap and any proposed 9-hour paid-product basis are different concepts and must be calculated independently.
 
 Never use the client clock to decide rewards or claim eligibility.
 
@@ -153,9 +153,9 @@ Each workstream should deliver:
 
 A good simulation helps compare design options; it does not predict exact live DAU, retention or revenue. Calibrate against actual telemetry after a properly authorized release.
 
-## 10. Chop A Tree-specific safeguards
+## 10. Steal a Stump-specific safeguards
 
-- Preserve every approved Master Guide v1.4 formula and value.
+- Preserve every approved Master Guide v1.5 formula and value.
 - Do not revive legacy prices or progression tables that were superseded.
 - Do not turn missing rarity odds, mutation matrices, pet benefits, hauling values, totem prices, coin-product grants or reward values into final numbers by assumption.
 - Preserve the documented distinction between the 8-hour base offline cap plus totem extensions and the proposed 9-hour product basis.
@@ -165,12 +165,12 @@ A good simulation helps compare design options; it does not predict exact live D
 
 ## Source note
 
-This standard is an original Chop A Tree synthesis of the owner-supplied references on economy design, pricing curves, inflation/faucets/sinks, simulation, rarity and pity, progression, telemetry and Roblox server authority. All numerical assumptions still require a traceable project source.
+This standard is an original Steal a Stump synthesis of the owner-supplied references on economy design, pricing curves, inflation/faucets/sinks, simulation, rarity and pity, progression, telemetry and Roblox server authority. All numerical assumptions still require a traceable project source.
 
 
 ## 11. Numeric precision and the upper currency boundary
 
-Chop A Tree's documented currency ceiling is close to Luau's exact-integer boundary for IEEE-754 double-precision numbers (2^53). This makes boundary testing mandatory.
+Steal a Stump's documented currency ceiling is close to Luau's exact-integer boundary for IEEE-754 double-precision numbers (2^53). This makes boundary testing mandatory.
 
 - Validate that every currency input is a finite, non-negative integer in the supported range. Reject NaN, positive/negative infinity, fractions, negative values and values above the approved cap.
 - Clamp safely before adding or multiplying. Do not compute an enormous intermediate value and only clamp after precision has already been lost.
@@ -200,7 +200,7 @@ For power upgrades, estimate the real content-time change at the intended stage.
 
 At each simulated purchase step, compare all currently affordable upgrades using a common measure such as benefit per coin or payback time. This produces a greedy purchase path. Inspect whether one track dominates and leaves other approved progression tracks almost unused. Do not fix an imbalance by inventing extra prerequisite gates unless that is an owner-approved design change.
 
-For Chop A Tree, model only approved tracks and approved formulas. The six-level permanent Speed/hauling progression, axes, plot expansions and passive-income systems must be evaluated with the current approved rules; unresolved egg/pet/totem/paid-Speed values remain explicit unknowns.
+For Steal a Stump, model only approved tracks and approved formulas. The six-level permanent Speed/hauling progression, axes, plot expansions and passive-income systems must be evaluated with the current approved rules; unresolved egg/pet/totem/paid-Speed values remain explicit unknowns.
 
 ## 13. Rounding and monotonicity
 
@@ -247,4 +247,4 @@ Before any future currency proposal, require a written table showing that the ne
 - protection against circular conversion/arbitrage;
 - a profile migration and UI/analytics impact analysis.
 
-Player-to-player trading and a player market are not part of the current approved Chop A Tree scope. Keep them out of implementation plans unless the owner explicitly approves a separate design task. If trading is ever proposed, it requires a new threat model, escrow/transaction protocol, item-binding rules, scam/RMT moderation capacity, supply model and recovery plan. Progression-critical items should not casually become tradeable.
+Player-to-player trading and a player market are not part of the current approved Steal a Stump scope. Keep them out of implementation plans unless the owner explicitly approves a separate design task. If trading is ever proposed, it requires a new threat model, escrow/transaction protocol, item-binding rules, scam/RMT moderation capacity, supply model and recovery plan. Progression-critical items should not casually become tradeable.

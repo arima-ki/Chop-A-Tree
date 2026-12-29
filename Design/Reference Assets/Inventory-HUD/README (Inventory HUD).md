@@ -4,7 +4,7 @@ Store backpack and inventory-panel design references here.
 
 ## Suitable references
 - Inventory overview and item grids.
-- Stumps, Seeds and equipment category layouts.
+- Stumps, Branches and equipment category layouts.
 - Search, sort, filter and item-detail panels.
 - Selected-item states, empty states and mobile scrolling.
 - Capacity/count presentation when supported by an approved design.

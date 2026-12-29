@@ -17,11 +17,11 @@ authority: owner-confirmed inspiration mapping; Master Guide v1.4 is the sole ga
 
 ## 1. The three inspirations and their roles
 
-| Reference game | What Chop A Tree takes inspiration from | Boundary |
+| Reference game | What Steal a Stump takes inspiration from | Boundary |
 |---|---|---|
-| **Steal an Egg** | The **map / expedition structure**. The owner states that Chop A Tree's map layout is inspired by this game. | This does not mean every Steal an Egg mechanic belongs in Chop A Tree. The Egg Shop is now officially included, but egg contents and pet content remain open for owner-led production under D40. |
-| **Grow a Garden** | The **player bases and growing-plot concept**. The owner states that Chop A Tree's bases are based on this game. | The base is the home, cultivation, progression, and showcase layer. Chop A Tree's main product remains its own stump-extraction loop. |
-| **Steal a Brainrot** | **Greedmark's bat-hitting concept**. The owner explicitly identifies the bat-hitting mechanic as inspired by this game. | This is an inspiration reference, not permission to copy unrelated systems. Chop A Tree's own Greedmark rules in the Master Guide remain authoritative. |
+| **Steal an Egg** | The **map / expedition structure**. The owner states that Steal a Stump's map layout is inspired by this game. | This does not mean every Steal an Egg mechanic belongs in Steal a Stump. The Egg Shop is now officially included, but egg contents and pet content remain open for owner-led production under D40. |
+| **Grow a Garden** | The **player bases and growing-plot concept**. The owner states that Steal a Stump's bases are based on this game. | The base is the home, cultivation, progression, and showcase layer. Steal a Stump's main product remains its own stump-extraction loop. |
+| **Steal a Brainrot** | **Greedmark's bat-hitting concept**. The owner explicitly identifies the bat-hitting mechanic as inspired by this game. | This is an inspiration reference, not permission to copy unrelated systems. Steal a Stump's own Greedmark rules in the Master Guide remain authoritative. |
 
 Keep this three-part mapping exact:
 
@@ -29,13 +29,13 @@ Keep this three-part mapping exact:
 - Bases → **Grow a Garden**
 - Greedmark bat-hitting → **Steal a Brainrot**
 
-Do not collapse these into a vague statement that Chop A Tree is based on just one of the games. Each inspiration contributes a different layer.
+Do not collapse these into a vague statement that Steal a Stump is based on just one of the games. Each inspiration contributes a different layer.
 
-## 2. What Chop A Tree actually is
+## 2. What Steal a Stump actually is
 
-Chop A Tree is a **multiplayer tree-expedition, competitive extraction, and specimen-collection game**.
+Steal a Stump is a **multiplayer tree-expedition, competitive extraction, and specimen-collection game**.
 
-Players leave a shared lobby to discover and chop valuable trees. When a tree falls, its stump becomes the contested prize. Players compete for ownership, carry the stump back through the lobby entrance, convert it into a seed, plant it on their own base, and grow a specimen that generates income and can be collected and displayed.
+Players leave a shared lobby to discover and chop valuable trees. When a tree falls, its stump becomes the contested prize. Players compete for ownership, carry the stump back through the lobby entrance, convert it into a Branch, plant it on their own base, and grow a specimen that generates income and can be collected and displayed.
 
 The base-growth loop gives the extraction loop a lasting reward. It is not intended to replace the expedition, stump contest, or physical return journey.
 
@@ -48,7 +48,7 @@ SEE → WANT → RACE → COMPETE → EXTRACT → SECURE → GROW → DISPLAY �
 ## 3. Owner-provided map reference
 
 > [!warning] Historical description (superseded by D71, 2026-12-28)
-> The screenshot description below records the retired map. Its checkered lobby, central planter, CHOP A TREE sign, TO THE WOODS gateway, raised route and repaired-map layout are **not** current. Use Master Guide v1.4 §3 and Field 01.
+> The screenshot description below records the retired map. Its checkered lobby, central planter, Steal a Stump sign, TO THE WOODS gateway, raised route and repaired-map layout are **not** current. Use Master Guide v1.4 §3 and Field 01.
 
 The owner supplied a 3D overview screenshot of the current intended map layout in the project conversation on 2026-12-17. The visible arrangement can be described as follows:
 
@@ -56,7 +56,7 @@ The owner supplied a 3D overview screenshot of the current intended map layout i
 - Six fixed player plot groups are arranged according to the repaired-map design; the exact live placement must be verified from the current approved map asset.
 - Base stations and shop stalls are placed around the plots and lobby edges.
 - A central circular stump / planter landmark sits in the open courtyard.
-- The front-facing **CHOP A TREE** sign marks the lobby's entry / spawn presentation.
+- The front-facing **Steal a Stump** sign marks the lobby's entry / spawn presentation.
 - At the far end, a **TO THE WOODS** gateway leads toward a separate, raised woodland route.
 - The woodland route is visually distinct from the base courtyard and communicates the transition from safe home space to expedition space.
 
@@ -78,7 +78,7 @@ The bases provide personal ownership and long-term progress. Players use their p
 
 Greedmark creates direct player conflict around the valuable object being carried. The contest is tied to the stump and its journey home—not unrestricted harassment in the safe lobby. The exact target rules, hit/drop/recovery behavior, immunity, cooldowns, and server validation remain governed by the Greedmark and stump-lifecycle contracts in the Master Guide.
 
-## 5. Chop A Tree's own identity
+## 5. Steal a Stump's own identity
 
 The combined experience is:
 
@@ -89,7 +89,7 @@ The game's identity comes from connecting these layers into one loop:
 1. **Expedition:** the player travels into the woods to find a tree worth pursuing.
 2. **Competition:** multiple players can contribute to the chop and contest the resulting stump.
 3. **Extraction:** the stump must be carried back to the lobby and secured.
-4. **Cultivation:** the secured stump becomes a seed and then a planted specimen.
+4. **Cultivation:** the secured stump becomes a branch and then a planted specimen.
 5. **Progression and status:** specimens produce income, fill the Tree Index, and can be showcased.
 6. **Renewed discovery:** upgrades and progression give the player reasons to pursue rarer trees and farther biomes.
 
@@ -97,7 +97,7 @@ The stump-to-specimen journey is the bridge between the inspirations. It ties ex
 
 ## 6. Design guardrails
 
-- Do not describe Chop A Tree as a Grow a Garden clone. Grow a Garden is the stated inspiration for the bases, not the whole game.
+- Do not describe Steal a Stump as a Grow a Garden clone. Grow a Garden is the stated inspiration for the bases, not the whole game.
 - Do not describe the map as inspired by Grow a Garden. The owner's explicit mapping is map → Steal an Egg.
 - Do not attribute Greedmark's bat-hitting inspiration to Steal an Egg or Grow a Garden. The stated source is Steal a Brainrot.
 - Do not import unrelated features from the reference games merely because they exist there.
@@ -116,4 +116,4 @@ This note records the owner's explicit inspiration mapping and the meaning of th
 - [[Systems]] — system contracts, including stump lifecycle and Greedmark.
 - [[Conflicts and Superseded]] — historical conflicts and superseded concepts.
 
-**Source of the three-part mapping:** Owner's direct instruction in the Chop A Tree project conversation, 2026-12-17, accompanied by the map screenshot. The mapping is owner-confirmed; no external feature comparison is needed to establish it.
+**Source of the three-part mapping:** Owner's direct instruction in the Steal a Stump project conversation, 2026-12-17, accompanied by the map screenshot. The mapping is owner-confirmed; no external feature comparison is needed to establish it.

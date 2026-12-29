@@ -11,7 +11,7 @@ created: 2026-12-12
 Only facts the owner has stated. Anything not listed is not known.
 
 ## Role
-- Project owner and final authority over Chop A Tree's vision and any external commitments.
+- Project owner and final authority over Steal a Stump's vision and any external commitments.
 - Name: not recorded.
 
 ## Environment

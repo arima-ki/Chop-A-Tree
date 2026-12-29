@@ -10,7 +10,7 @@ status: workflow-standard
 
 ## Purpose and design boundary
 
-Chop A Tree has a six-biome world foundation. This document defines how to plan and validate those environments as one coherent progression chain. It does not invent the six biome themes, palettes, landmarks, tree species, props or progression order. Those remain controlled by the Master Guide and owner-approved art direction.
+Steal a Stump has a six-biome world foundation. This document defines how to plan and validate those environments as one coherent progression chain. It does not invent the six biome themes, palettes, landmarks, tree species, props or progression order. Those remain controlled by the Master Guide and owner-approved art direction.
 
 ## 1. One brief per biome
 
@@ -127,7 +127,7 @@ Track:
 - Streaming memory, join time and first-use stutter.
 - Mobile frame pacing and errors.
 
-The external reference library includes budgets measured on another game. Those values are not automatically approved Chop A Tree budgets. Establish our thresholds on the actual low-end target phone and revise based on evidence.
+The external reference library includes budgets measured on another game. Those values are not automatically approved Steal a Stump budgets. Establish our thresholds on the actual low-end target phone and revise based on evidence.
 
 ## 9. Acceptance checklist
 
@@ -146,4 +146,4 @@ The external reference library includes budgets measured on another game. Those 
 
 ## Source trail
 
-Original Chop A Tree workflow informed by the owner-supplied references on zone/biome art direction, world composition, art budgets, collision geometry, materials, textures, streaming, LOD and Blender modelling. This is a process standard, not an approved visual design for the six biomes.
+Original Steal a Stump workflow informed by the owner-supplied references on zone/biome art direction, world composition, art budgets, collision geometry, materials, textures, streaming, LOD and Blender modelling. This is a process standard, not an approved visual design for the six biomes.
