@@ -1,16 +1,21 @@
-> [!important] 2026-12-29 — D77 Watering Pot and Pre-planted Seed approved (documentation only)
-> Every player has exactly one fixed, non-purchasable and non-upgradeable Watering Pot immediately upon joining. A converted seed placed in the player's plot enters Pre-planted Seed and does not grow automatically. The HUD shows tree name, rarity, acquired mutations and current luck multiplier. Time-based luck increases during this stage, including offline time, and remains until watering; exact formula/cap remain OPEN. Mutations can be added only while Pre-planted. Successful watering locks mutations/current luck, rolls size once and immediately starts growth. The former bottom-to-top layered-slice system and planting-time size roll are superseded; no top-to-bottom slice system is approved.
+> [!important] 2026-12-29 — D77 Seed Luck and Watering Pot lifecycle finalized (documentation only)
+> **OWNER-APPROVED DESIGN + DELEGATED BALANCE CALCULATION.** Every player receives one permanent reusable Watering Pot on join. It is not purchasable, upgradeable, consumable, refillable or charge-limited; it has no water capacity or gameplay cooldown. Equipping it and tapping/clicking an owned Pre-planted Seed begins watering.
 >
-> **Index:** species discovery is recorded on qualifying Pre-planted Seed placement; each distinct mutation is recorded when applied during that stage. D67 qualifying-returner provenance and D46 counting/rewards remain.
+> **Seed Luck:** starts ×1.10. Connected online minutes with profile loaded count at 100% (online idle time counts). Offline minutes count at 30%, capped at 8 cumulative offline hours per seed. Effective time caps at 9 hours and Seed Luck caps at ×4.20. The full continuous diminishing curve is in Master Guide §5.6, Field 05 and the D77 calculation report. No decay/reset.
 >
-> **Open dependencies:** Watering Pot reuse/consumption/refill/capacity/cooldown/equip; elapsed-time luck values/curve/cap/source interaction; pet/weather mutation target selection/offline timing; Colossal compatibility; size announcement mapping and growth-presentation duration; Pre-planted Seed removal and income-start timing.
+> **Watering:** accepting WaterSeed immediately closes the mutation window, captures the highest eligible size-luck source only, and persists one size roll. A 2.0-second water-pour presentation target follows; the specimen then enters Growing and passive income begins. Growing specimens cannot receive new mutations. Weather/pet mutation checks missed while offline are not replayed.
 >
-> **Changed:** synchronized Master Guide, Fields 03/05/07/10/11/13/15, Tree Index/HUD, Systems, Data and Remotes, Decisions D77, Conflicts C54-C59, Modeler Handoff, animation/production standard and supporting reference notes. D76 pet-incubation proposal remains pending and unapproved.
+> **Colossal:** all six Colossal variants use the same lifecycle and watering-time size roll. D77 supersedes fixed Gigantic size and the old fixed final factors; event base multipliers and Celestial ×2.50 remain. C61 keeps additional Colossal mutation-income mapping and payout simulation OPEN.
 >
-> **Verification:** GitHub documentation writes re-read successfully on `docs/pre-planted-seed-watering-system-2026-12-29`. No Luau, Config, physical profile schema, DataStore, asset, animation, UI, live setting or place changed. No compile, Studio, integration, persistence or LIVE test run. Implementation remains unverified.
+> **Tree Index:** species discovery occurs at qualifying Pre-planted Seed placement; each distinct mutation is recorded when applied during this stage. D67 qualifying-returner provenance and D46 count/reward rules remain. D76's pet-incubation proposal remains pending and unapproved.
+>
+> **Changed:** synchronized Master Guide, Fields 03/05/07/10/11/13/15, Index/HUD, Systems, Data and Remotes, Decisions D77, Conflicts C55-C61, Modeler Handoff, animation/production standard, reference study and D77 calculation report.
+>
+> **Verified:** GitHub files were re-read after writes on `docs/pre-planted-seed-watering-system-2026-12-29`. **Not verified:** no Luau, Config, physical profile schema, DataStore, inventory grant, remote, size roll, growth animation, asset, Studio, integration, persistence or LIVE test was changed/run. Documentation only; no Roblox place was saved or published.
 >
 > ---
 >
+
 > [!important] 2026-12-28 — D75 ordinary Egg Shop and pet design approval (documentation only)
 > **Design status: APPROVED.** Six ordinary egg price bands, independent per-player hourly stock chances, all 30 pet species/rarities, hatch distributions, passive effects, bonus-trait odds and two-passive calculations are synchronized in Master Guide v1.4, Decisions D75, Field 13, Field 09, Economy, Pet Index, Content Registry and the engineering-readiness record.
 > **Currency:** existing Coins only; no additional currency. Because Coin Developer Products can supply Coins spent on eggs, ordinary egg hatching is a Paid Random Item. Stock/hatch odds disclosure and PolicyService eligibility checks are mandatory before implementation.
