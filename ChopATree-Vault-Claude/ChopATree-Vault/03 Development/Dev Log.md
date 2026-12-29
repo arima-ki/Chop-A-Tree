@@ -1,3 +1,29 @@
+# 2026-12-29 — D77 Seed Luck curve and Watering Pot lifecycle finalized (ChatGPT / GitHub)
+
+## Owner-approved design
+
+- One permanent reusable Watering Pot per player, ensured immediately on join. No purchase, upgrade, consumption, refill, capacity, charge or gameplay cooldown.
+- Converted seeds placed in the player's own plot enter Pre-planted Seed. This stage does not grow or earn income automatically. Its HUD shows tree name, rarity, acquired mutations and Seed Luck.
+- Seed Luck starts ×1.10. Connected online profile-loaded time counts at 100% (online idle time counts); offline time at 30%, capped at 8 cumulative hours per specimen. Active-equivalent time caps at 9 hours and Seed Luck at ×4.20. The full continuous diminishing-return formula and odds calculations are in Master Guide §5.6, Field 05 and the D77 calculation report.
+- The highest eligible size-luck source only is used at watering: max(1, Seed Luck, weather, paid Luck, pet size luck). Luck sources do not multiply.
+- Mutation acquisition is restricted to Pre-planted Seed. Accepting WaterSeed closes that window immediately, stores one size roll, then runs an initial 2.0-second water-pour presentation target. On entering Growing, the tree's growth/size reveal begins and passive income starts.
+- Growing trees cannot receive new mutations. Weather/pet mutation checks missed while offline are not replayed.
+- All six Colossal variants use this new lifecycle. D77 supersedes D64's locked-Gigantic size and fixed final Colossal factors; the event base-income multipliers and Celestial ×2.50 remain. C61 holds additional Colossal mutation-income values and full payout simulation OPEN.
+- Species Tree Index discovery occurs on qualifying Pre-planted Seed placement; each distinct mutation is recorded when applied during the stage. D67 qualifying-returner provenance and D46 progress/rewards remain.
+- The former bottom-to-top layered-slice growth design and planting-time size roll are rejected. No top-to-bottom layered-slice system is approved.
+
+## Research and calculation basis
+
+- Targeted AI Agent Knowledge and Skills: RNG/collection, rarity/drop pacing, progression curves, core loops, ethical design, economy balancing, System Builder, DataStore Safety and Secure Remotes.
+- External game comparison used only as a principle: offline plant growth can be separated from live-server pet effects. D77's numerical curve is derived from the owner's ×1.10/20-minute ×1.40/1-hour ×1.90/9-hour ×4.20 checkpoints and the approved offline ×2.30-at-8-hours example; it is not copied from another game.
+- Corrected expected Colossal factor comparison: initial Seed Luck ×1.10 is about 76.5% below the former locked-Gigantic payout; Seed Luck ×4.20 is about 71.7% below it.
+
+## Verification and boundaries
+
+- Updated and re-read the canonical Master Guide, Field 05 and all linked active field/technical/decision documents on the feature branch.
+- Added the detailed D77 calculation report with size odds, expected-value checks, Colossal factors and implementation checklist.
+- Documentation-only. No scripts, Config, physical DataStore schema, player data, assets, animations, VFX, live settings or published Roblox places changed. No compile, MOCK/STUDIO/INTEGRATION/LIVE test was run. Implementation remains UNVERIFIED.
+
 # 2026-12-29 — D77 Watering Pot and Pre-planted Seed lifecycle approved (ChatGPT / GitHub)
 
 ## Approved design
