@@ -1,28 +1,33 @@
-# 2026-12-29 — D77 Seed Luck curve and Watering Pot lifecycle finalized (ChatGPT / GitHub)
+# 2026-12-29 — D77 amended: C58-C60 tree reveal, shovel and persistence approved (ChatGPT / GitHub)
 
-## Owner-approved design
+## Owner-approved specification
 
-- One permanent reusable Watering Pot per player, ensured immediately on join. No purchase, upgrade, consumption, refill, capacity, charge or gameplay cooldown.
-- Converted seeds placed in the player's own plot enter Pre-planted Seed. This stage does not grow or earn income automatically. Its HUD shows tree name, rarity, acquired mutations and Seed Luck.
-- Seed Luck starts ×1.10. Connected online profile-loaded time counts at 100% (online idle time counts); offline time at 30%, capped at 8 cumulative hours per specimen. Active-equivalent time caps at 9 hours and Seed Luck at ×4.20. The full continuous diminishing-return formula and odds calculations are in Master Guide §5.6, Field 05 and the D77 calculation report.
-- The highest eligible size-luck source only is used at watering: max(1, Seed Luck, weather, paid Luck, pet size luck). Luck sources do not multiply.
-- Mutation acquisition is restricted to Pre-planted Seed. Accepting WaterSeed closes that window immediately, stores one size roll, then runs an initial 2.0-second water-pour presentation target. On entering Growing, the tree's growth/size reveal begins and passive income starts.
-- Growing trees cannot receive new mutations. Weather/pet mutation checks missed while offline are not replayed.
-- All six Colossal variants use this new lifecycle. D77 supersedes D64's locked-Gigantic size and fixed final Colossal factors; the event base-income multipliers and Celestial ×2.50 remain. C61 holds additional Colossal mutation-income values and full payout simulation OPEN.
-- Species Tree Index discovery occurs on qualifying Pre-planted Seed placement; each distinct mutation is recorded when applied during the stage. D67 qualifying-returner provenance and D46 progress/rewards remain.
-- The former bottom-to-top layered-slice growth design and planting-time size roll are rejected. No top-to-bottom layered-slice system is approved.
+- **C58 silhouette roll:** accepted WaterSeed durably commits one server-generated size result before presentation. Sequence: 2.0-second water pour; 2.4-second decelerating four-silhouette reel; stop exactly on saved result/show label; enter Growing and start income; 1.2-second full-tree reveal. Labels: Small 2× BIG!, Medium 4× BIG!, Large 7× HUGE!, Gigantic 10× GIGANTIC!. These are display labels only; existing size odds and income multipliers are unchanged. No second RNG roll. Reduced-motion/static fallback shows the same result. Modelers supply visuals/animation.
+- **Reference video:** 1000092702.mp4 is 43.03 seconds, 576×1024 at 30 fps. The relevant reveal visibly contains a central light/ring contraction, narrow flash and tree reveal. Intermediate silhouette frames cannot be individually distinguished at the captured resolution; the silhouette cycling itself follows the owner's written description. Other game's rarity, 1/n odds, luck, XP, currency and reward rules are excluded.
+- **C59 permanent shovel removal:** Pre-planted Seed and Growing tree may be removed. No seed, stump, coins, refund, rollback or restoration. Capacity frees; Tree Index history persists. Watering is locked. If WaterSeed and Shovel race, the first durable transition wins.
+- **C60 profile accounting and recovery:** per specimen logical fields are OnlineSeconds, actual OfflineSecondsCredited capped at 28,800, LastCheckpointAtUnix; in Watering save AcceptedAtUnix, LockedLuckValue, LockedLuckSource and RolledSize; on Growing save the Growing timestamp. Ready/session-locked connected time accrues at 100%, idle counts; every seed accrues independently. Clean leave flushes online seconds. Rejoin credits elapsed time from the last successful checkpoint as offline at 30% formula rate, limited to the remaining eight-hour cap. Unknown crash gap is conservatively offline. Use the existing single session-locked writer; staggered dirty-gated autosave, existing save-soon on Watering/Growing/removal, leave release and parallel BindToClose. No per-second writes, new DataStore or client-provided time.
+- Watering lock/result must be durably saved before presentation begins or success is acknowledged. Recovery completes Growing from the stored result with no reroll/full reel replay. Shovel destruction is acknowledged only after durable save; ambiguous writes retry same idempotent transition and cannot resurrect destruction.
+- D77's Seed Luck formula, highest-source-only size luck and all six Colossal lifecycle remain unchanged. C61 remains OPEN for Colossal mutation-income mapping and payout simulation.
 
-## Research and calculation basis
+## Research and engineering basis
 
-- Targeted AI Agent Knowledge and Skills: RNG/collection, rarity/drop pacing, progression curves, core loops, ethical design, economy balancing, System Builder, DataStore Safety and Secure Remotes.
-- External game comparison used only as a principle: offline plant growth can be separated from live-server pet effects. D77's numerical curve is derived from the owner's ×1.10/20-minute ×1.40/1-hour ×1.90/9-hour ×4.20 checkpoints and the approved offline ×2.30-at-8-hours example; it is not copied from another game.
-- Corrected expected Colossal factor comparison: initial Seed Luck ×1.10 is about 76.5% below the former locked-Gigantic payout; Seed Luck ×4.20 is about 71.7% below it.
+- AI Agent Vault/Complete Agent Optimization operating rules; Roblox DataStore Safety, System Builder and Secure Remotes skills.
+- Knowledge references: Saving Correctly—Autosave and BindToClose; Session Locking and Profile Libraries; Data Schema Design and Migrations; UI Motion Language and Timing; Onboarding and FTUE.
+- Principles applied: one session-locked profile writer, save checkpoints rather than per-second writes, no client clocks, no yields between validation and state commit, idempotent recovery, animation presentation separate from authoritative outcome, interruption/reduced-motion fallback, low-end phone validation.
 
-## Verification and boundaries
+## Changed
 
-- Updated and re-read the canonical Master Guide, Field 05 and all linked active field/technical/decision documents on the feature branch.
-- Added the detailed D77 calculation report with size odds, expected-value checks, Colossal factors and implementation checklist.
-- Documentation-only. No scripts, Config, physical DataStore schema, player data, assets, animations, VFX, live settings or published Roblox places changed. No compile, MOCK/STUDIO/INTEGRATION/LIVE test was run. Implementation remains UNVERIFIED.
+- Amended Master Guide v1.4, Field 05, Data and Remotes, Systems, Decisions D77 and Conflicts C58-C60.
+- Updated Field 15 UX/analytics, animation/production standard, Modeler Handoff and Reference Study.
+- Added the C58-C60 implementation contract report and updated Phase Tracker/Script Registry.
+- D76 remains a separate pending proposal and is not approved by this entry.
+
+## Verification / boundaries
+
+- All changed documents were re-fetched from branch docs/d77-c58-c60-tree-roll-and-persistence-2026-12-29 after writes.
+- Documentation only. No Rustudio source or current Explorer tree was inspected; no Luau, Config or physical ProfileSchema changed. No DataStore migration, player data, assets, animations, VFX, live configuration or Roblox place was changed.
+- No compile, MOCK, STUDIO, INTEGRATION or LIVE test was run. C58-C60 are approved/ready-to-implement design contracts, not implemented or verified runtime behavior.
+- Before coding, inspect actual Phase 1 inventory tool service, ProfileSchema/ProfileStore, profile writer and remote list. Map logical fields to the existing schema; only then plan any additive versioned migration and isolated tests.
 
 # 2026-12-29 — D77 Watering Pot and Pre-planted Seed lifecycle approved (ChatGPT / GitHub)
 
