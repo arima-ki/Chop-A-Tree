@@ -66,4 +66,4 @@ The Dropbox audit remains **PARTIAL**. The inventory does not mean every file, s
 
 ## Authority and licensing
 
-The source hierarchy in `00 Admin/AI Agent Knowledge Integration Standard.md` remains controlling. External knowledge cannot override the owner's latest instructions, Master Guide v1.4, approved decisions, actual implementation or test evidence. Follow the source licences and keep the original Dropbox files in their original location. Do not mirror substantial portions of external notes, skills, tools or assets into GitHub without confirmed permission.
+The source hierarchy in `00 Admin/AI Agent Knowledge Integration Standard.md` remains controlling. External knowledge cannot override the owner's latest instructions, Steal a Stump Master Guide v1.5, approved decisions, actual implementation or test evidence. Follow the source licences and keep the original Dropbox files in their original location. Do not mirror substantial portions of external notes, skills, tools or assets into GitHub without confirmed permission.
