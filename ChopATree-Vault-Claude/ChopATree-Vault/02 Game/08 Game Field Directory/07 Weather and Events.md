@@ -28,7 +28,7 @@ The owner approved the existing mapping of weather to mutation identity and size
 | Midas Rain | Gilded | ×2 | APPROVED |
 | Thunderstorm | Stormbark | ×4 | APPROVED |
 
-Weather luck affects only the size roll made when a Pre-planted Branch is watered. It does not increase tree spawn rates, mutation chance, movement or combat. If another approved luck source is active, use the single highest applicable luck value; do not multiply weather luck by the paid Luck product. Branch Luck is finalized under D77: ×1.10 start; connected online profile-loaded time counts at 100%, offline time at 30% up to 8 cumulative hours per specimen; 9 active-equivalent hours cap; ×4.20 Branch Luck cap. The highest applicable source only is used at watering: max(1.00, Branch Luck, weather, paid Luck, pet size luck).
+Weather luck affects only the size roll made when a Pre-planted Branch is watered. It does not increase tree spawn rates, mutation chance, movement or combat. If another approved luck source is active, use the single highest applicable luck value; do not multiply weather luck by the paid Luck product. Branch Luck is finalized under D77: ×1.10 start; connected online profile-loaded time counts at 100%, offline time at 30% up to 8 cumulative hours per specimen; 9 active-equivalent hours cap; ceiling ×12.00 (about ×11.70 at 9 hours, D81). The highest applicable source only is used at watering: max(1.00, Branch Luck, weather, paid Luck, pet size luck).
 
 **Bloodmoon is intentionally absent from this ordinary-weather table.** Its event-owned weather mapping is recorded separately in §5: Crimson identity and ×7 size-luck reference. This is not a normal weather candidate or random five-minute roll.
 
@@ -56,8 +56,8 @@ The former Bloodmoon 1.84%-per-five-minute-roll / 20%-per-hour value is **HISTOR
 Weather luck affects only the one-time size roll when a Pre-planted Branch is watered. Mutation identity and mutation income multipliers are separate fields. A weather mutation can be added only while the specimen remains Pre-planted; watering locks its mutation set.
 
 Examples:
-- Branch Luck ×4.20 with ordinary Thunderstorm ×4 uses ×4.20, because the largest source wins.
-- Branch Luck ×4.20 during an eligible Bloodmoon ×7 roll uses ×7, because Bloodmoon is the higher valid event source.
+- Branch Luck ×4.69 (1 h online) with ordinary Thunderstorm ×4 uses ×4.69, because the largest source wins. A Branch passes ×4 after about 46 active-equivalent minutes (D81).
+- A fresh Branch (×1.10) during an eligible Bloodmoon ×7 roll uses ×7, because Bloodmoon is the higher valid event source. After about 117 active-equivalent minutes the waiting Branch's own Luck is higher and is used (D81).
 - Weather ×4 and paid Luck ×2 do not combine into ×8.
 - Every source uses the same normalized size function defined in Master Guide §5.6 and Field 05: weights [80, 15L, 4.5L, 0.5L], denominator 80 + 20L. The same server function powers the size roll and displayed odds. A weather mutation modifies income only after it is successfully applied during Pre-planted Branch, using the approved rarity-specific matrix in [[03 Trees and Specimens]].
 
@@ -130,7 +130,7 @@ ColossalIncomePerSecond = 125^(homeBiomeTier − 1) × ColossalBaseMultiplier ×
 
 The old fixed-Gigantic size and fixed event final factors ×37.5/×40.625/×43.75/×46.875/×50/×53.125 are superseded. The event base multipliers ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25 and Celestial ×2.50 remain. The ordinary Common-to-Secret mutation matrix does not define Colossal mutation income factors; C61 requires a separate Colossal mutation mapping and economy simulation. Totem bonuses remain excluded under D64 unless separately changed. Colossal remains outside the ordinary-tree ×40 cap.
 
-Before any extra Colossal mutations, expected size factors are ×1.1752 at Branch Luck ×1.10 and ×1.4162 at Branch Luck ×4.20. Tree of Life's expected factor before extra mutations is therefore ×12.487 at initial Branch Luck and ×15.047 at the cap (Colossal base ×4.25 × Celestial ×2.50 × expected size factor). These multiply the Heaven's Garden Common Small base rate of 125^5 = 30,517,578,125 coins/second. These are cohort expected values, not fixed guarantees for one tree. This is materially lower than the old locked-Gigantic value; do not raise Colossal base multipliers to compensate without C61 simulation and separate owner approval.
+Before any extra Colossal mutations, expected size factors are ×1.1752 at Branch Luck ×1.10 and ×1.6055 at Branch Luck ×11.70 (9 hours). Tree of Life's expected factor before extra mutations is therefore ×12.487 at initial Branch Luck and ×17.059 at the 9-hour cap (Colossal base ×4.25 × Celestial ×2.50 × expected size factor). These multiply the Heaven's Garden Common Small base rate of 125^5 = 30,517,578,125 coins/second. These are cohort expected values, not fixed guarantees for one tree. This is materially lower than the old locked-Gigantic value; do not raise Colossal base multipliers to compensate without C61 simulation and separate owner approval.
 
 ### Colossal health and fight duration — OPEN
 

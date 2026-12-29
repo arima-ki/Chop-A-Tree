@@ -84,7 +84,7 @@ Axe eligibility for an ordinary tree is **axeTier ≥ treeTier − 1** (D56). Th
 
 ## 3. Size rolls
 
-Size is rolled **exactly once when a Pre-planted Branch is watered** and is then locked for that specimen. Branch placement does not roll size. Branch Luck begins at ×1.10 and follows D77: connected online profile-loaded time counts at 100% rate (online idle time counts); disconnected time counts at 30% rate up to 8 cumulative offline hours per specimen; active-equivalent time is capped at 9 hours; Branch Luck is capped at ×4.20. The full curve and checkpoint values are in Field 05 and Master Guide §5.6. The multiplier never decays or resets. A player cannot reroll a watered specimen by replanting it, changing the display or manipulating a client request. The server uses full precision and trusted server timestamps.
+Size is rolled **exactly once when a Pre-planted Branch is watered** and is then locked for that specimen. Branch placement does not roll size. Branch Luck begins at ×1.10 and follows D77: connected online profile-loaded time counts at 100% rate (online idle time counts); disconnected time counts at 30% rate up to 8 cumulative offline hours per specimen; active-equivalent time is capped at 9 hours; Branch Luck is capped at ×12.00 (the curve reaches about ×11.70 at 9 hours). The full curve and checkpoint values are in Field 05 and Master Guide §5.6. The multiplier never decays or resets. A player cannot reroll a watered specimen by replanting it, changing the display or manipulating a client request. The server uses full precision and trusted server timestamps.
 
 | Size | Income multiplier | Base probability (Luck ×1) | Luck ×2 probability |
 |---|---:|---:|---:|
@@ -97,7 +97,7 @@ Size is rolled **exactly once when a Pre-planted Branch is watered** and is then
 - The paid Luck product affects only size rolls made when a Pre-planted Branch is watered while the boost is active.
 - Weather and paid Luck are alternative size-luck sources. The **single largest applicable value** is used; the sources do not multiply together.
 - Size luck does not change ordinary tree spawn rates, mutation chance, movement or combat.
-- The average size multiplier is about **×1.1752** at Branch Luck ×1.10, **×1.2106** at ×1.40, **×1.2617** at ×1.90, **×1.2968** at ×2.3025 (8 hours offline) and **×1.4162** at the Branch Luck cap ×4.20. These values are probability-weighted expectations across many rolls, not guaranteed sizes.
+- The average size multiplier is about **×1.18** at Branch Luck ×1.10, **×1.31** at ×2.46 (20 minutes), **×1.44** at ×4.69 (1 hour), **×1.54** at ×7.83 (8 hours offline) and **×1.61** at ×11.70 (9 hours online). Paid Luck ×2 on a fresh Branch (×2.20) gives ×1.29 (D81). These values are probability-weighted expectations across many rolls, not guaranteed sizes.
 - Displayed odds must match the actual server probability tables. A visible 1-in-N value must be derived from the real table, not hand-entered marketing text.
 
 ## 4. Mutation income matrix
@@ -120,8 +120,8 @@ The ×40 limit applies to the **whole modifier product**, not just the mutation 
 
 ### Notorious
 
-Notorious is awarded after **two qualifying completed thefts of the same specimen**, subject to D57:
-- a qualifying theft requires a successful bat-hit transfer and successful lobby delivery;
+Notorious is awarded after **two qualifying steals of one stump before its lobby delivery**, subject to D57 (D81):
+- a qualifying steal is a successful bat-hit transfer of that stump while it has not yet been delivered to the lobby; the stump may be dropped and carried again inside the biome between steals;
 - each unordered player pair contributes at most one counted theft in a rolling 30-minute window, in either direction;
 - physical theft remains possible during that window, but Notorious and stolen-board progression credit are suppressed for that pair during the window.
 

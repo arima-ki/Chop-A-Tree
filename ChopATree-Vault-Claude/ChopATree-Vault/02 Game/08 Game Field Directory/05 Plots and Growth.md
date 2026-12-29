@@ -80,25 +80,27 @@ Let A be cumulative **connected online minutes** while the specimen is Pre-plant
 
 T = min(540, A + 0.30 × min(O, 480))
 
-T is active-equivalent time in minutes. Branch Luck is continuous, with diminishing growth rates:
+T is active-equivalent time in minutes.
 
-0 ≤ T ≤ 20:   L_branch = 1.10 + 0.015 × T
-20 < T ≤ 60:  L_branch = 1.40 + 0.0125 × (T − 20)
-60 < T ≤ 540: L_branch = 1.90 + (2.30 / 480) × (T − 60)
+Branch Luck is continuous and has diminishing growth rates (D81 curve):
 
-L_branch is capped at ×4.20.
+L_branch(T) = 1.10 + 10.90 × (1 − e^(−T / 150)), for 0 ≤ T ≤ 540 minutes.
 
-| Example | A online min | O offline min | T | Branch Luck |
-|---|---:|---:|---:|---:|
-| Just placed | 0 | 0 | 0 | ×1.10 |
-| 20 min online | 20 | 0 | 20 | ×1.40 |
-| 1 h online | 60 | 0 | 60 | ×1.90 |
-| 2 h online | 120 | 0 | 120 | ×2.19 |
-| 4 h online | 240 | 0 | 240 | ×2.76 |
-| 8 h offline | 0 | 480 | 144 | ×2.30 |
-| 1 h online + 8 h offline | 60 | 480 | 204 | ×2.59 |
-| 9 h online | 540 | 0 | 540 | ×4.20 |
-| 24 h offline | 0 | 480 credited | 144 | ×2.30 |
+L_branch is capped at ×12.00. The curve reaches ×11.70 at T = 540, so the cap is a safety ceiling only.
+
+| Time example | A online min | O offline min | T | Branch Luck | Expected size factor |
+|---|---:|---:|---:|---:|---:|
+| Just placed | 0 | 0 | 0 | ×1.10 | ×1.18 |
+| 20 minutes online | 20 | 0 | 20 | ×2.46 | ×1.31 |
+| 1 hour online | 60 | 0 | 60 | ×4.69 | ×1.44 |
+| 2 hours online | 120 | 0 | 120 | ×7.10 | ×1.52 |
+| 8 hours offline | 0 | 480 | 144 | ×7.83 | ×1.54 |
+| 1 hour online + 8 hours offline | 60 | 480 | 204 | ×9.20 | ×1.57 |
+| 4 hours online | 240 | 0 | 240 | ×9.80 | ×1.58 |
+| 9 hours online | 540 | 0 | 540 | ×11.70 | ×1.61 |
+| 24 hours offline | 0 | 480 credited | 144 | ×7.83 | ×1.54 |
+
+Compared with the just-placed value (×1.10, factor ×1.18): 1 hour online adds 22.4%, 9 hours online adds 36.6%, and 8 offline hours add 30.8%.
 
 The offline allowance is cumulative per branch and cannot refresh on rejoin. Online minutes accumulate across sessions. Branch Luck never decays or resets. The displayed value is rounded to two decimals; the server uses full precision. The client never supplies elapsed time or luck. C60 keeps the existing internal logical persistence namespace `SeedLuck` (OnlineSeconds, actual OfflineSecondsCredited capped at 28,800, LastCheckpointAtUnix and the saved Watering roll fields); the player-facing label is Branch Luck, conservative offline treatment of an unknown crash gap, and the existing session-locked writer/save strategy. Before code, inspect the actual ProfileSchema/ProfileStore and map these logical fields to the real schema; use an additive versioned migration only if the inspected schema requires it.
 
@@ -108,17 +110,18 @@ Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
 Total = 80 + 20 × L_final
 Probability(size) = size weight / Total
 
-Use the highest applicable source only: L_final = max(1.00, L_branch, L_weather, L_paid, L_pet). Weather, paid Luck and pet size-luck sources do not multiply together. Bloodmoon ×7 remains a possible event-owned size-luck source and exceeds the ×4.20 Branch Luck cap when valid for that branch.
+Use the highest applicable source only: L_final = max(1.00, L_branch, L_weather, L_pet), where L_branch is replaced by 2 × L_branch while paid Luck ×2 is active (D81). Weather and pet sources never multiply each other. Bloodmoon ×7 remains a possible event-owned size-luck source and can exceed Branch Luck when it is the higher valid source (D81).
 
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
-| Branch just placed ×1.10 | 5.39% | ×1.1752 |
-| 20 min online ×1.40 | 6.48% | ×1.2106 |
-| 1 h online ×1.90 | 8.05% | ×1.2617 |
-| 8 h offline ×2.3025 | 9.13% | ×1.2968 |
-| 9 h online cap ×4.20 | 12.80% | ×1.4162 |
+| Branch just placed ×1.10 | 5.39% | ×1.18 |
+| 20 min online ×2.46 | 9.52% | ×1.31 |
+| 1 h online ×4.69 | 13.50% | ×1.44 |
+| 8 h offline ×7.83 | 16.54% | ×1.54 |
+| 9 h online ×11.70 | 18.63% | ×1.61 |
+| Paid Luck ×2 on a fresh Branch ×2.20 | 8.87% | ×1.29 |
 
-These are expected-value calculations, not guarantees for an individual specimen. Expected size factor rises about 20.5% from initial Branch Luck to the online cap. Eight offline hours alone raise it about 10.4% from initial Branch Luck.
+These are expected-value calculations, not guarantees for an individual specimen. Expected size factor rises about 36.6% from initial Branch Luck to 9 online hours. Eight offline hours alone raise it about 30.8% (D81).
 
 ### Watering Pot — permanent reusable tool (D77 — APPROVED)
 
@@ -134,14 +137,14 @@ On the first valid server-confirmed Watering Pot action:
 
 1. Validate the one-pot entitlement/tool, specimen identity, own-plot ownership, range, profile Ready/session lock and PrePlanted state.
 2. Atomically change the specimen to Watering. This immediately closes its mutation window.
-3. Capture full-precision Branch Luck and eligible external size-luck sources. Use the highest applicable source only: L_final = max(1.00, L_branch, L_weather, L_paid, L_pet). Luck sources do not multiply. Bloodmoon ×7 remains a higher source when valid.
+3. Capture full-precision Branch Luck and eligible external size-luck sources. Use the highest applicable source only: L_final = max(1.00, L_branch, L_weather, L_pet), with L_branch doubled while paid Luck ×2 is active (D81). Luck sources do not multiply. Bloodmoon ×7 remains a higher source when valid.
 4. Make and store exactly one server-side size roll using the existing normalized probability function. Store the final luck source/value and size result with the Watering state.
 5. Durably save the Watering state, mutation lock and single size result through the existing session-locked profile writer **before** starting the presentation. A repeated, stale or concurrent request cannot reroll or reopen mutations.
 6. After the save is confirmed, play the **2.0-second water-pour presentation**.
 7. Immediately after the pour, play the **2.4-second decelerating silhouette roll**. Cycle the four size silhouettes quickly at first, then slow down. The reel must stop on the already-stored server result; it is not another RNG roll.
 8. When the reel stops, display the approved announcement label and transition to Growing. **Passive income begins at this Growing transition.** Play the **1.2-second full-tree reveal/growth presentation** using the final owner/modeler-approved tree size.
 
-Approved display labels: Small = **2× BIG!**; Medium = **4× BIG!**; Large = **7× HUGE!**; Gigantic = **10× GIGANTIC!** These labels do not change the underlying income multipliers, size odds or physical-scale numbers. The 2.4-second roll and 1.2-second reveal are initial presentation targets for mobile validation. The uploaded reference clip shows a central light/ring contraction and flash followed by a tree reveal; the owner's described cycling silhouettes define the roulette requirement because the intermediate silhouettes are not individually clear in the captured footage. Ignore the reference game's rarity, luck, 1/n odds, XP, currency and reward rules.
+Approved display labels: Small = **×1**; Medium = **×1.5 BIG!**; Large = **×2.5 HUGE!**; Gigantic = **×5 GIGANTIC!** (D81: labels show the size multipliers the grant uses) These labels do not change the underlying income multipliers, size odds or physical-scale numbers. The 2.4-second roll and 1.2-second reveal are initial presentation targets for mobile validation. The uploaded reference clip shows a central light/ring contraction and flash followed by a tree reveal; the owner's described cycling silhouettes define the roulette requirement because the intermediate silhouettes are not individually clear in the captured footage. Ignore the reference game's rarity, luck, 1/n odds, XP, currency and reward rules.
 
 If the server closes while the specimen is in a saved Watering state, recovery completes Growing from the stored size result. Do not reroll or replay the full silhouette reel. If the animation asset is missing or fails, show the correct final tree and size immediately; presentation failure must not block income. Mutations never reopen.
 
@@ -166,7 +169,7 @@ The exact conversion queue, batch-size behavior, and UI are not further specifie
 
 - A Pre-planted Branch does not grow by itself. Successful watering is the only growth trigger.
 - The sequence is 2.0-second water pour → 2.4-second decelerating silhouette roll → stop on the stored size and show its announcement → enter Growing/passive income → 1.2-second full-tree reveal.
-- Labels: Small **2× BIG!**; Medium **4× BIG!**; Large **7× HUGE!**; Gigantic **10× GIGANTIC!**. These are display labels only; existing size income multipliers remain ×1.00/×1.50/×2.50/×5.00 and the size probability formula remains unchanged.
+- Labels: Small **×1**; Medium **×1.5 BIG!**; Large **×2.5 HUGE!**; Gigantic **×5 GIGANTIC!** (D81). These are display labels only; existing size income multipliers remain ×1.00/×1.50/×2.50/×5.00 and the size probability formula remains unchanged.
 - The reel rapidly cycles among four candidate size silhouettes, slows progressively and stops exactly on the one server-rolled result. It does not make another random roll and the client cannot choose or alter the outcome.
 - Passive income begins at the Growing state transition when the reel stops, not when the 1.2-second reveal completes.
 - The captured reference clip visibly shows a central light/ring contraction and flash followed by a tree reveal. Intermediate silhouette changes are not individually clear at the captured resolution; the silhouette-cycle requirement is based on the owner's explicit description.
