@@ -539,6 +539,15 @@ These factors multiply the home-biome Common Small base income. They are **expec
 
 The Colossal scheduler, global 5% chance, conditional variant selection, event IDs, anchors and event rewards remain D64/D48/D61 rules. D77 changes the post-delivery specimen lifecycle, watering-time size roll and mutation window.
 
+### Colossal event lifecycle (D85, proposed, delegated 2026-12-30)
+
+- **Event window:** one UTC hour. The event instance ID is the UTC hour key. Every server derives the same variant and ID (D64).
+- **Expiry at the next UTC hour:** an unfinished local battle is closed by the server. It grants no specimen, no coins and no reward. Its progress does not carry into the next hour and is not replayed. Credit for finished events is unchanged.
+- **Empty servers:** no instance is kept for a server with no eligible players. When a player joins mid-hour, the server derives the current hour's variant and starts a fresh instance at zero progress. Nothing is saved between servers (D64).
+- **Despawn:** the local Colossal model is removed when its instance closes. Tree Index history is not affected.
+- **Shutdown:** a server shutdown closes its instances silently. Nothing is persisted.
+- **Scheduler:** the recurring scheduler stays off until this rule is implemented and verified in the test place.
+
 ### Colossal health and fight duration — OPEN
 
 The owner wants the Colossal encounter to feel like a substantial 10–20-minute group event. Exact event health, contribution limits and completion-time values are not finalized in this design record. Do not infer Colossal HP from ordinary tree HP, ordinary rarity multipliers or income multipliers. The combat specification must be separately reviewed before any event-damage tuning is accepted. Keep the Colossal scheduler fail-closed until event health, completion/timeout behavior and map/model interfaces are approved.
