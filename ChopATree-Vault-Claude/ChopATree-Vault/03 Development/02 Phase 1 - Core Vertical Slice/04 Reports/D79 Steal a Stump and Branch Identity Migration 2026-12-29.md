@@ -15,7 +15,7 @@ authority: Owner D79; Master Guide v1.5; current Rustudio PlaceVersion 80 read-o
 - Conversion asset name: **Branch Converter**.
 - Pre-growth stage: **Pre-planted Branch**.
 - Time-based modifier: **Branch Luck**.
-- Target player-facing actions/contracts: **PlantBranch** and **WaterBranch**.
+- Internal compatibility identifiers deliberately preserved: `profile.seeds`, the current `PlantSeed` remote, the D77 `WaterSeed` request identifier, specimen status `Seed`, and the approved logical `SeedLuck.*` persistence namespace. These are never displayed to players.
 
 This is an identity/model-presentation change, not a new gameplay system.
 
@@ -46,16 +46,16 @@ Rustudio read-only inspection on 2026-12-29 confirmed the isolated test place Ch
 
 **No Luau source, Config, remote, physical profile field, migration, DataStore key, player profile, test-place content, save, publish or live setting was modified by this identity migration.** D77 watering, Branch Luck, size roll, shovel and persistence implementation remains unverified.
 
-Before runtime adopts Branch identifiers:
+Before any future runtime code change (not required for the D79 visual/item-label change):
 
 1. Export and fingerprint the complete current v80 source and inspect every reader/writer, remote registration, service dependency, Config entry, test and UI/controller caller.
 2. Inspect actual existing profile shapes from isolated test fixtures. Do not infer profile data from the design document.
-3. Design a deterministic versioned migration that preserves all plantable-item counts, unique specimen IDs, species, biome, rarity, mutations, provenance, plot ownership, Index history and any D77 lifecycle values already present.
+3. Preserve `profile.seeds`, specimen IDs, species, biome, rarity, mutations, provenance, plot ownership, Index history and any D77 lifecycle values. The identity-only rename does not call for changing these physical keys. The separate D77 C60 fields may need an additive versioned migration only if inspection proves they are missing from the actual schema.
 4. Update all server and client references as one reviewed interface change; maintain backward handling during rollout where required.
 5. Test old-profile migration, save/load, duplicate requests, failure/ambiguous writes, watering recovery and shovel races using isolated data only.
 6. Confirm Branch and Branch Converter assets and their model hierarchy before connecting visual interactions.
 
-No schema version or physical field mapping is approved by this report. A schema migration may be required; its exact shape must be derived from the complete current source and actual stored data, not guessed.
+No schema version or physical field mapping is approved by this report. The D79 identity change should require no saved-profile rename when existing technical keys are preserved. Any separate D77 C60 additive migration must be derived from the complete current source and isolated historical profile fixtures, never guessed.
 
 ## 5. Repository and branding limits
 

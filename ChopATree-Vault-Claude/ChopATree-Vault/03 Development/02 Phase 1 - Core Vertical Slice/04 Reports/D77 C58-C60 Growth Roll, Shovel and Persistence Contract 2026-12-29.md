@@ -1,5 +1,5 @@
 > [!important] D79 terminology amendment — 2026-12-29
-> The plantable-item identity in this report is now Branch, and the conversion asset is the Branch Converter. This amendment changes names and model requirements only. The D77/C58-C60 behaviors, formulas, data-accounting rules, timing, odds, mutation window, shovel outcomes and income start remain unchanged. This remains a design/engineering contract; it is not proof of implementation.
+> The player-facing plantable-item identity in this report is now Branch, and the conversion asset is the Branch Converter. This amendment changes UI terminology and model requirements only. Preserve technical identifiers `profile.seeds`, `PlantSeed`, `WaterSeed`, and `SeedLuck.*` as internal compatibility names; they are not shown to players. The D77/C58-C60 behaviors, formulas, data-accounting rules, timing, odds, mutation window, shovel outcomes and income start remain unchanged. This remains a design/engineering contract; it is not proof of implementation.
 
 ---
 title: D77 C58-C60 Tree Growth Roll, Shovel and Persistence Contract
@@ -105,7 +105,7 @@ Owner/modelers supply the Watering Pot model, pouring VFX, four silhouette state
 - Its unique specimen ID is never reused.
 - Tree Index species/mutation discovery history remains. Removing a specimen does not erase previously earned discovery records.
 - A specimen in Stage=Watering is locked and cannot be shovel-removed.
-- If a shovel removal commits durably before WaterBranch, WaterBranch is rejected. If WaterBranch commits durably first, shovel removal is rejected. The first durable Stage transition wins.
+- If a shovel removal commits durably before WaterSeed, WaterBranch is rejected. If WaterBranch commits durably first, shovel removal is rejected. The first durable Stage transition wins.
 - Server validates profile Ready/session ownership, shovel entitlement/equip, specimen ownership, own plot, reach, confirmation and Stage.
 - Server must durably save specimen removal through the existing profile writer before confirming success. A failed or ambiguous save is not shown as a completed destruction; retry the same idempotent operation. A durably acknowledged removal must never be resurrected on rejoin.
 
@@ -116,9 +116,9 @@ Owner/modelers supply the Watering Pot model, pouring VFX, four silhouette state
 | Logical field | Unit / purpose |
 |---|---|
 | Stage | PrePlanted, Watering, Growing; destroyed specimens are removed from active records |
-| BranchLuck.OnlineSeconds | Cumulative connected online seconds while the profile is Ready and specimen is PrePlanted |
-| BranchLuck.OfflineSecondsCredited | Actual disconnected seconds credited; cap 28,800 seconds per specimen |
-| BranchLuck.LastCheckpointAtUnix | Trusted server UTC timestamp of last successfully saved accounting checkpoint |
+| SeedLuck.OnlineSeconds | Cumulative connected online seconds while the profile is Ready and specimen is PrePlanted |
+| SeedLuck.OfflineSecondsCredited | Actual disconnected seconds credited; cap 28,800 seconds per specimen |
+| SeedLuck.LastCheckpointAtUnix | Trusted server UTC timestamp of last successfully saved accounting checkpoint |
 | Watering.AcceptedAtUnix | Trusted server timestamp at WaterBranch acceptance |
 | Watering.LockedLuckValue | Full-precision effective source value captured for the roll |
 | Watering.LockedLuckSource | Server-defined identifier for the selected highest applicable source |

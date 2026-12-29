@@ -16,7 +16,7 @@ The server owns:
 - tree spawns, HP, damage and chopping contribution;
 - stump state, holder, drops, pickup, delivery and expiry;
 - bat validation, immunity, knockback and theft credit;
-- inventory, branches, specimens and plot state;
+- inventory, Branches (legacy profile key `seeds`), specimens and plot state;
 - coins, income, purchases and progression;
 - totem ownership, cooldowns and effects;
 - Index discoveries, milestones and leaderboards;
@@ -76,7 +76,7 @@ All time values are server UTC. This is the **logical data inventory**, not a mi
 | integrated speed progression | Permanent six-level upgrade state and permanent Speed Points |
 | speedBoost, luckBoost | Active paid tier/luck and remaining stored time |
 | purchases | Recent Roblox PurchaseIds and corresponding grant/receipt state |
-| stumps, branches | Counts per species |
+| stumps, seeds (legacy internal key; player-facing inventory item is Branch), specimens | Counts per species |
 | specimens | Records for special specimens/provenance |
 | plot | Expansion level, planted specimens and totems |
 | treeIndex | Tree species discovery and first-unlocked UTC timestamp |
@@ -113,7 +113,7 @@ Every remote goes through Net. The server checks sender identity, payload types/
 | SwingBat | Attacker and target are valid players inside biome areas, line of sight, cooldown, range/cone and immunity; target need not carry a stump | 1 per 3 seconds |
 | PickupStump | Distance, stump is free/dropped, empty carry slot and player not ragdolled | 4 per second |
 | ConvertAll | Player has stumps and is at their own Branch Converter | 1 per second |
-| PlantBranch | Owns branch, inside own plot, clear ground and within reach | 4 per second |
+| PlantSeed (legacy internal remote; UI says Branch) | Owns branch, inside own plot, clear ground and within reach | 4 per second |
 | DestroyTree | Owns tree, valid shovel, confirmation flag | 2 per second |
 | PlacePedestal / RemovePedestal | Owns the plot/tree/pedestal as required and pedestal is unlocked | 4 per second |
 | StartTraining / StopTraining | Owns station, inside lobby and valid session state | 1 per second |
