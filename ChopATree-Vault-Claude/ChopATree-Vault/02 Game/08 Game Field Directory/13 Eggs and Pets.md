@@ -23,7 +23,7 @@ The Egg Shop uses the existing **Coins** balance. No second currency, token, gem
 | Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 hours |
 | Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 hours |
 
-**Price calculation.** The egg tier maps to its corresponding biome/tree tier (t=1..6). Common Small reference income is `R(t)=125^(t-1)` Coins per second. The approved price band is 10–30 minutes of one matching-tier Common Small tree's passive income:
+**Price calculation.** The egg tier maps to its corresponding biome/tree tier (t=1..6). Common Small reference income is `R(t)=10^(t-1)` Coins per second. The approved price band is 10–30 minutes of one matching-tier Common Small tree's passive income:
 - Minimum = `R(t) × 60 × 10`.
 - Maximum = `R(t) × 60 × 30`.
 
@@ -270,7 +270,7 @@ Add a **Pet Equip Upgrade** section within the existing Equipment Shop. This is 
 
 **Total cost to reach six equipped pets:** 5,670,240,000 Coins.
 
-**Calculation basis.** Use the existing plot's eight starting tree positions and the approved Common Small income reference R(t)=125^(t−1) Coins/second. Proposed price = 8 × R(t) × 60 × target minutes.
+**Calculation basis.** Use the existing plot's eight starting tree positions and the approved Common Small income reference R(t)=10^(t−1) Coins/second. Proposed price = 8 × R(t) × 60 × target minutes.
 
 - Slot 4: Tier 2 benchmark, 4 minutes: 8 × 125 × 240 = 240,000.
 - Slot 5: Tier 3 benchmark, 6 minutes: 8 × 15,625 × 360 = 45,000,000.

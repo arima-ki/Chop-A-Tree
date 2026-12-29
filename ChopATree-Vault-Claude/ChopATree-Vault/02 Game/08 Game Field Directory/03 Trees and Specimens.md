@@ -58,14 +58,14 @@ If no candidate safely fits at the 15-second point, the slot stays pending and r
 
 Colossal is not part of the ordinary slot table above. At each UTC hour boundary the globally synchronized 5% roll selects a Colossal variant for that hour. Every server derives the same variant and event ID, then creates its own local battle instance. The selected variant uses a fixed event anchor at the far end of its home biome, in front of that biome's gate; it does not use ordinary randomized markers.
 
-| Tier | Home biome | Colossal variant | Conditional share | Actual chance per UTC hour | Base-income multiplier | Final locked factor | Target footprint |
+| Tier | Home biome | Colossal variant | Conditional share | Actual chance per UTC hour | Base-income multiplier | D77 size roll | Target footprint |
 |---:|---|---|---:|---:|---:|---:|---:|
-| 1 | Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | ×37.500 | 30% |
-| 2 | Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | ×40.625 | 32% |
-| 3 | Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | ×43.750 | 34% |
-| 4 | Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | ×46.875 | 36% |
-| 5 | Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | ×50.000 | 38% |
-| 6 | Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **×53.125** | **40%** |
+| 1 | Woodland | The Mother Tree | 40% | 2.00% | ×3.00 | size roll (D77) | 30% |
+| 2 | Autumn Grove | The Crimson Harvest | 25% | 1.25% | ×3.25 | size roll (D77) | 32% |
+| 3 | Sandstone Valley | The Living Oasis | 15% | 0.75% | ×3.50 | size roll (D77) | 34% |
+| 4 | Crystal Peaks | The Crystal Heart | 10% | 0.50% | ×3.75 | size roll (D77) | 36% |
+| 5 | Twilight Forest | The Nightwing Bloom | 7% | 0.35% | ×4.00 | size roll (D77) | 38% |
+| 6 | Heaven's Garden | **Tree of Life** | 3% | **0.15%** | **×4.25** | **size roll (D77)** | **40%** |
 
 Footprint percentages are target projected ground area relative to the usable biome ground area, not verified map measurements. Reserve enough clear space for the full model and a player approach/attack perimeter without blocking the gate path. Actual models, spawn anchors, bounds and clearance must be supplied and checked after map integration.
 
@@ -75,7 +75,7 @@ Colossal event health and intended fight duration remain **OPEN** for a separate
 
 For biome tier t from 1 to 6:
 
-- Common Small base income rate: **R(t) = 125^(t − 1)** coins per second.
+- Common Small base income rate: **R(t) = 10^(t − 1)** coins per second.
 - Base tree HP: **HP(t) = 50 × 3^(t − 1)**.
 - Axe damage by axe tier a: **Damage(a) = 10 × 3^(a − 1)**.
 - Standard swing cooldown: **0.6 seconds**, unless a separately approved server latency-tolerance rule changes validation behavior.
@@ -127,7 +127,7 @@ Notorious is awarded after **two qualifying steals of one stump before its lobby
 
 ### Celestial — Colossal-only
 
-Celestial is not an ordinary mutation-matrix row. It remains the event-exclusive Colossal signature mutation with factor ×2.50. Under D77, all Colossal variants use the same Pre-planted Branch → Watering → Growing lifecycle and receive the same watering-time size roll using Branch Luck and any higher eligible size-luck source. The former locked-Gigantic size and fixed final factors ×37.5/×40.625/×43.75/×46.875/×50/×53.125 are superseded. Colossal event base multipliers remain ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25. Additional Colossal mutation-income mappings are not represented by the ordinary Common-to-Secret mutation matrix and remain OPEN under C61. Colossal specimens remain outside the ordinary-tree ×40 cap. Weather/pet mutation identities may be applied only during the Pre-planted Branch stage; no new mutations apply after watering.
+Celestial is not an ordinary mutation-matrix row. It remains the event-exclusive Colossal signature mutation with factor ×2.50. Under D77, all Colossal variants use the same Pre-planted Branch → Watering → Growing lifecycle and receive the same watering-time size roll using Branch Luck and any higher eligible size-luck source. The former locked-Gigantic size and fixed final factors ×37.5/size roll (D77)/×43.75/size roll (D77)/×50/size roll (D77) are superseded. Colossal event base multipliers remain ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25. Additional Colossal mutation-income mappings are not represented by the ordinary Common-to-Secret mutation matrix and remain OPEN under C61. Colossal specimens remain outside the ordinary-tree ×40 cap. Weather/pet mutation identities may be applied only during the Pre-planted Branch stage; no new mutations apply after watering.
 
 ## 5. Species roster
 
