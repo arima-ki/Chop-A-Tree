@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-26  
 **Applies to:** ChatGPT, regular Claude, GitHub, Dropbox reference integration, and Android Rustudio.  
-**Authority:** Subordinate to the latest owner instructions, Nugget Concept Master Guide v1.4, Approved Decisions, current place/code/runtime evidence, and project engineering records.
+**Authority:** Subordinate to the latest owner instructions, Nugget Concept Master Guide v1.5, Approved Decisions, current place/code/runtime evidence, and project engineering records.
 
 ## 1. Purpose
 
@@ -19,7 +19,7 @@ This protocol uses the principles without claiming unavailable runtime integrati
 When sources disagree, use this order:
 
 1. Latest explicit owner instruction or approval.
-2. Nugget Concept Master Guide v1.4.
+2. Nugget Concept Master Guide v1.5.
 3. Latest Approved Decisions and decision records.
 4. Current Roblox place, scripts, Config, remotes and fresh Rustudio runtime/output.
 5. Current Phase Tracker, Dev Log, Script Registry and test evidence.
@@ -92,7 +92,7 @@ Source labels mean different things:
 Do not start by copying a reference implementation into the game.
 
 1. Confirm the exact place, universe, version and whether Rustudio has unsaved changes.
-2. Read Master Guide v1.4 and relevant Approved Decisions.
+2. Read Master Guide v1.5 and relevant Approved Decisions.
 3. Inspect current Config and profile schema.
 4. Inspect Main/Loader start order and service initialization.
 5. Find existing services, ModuleScripts, remotes and all callers of the proposed interface.

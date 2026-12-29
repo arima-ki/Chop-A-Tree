@@ -1,4 +1,4 @@
-# Dropbox AI Knowledge Sources — Chop A Tree
+# Dropbox AI Knowledge Sources — Steal a Stump
 
 **Status:** External source index; raw source collections are maintained in Dropbox, not in this repository.
 **Last checked:** 2026-12-28.
@@ -38,8 +38,8 @@ The `AI Agent Skills` folder had no tracked contents in the inspected Git tree, 
 
 The following files are original project-specific work and remain in this repository:
 
-- `Chop A Tree AI Agent Operating and Quality Protocol.md`
-- `Chop A Tree Skills Compatibility Register.md`
+- `Steal a Stump AI Agent Operating and Quality Protocol.md`
+- `Steal a Stump Skills Compatibility Register.md`
 - `Dropbox Knowledge Application - Batch 02 Gameplay Inventory RNG Pets and Progression.md`
 - `Dropbox Knowledge Application - Batch 03 World Assets Animation VFX Audio and Mobile.md`
 - `Dropbox Knowledge Application - Batch 04 Architecture and Networking.md`

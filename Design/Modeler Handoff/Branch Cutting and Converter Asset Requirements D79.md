@@ -6,7 +6,7 @@
 
 ## 1. Asset identity
 
-The plantable item is **Branch**: a prepared, viable branch cutting representing the exact unique tree specimen that the player carried home as a stump. It must read clearly as a plantable branch cutting rather than a seed. This is the game's fictionalized propagation representation; no claim is made that every real species naturally roots from an unprepared branch.
+The plantable item is **Branch**: a prepared, viable branch cutting representing the exact unique tree specimen that the player carried home as a stump. It must read clearly as the prepared, plantable Branch item. This is the game's fictionalized propagation representation; no claim is made that every real species naturally roots from an unprepared branch.
 
 The modeler owns the visual design. This brief intentionally does not prescribe silhouette geometry, branch count, foliage, palette, materials, textures, dimensions, VFX, animation or style. Do not copy third-party game assets or art.
 

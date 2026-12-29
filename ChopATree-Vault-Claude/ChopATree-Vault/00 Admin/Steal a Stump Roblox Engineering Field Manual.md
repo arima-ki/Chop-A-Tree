@@ -15,7 +15,7 @@ This is an original, project-specific engineering reference for ChatGPT, Claude 
 Apply this authority order:
 
 1. Latest explicit owner instruction and approval.
-2. Nugget Concept Master Guide v1.4.
+2. Nugget Concept Master Guide v1.5.
 3. Approved Decisions.
 4. Current Roblox place, scripts and runtime evidence.
 5. Phase Tracker, Dev Log and test evidence.

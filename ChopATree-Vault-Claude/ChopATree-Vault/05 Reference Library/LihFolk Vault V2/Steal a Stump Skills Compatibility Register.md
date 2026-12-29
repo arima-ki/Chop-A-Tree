@@ -23,7 +23,7 @@ The goal is to bring useful engineering practices into Steal a Stump without imp
 Apply this order when an external skill conflicts with project instructions:
 
 1. Latest explicit owner instruction or approval.
-2. **Nugget Concept Master Guide v1.4** — the sole active design authority.
+2. **Nugget Concept Master Guide v1.5** — the sole active design authority.
 3. Approved Decisions and resolved conflict records.
 4. Current place, scripts, dependencies and runtime evidence.
 5. Phase Tracker, Dev Log, test evidence and existing engineering standards.
@@ -82,14 +82,14 @@ Do not assume every similarly named folder or example file is a duplicate. Prese
 | Source skill | Decision | Conditions |
 |---|---|---|
 | `Roblox System Builder/SKILL.md` | CONDITIONAL | Use its decision-first, end-to-end checklist when a new feature is genuinely required. Reuse the current project modules and contracts. Its generic folder layout, single-script bootstrap prescription and ready-made system library are examples, not authority. Do not create parallel Data, Net, profile or receipt systems. |
-| `roblox-monetization-compliance/SKILL.md` | CONDITIONAL — HIGH RISK | Use it as a reminder checklist for server-owned grants, idempotent receipts, honest purchase presentation and per-player platform policy. Verify every platform-policy and API detail against current official Roblox documentation before implementation. Current product scope and open decisions in Master Guide v1.4 take precedence. |
+| `roblox-monetization-compliance/SKILL.md` | CONDITIONAL — HIGH RISK | Use it as a reminder checklist for server-owned grants, idempotent receipts, honest purchase presentation and per-player platform policy. Verify every platform-policy and API detail against current official Roblox documentation before implementation. Current product scope and open decisions in Master Guide v1.5 take precedence. |
 | `lihfolk/SKILL.md` | REFERENCE ROUTER ONLY | Its principle of searching relevant knowledge before complex work is useful. Its specific Claude Code plugin paths, Python launcher, local filesystem assumptions and sub-agent delegation are not available as written in this mobile ChatGPT/Rustudio workflow. Use repository search and read only the relevant note sections instead. |
 
 ## Steal a Stump integration rules
 
 ### Architecture and server authority
 
-Master Guide v1.4 §7.1 defines the project's module responsibilities and build order, including Loader, Config, Net, Data, Analytics, the receipt handler and gameplay services. Preserve those contracts.
+Master Guide v1.5 §7.1 defines the project's module responsibilities and build order, including Loader, Config, Net, Data, Analytics, the receipt handler and gameplay services. Preserve those contracts.
 
 - The server owns coins, tree outcomes, stump state, progression, inventory, purchase grants and saved data.
 - The client requests actions and displays server-confirmed state. It does not choose prices, rewards, damage, odds, ownership or saved values.
@@ -99,7 +99,7 @@ Master Guide v1.4 §7.1 defines the project's module responsibilities and build 
 
 ### Data, persistence and receipts
 
-Master Guide v1.4 §§7.2–7.4 controls the profile contract, v1-to-v2 migration behaviour, remote rules and receipt semantics.
+Master Guide v1.5 §§7.2–7.4 controls the profile contract, v1-to-v2 migration behaviour, remote rules and receipt semantics.
 
 - One authoritative player-data writer; all other systems call its interface.
 - Preserve the approved v2 schema and migration constraints. The `petIndex` field is a placeholder, not permission to invent pet species, abilities or ownership rules.
@@ -136,7 +136,7 @@ The project already has approved rate-limit behaviour. Do not replace its thresh
 
 ### Mobile performance
 
-Master Guide v1.4 §9 sets the phone-first design target and identifies the Infinix Smart 9 baseline with a 30 FPS target.
+Master Guide v1.5 §9 sets the phone-first design target and identifies the Infinix Smart 9 baseline with a 30 FPS target.
 
 - Treat Android usability and low-end-device performance as design constraints, not late polish.
 - Measure the actual target phone under a repeatable gameplay scenario; Studio's device simulator is not proof of real-device performance.
@@ -147,7 +147,7 @@ Master Guide v1.4 §9 sets the phone-first design target and identifies the Infi
 
 ### Monetization and paid randomness
 
-Master Guide v1.4 §6 is the game-specific authority. It approves only the listed Speed, Coin and Luck Developer Product categories, while several integration details remain unresolved. It does not approve shop UI, new product IDs, or a direct Robux egg purchase.
+Master Guide v1.5 §6 is the game-specific authority. It approves only the listed Speed, Coin and Luck Developer Product categories, while several integration details remain unresolved. It does not approve shop UI, new product IDs, or a direct Robux egg purchase.
 
 Current official Roblox documentation was checked on 2026-12-26:
 - Paid random item rules include randomized outcomes funded directly or indirectly through Robux-purchased currency, and probability modifiers such as luck boosts. Odds and eligibility handling must be designed around the current official requirements.
@@ -178,7 +178,7 @@ The following parts of the 306-file source tree remain unreviewed or reference-o
 
 ## Current development context recorded during this review
 
-The current repository contains Master Guide v1.4. The latest Phase Tracker entry dated 2026-12-26 records:
+The current repository contains Master Guide v1.5. The latest Phase Tracker entry dated 2026-12-26 records:
 - Focused isolated MOCK checks: 17 PASS, 0 FAIL.
 - Four affected modules compile.
 - Full Studio Play: 278 PASS, 1 FAIL, 12 LIVE-ONLY SKIP.
@@ -210,4 +210,4 @@ After the documentation work, the next useful project action is to restore/confi
 - Not installed or executed: any external skill, script, module, Python tool, test harness or framework.
 - Not changed: Roblox place files, game configuration, assets, DataStores, player data, purchases, published versions or live experience.
 
-This register is an original project compatibility synthesis. Revisit it when the source library changes, Roblox platform documentation changes, or the owner updates Master Guide v1.4.
+This register is an original project compatibility synthesis. Revisit it when the source library changes, Roblox platform documentation changes, or the owner updates Master Guide v1.5.
