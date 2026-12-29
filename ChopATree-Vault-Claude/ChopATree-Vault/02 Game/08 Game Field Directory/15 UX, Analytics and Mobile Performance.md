@@ -38,7 +38,7 @@ Approved HUD direction:
 
 The Pet Index and equipped-pet presentation are approved as UI directions. Pet content, passive values and equip capacity remain OPEN. Do not populate the HUD with invented pets.
 
-**Pre-planted Branch HUD (D77):** while a branch is waiting in the player's plot, show tree name, rarity, acquired mutations and current Branch Luck multiplier. Branch Luck starts ×1.10; connected online profile-loaded time counts at full rate, offline time at 30% for up to 8 cumulative hours per branch; the multiplier caps at ×4.20 after 9 active-equivalent hours. It does not decay or reset. The same panel uses server-calculated data rounded to two decimals.
+**Pre-planted Branch HUD (D77):** while a branch is waiting in the player's plot, show tree name, rarity, acquired mutations and current Branch Luck multiplier. Branch Luck starts ×1.10; connected online profile-loaded time counts at full rate, offline time at 30% for up to 8 cumulative hours per branch; the multiplier reaches about ×11.70 after 9 active-equivalent hours (ceiling ×12.00, D81). It does not decay or reset. The same panel uses server-calculated data rounded to two decimals.
 
 ### First-session onboarding and social progression (D65)
 

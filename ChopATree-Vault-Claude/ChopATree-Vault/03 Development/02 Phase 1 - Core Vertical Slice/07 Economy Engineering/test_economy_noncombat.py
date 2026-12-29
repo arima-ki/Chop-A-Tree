@@ -378,3 +378,45 @@ class NonCombatEconomyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class D81D82RebalanceTests(unittest.TestCase):
+    """[D81] Branch Luck curve, paid Luck doubling and [D82] pet balance guards. MOCK (Python model only)."""
+
+    def test_branch_luck_anchor_values(self):
+        self.assertAlmostEqual(model.branch_luck(0), 1.10)
+        self.assertAlmostEqual(model.branch_luck(60), 4.694, places=3)
+        self.assertAlmostEqual(model.branch_luck(540), 11.702, places=3)
+
+    def test_branch_luck_is_monotonic_and_capped(self):
+        values = [model.branch_luck(t) for t in range(0, 541, 15)]
+        self.assertTrue(all(b >= a for a, b in zip(values, values[1:])))
+        self.assertTrue(all(v <= model.BRANCH_LUCK_CAP for v in values))
+
+    def test_branch_luck_rejects_bad_input(self):
+        for bad in (-1, math.nan, math.inf, True, "60"):
+            with self.assertRaises(ValueError):
+                model.branch_luck(bad)
+
+    def test_wait_value_matches_design_targets(self):
+        base = model.size_factor(model.branch_luck(0)) if hasattr(model, "size_factor") else None
+        self.assertIsNotNone(base)
+        gain_9h = model.size_factor(model.branch_luck(540)) / base - 1
+        gain_1h = model.size_factor(model.branch_luck(60)) / base - 1
+        self.assertAlmostEqual(gain_1h, 0.224, delta=0.003)
+        self.assertAlmostEqual(gain_9h, 0.366, delta=0.003)
+
+    def test_paid_luck_doubles_natural_luck_and_never_drops_below_it(self):
+        for t in (0, 20, 60, 240, 540):
+            natural = model.branch_luck(t)
+            paid = model.paid_luck_effective(natural)
+            self.assertAlmostEqual(paid, natural * 2)
+            self.assertGreater(model.size_factor(paid), model.size_factor(natural))
+
+    def test_paid_luck_rejects_below_one(self):
+        with self.assertRaises(ValueError):
+            model.paid_luck_effective(0.5)
+
+
+if __name__ == "__main__":
+    unittest.main()

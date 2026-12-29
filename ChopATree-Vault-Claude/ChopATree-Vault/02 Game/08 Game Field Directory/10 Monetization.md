@@ -65,19 +65,19 @@ Duration behavior:
 Effect:
 - Changes only the size roll when a Pre-planted Branch is watered while the boost is active.
 - Does not change tree spawn probability, mutation chance, movement, combat or damage.
-- Effective size luck is resolved when the server accepts the WaterBranch request using the highest applicable source only: max(1.00, Branch Luck, weather luck, active paid Luck, pet size luck). Sources never multiply. D77 Branch Luck starts at ×1.10, grows with connected online profile-loaded time, credits offline time at 30% up to 8 cumulative hours per branch, and caps at ×4.20 after 9 active-equivalent hours. The paid ×2 boost therefore wins only when it exceeds the other valid sources, and it must still be active when WaterBranch is accepted.
+- Effective size luck is resolved when the server accepts the WaterBranch request using the highest applicable source only: max(1.00, Branch Luck, weather luck, pet size luck), where Branch Luck is doubled while paid Luck ×2 is active (D81). Weather and pet sources never multiply each other. D77 Branch Luck starts at ×1.10, grows with connected online profile-loaded time, credits offline time at 30% up to 8 cumulative hours per branch, and reaches about ×11.70 after 9 active-equivalent hours (ceiling ×12.00, D81). Paid Luck ×2 is therefore always worth about +5% to +10% over natural Branch Luck (D81), and it must still be active when WaterBranch is accepted.
 - It is the only currently approved paid probability modifier.
 
 ### Required odds disclosure
 
 Before purchase, show the numeric size odds without and with the boost:
 
-| Size | Luck ×1 | Luck ×2 |
+| Size | Fresh Branch ×1.10 (no paid Luck) | Paid Luck ×2 on a fresh Branch (×2.20) |
 |---|---:|---:|
-| Small | 80.0% | 66.7% |
-| Medium | 15.0% | 25.0% |
-| Large | 4.5% | 7.5% |
-| Gigantic | 0.5% | 0.8% |
+| Small | 78.43% | 64.52% |
+| Medium | 16.18% | 26.61% |
+| Large | 4.85% | 7.98% |
+| Gigantic | 0.54% | 0.89% |
 
 While active:
 - HUD shows **Luck ×2 active**.
@@ -96,10 +96,10 @@ Speed and Coin products are unaffected by this Luck-specific restriction check.
 ### Effect size
 
 The approved average size multiplier is approximately:
-- Luck ×1: **1.16**.
-- Luck ×2: **1.27**.
+- Fresh Branch without paid Luck (×1.10): **1.18**.
+- Paid Luck ×2 on a fresh Branch (×2.20): **1.29**.
 
-That is about **9.5% more average income** on trees watered during the Luck boost, before other modifiers.
+That is about **9.6% more average income** on a fresh Branch watered during the boost. After a 9-hour wait the boost still adds about 5.5% (D81), before other modifiers.
 
 ## 4. Coin Developer Products (D52)
 

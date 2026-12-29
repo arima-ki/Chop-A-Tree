@@ -118,9 +118,7 @@ Historical approved baseline D5 lists a **3-second bat cooldown** and **10 m fli
 
 ## 6. Theft credit and Notorious (D57)
 
-A counted theft requires both:
-1. a successful bat-hit transfer of the stump; and
-2. the thief successfully delivering that same stump into the lobby.
+A counted steal requires a successful bat-hit transfer of a stump that has not yet been delivered to the lobby (D81). Lobby delivery itself is not a steal.
 
 A pickup by itself is not a completed counted theft. Death/disconnect drops are not thefts.
 
@@ -130,7 +128,7 @@ Anti-farming:
 - Only Notorious mutation progression and stolen-leaderboard progression credit are suppressed during the cooldown.
 - The same physical specimen's movement and identity must remain unique.
 
-Notorious is assigned after **two qualifying completed thefts of the same specimen**, subject to that pair cooldown. The server tracks the qualifying events and applies the rarity-specific Notorious income multiplier in [[03 Trees and Specimens]].
+Notorious is assigned when one stump has **two counted steals before its lobby delivery**, subject to that pair cooldown (D81). The count stays with the stump and is checked at successful delivery. The server tracks the qualifying events and applies the rarity-specific Notorious income multiplier in [[03 Trees and Specimens]].
 
 ## 7. Lobby delivery and inventory (S6)
 
@@ -147,7 +145,7 @@ Delivery does **not** directly award coins. It records the specimen's qualifying
 
 After S6 automatically stores a delivered stump, its owner may voluntarily floor-drop that stored specimen as one public claimable object inside the safe lobby. Another player may claim that exact specimen into their inventory. Players can create a reciprocal item-for-item sequence by repeating separate one-item drops and claims. The game does not pair or match players, reserve the item for a named recipient or guarantee a return stump. This is a public handoff; another eligible lobby player may claim the object before an intended recipient, and the game does not guarantee recovery. Only already-Stored specimens may be dropped, so this cannot bypass the biome-to-lobby carry and S6 auto-storage.
 
-The lobby handoff is not a bat-hit theft, does not grant Notorious progress, does not count as a new stump delivery and does not inflate the theft leaderboard. It does not transfer the specimen's qualifying-returner identity or Tree Index eligibility. A claimant may still convert, place and water the specimen for normal gameplay/income, but that claimant receives no Index credit from it unless they were the original qualifying returner.
+The lobby handoff is not a bat-hit steal and does not count as a new stump delivery. It adds no steal to the stump's count, but Notorious is assigned at that delivery if the stump already has two counted steals. It does not inflate the theft leaderboard. It does not transfer the specimen's qualifying-returner identity or Tree Index eligibility. A claimant may still convert, place and water the specimen for normal gameplay/income, but that claimant receives no Index credit from it unless they were the original qualifying returner.
 
 **Implementation boundary:** one unique specimen ID must move atomically from inventory to one lobby object and from that object to one claimant's inventory. A claim can succeed only once; never clone or duplicate a specimen. This remains a server-owned inventory/world-state transition. The game does not match separate stump drops or guarantee a return stump.
 

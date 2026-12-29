@@ -218,6 +218,27 @@ def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0
     income_tier = paying_tier(tree_t, owner_axe) if gated else _tier(tree_t, "tree tier")
     return base_rate(income_tier) * tree_multiplier(rarity_i, size_m, mutations, totem_bonus)
 
+# [D81] Branch Luck curve: a smooth, diminishing climb from x1.10 toward a ceiling of x12.00.
+# T = active-equivalent minutes (A + 0.30 x min(O, 480), capped at 540, see Field 05).
+BRANCH_LUCK_START = 1.10
+BRANCH_LUCK_RANGE = 10.90
+BRANCH_LUCK_TIME_CONSTANT_MIN = 150
+BRANCH_LUCK_CAP = 12.00
+
+def branch_luck(active_minutes):
+    """Branch Luck for active-equivalent minutes T. Raises on non-finite or negative input."""
+    if isinstance(active_minutes, bool) or not isinstance(active_minutes, (int, float)) or not math.isfinite(active_minutes) or active_minutes < 0:
+        raise ValueError("active_minutes must be a finite non-negative number")
+    t = min(active_minutes, 540)
+    value = BRANCH_LUCK_START + BRANCH_LUCK_RANGE * (1 - math.exp(-t / BRANCH_LUCK_TIME_CONSTANT_MIN))
+    return min(value, BRANCH_LUCK_CAP)
+
+def paid_luck_effective(branch_luck_value, paid_multiplier=2.0):
+    """[D81] Paid Luck x2 doubles the natural Branch Luck while active; it does not replace it."""
+    if isinstance(branch_luck_value, bool) or not isinstance(branch_luck_value, (int, float)) or not math.isfinite(branch_luck_value) or branch_luck_value < 1:
+        raise ValueError("branch_luck_value must be finite and at least 1")
+    return min(branch_luck_value * paid_multiplier, BRANCH_LUCK_CAP * paid_multiplier)
+
 def size_odds(luck=1.0):
     luck = _finite_nonnegative(luck, "size luck")
     if luck < 1.0:
@@ -227,6 +248,10 @@ def size_odds(luck=1.0):
     if not math.isfinite(total) or total <= 0:
         raise ValueError("size weights must have a finite positive total")
     return [x / total for x in w]
+
+def size_factor(luck=1.0):
+    """Expected size income factor for effective size luck (sum of probability x size multiplier)."""
+    return sum(prob * size[1] for prob, size in zip(size_odds(luck), SIZES))
 
 def walk_speed(level, sp):
     if isinstance(level, bool) or not isinstance(level, int) or not 0 <= level < len(SPEED):
