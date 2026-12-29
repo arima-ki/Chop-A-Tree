@@ -10,9 +10,9 @@ status: working-standard
 
 ## Purpose and authority
 
-This is an original Chop A Tree engineering reference for ChatGPT, Claude and human contributors. It converts general Roblox engineering methods into project-ready rules. It is not a copy of an external vault and does not override the Nugget Concept Master Guide, Approved Decisions, or the live place.
+This is an original Steal a Stump engineering reference for ChatGPT, Claude and human contributors. It converts general Roblox engineering methods into project-ready rules. It is not a copy of an external vault and does not override the Nugget Concept Master Guide, Approved Decisions, or the live place.
 
-**Decision hierarchy:** owner approval and latest explicit instruction → Master Guide v1.4 → Approved Decisions → current place/code/runtime evidence → phase and QA records → this standard → external references.
+**Decision hierarchy:** owner approval and latest explicit instruction → Master Guide v1.5 → Approved Decisions → current place/code/runtime evidence → phase and QA records → this standard → external references.
 
 When a source disagrees with live evidence, report the disagreement. Never quietly turn a recommendation into an approved game rule.
 
@@ -92,7 +92,7 @@ Every currency needs:
 
 Use time-to-afford and income multiples to compare prices across progression. Avoid setting each price independently without a shared model. Distinguish permanent upgrades, consumables, recurring costs and one-time unlocks.
 
-For Chop A Tree, do not invent or adjust approved prices, multipliers or rewards during implementation. Flag missing economy values for owner decision. Model the effect of an approved value before it reaches production.
+For Steal a Stump, do not invent or adjust approved prices, multipliers or rewards during implementation. Flag missing economy values for owner decision. Model the effect of an approved value before it reaches production.
 
 ### Inventory model
 
@@ -106,7 +106,7 @@ The saved inventory is the source of truth. Roblox Tool instances are an equippe
 - Rebuild the player's equipped representation from saved state after respawn/rejoin.
 - Ensure a repeated request cannot grant or remove an item twice.
 
-For Chop A Tree, stump ownership and state must be managed centrally. A stump should have one authoritative state and one owner/holder at a time. World appearance, carry animation and UI must reflect the server state, never create it.
+For Steal a Stump, stump ownership and state must be managed centrally. A stump should have one authoritative state and one owner/holder at a time. World appearance, carry animation and UI must reflect the server state, never create it.
 
 ## 4. Random rewards and rarity
 
@@ -119,7 +119,7 @@ The server performs every reward roll. The displayed odds, actual roll table, ra
 - Consider pity/guarantee rules only when approved and fully specified.
 - Log enough roll metadata to debug distribution without exposing secrets or personal data.
 
-For Chop A Tree, preserve the approved rarity order: Common, Uncommon, Rare, Legendary, Mythical, Secret. Do not infer egg contents, pet abilities, drop odds, mutation probabilities or pity rules where the Master Guide/Approved Decisions leave them open.
+For Steal a Stump, preserve the approved rarity order: Common, Uncommon, Rare, Legendary, Mythical, Secret. Do not infer egg contents, pet abilities, drop odds, mutation probabilities or pity rules where the Master Guide/Approved Decisions leave them open.
 
 ## 5. Persistence and player lifecycle
 
@@ -165,7 +165,7 @@ Do not save after every ordinary click. Respect DataStore budgets. Do not use Se
 - Keep backups/recovery procedures documented.
 - Never clear live data as a debugging shortcut.
 
-For Chop A Tree, all tests must use isolated test keys or mock data, never production player profiles.
+For Steal a Stump, all tests must use isolated test keys or mock data, never production player profiles.
 
 ## 6. Purchases and receipt processing
 
@@ -242,7 +242,7 @@ For map and asset work, inspect hierarchy, mesh/triangle count, material/texture
 
 Mobile verification must include a real lower-end device. A Studio simulator is useful but cannot reproduce all thermal, memory, GPU and network limits. Record device, graphics settings, player count, test duration, FPS/frame time where available, memory, errors and observed stutter.
 
-For Chop A Tree, keep the six-plot target and mobile-first limits in view. Do not add plot count, heavy effects or persistent world objects without measuring the cost.
+For Steal a Stump, keep the six-plot target and mobile-first limits in view. Do not add plot count, heavy effects or persistent world objects without measuring the cost.
 
 ## 10. UI, input and accessibility
 
@@ -335,7 +335,7 @@ After work:
 - Separate implemented, compiled, tested, saved, synced, published and live states.
 - Update project documentation from actual evidence only.
 
-## 14. Chop A Tree application map
+## 14. Steal a Stump application map
 
 | Domain | Project-specific engineering focus | Approval / open-decision boundary |
 |---|---|---|
