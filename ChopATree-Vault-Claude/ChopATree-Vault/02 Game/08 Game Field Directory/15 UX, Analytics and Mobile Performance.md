@@ -226,11 +226,12 @@ Log transactions and aggregated state changes, not per-second income ticks or ev
 | 5 | First stump picked up |
 | 6 | First lobby delivery |
 | 7 | First seed converted |
-| 8 | First Pre-planted Seed watered and confirmed Growing (D65 tutorial complete under D77) |
-| 9 | First Stone axe purchased |
-| 10 | First training session |
-| 11 | First spectacle participation |
-| 12 | First stump stolen or lost |
+| 8 | First Pre-planted Seed placed |
+| 9 | First WaterSeed accepted and specimen confirmed Growing (D65 tutorial complete under D77) |
+| 10 | First Stone axe purchased |
+| 11 | First training session |
+| 12 | First spectacle participation |
+| 13 | First stump stolen or lost |
 
 ### Economy event categories
 
@@ -267,7 +268,7 @@ The Master Guide also contains the legacy RunMultiplier analytics sink label. Th
 - WeatherStruck
 - WeatherPlanted
 - SpecimenPlanted (Pre-planted Seed entry)
-- SpecimenWatered
+- SpecimenWatered (Growing transition confirmed)
 - IndexTreeDiscovery
 - IndexPetDiscovery
 - ShopOpened
