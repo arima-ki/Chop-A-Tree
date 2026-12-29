@@ -15,7 +15,7 @@ authority: Owner D79; Master Guide v1.5; current Rustudio PlaceVersion 80 read-o
 - Conversion asset name: **Branch Converter**.
 - Pre-growth stage: **Pre-planted Branch**.
 - Time-based modifier: **Branch Luck**.
-- Internal compatibility identifiers deliberately preserved: `profile.seeds`, the current `PlantSeed` remote, the D77 `WaterSeed` request identifier, specimen status `Seed`, and the approved logical `SeedLuck.*` persistence namespace. These are never displayed to players.
+- Internal compatibility identifiers deliberately preserved: `profile.seeds`, the current `PlantSeed` remote, the D77 `WaterSeed` request identifier, specimen status `Seed`, and the approved logical `SeedLuck.*` persistence namespace. These are never displayed to players. No remote name, saved-profile key or logical D77 persistence key is renamed by this item identity update.
 
 This is an identity/model-presentation change, not a new gameplay system.
 

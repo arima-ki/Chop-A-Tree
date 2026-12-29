@@ -2,7 +2,7 @@
 title: Field Specification - Data, Remotes, Persistence and Security
 tags: [game, field, technical, data, remotes, security, server-authority]
 updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D32-D58
+authority: Master Guide v1.5; Decisions D32-D58, D77, D79
 ---
 
 # Field 14 — Data, Remotes, Persistence and Security
@@ -203,6 +203,6 @@ Analytics is server-side, through one wrapper. The event inventory and request b
 
 ## 10. Sources and dependencies
 
-- Master Guide v1.4 §§7.1–7.5 and S3–S19.
+- Master Guide v1.5 §§7.1–7.5 and S3–S19.
 - Decisions D32–D58.
 - [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[06 Hauling and Speed]], [[09 Shops and Coin Economy]], [[10 Monetization]], [[11 Index and Showcase]], [[15 UX, Analytics and Mobile Performance]].

@@ -100,7 +100,7 @@ L_branch is capped at ×4.20.
 | 9 h online | 540 | 0 | 540 | ×4.20 |
 | 24 h offline | 0 | 480 credited | 144 | ×2.30 |
 
-The offline allowance is cumulative per branch and cannot refresh on rejoin. Online minutes accumulate across sessions. Branch Luck never decays or resets. The displayed value is rounded to two decimals; the server uses full precision. The client never supplies elapsed time or luck. C60 approves the logical persisted fields (OnlineSeconds, actual OfflineSecondsCredited capped at 28,800, LastCheckpointAtUnix and the saved Watering roll fields), conservative offline treatment of an unknown crash gap, and the existing session-locked writer/save strategy. Before code, inspect the actual ProfileSchema/ProfileStore and map these logical fields to the real schema; use an additive versioned migration only if the inspected schema requires it.
+The offline allowance is cumulative per branch and cannot refresh on rejoin. Online minutes accumulate across sessions. Branch Luck never decays or resets. The displayed value is rounded to two decimals; the server uses full precision. The client never supplies elapsed time or luck. C60 keeps the existing internal logical persistence namespace `SeedLuck` (OnlineSeconds, actual OfflineSecondsCredited capped at 28,800, LastCheckpointAtUnix and the saved Watering roll fields); the player-facing label is Branch Luck, conservative offline treatment of an unknown crash gap, and the existing session-locked writer/save strategy. Before code, inspect the actual ProfileSchema/ProfileStore and map these logical fields to the real schema; use an additive versioned migration only if the inspected schema requires it.
 
 For effective size-luck value L_final, multiply only the non-Small weights, then normalize:
 
@@ -179,7 +179,7 @@ The exact conversion queue, batch-size behavior, and UI are not further specifie
 - The shovel can remove an eligible **Pre-planted Branch** or **Growing** tree in the player's own plot.
 - Removal permanently destroys the specimen. It returns **nothing**: no branch, stump, coins, refund, rollback or restoration. Its mutations and remaining Branch Luck are lost with it.
 - The removed specimen frees plot capacity. Tree Index species/mutation discovery history remains permanently recorded.
-- A specimen in Watering is locked and cannot be shoveled. If shovel removal commits first, WaterBranch is rejected; if WaterBranch commits first, shovel removal is rejected. The first durable transition wins.
+- A specimen in Watering is locked and cannot be shoveled. If shovel removal commits first, WaterSeed is rejected; if WaterSeed commits first, shovel removal is rejected. The first durable transition wins.
 - Mobile UX requires one confirmation before removal.
 
 The server validates player/profile readiness, specimen ownership, own-plot membership, range, shovel eligibility and confirmation. It durably saves removal through the existing profile writer before confirming success to the client. A failed or ambiguous save does not acknowledge destruction; the same removal is retried idempotently. A removed specimen ID is never reused. The client cannot remove another player's specimen.
