@@ -6,7 +6,7 @@ tags:
   - security
 created: 2026-12-12
 updated: 2026-12-29
-authority: Nugget Concept Master Guide v1.4; Decisions D60-D67, D77
+authority: Nugget Concept Master Guide v1.4; Decisions D60-D67, D77, D77
 ---
 
 # Data and Remotes
@@ -24,7 +24,7 @@ authority: Nugget Concept Master Guide v1.4; Decisions D60-D67, D77
 
 ## Synchronized event time — Colossal D64
 
-The server derives the UTC hour key from `Workspace:GetServerTimeNow()` (server Unix time in seconds):
+The server derives the UTC hour key from `Workspace:GetServerTimeNow()` (server Unix time in seconds). The same trusted server-time source is used for Pre-planted Seed online/offline accounting; clients never submit a Seed Luck value or elapsed duration:
 
 `hourKey = floor(serverUnixTime / 3600) × 3600`
 
@@ -61,8 +61,8 @@ The following is a design-level inventory, not a migration-ready schema. Match f
 | Axe ownership/equipped state | Purchased axes and currently equipped axe | Persistent |
 | Integrated hauling upgrade level | One 6-level permanent progression | Persistent; exact schema name OPEN |
 | Permanent speed points | Total permanent speed progression | Persistent |
-| stumps, seeds, specimens | Inventory and provenance, including logical qualifying-returner identity under D67/D77; preserve it through S6 storage, lobby floor-drop/claim, conversion, Pre-planted Seed, watering and growth. Persist specimen stage, server-derived Pre-planted entry timestamp, acquired distinct mutations, elapsed-time luck state or enough data to calculate it, and eventual locked size. These are logical requirements, not confirmed physical field names. Offline elapsed time must use trusted server UTC, not a client clock/session-only timer. | Persistent logical contract; physical schema requires inspection |
-| Watering Pot | Exactly one fixed item/entitlement per player; grant or ensure it immediately on join, idempotently, with no duplicate copies and no purchase/upgrade path. Exact serialized representation remains subject to schema inspection. | Persistent logical contract; physical schema requires inspection |
+| stumps, seeds, specimens | Unique specimen identity and qualifying-returner provenance; stage enum PrePlanted/Watering/Growing; server UTC stage timestamps; cumulative connected-online minutes while profile-loaded; cumulative offline minutes credited (0–480 per specimen); last trusted server UTC accounting timestamp; acquired distinct mutations; captured final luck source/value; one persisted size result. Preserve provenance through inventory, floor-drop/claim, conversion, placement, watering and growth. These are logical fields only; physical field names and save cadence require profile-schema review. | Persistent logical contract; physical schema requires inspection |
+| Watering Pot | Exactly one permanent reusable item/entitlement per player; ensure/grant idempotently immediately on join. No purchase, upgrade, consumption, refill, capacity, charge or gameplay cooldown. Equipped pot can target any owned Pre-planted Seed. Exact serialized representation remains subject to schema inspection. | Persistent logical contract; physical schema requires inspection |
 | treeIndex | Species discovery state + first-discovery UTC timestamp, written on confirmed entry into Pre-planted Seed by the qualifying returner | Persistent |
 | treeIndex mutations or equivalent | Mutation discovery state + its own first-discovery UTC timestamp, awarded when a distinct mutation is successfully applied to the qualifying specimen during Pre-planted Seed | Persistent; physical shape requires inspection |
 | petIndex | Pet discovery only when owner-defined pets exist | OPEN; do not fabricate entries |
@@ -88,8 +88,8 @@ Names are logical examples unless they already exist in the current Net module. 
 | PickupStump | Stump exists and is Dropped, server distance, empty carry slot, valid character/state, active timer not expired |
 | Lobby auto-delivery | Server zone detection; validate current carrier/stump link and commit inventory storage; no client delivery claim |
 | ConvertAll | Validate owned stump quantity and machine/plot access; convert each stump to the same-species seed in 3 seconds, preserve the unique specimen ID and qualifying-returner provenance; idempotent per specimen | Rate limit and batch size require implementation review |
-| PlantSeed | Validate seed ownership, own plot bounds, valid ground, reach and capacity; create Pre-planted Seed only, with no size roll or automatic growth | Bounded server rate; numeric value OPEN |
-| WaterSeed | Validate exactly one owned Watering Pot and target specimen; target must be Pre-planted, in own plot and in valid range; atomically lock mutations/current luck, roll size once and transition to Growing; stale/replayed requests cannot repeat the roll | Bounded server rate; numeric value OPEN |
+| PlantSeed | Validate seed ownership, own plot bounds, valid ground, reach and capacity; create PrePlanted state only, with no size roll or automatic growth. Persist trusted server stage timestamp. | Bounded server rate; numeric anti-spam value is implementation detail |
+| WaterSeed | Validate exactly one owned Pot and target specimen; target must be PrePlanted, in own plot and in valid range. Atomically enter Watering, close mutation eligibility, capture full-precision Seed Luck and highest external source, and persist one size roll. After the 2.0-second water-pour presentation target, enter Growing and begin passive income. Replays/stale/concurrent requests cannot reroll or reopen mutations. Watering recovery reuses the stored result. | Bounded technical anti-spam rate; no gameplay cooldown |
 | Buy | Item exists in approved catalog, server price, purchase eligibility, funds, no yielding between balance check/deduction/grant; axe purchase has no sequential unlock gate; re-equip requires existing ownership and no second charge |
 | Totem purchase | Player is at the discovered biome totem location, price/cooldown/ownership checked by server |
 | Start/Stop training | Own station, valid lobby location/state, one active session, one-second server-owned reward scheduler |
