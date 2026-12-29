@@ -18,7 +18,7 @@ authority: Steal a Stump Master Guide v1.5 and Decisions D39-D79
 ## 1. Rules for resolving conflicts
 
 1. Latest explicit owner instruction/decision governs design.
-2. Master Guide v1.4 is the sole consolidated design authority.
+2. Steal a Stump Master Guide v1.5 is the sole consolidated design authority.
 3. Decisions records the dated owner decision history and supersessions.
 4. Focused supporting notes provide detail but cannot create a conflicting rule.
 5. Code/runtime evidence establishes implementation state, not design intent.
@@ -100,12 +100,3 @@ The IDs below are retained for traceability. **RESOLVED** means the design rule 
 | C60 | Branch Luck connected-time accounting, profile saving and crash recovery | OWNER-APPROVED / READY TO IMPLEMENT under D77 (2026-12-29); code/schema unverified | Logical per-specimen saved state: Stage; OnlineSeconds; actual OfflineSecondsCredited capped at 28,800; LastCheckpointAtUnix; during Watering AcceptedAtUnix, LockedLuckValue, LockedLuckSource, RolledSize; GrowingStartedAtUnix. A Ready/session-locked profile accrues online time; idle counts and each PrePlanted Branch accrues independently. Clean leave flushes/checkpoints online time. Rejoin credits elapsed time since the last successful checkpoint as offline, at 30% formula rate and within remaining 8-hour allowance. Unknown uncheckpointed crash gap is conservatively offline. No client clock/time/luck. Use existing single session-locked profile writer only; staggered dirty-gated autosave, existing save-soon on Watering/result/Growing/shovel transitions, leave release and parallel BindToClose. No per-second writes/new DataStore. Watering mutation lock + one roll must be durably saved before presentation/ack; recovery goes straight to Growing from stored result, no reroll/reel replay. Shovel removal is acknowledged only after durable save; ambiguous writes retry same operation idempotently and cannot resurrect destruction. Inspect actual schema/inventory service before code, map logical fields to physical schema and add an additive versioned migration only if required. Isolated tests only; implementation/runtime remain unverified. |
 | C61 | Colossal income and mutation balance after watering-time size roll | OPEN balance gate under D77 | D77 removes locked Gigantic size and the old fixed final factors ×37.5/×40.625/×43.75/×46.875/×50/×53.125. Colossal base-income multipliers and Celestial ×2.50 remain; size uses the D77 size table and Branch Luck. The expected factor before additional mutations ranges from ×8.814 to ×15.047 for Tree of Life depending on Branch Luck. Ordinary Common-to-Secret mutation multipliers do not define Colossal mutation-income values. Build a separate simulation for all six Colossal variants, Branch Luck values, size results and each eligible Colossal mutation before any new Colossal mutation-income value or compensating base-rate change is approved. Do not reuse the old locked-Gigantic payout assumptions. |
 | C62 | Plantable-item identity and conversion model | RESOLVED by D79 | The current plantable item is Branch, a prepared viable branch cutting representing the same unique specimen carried home as a stump. The Branch Converter preserves the existing one-to-one, 3-second background conversion and all D77 behavior. Model/asset delivery is owner/modeler work. Current v80 implementation remains pre-D79 and requires exact-source inspection plus isolated, versioned profile migration before runtime adoption. |
-
-## 5. Reconciliation rules for supporting notes
-
-- Keep supporting notes short enough to avoid becoming competing master specifications.
-- Each supporting note must link to Master Guide v1.5 and state its own scope.
-- If a note repeats a number, copy it exactly from the Master Guide/Economy and include its approval status.
-- If a value is absent, label it OPEN; do not preserve an outdated table as if it were current.
-- Historical Phase 0/Phase 1 test reports keep their original dates and evidence labels. Do not rewrite past test results to reflect new design decisions.
-- Design approval, code implementation, saving, publishing and test verification remain separate states.

@@ -166,7 +166,7 @@ All 30 ordinary pets, egg mappings, pet rarity assignments, signature passive va
 - **Totem names/effects and values:** Master Guide §5.12, Economy §5 and Field 08. Prices, income bonuses, cooldowns, offline extensions and logical ownership limits are approved; physical map locations/radii and actual coverage remain UNVERIFIED.
 - **Ordinary Egg Shop and pets:** this registry and Field 13; D75 approves the six price bands, personal hourly stock chances, roster, hatch odds and passives. One fixed price per band remains OPEN.
 - **Coin packs:** Master Guide §6.1/§6.4 and Economy §6; D52 payout formula/minimum/overflow handling is approved as design; Product IDs, UI, activation and live grant integration remain gated.
-- **Shop placements/UI status:** Master Guide v1.4 §3 and §5.13.
+- **Shop placements/UI status:** Master Guide v1.5 §3 and §5.13.
 
 ## Mutation looks
 

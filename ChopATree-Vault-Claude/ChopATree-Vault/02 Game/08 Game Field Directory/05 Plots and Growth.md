@@ -245,6 +245,6 @@ Base offline credit is **8 hours**. Approved totems can extend this to a maximum
 
 ## 9. Sources and dependencies
 
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] S7–S10; §§5.1–5.5, 5.14, 7.2.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.5]] S7–S10; §§5.1–5.5, 5.14, 7.2.
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D27, D28, D36, D56 and D65.
 - [[03 Trees and Specimens]], [[06 Hauling and Speed]], [[08 Totems]], [[09 Shops and Coin Economy]], [[10 Monetization]], [[14 Data, Remotes, Persistence and Security]].
