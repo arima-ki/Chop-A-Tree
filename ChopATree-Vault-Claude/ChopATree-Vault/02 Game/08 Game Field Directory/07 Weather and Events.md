@@ -132,6 +132,15 @@ The old fixed-Gigantic size and fixed event final factors ×37.5/×40.625/×43.7
 
 Before any extra Colossal mutations, expected size factors are ×1.1752 at Branch Luck ×1.10 and ×1.6055 at Branch Luck ×11.70 (9 hours). Tree of Life's expected factor before extra mutations is therefore ×12.487 at initial Branch Luck and ×17.059 at the 9-hour cap (Colossal base ×4.25 × Celestial ×2.50 × expected size factor). These multiply the Heaven's Garden Common Small base rate of 10^5 = 100,000 coins/second. These are cohort expected values, not fixed guarantees for one tree. This is materially lower than the old locked-Gigantic value; do not raise Colossal base multipliers to compensate without C61 simulation and separate owner approval.
 
+### Colossal event lifecycle (D85, proposed, delegated 2026-12-30)
+
+- **Event window:** one UTC hour. The event instance ID is the UTC hour key. Every server derives the same variant and ID (D64).
+- **Expiry at the next UTC hour:** an unfinished local battle is closed by the server. It grants no specimen, no coins and no reward. Its progress does not carry into the next hour and is not replayed. Credit for finished events is unchanged.
+- **Empty servers:** no instance is kept for a server with no eligible players. When a player joins mid-hour, the server derives the current hour's variant and starts a fresh instance at zero progress. Nothing is saved between servers (D64).
+- **Despawn:** the local Colossal model is removed when its instance closes. Tree Index history is not affected.
+- **Shutdown:** a server shutdown closes its instances silently. Nothing is persisted.
+- **Scheduler:** the recurring scheduler stays off until this rule is implemented and verified in the test place.
+
 ### Colossal health and fight duration — OPEN
 
 The owner wants the Colossal battle to be a substantial 10–20-minute group encounter. Exact event health, combat contribution limits and completion-time calculations remain OPEN for a separate safe gameplay review. Do not derive the event's final health from ordinary tree HP or assume that the income multiplier is also an HP multiplier. Keep the event implementation gated until the event combat specification and owner/modeler assets are reviewed.
