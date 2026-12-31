@@ -23,7 +23,7 @@ Correct the documentation conflicts after securing the isolated Rustudio Version
 
 ## Current status
 
-Documentation corrections are committed on `docs/d80-economy-and-field-authority-sync-2026-12-31` at `755e845519087fec0b2f1b9e83cf42cce2312d76`. Pull request [#122](https://github.com/arima-ki/Chop-A-Tree/pull/122) is open, unmerged and reports a clean merge state. GitHub read-back and comparison verify 21 documentation files changed across four commits. `main` remains at `2761115c7c7bd879c92d9dcf76ff9ff18c41446c`; the immutable Version 80 baseline remains at `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db`.
+Documentation corrections are committed on `docs/d80-economy-and-field-authority-sync-2026-12-31`. Pull request [#122](https://github.com/arima-ki/Chop-A-Tree/pull/122) is open, unmerged and reports a clean merge state. GitHub read-back and comparison verify 21 documentation files changed on the branch. `main` remains at `2761115c7c7bd879c92d9dcf76ff9ff18c41446c`; the immutable Version 80 baseline remains at `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db`.
 
 # D79 — Steal a Stump / Branch identity (2026-12-29)
 
