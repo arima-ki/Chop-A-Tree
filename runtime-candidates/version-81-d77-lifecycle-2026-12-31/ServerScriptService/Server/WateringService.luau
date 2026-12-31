@@ -16,6 +16,7 @@ local busy: { [Player]: { [string]: boolean } } = {}
 local retries: { [Player]: { [string]: number } } = {}
 local growthTimers: { [Player]: { [string]: boolean } } = {}
 local presented: { [Player]: { [string]: boolean } } = {}
+local connections: { RBXScriptConnection } = {}
 local started = false
 
 local dataProvider: (player: any) -> any? = function(player: Player) return Data.get(player) end
