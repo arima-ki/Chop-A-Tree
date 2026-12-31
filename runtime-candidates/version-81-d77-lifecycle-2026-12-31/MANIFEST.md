@@ -40,7 +40,7 @@ Complete 45-script Luau source snapshot based on the immutable Version 81 baseli
 ## Verification
 - GitHub read-back confirms the current source and documentation checkpoints on the candidate branch.
 - Static review confirms Loader order (Net → Data → BranchLuckService → WateringService), ProfileStore OnAfterSave snapshot confirmation, and BranchLuck's Data lifecycle hooks.
-- Rustudio inline-source compile: 16/16 unique candidate Luau scripts PASS at optimization level 0.
+- Rustudio inline-source compile: 16/16 targeted D77 lifecycle and test sources PASS at optimization level 0.
 - Focused Edit-mode results: Watering MOCK 4/4 PASS; BranchLuck MOCK 8/8 PASS; Income MOCK 12/12 PASS; Planting 12/12 PASS (8 MOCK, 4 STUDIO/Edit); PlantingRecovery MOCK 3/3 PASS.
 - Additional Data/ProfileSchema/BranchLuck lifecycle harness: MOCK 9/9 PASS, including v2→v3 migration, migration idempotence, provenance rejection, offline credit, before-save online checkpoint and session-end cleanup.
 - Temporary test modules and Workspace fixtures were destroyed. Rustudio returned to 231 instances; no named test artifacts or test remotes remained. Existing unsaved Version 83 state remains unsaved; no permanent place changes were made.
