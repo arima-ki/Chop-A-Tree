@@ -1,0 +1,309 @@
+{
+  "title": "STEAL A STUMP — Rustudio Version 80 Source Baseline",
+  "captured_utc_date": "2026-12-31",
+  "place": {
+    "name": "ChopATree_Phase0_Test",
+    "place_id": 122381743902063,
+    "universe_id": 10787052135,
+    "version": 80
+  },
+  "capture_state": {
+    "mode": "Edit",
+    "datamodel": "edit",
+    "unsaved_changes": false,
+    "instances": 228,
+    "lua_source_containers": 40,
+    "file_sync": "off",
+    "team_create": "none"
+  },
+  "companion_place_export": {
+    "file": "/storage/emulated/0/Download/Steal_A_Stump_Version80_Baseline_Archive.rbxlx",
+    "bytes": 544467,
+    "save_result": "success"
+  },
+  "scope": "All LuaSourceContainer Source text returned by Rustudio for the Version 80 place. No place code or assets were edited.",
+  "source_file_count": 40,
+  "total_source_lines": 11844,
+  "files": [
+    {
+      "instance_path": "ReplicatedStorage.Shared.Config",
+      "class": "ModuleScript",
+      "line_count": 296,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ReplicatedStorage/Shared/Config.luau",
+      "blob_sha": "8020989e6fc96b094b411988b7a35185646f350c"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Packages.ProfileStore",
+      "class": "ModuleScript",
+      "line_count": 2250,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Packages/ProfileStore.luau",
+      "blob_sha": "0e8f0665cce09d12a2b16a7efb1198e4d994e651"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Trove",
+      "class": "ModuleScript",
+      "line_count": 56,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Trove.luau",
+      "blob_sha": "65b8a1b407a57b9baac69f43cecd9b4c38fa91de"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Loader",
+      "class": "ModuleScript",
+      "line_count": 58,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Loader.luau",
+      "blob_sha": "e10e964d9b9868480ba9f9e10d59d8bec5d12d5c"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Net",
+      "class": "ModuleScript",
+      "line_count": 275,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Net.luau",
+      "blob_sha": "1d25d56b1ec7e5773a0920a713182f5689398857"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Data",
+      "class": "ModuleScript",
+      "line_count": 216,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Data.luau",
+      "blob_sha": "4abcfc7326cc4636247cdff042695dee985602d4"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Analytics",
+      "class": "ModuleScript",
+      "line_count": 174,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Analytics.luau",
+      "blob_sha": "73e36c3a8caaabf69e2c5523efaf9f166501dfc3"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.ReceiptService",
+      "class": "ModuleScript",
+      "line_count": 490,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/ReceiptService.luau",
+      "blob_sha": "7c68989d41f18e0293f64ebbf239a309a0864f58"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Main",
+      "class": "Script",
+      "line_count": 16,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Main.luau",
+      "blob_sha": "70bf6205c4eca359ad5d79981326d3caf75af911"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Phase0Tests",
+      "class": "Script",
+      "line_count": 85,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Phase0Tests.luau",
+      "blob_sha": "1d78f5e956f5d18a294ee91cbb4152b1c591f2c8"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.TestKit",
+      "class": "ModuleScript",
+      "line_count": 55,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/TestKit.luau",
+      "blob_sha": "63c36e93ec7e9533916a3669ad3b8a0c2357b48c"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.Fakes",
+      "class": "ModuleScript",
+      "line_count": 166,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/Fakes.luau",
+      "blob_sha": "0840403284b214558a68f4fe0295d7e5bebe42fd"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.FixtureLog",
+      "class": "ModuleScript",
+      "line_count": 2,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/FixtureLog.luau",
+      "blob_sha": "247e228fc66cd2d3ecf80a7d499b5e8e7debbef2"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.FixtureA",
+      "class": "ModuleScript",
+      "line_count": 6,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/FixtureA.luau",
+      "blob_sha": "debe78178a3b30d2a0a356ad4f200cd0831e5798"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.FixtureB",
+      "class": "ModuleScript",
+      "line_count": 6,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/FixtureB.luau",
+      "blob_sha": "db7a6e5dac84d45a539fc7d4b77cac78a6dee9ca"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.FixtureFailInit",
+      "class": "ModuleScript",
+      "line_count": 4,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/FixtureFailInit.luau",
+      "blob_sha": "923639d876b096b1bad2606508b64bbc44cb992d"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.FixtureFailRequire",
+      "class": "ModuleScript",
+      "line_count": 3,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/FixtureFailRequire.luau",
+      "blob_sha": "1cb51e2818781857bf025159905fc83298d0df12"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.NetTests",
+      "class": "ModuleScript",
+      "line_count": 254,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/NetTests.luau",
+      "blob_sha": "722365ffee198e3db67981dbe85afec0877af1be"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.CoreTests",
+      "class": "ModuleScript",
+      "line_count": 166,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/CoreTests.luau",
+      "blob_sha": "c8ac874f342ed531795b8d876075025ada91bb8b"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.DataTests",
+      "class": "ModuleScript",
+      "line_count": 587,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/DataTests.luau",
+      "blob_sha": "3447c1d954379bd01f49287b2acb1247013beeb5"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.AnalyticsTests",
+      "class": "ModuleScript",
+      "line_count": 159,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/AnalyticsTests.luau",
+      "blob_sha": "b7451a42af4b8eea88ed0bcbfc5fea0f57943fe8"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.ReceiptTests",
+      "class": "ModuleScript",
+      "line_count": 204,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/ReceiptTests.luau",
+      "blob_sha": "d5626e3538335ed68faa33b225062b36a3638499"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.NetRateStrikePolicyTests",
+      "class": "ModuleScript",
+      "line_count": 155,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/NetRateStrikePolicyTests.luau",
+      "blob_sha": "d6c8be566c3670b9160e6e7f26f52264130b05cd"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.PlotServiceTests",
+      "class": "ModuleScript",
+      "line_count": 157,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/PlotServiceTests.luau",
+      "blob_sha": "9174e1934f90c50ddfb13bb37ba0a94f4004a921"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.ReceiptLedgerTests",
+      "class": "ModuleScript",
+      "line_count": 385,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/ReceiptLedgerTests.luau",
+      "blob_sha": "11d26086c7f1525831f5fde9a7c067bb6aabb74e"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.AnalyticsMockTests",
+      "class": "ModuleScript",
+      "line_count": 156,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/AnalyticsMockTests.luau",
+      "blob_sha": "680d65273407b85a89202a9633a90b3b0ba5ca89"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.TreeServiceTests",
+      "class": "ModuleScript",
+      "line_count": 156,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/TreeServiceTests.luau",
+      "blob_sha": "815be1a19c43cf1f4351ac1f8e520d29c1d30f61"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.ChopServiceTests",
+      "class": "ModuleScript",
+      "line_count": 220,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/ChopServiceTests.luau",
+      "blob_sha": "80864a6007d61525bcc79d60d3a62da5965f2fa4"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.CarryServiceTests",
+      "class": "ModuleScript",
+      "line_count": 254,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/CarryServiceTests.luau",
+      "blob_sha": "5a27c676d6754396d5296b81f672a896234ef9d6"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.BatServiceTests",
+      "class": "ModuleScript",
+      "line_count": 222,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/BatServiceTests.luau",
+      "blob_sha": "24477b69ab09a2779fda45d5c4eb1e2d02a7d4a2"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.IncomeServiceTests",
+      "class": "ModuleScript",
+      "line_count": 174,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/IncomeServiceTests.luau",
+      "blob_sha": "08c92a46d15cc5757c3e7934b0077bccc54391a5"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.Tests.PlantingServiceTests",
+      "class": "ModuleScript",
+      "line_count": 345,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/Tests/PlantingServiceTests.luau",
+      "blob_sha": "972e5898153fb2e56f093fb2cd2060f585c10377"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.PlotService",
+      "class": "ModuleScript",
+      "line_count": 222,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/PlotService.luau",
+      "blob_sha": "d63a543350ee34e5e74aba7e75a7f11a2eaa3bd6"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.ProfileSchema",
+      "class": "ModuleScript",
+      "line_count": 417,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/ProfileSchema.luau",
+      "blob_sha": "6a5f8ec4661e81960b6f1fe2d7259c876792b5d0"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.TreeService",
+      "class": "ModuleScript",
+      "line_count": 622,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/TreeService.luau",
+      "blob_sha": "3a582a3f0102fea6a3b97cab8fa3922b99d68f50"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.ChopService",
+      "class": "ModuleScript",
+      "line_count": 228,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/ChopService.luau",
+      "blob_sha": "10c0492c0229ab0a1212bfec96d174f4781f961e"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.CarryService",
+      "class": "ModuleScript",
+      "line_count": 821,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/CarryService.luau",
+      "blob_sha": "5e5680d20bffabb4cf2e29c940346e7124df3966"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.BatService",
+      "class": "ModuleScript",
+      "line_count": 575,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/BatService.luau",
+      "blob_sha": "973222c5d997fb68581e61a1747d64ce4f5ce745"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.IncomeService",
+      "class": "ModuleScript",
+      "line_count": 436,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/IncomeService.luau",
+      "blob_sha": "bd66578cddbd447eaf466d44720a151c55b4589b"
+    },
+    {
+      "instance_path": "ServerScriptService.Server.PlantingService",
+      "class": "ModuleScript",
+      "line_count": 771,
+      "repository_path": "audit-baselines/version-80-2026-12-31/ServerScriptService/Server/PlantingService.luau",
+      "blob_sha": "b3dee583c0e6f67a1d8e248270851164cd7917ef"
+    }
+  ]
+}
