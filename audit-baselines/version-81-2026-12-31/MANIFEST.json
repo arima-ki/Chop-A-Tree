@@ -27,8 +27,8 @@
   "comparison_to_version_80": {
     "baseline_branch": "baseline/rustudio-version-80-2026-12-31",
     "identical_source_files": 40,
-    "changed_source_files": 0,
-    "changed_paths": []
+    "different_source_files": 0,
+    "different_paths": []
   },
   "files": [
     {
