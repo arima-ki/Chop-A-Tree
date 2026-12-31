@@ -27,7 +27,7 @@ function ProfileSchema.newTemplate(): { [string]: any }
 		seeds = {},
 		specimens = {},
 		plot = { expansion = 0, planted = {}, totems = {} },
-		wateringPotOwned = true, -- Exactly one permanent entitlement; Tool cloning waits for the owner-supplied Tool asset.
+		wateringPot = true, -- Exactly one permanent entitlement; Tool cloning waits for the owner-supplied Tool asset.
 		treeIndex = {},
 		petIndex = {}, -- Empty until pet acquisition/state is separately approved.
 		goals = {},
@@ -74,6 +74,21 @@ local function checkRecords(records: any, field: string)
 			end
 			seen[id] = true
 		end
+	end
+end
+
+local function checkProvenance(record: any, field: string)
+	for _, name in ipairs({ "initialAwardUserId", "lastHolderUserId", "stolenFromUserId", "qualifyingReturnerUserId" }) do
+		local userId = record[name]
+		if userId ~= nil and not isWhole(userId, 1, math.huge) then
+			invalid(field .. "." .. name)
+		end
+	end
+	if record.sourceTreeId ~= nil and not isId(record.sourceTreeId) then
+		invalid(field .. ".sourceTreeId")
+	end
+	if record.obtainedAt ~= nil and not isNumber(record.obtainedAt, 0, math.huge) then
+		invalid(field .. ".obtainedAt")
 	end
 end
 
@@ -214,6 +229,7 @@ local checks: { [string]: (value: any) -> () } = {
 	end,
 	specimens = function(value)
 		checkRecords(value, "specimens")
+		for _, record in pairs(value) do checkProvenance(record, "specimens") end
 	end,
 	plot = function(value)
 		expectTable(value, "plot")
@@ -221,6 +237,7 @@ local checks: { [string]: (value: any) -> () } = {
 			invalid("plot.expansion")
 		end
 		checkRecords(value.planted, "plot.planted")
+		for _, record in pairs(value.planted) do checkProvenance(record, "plot.planted") end
 		for _, record in ipairs(value.planted) do
 			if record.Stage ~= "PrePlanted" and record.Stage ~= "Watering" and record.Stage ~= "Growing" then
 				invalid("plot.planted.Stage")
@@ -275,8 +292,8 @@ local checks: { [string]: (value: any) -> () } = {
 		end
 		expectTable(value.totems, "plot.totems")
 	end,
-	wateringPotOwned = function(value)
-		if value ~= true then invalid("wateringPotOwned (permanent entitlement missing)") end
+	wateringPot = function(value)
+		if value ~= true then invalid("wateringPot (permanent entitlement missing)") end
 	end,
 	treeIndex = function(value)
 		expectTable(value, "treeIndex")
@@ -318,7 +335,7 @@ local checks: { [string]: (value: any) -> () } = {
 local REQUIRED_V3 = {
 	"coins", "lastCreditedAt", "axeTier", "ownedAxes", "speedLevel", "speedBoost", "luckBoost",
 	"purchases", "pendingPurchases", "stumps", "seeds", "specimens", "plot", "treeIndex", "petIndex",
-	"goals", "season", "queue", "onboarding", "stats", "wateringPotOwned",
+	"goals", "season", "queue", "onboarding", "stats", "wateringPot",
 }
 
 -- Checks a current-version profile without changing it. Unknown extra fields are left alone.
@@ -400,7 +417,7 @@ migrations[1] = function(data: any)
 	local template = ProfileSchema.newTemplate()
 	local patch: { [string]: any } = {}
 	for field, default in pairs(template) do
-		if field ~= "version" and field ~= "ownedAxes" and field ~= "speedLevel" and field ~= "wateringPotOwned" then
+		if field ~= "version" and field ~= "ownedAxes" and field ~= "speedLevel" and field ~= "wateringPot" then
 			if data[field] == nil then
 				patch[field] = default
 			else
@@ -429,7 +446,7 @@ end
 -- mutations, placement and provenance remain intact; no old tree is rerolled or demoted.
 migrations[2] = function(data: any)
 	local patch: { [string]: any } = {}
-	if data.wateringPotOwned == nil then patch.wateringPotOwned = true end
+	if data.wateringPot == nil then patch.wateringPot = true end
 	expectTable(data.plot, "plot")
 	expectTable(data.plot.planted, "plot.planted")
 	local nextPlot = table.clone(data.plot)

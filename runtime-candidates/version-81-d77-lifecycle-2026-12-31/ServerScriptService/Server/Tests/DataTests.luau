@@ -65,7 +65,7 @@ return function(ctx: { player: Player })
 	local a, b = Data.newTemplate(), Data.newTemplate()
 	check("MOCK", "newTemplate returns independent tables each call", a.plot ~= b.plot and a.purchases ~= b.purchases and a.onboarding.done ~= b.onboarding.done and a.speedBoost ~= b.speedBoost and a.treeIndex ~= b.treeIndex and a.petIndex ~= b.petIndex)
 	check("MOCK", "new profiles contain no rejected pedestal state", a.plot.pedestals == nil and b.plot.pedestals == nil)
-	local fields = { "version", "coins", "lastCreditedAt", "axeTier", "ownedAxes", "speedLevel", "sp", "speedBoost", "luckBoost", "purchases", "pendingPurchases", "stumps", "seeds", "specimens", "plot", "treeIndex", "petIndex", "goals", "season", "queue", "onboarding", "stats", "wateringPotOwned" }
+	local fields = { "version", "coins", "lastCreditedAt", "axeTier", "ownedAxes", "speedLevel", "sp", "speedBoost", "luckBoost", "purchases", "pendingPurchases", "stumps", "seeds", "specimens", "plot", "treeIndex", "petIndex", "goals", "season", "queue", "onboarding", "stats", "wateringPot" }
 	local complete = true
 	for _, field in ipairs(fields) do
 		if a[field] == nil then
@@ -78,9 +78,15 @@ return function(ctx: { player: Player })
 	check("MOCK", "migrating a profile newer than this server fails", not pcall(Data.migrate, { version = 4 }))
 	check("MOCK", "profile version zero fails closed", not pcall(Data.migrate, { version = 0 }))
 
+	local invalidReturner = Data.newTemplate()
+	table.insert(invalidReturner.specimens, { id = "invalid-returner", qualifyingReturnerUserId = "not-a-user-id" })
+	local invalidReturnerOk = pcall(Data.migrate, invalidReturner)
+	check("MOCK", "provenance UserIds must be positive whole numbers",
+		not invalidReturnerOk and invalidReturner.version == 3 and #invalidReturner.specimens == 1)
+
 	local legacyV2 = Data.newTemplate()
 	legacyV2.version = 2
-	legacyV2.wateringPotOwned = nil
+	legacyV2.wateringPot = nil
 	legacyV2.plot.planted = {{
 		id = "legacy-v2-tree",
 		speciesName = "Moss Oak",
@@ -94,17 +100,19 @@ return function(ctx: { player: Player })
 		plantedAt = 1234,
 		plotId = "Plot_01",
 		sourceTreeId = "original-provenance",
+		qualifyingReturnerUserId = 12345,
 	}}
 	local v2MigrationOk = pcall(Data.migrate, legacyV2)
 	local migratedTree = legacyV2.plot.planted[1]
 	local migratedTreeRef = migratedTree
 	local repeatedV2Migration = pcall(Data.migrate, legacyV2)
 	check("MOCK", "v2 migration preserves legacy tree identity, size, mutations and provenance as Growing",
-		v2MigrationOk and legacyV2.version == 3 and legacyV2.wateringPotOwned == true
+		v2MigrationOk and legacyV2.version == 3 and legacyV2.wateringPot == true
 			and migratedTree.Stage == "Growing" and migratedTree.GrowingStartedAtUnix == 1234
 			and migratedTree.id == "legacy-v2-tree" and migratedTree.size == "Large"
 			and migratedTree.sizeMultiplier == 2.5 and migratedTree.mutations[1] == "Gilded"
 			and migratedTree.sourceTreeId == "original-provenance"
+			and migratedTree.qualifyingReturnerUserId == 12345
 			and migratedTree.position.x == 1 and migratedTree.yawDegrees == 45)
 	check("MOCK", "v3 migration is idempotent and preserves record identity after first migration",
 		repeatedV2Migration and legacyV2.version == 3 and legacyV2.plot.planted[1] == migratedTreeRef)

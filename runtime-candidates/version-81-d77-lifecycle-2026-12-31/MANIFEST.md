@@ -5,6 +5,7 @@ Complete 42-script Luau source snapshot based on the immutable Version 81 baseli
 ## Included
 - Additive profile schema v3 and v2 → v3 migration.
 - Legacy v2 planted trees migrate to Growing while preserving their existing size, multiplier, identity, mutations, placement and provenance.
+- Confirmed lobby delivery stamps qualifyingReturnerUserId in the same save-confirmed record; PrePlanted records clone the full specimen so sourceTreeId, returner, theft history and acquisition metadata survive.
 - One permanent Watering Pot entitlement field. The physical Tool and join/respawn reconciliation remain asset integration work.
 - Data lifecycle hooks observe the existing ProfileStore session. Branch Luck is checkpointed through ProfileStore.OnSave; no second writer or per-second persistence calls.
 - D77 time model: T = min(540, A + 0.30 × min(O, 480)); offline credit is stored as actual seconds and capped at 28,800 per specimen.
