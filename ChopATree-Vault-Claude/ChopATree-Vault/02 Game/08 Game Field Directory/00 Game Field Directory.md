@@ -1,8 +1,8 @@
 ---
 title: Game Field Specifications
 tags: [game, specifications, systems, mechanics, economy, content]
-updated: 2026-12-29
-authority: Nugget Concept Master Guide v1.4; Decisions D1-D74
+updated: 2026-12-31
+authority: Nugget Concept Master Guide v1.5; Decisions D1-D89
 ---
 
 # Steal a Stump — Game Field Specifications
@@ -23,13 +23,13 @@ authority: Nugget Concept Master Guide v1.4; Decisions D1-D74
 ### Authority and conflict handling
 
 1. Latest explicit owner instruction or approval governs where it clearly conflicts.
-2. **Nugget Concept Master Guide v1.4** remains the consolidated active design authority.
+2. **Nugget Concept Master Guide v1.5** remains the consolidated active design authority.
 3. **Decisions.md** preserves the owner decision history and supersessions.
 4. These field specifications hold the detailed, reorganized working content and must mirror the sources above.
 5. Supporting notes, calculations and code snapshots provide evidence or detail but cannot silently override the design authority.
 6. Current code and runtime evidence establish implementation/verification, not design intent.
 
-The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The repository's Markdown **Master Guide v1.4**, updated 2026-12-27, is the active source used for this extraction.
+The uploaded **Main Concept Master Guide.PDF** is an older snapshot. The repository's Markdown **Master Guide v1.5**, updated 2026-12-31, is the active consolidated design authority. D80 (2026-12-29) supersedes the 125× biome-income ratio and its dependent axe, plot-expansion and totem prices; egg-price bands and Coin-pack examples are pending recalculation.
 
 ## 2. Field specification map
 
@@ -39,11 +39,11 @@ The uploaded **Main Concept Master Guide.PDF** is an older v1.3 snapshot. The re
 | [[02 Biomes]] | Six-biome order, tier HP/base income, ordinary species roster, biome boundaries and totem relationship |
 | [[03 Trees and Specimens]] | Six ordinary rarity HP/income values, six per-biome ordinary spawn probability tables, fixed 15-second logical-slot timer, randomized model-footprint-aware candidate markers, size odds and mutation matrix; six Colossal variants and event income are specified in Fields 03/07 |
 | [[04 Stump Extraction and Combat]] | Chop validation, 10% contributor threshold, stump state machine, all stump timers, bat combat/immunity, theft credit, delivery and Colossal contest drop |
-| [[05 Plots and Growth]] | Eight-to-40 plot capacity, D70 progression-priced expansion candidate, free-placement Branch placement, 3-second conversion, Pre-planted Branch, Watering Pot, watering-time size roll and growth presentation, shovel, income and offline credit |
+| [[05 Plots and Growth]] | Eight-to-40 plot capacity, D80 re-scaled plot-expansion prices, free-placement Branch placement, 3-second conversion, Pre-planted Branch, Watering Pot, watering-time size roll and growth presentation, shovel, income and offline credit |
 | [[06 Hauling and Speed]] | Fixed one-second haul, all seven progression rows, 113.136B total upgrade cost, permanent WalkSpeed formula, carry slowdown and paid Speed interaction |
 | [[07 Weather and Events]] | Three ordinary weather effects; first-release Bloodmoon event-only weather, dedicated Bloodmoon Egg and multiple hatchable event pets; globally synchronized UTC Colossal roll and six variants; open Bloodmoon/Colossal implementation details |
 | [[08 Totems]] | All six totem names, prices, income bonuses, purchase cooldowns, ownership caps, six-tree coverage and offline extensions |
-| [[09 Shops and Coin Economy]] | Approved physical shops, final axe catalog, permanent speed catalog, totem/expansion prices, income formula, coin sources/sinks, cap and purchase validation |
+| [[09 Shops and Coin Economy]] | Approved physical shops, final axe catalog, permanent speed catalog, D80 totem/expansion prices, income formula, coin sources/sinks, cap and purchase validation |
 | [[10 Monetization]] | Rejected Gamepasses, approved Speed/Coin/Luck products, prices, durations, coin grant formula, examples, cap remainder and receipt safeguards |
 | [[11 Index and Showcase]] | Tree/Pet Index, discovery/denominator rules, milestone reward formula and four permanent global leaderboard metrics |
 | [[12 Goals and Live Operations]] | Seasons vs limited-time events vs daily/weekly goals, approval audit, event operation requirements and removed challenge leaderboards |

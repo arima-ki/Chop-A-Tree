@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Plots, Branches and Growth
 tags: [game, field, plots, planting, growth, income, branches]
-updated: 2026-12-29
-authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79; owner clarifications
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79 and D80; owner clarifications
 ---
 
 # Field 05 — Plots and Growth
@@ -30,35 +30,20 @@ authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79; 
 | After 7 expansions | 36 |
 | After 8 expansions | **40** |
 
-**D70 calculated candidate expansion prices:**
+**D80 re-scaled plot-expansion prices (Coins):**
 
-| Upgrade | Capacity | Expected axe stage | Target affordability | Actual affordability | Price | Added-tree payback |
-|---:|---:|---|---:|---:|---:|---:|
-| 1 | 8 → 12 | Stone (T2) | 4.00 min | 4.00 min | 240,000 | 8.0 min |
-| 2 | 12 → 16 | Stone (T2) | 4.00 min | 2.67 min | 240,000 | 8.0 min |
-| 3 | 16 → 20 | Arcane (T3) | 6.00 min | 6.00 min | 90,000,000 | 24.0 min |
-| 4 | 20 → 24 | Arcane (T3) | 6.00 min | 5.87 min | 110,000,000 | 29.3 min |
-| 5 | 24 → 28 | Obsidian (T4) | 8.00 min | 8.18 min | 23,000,000,000 | 49.1 min |
-| 6 | 28 → 32 | Supreme (T5) | 10.00 min | 10.00 min | 4,100,000,000,000 | 70.0 min |
-| 7 | 32 → 36 | Amber (T6) | 12.00 min | 11.95 min | 700,000,000,000,000 | 95.6 min |
-| 8 | 36 → 40 | Amber (T6) | 12.00 min | 11.98 min | 790,000,000,000,000 | 107.9 min |
+| Upgrade | Capacity | Expected axe stage (reference only) | D80 price |
+|---:|---:|---|---:|
+| 1 | 8 → 12 | Stone (T2) | 19,000 |
+| 2 | 12 → 16 | Stone (T2) | 19,000 |
+| 3 | 16 → 20 | Arcane (T3) | 580,000 |
+| 4 | 20 → 24 | Arcane (T3) | 720,000 |
+| 5 | 24 → 28 | Obsidian (T4) | 12,000,000 |
+| 6 | 28 → 32 | Supreme (T5) | 170,000,000 |
+| 7 | 32 → 36 | Amber (T6) | 2,300,000,000 |
+| 8 | 36 → 40 | Amber (T6) | 2,600,000,000 |
 
-**D70 pricing method — calculated candidate.** Use the conservative Common Small income baseline so the schedule does not depend on the still-open per-biome rarity distribution:
-- Common Small income at axe/biome tier t: `10^(t − 1)` coins per second.
-- Plot income benchmark: capacity before the upgrade × that tier's Common Small income.
-- Raw price: benchmark plot income × target affordability minutes × 60.
-- At tiers 2–5, cap the raw price at 25% of the next axe's price so a plot expansion does not crowd out the next axe. Tier 6 has no next axe, so this cap does not apply.
-- Round the resulting coin price to **two significant figures, half-up** (not banker's rounding).
-
-*The expected axe stage is a pricing reference, **not a hard unlock requirement**. The price is static. Players with stronger specimens, larger trees or mutations may afford it earlier; players with lower income may take longer. The target minutes are a balancing benchmark, not a guaranteed wait or a timer. No waiting period, Robux skip or rebirth gate is added.*
-
-The eight upgrades cost **1,494,123,200,480,000 coins in total** if all are purchased. The added-tree payback assumes all four new capacity positions are filled with Common Small trees at the stated tier; it excludes the time required to obtain and plant those trees. These figures are a calculation candidate, not playtest results.
-
-The actual affordability column reflects the rounded/capped final price divided by the Common Small income of the full plot at the reference axe tier. It can differ slightly from the target: upgrade 2 is lower because the next-axe priority ceiling caps its raw cost, while upgrade 5 rounds above its target. The target is a pricing benchmark, not a timer.
-
-The previous 3,000,000 × 1.9^n formula is superseded. This schedule does not implement or approve a purchase handler. Prices are static reference values; the expected axe stage is a pricing benchmark, not a purchase lock.
-
-The existing profile field `plot.expansion` already stores the expansion level. Its schema compatibility must be preserved; the current gameplay limit is 8.
+These D80 prices replace the pre-D80 D70 schedule that used 125× biome-tier income. The delegated recalculation uses a 10× tier ratio and preserves the prior time-to-afford target. Expected axe stage is a price reference only, never an unlock requirement. Total cost for all eight upgrades: **5,083,338,000 Coins**. The former D70 actual-affordability and added-tree-payback outputs are historical and must not be reused as current model evidence. Purchase processing, coin deduction and UI remain separate implementation work.
 
 ## 2. Branch placement and the Pre-planted Branch stage
 
@@ -72,7 +57,7 @@ The existing profile field `plot.expansion` already stores the expansion level. 
 - Weather and pet mutation effects may target eligible Pre-planted Branches only while a live server is processing the event/check. Growing trees cannot be mutated. Missed offline weather/pet checks are not replayed on rejoin; only reduced-rate offline Branch Luck advances.
 - **Species Tree Index discovery** is recorded when the qualifying returner places the converted Branch into Pre-planted Branch. **Mutation Index discovery** is recorded when each distinct mutation is successfully applied during that stage. Watering ends mutation acquisition.
 - A claimant of an exchanged specimen may place and grow it for normal gameplay, but does not inherit the original qualifying-returner identity or Tree Index eligibility.
-- Whether a Pre-planted Branch can be removed by the shovel remains OPEN under C59.
+- ~~Whether a Pre-planted Branch can be removed by the shovel remains OPEN under C59.~~ **SUPERSEDED 2026-12-29:** C59 is APPROVED; an eligible Pre-planted Branch or Growing tree may be permanently shovel-removed under §5 below.
 
 ### Branch Luck formula (D77 terms; active curve is D81, labels D83)
 

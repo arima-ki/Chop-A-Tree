@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Goals and Live Operations
 tags: [game, field, goals, seasons, live-ops, events]
-updated: 2026-12-26
-authority: Master Guide v1.4; Decisions D29 and D47; owner approval audit requested 2026-12-26
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D29, D47 and D80; owner approval audit
 ---
 
 # Field 12 — Goals and Live Operations
@@ -124,6 +124,6 @@ Daily/weekly personal goals are a different concept from leaderboard challenges 
 
 ## 9. Sources and dependencies
 
-- Master Guide v1.4 §§6.5, 7.3, 8.7, 10 and 12.2; D29 and D47.
+- Master Guide v1.5 §§6.5, 7.3, 8.7, 10 and 12.2; Decisions D29, D47 and D80.
 - Owner directions 2026-12-26 and D74 (2026-12-28): Bloodmoon is event-only, starts exactly once per hour, and is the first themed event in the first public release with its own weather, Bloodmoon Egg and multiple hatchable event pets. Detailed event rules and content values remain open.
 - [[07 Weather and Events]], [[10 Monetization]], [[11 Index and Showcase]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]].

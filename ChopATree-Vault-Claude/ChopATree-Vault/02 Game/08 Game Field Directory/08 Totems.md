@@ -2,7 +2,7 @@
 title: Field Specification - Totems
 tags: [game, field, totems, income, offline]
 updated: 2026-12-28
-authority: Master Guide v1.4; Decisions D20, D45 and D71; Economy Values; owner approvals through 2026-12-28
+authority: Master Guide v1.5; Decisions D20, D45, D71 and D80; owner approvals through 2026-12-31
 ---
 
 # Field 08 — Totems
@@ -26,13 +26,13 @@ Totems are purchased with coins. The location is hidden in the corresponding bio
 | Biome tier | Totem | Price | Matching-tree income bonus | Purchase cooldown | Offline extension |
 |---:|---|---:|---:|---:|---:|
 | 1 | Mossroot Idol | 8,600 | +20% | 2 hours | — |
-| 2 | Emberleaf Pillar | 2.4 million | +30% | 3 hours | — |
-| 3 | Sunscar Obelisk | 610 million | +45% | 4 hours | — |
-| 4 | Glimmervault Spire | 130 billion | +60% | 6 hours | — |
-| 5 | Moonwhisper Shrine | 25 trillion | +80% | 8 hours | +1 hour |
-| 6 | Seraph Crown | 4 quadrillion | +100% | 12 hours | +2 hours |
+| 2 | Emberleaf Pillar | 192,000 | +30% | 3 hours | — |
+| 3 | Sunscar Obelisk | 3,904,000 | +45% | 4 hours | — |
+| 4 | Glimmervault Spire | 66,560,000 | +60% | 6 hours | — |
+| 5 | Moonwhisper Shrine | 1,024,000,000 | +80% | 8 hours | +1 hour |
+| 6 | Seraph Crown | 13,107,200,000 | +100% | 12 hours | +2 hours |
 
-These are the finalized documentation values in Master Guide §5.12 and the Economy Values calculation record. The payback estimates in Economy Values assume each copy actually affects six matching-tier planted trees; those estimates are not guaranteed player outcomes.
+These are the D80 re-scaled totem prices in Master Guide §5.12. D80 changes the biome-tier income ratio from 125× to 10× and preserves the intended time-to-afford through re-scaled axe, expansion and totem prices. Older payback figures in the pre-D80 Economy Values record are historical and are not current model results.
 
 ## 3. Ownership, cap and cooldown
 
@@ -110,7 +110,7 @@ Still requires evidence:
 
 ## 9. Sources and dependencies
 
-- Master Guide v1.4 S14 and §5.12.
+- Master Guide v1.5 §5.12; Decisions D45 and D80.
 - Decisions D20 and D45.
 - Economy Values §§4 and 6 for model assumptions/payback notes; use current owner-approved mapping/status.
 - [[02 Biomes]], [[05 Plots and Growth]], [[09 Shops and Coin Economy]], [[14 Data, Remotes, Persistence and Security]].

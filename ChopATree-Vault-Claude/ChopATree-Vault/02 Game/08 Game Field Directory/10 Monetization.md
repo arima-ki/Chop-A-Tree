@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Monetization
 tags: [game, field, monetization, developer-products, robux]
-updated: 2026-12-29
-authority: Master Guide v1.4; Decisions D10, D19, D22, D28, D52, D77; later owner clarification
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D10, D19, D22, D28, D52, D75, D77 and D80-D82; later owner clarification
 ---
 
 # Field 10 — Monetization
@@ -119,17 +119,17 @@ Where:
 - the minimum is 600 coins per Robux;
 - client-supplied income and grant amounts are never accepted.
 
-### Worked example at 322,000 coins/second
+### Historical worked example — pre-D80 only
 
-| Price | Income basis | Grant at 322,000 coins/s | Minimum grant |
+The following pre-D80 example used a 322,000 coins/second income snapshot. It is retained only for audit history. D80 changes the biome-tier income ratio from 125× to 10× and explicitly requires Coin-pack worked examples to be re-derived. Do not use the old grants below as current prices or payout examples. The D52 grant formula, 300-Robux/9-hour anchor, 600-coins-per-Robux minimum and Robux price points remain unchanged.
+
+| Price | Historical income basis | Historical grant at 322,000 coins/s | Minimum grant |
 |---:|---:|---:|---:|
 | 50 Robux | 1.5 hours | 1,738,800,000 | 30,000 |
 | 100 Robux | 3 hours | 3,477,600,000 | 60,000 |
 | 300 Robux | 9 hours | 10,432,800,000 | 180,000 |
 | 500 Robux | 15 hours | 17,388,000,000 | 300,000 |
 | 1,000 Robux | 30 hours | 34,776,000,000 | 600,000 |
-
-The 50-Robux pack is 1.5 income-hours, not nine hours. The 1,000-Robux pack is 30 income-hours, not 180.
 
 ### Balance cap and paid remainder
 
@@ -177,7 +177,7 @@ Deferred:
 - Axe cosmetics.
 - Purchasable Premium Hauler.
 
-The Egg Shop is approved, but its currency, prices, contents, odds and acquisition path remain OPEN. Because Coin Products can supply Robux-purchased currency, any future randomized egg outcome funded by those coins needs explicit owner approval and a current Roblox paid-random-item policy review before implementation.
+The ordinary Egg Shop uses existing Coins under D75; its D75 numerical price bands are superseded by D80 and remain OPEN pending recalculation under the 10× tier economy. Because Coin Developer Products can supply the same Coins, hatching is a Paid Random Item and must comply with the odds-disclosure and PolicyService gates in §6.3 before implementation. Direct Robux egg sales and additional paid-random mechanics are not approved.
 
 ## 7. Ambiguous later “2× multiplier hour cap” wording
 
@@ -204,6 +204,6 @@ Those are separately gated actions requiring the relevant explicit approval.
 
 ## 9. Sources and dependencies
 
-- Master Guide v1.4 §§6.1–6.5, 7.4 and 7.5.
+- Master Guide v1.5 §§6.1–6.5, 7.4 and 7.5; Decisions D75 and D80.
 - Decisions D10, D19, D22, D28 and D52.
 - [[06 Hauling and Speed]], [[09 Shops and Coin Economy]], [[14 Data, Remotes, Persistence and Security]].

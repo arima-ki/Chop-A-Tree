@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Hauling and Speed
 tags: [game, field, hauling, speed, progression, training]
-updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D22, D51, D65 and 2026-12-26 owner clarification
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D22, D51, D65 and D80; owner clarifications
 ---
 
 # Field 06 — Hauling and Speed
@@ -134,6 +134,6 @@ The integrated six-level table and formulas in this page replace those legacy st
 
 ## 9. Sources and dependencies
 
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] S11–S12; §§5.3, 5.9, 6.2.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.5]] S11–S12; §§5.3, 5.9, 6.2; Decision D80.
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D22, D51 and D65.
 - [[05 Plots and Growth]], [[09 Shops and Coin Economy]], [[10 Monetization]], [[14 Data, Remotes, Persistence and Security]].

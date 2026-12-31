@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
-updated: 2026-12-29
-authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74 and D77
+updated: 2026-12-31
+authority: Master Guide v1.5; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74, D77, D80 and D84
 ---
 
 # Field 07 — Weather and Events
@@ -175,11 +175,11 @@ The event expiration/abandonment timeout and behavior if an unfinished local ins
 
 ## 7. Other event and schedule boundaries
 
-Master Guide v1.4 records a 28-day season and a generic minimum 48-hour limited-event window (D29). The owner later questioned whether Seasons and Goals were actually intended launch features. Do not assume a season launches or create season resets/rewards from this one line. See [[12 Goals and Live Operations]] for the approval audit.
+An earlier Master Guide version records a 28-day season and a generic minimum 48-hour limited-event window (D29). The owner later questioned whether Seasons and Goals were actually intended launch features. Do not assume a season launches or create season resets/rewards from this one line. See [[12 Goals and Live Operations]] for the approval audit.
 
 ## 8. Sources and dependencies
 
-- Master Guide v1.4 S1, S18; §§5.6, 5.13, 8.4, 10.
+- Master Guide v1.5 S1, S18; §§5.6, 5.13, 8.4, 10; Decisions D80 and D84.
 - Decisions D15, D24-D26, D29, D48, D49 and D61-D63.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — source of the ordinary-weather strike model and existing weather-luck mapping.
 - [[02 Biomes]], [[03 Trees and Specimens]], [[04 Stump Extraction and Combat]], [[08 Totems]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]].

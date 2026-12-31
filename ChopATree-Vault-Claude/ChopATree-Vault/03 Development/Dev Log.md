@@ -1,3 +1,30 @@
+# 2026-12-31 — D80 economy and Field Directory authority synchronization (ChatGPT / GitHub)
+
+## Scope
+
+Correct the documentation conflicts after securing the isolated Rustudio Version 80 source baseline. This was a documentation-only task.
+
+## Changes prepared
+
+- Updated the active Master Guide v1.5 with D80's 10× tier-income rule, cross-biome top-of-range comparison, D80 axe/expansion/totem prices and explicit note that Speed Upgrade prices are not rescaled.
+- Synchronized the affected Field Directory pages and index, including Field 05's stale C59 OPEN sentence.
+- Corrected dependent income examples and current references in Economy.md.
+- Marked Economy Values and pre-D80 simulation/price outputs as historical.
+- Kept D75 pet roster/restock/hatch rules and D52 Coin-pack formula/price points intact, while marking D75 egg bands, D52 worked examples and proposed pet-equip prices as pending D80 recalculation.
+
+## Evidence and boundaries
+
+- D80 decisions already present in Decisions.md are used as the authority; no new economy values were invented.
+- Version 80 source baseline remains separately archived on `baseline/rustudio-version-80-2026-12-31`, commit `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db`.
+- Documentation writes are prepared on `docs/d80-economy-and-field-authority-sync-2026-12-31`, based on main `2761115c7c7bd879c92d9dcf76ff9ff18c41446c`.
+- No Rustudio source, Config, place version, profile schema, DataStore, player data, assets, live settings or published experience changed.
+- No gameplay, persistence, purchase, integration, mobile-performance or LIVE test was run.
+- Post-D80 economy model calculations and independent review remain OPEN. D80's earlier model test record is not a test rerun in this task.
+
+## Current status
+
+Documentation corrections are prepared on the separate branch `docs/d80-economy-and-field-authority-sync-2026-12-31`. The branch commit and read-back verification are recorded by the branch head and the associated Phase Tracker checkpoint. Main and the immutable Version 80 baseline branch remain untouched.
+
 # D79 — Steal a Stump / Branch identity (2026-12-29)
 
 **Owner-approved:** the official title is Steal a Stump; the plantable item is Branch. The existing 3-second stump conversion, specimen identity/provenance, Pre-planted waiting stage, Branch Luck (same D77 formula), Watering Pot, size roll, reveal, mutation, shovel, income, offline and Tree Index behavior remain unchanged. Current gameplay assets are owner/modeler supplied. This GitHub documentation update does not change Roblox code, ProfileSchema, DataStore, place version or published experience. Version 80 runtime remains pre-D79 and requires complete source export plus an isolated versioned migration review before Branch implementation.

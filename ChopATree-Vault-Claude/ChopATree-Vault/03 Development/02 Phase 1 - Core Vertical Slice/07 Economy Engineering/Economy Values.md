@@ -2,25 +2,28 @@
 title: Economy Values
 tags: [economy, decisions, formulas]
 created: 2026-12-25
-updated: 2026-12-28
+updated: 2026-12-31
 status: delegated economy values finalized in documentation; model synchronization and independent acceptance pending; not in the game
-authority: Master Guide v1.4; owner economy delegation 2026-12-25, explicit 2026-12-26 approval and Bloodmoon D74 (2026-12-28)
+authority: Historical calculation record; current authority Master Guide v1.5 and Decisions D80-D84
 ---
 
 # Economy Values
 
+> [!warning] Historical / superseded calculation record
+> This file contains pre-D80 economy calculations and simulation outputs retained for audit history. D80 supersedes the 125× biome-tier income ratio with a 10× ratio and replaces income-linked axe, plot-expansion and totem prices. D80 also requires egg price bands, Coin-pack worked examples and remaining pet-value calculations to be re-derived. Do not use pre-D80 numerical price tables or simulations as current design values. Current approved prices and formulas are maintained in Master Guide v1.5 and the relevant Field Directory pages. The presence of any model tests or historical CI output here does not establish the post-D80 economy model as accepted or implemented.
+
 > [!important] What this is
-> On 2026-12-25 the owner delegated technical formulas, calculations and values for the game's economy and multiplier strikes. The numerical decisions finalized by the 2026-12-26 delegation are recorded in Master Guide v1.4 and Decisions. **Nothing here proves that any value has been installed in the game.** No Config, script, product or live data was changed by this calculation file. D60-D62 were separately owner-approved on 2026-12-27; this file now treats the old D58 global tree spawn percentages as historical/superseded and per-biome delay/weight inputs as OPEN.
+> On 2026-12-25 the owner delegated technical formulas, calculations and values for the game's economy and multiplier strikes. The numerical decisions finalized by the 2026-12-26 delegation are recorded in Master Guide v1.5 and Decisions. **Nothing here proves that any value has been installed in the game.** No Config, script, product or live data was changed by this calculation file. D60-D62 were separately owner-approved on 2026-12-27; this file now treats the old D58 global tree spawn percentages as historical/superseded and per-biome delay/weight inputs as OPEN.
 >
 > "Multiplier strikes" is read as **weather strikes** (the events that give a tree an income multiplier).
 >
 > [!warning] ChatGPT independent review — 2026-12-26
-> This is still a calculation/model specification, not a gameplay implementation. The independent review identified and documented material model defects; the owner then explicitly approved the 10% chopping threshold and delegated the remaining D43/D45-D52 recommendations plus additional D56-D57 safeguards to ChatGPT on 2026-12-26. Those decisions are now recorded in Master Guide v1.4 and Decisions. The model must be synchronized to those decisions, rerun, independently reviewed and accepted before the Economy Foundation can pass. No Roblox Luau, Config, product IDs, purchase configuration, player data or live economy was changed or authorized.
+> This is still a calculation/model specification, not a gameplay implementation. The independent review identified and documented material model defects; the owner then explicitly approved the 10% chopping threshold and delegated the remaining D43/D45-D52 recommendations plus additional D56-D57 safeguards to ChatGPT on 2026-12-26. Those decisions are now recorded in Master Guide v1.5 and Decisions. The model must be synchronized to those decisions, rerun, independently reviewed and accepted before the Economy Foundation can pass. No Roblox Luau, Config, product IDs, purchase configuration, player data or live economy was changed or authorized.
 >
 > [!warning] Follow-up correction pass — 2026-12-26
 > The non-combat helper and progression-model corrections have CI evidence from the earlier model revision. Runs #51897548195 and #51898188060 passed the 200-seed report; latest prior PR-head run #51898537664 passed compilation, 52/52 integrity checks, 50/50 repository tests and the 200-seed report. E-01/E-02/E-09 were corrected. E-05 previously excluded Index rewards because D46 was open; D46 is now finalized and must be added to the next model revision. The then-current model revision did not test all newly approved D43/D45-D52 and D56-D58 decisions. D60-D62 were approved later on 2026-12-27 and are not covered by the earlier model runs. A green historical run does not verify the current decision set or the new per-biome spawn schedule.
 
-Labels: **APPROVED** = present in current Master Guide v1.4/Decisions; **HISTORICAL / SUPERSEDED** = retained for audit only; **OPEN** = a required design value or implementation input has not been supplied.
+Labels: **APPROVED** = present in current Master Guide v1.5/Decisions; **HISTORICAL / SUPERSEDED** = retained for audit only; **OPEN** = a required design value or implementation input has not been supplied.
 
 Source of every calculation candidate: `economy_model.py` in this folder. Current corrected progression results: [[Progression Baseline and Sensitivity Correction 2026-12-26]]. Historical pre-correction results: [[Economy Simulation Results]].
 
@@ -206,7 +209,7 @@ The coin balance cap remains 9 quadrillion. If the complete paid grant does not 
 ## 10. Plot expansion, seeds, offline (D69 / D70)
 
 - Plot capacity: **8 starting trees**, 8 expansions of +4 each, **40 maximum** per plot.
-- D70 candidate expansion prices: `240,000; 240,000; 90,000,000; 110,000,000; 23,000,000,000; 4,100,000,000,000; 700,000,000,000,000; 790,000,000,000,000`.
+- Historical pre-D80 D70 candidate prices: `240,000; 240,000; 90,000,000; 110,000,000; 23,000,000,000; 4,100,000,000,000; 700,000,000,000,000; 790,000,000,000,000`. Superseded by D80's re-scaled expansion prices in Master Guide §5.4 and Field 05.
 - Price basis: Common Small plot income at the expected axe stage × 4–12 target minutes × 60 seconds; 25% of the next axe price is a ceiling at tiers 2–5; round half-up to two significant figures. Full derivation and payback are recorded in Master Guide §5.4 and Field 05.
 - Expected axe tiers by expansion: `2, 2, 3, 3, 4, 5, 6, 6`; these are pricing reference stages, **not hard purchase gates**.
 - Total one-time cost for all eight expansions: **1,494,123,200,480,000 coins**.

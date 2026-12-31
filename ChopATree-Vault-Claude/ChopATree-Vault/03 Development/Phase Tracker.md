@@ -1,12 +1,26 @@
-> [!important] 2026-12-29 — D79 identity update
-> **Official identity:** Steal a Stump. **Plantable item:** Branch / Pre-planted Branch / Branch Luck / Branch Converter. D79 changes item identity and supplied model requirements only; D77/C58-C60 behavior and every approved value remain unchanged. Repository documentation is being synchronized. Current Rustudio PlaceVersion 80 runtime is not updated by this documentation work; export its complete source and safely plan/test a versioned profile migration before adopting Branch code. No place save or publish is included.
+> [!important] 2026-12-31 — D80 economy / Field Directory synchronization (documentation only)
+> **Changed:** Master Guide v1.5 and the detailed Field Directory pages were synchronized to D80's 10× tier-income ladder, cross-biome top-of-range rule, D80 axe/plot-expansion/totem prices, and unchanged Speed Upgrade prices. The Field 05 C59 OPEN sentence was marked superseded because C59 is approved. The 00 Field Directory authority/index was updated. Economy.md was aligned; Economy Values was clearly marked as a pre-D80 historical calculation record.
+> **Price boundary:** D75 egg bands, D52 coin-pack examples and the D77 pet-equip proposal prices are retained as historical values only. Their post-D80 recalculations are still OPEN. No replacement values were invented.
+> **Branch:** `docs/d80-economy-and-field-authority-sync-2026-12-31`. This is a documentation branch based on main; it does not update main or the Version 80 baseline branch.
+> **Verified:** pending final branch commit and read-back checks. D80's historical `economy_model.py` report (68 unit tests) is source-recorded evidence, not a new test in this documentation task.
+> **Not verified:** post-D80 economy model recalculation/independent review; current in-game Config alignment; gameplay, persistence, purchases, mobile performance or LIVE behavior.
+> **Boundary:** no Rustudio operation, Luau/Config edit, DataStore/profile change, player-data operation, asset change, publication or live setting change.
+> **Next:** review and merge the documentation PR only after the owner is satisfied; handle the post-D80 economy-model recalculation as a separate task.
+>
+> ---
+
+> [!important] 2026-12-31 — D80 documentation corrections and Version 80 source baseline
+> **Official identity:** Steal a Stump. **Plantable item:** Branch / Pre-planted Branch / Branch Luck / Branch Converter. D79 changes player-facing identity only; D77/C58-C60 gameplay rules remain unchanged.
+> **Version 80 source baseline:** archived as 40 Luau source files plus manifest on GitHub branch `baseline/rustudio-version-80-2026-12-31`, commit `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db`. The matching full place export was saved to the owner's Android Downloads. This secures source recovery; it does not update the Version 80 runtime or implement Branch identity. Runtime migration still requires physical profile-shape inspection and isolated versioned migration tests.
+> **D80 documentation:** the 10× biome-tier income rule and dependent axe/expansion/totem prices are synchronized on this separate docs branch. D80 leaves Speed Upgrade prices unchanged. D75 egg price bands, D52 coin-pack examples and the proposed D77 pet-equip prices are historical pending recalculation; no replacement prices are guessed.
+> No Rustudio place, Config, code, DataStore, profile data, live setting, asset or published experience is changed by this documentation work.
 
 > [!important] 2026-12-29 — D77 amended: C58-C60 owner-approved (documentation / implementation-ready)
 > **Owner approval:** C58, C59 and C60 are now officially approved under D77. These are specifications ready to implement, not evidence of implemented code.
 >
-> **C58 — Tree-size reveal (labels superseded by D83: BIG!, HUGE!, GIGANTIC!, each with its exact income):** server commits one size result when WaterSeed is accepted. Presentation: 2.0-second pour → 2.4-second decelerating silhouette reel cycling the four size silhouettes → stop on the saved result/display label → Growing and passive income begin → 1.2-second full-tree reveal. Labels: Small 2× BIG!, Medium 4× BIG!, Large 7× HUGE!, Gigantic 10× GIGANTIC!. Labels/timings are presentation only; size odds and income factors are unchanged. No second roll. Reduced-motion/static fallbacks preserve the same result. Owner/modelers supply assets.
+> **C58 — Tree-size reveal (display labels superseded by D83):** server commits one size result when WaterSeed is accepted. Presentation: 2.0-second pour → 2.4-second decelerating silhouette reel cycling the four size silhouettes → stop on the saved result/display label → Growing and passive income begin → 1.2-second full-tree reveal. Current labels/grants: Small has no label (×1 income); Medium is **BIG!** (×1.5); Large is **HUGE!** (×2.5); Gigantic is **GIGANTIC!** (×5). Labels/timings are presentation only; no second roll. Reduced-motion/static fallbacks preserve the same result. Owner/modelers supply assets.
 >
-> **C59 — Shovel removal:** Pre-planted Seed and Growing specimens can be shovel-removed permanently with no seed, stump, coins, refund, rollback or restoration. Plot capacity is freed; Tree Index history remains. Watering is locked. WaterSeed and shovel races resolve by first durable transition.
+> **C59 — Shovel removal:** a Pre-planted Branch or Growing tree can be shovel-removed permanently with no Branch, stump, coins, refund, rollback or restoration. Plot capacity is freed; Tree Index history remains. Watering is locked. WaterSeed and shovel races resolve by first durable transition.
 >
 > **C60 — Persistence/recovery:** per specimen save OnlineSeconds, actual OfflineSecondsCredited (max 28,800), LastCheckpointAtUnix; during Watering save AcceptedAtUnix, LockedLuckValue, LockedLuckSource and one RolledSize; save GrowingStartedAtUnix. Connected time counts while profile is Ready/session-locked; online idle counts; each seed accrues independently. Clean leave flushes online time. Rejoin credits time since the last successful checkpoint as offline, within remaining cap. Unknown crash gap is conservatively offline. Use existing single session-locked writer, staggered dirty-gated autosave, existing save-soon, leave release and parallel BindToClose. No per-second writes/new DataStore/client clocks. Watering result/mutation lock and shovel removal must be durably saved before acknowledgement; retries reuse the same transition/result and never reroll/resurrect destruction. Physical schema mapping requires inspection before code; additive migration only if required.
 >
@@ -20,9 +34,9 @@
 >
 
 > [!important] 2026-12-28 — D75 ordinary Egg Shop and pet design approval (documentation only)
-> **Design status: APPROVED.** Six ordinary egg price bands, independent per-player hourly stock chances, all 30 pet species/rarities, hatch distributions, passive effects, bonus-trait odds and two-passive calculations are synchronized in Master Guide v1.4, Decisions D75, Field 13, Field 09, Economy, Pet Index, Content Registry and the engineering-readiness record.
+> **Design status: CONTENT APPROVED; D80 PRICE OVERRIDE.** D75 still approves six ordinary Egg Shop categories, independent per-player hourly stock chances, all 30 pet species/rarities, hatch distributions, passive effects, bonus-trait odds and two-passive calculations. D80 supersedes the six D75 numerical price bands because the biome income ratio changed from 125× to 10×. The historical bands are not current purchase prices. Master Guide v1.5, Field 13, Field 09 and Economy mark them pending recalculation.
 > **Currency:** existing Coins only; no additional currency. Because Coin Developer Products can supply Coins spent on eggs, ordinary egg hatching is a Paid Random Item. Stock/hatch odds disclosure and PolicyService eligibility checks are mandatory before implementation.
-> **Still open:** one fixed purchase price within each approved band; bonus-trait selection weights among Quickened, Focused, Resonant and Lasting (the PDF does not assign weights); equipped-pet capacity; inventory capacity/overflow; duplicate handling; hatch presentation/duration; mutation-passive target-state and Tree Index event; owner/modeler assets; Egg Shop UI approval.
+> **Still open:** re-derive the six egg-price bands under D80 and choose one fixed price per egg; bonus-trait selection weights among Quickened, Focused, Resonant and Lasting (the approved source does not assign weights); equipped-pet capacity; inventory capacity/overflow; duplicate handling; hatch presentation/duration; mutation-passive target-state and Tree Index event; owner/modeler assets; Egg Shop UI approval.
 > **Historical D75 checkpoint (2026-12-28):** no Watering Pot system or new seed-growth trigger had been added at the time of D75. This statement was superseded by owner decision D77 on 2026-12-29; C58-C60 are now owner-approved in the newer checkpoint above. Bloodmoon Egg remains separate under D74.
 > **Implementation/verification:** documentation only. No Rustudio code, Config, profile schema, DataStore, UI, assets, save, compile, MOCK/STUDIO/INTEGRATION/LIVE test, place version, publication, live configuration or player data changed.
 
@@ -39,14 +53,14 @@
 >
 > ---
 >
-> [!important] 2026-12-28 — D70 plot expansion price calculation
-> **Calculated candidate:** eight prices — **240K, 240K, 90M, 110M, 23B, 4.1T, 700T, 790T** — for the existing D69 capacity states 8→12→16→20→24→28→32→36→40. These are tied to expected axe progression T2/T2/T3/T3/T4/T5/T6/T6 and 4/4/6/6/8/10/12/12 minutes of Common Small plot income. Prices use a 25% next-axe affordability ceiling at T2–T5 and two-significant-figure half-up rounding. Expected stages are price anchors, not hard unlocks.
+> [!important] 2026-12-28 — D70 plot expansion price calculation (HISTORICAL; superseded by D80)
+> **Historical D70 calculation:** eight pre-D80 prices — **240K, 240K, 90M, 110M, 23B, 4.1T, 700T, 790T** — for the D69 capacity states 8→12→16→20→24→28→32→36→40. This schedule used the old 125× tier-income model. D80 supersedes all eight prices with 19K, 19K, 580K, 720K, 12M, 170M, 2.3B and 2.6B. The former D70 affordability/payback outputs are historical only; the D80 price schedule is the current design value.
 >
 > **Changed:** synchronized Master Guide §5.4, Field 05, Field 09, Decisions (D70 candidate), Economy Values, Economy Engineering Foundation and historical Simulation Results. Added `Config.Planting.ExpansionPrices` as data-only values in the isolated Edit DataModel. Updated `economy_model.py` / tests to derive the schedule and simulate expansion progress after Amber. Purchase handling remains deferred.
 >
 > **Verified:** Rustudio Config compile PASS; independent Edit DataModel calculation matched all 8 prices, all capacity/stage/affordability/payback rows and total **1,494,123,200,480,000**. Python 3.12 compile PASS; economy integrity checks 62/62 PASS; repository non-combat unit tests 68/68 PASS (Actions run #20). The separate 200-seed progression report subsequently completed successfully in GitHub Actions run #37.
 >
-> **Not verified:** live player progression, actual rarity/size distribution and six-player/mobile performance. The 200-seed Python report passed in run #37. Price schedule is a calculated candidate awaiting owner review, not a live economy setting. Rustudio later confirmed PlaceVersion **80** in Edit mode with unsaved_changes=false after the Config edit. Save is verified; not published.
+> **Not verified:** post-D80 progression model, live player progression, actual rarity/size distribution and six-player/mobile performance. The 200-seed Python report is pre-D80 historical evidence. The D70 price schedule was later superseded by D80. Rustudio later confirmed PlaceVersion **80** in Edit mode with unsaved_changes=false after the earlier Config edit. Save is verified; not published.
 >
 > **Boundary:** no purchase process, coin deduction, remotes, UI, timers, Robux skips, Play test, LIVE test or publish.
 >

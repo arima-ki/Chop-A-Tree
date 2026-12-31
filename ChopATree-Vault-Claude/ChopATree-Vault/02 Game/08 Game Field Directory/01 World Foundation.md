@@ -1,8 +1,8 @@
 ---
 title: Field Specification - World Foundation
 tags: [game, field, world, map, lobby, plots]
-updated: 2026-12-28
-authority: Master Guide v1.4; Decisions D34-D38, D53, D65, D71 and D72; Map Brief v1.8
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D34-D38, D53, D65, D71, D72 and D80; Map Brief v1.8
 ---
 
 # Field 01 — World Foundation
@@ -77,22 +77,22 @@ The entrance strip is **not** a valid bat-combat area. Bat attacks can target pl
 - Use the clean Blender scene's exact collection/object names `Plot_01` through `Plot_06`; do not carry over any names or hierarchy from the retired GLBs.
 - The approved lobby arrangement is two equal banks of three plots, separated by a **horizontal shared aisle** aligned with the biome route. Nearest the biomes are Plot_01 (left) and Plot_02 (right), then Plot_03/Plot_04, with Plot_05/Plot_06 nearest spawn (D72). The spawn plaza is at the lobby end farthest from the biomes. All six plots must be equal in footprint, fencing, gate width and general treatment.
 
-**D70 candidate expansion prices (coin values):**
+**D80 re-scaled plot-expansion prices (Coins):**
 
-| Upgrade | Capacity | Candidate price |
+| Upgrade | Capacity | D80 price |
 |---:|---:|---:|
-| 1 | 8 → 12 | 240,000 |
-| 2 | 12 → 16 | 240,000 |
-| 3 | 16 → 20 | 90,000,000 |
-| 4 | 20 → 24 | 110,000,000 |
-| 5 | 24 → 28 | 23,000,000,000 |
-| 6 | 28 → 32 | 4,100,000,000,000 |
-| 7 | 32 → 36 | 700,000,000,000,000 |
-| 8 | 36 → 40 | 790,000,000,000,000 |
+| 1 | 8 → 12 | 19,000 |
+| 2 | 12 → 16 | 19,000 |
+| 3 | 16 → 20 | 580,000 |
+| 4 | 20 → 24 | 720,000 |
+| 5 | 24 → 28 | 12,000,000 |
+| 6 | 28 → 32 | 170,000,000 |
+| 7 | 32 → 36 | 2,300,000,000 |
+| 8 | 36 → 40 | 2,600,000,000 |
 
-Total: **1,494,123,200,480,000 coins**. These are D70 calculated candidate prices, not a purchase implementation or live economy authorization. Full calculation and affordability assumptions are documented in [[05 Plots and Growth]].
+Total: **5,083,338,000 Coins**. These D80 prices supersede the pre-D80 D70 candidate schedule. The expected axe stages remain reference points only, not unlock requirements. See [[05 Plots and Growth]] for pricing status and the D80 affordability boundary. No purchase handler or live economy setting is authorized by this specification.
 
-### Plot expansion footprint and inter-plot spacing (D69-D70)
+### Plot expansion footprint and inter-plot spacing (D69-D70; price values superseded by D80)
 
 Each of the six plots must be laid out to support its full progression before detailed map dressing is accepted:
 
@@ -184,6 +184,6 @@ Engineering may inspect owner-provided assets for technical compatibility and co
 
 ## 6. Sources and dependencies
 
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§1, 3, 8, 9, 11.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.5]] §§1, 3, 5.4, 8, 9, 11; Decision D80.
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38, D53, D65, D71 and D72.
 - [[02 Biomes]], [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[14 Data, Remotes, Persistence and Security]], [[15 UX, Analytics and Mobile Performance]].
