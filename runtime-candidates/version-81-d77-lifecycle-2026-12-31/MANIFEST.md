@@ -2,6 +2,16 @@
 
 Complete 42-script Luau source snapshot based on the immutable Version 81 baseline plus the accepted core-loop overlay. Unchanged source files retain their original Git blobs.
 
+## Current checkpoint — source committed, compile pending
+
+- Candidate code commit: `7fb8a97190eaffa824bc6f128f946331f90bc795`.
+- WateringService registers the server-side WaterSeed request and WateringCommitted event through the existing Net service; Net initializes first in the Loader order.
+- Watering locks one server-generated size/luck result in Stage `Watering`, confirms it with the existing ProfileStore `OnAfterSave` snapshot, and then schedules the Growing transition at 4.4 seconds.
+- Growing income remains blocked while `GrowingCommitPending=true`; income is enabled only after the Growing save is confirmed.
+- Fixed a missing typed `connections` registry used by WateringService.init().
+- WateringServiceTests now compare cloned saved-state snapshots for Watering, Growing pending state, failed persistence and same-roll retry.
+- These latest Watering source/test edits are committed and read back from GitHub. Rustudio compile and the new Watering test suite remain UNVERIFIED because the Rustudio browser MCP session is still disconnected.
+
 ## Included
 - Additive profile schema v3 and v2 → v3 migration.
 - Legacy v2 planted trees migrate to Growing while preserving their existing size, multiplier, identity, mutations, placement and provenance.
@@ -18,12 +28,17 @@ Complete 42-script Luau source snapshot based on the immutable Version 81 baseli
 - Recovery of a committed Watering state uses its stored RolledSize, confirms the Growing save, and does not reroll.
 
 ## Not implemented / integration gates
-- Watering Pot Tool creation and reconciliation, WaterSeed remote, equipped-tool validation, the actual Watering request transaction and approved interaction reach.
-- Live Weather/Pet/Event provider wiring.
-- Shovel interaction and durable Destroyed transition.
-- Branch asset adapter, full tree asset wiring, tree reveal, silhouette reel, animation and VFX.
+- Watering Pot Tool creation, inventory/respawn reconciliation and actual equipped-Tool adapter; the current server validator deliberately fails closed.
+- Approved WaterReachStuds / target interaction distance; absent or invalid reach makes WaterSeed reject.
+- Client listener for WateringCommitted and all client-side reveal/presentation wiring.
+- Live Weather/Pet/Event provider wiring; Watering's injected provider currently defaults to no external bonus.
+- Shovel interaction and durable Destroyed transition, including the first-durable-transition race rule.
+- Supplied Branch/tree asset adapters, Branch Converter wiring, full tree asset binding, silhouette reel, reveal, animation and VFX.
 - Tree Index discovery and mutation-application writes.
-- Roblox place import/save, client presentation listener, owner-operated Play, Studio integration and LIVE DataStore verification.
-
+- Rustudio import/save, compile, isolated test execution, owner-operated Play, Studio integration and LIVE persistence verification.
 ## Verification
-Static source assertions only. Luau compile, MOCK, STUDIO, Play, integration and LIVE tests have not been run. This is not a release recommendation. The open Rustudio Version 83 editor session was not modified.
+- GitHub source commits and branch read-back confirm the current WateringService declaration fix and stronger saved-snapshot regression assertions.
+- Static inspection confirms the service boot order (Net → Data → BranchLuckService → WateringService) and that ProfileStore `OnAfterSave` passes the last successfully saved snapshot.
+- Earlier pre-Watering milestone evidence remains: 14/14 then-changed Luau scripts compiled; Branch Luck, profile migration/provenance and Growing-only income focused MOCK harnesses passed. This does not cover the new Watering source.
+- Current WateringService and WateringServiceTests have NOT been compiled or executed. No Studio/Play/integration/LIVE pass is claimed.
+- Candidate only; main and the Version 81 baseline remain unchanged. Version 83 is untouched.

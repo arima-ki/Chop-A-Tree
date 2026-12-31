@@ -1,49 +1,52 @@
-# 2026-12-31 — D77 Branch Luck and specimen lifecycle candidate (ChatGPT / GitHub)
+# 2026-12-31 — D77 Watering transaction checkpoint (ChatGPT / GitHub candidate)
 
-## Scope
+## Scope and authority
 
-Owner-approved D77/C58-C60 gameplay engineering on a separate GitHub source candidate. The Rustudio Version 83 Edit DataModel was already open with unsaved changes; it was deliberately left untouched. Work was based on the immutable Version 81 source baseline plus the accepted Version 81 core-loop candidate overlay.
+Owner-approved D77/C58-C60 server lifecycle implementation on the separate candidate branch `gameplay/d77-core-lifecycle-2026-12-31`. Current code checkpoint before this documentation update: `7fb8a97190eaffa824bc6f128f946331f90bc795`. Main remains `ead25ac8887d3fe8cdc08a4fb166498347a8d614`; the immutable Version 81 baseline remains `9b4ba368c2e257f01789baabaa736c1eabe82d3e`. Version 83's unsaved Edit DataModel was not touched.
 
-## Changes
+## Changed
 
-- **ProfileSchema v3:** added an ordered v2→v3 migration. Existing v2 planted trees become Growing while retaining their stored size, size multiplier, ID, mutations, position, source-tree ID and any existing qualifying-returner provenance. No legacy tree is rerolled or demoted. New Watering Pot entitlement field uses the Master Guide's exact `wateringPot` name.
-- **Data:** added lifecycle observer hooks to the existing ProfileStore session. Branch Luck checkpoints through `profile.OnSave`; there is no second profile writer and no per-second DataStore write.
-- **BranchLuckService:** implemented D77 active-equivalent time and D81's exponential curve, eight actual offline hours per specimen, nine-hour active-equivalent cap, 30% offline credit, paid Luck ×2 precedence, highest-source-only comparison, event source labels and server-side size-weight calculation/roll.
-- **PlantingService:** removed the placement-time size roll. A new placement is Stage `PrePlanted` with SeedLuck fields and no size. Placement requires an injected owner/modeler-supplied Branch model adapter and fails closed when it is absent. The entire stored specimen record is cloned, with only lifecycle-owned fields replaced, preserving source-tree, acquisition, theft and qualifying-returner data.
-- **CarryService:** successful lobby delivery stamps `qualifyingReturnerUserId` in the same specimen record and verifies it in the save-confirmation predicate.
-- **IncomeService:** only Stage `Growing` records earn passive income. Size-to-income multipliers are fixed to the approved size mapping; the obsolete Config placement-odds lookup was removed.
-- **Recovery:** a saved Watering record is promoted from its stored `RolledSize` to Growing and save-confirmed before income recomputation. It never rerolls. The actual WaterSeed transaction that creates Watering is still not implemented.
-- **Tests:** added migration/provenance, Branch Luck, planting-stage and income-stage regressions; expanded CarryService delivery test for the qualifying-returner identity; corrected Phase0 suite argument dispatch.
+- Retained the earlier Branch Luck/D81 implementation, additive profile v3 migration, specimen identity/provenance preservation, and Growing-only income gate.
+- Added `WateringService` with server-created `WaterSeed` request and `WateringCommitted` client event registered through the central Net service. Loader order initializes Net and Data/BranchLuckService before WateringService.
+- The server accepts only PrePlanted records, validates player/profile readiness, plot ownership, record plot identity, Workspace model identity/owner/plot/PrePlanted attributes, living character/root, permanent `wateringPot` entitlement, equipped-pot adapter and configured reach. Missing Pot adapter or reach fails closed.
+- The server checkpoints Branch Luck, applies active paid Luck ×2 to natural Branch Luck before the highest-source comparison, rolls size once, locks `Stage="Watering"` plus the accepted time/luck/source/result, and checks the existing ProfileStore save result before sending `WateringCommitted`.
+- After the 4.4-second pour/reel interval, the server attempts the Growing transition using the stored roll. It records `GrowingCommitPending=true`, verifies the saved Growing snapshot, then clears the in-memory marker and lets IncomeService recompute. Pending Growing records remain excluded from income.
+- Save failures retain the same locked Watering/Growing record and retry with bounded delays; retries do not reroll. Planting recovery uses the persisted Watering result and confirms Growing before enabling income.
+- Fixed an undeclared `connections` table referenced by `WateringService.init()` by adding a typed connection registry.
+- Strengthened `WateringServiceTests`: the fake save provider now clones a separate saved snapshot. Assertions check that the saved Watering result is present, Growing was saved with `GrowingCommitPending=true` before the memory marker is cleared, failed saves leave the previously saved PrePlanted snapshot intact, and retry commits the same rolled size without a second RNG call.
 
 ## Verification
 
-- Roblox Luau compiler: **14/14 changed scripts compiled**.
-- **MOCK PASS:** Branch Luck formula/checkpoint harness using the actual service source and stubbed Data lifecycle; verified time boundaries, 20m/1h/8h-offline/9h values, paid Luck ×2, event-source selection, size weights, offline cap and monotonic online checkpoint.
-- **MOCK PASS:** ProfileSchema v2→v3 migration using actual schema source and isolated legacy data; confirmed legacy Growing identity/size/mutations/source-tree/returner provenance survives and malformed returner IDs are rejected.
-- **MOCK PASS:** IncomeService stage harness using actual service source; confirmed PrePlanted and Watering records do not pay, Growing does, and all four size multipliers resolve.
-- These were isolated Edit-mode source harnesses, not the full Phase0 suite or runtime place integration. Carry/Planting regression modules compiled but were not executed.
+**Source checkpoint:** GitHub commits `ee6d8e95d45ff76b4cf5a9e7b7673de25bfc768a` (connection registry fix) and `7fb8a97190eaffa824bc6f128f946331f90bc795` (saved-snapshot test hardening) were created on the candidate branch. Branch and changed blob read-back succeeded.
 
-## Not verified / integration gates
+**Static review:** verified Main/Loader init order, Net registration contract, Data lifecycle observer attachment, and ProfileStore's actual `OnAfterSave(last_saved_data)` behavior. The Data.saveConfirmed predicate checks the last successfully saved snapshot. No broad Net policy rewrite was made; P1-A4 has dedicated tests for malformed arguments not consuming valid-call tokens.
 
-- No Play, client/server transport, full Phase0 suite, multi-player contention, live ProfileStore save/rejoin/shutdown, offline persistence or LIVE DataStore test.
-- No WaterSeed acceptance/commit remote, equipped Watering Pot validation, live weather/pet/event provider binding or approved interaction reach.
-- No Shovel durable Destroyed transition or first-durable-transition race test.
-- No Branch Converter, supplied Branch model adapter, supplied Watering Pot Tool, tree asset binding or reveal presentation integration.
-- No Tree Index species/mutation writes.
-- The saved-Watering recovery path exists, but cannot be exercised end-to-end until a WaterSeed transaction creates and persists a Watering record.
+**Earlier test evidence only:** before the Watering additions, 14/14 then-changed scripts compiled. Focused MOCK harnesses previously passed for Branch Luck math/checkpointing, profile v2→v3 migration/provenance and Growing-only income. Those results do not cover the latest Watering source or updated tests.
 
-## Repository / place state
+**Current Watering status:** UNVERIFIED. Rustudio `session_info` still reports the browser tab disconnected/backgrounded. Latest WateringService and WateringServiceTests have not been compiled or run. No STUDIO/INTEGRATION/LIVE test, Play session, or real profile save is claimed.
 
-- Working branch: `gameplay/d77-core-lifecycle-2026-12-31`.
-- Candidate checkpoint commit: `ba743f3f20af9e43a62d396c4367ba55da78d076`.
-- Candidate snapshot: `runtime-candidates/version-81-d77-lifecycle-2026-12-31/` (42 Luau scripts plus manifest).
-- Immutable Version 81 baseline: `9b4ba368c2e257f01789baabaa736c1eabe82d3e`.
-- PR #122 documentation merge verified at `ead25ac8887d3fe8cdc08a4fb166498347a8d614`; D77 gameplay candidate remains separate/unmerged.
-- Rustudio Version 83 Edit DataModel remains unsaved and untouched. No place save, publish, production profile, DataStore, live configuration, purchase, product, Robux spend or asset upload occurred.
+## Not verified / remaining gates
+
+- Reconnect the Rustudio browser session and compile the latest source set, especially WateringService and WateringServiceTests.
+- Execute the isolated Watering mock suite; do not start/stop Play as an agent.
+- Actual Pot Tool asset, one-instance join/respawn reconciliation and equipped-tool adapter are not present. The default validator rejects.
+- Approved WaterReachStuds is absent; target-distance validation fails closed.
+- No client listener for WateringCommitted or visual pour/reel/tree reveal wiring. Owner/modelers supply assets, visuals, animation and VFX.
+- Live Weather/Pet/Event provider wiring is still a server-side dependency seam.
+- Shovel's durable Destroyed transition and first-durable-transition race rule are not implemented.
+- Branch Converter, supplied Branch/tree model adapters, Tree Index species/mutation writes and complete asset integration remain open.
+- No real ProfileStore save/rejoin/shutdown, multi-player contention, Studio integration or LIVE DataStore test.
+
+## Repository / safety
+
+- Candidate branch remains separate/unmerged; main not moved.
+- Version 81 baseline preserved.
+- Rustudio Version 83 unsaved Edit DataModel not modified, saved, reloaded or published.
+- No Play started/stopped, production profile, real player data, live DataStore, live configuration, purchase, Robux, asset upload or publish was used.
 
 ## Next
 
-Implement the server-authoritative WaterSeed request and save-confirmed PrePlanted→Watering→Growing transition. Keep the interaction unavailable until the supplied Watering Pot/Branch assets and approved reach are present. Then implement Shovel using the same durable-transition fence and add isolated race/recovery tests.
+Restore the foreground Rustudio connection, compile the latest candidate sources, then run the Watering regression harness in isolated Edit mode. Keep the gameplay branch unmerged until compile and the new tests pass.
 
 ---
 
