@@ -2,7 +2,7 @@
 
 ## Scope and authority
 
-Owner-approved D77/C58-C60 server lifecycle implementation on the separate candidate branch `gameplay/d77-core-lifecycle-2026-12-31`. Current code checkpoint before this documentation update: `7fb8a97190eaffa824bc6f128f946331f90bc795`. Main remains `ead25ac8887d3fe8cdc08a4fb166498347a8d614`; the immutable Version 81 baseline remains `9b4ba368c2e257f01789baabaa736c1eabe82d3e`. Version 83's unsaved Edit DataModel was not touched.
+Owner-approved D77/C58-C60 server lifecycle implementation on the separate candidate branch `gameplay/d77-core-lifecycle-2026-12-31`. Current code checkpoint before this documentation update: `b1f1e7d8cca69da795b486c619ad309ddaab47d9`. Main remains `ead25ac8887d3fe8cdc08a4fb166498347a8d614`; the immutable Version 81 baseline remains `9b4ba368c2e257f01789baabaa736c1eabe82d3e`. Version 83's unsaved Edit DataModel was not touched.
 
 ## Changed
 
@@ -13,11 +13,11 @@ Owner-approved D77/C58-C60 server lifecycle implementation on the separate candi
 - After the 4.4-second pour/reel interval, the server attempts the Growing transition using the stored roll. It records `GrowingCommitPending=true`, verifies the saved Growing snapshot, then clears the in-memory marker and lets IncomeService recompute. Pending Growing records remain excluded from income.
 - Save failures retain the same locked Watering/Growing record and retry with bounded delays; retries do not reroll. Planting recovery uses the persisted Watering result and confirms Growing before enabling income.
 - Fixed an undeclared `connections` table referenced by `WateringService.init()` by adding a typed connection registry.
-- Strengthened `WateringServiceTests`: the fake save provider now clones a separate saved snapshot. Assertions check that the saved Watering result is present, Growing was saved with `GrowingCommitPending=true` before the memory marker is cleared, failed saves leave the previously saved PrePlanted snapshot intact, and retry commits the same rolled size without a second RNG call.
+- Strengthened `WateringServiceTests`: the fake save provider now clones a separate saved snapshot. Assertions check that the saved Watering result is present, Growing was saved with `GrowingCommitPending=true` before the memory marker is cleared, failed saves leave the previously saved PrePlanted snapshot intact, and retry commits the same rolled size without a second RNG call. Snapshot records are captured in locals before assertions to preserve strict-mode type narrowing.
 
 ## Verification
 
-**Source checkpoint:** GitHub commits `ee6d8e95d45ff76b4cf5a9e7b7673de25bfc768a` (connection registry fix) and `7fb8a97190eaffa824bc6f128f946331f90bc795` (saved-snapshot test hardening) were created on the candidate branch. Branch and changed blob read-back succeeded.
+**Source checkpoint:** GitHub commits `ee6d8e95d45ff76b4cf5a9e7b7673de25bfc768a` (connection registry fix) and `b1f1e7d8cca69da795b486c619ad309ddaab47d9` (saved-snapshot test hardening) were created on the candidate branch. Branch and changed blob read-back succeeded.
 
 **Static review:** verified Main/Loader init order, Net registration contract, Data lifecycle observer attachment, and ProfileStore's actual `OnAfterSave(last_saved_data)` behavior. The Data.saveConfirmed predicate checks the last successfully saved snapshot. No broad Net policy rewrite was made; P1-A4 has dedicated tests for malformed arguments not consuming valid-call tokens.
 

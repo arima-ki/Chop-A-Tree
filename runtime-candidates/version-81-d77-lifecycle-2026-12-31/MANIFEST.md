@@ -4,12 +4,12 @@ Complete 42-script Luau source snapshot based on the immutable Version 81 baseli
 
 ## Current checkpoint — source committed, compile pending
 
-- Candidate code commit: `7fb8a97190eaffa824bc6f128f946331f90bc795`.
+- Latest source checkpoint: `b1f1e7d8cca69da795b486c619ad309ddaab47d9` (connection registry correction, saved-snapshot regression expansion and local type-narrowing refinement).
 - WateringService registers the server-side WaterSeed request and WateringCommitted event through the existing Net service; Net initializes first in the Loader order.
 - Watering locks one server-generated size/luck result in Stage `Watering`, confirms it with the existing ProfileStore `OnAfterSave` snapshot, and then schedules the Growing transition at 4.4 seconds.
 - Growing income remains blocked while `GrowingCommitPending=true`; income is enabled only after the Growing save is confirmed.
 - Fixed a missing typed `connections` registry used by WateringService.init().
-- WateringServiceTests now compare cloned saved-state snapshots for Watering, Growing pending state, failed persistence and same-roll retry.
+- WateringServiceTests compare cloned saved-state snapshots for Watering, Growing pending state, failed persistence and same-roll retry; snapshot records are captured in locals before strict-mode assertions.
 - These latest Watering source/test edits are committed and read back from GitHub. Rustudio compile and the new Watering test suite remain UNVERIFIED because the Rustudio browser MCP session is still disconnected.
 
 ## Included
