@@ -199,11 +199,10 @@ return function(TestKit: any)
 		"unconfirmed Watering save retains and retries the same locked result",
 		not ambiguous and string.find(ambiguousReason, "pending save", 1, true) ~= nil
 			and ambiguousRecord ~= nil and second.Stage == "Watering"
-			and savedRecord(savedProfile, second.id) ~= nil
-			and savedRecord(savedProfile, second.id).Stage == "PrePlanted"
+			and savedSecondBeforeRetry ~= nil and savedSecondBeforeRetry.Stage == "PrePlanted"
 			and retried and retryReason == "watering committed" and rollCount == rollsAfterAmbiguous
-			and savedRecord(savedProfile, second.id).Stage == "Watering"
-			and savedRecord(savedProfile, second.id).Watering.RolledSize == "Large"
+			and savedSecondAfterRetry ~= nil and savedSecondAfterRetry.Stage == "Watering"
+			and savedSecondAfterRetry.Watering.RolledSize == "Large"
 	)
 
 	WateringService._test.reset()
