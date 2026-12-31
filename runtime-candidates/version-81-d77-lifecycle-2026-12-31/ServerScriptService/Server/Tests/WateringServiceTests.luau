@@ -2,6 +2,7 @@
 -- D77 Watering transaction tests using temporary instances and isolated fake profile data.
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local WateringService = require(script.Parent.Parent.WateringService)
 
 local function makeCharacter(): Model
@@ -76,6 +77,15 @@ end
 return function(TestKit: any)
 	TestKit.module("Watering")
 	WateringService._test.reset()
+	local remotes = ReplicatedStorage:FindFirstChild("Remotes")
+	local waterSeed = remotes and remotes:FindFirstChild("WaterSeed")
+	local committedEvent = remotes and remotes:FindFirstChild("WateringCommitted")
+	TestKit.check(
+		"STUDIO",
+		"WaterSeed request and WateringCommitted response are registered RemoteEvents",
+		waterSeed ~= nil and waterSeed:IsA("RemoteEvent")
+			and committedEvent ~= nil and committedEvent:IsA("RemoteEvent")
+	)
 
 	local plot = makePlot()
 	local character = makeCharacter()
