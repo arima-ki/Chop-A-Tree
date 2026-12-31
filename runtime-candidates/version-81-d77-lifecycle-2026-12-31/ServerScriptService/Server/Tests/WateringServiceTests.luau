@@ -86,6 +86,11 @@ return function(TestKit: any)
 		waterSeed ~= nil and waterSeed:IsA("RemoteEvent")
 			and committedEvent ~= nil and committedEvent:IsA("RemoteEvent")
 	)
+	TestKit.check(
+		"STUDIO",
+		"WateringService remains initialized after the test reset",
+		WateringService._test.isStarted()
+	)
 
 	local plot = makePlot()
 	local character = makeCharacter()

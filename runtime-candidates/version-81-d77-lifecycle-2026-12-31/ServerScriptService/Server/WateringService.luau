@@ -165,7 +165,7 @@ local function sendCommitted(player: Player, id: string, watering: any)
 	if byId == nil then byId = {}; presented[player] = byId end
 	if byId[id] then return end
 	byId[id] = true
-	if started then
+	if started and typeof(player) == "Instance" and player:IsA("Player") then
 		Net.send("WateringCommitted", player, id, watering.RolledSize, watering.LockedLuckValue, watering.LockedLuckSource)
 	end
 end
@@ -403,8 +403,8 @@ WateringService._test = {
 		timeProvider = os.time
 		delayProvider = function(seconds, callback) task.delay(seconds, callback) end
 		rollProvider = function(luck: number) return BranchLuckService.rollSize(luck) end
-		started = false
 	end,
+	isStarted = function() return started end,
 }
 
 return WateringService
