@@ -1,7 +1,7 @@
 ---
 title: Field Specification - Totems
 tags: [game, field, totems, income, offline]
-updated: 2026-12-28
+updated: 2026-12-31
 authority: Master Guide v1.5; Decisions D20, D45, D71 and D80; owner approvals through 2026-12-31
 ---
 

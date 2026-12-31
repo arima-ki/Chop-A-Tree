@@ -6,11 +6,11 @@ Correct the documentation conflicts after securing the isolated Rustudio Version
 
 ## Changes prepared
 
-- Updated the active Master Guide v1.5 with D80's 10× tier-income rule, cross-biome top-of-range comparison, D80 axe/expansion/totem prices and explicit note that Speed Upgrade prices are not rescaled.
+- Updated the active Master Guide v1.5 with D80's 10× tier-income rule, D80 axe/expansion/totem prices and explicit note that Speed Upgrade prices are not rescaled. Clarified the D81 paid Luck interaction (paid Luck ×2 doubles natural Branch Luck before comparing weather/pet inputs), and the D84 rolled-size Colossal comparison.
 - Synchronized the affected Field Directory pages and index, including Field 05's stale C59 OPEN sentence.
 - Corrected dependent income examples and current references in Economy.md.
 - Marked Economy Values and pre-D80 simulation/price outputs as historical.
-- Kept D75 pet roster/restock/hatch rules and D52 Coin-pack formula/price points intact, while marking D75 egg bands, D52 worked examples and proposed pet-equip prices as pending D80 recalculation.
+- Kept D75 pet roster/restock/hatch rules and D52 Coin-pack formula/price points intact, while marking D75 egg bands, D52 worked examples and proposed pet-equip prices as pending D80 recalculation. Updated Field 07 and Field 13's stale highest-source wording to match D81.
 
 ## Evidence and boundaries
 

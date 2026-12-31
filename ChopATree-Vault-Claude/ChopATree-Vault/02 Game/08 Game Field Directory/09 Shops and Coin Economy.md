@@ -1,7 +1,7 @@
 ---
 title: Field Specification - Shops and Coin Economy
 tags: [game, field, shops, coins, economy, purchases]
-updated: 2026-12-28
+updated: 2026-12-31
 authority: Master Guide v1.5; Decisions D19, D28, D50, D53, D56-D58, D75 and D80
 ---
 
