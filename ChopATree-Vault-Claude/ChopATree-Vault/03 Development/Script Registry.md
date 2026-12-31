@@ -1,3 +1,11 @@
+> [!important] 2026-12-31 — Version 81 core-loop recovery candidate
+> **Source baseline:** Version 81 is archived in `baseline/rustudio-version-81-2026-12-31`, commit `9b4ba368c2e257f01789baabaa736c1eabe82d3e`; 40/40 scripts match Version 80. Working source changes are on `gameplay/core-loop-recovery-2026-12-31`, head `1dedd66c2b5e4a505ed4026e82c205a994e6e2a1`.
+> **Changed paths:** `ReplicatedStorage.Shared.Config`; `ServerScriptService.Server.TreeService`; `ServerScriptService.Server.CarryService`; `ServerScriptService.Server.Tests.TreeServiceTests`; `ServerScriptService.Server.Tests.IncomeServiceTests`; `ServerScriptService.Server.Phase0Tests`.
+> **Verification:** all six compile. Focused Edit DataModel tests 25/25 PASS (21 MOCK, 4 STUDIO-tagged fixture checks). Candidate place copy saved locally; current cloud place is unsaved, not published.
+> **Implementation status:** D80/D78/D63 data and immediate source-tree slot release are present in the candidate. Runtime spawning remains disabled: missing assets/markers, missing approved cap, and D64 random candidate selection contract still block it. D77 planting/watering/Branch Luck/shovel and Growing-only income are not implemented. No source entry here implies live gameplay verification.
+>
+> ---
+
 > [!important] D79 — identity status (2026-12-29)
 > Current approved identity is Steal a Stump / Branch. The player-facing item/inventory is Branch / Branches; the waiting stage is Pre-planted Branch; the displayed modifier is Branch Luck. Preserve internal compatibility identifiers (`profile.seeds`, remote `PlantSeed`, D77 request name `WaterSeed`, specimen status `Seed` and logical persistence namespace `SeedLuck.*`) unless a separate technical migration is explicitly approved. D77 functionality is unchanged. **Runtime warning:** Rustudio test place PlaceVersion 80 remains pre-D79; its complete current source is not archived as one matching repository snapshot. Do not assume Branch visual assets or D77 watering/persistence are implemented. Inspect/export every current service, remote, ProfileSchema/ProfileStore and writer before code; design and test any schema migration only on isolated data. No code or place changes were made by this documentation update.
 

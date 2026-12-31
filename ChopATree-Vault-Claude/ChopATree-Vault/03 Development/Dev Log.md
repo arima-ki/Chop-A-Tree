@@ -1,3 +1,39 @@
+# 2026-12-31 — Core gameplay foundation recovery (ChatGPT / Rustudio)
+
+## Scope
+
+Owner-approved gameplay repair on the isolated Rustudio test place. Version 81 was fully archived before edits and verified byte-identical to Version 80 across all 40 LuaSourceContainer sources (11,844 lines). The baseline is immutable; implementation is isolated on `gameplay/core-loop-recovery-2026-12-31`.
+
+## Changes
+
+- Config: corrected the six biome names; changed the base-income tier ratio from 125× to D80's 10×; added the D63 six-biome 100,000-ticket rarity rows and fixed 15-second vacancy delays; replaced stale species values with the complete D78 roster; replaced the eight D70 expansion prices with D80 values. Spawn remains disabled and MaxAlivePerBiome remains absent because the population cap and world dependencies are not approved/supplied.
+- TreeService: validates D80 income and all D63 ticket rows; added a bounded integer-ticket selector per biome; retained the Tier 1 percentage wrapper for compatibility; spawn selection now uses the appropriate biome row.
+- CarryService: the source tree's slot is released immediately after the felled source model is destroyed. Stump expiry and lobby delivery no longer start or delay the vacancy timer.
+- TreeServiceTests and IncomeServiceTests: added D63/D78/D80 regression checks and corrected old income expectations to D80.
+- Phase0Tests: added TreeService, ChopService, CarryService, BatService, IncomeService and PlantingService suites to the owner-operated Studio runner. Runner remains disabled by default.
+- Field 02: corrected base income by tier. Field 03: replaced obsolete OPEN species placeholders with D78's approved roster.
+
+## Verification
+
+- Roblox Luau compiler: 6/6 changed scripts compiled.
+- Focused Edit DataModel tests: 25 PASS / 0 FAIL (21 MOCK, 4 STUDIO-tagged fixture checks). Tests used temporary fixtures; no Play session or DataStore access.
+- Candidate place export saved to Android Downloads: `Steal_A_Stump_V81_CoreLoop_Candidate_2026-12-31.rbxlx`, 550,564 bytes, 228 instances.
+- Exact source snapshot committed on the gameplay branch under `runtime-candidates/version-81-core-loop-2026-12-31/`.
+
+## Boundaries and unresolved work
+
+- The current place has unsaved editor changes. The candidate export and GitHub branch are saved; the Roblox cloud place has not been saved or published.
+- Runtime tree spawning remains disabled. The approved 15-second delay and rarity rows are now represented, but the D64 random candidate-position selection still needs its marker contract; tree/stump templates and candidate markers are absent; no approved population cap is documented.
+- Axe reach and stump pickup distance remain OPEN.
+- Branch conversion, D77 profile fields/Branch Luck, watering, shovel, Growing-only income and Tree Index remain unimplemented. PlantingService still rolls size at placement, contrary to D77; it must be corrected as part of the watering lifecycle, not patched with a second roll.
+- No production profile, DataStore, live configuration, purchase, asset, published place or player-facing runtime was changed.
+
+## Next
+
+Read the DataStore Safety skill and inspect the exact current ProfileSchema, Data writer, Net contract and PlantingService record lifecycle. Produce the additive D77 schema/transition plan before implementing Branch conversion and watering.
+
+---
+
 # 2026-12-31 — D80 economy and Field Directory authority synchronization (ChatGPT / GitHub)
 
 ## Scope
