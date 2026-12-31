@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Shops and Coin Economy
 tags: [game, field, shops, coins, economy, purchases]
-updated: 2026-12-28
-authority: Master Guide v1.4; Decisions D19, D28, D50, D53, D56-D58 and D75
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D19, D28, D50, D53, D56-D58, D75 and D80
 ---
 
 # Field 09 — Shops and Coin Economy
@@ -63,10 +63,10 @@ All six axes are coin-only. There are no mandatory sequential purchase gates and
 |---:|---|---:|---:|---|
 | 1 | Basic | 10 | Free | FINAL |
 | 2 | Stone | 30 | 2,000 | FINAL |
-| 3 | Arcane | 90 | 970,000 | FINAL |
-| 4 | Obsidian | 270 | 7.3 billion | FINAL |
-| 5 | Supreme | 810 | 9.7 trillion | FINAL |
-| 6 | Amber | 2,430 | 2.3 quadrillion | FINAL |
+| 3 | Arcane | 90 | 77,600 | FINAL (D80) |
+| 4 | Obsidian | 270 | 46,720,000 | FINAL (D80) |
+| 5 | Supreme | 810 | 4,966,400,000 | FINAL (D80) |
+| 6 | Amber | 2,430 | 94,208,000,000 | FINAL (D80) |
 
 The damage progression follows:
 
@@ -99,11 +99,11 @@ Totems are found and purchased in their corresponding biomes, not in the Equipme
 | Biome tier | Totem | Price | Income bonus | Personal purchase cooldown | Offline extension |
 |---:|---|---:|---:|---:|---:|
 | 1 | Mossroot Idol | 8,600 | +20% | 2 hours | — |
-| 2 | Emberleaf Pillar | 2.4 million | +30% | 3 hours | — |
-| 3 | Sunscar Obelisk | 610 million | +45% | 4 hours | — |
-| 4 | Glimmervault Spire | 130 billion | +60% | 6 hours | — |
-| 5 | Moonwhisper Shrine | 25 trillion | +80% | 8 hours | +1 hour |
-| 6 | Seraph Crown | 4 quadrillion | +100% | 12 hours | +2 hours |
+| 2 | Emberleaf Pillar | 192,000 | +30% | 3 hours | — |
+| 3 | Sunscar Obelisk | 3,904,000 | +45% | 4 hours | — |
+| 4 | Glimmervault Spire | 66,560,000 | +60% | 6 hours | — |
+| 5 | Moonwhisper Shrine | 1,024,000,000 | +80% | 8 hours | +1 hour |
+| 6 | Seraph Crown | 13,107,200,000 | +100% | 12 hours | +2 hours |
 
 Ownership is permanent and per-player, maximum two copies of each biome totem type per player. Cooldowns are personal. Each copy can affect up to six matching-tier trees in the owner's plot within its radius; overlapping same-tier copies count once per tree. The largest owned offline extension applies; extensions do not add. Full behavior and spatial-verification limits are in [[08 Totems]].
 
@@ -111,37 +111,26 @@ Ownership is permanent and per-player, maximum two copies of each biome totem ty
 
 Each plot starts with capacity for **8 trees**. Eight expansions add **4 trees each**, for a final maximum of **40 trees per plot**.
 
-**D70 calculated candidate schedule:**
+**D80 re-scaled plot-expansion prices (Coins):**
 
-| Upgrade | Capacity | Expected axe stage | Target affordability | Actual affordability | Price | Added-tree payback |
-|---:|---:|---|---:|---:|---:|---:|
-| 1 | 8 → 12 | Stone (T2) | 4.00 min | 4.00 min | 240,000 | 8.0 min |
-| 2 | 12 → 16 | Stone (T2) | 4.00 min | 2.67 min | 240,000 | 8.0 min |
-| 3 | 16 → 20 | Arcane (T3) | 6.00 min | 6.00 min | 90,000,000 | 24.0 min |
-| 4 | 20 → 24 | Arcane (T3) | 6.00 min | 5.87 min | 110,000,000 | 29.3 min |
-| 5 | 24 → 28 | Obsidian (T4) | 8.00 min | 8.18 min | 23,000,000,000 | 49.1 min |
-| 6 | 28 → 32 | Supreme (T5) | 10.00 min | 10.00 min | 4,100,000,000,000 | 70.0 min |
-| 7 | 32 → 36 | Amber (T6) | 12.00 min | 11.95 min | 700,000,000,000,000 | 95.6 min |
-| 8 | 36 → 40 | Amber (T6) | 12.00 min | 11.98 min | 790,000,000,000,000 | 107.9 min |
+| Upgrade | Capacity | Expected axe stage (reference only) | D80 price |
+|---:|---:|---|---:|
+| 1 | 8 → 12 | Stone (T2) | 19,000 |
+| 2 | 12 → 16 | Stone (T2) | 19,000 |
+| 3 | 16 → 20 | Arcane (T3) | 580,000 |
+| 4 | 20 → 24 | Arcane (T3) | 720,000 |
+| 5 | 24 → 28 | Obsidian (T4) | 12,000,000 |
+| 6 | 28 → 32 | Supreme (T5) | 170,000,000 |
+| 7 | 32 → 36 | Amber (T6) | 2,300,000,000 |
+| 8 | 36 → 40 | Amber (T6) | 2,600,000,000 |
 
-**D70 pricing method — calculated candidate.** Use the conservative Common Small income baseline so the schedule does not depend on the still-open per-biome rarity distribution:
-- Common Small income at axe/biome tier t: `10^(t − 1)` coins per second.
-- Plot income benchmark: capacity before the upgrade × that tier's Common Small income.
-- Raw price: benchmark plot income × target affordability minutes × 60.
-- At tiers 2–5, cap the raw price at 25% of the next axe's price so a plot expansion does not crowd out the next axe. Tier 6 has no next axe, so this cap does not apply.
-- Round the resulting coin price to **two significant figures, half-up** (not banker's rounding).
-
-*The expected axe stage is a pricing reference, **not a hard unlock requirement**. The price is static. Players with stronger specimens, larger trees or mutations may afford it earlier; players with lower income may take longer. The target minutes are a balancing benchmark, not a guaranteed wait or a timer. No waiting period, Robux skip or rebirth gate is added.*
-
-The eight upgrades cost **1,494,123,200,480,000 coins in total** if all are purchased. The added-tree payback assumes all four new capacity positions are filled with Common Small trees at the stated tier; it excludes the time required to obtain and plant those trees. These figures are a calculation candidate, not playtest results.
-
-This is a one-time, finite progression sink: the total is **1,494,123,200,480,000 coins** for a fully expanded plot. It is not intended to solve all late-game currency inflation by itself. The old 3,000,000 × 1.9^n formula is superseded. Purchase handling, server-side deduction, UI, and any hard unlock requirements are not part of this calculation task.
+These D80 prices replace the pre-D80 D70 schedule that used 125× biome-tier income. D80's 10× tier ratio rescales income-linked prices while preserving the original time-to-afford targets. Expected axe stage is a reference only, not a purchase gate. The eight upgrades total **5,083,338,000 Coins**. Former D70 affordability/payback outputs are historical and are not current model evidence. Purchase handling, coin deduction and UI remain separate implementation work.
 
 ## 6A. Egg Shop — approved ordinary coin catalogue and personal stock (D75)
 
 The Egg Shop uses the existing Coins wallet. No second currency, token or egg-only balance is created.
 
-| Egg | Egg tier | Approved price band (Coins) | Per-player stock chance/hour | Mean wait |
+| Egg | Egg tier | Historical D75 price band (superseded by D80; Coins) | Per-player stock chance/hour | Mean wait |
 |---|---|---:|---:|---:|
 | Wild | Common | 600–1,800 | 100% | 1.00 h |
 | Enchanted | Uncommon | 75,000–225,000 | 60% | 1.67 h |
@@ -150,7 +139,7 @@ The Egg Shop uses the existing Coins wallet. No second currency, token or egg-on
 | Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 h |
 | Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 h |
 
-Each price band is 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=10^(t-1)` Coins/second. The ranges are approved; choose one exact fixed Config price inside each range before enabling purchases.
+D75's price-band method used 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=10^(t-1)` Coins/second. D80 supersedes the old numerical bands after changing the tier ratio to 10×; the recalculated bands and one exact fixed price per egg remain OPEN. Do not configure the historical figures as current prices.
 
 **Stock contract:** independent server-UTC hourly chance checks are made for each egg tier only while that player's saved stock for the tier is empty. A success grants one stock unit; each player can hold at most one pending unit per tier. Stock is personal, saved and never expires. Another player's purchase does not affect it. After purchase, the tier next rolls at the next exact UTC hour. First evaluation occurs when personal shop data is initialized. Missed offline checks use `1-(1-p)^n` and can create at most one unit per tier. Persist the last evaluated UTC checkpoint so reconnects/server hops cannot reroll a checkpoint. Multiple egg tiers may restock in one check. No paid restock, reroll, paid extra stock slot or countdown pressure is approved.
 
@@ -169,19 +158,19 @@ For biome tier t:
 
 **TreeIncome = TierBaseRate × min(40, Rarity × Size × MutationProduct × (1 + TotemBonus))**
 
-Plot income is the sum of all planted-tree income rates.
+Plot income is the sum of all Growing-tree income rates.
 
 ### Example from the approved model
 
 Tier 3 Rare Large with Gilded, no totem:
-- Tier 3 base rate = 15,625 coins/second.
+- Tier 3 base rate under D80 = 100 coins/second.
 - Rare base-income multiplier = 1.75.
 - Large size multiplier = 2.5.
 - Gilded on Rare = 2.2.
 
-**15,625 × 1.75 × 2.5 × 2.2 = 150,390.625 coins/second**
+**100 × 1.75 × 2.5 × 2.2 = 962.5 coins/second**
 
-The model example reports **150,390 coins/second** after rounding down to whole coins. The exact UI tick/aggregation rounding strategy should be applied consistently by the server.
+At a whole-coin display boundary, flooring gives **962 coins/second**. The server's accrual and display rounding strategy must be applied consistently.
 
 ## 8. Effective tier and offline income
 
@@ -283,10 +272,12 @@ Other Average-profile outputs:
 - The model assumes only Common Small trees. The guide estimates real specimens add about **×1.34** on average, which would make real progression faster.
 - Prices are to be re-solved after the first measured specimen distribution at the Phase 3 exit.
 
+**D80 status:** the numerical progression snapshots in this section were generated under the earlier 125× tier-income model. They are retained as historical evidence only and are not current post-D80 pacing results. The post-D80 model still needs a fresh run and independent review.
+
 Do not treat any simulated date, income rate or playtime as a guarantee. Re-run the model against actual, isolated playtest evidence before changing approved prices.
 
 ## 11. Sources and dependencies
 
-- Master Guide v1.4 §§3, 5.1–5.5, 5.8–5.14, 7.3–7.5.
+- Master Guide v1.5 §§3, 5.1–5.5, 5.8–5.14, 7.3–7.5; Decisions D80.
 - Decisions D28, D50, D53, D56 and D58.
 - [[03 Trees and Specimens]], [[05 Plots and Growth]], [[06 Hauling and Speed]], [[08 Totems]], [[10 Monetization]], [[14 Data, Remotes, Persistence and Security]].

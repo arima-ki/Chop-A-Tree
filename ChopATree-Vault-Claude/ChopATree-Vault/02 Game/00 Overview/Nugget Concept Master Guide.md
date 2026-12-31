@@ -6,15 +6,15 @@ tags:
   - design
 version: 1.5
 created: 2026-12-15
-updated: 2026-12-29
-revision: D79 — Steal a Stump / Branch identity
+updated: 2026-12-31
+revision: D80–D89 — 10× tier economy and current gameplay clarifications
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner decisions D1-D55, D59-D79; owner-delegated decisions D56-D58 and D63-D64; D70 expansion-price calculation candidate through 2026-12-29
+source: owner decisions D1-D55, D59-D79 and D89; owner-delegated decisions D56-D58, D63-D64 and D70-D88; D80 tier-economy and price recalculation
 ---
 
 # Steal a Stump: Master Guide v1.5
 
-Version 1.5 is the sole active readable design authority for **Steal a Stump**. D79 (2026-12-29) establishes Branch as the sole current plantable-item identity and supersedes the previous plantable-item terminology without changing the D77/C58-C60 mechanics. The Branch is a prepared, viable branch cutting representing the exact unique tree specimen received from the delivered stump. Conversion remains one-to-one, background-processed, and 3 seconds; species, biome, rarity, mutations, unique specimen identity and qualifying-returner provenance are preserved. Branch Luck, mutation eligibility, Watering Pot use, the single server-locked size result, reveal timing, growth, income, shovel behavior, offline credit and Tree Index rules remain unchanged. D79 is a design/documentation decision only. The current PlaceVersion 80 runtime still contains pre-D79 plantable-item implementation identifiers; no code, physical profile schema, DataStore migration, place, asset or live setting has been changed. Exact runtime migration requires a complete v80 source export, profile-shape inspection and isolated versioned migration tests. C61 remains OPEN. D78 tree species identities remain approved. D71 map-source reset and the approved clean Blender rebuild remain in force. No new map geometry, import or runtime validation is claimed by this decision.
+Version 1.5 remains the sole active readable design authority for **Steal a Stump**. D79 (2026-12-29) establishes Branch as the sole player-facing plantable-item identity without changing D77/C58-C60 mechanics. D80 (2026-12-29) changes ordinary biome-tier base income from 125× to 10× per tier and rescales the dependent axe, plot-expansion and totem prices; it supersedes the prior 125× values and dependent price schedules. Egg price bands, Coin-pack worked examples and remaining pet-value calculations require recalculation under D80 and must not be treated as current approved prices. D81-D89 record later Branch Luck, pet-passive, Colossal and lobby floor-stump clarifications; their active rules are reflected in the relevant sections and Decisions log. The complete PlaceVersion 80 Luau source baseline was archived in GitHub on 2026-12-31 at commit `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db` on branch `baseline/rustudio-version-80-2026-12-31`. The Version 80 runtime still contains pre-D79 implementation identifiers. Runtime identity migration remains unimplemented and requires physical profile-shape inspection plus isolated versioned migration tests. No code, physical profile schema, DataStore migration, place, asset or live setting changed in this documentation revision. C61 remains OPEN. D78 tree species identities remain approved. D71 map-source reset and the approved clean Blender rebuild remain in force. No new map geometry, import or runtime validation is claimed by this decision.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -251,10 +251,10 @@ Other event types retain their separately marked statuses.
 
 ## 5. Economy
 
-All coin figures are in model units: a Tier 1 Common Small tree pays 1 coin per second and each tier pays 125 times the one before.
+All coin figures are in model units. Under D80, a Tier 1 Common Small tree pays 1 coin per second and each biome tier pays **10×** the previous tier: 1, 10, 100, 1,000, 10,000 and 100,000 coins per second.
 
 ### 5.1 Principles
-Trees are the engine; income comes only from planted trees. One currency; coins buy deterministic items only. Visual rarity is not economic rarity: mutation multipliers are small and capped. Passive income rewards specimen quality and is never the only way to progress.
+Trees are the engine; income comes only from Growing trees. One currency; coins buy approved items. The ordinary Egg Shop is the explicitly approved randomized Coin-purchase exception under D75 and must follow the Paid Random Item policy gate in §6.3. Visual rarity is not economic rarity: explicit multipliers and caps govern value. Passive income rewards specimen quality and is never the only way to progress.
 
 ### 5.2 Sources and sinks
 
@@ -266,10 +266,11 @@ A late-game sink gap remains an accepted watch item (R3).
 
 ### 5.3 Formulas (t = biome tier 1 to 6)
 
-- Common Small base income rate: `R(t) = 10^(t-1)` coins per second.
+- Common Small base income rate: `R(t) = 10^(t-1)` coins per second. Under D80, the adjacent-tier ratio is 10×, not 125×.
 - Tree income: `R(t) × rarityMultiplier × sizeMultiplier × mutationMultiplier₁ × mutationMultiplier₂ × ... × (1 + applicable totem income bonus)`. Mutation multipliers stack multiplicatively and use the owner-approved rarity-specific matrix. Apply the existing approved D24 income ceiling after calculating the combined multipliers; do not use the old additive mutation expression.
 - Tree HP: `50 × 3^(t-1)`. Axe damage: `10 × 3^(axeTier-1)`. Swing cooldown: 0.6 s unless a later approved latency-tolerance rule changes the effective server validation.
-- Size odds retain the current size table in §5.6 until rebalanced against the six-rarity system. Luck changes the size distribution only; the effective size-luck source is the single largest source (weather or approved Luck product), not their product.
+- **D80 cross-biome value rule:** the top of the ordinary/event value range in biome N must exceed a typical Mythical tree in biome N+1. The comparison is a top-of-range rule only: a best Secret can reach ×40 against a typical Mythical at ×35; a typical Secret does not automatically exceed the next biome's typical Mythical. D80's original Tree of Life Colossal reference ×53.1 used D64's fixed-Gigantic assumption. D77 superseded that assumption; D84's current check uses the rolled-size/Colossal-mutation formula (for example, Woodland Colossal with nine-hour Branch Luck and one Stormbark strike = ×48.2 versus ×35; Gilded alone = ×30.1 and does not exceed it).
+- Size odds retain the current size table in §5.6 until rebalanced against the six-rarity system. Luck changes the size distribution only. Under D81, active paid Luck ×2 doubles natural Branch Luck before source comparison; `L_effective = max(1.00, L_branch_paid, L_weather, L_pet)`, where `L_branch_paid = 2 × L_branch` while paid Luck is active and otherwise equals `L_branch`. Weather and pet size-luck remain competing external sources; they are not multiplied with each other or with the paid product.
 - Displayed odds "1 in N" must be derived from the actual server spawn/size/mutation probability tables and updated when those tables change.
 - Permanent speed progression is one integrated six-level system with the fixed 1-second haul interval. The old SP/station-rate/effective-Run-Multiplier formula is superseded. The final movement-speed curve, haul output per cycle and carrying-speed calculation must be entered with the final six-level Config table before implementation. The previously established 48 WalkSpeed ceiling remains unless a later owner decision changes it.
 - Stump carry slow-down remains active on top of upgraded speed. Its exact application/formula must be reconciled with the new integrated speed curve before implementation; do not assume the old `speed × (1 - 0.04 × tier)` formula is the final D51 implementation formula.
@@ -278,41 +279,30 @@ A late-game sink gap remains an accepted watch item (R3).
 ### 5.4 Plot expansion (D69 capacity; D70 calculated price schedule)
 Each plot starts with capacity for **8 planted trees**. There are **8 expansion upgrades**, each adding **4 trees**, for a maximum capacity of **40 planted trees per plot**. Capacity after each state: 8, 12, 16, 20, 24, 28, 32, 36 and 40.
 
-**D70 calculated candidate price schedule:**
+**D80 re-scaled plot-expansion prices (Coins):**
 
-| Upgrade | Capacity | Expected axe stage | Target affordability | Actual affordability | Price | Added-tree payback |
-|---:|---:|---|---:|---:|---:|---:|
-| 1 | 8 → 12 | Stone (T2) | 4.00 min | 4.00 min | 240,000 | 8.0 min |
-| 2 | 12 → 16 | Stone (T2) | 4.00 min | 2.67 min | 240,000 | 8.0 min |
-| 3 | 16 → 20 | Arcane (T3) | 6.00 min | 6.00 min | 90,000,000 | 24.0 min |
-| 4 | 20 → 24 | Arcane (T3) | 6.00 min | 5.87 min | 110,000,000 | 29.3 min |
-| 5 | 24 → 28 | Obsidian (T4) | 8.00 min | 8.18 min | 23,000,000,000 | 49.1 min |
-| 6 | 28 → 32 | Supreme (T5) | 10.00 min | 10.00 min | 4,100,000,000,000 | 70.0 min |
-| 7 | 32 → 36 | Amber (T6) | 12.00 min | 11.95 min | 700,000,000,000,000 | 95.6 min |
-| 8 | 36 → 40 | Amber (T6) | 12.00 min | 11.98 min | 790,000,000,000,000 | 107.9 min |
+| Upgrade | Capacity | Expected axe stage (reference only) | D80 price |
+|---:|---:|---|---:|
+| 1 | 8 → 12 | Stone (T2) | 19,000 |
+| 2 | 12 → 16 | Stone (T2) | 19,000 |
+| 3 | 16 → 20 | Arcane (T3) | 580,000 |
+| 4 | 20 → 24 | Arcane (T3) | 720,000 |
+| 5 | 24 → 28 | Obsidian (T4) | 12,000,000 |
+| 6 | 28 → 32 | Supreme (T5) | 170,000,000 |
+| 7 | 32 → 36 | Amber (T6) | 2,300,000,000 |
+| 8 | 36 → 40 | Amber (T6) | 2,600,000,000 |
 
-**D70 pricing method — calculated candidate.** Use the conservative Common Small income baseline so the schedule does not depend on the still-open per-biome rarity distribution:
-- Common Small income at axe/biome tier t: `10^(t − 1)` coins per second.
-- Plot income benchmark: capacity before the upgrade × that tier's Common Small income.
-- Raw price: benchmark plot income × target affordability minutes × 60.
-- At tiers 2–5, cap the raw price at 25% of the next axe's price so a plot expansion does not crowd out the next axe. Tier 6 has no next axe, so this cap does not apply.
-- Round the resulting coin price to **two significant figures, half-up** (not banker's rounding).
-
-*The expected axe stage is a pricing reference, **not a hard unlock requirement**. The price is static. Players with stronger specimens, larger trees or mutations may afford it earlier; players with lower income may take longer. The target minutes are a balancing benchmark, not a guaranteed wait or a timer. No waiting period, Robux skip or rebirth gate is added.*
-
-The eight upgrades cost **1,494,123,200,480,000 coins in total** if all are purchased. The added-tree payback assumes all four new capacity positions are filled with Common Small trees at the stated tier; it excludes the time required to obtain and plant those trees. These figures are a calculation candidate, not playtest results.
-
-The previous 3,000,000 × 1.9^n formula and its 10-level indexing are superseded. These prices are stored as calculation/config reference data only; the purchase process, coin deduction, unlock messaging and client UI are deliberately deferred. The stage labels do not block a player from buying earlier or require an axe check.
+**D80 pricing status.** These are the delegated, re-scaled prices. They apply the 10× biome-tier base-income progression and replace the prior D70 schedule, which was based on 125× tier growth. D80's scaling preserves the original time-to-afford targets. The expected axe stage remains a pricing reference, not a hard unlock or purchase gate. The eight upgrades total **5,083,338,000 coins**. Historical D70 affordability and payback outputs must not be used as current model results. Purchase handling, coin deduction and client UI remain separate implementation work; no purchase handler is authorized by this specification.
 
 ### 5.5 Tiers
 | Tier | Biome | Tree HP | Base rate per second (Common, Small) |
 |---|---|---|---|
 | 1 | Woodland | 50 | 1 |
-| 2 | Autumn Grove | 150 | 125 |
-| 3 | Sandstone Valley | 450 | 15,625 |
-| 4 | Crystal Peaks | 1,350 | 1.95 million |
-| 5 | Twilight Forest | 4,050 | 244 million |
-| 6 | Heaven's Garden | 12,150 | 30.5 billion |
+| 2 | Autumn Grove | 150 | 10 |
+| 3 | Sandstone Valley | 450 | 100 |
+| 4 | Crystal Peaks | 1,350 | 1,000 |
+| 5 | Twilight Forest | 4,050 | 10,000 |
+| 6 | Heaven's Garden | 12,150 | 100,000 |
 
 ### 5.6 Tree and pet rarity tiers, sizes (D39, D58)
 
@@ -393,7 +383,7 @@ Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
 Total = 80 + 20 × L_final
 Probability(size) = that size's weight / Total
 
-Use the **highest applicable source only**: L_final = max(1.00, L_branch, L_weather, L_pet), where L_branch is replaced by 2 × L_branch while paid Luck ×2 is active (D81). Weather and pet sources never multiply each other. Bloodmoon ×7 remains a possible event-owned size-luck source and can exceed a Branch's Luck when it is the higher valid source; with the D81 curve, a Branch passes ×7 after about 117 active-equivalent minutes.
+Use the **highest applicable effective source only**: `L_branch_paid = 2 × L_branch` while paid Luck ×2 is active, otherwise `L_branch_paid = L_branch`; `L_final = max(1.00, L_branch_paid, L_weather, L_pet)`. Paid Luck modifies natural Branch Luck and is not a separate competing source. Weather and pet size-luck do not multiply one another or the paid product. Bloodmoon ×7 remains a possible event-owned size-luck source and can exceed a Branch's Luck when it is the higher valid source; with the D81 curve, a Branch passes ×7 after about 117 active-equivalent minutes.
 
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
@@ -457,10 +447,10 @@ All six axes are purchased with coins only. There are no additional unlock requi
 |---|---|---|
 | 1 Basic | 10 | Free |
 | 2 Stone | 30 | 2,000 |
-| 3 Arcane | 90 | 970,000 |
-| 4 Obsidian | 270 | 7.3 billion |
-| 5 Supreme | 810 | 9.7 trillion |
-| 6 Amber | 2,430 | 2.3 quadrillion |
+| 3 Arcane | 90 | 77,600 |
+| 4 Obsidian | 270 | 46,720,000 |
+| 5 Supreme | 810 | 4,966,400,000 |
+| 6 Amber | 2,430 | 94,208,000,000 |
 
 ### 5.9 Hauling Station and permanent speed progression (D51)
 
@@ -479,11 +469,14 @@ The haul interval is fixed at 1.0 second. The integrated permanent system has si
 Total upgrade price is **113,136,000,000 coins**. `WalkSpeed = (16 + level) + (32 - level) × points / (points + 40,000)`. The result approaches but never reaches 48; implementation must preserve a strict upper bound below 48 for finite inputs. `CarryingSpeed = WalkSpeed × (1 - 0.04 × stumpTier)`, giving a 4% slowdown per stump tier and 24% at Tier 6. Paid Speed multiplies Speed Points earned per completed haul only; see §6.2. This table and these formulas are design authority, not evidence of implementation.
 
 
-### 5.10 Pacing targets (APPROVED)
-Average player: Obsidian near day 3, Supreme near day 10, Amber near day 24. The rounded prices land on day 4, day 11 and day 24 in simulation. The old claim "Amber after 24 hours of play" is retired.
+### 5.10 Historical progression estimates (pre-D80 model; post-D80 rerun required)
 
-### 5.11 Simulation summary (model output, not playtest data)
-Profiles: Slow (50% efficiency, 25% stumps lost, 25 min day 1 then 20 min every other day), Average (70%, 15%, 45 min then 30 min daily), Active (90%, 10%, 90 min then 60 min daily). Assumptions: biome distances 60 to 410 studs, loop times 26 to 77 s before efficiency, historical plot capacity 4 to 24 (superseded by D69's 8 to 40), offline credit capped at 8 h, buying order axe first then training and expansion up to 25% of the next axe price. All earlier simulation outputs using the old capacity and old expansion prices are historical. The D70 calculation model now includes these candidate prices and a Common Small expansion-progression scenario; its results remain model outputs, not playtest data.
+The day-based estimates below are pre-D80 model outputs. D80 rescales the income-linked prices to preserve the original price-to-afford time anchors, but that does not independently validate these full day-based progression estimates under the new 10× tier-income curve. Retain the estimates as historical only until the post-D80 economy model is rerun and independently reviewed.
+
+Average player: Obsidian near day 3, Supreme near day 10, Amber near day 24. The rounded prices land on day 4, day 11 and day 24 in the historical simulation. The old claim "Amber after 24 hours of play" is retired.
+
+### 5.11 Historical simulation summary (pre-D80 model; not current pacing evidence)
+**SUPERSEDED MODEL INPUTS:** The figures below were generated before D80 using the 125× tier-income progression and pre-D80 prices. They are retained as historical audit material only. Do not use their acquisition times, income/day projections or progression conclusions as current D80 evidence. D80 states that its rescaled axe, expansion and totem prices preserve the prior time-to-afford targets; the complete post-D80 economy simulation still needs to be rerun and independently reviewed. No new simulation or playtest is claimed by this documentation correction.
 
 | Axe | Slow | Average | Active |
 |---|---|---|---|
@@ -504,11 +497,11 @@ Totems are hidden in their matching biome and purchased with coins at the discov
 | Totem | Price | Income bonus | Purchase cooldown | Offline extension |
 |---|---:|---:|---:|---:|
 | Mossroot Idol | 8,600 | +20% | 2 h | — |
-| Emberleaf Pillar | 2.4M | +30% | 3 h | — |
-| Sunscar Obelisk | 610M | +45% | 4 h | — |
-| Glimmervault Spire | 130B | +60% | 6 h | — |
-| Moonwhisper Shrine | 25T | +80% | 8 h | +1 h |
-| Seraph Crown | 4Qa | +100% | 12 h | +2 h |
+| Emberleaf Pillar | 192,000 | +30% | 3 h | — |
+| Sunscar Obelisk | 3,904,000 | +45% | 4 h | — |
+| Glimmervault Spire | 66,560,000 | +60% | 6 h | — |
+| Moonwhisper Shrine | 1,024,000,000 | +80% | 8 h | +1 h |
+| Seraph Crown | 13,107,200,000 | +100% | 12 h | +2 h |
 
 Each copy can affect up to six matching-tier trees in the owner's plot within its configured coverage radius. A tree receives its matching-tier bonus only once even when two same-tier copies overlap. Totem effects are personal and never affect another player's plot. Offline extensions do not stack; only the highest owned extension applies, for a maximum 10-hour offline-credit window. Size luck and mutation chance remain removed. The six-tree figure is a maximum coverage cap, not proof that the new map geometry provides six covered trees; exact locations and radius dimensions require Studio spatial validation.
 
@@ -614,15 +607,8 @@ The approved paid product categories remain **Speed, Coin and Luck Developer Pro
 | LUCK_2X | Luck | 2× size luck for 30 active minutes | 50 Robux |
 | COIN packs | Coin | Income-scaled grant; 300 Robux equals 9 hours | 50 / 100 / 300 / 500 / 1,000 Robux |
 
-**Final coin-pack rule (D52):** the 300 Robux pack equals 9 hours of current total passive income. Each 100 Robux therefore represents 3 income-hours. `grantCoins = max(600 × packRobux, floor(currentTotalPassiveIncomePerSecond × 32,400 × packRobux / 300))`. Income is sampled by the server when the receipt is processed, including planted-tree rarity, size, mutation and applicable totem modifiers. The client never supplies income or payout. At 322,000 coins/second, the grants are:
+**Final coin-pack rule (D52):** the 300 Robux pack equals 9 hours of current total passive income. Each 100 Robux therefore represents 3 income-hours. `grantCoins = max(600 × packRobux, floor(currentTotalPassiveIncomePerSecond × 32,400 × packRobux / 300))`. Income is sampled by the server when the receipt is processed, including planted-tree rarity, size, mutation and applicable totem modifiers. The client never supplies income or payout. **D80 example status:** the former worked-example table based on a 322,000 coins/second income snapshot is historical and is not a current payout reference after the 125× → 10× economy change. D80 leaves the Robux price points, grant formula, 300-Robux/9-hour anchor and 600-coins-per-Robux floor unchanged, but the worked examples must be recalculated from the post-D80 model before reuse.
 
-| Price | Income basis | Grant at 322,000 coins/s | Minimum grant |
-|---:|---:|---:|---:|
-| 50 Robux | 1.5 h | 1,738,800,000 | 30,000 |
-| 100 Robux | 3 h | 3,477,600,000 | 60,000 |
-| 300 Robux | 9 h | 10,432,800,000 | 180,000 |
-| 500 Robux | 15 h | 17,388,000,000 | 300,000 |
-| 1,000 Robux | 30 h | 34,776,000,000 | 600,000 |
 
 Whole-coin payouts round down. Minimum grants are 600 coins per Robux and provide a baseline when current passive income is zero. The 9-quadrillion balance cap remains. If a paid grant exceeds available balance space, credit the available amount and durably queue the remainder by `PurchaseId`. Process the queued remainder when spending creates capacity. The receipt is acknowledged only after the entire entitlement or its pending remainder is durably recorded. Never silently discard or duplicate paid value. No product IDs, UI, live grants or purchase configuration are authorized by this documentation decision.
 
@@ -653,7 +639,7 @@ The 300 Robux pack is the 9-hour anchor; each 100 Robux represents 3 income-hour
 
 
 ### 6.5 Fairness
-Paid products must not bother free players. Nothing paid affects bats or chases. The Egg Shop is approved as a shop, but its purchase currency/acquisition model is OPEN; do not create direct Robux egg sales or a randomized egg outcome funded by Robux-derived coins until the owner approves the exact model and current Roblox policy is checked. Excluded and REJECTED unless the owner explicitly changes them: gamepasses, subscriptions, undisclosed paid randomness, paid mutation chances, paid growth items, paid processing skips, paid event beacons, paid bat or combat advantages, paid display capacity, and any other Developer Product. Axe cosmetics and a purchasable Premium Hauler are DEFERRED. The tree heart reveal is REJECTED.
+Paid products must not bother free players. Nothing paid affects bats or chases. The ordinary Egg Shop uses existing Coins under D75; because Coin Developer Products can supply the same Coins, ordinary egg hatching is a Paid Random Item and must follow the disclosure and PolicyService gates in §6.3. Direct Robux egg sales are not approved. D80 supersedes the D75 numerical egg price bands pending recalculation under the 10× tier economy; do not treat the former bands as current active prices. Excluded and REJECTED unless the owner explicitly changes them: gamepasses, subscriptions, undisclosed paid randomness, paid mutation chances, paid growth items, paid processing skips, paid event beacons, paid bat or combat advantages, paid display capacity, and any other Developer Product. Axe cosmetics and a purchasable Premium Hauler are DEFERRED. The tree heart reveal is REJECTED.
 
 ## 7. Data, remotes, purchases, security, analytics
 
@@ -800,11 +786,11 @@ Rarity label, then the name (mutation, size, species), then income per second, t
 
 **UI inventory:** HUD, toasts, specimen/tree cards, Tree Index, Pet Index presentation, equipped-pet display, leaderboards, goals and offline earnings display. Shop interfaces/windows and any Robux catalog screen require separate owner approval; the four shop building placements do not approve their UI.
 
-### 8.7 Egg and pet production status — APPROVED (D75)
+### 8.7 Egg and pet production status — APPROVED CONTENT; PRICES PENDING D80 RECALCULATION
 
-The six ordinary Egg Shop categories, coin-price bands, personal hourly stock probabilities, all 30 ordinary pets, hatch distributions, signature passives, bonus traits and two-passive calculations are approved by D75. Field 13 holds the complete per-pet passive chances, intervals, cooldowns, durations and effect definitions.
+D75 still approves the six ordinary Egg Shop categories, personal hourly stock probabilities, all 30 ordinary pets, hatch distributions, signature passives, bonus traits and two-passive calculations. D80 supersedes the numerical D75 egg price bands because the underlying biome-income progression changed from 125× to 10×. The stock, hatch and pet-content rules remain approved to the stated extent; the old numeric price bands below are **HISTORICAL ONLY**, not current active prices. Field 13 is the detailed working reference.
 
-| Egg | Tier | Approved price band (Coins) | Per-player stock chance/hour | Mean wait |
+| Egg | Tier | Historical D75 price band (Coins; superseded by D80) | Per-player stock chance/hour | Mean wait |
 |---|---|---:|---:|---:|
 | Wild | Common | 600–1,800 | 100% | 1.00 h |
 | Enchanted | Uncommon | 75,000–225,000 | 60% | 1.67 h |
@@ -813,7 +799,7 @@ The six ordinary Egg Shop categories, coin-price bands, personal hourly stock pr
 | Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 h |
 | Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 h |
 
-The price bands are 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=10^(t-1)` Coins/second. One exact fixed price per band must still be selected before implementing a fixed catalog.
+The D75 pricing basis remains 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=10^(t-1)` Coins/second. The exact recalculated price band and one fixed price per egg remain OPEN until the post-D80 economy model is rerun and reviewed.
 
 **Hatch odds by pet rarity** (each egg row totals 100%; each rarity maps to one pet within that egg):
 | Egg | Common | Rare | Legendary | Mythical | Secret |
@@ -1014,7 +1000,8 @@ Earlier decisions D1–D38 remain recorded for provenance, subject to the explic
 | D72 | **Map Brief v1.8.** Replaces handoff v1.7. Plot_01/Plot_02 are nearest the biomes, Plot_05/Plot_06 nearest spawn. Spawn plaza is at the lobby end farthest from the biomes, facing them. No gates between biomes: each Colossal anchor sits just before the biome's far natural edge and the route splits around the clearing. The base map reserves empty pads for Branch Converters, hauling stations and shops, a totem nook per biome, and includes invisible technical helpers (zones, spawn points, plot planting bounds, tree areas, anchors). Stud sizes in v1.8 are test values until the blockout is approved. | OWNER-APPROVED 2026-12-28 ("yes. Go on" to the proposed choices). Clearing shape at footprint targets remains OPEN (C53). Nothing imported or tested. |
 | D73 | **Assistant roles.** Claude is architect and code constructor; ChatGPT is independent reviewer and verifier and implements only when the owner assigns it; one writer per task. Replaces the earlier Codex-primary wording. | Taken from the owner's Project instructions and applied 2026-12-28 under the owner's repository clean-up authority. Owner may reverse. |
 | D74 | **First-release Bloodmoon themed event.** Bloodmoon is the first themed event included in the initial public release. It is a dedicated, event-only Bloodmoon weather experience and is excluded from the ordinary weather rotation. The separate event catalogue includes one dedicated **Bloodmoon Egg** and multiple distinct Bloodmoon-exclusive pet types that can be hatched from it. Preserve the earlier approved cadence that the event starts exactly once per hour; this is a recurring event start, not a 20% ordinary-weather probability. The event weather retains the approved Crimson identity and ×7 size-luck reference as event-owned effects. Exact event duration, UTC start anchor/cross-server synchronization, phases/objectives, event-weather application/cleanup, event rewards and eligibility, event egg acquisition/currency/price/hatch odds, pet roster/count/names/rarities/abilities/passives/equip capacity, join/rejoin behavior, and server/remote contracts remain OPEN for detailed specification. The event and all supplied visual/audio assets must be integrated and tested before the first public release. Owner/modelers retain responsibility for the Bloodmoon visual/audio assets; this decision creates no assets and proves no implementation. | OWNER-APPROVED DESIGN SCOPE 2026-12-28. Supersedes the ordinary-weather and late-production/deferred status for Bloodmoon only to the extent stated. The former 1.84%-per-five-minute / 20%-per-hour ordinary-weather chance is retired. No code, Config, asset, runtime or release readiness is implied. |
-| D75 | **Ordinary Egg Shop and pet system.** Approves six ordinary egg price bands and independent personal hourly restock chances: Wild 600–1,800 Coins / 100%; Enchanted 75,000–225,000 / 60%; Ancient 9,375,000–28,125,000 / 30%; Primal 1,171,875,000–3,515,625,000 / 15%; Mystic 146,484,375,000–439,453,125,000 / 7.5%; Eternal 18,310,546,875,000–54,931,640,625,000 / 3%. Bands derive from 10–30 minutes of one matching-tier Common Small tree income; one exact fixed price per band remains open. Each player has at most one personal pending stock unit per egg tier; stock persists until purchased and never expires. No shared shelf, paid restock or countdown pressure. Restock checks are independent per tier at server-UTC hourly checkpoints; offline missed checks use equivalent cumulative probability and grant at most one unit per tier. Approves all 30 ordinary pets, rarity assignments and passive chances/intervals/effects in Field 13; hatch distributions Wild 70/22/6/1.5/0.5%, Enchanted 62/25/9/3/1%, Ancient 52/28/14/4.5/1.5%, Primal 42/30/19/7/2%, Mystic 32/28/23/14/3%, Eternal 22/25/27/22/4%; approves bonus-trait rules/chances and two-passive calculations in Field 13 and the owner-approved Pet Passive Design Research Draft v0.1. Uses existing Coins only; no second currency. Coin Developer Products make ordinary egg hatching a Paid Random Item: disclose stock and all final pet outcomes, use the same server-owned source for odds display and rolls, and gate with PolicyService/ArePaidRandomItemsRestricted. Restricted users are blocked; lookup failure fails closed. No direct Robux egg sale, paid pet-odds modifier, bonus reroll, paid restock, pet trade or paid hatch skip. Mutation passives target the now-defined Pre-planted Branch stage; exact target-selection and event timing details remain OPEN, while Tree Index mutation recording is defined by D77. Shop UI and visual assets remain unapproved/owner-modeler-supplied. Bloodmoon Egg remains separate under D74 with details OPEN. | OWNER-APPROVED DESIGN APPROVAL 2026-12-28. Supersedes D40 and D58's earlier OPEN ordinary egg/pet boundaries only to the stated extent; no code, Config, UI, assets, save migration, runtime test or live release is implied. |
+| D75 | **Ordinary Egg Shop and pet system.** Approves six ordinary egg categories, independent personal hourly restock chances, all 30 ordinary pets, rarity assignments, hatch distributions, signature passives, bonus traits and two-passive calculations. The former price bands were based on the pre-D80 economy and are superseded by D80 pending recalculation; no current numerical egg price band is approved by D75 after D80. The exact fixed price for each egg remains OPEN. Each player has at most one personal pending stock unit per egg tier; stock persists until purchased and never expires. No shared shelf, paid restock or countdown pressure. Restock checks are independent per tier at server-UTC hourly checkpoints; offline missed checks use equivalent cumulative probability and grant at most one unit per tier. Uses existing Coins only; no second currency. Coin Developer Products make ordinary egg hatching a Paid Random Item: disclose stock and all final pet outcomes, use the same server-owned source for odds display and rolls, and gate with PolicyService/ArePaidRandomItemsRestricted. Restricted users are blocked; lookup failure fails closed. No direct Robux egg sale, paid pet-odds modifier, bonus reroll, paid restock, pet trade or paid hatch skip. Mutation passives target the Pre-planted Branch stage; exact target-selection and event timing details remain OPEN, while Tree Index mutation recording is defined by D77. Shop UI and visual assets remain unapproved/owner-modeler-supplied. Bloodmoon Egg remains separate under D74 with details OPEN. | OWNER-APPROVED DESIGN APPROVAL 2026-12-28. D80 later supersedes its six numerical price bands only; the content, stock and hatch rules remain active to the stated extent. |
+| D80 | **Biome tier-income ratio and dependent coin-price recalculation.** Each biome tier pays 10× the previous tier: Common Small base income is Tier 1–6 = 1 / 10 / 100 / 1,000 / 10,000 / 100,000 Coins per second. The top of the value range in biome N must exceed a typical Mythical in biome N+1: best Secret comparison ×40 vs ×35; a typical Secret does not automatically exceed the next biome's typical Mythical. D80's original Tree of Life Colossal reference ×53.1 used D64's fixed-Gigantic assumption; D77 supersedes fixed Gigantic, and D84 records the current rolled-size/Colossal-mutation comparison. Re-scale income-linked axe, plot-expansion and totem prices by `(10/125)^(tier−1)` to preserve the intended price-to-afford anchors. New prices are in §§5.4, 5.8 and 5.12. Speed Upgrade prices are not rescaled. The 9-quadrillion balance cap remains, but the model no longer predicts the cap is reached in normal late play. Egg price bands, Coin-pack worked examples and remaining pet-value calculations require recalculation under the new economy. | DELEGATED CALCULATION 2026-12-29 under the owner's full authority over economy values. Supersedes the former 125× tier ratio and dependent price schedules; does not alter the existing profile schema or runtime Config. The pre-D84 fixed-Gigantic Tree of Life comparison is superseded by D84. |
 
 D34–D38 remain active only to the extent not superseded: six fixed plots, six-player server target and owner/modeler asset ownership remain active; D37's repaired-GLB source selection is superseded and retired by D71. **D36 is partially superseded by D53 and D65:** D53 lifts the earlier shop-building deferral only for the four approved shop placements; D65 lifts the branch-machine and hauling-station deferral to the extent required for the first-session chop-to-plant path. D4's one-branch-machine-in-front-of-each-plot arrangement remains; the hauling station is to be placed on the opposite side of the corresponding Branch Converter. These assets are added to the owner/modeler schedule, not created or placed by ChatGPT. Shop interfaces remain NOT APPROVED. D38 continues to assign all visual asset creation/placement to the owner and appointed modelers. D21's egg/pet deferral is superseded by D40 only to the extent that Egg Shop is reopened and content is now OPEN for owner-led production; no egg/pet contents, pricing or acquisition method are invented here.
 
@@ -1022,7 +1009,7 @@ D34–D38 remain active only to the extent not superseded: six fixed plots, six-
 
 | Item | Current status | Boundary |
 |---|---|---|
-| Ordinary Egg Shop price bands, stock odds, 30-pet roster, hatch odds and passive design | APPROVED by D75 | Existing Coins only. One fixed price per band and implementation remain separate tasks. |
+| Ordinary Egg Shop stock odds, roster, hatch odds and passive design | APPROVED by D75; numerical price bands superseded by D80 | Existing Coins only. Recalculate the six price bands and select fixed prices before purchase configuration. |
 | Ordinary egg/pet implementation inputs | PARTLY OPEN | Bonus-trait selection weights among Quickened, Focused, Resonant and Lasting; max equipped pets; inventory/overflow; duplicate handling; hatch presentation/duration; and mutation-passive target/Index integration remain open. The approved PDF gives the chance of receiving any bonus trait but does not weight the four trait types. |
 | Paid-random disclosure and eligibility | REQUIRED before implementation | Coin packs supply the same Coins used for eggs. Disclose stock and hatch odds; PolicyService gate; restricted accounts blocked; lookup failure fails closed. |
 | Egg Shop UI and egg/pet assets | NOT APPROVED / owner-modeler work | Building placement is approved; interface/layout and all egg/pet visuals/models/animations remain owner/modeler-supplied. |
@@ -1056,7 +1043,7 @@ CR1–CR19 below record earlier reconciliations from v1.3 and remain historical.
 
 ### 12.4 Reconciliation register — 2026-12-28
 
-The detailed resolved/open register is maintained in [[02 Game/06 Decisions and Governance/Conflicts and Superseded]]. D75 resolves ordinary Egg Shop price bands, hourly stock chances, pet roster, hatch odds and passive design. Remaining implementation inputs and Bloodmoon open scope are summarized in §12.2.
+The detailed resolved/open register is maintained in [[02 Game/06 Decisions and Governance/Conflicts and Superseded]]. D75 resolves ordinary Egg Shop stock chances, pet roster, hatch odds and passive design; D80 supersedes its numerical egg price bands pending recalculation. Remaining implementation inputs and Bloodmoon open scope are summarized in §12.2.
 
 ## 13. Risks
 
@@ -1064,7 +1051,7 @@ The detailed resolved/open register is maintained in [[02 Game/06 Decisions and 
 |---|---|---|---|
 | R1 | Looks like a clone, weak hook | Lead with extraction and rare trees; renamed mutations | Low play-through rate |
 | R2 | Passive income makes play optional | Income grows through specimens, events, goals | Active players progress no faster |
-| R3 | Late-game sink gap | Accepted at launch; cosmetic coin shop in Phase 6 if coins pile up | Coins pile up |
+| R3 | Late-game sink gap | D80's revised economy model no longer predicts normal late play reaches the 9-quadrillion cap; retain sinks as a measured watch item, not as a confirmed live problem. | Post-D80 playtest/economy evidence shows sustained excess balances |
 | R4 | Number precision | Cap 9 quadrillion, short notation (D28) | Before Phase 3 |
 | R5 | Weak monetization value | Honest catalog, retune packs from data | Low conversion |
 | R6 | Pay-to-win perception | Deterministic sinks, training-only speed, small luck effect | Complaints |

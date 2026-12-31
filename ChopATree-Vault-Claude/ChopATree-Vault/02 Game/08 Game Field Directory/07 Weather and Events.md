@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
-updated: 2026-12-29
-authority: Master Guide v1.4; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74 and D77
+updated: 2026-12-31
+authority: Master Guide v1.5; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74, D77, D80 and D84
 ---
 
 # Field 07 — Weather and Events
@@ -28,7 +28,7 @@ The owner approved the existing mapping of weather to mutation identity and size
 | Midas Rain | Gilded | ×2 | APPROVED |
 | Thunderstorm | Stormbark | ×4 | APPROVED |
 
-Weather luck affects only the size roll made when a Pre-planted Branch is watered. It does not increase tree spawn rates, mutation chance, movement or combat. If another approved luck source is active, use the single highest applicable luck value; do not multiply weather luck by the paid Luck product. Branch Luck is finalized under D77: ×1.10 start; connected online profile-loaded time counts at 100%, offline time at 30% up to 8 cumulative hours per specimen; 9 active-equivalent hours cap; ceiling ×12.00 (about ×11.70 at 9 hours, D81). The highest applicable source only is used at watering: max(1.00, Branch Luck, weather, paid Luck, pet size luck).
+Weather luck affects only the size roll made when a Pre-planted Branch is watered. It does not increase tree spawn rates, mutation chance, movement or combat. Under D81, active paid Luck ×2 doubles natural Branch Luck before the final comparison; it does not act as a separate competing source and does not multiply weather luck. Branch Luck starts at ×1.10; connected online profile-loaded time counts at 100%, offline time at 30% up to 8 cumulative hours per specimen; active-equivalent time caps at 9 hours; Branch Luck caps at ×12.00 (about ×11.70 at 9 hours). At watering, use `max(1.00, paid-adjusted Branch Luck, weather luck, pet size-luck)`. Weather and pet sources remain competing inputs and do not multiply each other or the paid product.
 
 **Bloodmoon is intentionally absent from this ordinary-weather table.** Its event-owned weather mapping is recorded separately in §5: Crimson identity and ×7 size-luck reference. This is not a normal weather candidate or random five-minute roll.
 
@@ -175,11 +175,11 @@ The event expiration/abandonment timeout and behavior if an unfinished local ins
 
 ## 7. Other event and schedule boundaries
 
-Master Guide v1.4 records a 28-day season and a generic minimum 48-hour limited-event window (D29). The owner later questioned whether Seasons and Goals were actually intended launch features. Do not assume a season launches or create season resets/rewards from this one line. See [[12 Goals and Live Operations]] for the approval audit.
+An earlier Master Guide version records a 28-day season and a generic minimum 48-hour limited-event window (D29). The owner later questioned whether Seasons and Goals were actually intended launch features. Do not assume a season launches or create season resets/rewards from this one line. See [[12 Goals and Live Operations]] for the approval audit.
 
 ## 8. Sources and dependencies
 
-- Master Guide v1.4 S1, S18; §§5.6, 5.13, 8.4, 10.
+- Master Guide v1.5 S1, S18; §§5.6, 5.13, 8.4, 10; Decisions D80 and D84.
 - Decisions D15, D24-D26, D29, D48, D49 and D61-D63.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — source of the ordinary-weather strike model and existing weather-luck mapping.
 - [[02 Biomes]], [[03 Trees and Specimens]], [[04 Stump Extraction and Combat]], [[08 Totems]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]].

@@ -1,20 +1,20 @@
 ---
 title: Field Specification - Eggs and Pets
 tags: [game, field, eggs, pets, egg-shop, hatch, restock, bloodmoon]
-updated: 2026-12-29
-authority: Master Guide v1.4; Decisions D39-D40, D74-D77; owner-approved Pet Passive Design Research Draft v0.1
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D39-D40, D74-D77 and D80-D82; owner-approved Pet Passive Design Research Draft v0.1
 ---
 
 # Field 13 — Eggs and Pets
 
 > [!important] Current status
-> The six ordinary Egg Shop categories, coin-price bands, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. D77 finalizes Branch Luck and confirms that size is rolled once when the Watering Pot action is accepted. Pet size-luck passives use the highest-source-only rule alongside Branch Luck; pet mutation passives may target only live-server Pre-planted Branches and cannot mutate Growing trees. Exact target-selection priority among multiple eligible branches remains OPEN. This is design approval only; it does not prove the shop UI, assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
+> The six ordinary Egg Shop categories, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. D80 supersedes D75's numerical egg price bands pending recalculation under the 10× tier-income model. D77 finalizes Branch Luck and confirms that size is rolled once when the Watering Pot action is accepted. Pet size-luck passives use the highest-source-only rule alongside Branch Luck; pet mutation passives may target only live-server Pre-planted Branches and cannot mutate Growing trees. Exact target-selection priority among multiple eligible branches remains OPEN. This is design approval only; it does not prove the shop UI, assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
 
 ## 1. Ordinary Egg Shop catalogue, prices and restock
 
 The Egg Shop uses the existing **Coins** balance. No second currency, token, gem balance or egg-only wallet is created.
 
-| Egg | Egg tier | Approved price band (Coins) | Per-player stock chance per eligible hour | Mean wait while eligible |
+| Egg | Egg tier | Historical D75 price band (superseded by D80; Coins) | Per-player stock chance per eligible hour | Mean wait while eligible |
 |---|---|---:|---:|---:|
 | Wild | Common | 600–1,800 | 100% | 1 hour |
 | Enchanted | Uncommon | 75,000–225,000 | 60% | 1.67 hours |
@@ -23,11 +23,11 @@ The Egg Shop uses the existing **Coins** balance. No second currency, token, gem
 | Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 hours |
 | Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 hours |
 
-**Price calculation.** The egg tier maps to its corresponding biome/tree tier (t=1..6). Common Small reference income is `R(t)=10^(t-1)` Coins per second. The approved price band is 10–30 minutes of one matching-tier Common Small tree's passive income:
+**Historical D75 price calculation — superseded by D80.** The egg tier maps to its corresponding biome/tree tier (t=1..6). Common Small reference income remains `R(t)=10^(t-1)` Coins per second under D80. D75's 10–30-minute method is retained as the pricing basis, but the old numeric bands below are not current approved prices and must be recalculated:
 - Minimum = `R(t) × 60 × 10`.
 - Maximum = `R(t) × 60 × 30`.
 
-The price bands are approved. One exact fixed purchase price within each band must be selected before implementing fixed shop prices. A player's price must not randomly change between visits.
+The former D75 numerical price bands are superseded by D80. Recalculate the six bands under the post-D80 economy and select one fixed purchase price per band before enabling purchases. A player's price must not randomly change between visits.
 
 **Restock contract.**
 - Each egg tier has an independent per-player probability roll at each eligible hourly check. The chances do not sum to 100%; multiple tiers may stock in the same check.
@@ -131,7 +131,7 @@ Formula: `P(two passives) = P(Common)×0.002 + P(Rare)×0.005 + P(Legendary)×0.
 - Coin-income buffs affect the owner's planted-tree passive income only. They do not increase stump value, hauling rewards or Robux coin-pack grants. Pet coin effects count inside the existing per-tree ×40 modifier cap.
 - Speed buffs affect Speed Points earned from completed one-second haul intervals only. They do not directly change WalkSpeed, carrying speed or haul frequency.
 - Axe-damage buffs affect tree chopping only, not bat hits or player combat.
-- Size luck affects one eligible watering/size roll for a Pre-planted Branch. Base distribution: Small 80%, Medium 15%, Large 4.5%, Gigantic 0.5%. For effective luck `L`, use weights `[80, 15×L, 4.5×L, 0.5×L]`, then divide each weight by `(80 + 20×L)`. Only non-Small weights are multiplied. `L` is the single strongest applicable source: `max(1, Branch Luck, weather luck, active paid Luck ×2, pet size luck)`; sources never multiply. Branch Luck starts at ×1.10, counts connected online profile-loaded time at 100%, credits disconnected time at 30% up to 8 cumulative offline hours per specimen, caps active-equivalent time at 9 hours and caps at ×12.00 (about ×11.70 at 9 hours). The full continuous curve and examples are defined in Master Guide §5.6 / Field 05. The size roll occurs exactly once when the WaterBranch request is accepted and then stays locked. Pet examples: Dreamroot ×1.25, Moonpetal ×1.40, Fossil Crown ×1.75, Worldroot Guardian ×2.00 and Celestial Kirin ×3.14. Bloodmoon ×7 remains a higher candidate source when valid.
+- Size luck affects one eligible watering/size roll for a Pre-planted Branch. Base distribution: Small 80%, Medium 15%, Large 4.5%, Gigantic 0.5%. For effective luck `L`, use weights `[80, 15×L, 4.5×L, 0.5×L]`, then divide each weight by `(80 + 20×L)`. Only non-Small weights are multiplied. `L_branch_paid = 2 × Branch Luck` while paid Luck ×2 is active, otherwise `L_branch_paid = Branch Luck`. The effective size-luck value is `L = max(1, L_branch_paid, weather luck, pet size-luck)`. Paid Luck doubles natural Branch Luck; it is not a separate competing source. Weather and pet size-luck remain competing external sources and do not multiply each other or the paid product. Branch Luck starts at ×1.10, counts connected online profile-loaded time at 100%, credits disconnected time at 30% up to 8 cumulative offline hours per specimen, caps active-equivalent time at 9 hours and caps at ×12.00 (about ×11.70 at 9 hours). The full continuous curve and examples are defined in Master Guide §5.6 / Field 05. The size roll occurs exactly once when the WaterBranch request is accepted and then stays locked. Pet examples: Dreamroot ×1.25, Moonpetal ×1.40, Fossil Crown ×1.75, Worldroot Guardian ×2.00 and Celestial Kirin ×3.14. Bloodmoon ×7 remains a higher candidate source when valid.
 
 ### 5A. Time-based pet passive balance (D82)
 
@@ -240,14 +240,14 @@ The Bloodmoon Egg remains separate from the six ordinary eggs. Its own price/cur
 
 ## 9. Sources and approval trail
 
-- Master Guide v1.4 §§5.2–5.3, 6.3–6.5, 8.7 and 12.
+- Master Guide v1.5 §§5.2–5.5, 6.3–6.5, 8.7 and 12; Decisions D80-D82.
 - Decisions D39–D40, D74 and D75.
 - Pet Passive Design Research Draft v0.1, approved by the owner after review.
 - Roblox Creator Hub paid random item guidelines: https://create.roblox.com/docs/production/monetization/paid-random-items.
 
 ## 10. D77 proposal — pet slots and egg incubation (PENDING OWNER APPROVAL)
 
-> **Status:** Proposal submitted 2026-12-28. This section is not active design authority. D75 remains the active approved pet/egg specification until the owner explicitly approves a D77 decision. No Config, code, save schema, UI, assets or live settings are changed by this proposal.
+> **Status:** Proposal submitted 2026-12-28; not active design authority. Its numerical price calculations use the pre-D80 125× tier-income schedule and are historical only. D80 explicitly returns pet-value calculations for re-derivation; no current pet-equip prices are approved by this proposal. No Config, code, save schema, UI, assets or live settings are changed by this proposal.
 
 ### 10.1 Owner-confirmed constraints and proposed inventory behavior
 
@@ -272,11 +272,11 @@ Add a **Pet Equip Upgrade** section within the existing Equipment Shop. This is 
 
 **Calculation basis.** Use the existing plot's eight starting tree positions and the approved Common Small income reference R(t)=10^(t−1) Coins/second. Proposed price = 8 × R(t) × 60 × target minutes.
 
-- Slot 4: Tier 2 benchmark, 4 minutes: 8 × 125 × 240 = 240,000.
-- Slot 5: Tier 3 benchmark, 6 minutes: 8 × 15,625 × 360 = 45,000,000.
-- Slot 6: Tier 4 benchmark, 6 minutes: 8 × 1,953,125 × 360 = 5,625,000,000.
+- Slot 4: Historical pre-D80 Tier 2 benchmark, 4 minutes: 8 × 125 × 240 = 240,000.
+- Slot 5: Historical pre-D80 Tier 3 benchmark, 6 minutes: 8 × 15,625 × 360 = 45,000,000.
+- Slot 6: Historical pre-D80 Tier 4 benchmark, 6 minutes: 8 × 1,953,125 × 360 = 5,625,000,000.
 
-The tier is a pricing benchmark only, not an axe unlock requirement. These are fixed one-time Coin prices if approved; no Robux purchase or second currency is proposed. The method follows the D70 plot-expansion approach of pricing a permanent capacity upgrade against a conservative eight-tree Common Small income benchmark. Actual affordability must be checked through economy simulation and playtests before launch.
+These proposed prices are historical and are not approved for implementation. Re-derive the prices and test their affordability under D80 before the proposal can be reconsidered. The tier remains a pricing benchmark only, not an axe unlock requirement; no Robux purchase or second currency is proposed.
 
 **Server-size implication.** Six players × six equipped pets means up to **36 active pet followers** in one server. This is a capacity ceiling, not proof of mobile performance. Local rendering, distance culling and real-device profiling remain required.
 

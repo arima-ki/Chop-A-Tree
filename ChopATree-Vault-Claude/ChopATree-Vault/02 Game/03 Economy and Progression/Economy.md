@@ -4,14 +4,14 @@ tags:
   - game
   - economy
 created: 2026-12-12
-updated: 2026-12-28
-authority: Nugget Concept Master Guide v1.4; owner decisions D39-D75
+updated: 2026-12-31
+authority: Nugget Concept Master Guide v1.5; owner decisions D39-D89; D80 economy recalculation
 ---
 
 # Economy and Progression
 
 > [!important] Current authority
-> [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.4]] is the sole design authority. Prices and formulas below distinguish owner-approved final values from OPEN data and proposals. A price is not approved merely because it appears in an old table.
+> [[02 Game/00 Overview/Nugget Concept Master Guide|Nugget Concept Master Guide v1.5]] is the sole design authority. Prices and formulas below distinguish owner-approved final values from OPEN data and proposals. A price is not approved merely because it appears in an old table.
 
 ## 1. Economy principles
 
@@ -30,12 +30,12 @@ All axes are bought with coins only. There are no additional unlock requirements
 |---:|---|---:|---:|---|
 | 1 | Basic | 10 | Free | FINAL |
 | 2 | Stone | 30 | 2,000 coins | FINAL |
-| 3 | Arcane | 90 | 970,000 coins | FINAL |
-| 4 | Obsidian | 270 | 7.3 billion coins | FINAL |
-| 5 | Supreme | 810 | 9.7 trillion coins | FINAL |
-| 6 | Amber | 2,430 | 2.3 quadrillion coins | FINAL |
+| 3 | Arcane | 90 | 77,600 coins | FINAL (D80) |
+| 4 | Obsidian | 270 | 46,720,000 coins | FINAL (D80) |
+| 5 | Supreme | 810 | 4,966,400,000 coins | FINAL (D80) |
+| 6 | Amber | 2,430 | 94,208,000,000 coins | FINAL (D80) |
 
-These are the approved prices for the Axe Shop's eventual live implementation. The shop UI is not approved.
+D80 re-scales these income-linked axe prices from the prior 125× tier model to the 10× model while preserving intended time-to-afford. Damage and the Free Basic axe are unchanged. The shop UI is not approved.
 
 ## 3. Hauling Station / permanent speed progression — FINAL / APPROVED (D51)
 
@@ -90,7 +90,7 @@ EffectiveModifier = min(40, rarity × size × mutation product × (1 + applicabl
 
 Celestial is not an ordinary mutation-matrix row. It is exclusive to Colossal event specimens. D64 defines six biome-native Colossal base-income multipliers: ×3.00, ×3.25, ×3.50, ×3.75, ×4.00 and ×4.25 from Mossroot through Seraph Haven. Under D77 and D84, a Colossal specimen rolls size once at watering (Small through Gigantic, the same table as ordinary trees) and uses Celestial ×2.50. Its mutation product uses the Secret column of the mutation matrix, and the complete Colossal modifier is capped at ×80 (D84). Totem bonuses stay excluded (D64).
 
-Tree of Life uses Seraph Haven's Common Small base rate (10^5 = 100,000 coins/second). Its expected value before extra mutations is ×17.06 at the 9-hour Branch Luck cap, about **1.71 million coins/second**. With one Secret-column Stormbark strike it reaches the ×80 Colossal ceiling, about **8.0 million coins/second**. These are endgame values and must be included in the coin-cap simulation before release.
+Tree of Life uses Heaven's Garden's Common Small base rate (10^5 = 100,000 coins/second). Its expected value before extra mutations is ×17.06 at the 9-hour Branch Luck cap, about **1.71 million coins/second**. With one Secret-column Stormbark strike it reaches the ×80 Colossal ceiling, about **8.0 million coins/second**. These are endgame values and must be included in the coin-cap simulation before release.
 
 Weather luck is a separate size-roll input and does not multiply mutation income.
 
@@ -101,11 +101,11 @@ Totems are hidden in their matching biome and purchased with coins at their disc
 | Biome tier | Totem | Price | Matching-tree income bonus | Purchase cooldown | Offline extension |
 |---:|---|---:|---:|---:|---:|
 | 1 | Mossroot Idol | 8,600 | +20% | 2 hours | — |
-| 2 | Emberleaf Pillar | 2.4 million | +30% | 3 hours | — |
-| 3 | Sunscar Obelisk | 610 million | +45% | 4 hours | — |
-| 4 | Glimmervault Spire | 130 billion | +60% | 6 hours | — |
-| 5 | Moonwhisper Shrine | 25 trillion | +80% | 8 hours | +1 hour |
-| 6 | Seraph Crown | 4 quadrillion | +100% | 12 hours | +2 hours |
+| 2 | Emberleaf Pillar | 192,000 | +30% | 3 hours | — |
+| 3 | Sunscar Obelisk | 3,904,000 | +45% | 4 hours | — |
+| 4 | Glimmervault Spire | 66,560,000 | +60% | 6 hours | — |
+| 5 | Moonwhisper Shrine | 1,024,000,000 | +80% | 8 hours | +1 hour |
+| 6 | Seraph Crown | 13,107,200,000 | +100% | 12 hours | +2 hours |
 
 Each copy may affect up to six matching-tier planted trees in the owner's plot, within its configured coverage radius. A tree receives the matching-tier bonus once even if two copies overlap. Offline extensions do not stack: only the highest owned extension applies, giving a maximum 10-hour offline window (8-hour base + 2-hour extension).
 
@@ -119,9 +119,9 @@ grantCoins = max(600 × packRobux, floor(currentTotalPassiveIncomePerSecond × 3
 
 The server samples current total passive income when the receipt is processed. That snapshot includes the income of planted trees after approved rarity, size, mutation and applicable totem modifiers. The client never supplies the income or grant amount.
 
-At 322,000 coins per second:
+**Historical pre-D80 worked example — not a current payout reference.** The former 322,000-coins/second snapshot was based on the 125× tier-income model. D80 leaves the D52 formula, Robux price points and minimum grants unchanged, but requires worked examples to be re-derived under the 10× tier economy.
 
-| Pack price | Income basis | Grant at 322,000 coins/s | Minimum grant |
+| Pack price | Historical income basis | Historical grant at 322,000 coins/s | Minimum grant |
 |---:|---:|---:|---:|
 | 50 Robux | 1.5 h | 1,738,800,000 | 30,000 |
 | 100 Robux | 3 h | 3,477,600,000 | 60,000 |
@@ -133,11 +133,11 @@ Whole-coin grants round down. The minimum is 600 coins per Robux. If a paid gran
 
 **Approval boundary:** D52 finalizes the design formula and remainder rule. It does not create Product IDs, approve purchase UI/configuration, activate live grants or authorize a live purchase test.
 
-## 6C. Ordinary Egg Shop — APPROVED (D75)
+## 6C. Ordinary Egg Shop — APPROVED CONTENT; PRICE BANDS PENDING D80 RECALCULATION
 
 The ordinary Egg Shop uses the existing Coins wallet; no additional currency is created.
 
-| Egg | Egg tier | Approved price band (Coins) | Per-player stock chance/hour | Mean wait |
+| Egg | Egg tier | Historical D75 price band (superseded by D80; Coins) | Per-player stock chance/hour | Mean wait |
 |---|---|---:|---:|---:|
 | Wild | Common | 600–1,800 | 100% | 1.00 h |
 | Enchanted | Uncommon | 75,000–225,000 | 60% | 1.67 h |
@@ -146,7 +146,7 @@ The ordinary Egg Shop uses the existing Coins wallet; no additional currency is 
 | Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 h |
 | Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 h |
 
-Each price band is 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=10^(t-1)` Coins/second. One exact fixed purchase price within each approved band remains unselected.
+D75's price-band method used 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=10^(t-1)` Coins/second. D80 supersedes the old numerical bands after changing the tier ratio to 10×; the recalculated bands and one exact fixed price per egg remain OPEN.
 
 Each tier has independent server-UTC hourly checks only while the player's own stock is empty. A successful check grants one unit; at most one pending unit per tier per player. Stock is saved and never expires or depends on another player's activity. After purchase, the tier is eligible again at the next UTC hour checkpoint. Missed offline checks use `1-(1-p)^n`, granting at most one pending unit for that tier. No paid restock, paid reroll, extra paid stock slot or countdown pressure is approved.
 
@@ -190,13 +190,13 @@ This answers where the current item and price information lives:
 
 | Shop / item category | Source location | Current approval state |
 |---|---|---|
-| Axe Shop — six axes | This file §2; Master Guide v1.4 §5.8 | Prices final/approved; UI not approved |
-| Speed Multiplier Shop — integrated six-level speed progression | This file §3; Master Guide v1.4 §5.9 | Six-level table and formulas APPROVED; shop interface/activation still gated |
-| Equipment Shop | Content Registry and Master Guide v1.4 §5.13 | Placement approved; contents and prices need owner review. Totems removed from this shop |
-| Egg Shop — six ordinary eggs and pets | Field 13; Master Guide v1.4 §8.7 | D75 approves price bands, personal stock chances, all 30 pets, hatch odds and passives; exact fixed price selection within each band and UI remain open |
-| Hidden biome totems | This file §5; Master Guide v1.4 §5.12 | Price/effect/cooldown/ownership values APPROVED; physical spatial validation UNVERIFIED |
-| Robux coin packs | This file §6; Master Guide v1.4 §6.1/§6.4 | Formula, minimum and pending-remainder design APPROVED by D52; product integration remains gated |
-| Paid speed products | Master Guide v1.4 §6.2 | D51 effect interaction APPROVED; product creation/activation remains gated |
+| Axe Shop — six axes | This file §2; Master Guide v1.5 §5.8 | D80 prices final/approved; UI not approved |
+| Speed Multiplier Shop — integrated six-level speed progression | This file §3; Master Guide v1.5 §5.9 | Six-level table and formulas APPROVED; D80 does not rescale Speed Upgrade prices; shop interface/activation still gated |
+| Equipment Shop | Content Registry and Master Guide v1.5 §5.13 | Placement approved; contents and prices need owner review. Totems removed from this shop |
+| Egg Shop — six ordinary eggs and pets | Field 13; Master Guide v1.5 §8.7 | D75 stock, roster, hatch odds and passive rules remain approved; D80 supersedes numerical price bands pending recalculation; UI remains unapproved |
+| Hidden biome totems | This file §5; Master Guide v1.5 §5.12 | D80 prices and D45 effects/cooldowns/ownership APPROVED; physical spatial validation UNVERIFIED |
+| Robux coin packs | This file §6; Master Guide v1.5 §6.1/§6.4 | D52 formula, minimum and pending-remainder design APPROVED; D80 worked examples require recalculation; product integration remains gated |
+| Paid speed products | Master Guide v1.5 §6.2 | D51 effect interaction APPROVED; product creation/activation remains gated |
 
 The four shop building placements are approved. Their interfaces/windows are not approved. The server purchase-processing capability is approved, but only explicitly approved catalogs/prices may be implemented.
 
@@ -220,7 +220,7 @@ Do not infer or invent these from older tables:
 
 The original 2026-12-25 calculation-first Economy Engineering assignment remains **NOT ACCEPTED and PAUSED**, not cancelled. The owner later directed the isolated Phase 0 backend service sequence on 2026-12-27; those services were saved in test-place version 75 and are recorded in the Phase 1 service evidence report. The current owner priority is to synchronize the specifications first. No economy model acceptance, new product implementation, production Config update, live grant, purchase, publishing or production data operation is authorized by this work-order note.
 
-Continue to use this file and Master Guide v1.4 as the source for approved economy formulas. Preserve historical model/test reports as historical evidence. Any result based on the former uniform D58 tree-spawn percentages is superseded for spawn-wait and per-biome spawn simulation; do not treat it as current per-biome balance evidence until D62's exact delay and probability rows are approved.
+Continue to use this file and Master Guide v1.5 as the source for approved economy formulas. Under D80, the active base-income progression is 10× per tier and the new axe/totem prices in §§2 and 5 are authoritative. The older egg bands and coin-pack example values are historical pending recalculation. Preserve historical model/test reports as historical evidence. Any result based on the former uniform D58 tree-spawn percentages is superseded for spawn-wait and per-biome spawn simulation; do not treat it as current per-biome balance evidence until D62's exact delay and probability rows are approved.
 
 The Master Guide's 8-hour base offline cap plus approved totem extensions is distinct from the coin-pack income-hours in D52. They must not be conflated. A separate owner-approved work order is required to resume model synchronization/acceptance or implement economy configuration.
 
@@ -231,7 +231,7 @@ The Master Guide's 8-hour base offline cap plus approved totem extensions is dis
 
 Original 2026-12-25 assignment:
 - Complete the mathematical economy foundation before implementing the remaining gameplay systems. This was a calculation, documentation and simulation assignment, not a change to the active design authority.
-- Use Master Guide v1.4 and this note as the governing design sources; do not guess missing values.
+- Use the then-current Master Guide version and this note as the governing sources for that historical 2026-12-25 assignment; it does not override D80 or current Master Guide v1.5.
 - Record formulas, units, worked examples, bounds, interactions, rounding, assumptions and simulation evidence.
 - The assignment prohibited Roblox scripts, Config edits, services, UI, asset changes, Rustudio place changes, publishing, product IDs, purchases and production data operations while it was active.
 - The Master Guide's 8-hour base offline cap plus approved totem extensions is distinct from D52 coin-pack income-hours.

@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Biomes
 tags: [game, field, biomes, progression, trees]
-updated: 2026-12-29
-authority: Master Guide v1.4; Decisions D34-D38, D58-D64, D68, D71 and D78
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D34-D38, D58-D64, D68, D71, D78 and D80
 ---
 
 # Field 02 — Biomes
@@ -62,7 +62,8 @@ For biome tier t, where t is 1 through 6:
 
 - Tree HP: **50 × 3^(t − 1)**.
 - Tier 1 Common Small base income: **1 coin/second**.
-- Common Small base income by tier: **10^(t − 1) coins/second**.
+- Common Small base income by tier under D80: **10^(t − 1) coins/second** (Tier 1–6: 1, 10, 100, 1,000, 10,000 and 100,000).
+- D80's cross-biome value rule compares the top of biome N's value range with a typical Mythical in biome N+1; it does not mean every Secret beats the next biome's Mythical.
 
 Rarity, size, mutations, effective axe tier and totem bonuses are applied separately in [[03 Trees and Specimens]] and [[05 Plots and Growth]].
 
@@ -114,7 +115,7 @@ Weather may affect the size roll of a fresh seed; this is not the same as a tree
 
 ## 9. Sources and dependencies
 
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§3, 5.5, 8.1.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.5]] §§3, 5.5, 8.1.
 - [[02 Game/01 World and Content/Content Registry|Content Registry]] — species names and content status.
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D34–D38 and D58–D64.
 - [[01 World Foundation]], [[03 Trees and Specimens]], [[07 Weather and Events]], [[08 Totems]].

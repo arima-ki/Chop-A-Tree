@@ -1,8 +1,8 @@
 ---
 title: Field Specification - UX, Analytics and Mobile Performance
 tags: [game, field, ux, mobile, performance, analytics, accessibility]
-updated: 2026-12-29
-authority: Master Guide v1.4; Decisions D13, D32-D33, D44, D65-D67, D77; supporting UX and Economy Values records
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D13, D32-D33, D44, D65-D67, D77 and D80; supporting UX and economy records
 ---
 
 # Field 15 — UX, Analytics and Mobile Performance
@@ -303,6 +303,6 @@ The list is an approved design allowlist. Pet events must not be emitted for inv
 
 ## 12. Sources and dependencies
 
-- Master Guide v1.4 §§7.6, 8.6, 9.
+- Master Guide v1.5 §§7.6, 8.6, 9; Decision D80 for current coin-economy values.
 - Decisions D13, D32-D33 and D44.
 - [[02 Game/04 Collection and Player UI/UX and Feel|UX and Feel]], [[02 Game/04 Collection and Player UI/Tree Index, Pet Index and HUD Specification|Tree Index, Pet Index and HUD Specification]], [[14 Data, Remotes, Persistence and Security]], and the relevant gameplay fields.

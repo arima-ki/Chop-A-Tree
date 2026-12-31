@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Stump Extraction and Combat
 tags: [game, field, stump, chopping, combat, theft]
-updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D41-D43, D57, D60-D65
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D41-D43, D57, D60-D65
 ---
 
 # Field 04 — Stump Extraction and Combat
@@ -194,7 +194,7 @@ Tap-chop timing is approved for a later phase after the core is stable. Any impl
 
 ## 10. Sources and dependencies
 
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] S3–S6 and S18; §§5.6, 5.7, 5.13.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.5]] S3–S6 and S18; §§5.6, 5.7, 5.13.
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D41–D43, D57 and D60-D62.
 - Owner approvals 2026-12-27: Legendary stump = 30 seconds at all biome tiers (D60); tree-slot vacancy clock starts immediately at chop and is independent of stump handling (D62); Colossal specimen drops 1–2 meters in front of the highest-damage eligible connected contributor and remains contestable (D61).
 - [[03 Trees and Specimens]], [[07 Weather and Events]], [[11 Index and Showcase]], [[14 Data, Remotes, Persistence and Security]].

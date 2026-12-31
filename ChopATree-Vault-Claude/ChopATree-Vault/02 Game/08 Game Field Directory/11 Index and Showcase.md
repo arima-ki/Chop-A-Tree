@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Index and Leaderboards
 tags: [game, field, index, collection, leaderboards]
-updated: 2026-12-27
-authority: Master Guide v1.4; Decisions D32-D33, D46-D47, D65-D67; later owner clarifications
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D32-D33, D46-D47, D65-D67, D80; later owner clarifications
 ---
 
 # Field 11 — Index and Leaderboards
@@ -169,6 +169,6 @@ Do not build shop interfaces from this Index approval. Shop UI remains separatel
 
 ## 9. Sources and dependencies
 
-- Master Guide v1.4 S16–S17; §§5.6 and 8.5–8.7.
+- Master Guide v1.5 S16–S17; §§5.6 and 8.5–8.7; Decision D80 for the active tier-income base.
 - Decisions D32, D33, D46, D47 and D65.
 - [[03 Trees and Specimens]], [[04 Stump Extraction and Combat]], [[09 Shops and Coin Economy]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]], [[15 UX, Analytics and Mobile Performance]].

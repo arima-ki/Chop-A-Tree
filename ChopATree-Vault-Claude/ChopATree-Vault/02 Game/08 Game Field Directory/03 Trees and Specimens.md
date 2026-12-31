@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Trees and Specimens
 tags: [game, field, trees, specimens, rarity, mutations]
-updated: 2026-12-29
-authority: Master Guide v1.4; Decisions D39, D49, D56-D64, D68 and D71
+updated: 2026-12-31
+authority: Master Guide v1.5; Decisions D39, D49, D56-D64, D68, D71, D78 and D80
 ---
 
 # Field 03 — Trees and Specimens
@@ -75,7 +75,8 @@ Colossal event health and intended fight duration remain **OPEN** for a separate
 
 For biome tier t from 1 to 6:
 
-- Common Small base income rate: **R(t) = 10^(t − 1)** coins per second.
+- Common Small base income rate under D80: **R(t) = 10^(t − 1)** coins per second (Tier 1–6: 1, 10, 100, 1,000, 10,000 and 100,000).
+- D80's cross-biome comparison is a top-of-range rule: a best Secret or Colossal from biome N exceeds a typical Mythical in biome N+1; it does not claim that every Secret does.
 - Base tree HP: **HP(t) = 50 × 3^(t − 1)**.
 - Axe damage by axe tier a: **Damage(a) = 10 × 3^(a − 1)**.
 - Standard swing cooldown: **0.6 seconds**, unless a separately approved server latency-tolerance rule changes validation behavior.
@@ -190,7 +191,7 @@ The Tree Index detail panel is a different UI surface: it shows species name, de
 
 ## 10. Sources and dependencies
 
-- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.4]] §§4 (S2, S10, S15, S18), 5.3, 5.5–5.7, 8.1–8.5.
+- [[02 Game/00 Overview/Nugget Concept Master Guide|Master Guide v1.5]] §§4 (S2, S10, S15, S18), 5.3, 5.5–5.7, 8.1–8.5.
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D39, D49 and D56-D64.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — supporting calculation record; do not use its superseded Bloodmoon ordinary-weather status.
 - [[02 Biomes]], [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[07 Weather and Events]], [[11 Index and Showcase]].
