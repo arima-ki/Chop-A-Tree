@@ -12,6 +12,7 @@ require(server.Loader).boot({
 	server.TreeService,
 	server.ChopService,
 	server.CarryService,
+	server.BranchConverterService,
 	server.BatService,
 	server.IncomeService,
 	server.PlantingService,
