@@ -228,7 +228,7 @@ function IncomeService.calculatePlotIncome(profile: any, player: any?): (number,
 
 	for _, plantedRecord in ipairs(profile.plot.planted) do
 		-- D77: only committed Growing specimens generate passive income.
-		if type(plantedRecord) == "table" and plantedRecord.Stage == "Growing" then
+		if type(plantedRecord) == "table" and plantedRecord.Stage == "Growing" and plantedRecord.GrowingCommitPending ~= true then
 			local totemBonus = 0
 			if player ~= nil then
 				local ok, provided = pcall(totemBonusProvider, player, plantedRecord, profile)

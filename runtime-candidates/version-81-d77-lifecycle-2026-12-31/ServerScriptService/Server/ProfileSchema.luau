@@ -259,6 +259,9 @@ local checks: { [string]: (value: any) -> () } = {
 					invalid("plot.planted.PrePlanted (size must not be rolled before watering)")
 				end
 			elseif record.Stage == "Watering" then
+				if record.size ~= nil or record.sizeMultiplier ~= nil or record.GrowingStartedAtUnix ~= nil or record.GrowingCommitPending ~= nil then
+					invalid("plot.planted.Watering (size/growth cannot precede Growing save)")
+				end
 				expectTable(record.Watering, "plot.planted.Watering")
 				if not isWhole(record.Watering.AcceptedAtUnix, 0, math.huge)
 					or not isNumber(record.Watering.LockedLuckValue, 1, math.huge)
@@ -272,6 +275,9 @@ local checks: { [string]: (value: any) -> () } = {
 			else
 				if not isWhole(record.GrowingStartedAtUnix, 0, math.huge) then
 					invalid("plot.planted.GrowingStartedAtUnix")
+				end
+				if record.GrowingCommitPending ~= nil and record.GrowingCommitPending ~= true then
+					invalid("plot.planted.GrowingCommitPending")
 				end
 				local expectedMultiplier = ({ Small = 1, Medium = 1.5, Large = 2.5, Gigantic = 5 })[record.size]
 				if expectedMultiplier == nil or record.sizeMultiplier ~= expectedMultiplier then

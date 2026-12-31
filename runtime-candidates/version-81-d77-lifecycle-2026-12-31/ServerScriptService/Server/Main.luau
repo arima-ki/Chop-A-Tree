@@ -6,6 +6,7 @@ require(server.Loader).boot({
 	server.PlotService,
 	server.Data,
 	server.BranchLuckService,
+	server.WateringService,
 	server.Analytics,
 	server.ReceiptService,
 	server.TreeService,

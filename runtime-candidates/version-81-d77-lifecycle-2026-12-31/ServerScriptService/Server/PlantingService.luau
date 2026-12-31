@@ -637,7 +637,8 @@ local function confirmPendingRecovery(player: Player): boolean
 			local expected = type(record) == "table" and expectedById[record.id] or nil
 			if expected ~= nil and record.Stage == "Growing" and record.size == expected.size
 				and record.sizeMultiplier == expected.sizeMultiplier
-				and record.GrowingStartedAtUnix == expected.GrowingStartedAtUnix then
+				and record.GrowingStartedAtUnix == expected.GrowingStartedAtUnix
+				and record.GrowingCommitPending == true then
 				found[record.id] = true
 			end
 		end
@@ -645,6 +646,13 @@ local function confirmPendingRecovery(player: Player): boolean
 		return true
 	end)
 	if confirmed then
+		for _, expected in ipairs(pending) do
+			for _, record in ipairs(profile.plot.planted) do
+				if record.id == expected.id and record.Stage == "Growing" and record.GrowingCommitPending == true then
+					record.GrowingCommitPending = nil
+				end
+			end
+		end
 		pendingRecovery[player] = nil
 		return true
 	end
@@ -657,19 +665,22 @@ local function recoverWateringRecords(player: Player, profile: any)
 	local known = {}
 	for _, item in ipairs(pending) do known[item.id] = true end
 	for _, record in ipairs(profile.plot.planted) do
-		if type(record) == "table" and record.Stage == "Watering" then
+		if type(record) == "table" and (record.Stage == "Watering" or (record.Stage == "Growing" and record.GrowingCommitPending == true)) then
 			local definition = BranchLuckService.getSizeDefinition(record.Watering and record.Watering.RolledSize)
 			if definition == nil or type(record.Watering) ~= "table"
 				or not isWhole(record.Watering.AcceptedAtUnix, 0, math.huge) then
-				warn("[PlantingService] Watering recovery lacks a valid stored roll; keeping the record locked")
+				warn("[PlantingService] Watering/Growing recovery lacks a valid stored roll; keeping the record locked")
 				return false
 			end
 			if not known[record.id] then
 				-- The durable Watering result is authoritative. No RNG and no full-reel replay.
-				record.Stage = "Growing"
-				record.size = definition.name
-				record.sizeMultiplier = definition.multiplier
-				record.GrowingStartedAtUnix = os.time()
+				if record.Stage == "Watering" then
+					record.Stage = "Growing"
+					record.size = definition.name
+					record.sizeMultiplier = definition.multiplier
+					record.GrowingStartedAtUnix = os.time()
+					record.GrowingCommitPending = true
+				end
 				table.insert(pending, {
 					id = record.id,
 					size = definition.name,

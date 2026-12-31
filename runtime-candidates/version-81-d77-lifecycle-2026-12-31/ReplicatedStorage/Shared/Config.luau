@@ -49,6 +49,7 @@ local Config = {
 		PickupStump = { count = 4, per = 1 },
 		ConvertAll = { count = 1, per = 1 },
 		PlantSeed = { count = 4, per = 1 },
+		WaterSeed = { count = 2, per = 1 },
 		DestroyTree = { count = 2, per = 1 },
 		StartTraining = { count = 1, per = 1 },
 		StopTraining = { count = 1, per = 1 },

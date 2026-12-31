@@ -78,6 +78,7 @@ return function(TestKit: any)
 			{ id = "waiting-branch", Stage = "PrePlanted", biomeTier = 1, rarity = "Common", mutations = {} },
 			{ id = "watering-branch", Stage = "Watering", biomeTier = 1, rarity = "Common", size = "Gigantic", mutations = {} },
 			{ id = "growing-tree", Stage = "Growing", biomeTier = 1, rarity = "Common", size = "Small", mutations = {} },
+			{ id = "pending-tree", Stage = "Growing", GrowingCommitPending = true, biomeTier = 1, rarity = "Common", size = "Gigantic", mutations = {} },
 		} },
 	}
 	local stageRate, stageTrees = IncomeService.calculatePlotIncome(stageProfile)
@@ -86,6 +87,7 @@ return function(TestKit: any)
 		"only Growing specimens earn passive income; PrePlanted and Watering are excluded",
 		stageRate == 1 and stageTrees["growing-tree"] == 1
 			and stageTrees["waiting-branch"] == nil and stageTrees["watering-branch"] == nil
+			and stageTrees["pending-tree"] == nil
 	)
 
 	local mutationResult = IncomeService.calculateTreeIncome({

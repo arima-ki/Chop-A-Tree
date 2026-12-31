@@ -1,0 +1,183 @@
+--!strict
+-- D77 Watering transaction tests using temporary instances and isolated fake profile data.
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local WateringService = require(script.Parent.Parent.WateringService)
+
+local function makeCharacter(): Model
+	local character = Instance.new("Model")
+	character.Name = "__WateringTestCharacter"
+	local humanoid = Instance.new("Humanoid")
+	humanoid.Parent = character
+	local root = Instance.new("Part")
+	root.Name = "HumanoidRootPart"
+	root.Anchored = true
+	root.CanCollide = false
+	root.Position = Vector3.new(0, 3, 0)
+	root.Parent = character
+	character.PrimaryPart = root
+	character.Parent = Workspace
+	return character
+end
+
+local function makePlot(): Model
+	local plot = Instance.new("Model")
+	plot.Name = "__WateringTestPlot"
+	local ground = Instance.new("Part")
+	ground.Name = "Ground"
+	ground.Anchored = true
+	ground.Size = Vector3.new(40, 1, 40)
+	ground.Parent = plot
+	plot.PrimaryPart = ground
+	plot.Parent = Workspace
+	return plot
+end
+
+local function makeBranch(id: string, userId: number, plotId: string): Model
+	local folder = Workspace:FindFirstChild("PlantedTrees")
+	if folder == nil then
+		folder = Instance.new("Folder")
+		folder.Name = "PlantedTrees"
+		folder.Parent = Workspace
+	end
+	local model = Instance.new("Model")
+	model.Name = "__WateringTestBranch_" .. id
+	local root = Instance.new("Part")
+	root.Name = "BranchRoot"
+	root.Anchored = true
+	root.Position = Vector3.new(0, 2, 0)
+	root.Parent = model
+	model.PrimaryPart = root
+	model:SetAttribute("PlantedSpecimenId", id)
+	model:SetAttribute("OwnerUserId", userId)
+	model:SetAttribute("PlotId", plotId)
+	model:SetAttribute("PrePlantedBranch", true)
+	model.Parent = folder
+	return model
+end
+
+return function(TestKit: any)
+	TestKit.module("Watering")
+	WateringService._test.reset()
+
+	local plot = makePlot()
+	local character = makeCharacter()
+	local player = { Parent = Players, UserId = 44101, Name = "WateringTestPlayer", Character = character }
+	local first = {
+		id = "watering-specimen-001",
+		speciesName = "Moss Oak",
+		rarity = "Common",
+		biomeTier = 1,
+		Stage = "PrePlanted",
+		SeedLuck = { OnlineSeconds = 0, OfflineSecondsCredited = 0, LastCheckpointAtUnix = os.time() },
+		mutations = {},
+		position = { x = 0, y = 2, z = 0 },
+		yawDegrees = 0,
+		plantedAt = os.time(),
+		plotId = "Plot_01",
+	}
+	local second = {
+		id = "watering-specimen-ambiguous",
+		speciesName = "Moss Oak",
+		rarity = "Common",
+		biomeTier = 1,
+		Stage = "PrePlanted",
+		SeedLuck = { OnlineSeconds = 0, OfflineSecondsCredited = 0, LastCheckpointAtUnix = os.time() },
+		mutations = {},
+		position = { x = 3, y = 2, z = 0 },
+		yawDegrees = 0,
+		plantedAt = os.time(),
+		plotId = "Plot_01",
+	}
+	local profile = {
+		wateringPot = true,
+		luckBoost = { tier = 0, remaining = 0 },
+		ownedAxes = { ["1"] = true },
+		coins = 0,
+		plot = { expansion = 0, planted = { first, second }, totems = {} },
+	}
+	local branchA = makeBranch(first.id, player.UserId, "Plot_01")
+	local branchB = makeBranch(second.id, player.UserId, "Plot_01")
+	local rollCount = 0
+	local allowSave = true
+	local delayed = {}
+
+	WateringService._test.setDataProvider(function(candidate)
+		return if candidate == player then profile else nil
+	end)
+	WateringService._test.setPlotProvider({
+		getPlotId = function(candidate) return if candidate == player then "Plot_01" else nil end,
+		isOwner = function(candidate, id) return candidate == player and id == "Plot_01" end,
+		getPlotModel = function(candidate) return if candidate == player then plot else nil end,
+	})
+	WateringService._test.setPotValidator(function(candidate) return candidate == player end)
+	WateringService._test.setReachOverride(20)
+	WateringService._test.setModelProvider(function(id)
+		if id == first.id then return branchA end
+		if id == second.id then return branchB end
+		return nil
+	end)
+	WateringService._test.setLuckProvider(function()
+		return { weatherLuck = 4 }
+	end)
+	WateringService._test.setRollProvider(function(_luck)
+		rollCount += 1
+		return { name = "Large", multiplier = 2.5 }
+	end)
+	WateringService._test.setTimeProvider(function() return 5000 end)
+	WateringService._test.setSaveProvider(function(_player, check)
+		if not allowSave then return false end
+		return check(profile)
+	end)
+	WateringService._test.setDelayProvider(function(_seconds, callback)
+		table.insert(delayed, callback)
+	end)
+
+	local committed, reason, locked = WateringService._test.water(player, first.id)
+	TestKit.check(
+		"MOCK",
+		"first request stores a server-generated Watering result before presentation",
+		committed and reason == "watering committed"
+			and first.Stage == "Watering"
+			and locked.RolledSize == "Large"
+			and locked.LockedLuckValue == 4
+			and locked.LockedLuckSource == "Weather"
+			and rollCount == 1
+	)
+	local duplicate, duplicateReason = WateringService._test.water(player, first.id)
+	TestKit.check(
+		"MOCK",
+		"repeated request reuses the stored roll and does not require a second roll",
+		duplicate and duplicateReason == "watering committed" and rollCount == 1
+			and first.Watering.RolledSize == "Large"
+	)
+	local growing = WateringService._test.completeGrowing(player, first.id)
+	TestKit.check(
+		"MOCK",
+		"Growing begins only after the second save confirmation and uses the locked size",
+		growing and first.Stage == "Growing" and first.size == "Large"
+			and first.sizeMultiplier == 2.5 and first.GrowingCommitPending == nil
+			and first.Watering.RolledSize == "Large"
+	)
+
+	allowSave = false
+	local ambiguous, ambiguousReason, ambiguousRecord = WateringService._test.water(player, second.id)
+	local rollsAfterAmbiguous = rollCount
+	allowSave = true
+	local retried, retryReason = WateringService._test.water(player, second.id)
+	TestKit.check(
+		"MOCK",
+		"unconfirmed Watering save retains and retries the same locked result",
+		not ambiguous and string.find(ambiguousReason, "pending save", 1, true) ~= nil
+			and ambiguousRecord ~= nil and second.Stage == "Watering"
+			and retried and retryReason == "watering committed" and rollCount == rollsAfterAmbiguous
+	)
+
+	WateringService._test.reset()
+	branchA:Destroy()
+	branchB:Destroy()
+	plot:Destroy()
+	character:Destroy()
+	local folder = Workspace:FindFirstChild("PlantedTrees")
+	if folder ~= nil and #folder:GetChildren() == 0 then folder:Destroy() end
+end

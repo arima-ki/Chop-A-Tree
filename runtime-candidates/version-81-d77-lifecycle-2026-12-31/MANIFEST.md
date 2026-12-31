@@ -23,7 +23,7 @@ Complete 42-script Luau source snapshot based on the immutable Version 81 baseli
 - Shovel interaction and durable Destroyed transition.
 - Branch asset adapter, full tree asset wiring, tree reveal, silhouette reel, animation and VFX.
 - Tree Index discovery and mutation-application writes.
-- Roblox place import/save, owner-operated Play, Studio integration and LIVE DataStore verification.
+- Roblox place import/save, client presentation listener, owner-operated Play, Studio integration and LIVE DataStore verification.
 
 ## Verification
 Static source assertions only. Luau compile, MOCK, STUDIO, Play, integration and LIVE tests have not been run. This is not a release recommendation. The open Rustudio Version 83 editor session was not modified.
