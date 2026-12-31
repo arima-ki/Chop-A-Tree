@@ -793,6 +793,7 @@ PlantingService._test = {
 		branchModelBuilder = builder
 	end,
 	getPlotCapacity = getPlotCapacity,
+	recoverWateringRecords = recoverWateringRecords,
 	reset = function()
 		table.clear(plantingBusy)
 		table.clear(plantedModelsById)
