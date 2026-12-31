@@ -24,7 +24,7 @@ Owner-approved D77/C58-C60 server lifecycle implementation on the separate candi
 
 **Earlier test evidence only:** before the Watering additions, 14/14 then-changed scripts compiled. Focused MOCK harnesses previously passed for Branch Luck math/checkpointing, profile v2→v3 migration/provenance and Growing-only income. Those results do not cover the latest Watering source or updated tests.
 
-**Current compile status:** PASS, 16/16 unique candidate Luau sources compiled through Rustudio inline-source compilation. **Focused tests:** Watering MOCK 4/4; BranchLuck MOCK 8/8; Income MOCK 12/12; Planting 12/12 (8 MOCK, 4 STUDIO/Edit) using candidate Net registration; PlantingRecovery MOCK 3/3. Additional Data/ProfileSchema/BranchLuck lifecycle harness: MOCK 9/9 for migration, idempotence, provenance validation, offline credit, before-save checkpoint and session-end cleanup. Temporary modules and fixtures were removed; Rustudio instance count returned to 231. No Play, real ProfileStore/DataStore save/rejoin, shutdown, integration or LIVE test is claimed.
+**Current compile status:** PASS, 16/16 targeted D77 lifecycle and test sources compiled through Rustudio inline-source compilation. **Focused tests:** Watering MOCK 4/4; BranchLuck MOCK 8/8; Income MOCK 12/12; Planting 12/12 (8 MOCK, 4 STUDIO/Edit) using candidate Net registration; PlantingRecovery MOCK 3/3. Additional Data/ProfileSchema/BranchLuck lifecycle harness: MOCK 9/9 for migration, idempotence, provenance validation, offline credit, before-save checkpoint and session-end cleanup. Temporary modules and fixtures were removed; Rustudio instance count returned to 231. No Play, real ProfileStore/DataStore save/rejoin, shutdown, integration or LIVE test is claimed.
 
 ## Not verified / remaining gates
 
