@@ -40,5 +40,5 @@ Complete 42-script Luau source snapshot based on the immutable Version 81 baseli
 - GitHub source commits and branch read-back confirm the current WateringService declaration fix and stronger saved-snapshot regression assertions.
 - Static inspection confirms the service boot order (Net → Data → BranchLuckService → WateringService) and that ProfileStore `OnAfterSave` passes the last successfully saved snapshot.
 - Earlier pre-Watering milestone evidence remains: 14/14 then-changed Luau scripts compiled; Branch Luck, profile migration/provenance and Growing-only income focused MOCK harnesses passed. This does not cover the new Watering source.
-- Current WateringService and WateringServiceTests have NOT been compiled or executed. No Studio/Play/integration/LIVE pass is claimed.
+- The latest candidate Luau set compiled 15/15 in Rustudio using inline source. Focused MOCK suites passed: Watering 4/4, BranchLuck 8/8, Income 12/12. Planting passed 12/12 (8 MOCK, 4 STUDIO/Edit) using candidate Net registration. This is not a Play, real ProfileStore/DataStore, integration or LIVE pass.
 - Candidate only; main and the Version 81 baseline remain unchanged. Version 83 is untouched.

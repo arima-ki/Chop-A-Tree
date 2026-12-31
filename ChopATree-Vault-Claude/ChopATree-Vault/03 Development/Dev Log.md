@@ -23,12 +23,11 @@ Owner-approved D77/C58-C60 server lifecycle implementation on the separate candi
 
 **Earlier test evidence only:** before the Watering additions, 14/14 then-changed scripts compiled. Focused MOCK harnesses previously passed for Branch Luck math/checkpointing, profile v2→v3 migration/provenance and Growing-only income. Those results do not cover the latest Watering source or updated tests.
 
-**Current Watering status:** UNVERIFIED. Rustudio `session_info` still reports the browser tab disconnected/backgrounded. Latest WateringService and WateringServiceTests have not been compiled or run. No STUDIO/INTEGRATION/LIVE test, Play session, or real profile save is claimed.
+**Current compile status:** PASS, 15/15 candidate Luau sources compiled through Rustudio inline-source compilation. **Focused tests:** Watering MOCK 4/4; BranchLuck MOCK 8/8; Income MOCK 12/12; Planting 12/12 (8 MOCK, 4 STUDIO/Edit) using candidate Net registration. Temporary modules and fixtures were removed; Rustudio instance count returned to 231. No Play, actual ProfileStore/DataStore save, rejoin, integration or LIVE test is claimed.
 
 ## Not verified / remaining gates
 
-- Reconnect the Rustudio browser session and compile the latest source set, especially WateringService and WateringServiceTests.
-- Execute the isolated Watering mock suite; do not start/stop Play as an agent.
+- Run isolated Data/profile migration and lifecycle-hook regression checks.
 - Actual Pot Tool asset, one-instance join/respawn reconciliation and equipped-tool adapter are not present. The default validator rejects.
 - Approved WaterReachStuds is absent; target-distance validation fails closed.
 - No client listener for WateringCommitted or visual pour/reel/tree reveal wiring. Owner/modelers supply assets, visuals, animation and VFX.
@@ -46,7 +45,7 @@ Owner-approved D77/C58-C60 server lifecycle implementation on the separate candi
 
 ## Next
 
-Restore the foreground Rustudio connection, compile the latest candidate sources, then run the Watering regression harness in isolated Edit mode. Keep the gameplay branch unmerged until compile and the new tests pass.
+Run isolated Data/profile migration and lifecycle-hook regression checks, then review the complete candidate integration. Keep the gameplay branch unmerged until compile and the new tests pass.
 
 ---
 
