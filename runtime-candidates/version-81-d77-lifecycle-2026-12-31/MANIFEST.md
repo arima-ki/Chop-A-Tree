@@ -30,6 +30,7 @@ Complete 45-script Luau source snapshot based on the immutable Version 81 baseli
 
 ## Not implemented / integration gates
 - Watering Pot Tool creation, inventory/respawn reconciliation and actual equipped-Tool adapter; the current server validator deliberately fails closed.
+- Read-only audit of the current Version 83 DataModel found no Watering/Pot Tool, Branch model, tree model or related template folder; asset integration was not attempted.
 - Approved WaterReachStuds / target interaction distance; absent or invalid reach makes WaterSeed reject.
 - Client listener for WateringCommitted and all client-side reveal/presentation wiring.
 - Live Weather/Pet/Event provider wiring; Watering's injected provider currently defaults to no external bonus.

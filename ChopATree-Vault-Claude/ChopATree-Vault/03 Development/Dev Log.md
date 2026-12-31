@@ -28,7 +28,7 @@ Owner-approved D77/C58-C60 server lifecycle implementation on the separate candi
 
 ## Not verified / remaining gates
 
-- Actual Pot Tool asset, one-instance join/respawn reconciliation and equipped-tool adapter are not present. The default validator rejects.
+- Actual Pot Tool asset, one-instance join/respawn reconciliation and equipped-tool adapter are not present. The default validator rejects. Read-only audit of the current Version 83 DataModel found no Watering/Pot Tool, Branch model, tree model or related template folder; asset integration was not attempted.
 - Approved WaterReachStuds is absent; target-distance validation fails closed.
 - No client listener for WateringCommitted or visual pour/reel/tree reveal wiring. Owner/modelers supply assets, visuals, animation and VFX.
 - Live Weather/Pet/Event provider wiring is still a server-side dependency seam.
