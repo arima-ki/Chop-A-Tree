@@ -153,6 +153,7 @@ return function(TestKit: any)
 	end)
 
 	local committed, reason, locked = WateringService._test.water(player, first.id)
+	local savedFirstWatering = savedRecord(savedProfile, first.id)
 	TestKit.check(
 		"MOCK",
 		"first request stores a server-generated Watering result before presentation",
@@ -162,9 +163,9 @@ return function(TestKit: any)
 			and locked.LockedLuckValue == 4
 			and locked.LockedLuckSource == "Weather"
 			and rollCount == 1
-			and savedRecord(savedProfile, first.id) ~= nil
-			and savedRecord(savedProfile, first.id).Stage == "Watering"
-			and savedRecord(savedProfile, first.id).Watering.RolledSize == "Large"
+			and savedFirstWatering ~= nil
+			and savedFirstWatering.Stage == "Watering"
+			and savedFirstWatering.Watering.RolledSize == "Large"
 	)
 	local duplicate, duplicateReason = WateringService._test.water(player, first.id)
 	TestKit.check(
@@ -174,22 +175,25 @@ return function(TestKit: any)
 			and first.Watering.RolledSize == "Large"
 	)
 	local growing = WateringService._test.completeGrowing(player, first.id)
+	local savedGrowing = savedRecord(savedProfile, first.id)
 	TestKit.check(
 		"MOCK",
 		"Growing begins only after the second save confirmation and uses the locked size",
 		growing and first.Stage == "Growing" and first.size == "Large"
 			and first.sizeMultiplier == 2.5 and first.GrowingCommitPending == nil
 			and first.Watering.RolledSize == "Large"
-			and savedRecord(savedProfile, first.id) ~= nil
-			and savedRecord(savedProfile, first.id).Stage == "Growing"
-			and savedRecord(savedProfile, first.id).GrowingCommitPending == true
+			and savedGrowing ~= nil
+			and savedGrowing.Stage == "Growing"
+			and savedGrowing.GrowingCommitPending == true
 	)
 
 	allowSave = false
 	local ambiguous, ambiguousReason, ambiguousRecord = WateringService._test.water(player, second.id)
 	local rollsAfterAmbiguous = rollCount
+	local savedSecondBeforeRetry = savedRecord(savedProfile, second.id)
 	allowSave = true
 	local retried, retryReason = WateringService._test.water(player, second.id)
+	local savedSecondAfterRetry = savedRecord(savedProfile, second.id)
 	TestKit.check(
 		"MOCK",
 		"unconfirmed Watering save retains and retries the same locked result",
