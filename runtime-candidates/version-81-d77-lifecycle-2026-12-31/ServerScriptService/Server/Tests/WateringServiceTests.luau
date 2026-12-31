@@ -56,6 +56,23 @@ local function makeBranch(id: string, userId: number, plotId: string): Model
 	return model
 end
 
+local function cloneTable(value: any): any
+	if type(value) ~= "table" then return value end
+	local copy = {}
+	for key, child in pairs(value) do
+		copy[cloneTable(key)] = cloneTable(child)
+	end
+	return copy
+end
+
+local function savedRecord(saved: any, id: string): any?
+	if type(saved) ~= "table" or type(saved.plot) ~= "table" or type(saved.plot.planted) ~= "table" then return nil end
+	for _, record in ipairs(saved.plot.planted) do
+		if type(record) == "table" and record.id == id then return record end
+	end
+	return nil
+end
+
 return function(TestKit: any)
 	TestKit.module("Watering")
 	WateringService._test.reset()
@@ -96,6 +113,7 @@ return function(TestKit: any)
 		coins = 0,
 		plot = { expansion = 0, planted = { first, second }, totems = {} },
 	}
+	local savedProfile = cloneTable(profile)
 	local branchA = makeBranch(first.id, player.UserId, "Plot_01")
 	local branchB = makeBranch(second.id, player.UserId, "Plot_01")
 	local rollCount = 0
@@ -127,7 +145,8 @@ return function(TestKit: any)
 	WateringService._test.setTimeProvider(function() return 5000 end)
 	WateringService._test.setSaveProvider(function(_player, check)
 		if not allowSave then return false end
-		return check(profile)
+		savedProfile = cloneTable(profile)
+		return check(savedProfile)
 	end)
 	WateringService._test.setDelayProvider(function(_seconds, callback)
 		table.insert(delayed, callback)
@@ -143,6 +162,9 @@ return function(TestKit: any)
 			and locked.LockedLuckValue == 4
 			and locked.LockedLuckSource == "Weather"
 			and rollCount == 1
+			and savedRecord(savedProfile, first.id) ~= nil
+			and savedRecord(savedProfile, first.id).Stage == "Watering"
+			and savedRecord(savedProfile, first.id).Watering.RolledSize == "Large"
 	)
 	local duplicate, duplicateReason = WateringService._test.water(player, first.id)
 	TestKit.check(
@@ -158,6 +180,9 @@ return function(TestKit: any)
 		growing and first.Stage == "Growing" and first.size == "Large"
 			and first.sizeMultiplier == 2.5 and first.GrowingCommitPending == nil
 			and first.Watering.RolledSize == "Large"
+			and savedRecord(savedProfile, first.id) ~= nil
+			and savedRecord(savedProfile, first.id).Stage == "Growing"
+			and savedRecord(savedProfile, first.id).GrowingCommitPending == true
 	)
 
 	allowSave = false
@@ -170,7 +195,11 @@ return function(TestKit: any)
 		"unconfirmed Watering save retains and retries the same locked result",
 		not ambiguous and string.find(ambiguousReason, "pending save", 1, true) ~= nil
 			and ambiguousRecord ~= nil and second.Stage == "Watering"
+			and savedRecord(savedProfile, second.id) ~= nil
+			and savedRecord(savedProfile, second.id).Stage == "PrePlanted"
 			and retried and retryReason == "watering committed" and rollCount == rollsAfterAmbiguous
+			and savedRecord(savedProfile, second.id).Stage == "Watering"
+			and savedRecord(savedProfile, second.id).Watering.RolledSize == "Large"
 	)
 
 	WateringService._test.reset()
