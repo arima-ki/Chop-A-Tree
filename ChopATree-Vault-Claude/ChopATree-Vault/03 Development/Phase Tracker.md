@@ -509,3 +509,15 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 - **Verified:** D64 numeric event contract and mechanics are retained unchanged in documentation; no visual assets or runtime code are part of the naming revision.
 - **Not verified:** modeler asset naming/import, game Config/catalog runtime references, spawn integration, map appearance or live gameplay.
 - **Repository status:** prepared on `chatgpt/phase1-services-2026-12-27`; PR/merge to `main` pending review.
+
+
+> [!important] 2026-12-31 — D77 backend foundations checkpoint (isolated Rustudio test place v85)
+> **Scope:** Version 84 source was archived on `baseline/rustudio-version-84-2026-12-31`; D77/backend work is isolated on `gameplay/version-84-backend-foundations-2026-12-31`. `main` remains unchanged. This is a code/evidence checkpoint, not production adoption.
+>
+> **Changed:** additive v2→v3 profile migration; Data profile lifecycle hooks; BranchLuckService; PrePlanted planting state; Growing-only income; Watering transaction/recovery; single-specimen Branch Converter primitive; qualifying-returner provenance on confirmed delivery; isolated test registration and stale test-interface repairs. The tree slot's independent 15-second timer was verified and left unchanged.
+>
+> **Verification:** 48/48 active Luau source containers compile; 96/96 individual MOCK/STUDIO Edit checks pass. See [[01 Phase 0 - Foundation/08 Evidence and Results/Backend Foundations Candidate Evidence 2026-12-31]]. No Play/Run, LIVE persistence, multiplayer or mobile performance acceptance is claimed.
+>
+> **Gates still open:** supplied Watering Pot/Branch/tree/converter assets; approved WaterReachStuds, PlantReachStuds, pickup/axe/bat geometry; converter proximity/interaction; client watering presentation; shovel removal; Tree Index/mutation discovery; live luck providers; actual DataStore/rejoin/shutdown verification.
+>
+> **Save boundary:** a Rustudio save action was invoked, but subsequent session inspection still returned `unsaved_changes=true` at place version 85. Treat place edits as not yet confirmed saved. No publish, PR merge, live DataStore or production profile operation occurred.

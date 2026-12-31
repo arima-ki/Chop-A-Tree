@@ -67,12 +67,14 @@ end
 
 return function(TestKit: any)
 	TestKit.module("Carry")
+	Net.init()
 	CarryService.init()
-
+	local remotes = ReplicatedStorage:FindFirstChild("Remotes")
+	local pickupRemote = remotes and remotes:FindFirstChild("PickupStump")
 	TestKit.check(
-		"MOCK",
-		"PickupStump is registered through the shared Net router",
-		Net.registered.PickupStump ~= nil and #Net.registered.PickupStump.args == 1
+		"STUDIO",
+		"PickupStump is registered as a RemoteEvent through the shared Net router",
+		pickupRemote ~= nil and pickupRemote:IsA("RemoteEvent")
 	)
 
 	TestKit.check(

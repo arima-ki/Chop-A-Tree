@@ -74,3 +74,19 @@ These are observed readiness issues, not permission to edit/publish production c
 | P1-A11 | ReceiptService accepted field access before verifying malformed receipt input. | Medium — receipt boundary safety | RESOLVED IN ISOLATED LOCAL CANDIDATE; MAIN NOT ADOPTED | Validate table shape, finite integer PlayerId/ProductId, PurchaseId string, and purchase-history table before indexing or granting. Added four MOCK regressions; Receipt module 22 PASS / 0 FAIL. |
 
 2026-12-24 update (unified candidate, test place v60): F3 resolved there with development store names; F8 (migrate before Reconcile) carried over and tested; F5 was open then and was enforced in the candidate later the same day. The published game is unchanged.
+
+
+## 2026-12-31 — D77/backend readiness findings (isolated candidate)
+
+| ID | Finding | Severity | Status | Disposition |
+|---|---|---|---|---|
+| P1-D77-01 | Watering Pot Tool/equip adapter and approved `WaterReachStuds` are absent. | High — blocks watering integration | OPEN / FAIL-CLOSED | WateringService denies new watering unless the entitlement/equip adapter validates and an approved positive reach is supplied. Do not guess the distance. |
+| P1-D77-02 | Branch/tree/stump/Branch Converter templates and physical converter interface are absent. | High — blocks integrated loop | OPEN | BranchConverterService contains a single-specimen transaction only; no remote, queue or model interaction is enabled. Modeler assets and a server-side owned-converter adapter are required. |
+| P1-D77-03 | Shovel destruction, durable first-transition arbitration and no-refund removal are not implemented in the test-place source. | High — blocks final planted lifecycle | OPEN | Add only against approved C59/C60 contracts; tests must cover Watering-vs-Destroyed first-writer and durable save confirmation. |
+| P1-D77-04 | Tree Index and mutation discovery writes are not implemented. | Medium — blocks collection acceptance | OPEN | Add server-side discovery at approved moments after the associated durable transition; retain specimen identity/provenance. |
+| P1-D77-05 | Weather/Pet/Event luck providers are not connected to WateringService. | Medium — blocks complete luck source competition | PARTIAL | Watering accepts provider outputs and BranchLuckService compares sources by max; live providers remain absent. |
+| P1-D77-06 | Real ProfileStore persistence, join/rejoin, session contention, shutdown and cross-server recovery remain unverified. | High — blocks production readiness | UNVERIFIED | Studio harnesses use ProfileStore.Mock. Prepare an isolated non-production persistence plan before any live test; never use production keys. |
+| P1-D77-07 | Client watering presentation, full-tree reveal and gameplay UI are absent. | High — blocks playable loop | OPEN / ASSET-DEPENDENT | Implement only against approved client contracts and modeler-supplied assets; server begins income only after durable Growing confirmation. |
+| P1-D77-08 | Physical ranges remain open: planting reach, pickup distance, axe reach, bat range/cone and spawn cap/clearance. | High — security/integration gates | OPEN / FAIL-CLOSED | Retain fail-closed guards until owner-approved values/map geometry exist. |
+
+**Verification note:** 48/48 active source containers compile and 96/96 isolated MOCK/STUDIO Edit checks pass. This does not prove Play integration, actual DataStore persistence, multiplayer, LIVE behaviour or mobile performance. No production code/data was touched.

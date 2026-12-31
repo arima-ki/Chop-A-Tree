@@ -761,11 +761,17 @@ function PlantingService.start()
 end
 
 PlantingService._test = {
+	-- Isolated Edit-mode fixture setup: creates only the server-owned holder folder.
+	-- Does not register remotes or attach lifecycle signals; Main owns normal startup.
+	prepareForTests = function()
+		if plantedFolder == nil or plantedFolder.Parent == nil then
+			plantedFolder = createPlantedFolder()
+		end
+	end,
 	process = function(player: any, seedId: string, position: Vector3): (boolean, string, any?)
 		return processPlant(player, seedId, position, true)
 	end,
 	normalizeMutations = normalizeMutations,
-	setBranchModelBuilder = function(builder: ((seedSpecimen: any) -> Model?)?) branchModelBuilder = builder end,
 	setDataProvider = function(provider: (player: any) -> any?)
 		dataProvider = provider
 	end,

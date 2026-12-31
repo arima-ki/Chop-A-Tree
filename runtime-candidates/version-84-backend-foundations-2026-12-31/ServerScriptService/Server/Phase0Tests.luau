@@ -45,7 +45,7 @@ for _, moduleName in ipairs({ "CoreTests", "NetTests", "DataTests", "AnalyticsTe
 end
 for _, moduleName in ipairs({
 	"TreeServiceTests", "ChopServiceTests", "CarryServiceTests", "BatServiceTests",
-	"IncomeServiceTests", "PlantingServiceTests", "PlantingRecoveryTests", "BranchLuckServiceTests", "WateringServiceTests", "BranchConverterServiceTests",
+	"IncomeServiceTests", "PlantingServiceTests", "PlantingRecoveryTests", "BranchLuckServiceTests", "WateringServiceTests", "BranchConverterServiceTests", "ProfileSchemaV3MigrationTests",
 }) do
 	TestKit.module((moduleName:gsub("Tests$", "")))
 	local ok, err = pcall(function() require(tests[moduleName])(TestKit) end)

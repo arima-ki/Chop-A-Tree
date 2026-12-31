@@ -280,3 +280,25 @@ The v75 service inventory above is installation/compile/mock-harness evidence. *
 D65 adds a design-only first-session onboarding path: first-time spawn facing the front-gate/biome entrance; visible starter Basic/wooden axe, free bat and inventory; server-confirmed axe equip; guided first tree chop; stump pickup and carry; existing automatic lobby storage; plot, existing 3-second Branch conversion and first planting; optional post-plant discovery prompts. The hauling station's relative position is the opposite side of the Branch Converter. Other players' planted trees are intended to be visible as social progression with truthful rarity and server-calculated income/second inspection.
 
 **No onboarding controller, tutorial remotes, tutorial UI, HUD highlight, pointer, inventory interaction or first-session analytics implementation is recorded by this entry.** These are design requirements only. The test-place v75 evidence above does not prove they are implemented. Lobby floor-drop/trading (C49) and the first-plant Large/Gigantic bonus (C50) remain OPEN proposals. No Rustudio source was reread or changed, no Config was changed, and no Play, compile, save or publish was performed.
+
+
+## 2026-12-31 — D77 backend candidate additions (Rustudio working version 85)
+
+| Runtime path | Type | Current responsibility / verification |
+|---|---|---|
+| ServerScriptService.Server.BranchLuckService | ModuleScript | D77 online/offline Branch Luck, D81 curve, OnSave checkpoint via Data lifecycle hooks; 8 MOCK PASS; compiler PASS |
+| ServerScriptService.Server.WateringService | ModuleScript | Server-side PrePlanted→Watering→Growing transaction, one locked roll, save confirmation/recovery; 6 MOCK/STUDIO Edit PASS; compiler PASS; fail-closed until Pot adapter/reach |
+| ServerScriptService.Server.BranchConverterService | ModuleScript | Single Stored specimen→Seed conversion after 3 s, provenance/ID preservation, save-confirmed retry; 7 MOCK PASS; compiler PASS; no remote/physical interaction enabled |
+| ServerScriptService.Server.Data | ModuleScript | Single profile writer with profile lifecycle hook registration for onReady/beforeSave/onSessionEnd; compiler PASS; ProfileStore.Mock remains configured in Studio |
+| ServerScriptService.Server.ProfileSchema | ModuleScript | Additive v2→v3 migration preserving legacy planted trees as Growing; 5 MOCK PASS; compiler PASS |
+| ServerScriptService.Server.PlantingService | ModuleScript | New placement becomes PrePlanted; retains SeedLuck; no planting-time size roll/income; recovers Watering/GrowingCommitPending; 12 MOCK/STUDIO Edit PASS; compiler PASS |
+| ServerScriptService.Server.IncomeService | ModuleScript | Only Growing and non-pending records pay; 11 MOCK PASS; compiler PASS |
+| ServerScriptService.Server.CarryService | ModuleScript | Successful confirmed lobby delivery records qualifyingReturnerUserId; 13 MOCK/STUDIO Edit PASS; compiler PASS |
+| ServerScriptService.Server.Tests.BranchLuckServiceTests | ModuleScript | 8 MOCK PASS |
+| ServerScriptService.Server.Tests.WateringServiceTests | ModuleScript | 6 MOCK/STUDIO Edit PASS |
+| ServerScriptService.Server.Tests.BranchConverterServiceTests | ModuleScript | 7 MOCK PASS |
+| ServerScriptService.Server.Tests.ProfileSchemaV3MigrationTests | ModuleScript | 5 MOCK PASS |
+| ServerScriptService.Server.Tests.PlantingRecoveryTests | ModuleScript | 3 MOCK PASS |
+| ServerScriptService.Server.Phase0Tests | Script | Includes new D77/migration suites; remains disabled by default |
+
+**Current verification scope:** 48/48 active Lua source containers compile; 96/96 individual isolated MOCK/STUDIO Edit checks pass. Not a Play, LIVE, DataStore persistence, multiplayer, or mobile performance acceptance result. Candidate branch is not merged or published.

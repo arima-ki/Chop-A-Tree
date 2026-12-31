@@ -1147,3 +1147,17 @@ Owner-approved labels were synchronized in the Master Guide, Field 02 (Biomes), 
 ## 2026-12-28: Map Brief v1.8 and workspace clean-up (Claude)
 
 Docs only; no code, place or asset change. Added D72 (map brief v1.8) and D73 (roles), C53, Current Status. Rewrote Working Agreement, AI Start Here and Home; removed Game Bible, AI Team and Handoffs and the old redirect (all recoverable from Git history). Link check: only three older links to files outside the vault remain.
+
+
+## 2026-12-31 — D77 backend foundations candidate (Rustudio v85 working state)
+
+- Archived the Version 84 Lua source inventory (40 source containers) on `baseline/rustudio-version-84-2026-12-31`. This is a source-only snapshot, not a native place export.
+- Implemented an additive ProfileSchema v2→v3 migration that preserves already planted trees as Growing without rerolling their saved size, multiplier, mutations, identity or provenance. Added Data lifecycle hooks so BranchLuckService checkpoints through the existing ProfileStore OnSave callback; Data remains the only writer.
+- Added BranchLuckService (D77/C60/D81), WateringService (one saved roll, save-before-notify, save-confirmed Growing), and a single-specimen BranchConverterService primitive (three seconds, same specimen ID, save-confirmed, validator fail-closed until physical integration).
+- Replaced new planting-time size rolls with PrePlanted records and Branch Luck state. Income now counts only Growing records without GrowingCommitPending. Preserved internal compatibility identifiers. CarryService records the player who completed a confirmed lobby delivery as qualifying returner.
+- Audited TreeService: the 15-second tree-slot vacancy timer already starts on tree felling independently of stump handling; no change was needed. Tree spawning stays disabled pending assets and approved bounds/caps.
+- Corrected test assumptions and registered new suites. Individual suite outcomes: migration 5, converter 7, Branch Luck 8, Watering 6, planting recovery 3, income 11, planting 12, tree 15, chop 14, carry 13, bat fail-closed 2. **96 PASS / 0 FAIL**. All 48 active source containers compile.
+- Security source scan: no InvokeClient or forwarded FireAllClients; one ProcessReceipt registration. Existing Net validation and strike policy preserved. Studio DataStore isolation retained.
+- **Not verified:** real DataStore save/rejoin/shutdown, cross-server contention, client transport/complete Play, six-player integration, mobile performance, LIVE purchases or production behaviour. No Play/Run or LIVE test was run.
+- Rustudio save command returned, but session_info still reported unsaved_changes=true at Version 85. This place state is not claimed saved. GitHub candidate is not merged or published.
+- No assets, map geometry, animations, VFX, UI designs or game design values were created/changed. Master Guide and Field Directory were therefore not modified.

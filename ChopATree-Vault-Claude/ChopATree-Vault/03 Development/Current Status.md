@@ -1,37 +1,37 @@
-# Current Status — Steal a Stump
+# Current Status — STEAL A STUMP
 
-> **D79 identity:** official game title Steal a Stump; plantable item Branch. Existing D77 planting/growth mechanics are unchanged. Documentation synchronization is in progress; current Rustudio PlaceVersion 80 remains pre-D79 and has not been edited, saved or published by this task. Branch assets remain owner/modeler supplied. Runtime Branch implementation and safe data migration remain unverified.
-
----
-title: Current Status
-tags: [status]
-updated: 2026-12-28
----
-
-# Current Status
-
-One page. Replace lines when they change; history belongs in [[Dev Log]] and [[Phase Tracker]].
+> **Updated:** 2026-12-31. Official identity: **STEAL A STUMP**. Player-facing planting item: **Branch**. Existing internal compatibility identifiers remain unchanged.
 
 ## Now
-**Creating the new map.** Brief: `Design/Modeler Handoff/v1.8` (D72). Next: the modeler's grey-box blockout for owner approval. No new map exists yet.
+Backend foundations are being advanced in an isolated Rustudio test-place candidate while the map and modeler assets are unavailable. The Version 84 source is archived; D77 backend work is on a separate GitHub candidate branch.
 
 ## State
-| Area | State |
+| Area | Current status |
 |---|---|
-| Phase 0 (foundation) | Accepted for progression, not fully accepted |
-| Phase 1 services (plots, chopping, carry, bat, planting, income) | In the test place; MOCK and Edit tests only. GitHub does not hold a full matching copy of this code |
-| Plot capacity 8 to 40 (D69) | In the test place; not tested with a real map |
-| Expansion prices (D70) | Calculated candidate; no purchase feature |
-| Saving, two servers, shutdown, real purchases, 6 players, phone speed | UNVERIFIED (need live tests) |
-| Production game | Not touched |
+| Test place | `ChopATree_Phase0_Test`, PlaceId `122381743902063`, observed Version 85, Android/Rustudio Edit |
+| Version 84 source | 40 Lua source containers archived on a dedicated baseline branch; source-only, not a native place export |
+| D77 backend candidate | Implemented in isolated working place and separate GitHub branch; not merged or production-adopted |
+| Luau compile | 48/48 active source containers PASS |
+| Individual Edit tests | 96/96 MOCK/STUDIO checks PASS |
+| Tree-slot timer | Existing 15-second vacancy start on tree felling verified; no source change required |
+| Assets / map | Branch, tree, stump, converter and Watering Pot assets are absent from the inspected test place |
+| Runtime integration | Blocked by assets, approved distances, client presentation and physical interaction adapters |
+| Real persistence / multiplayer / mobile performance | UNVERIFIED |
+| Production place and profiles | Not touched |
+| Save state | Save action invoked, but later Rustudio session inspection still reported `unsaved_changes=true`; do not treat the current place as confirmed saved |
 
-## Before the new map can be connected
-- Planting code must use each plot's `PlantableBounds` box instead of the whole plot model.
-- Zone, spawn, tree-area and anchor helpers from the brief must be read by the code.
-- Export the current test-place code to GitHub.
+## Current backend foundations
+- v2→v3 additive migration preserves legacy planted trees as Growing.
+- Data remains the single profile writer; Branch Luck checkpoints through the existing ProfileStore lifecycle.
+- New placements are PrePlanted and do not roll size or earn income.
+- Income is restricted to durable Growing records.
+- Watering locks one result and remains fail-closed without a Pot adapter and approved reach.
+- Branch conversion has a one-specimen transaction primitive; physical interaction remains disabled.
 
-## Open owner choices
-[[Conflicts and Superseded]] holds the list, including C53 (giant tree clearing depth).
+## Next blockers
+1. Supply the Branch/tree/stump/converter/Watering Pot assets and map hierarchy.
+2. Approve physical reach/range values and define the converter interaction adapter.
+3. Implement/verify shovel removal, Tree Index writes and client watering presentation.
+4. Run owner-operated Play/integration tests, then isolated persistence/rejoin/shutdown checks under a separate approved plan.
 
-## Do not touch without approval
-Production place and data, live tests, publishing, purchases.
+See [[Dev Log]], [[Phase Tracker]], [[Script Registry]] and [[01 Phase 0 - Foundation/08 Evidence and Results/Backend Foundations Candidate Evidence 2026-12-31]].
