@@ -2,7 +2,7 @@
 
 ## Scope and authority
 
-Owner-approved D77/C58-C60 server lifecycle implementation on the separate candidate branch `gameplay/d77-core-lifecycle-2026-12-31`. Current source checkpoint before this documentation update: `288ba83faef02f4e5cc224beb98a4dc83346593a`. Main remains `ead25ac8887d3fe8cdc08a4fb166498347a8d614`; the immutable Version 81 baseline remains `9b4ba368c2e257f01789baabaa736c1eabe82d3e`. Version 83's unsaved Edit DataModel was not touched.
+Owner-approved D77/C58-C60 server lifecycle implementation on the separate candidate branch `gameplay/d77-core-lifecycle-2026-12-31`. Current source checkpoint before this documentation update: `523ea4396cb976a6719d1faf0e0d212379fb5da3`. Main remains `ead25ac8887d3fe8cdc08a4fb166498347a8d614`; the immutable Version 81 baseline remains `9b4ba368c2e257f01789baabaa736c1eabe82d3e`. Version 83's unsaved Edit DataModel was not touched.
 
 ## Changed
 
@@ -13,7 +13,7 @@ Owner-approved D77/C58-C60 server lifecycle implementation on the separate candi
 - After the 4.4-second pour/reel interval, the server attempts the Growing transition using the stored roll. It records `GrowingCommitPending=true`, verifies the saved Growing snapshot, then clears the in-memory marker and lets IncomeService recompute. Pending Growing records remain excluded from income.
 - Save failures retain the same locked Watering/Growing record and retry with bounded delays; retries do not reroll. Planting recovery uses the persisted Watering result and confirms Growing before enabling income.
 - Fixed an undeclared `connections` table referenced by `WateringService.init()` by adding a typed connection registry.
-- Added `PlantingService._test.recoverWateringRecords` and `PlantingRecoveryTests`; the new suite is registered in `Phase0Tests`. It verifies a persisted Watering result transitions to Growing using the stored size and that an already-Growing pending record preserves its committed size/start time. Both are save-confirmed with a fake ProfileStore profile.
+- Added `PlantingService._test.recoverWateringRecords` and `PlantingRecoveryTests`; the new suite is registered in `Phase0Tests`. Added Watering remote-registration and started-state assertions; `WateringService._test.reset` now preserves the initialized state and fake test players cannot trigger Net.send. It verifies a persisted Watering result transitions to Growing using the stored size and that an already-Growing pending record preserves its committed size/start time. Both are save-confirmed with a fake ProfileStore profile.
 - Strengthened `WateringServiceTests`: the fake save provider now clones a separate saved snapshot. Assertions check that the saved Watering result is present, Growing was saved with `GrowingCommitPending=true` before the memory marker is cleared, failed saves leave the previously saved PrePlanted snapshot intact, and retry commits the same rolled size without a second RNG call. Snapshot records are captured in locals before assertions to preserve strict-mode type narrowing.
 
 ## Verification
@@ -24,7 +24,7 @@ Owner-approved D77/C58-C60 server lifecycle implementation on the separate candi
 
 **Earlier test evidence only:** before the Watering additions, 14/14 then-changed scripts compiled. Focused MOCK harnesses previously passed for Branch Luck math/checkpointing, profile v2→v3 migration/provenance and Growing-only income. Those results do not cover the latest Watering source or updated tests.
 
-**Current compile status:** PASS, 16/16 targeted D77 lifecycle and test sources compiled through Rustudio inline-source compilation. **Focused tests:** Watering MOCK 4/4; BranchLuck MOCK 8/8; Income MOCK 12/12; Planting 12/12 (8 MOCK, 4 STUDIO/Edit) using candidate Net registration; PlantingRecovery MOCK 3/3. Additional Data/ProfileSchema/BranchLuck lifecycle harness: MOCK 9/9 for migration, idempotence, provenance validation, offline credit, before-save checkpoint and session-end cleanup. Temporary modules and fixtures were removed; Rustudio instance count returned to 231. No Play, real ProfileStore/DataStore save/rejoin, shutdown, integration or LIVE test is claimed.
+**Current compile status:** PASS, 16/16 targeted D77 lifecycle and test sources compiled through Rustudio inline-source compilation. **Focused tests:** Watering 6/6 (4 MOCK, 2 STUDIO/Edit); BranchLuck MOCK 8/8; Income MOCK 12/12; Planting 12/12 (8 MOCK, 4 STUDIO/Edit) using candidate Net registration; PlantingRecovery MOCK 3/3. Additional Data/ProfileSchema/BranchLuck lifecycle harness: MOCK 9/9 for migration, idempotence, provenance validation, offline credit, before-save checkpoint and session-end cleanup. Temporary modules and fixtures were removed; Rustudio instance count returned to 231. No Play, real ProfileStore/DataStore save/rejoin, shutdown, integration or LIVE test is claimed.
 
 ## Not verified / remaining gates
 

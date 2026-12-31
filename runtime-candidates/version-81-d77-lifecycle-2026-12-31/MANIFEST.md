@@ -4,12 +4,12 @@ Complete 45-script Luau source snapshot based on the immutable Version 81 baseli
 
 ## Current checkpoint — source compiled; focused and recovery mocks passed
 
-- Latest source checkpoint: `288ba83faef02f4e5cc224beb98a4dc83346593a` (D77 Watering recovery regression coverage, test seam and Phase0 suite registration).
+- Latest source checkpoint: `523ea4396cb976a6719d1faf0e0d212379fb5da3` (D77 Watering recovery regression coverage, test seam and Phase0 suite registration).
 - WateringService registers the server-side WaterSeed request and WateringCommitted event through the existing Net service; Net initializes first in the Loader order.
 - Watering locks one server-generated size/luck result in Stage `Watering`, confirms it with the existing ProfileStore `OnAfterSave` snapshot, and then schedules the Growing transition at 4.4 seconds.
 - Growing income remains blocked while `GrowingCommitPending=true`; income is enabled only after the Growing save is confirmed.
-- Fixed a missing typed `connections` registry used by WateringService.init().
-- WateringServiceTests compare cloned saved-state snapshots for Watering, Growing pending state, failed persistence and same-roll retry; snapshot records are captured in locals before strict-mode assertions.
+- Fixed a missing typed `connections` registry used by WateringService.init(). Also corrected the WateringService test reset so it preserves the live `started` state; `sendCommitted` now only calls Net.send for a real Player instance, preventing fake test players from sending client remotes.
+- WateringServiceTests compare cloned saved-state snapshots for Watering, Growing pending state, failed persistence and same-roll retry; they also verify the WaterSeed/WateringCommitted RemoteEvents and that the test reset preserves the initialized service.
 - PlantingService exposes a test-only recovery seam. PlantingRecoveryTests exercises Watering→Growing recovery and already-Growing pending recovery against a fake ProfileStore profile. The new suite is included in Phase0Tests.
 
 ## Included
@@ -41,7 +41,7 @@ Complete 45-script Luau source snapshot based on the immutable Version 81 baseli
 - GitHub read-back confirms the current source and documentation checkpoints on the candidate branch.
 - Static review confirms Loader order (Net → Data → BranchLuckService → WateringService), ProfileStore OnAfterSave snapshot confirmation, and BranchLuck's Data lifecycle hooks.
 - Rustudio inline-source compile: 16/16 targeted D77 lifecycle and test sources PASS at optimization level 0.
-- Focused Edit-mode results: Watering MOCK 4/4 PASS; BranchLuck MOCK 8/8 PASS; Income MOCK 12/12 PASS; Planting 12/12 PASS (8 MOCK, 4 STUDIO/Edit); PlantingRecovery MOCK 3/3 PASS.
+- Focused Edit-mode results: Watering 6/6 PASS (4 MOCK, 2 STUDIO/Edit); BranchLuck MOCK 8/8 PASS; Income MOCK 12/12 PASS; Planting 12/12 PASS (8 MOCK, 4 STUDIO/Edit); PlantingRecovery MOCK 3/3 PASS.
 - Additional Data/ProfileSchema/BranchLuck lifecycle harness: MOCK 9/9 PASS, including v2→v3 migration, migration idempotence, provenance rejection, offline credit, before-save online checkpoint and session-end cleanup.
 - Temporary test modules and Workspace fixtures were destroyed. Rustudio returned to 231 instances; no named test artifacts or test remotes remained. Existing unsaved Version 83 state remains unsaved; no permanent place changes were made.
 - No Play, real ProfileStore/DataStore save/rejoin/shutdown, multi-player contention, full integration or LIVE pass is claimed. Candidate remains unmerged; main and the Version 81 baseline are unchanged.
