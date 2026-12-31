@@ -41,15 +41,15 @@ local function getRarityDefinition(rarityName: string): any?
 	return nil
 end
 
+local SIZE_INCOME_MULTIPLIER = {
+	Small = 1.00,
+	Medium = 1.50,
+	Large = 2.50,
+	Gigantic = 5.00,
+}
+
 local function getSizeMultiplier(sizeName: string): number?
-	for _, rows in pairs(Config.Planting.SizeRollsByLuck) do
-		for _, entry in ipairs(rows) do
-			if entry.name == sizeName then
-				return entry.multiplier
-			end
-		end
-	end
-	return nil
+	return SIZE_INCOME_MULTIPLIER[sizeName]
 end
 
 local function getHighestOwnedAxeTier(profile: any): number
