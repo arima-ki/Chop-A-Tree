@@ -1,3 +1,11 @@
+> [!important] 2026-12-31 — D77 Watering and recovery candidate
+> **Baseline:** immutable Version 81 snapshot `9b4ba368c2e257f01789baabaa736c1eabe82d3e`; owner-approved D77/C58-C60 lifecycle contract. Working branch: `gameplay/d77-core-lifecycle-2026-12-31`, source checkpoint `288ba83faef02f4e5cc224beb98a4dc83346593a`.
+> **Changed paths:** `ServerScriptService.Server.BranchLuckService`; `ServerScriptService.Server.Data`; `ServerScriptService.Server.ProfileSchema`; `ServerScriptService.Server.IncomeService`; `ServerScriptService.Server.PlantingService`; `ServerScriptService.Server.WateringService`; `ServerScriptService.Server.Phase0Tests`; `ServerScriptService.Server.Tests.BranchLuckServiceTests`; `ServerScriptService.Server.Tests.IncomeServiceTests`; `ServerScriptService.Server.Tests.PlantingRecoveryTests`; `ServerScriptService.Server.Tests.PlantingServiceTests`; `ServerScriptService.Server.Tests.WateringServiceTests`; `ReplicatedStorage.Shared.Config`.
+> **Verification:** 16/16 unique candidate Luau scripts compile. Focused Edit-mode checks: Watering MOCK 4/4; BranchLuck MOCK 8/8; Income MOCK 12/12; Planting 12/12 (8 MOCK, 4 STUDIO/Edit); PlantingRecovery MOCK 3/3; additional Data/ProfileSchema/BranchLuck lifecycle harness MOCK 9/9. Temporary modules/fixtures were removed; Rustudio instance count returned to 231. No Play or real DataStore/LIVE verification.
+> **Remaining gates:** supplied Watering Pot Tool/equip adapter and approved reach; client WateringCommitted presentation; Shovel durable Destroyed transition; supplied Branch/tree assets and Branch Converter; Tree Index/mutation writes; live Weather/Pet/Event provider integration. Candidate is not merged or published.
+>
+> ---
+
 > [!important] 2026-12-31 — Version 81 core-loop recovery candidate
 > **Source baseline:** Version 81 is archived in `baseline/rustudio-version-81-2026-12-31`, commit `9b4ba368c2e257f01789baabaa736c1eabe82d3e`; 40/40 scripts match Version 80. Working source changes are on `gameplay/core-loop-recovery-2026-12-31`, head `1dedd66c2b5e4a505ed4026e82c205a994e6e2a1`.
 > **Changed paths:** `ReplicatedStorage.Shared.Config`; `ServerScriptService.Server.TreeService`; `ServerScriptService.Server.CarryService`; `ServerScriptService.Server.Tests.TreeServiceTests`; `ServerScriptService.Server.Tests.IncomeServiceTests`; `ServerScriptService.Server.Phase0Tests`.
