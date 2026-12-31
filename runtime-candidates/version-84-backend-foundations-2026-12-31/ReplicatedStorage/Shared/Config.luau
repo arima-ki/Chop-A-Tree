@@ -230,6 +230,11 @@ local Config = {
 	},
 
 	-- Approved bat cadence, immunity and knockback baseline; attack geometry remains OPEN.
+	-- D4/D65: one delivered stump converts to one Branch in three seconds.
+	BranchConverter = {
+		ConversionDurationSeconds = 3,
+	},
+
 	Bat = {
 		AttackCooldownSeconds = 3,
 		VictimImmunitySeconds = 3,
