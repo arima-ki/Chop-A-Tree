@@ -110,6 +110,13 @@ return function(TestKit: any)
 				rarity = "Common",
 				biomeTier = 1,
 				mutations = { "Windborne", "Windborne" },
+				sourceTreeId = "source-tree-planting-fixture",
+				initialAwardUserId = 32001,
+				lastHolderUserId = 32009,
+				lastDropReason = "BatHit",
+				stolenFromUserId = 32009,
+				qualifyingReturnerUserId = 32001,
+				obtainedAt = 12345,
 			},
 		},
 		plot = { expansion = 0, planted = {}, totems = {} },
@@ -175,6 +182,12 @@ return function(TestKit: any)
 			and plantedRecord.sizeMultiplier == nil
 			and plantedRecord.SeedLuck.OnlineSeconds == 0
 			and plantedRecord.SeedLuck.OfflineSecondsCredited == 0
+			and plantedRecord.sourceTreeId == "source-tree-planting-fixture"
+			and plantedRecord.initialAwardUserId == 32001
+			and plantedRecord.lastHolderUserId == 32009
+			and plantedRecord.stolenFromUserId == 32009
+			and plantedRecord.qualifyingReturnerUserId == 32001
+			and plantedRecord.obtainedAt == 12345
 			and #plantedRecord.mutations == 1
 			and plantedRecord.mutations[1] == "Windborne"
 			and profile.seeds["Moss Oak"] == nil

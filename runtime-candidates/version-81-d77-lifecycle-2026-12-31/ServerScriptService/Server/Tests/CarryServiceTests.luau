@@ -164,6 +164,7 @@ return function(TestKit: any)
 			and #profileA.specimens == 1
 			and profileA.specimens[1].id == stumpAId
 			and profileA.specimens[1].stolenFromUserId == playerA.UserId
+			and profileA.specimens[1].qualifyingReturnerUserId == playerB.UserId
 	)
 
 	local stumpB = makeStump("CarryFixtureB", Vector3.new(5, -1, 0))

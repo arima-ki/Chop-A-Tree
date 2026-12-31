@@ -589,6 +589,16 @@ local function hasSpecimenId(specimens: any, stumpId: string): boolean
 	return false
 end
 
+local function hasQualifyingReturner(specimens: any, specimenId: string, userId: number): boolean
+	if type(specimens) ~= "table" or type(userId) ~= "number" then return false end
+	for _, specimen in ipairs(specimens) do
+		if type(specimen) == "table" and specimen.id == specimenId then
+			return specimen.qualifyingReturnerUserId == userId
+		end
+	end
+	return false
+end
+
 local function processDelivery(player: any, allowTestPlayer: boolean): (boolean, string)
 	if not allowTestPlayer and (typeof(player) ~= "Instance" or not player:IsA("Player")) then
 		return false, "invalid player"
@@ -624,6 +634,7 @@ local function processDelivery(player: any, allowTestPlayer: boolean): (boolean,
 		biomeTier = record.biomeTier,
 		sourceTreeId = record.sourceTreeId,
 		obtainedAt = os.time(),
+		qualifyingReturnerUserId = player.UserId,
 		initialAwardUserId = record.initialAwardUserId,
 		lastHolderUserId = record.lastHolderUserId,
 		lastDropReason = record.lastDropReason,
@@ -646,7 +657,7 @@ local function processDelivery(player: any, allowTestPlayer: boolean): (boolean,
 			return type(savedData) == "table"
 				and type(savedData.stumps) == "table"
 				and savedData.stumps[record.speciesName] == oldCount + 1
-				and hasSpecimenId(savedData.specimens, record.id)
+				and hasQualifyingReturner(savedData.specimens, record.id, player.UserId)
 		end)
 	end)
 	saved = saveOk and saveResult == true

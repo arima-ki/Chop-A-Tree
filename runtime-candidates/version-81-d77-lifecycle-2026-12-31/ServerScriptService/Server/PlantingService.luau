@@ -523,27 +523,29 @@ local function processPlant(
 	IncomeService.creditNow(player)
 
 	local plantedAt = os.time()
-	local plantedRecord = {
-		id = seedId,
-		speciesName = speciesName,
-		rarity = catalogueRarity,
-		biomeTier = biomeTier,
-		Stage = "PrePlanted",
-		SeedLuck = {
-			OnlineSeconds = 0,
-			OfflineSecondsCredited = 0,
-			LastCheckpointAtUnix = plantedAt,
-		},
-		mutations = mutations,
-		position = {
-			x = ground.Position.X,
-			y = ground.Position.Y,
-			z = ground.Position.Z,
-		},
-		yawDegrees = root.Orientation.Y,
-		plantedAt = plantedAt,
-		plotId = plotId,
+	-- Clone the full specimen record so source-tree and qualifying-returner provenance survive.
+	-- Replace only the inventory status and fields owned by the planted lifecycle.
+	local plantedRecord = table.clone(seedSpecimen)
+	plantedRecord.status = nil
+	plantedRecord.Stage = "PrePlanted"
+	plantedRecord.SeedLuck = {
+		OnlineSeconds = 0,
+		OfflineSecondsCredited = 0,
+		LastCheckpointAtUnix = plantedAt,
 	}
+	plantedRecord.id = seedId
+	plantedRecord.speciesName = speciesName
+	plantedRecord.rarity = catalogueRarity
+	plantedRecord.biomeTier = biomeTier
+	plantedRecord.mutations = mutations
+	plantedRecord.position = {
+		x = ground.Position.X,
+		y = ground.Position.Y,
+		z = ground.Position.Z,
+	}
+	plantedRecord.yawDegrees = root.Orientation.Y
+	plantedRecord.plantedAt = plantedAt
+	plantedRecord.plotId = plotId
 
 	-- No yield occurs between inventory validation and this atomic profile transition.
 	local originalSeedCount = seedCount
