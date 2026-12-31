@@ -40,7 +40,7 @@ When the server confirms that a tree has been chopped and destroyed, its slot va
 
 **Implementation precision.** The server stores integer ticket counts out of **100,000**, calculated as percentage × 1,000. Every row must sum to exactly 100,000. A server-owned Random draw from 1 to 100,000 selects exactly one outcome through cumulative ranges. This one table is the source for both the server roll and any odds display. Do not use six independent checks, client-side rolls, or silent fallback to a different rarity when a template is missing.
 
-Every ordinary category has a non-zero probability in all six biomes. Legendary and Mythical species names remain OPEN owner-led content in every biome. Autumn Grove's Secret species name remains OPEN. D68 approves the other five Secret names: The Worldroot, The Sunken Sun, The Shattered Crown, Evernight and Icarus' Promise. Do not invent unapproved names or assets. If an approved species/template or safe spawn position is missing, keep that affected spawn path fail-closed until supplied. The old stump must not be deleted, moved or absorbed when the slot is reused; the map must provide safe physical separation between tree spawn positions and stump drop positions.
+Every ordinary category has a non-zero probability in all six biomes. D78 approves all six Legendary names, all six Mythical names and the Autumn Grove Secret name, completing the ordinary species-name roster. D68's five earlier Secret approvals remain active. The approved names are repeated in §5 below; do not invent replacements or visual assets. A missing approved template or safe spawn position keeps that specific spawn path fail-closed. The old stump must not be deleted, moved or absorbed when a slot is reused; the map must provide safe physical separation between tree spawn positions and stump drop positions.
 
 A per-roll chance is not a guaranteed wait time. For chance p, P(at least one after n replacement rolls) = 1 − (1 − p)^n; p90 rolls are ceil(log(0.10) / log(1 − p)), and p99 uses 0.01. Secret is 1 in 1,000 in Woodland (p90 2,302 rolls; p99 4,603) and about 1 in 543 in Heaven's Garden (p90 1,251; p99 2,501). These are replacement-roll counts, not hours; actual time depends on chop speed and number of active slots.
 
@@ -134,14 +134,14 @@ Celestial is not an ordinary mutation-matrix row. It remains the event-exclusive
 
 | Tier | Biome | Common | Uncommon | Rare | Legendary | Mythical | Secret |
 |---:|---|---|---|---|---|---|---|
-| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | OPEN | OPEN | The Worldroot |
-| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | OPEN | OPEN | OPEN |
-| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | OPEN | OPEN | The Sunken Sun |
-| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | OPEN | OPEN | The Shattered Crown |
-| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | OPEN | OPEN | Evernight |
-| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | OPEN | OPEN | Icarus' Promise |
+| 1 | Woodland | Moss Oak | Fernbark | Dewbirch | Thorncrown Oak | Elderlight Yew | The Worldroot |
+| 2 | Autumn Grove | Cinder Maple | Russet Elm | Flameash | Copperflame Maple | Saffronveil Elm | The Last Ember |
+| 3 | Sandstone Valley | Dune Palm | Sandcedar | Oasis Date | Sirocco Acacia | Sunspire Tamarisk | The Sunken Sun |
+| 4 | Crystal Peaks | Quartz Pine | Geode Spruce | Prism Fir | Facetspire Pine | Starlattice Yew | The Shattered Crown |
+| 5 | Twilight Forest | Dusk Willow | Moonpetal | Whisperbark | Gloamthorn Willow | Eclipseveil Cypress | Evernight |
+| 6 | Heaven's Garden | Halo Poplar | Dawn Aspen | Cloudbloom | Suncrest Laurel | Empyrean Cypress | Icarus' Promise |
 
-Legendary and Mythical ordinary species names remain OPEN owner-led content. Do not invent names.
+D78 completed the ordinary Legendary, Mythical and Autumn Grove Secret names. These rows supersede the earlier OPEN placeholders. Tree of Life remains the Heaven's Garden Colossal variant, not an ordinary Secret.
 
 ## 6. Mutation appearance references
 

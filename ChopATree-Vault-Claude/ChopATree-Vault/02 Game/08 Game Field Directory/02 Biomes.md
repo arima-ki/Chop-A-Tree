@@ -15,11 +15,11 @@ authority: Master Guide v1.5; Decisions D34-D38, D58-D64, D68, D71, D78 and D80
 | Tier | Biome | Tree HP | Common Small base income / second | Hidden biome totem |
 |---:|---|---:|---:|---|
 | 1 | Woodland | 50 | 1 | Mossroot Idol |
-| 2 | Autumn Grove | 150 | 125 | Emberleaf Pillar |
-| 3 | Sandstone Valley | 450 | 15,625 | Sunscar Obelisk |
-| 4 | Crystal Peaks | 1,350 | 1.95 million | Glimmervault Spire |
-| 5 | Twilight Forest | 4,050 | 244 million | Moonwhisper Shrine |
-| 6 | Heaven's Garden | 12,150 | 30.5 billion | Seraph Crown |
+| 2 | Autumn Grove | 150 | 10 | Emberleaf Pillar |
+| 3 | Sandstone Valley | 450 | 100 | Sunscar Obelisk |
+| 4 | Crystal Peaks | 1,350 | 1,000 | Glimmervault Spire |
+| 5 | Twilight Forest | 4,050 | 10,000 | Moonwhisper Shrine |
+| 6 | Heaven's Garden | 12,150 | 100,000 | Seraph Crown |
 
 The route is Lobby → natural, unlettered entrance opening → safe entrance strip → Tier 1 through Tier 6 in the order shown. No different biome order is approved.
 
