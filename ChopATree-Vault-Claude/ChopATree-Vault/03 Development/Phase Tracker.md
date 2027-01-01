@@ -553,7 +553,7 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 > [!important] 2027-01-01 — D96 final disconnect rule and D97 weather/mutation balance
 > **D96:** owner-final. An undelivered carried stump drops into the world on disconnect; it is never returned to inventory. A prior durable lobby delivery remains Stored. Disconnect drops are not thefts. P1-A12 is retired.
 > **D97:** ten-minute hourly weather structure: first 10 minutes Bloodmoon, then five 10-minute ordinary-weather slots. Ordinary candidate chances are Galewind 31.3080339%, Midas Rain 14.5862069% and Thunderstorm 7.20%, with rare-weather priority. Five mutation checks occur at elapsed minutes 0, 2, 4, 6 and 8; each is 8.183%, with at most one success per player per weather window and retry after a failed check. The 3.2776 expected weather windows/hour produce the preserved 1.1388 expected player strikes/hour.
-> **Changed:** Master Guide, Decisions D96/D97, Fields 04/07, Systems S4/S15/S16, Economy Values, Technical Debt Register and D95 report. A separate D97 calculation report is being added.
+> **Changed:** Master Guide, Decisions D96/D97, Fields 04/07, Systems S4/S15/S16, Economy Values, Technical Debt Register and D95 report. Added the D97 Weather Duration and Mutation Strike Probability calculation report under Phase 1 Reports.
 > **Not verified:** current Rustudio source, WeatherService, mutation providers, persistence, HUD, mobile behavior or multiplayer races.
 > **Boundary:** documentation only. No Luau, Config, DataStore, place, assets, live settings, player data, save, publish or LIVE test changed.
 > **Next:** later inspect the current Rustudio place against D95-D97 and verify with isolated data and owner-operated Play.
