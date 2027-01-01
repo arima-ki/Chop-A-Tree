@@ -164,7 +164,7 @@ D93 size luck and D94 mutation income solve different problems.
 ## 9. Implementation and verification boundary
 
 Changed in this documentation branch:
-- Master Guide v1.5 and the affected Field Directory pages.
+- Master Guide v1.5 and the affected Field Directory pages: Fields 03, 04, 05, 07, 08, 09, 13 and 15.
 - Decisions D94.
 - The offline economy calculator's mutation catalogue and stacking function.
 - Focused tests for additive stacking, all 14 mutation types, duplicate rejection and the ordinary ×40 cap.
