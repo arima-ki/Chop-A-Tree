@@ -89,13 +89,25 @@ PET_MUTATION = {
     "Starlit Bloom": 1.30, "Eclipse Mark": 1.25, "Breathfire": 1.35,
 }
 PET_MUTATION_TARGETS = {"Rare": 0.35, "Mythical": 0.42, "Secret": 0.50}
-PET_MUTATION_TEAM = (
+PET_MUTATION_ROSTER = (
     ("Mossback Toad", "Rare", "Mossbound", 15),
     ("Aurora Serpent", "Rare", "Aurora Veil", 18),
     ("Moonfire Phoenix", "Mythical", "Phoenix Ash", 20),
     ("Eclipse Sovereign", "Mythical", "Eclipse Mark", 22),
+    ("Celestial Kirin", "Mythical", "Starlit Bloom", 30),
     ("Worldroot Guardian", "Secret", "Rootsong", 30),
+    ("Elderstone Behemoth", "Secret", "Stoneheart", 30),
+    ("Stormcrest Eagle", "Secret", "Tempest Crown", 30),
     ("Voidbloom Dragon", "Secret", "Breathfire", 20),
+)
+# D90: strongest mutation-only six-pet loadout uses four Secret and two Mythical sources.
+PET_MUTATION_TEAM = (
+    ("Worldroot Guardian", "Secret", "Rootsong", 30),
+    ("Elderstone Behemoth", "Secret", "Stoneheart", 30),
+    ("Stormcrest Eagle", "Secret", "Tempest Crown", 30),
+    ("Voidbloom Dragon", "Secret", "Breathfire", 20),
+    ("Moonfire Phoenix", "Mythical", "Phoenix Ash", 20),
+    ("Celestial Kirin", "Mythical", "Starlit Bloom", 30),
 )
 PET_INVENTORY_CAP, PET_START_EQUIP, PET_MAX_EQUIP = 60, 3, 6
 PET_EGG_INCUBATOR_SLOTS = 3
@@ -793,6 +805,12 @@ def run_checks():
     check("unsupported paid Speed multipliers are rejected", rejects(haul_points, 3, 3))
     check("D90 size-luck sources use max only", effective_size_luck(4.69, 7.0, 3.14) == 7.0)
     check("D90 pet mutation proc rate matches nine-hour target", abs(pet_mutation_check_probability("Rare", 15) * 36 - 0.35) < 1e-12)
+    check("D90 best six-pet mutation loadout includes four Secret and two Mythical pets",
+          len(PET_MUTATION_TEAM) == PET_MAX_EQUIP
+          and sum(1 for _, rarity, _, _ in PET_MUTATION_TEAM if rarity == "Secret") == 4
+          and sum(1 for _, rarity, _, _ in PET_MUTATION_TEAM if rarity == "Mythical") == 2)
+    check("D90 six-pet mutation loadout expected nine-hour applications total 2.84",
+          abs(sum(PET_MUTATION_TARGETS[rarity] for _, rarity, _, _ in PET_MUTATION_TEAM) - 2.84) < 1e-12)
     check("D90 pet equip upgrade total is D80-recalculated", sum(PET_EQUIP_UPGRADE_PRICES) == 3_187_200)
     check("D90 pet capacity and incubator limits are bounded", PET_MAX_EQUIP == 6 and PET_INVENTORY_CAP == 60 and PET_EGG_INCUBATOR_SLOTS == 3)
     check("D52 300 Robux equals 9 income-hours at the D80 Tier 6 Common Small example", coin_pack_grant(100_000, 300) == 3_240_000_000)
