@@ -3,11 +3,15 @@ name: Economy non-combat unit tests
 on:
   push:
     branches:
-      - fix/economy-model-review-findings-2026-12-26
+      - economy/coherence-balance-2027-01-01
     paths:
       - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/economy_model.py'
       - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/test_economy_noncombat.py'
-      - '.github/workflows/economy-noncombat-tests.yml'
+      - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/pet_passive_balance.py'
+      - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/test_d84_colossal.py'
+      - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/test_d87_colossal_damage.py'
+      - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/test_d89_floor_stump.py'
+      - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/test_pet_passives.py'
   pull_request:
     branches:
       - main
@@ -34,8 +38,10 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compile model and tests
-        run: python -m py_compile economy_model.py test_economy_noncombat.py
+        run: python -m py_compile economy_model.py test_economy_noncombat.py pet_passive_balance.py test_d84_colossal.py test_d87_colossal_damage.py test_d89_floor_stump.py test_pet_passives.py
       - name: Run model integrity checks and derived tables (skip progression simulation)
         run: python economy_model.py --no-sim
-      - name: Run focused non-combat tests
-        run: python -m unittest -v test_economy_noncombat.py
+      - name: Run focused model and system contract tests
+        run: python -m unittest -v test_economy_noncombat.py test_d84_colossal.py test_d87_colossal_damage.py test_d89_floor_stump.py test_pet_passives.py
+      - name: Print D82/D90 pet balance model
+        run: python pet_passive_balance.py
