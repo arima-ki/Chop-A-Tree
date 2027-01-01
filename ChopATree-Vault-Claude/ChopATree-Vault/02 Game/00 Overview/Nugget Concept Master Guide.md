@@ -588,7 +588,7 @@ The Colossal scheduler, global 5% chance, conditional variant selection, event I
 ### Colossal event lifecycle (D85/D86 — OWNER-APPROVED FOR IMPLEMENTATION)
 
 - **Global window:** the event window is fixed to the UTC hour: `HH:00` through `HH:30`. The global event ID is the UTC hour key; every server derives the same selected variant and ID.
-- **Expiry:** at `HH:30`, every unfinished local battle closes with no specimen, coins or reward. Progress is not carried over or replayed. Damage and reward requests after closure are rejected.
+- **Expiry:** at `HH:30`, every unfinished local battle closes with no specimen, coins or reward. Progress is not carried over or replayed. Damage and reward requests after closure are rejected. A win/reward counts only when the server-authoritative completion transition is durably committed before the cutoff; the cutoff wins a same-time race.
 - **Late join:** while the window is active, a joining player may cause a fresh local instance to be created at zero progress, using the same global event ID/variant and the same fixed `HH:30` cutoff. A new instance is never started after the cutoff.
 - **Empty servers:** no instance is kept for a server with no eligible players. Local instances do not share health or progress across servers.
 - **Cleanup:** close the local event state, remove its event model and temporary effects, disconnect event-owned connections, cancel scheduled work and make closure idempotent. Tree Index history is unaffected.
