@@ -353,7 +353,7 @@ def pet_mutation_team_simulation(branch_count=8, runs=20000, hours=9, seed=7, te
                     continue
                 if rng.random() >= chance:
                     continue
-                target = min(eligible, key=lambda i: (len(kinds_pet(kinds, PET_MUTATION)), i))
+                target = min(eligible, key=lambda i: (len(applied[i]), i))
                 applied[target].add(mutation)
                 total_apps += 1
         for kinds in applied:
