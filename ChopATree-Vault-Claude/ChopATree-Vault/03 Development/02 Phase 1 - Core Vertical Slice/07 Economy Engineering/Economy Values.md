@@ -116,22 +116,26 @@ At the start of each ordinary window, the server makes one candidate-selection p
 The candidate chances are calibrated from the previous effective selected probabilities (Galewind 20.68%, Midas Rain 11.28%, Thunderstorm 6.00% per five-minute roll) so the five ordinary selection windows/hour preserve the original hourly weather type mix. The old schedule selected about 4.5552 weather windows/hour, each lasting 5 minutes. D97 selects about 2.2776 windows/hour, each lasting 10 minutes. Both produce **22.776 expected ordinary-weather active minutes/hour**.
 
 ### Player-level mutation checks
-Every active weather window, including Bloodmoon, has five checks at elapsed minutes 0, 2, 4, 6 and 8. Each connected player with a Ready profile and at least one eligible Pre-planted Branch has a 12.945% chance per check. At most one successful weather-mutation strike is allowed per player per window. A failed check may retry at the next pulse.
+Every active weather window, including Bloodmoon, has five checks at elapsed minutes 0, 2, 4, 6 and 8. Each connected player with a Ready profile and at least one eligible Pre-planted Branch has an **8.183%** chance per check. At most one successful weather-mutation strike is allowed per player per window. A failed check may retry at the next pulse.
 
-The pulse chance is calibrated to a 50% total event-level strike chance:
+The pulse chance is calibrated against the complete hourly schedule, including Bloodmoon:
+- Expected ordinary weather windows/hour: 2.2776.
+- Scheduled Bloodmoon event-weather windows/hour: 1.
+- Total expected active weather windows/hour: 3.2776.
+- Target expected strike rate: the previous ordinary-weather baseline, 1.1388 player strikes/hour.
+- Required success chance per weather window: 1.1388 / 3.2776 = **34.7449%**.
 - Five independent checks: P(at least one) = 1 - (1 - q)^5.
-- Set total chance to 50%: q = 1 - 0.50^(1/5) = 0.1294494367, or **12.945%**.
-- Old ordinary expected strikes/hour: 4.5552 × 0.25 = **1.1388**.
-- D97 ordinary expected strikes/hour: 2.2776 × 0.50 = **1.1388**.
+- Required pulse chance: q = 1 - (1 - 0.3474493532)^(1/5) = **0.0818305365**, or **8.183%**.
+- Expected strikes/hour: 3.2776 × 0.3474493532 = **1.1388**.
 
 A proposed 25% chance every two minutes is rejected:
 - 1 - 0.75^5 = **76.2695%** chance per 10-minute event.
-- With one successful strike maximum per player/event: 2.2776 × 0.762695 = **1.7375** expected strikes/hour, approximately 52.5% above the old rate.
-- Without the one-success cap: 2.2776 × (5 × 0.25) = **2.847** expected strikes/hour, 2.5 times the old rate.
+- With one successful strike maximum per player/event: 3.2776 × 0.7626953125 = **2.4998** expected strikes/hour, approximately **119.5% above** the baseline.
+- Without the one-success cap, the upper-bound expected number is 3.2776 × (5 × 0.25) = **4.097** strikes/hour, about **3.6 times** the baseline, assuming eligible Branches remain for each pulse.
 
 Before each roll, the server excludes Branches already holding the active weather's mutation. No eligible Branch means skip without RNG, queue or offline replay. On a successful roll, uniformly select one eligible Branch and apply that mutation once. The same mutation may exist on different Branches, but only once per Branch. The player-level success cap prevents one weather window from striking several of the player's Branches. D94 distinct-type stacking, D95 duplicate prevention and watering closure all remain active.
 
-Bloodmoon retains its separate once-per-hour cadence and uses the same 10-minute event-weather/pulse rule. Its strikes are not included in the ordinary-weather expected strike rate above. Colossal's separate 30-minute battle duration remains unchanged.
+Bloodmoon is included in the 3.2776 weather windows/hour and uses the same 8.183% pulse rule. Colossal's separate 30-minute battle duration remains unchanged.
 
 **Evidence boundary:** all values above are deterministic model calculations. They are not playtest data, live event telemetry or proof of WeatherService implementation.
 
