@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Totems
 tags: [game, field, totems, income, offline]
-updated: 2026-12-31
-authority: Master Guide v1.5; Decisions D20, D45, D71 and D80; owner approvals through 2026-12-31
+updated: 2027-01-01
+authority: Master Guide v1.5; Decisions D20, D45, D71, D80 and D94; owner approvals through 2027-01-01
 ---
 
 # Field 08 — Totems
@@ -62,9 +62,11 @@ A matching-tier totem adds its approved income bonus to the tree's totem modifie
 
 The full tree income modifier is:
 
-**min(40, rarityMultiplier × sizeMultiplier × mutationProduct × TotemModifier)**
+**MutationFactor = 1 + Σ(each distinct mutation multiplier − 1)**
 
-Example structure: a matching Tier 3 tree with a +45% applicable totem bonus uses a TotemModifier of **1.45**. Its full multiplier is still subject to the overall ×40 cap after rarity, size, mutations and totem are multiplied.
+**min(40, rarityMultiplier × sizeMultiplier × MutationFactor × TotemModifier)**
+
+Example structure: a matching Tier 3 tree with a +45% applicable totem bonus uses a TotemModifier of **1.45**. Its full multiplier is still subject to the overall ×40 cap after rarity, size, the additive mutation factor and totem modifier are combined.
 
 A tree must not receive two copies of the same tier's bonus because two same-tier coverage radii overlap.
 
