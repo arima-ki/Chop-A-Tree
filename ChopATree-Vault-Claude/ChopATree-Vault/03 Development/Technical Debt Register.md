@@ -2,7 +2,7 @@
 title: Technical Debt Register
 tags: [development, technical-debt]
 created: 2026-12-13
-updated: 2026-12-28
+updated: 2027-01-01
 ---
 
 # Technical Debt Register
@@ -72,5 +72,6 @@ These are observed readiness issues, not permission to edit/publish production c
 | P1-A9 | Receipt idempotency is tested with same-process mocks, but cross-server concurrent ProcessReceipt delivery is not proven; recent purchase history is capped at 200 IDs. | High — Phase 3 purchase integrity | OPEN — live/cross-server behavior unverified | Before real products, verify cross-server session/receipt locking and define durable retention for PurchaseIds. Roblox documents that the same receipt may be processed on different servers in some join/switch scenarios. Do not treat MOCK concurrency as proof. |
 | P1-A10 | Candidate Config targets six players, but the actual Rustudio `Players.MaxPlayers` property read 60. | Blocker for six-player acceptance | RESOLVED IN ISOLATED LOCAL CANDIDATE; NOT PUBLISHED | Set candidate `Players.MaxPlayers=6`, read the property back, and added a Studio test comparing it with Config. PlotService suite now 8/8 PASS. The published main place remains unchanged; no six-client test was run. |
 | P1-A11 | ReceiptService accepted field access before verifying malformed receipt input. | Medium — receipt boundary safety | RESOLVED IN ISOLATED LOCAL CANDIDATE; MAIN NOT ADOPTED | Validate table shape, finite integer PlayerId/ProductId, PurchaseId string, and purchase-history table before indexing or granting. Added four MOCK regressions; Receipt module 22 PASS / 0 FAIL. |
+| P1-A12 | Carried stump is dropped into the world when a player disconnects. Archived Version 80/81 CarryService and Version 84 Source-Batch-05 call `dropForPlayer(player, "Disconnect")` from `PlayerRemoving`. | High — item custody / persistence | CONFIRMED IN ARCHIVED SOURCE; CURRENT RUSTUDIO SOURCE UNVERIFIED | Replace disconnect drop with an idempotent return-to-current-holder inventory commit through the existing session-locked writer before profile release. Arbitrate against delivery and bat-hit transitions; preserve death/out-of-bounds drops. Test leave-while-carrying, leave-during-delivery, save failure/retry and cross-server rejoin using isolated data. |
 
 2026-12-24 update (unified candidate, test place v60): F3 resolved there with development store names; F8 (migrate before Reconcile) carried over and tested; F5 was open then and was enforced in the candidate later the same day. The published game is unchanged.
