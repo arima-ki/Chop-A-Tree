@@ -205,6 +205,15 @@ class D84ColossalIncomeTests(unittest.TestCase):
         self.assertAlmostEqual(expected, 74.5071291311, places=8)
         self.assertAlmostEqual(expected * 100_000, 7_450_712.9131, places=3)
 
+    def test_woodland_cross_biome_examples_apply_cap_before_averaging(self):
+        luck = branch_luck(540)
+        stormbark = expected_colossal_modifier(3.0, luck, ["Stormbark"])
+        gilded = expected_colossal_modifier(3.0, luck, ["Gilded"])
+        self.assertAlmostEqual(stormbark, 46.861466, places=6)
+        self.assertGreater(stormbark, 35.0)  # next-biome typical Mythical benchmark
+        self.assertAlmostEqual(gilded, 29.847360, places=6)
+        self.assertLess(gilded, 35.0)
+
     def test_full_fourteen_mutation_product_and_ceiling(self):
         all_names = list(COLOSSAL_MUTATIONS)
         self.assertEqual(len(all_names), 14)
