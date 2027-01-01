@@ -2,7 +2,7 @@
 title: Field Specification - Stump Extraction and Combat
 tags: [game, field, stump, chopping, combat, theft]
 updated: 2027-01-01
-authority: Master Guide v1.5; Decisions D41-D43, D57, D60-D65 and D92-D94
+authority: Master Guide v1.5; Decisions D41-D43, D57, D60-D65 and D92-D97
 ---
 
 # Field 04 — Stump Extraction and Combat
@@ -75,7 +75,7 @@ Timer behavior:
 - Picking it up stops the timer.
 - Carried time does not count.
 - Every later drop starts a fresh full timer for that category.
-- Bat-hit, death and out-of-bounds drops use the same timer-start behavior. Disconnect is different: a stump held by a disconnecting player is returned to that player's saved inventory, not dropped into the world.
+- Bat-hit, death, disconnect and out-of-bounds drops all start the normal category lifetime. On disconnect, an undelivered Held stump is dropped into the world at the validated last carrier position or approved fallback. It is never returned to saved inventory. If lobby delivery already durably committed, the stump remains Stored. Disconnect drops are not thefts.
 - On expiry, the stump specimen is destroyed. Its source tree does **not** return.
 - The independent tree-slot vacancy clock is not controlled by the stump and may already have produced a different tree in that same slot under D62.
 
@@ -120,7 +120,7 @@ Historical approved baseline D5 lists a **3-second bat cooldown** and **10 m fli
 
 A counted steal requires a successful bat-hit transfer of a stump that has not yet been delivered to the lobby (D81). Lobby delivery itself is not a steal.
 
-A pickup by itself is not a completed counted theft. Death drops are not thefts. A disconnect while carrying returns the exact stump to the disconnecting carrier's saved inventory; disconnect is not a world-drop or theft event.
+A pickup by itself is not a completed counted theft. Death and disconnect drops are not thefts. A disconnect while carrying creates a world drop; that drop alone does not count as theft. A later qualifying bat-hit/pickup remains governed by D57/D81.
 
 Anti-farming:
 - Each unordered player pair can contribute at most **one counted theft in a rolling 30-minute window**, in either direction.
