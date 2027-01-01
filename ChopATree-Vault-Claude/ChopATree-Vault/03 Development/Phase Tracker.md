@@ -546,3 +546,6 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 > **Not verified:** Rustudio is disconnected/backgrounded, so current place version/source/unsaved state are unknown. No runtime implementation, Luau compile, MOCK/STUDIO/INTEGRATION/LIVE test, profile persistence, mobile HUD or multiplayer race has been verified.
 > **Boundary:** documentation only. No Luau, Config, profile schema, DataStore, player data, assets, place, live setting, save, publish or production action changed.
 > **Next:** reconnect Rustudio and inspect current place plus the backend candidate source before implementing D95. Use isolated profiles and owner-operated Play for tests.
+
+
+> **Candidate-source review:** read-only inspection of `gameplay/version-84-backend-foundations-2026-12-31` found no mutation provider/application service; PlantingService normalization only cleans existing mutation lists; WateringService has no shared mutation-commit lock; IncomeService still multiplies mutation factors (pre-D94); ProfileSchema already validates planted mutation records. These findings apply only to the candidate branch, not the current disconnected Rustudio place. No source was edited.
