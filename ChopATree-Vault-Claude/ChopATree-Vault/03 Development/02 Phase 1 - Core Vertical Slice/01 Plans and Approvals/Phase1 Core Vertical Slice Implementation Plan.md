@@ -95,7 +95,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 1. Implement tree spawn/despawn and deterministic test fixtures.
 2. Implement swing request validation and damage contribution tracking.
 3. Implement fall, ownership selection, stump spawn and state transitions.
-4. Implement pickup, carry constraints, drop on hit/death/leave/out-of-bounds and recovery.
+4. Implement pickup and carry constraints; drop on hit, death, disconnect and out-of-bounds using the approved S4 lifecycle. **Disconnect specifically drops an undelivered carried stump into the world; it is never returned to saved inventory.** Preserve the first-durable-transition rule against lobby delivery.
 5. Implement bat targeting against any valid visible player in a biome, line-of-sight checks, cooldown, lobby/entrance safety, per-player immunity and theft counting only when a stump is later picked up by another player.
 6. Implement server-validated lobby delivery and conversion.
 
