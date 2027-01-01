@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Shops and Coin Economy
 tags: [game, field, shops, coins, economy, purchases]
-updated: 2026-12-31
-authority: Master Guide v1.5; Decisions D19, D28, D50, D53, D56-D58, D75 and D80
+updated: 2027-01-01
+authority: Master Guide v1.5; Decisions D19, D28, D50, D53, D56-D58, D75, D80 and D94
 ---
 
 # Field 09 — Shops and Coin Economy
@@ -152,11 +152,13 @@ The price bands and stock chances are approved. One exact fixed price per band, 
 For biome tier t:
 - base Common Small income is **10^(t − 1) coins per second**;
 - rarity and size multipliers are taken from [[03 Trees and Specimens]];
-- each distinct mutation type multiplies income;
+- each distinct mutation contributes its approved bonus above ×1.00; distinct mutation bonuses add together;
 - the applicable matching-tier totem adds its approved income bonus;
 - the entire modifier product is capped at ×40.
 
-**TreeIncome = TierBaseRate × min(40, Rarity × Size × MutationProduct × (1 + TotemBonus))**
+**MutationFactor = 1 + Σ(each distinct mutation multiplier − 1)**
+
+**TreeIncome = TierBaseRate × min(40, Rarity × Size × MutationFactor × (1 + TotemBonus))**
 
 Plot income is the sum of all Growing-tree income rates.
 
@@ -168,7 +170,13 @@ Tier 3 Rare Large with Gilded, no totem:
 - Large size multiplier = 2.5.
 - Gilded on Rare = 2.2.
 
-**100 × 1.75 × 2.5 × 2.2 = 962.5 coins/second**
+**100 × 1.75 × 2.5 × 2.2 = 962.5 coins/second** (one mutation; its individual multiplier is unchanged).
+
+Tier 3 Rare Large with Gilded ×2.20, Breathfire ×1.35 and Windborne ×1.60:
+
+`MutationFactor = 1 + (2.20 − 1) + (1.35 − 1) + (1.60 − 1) = 3.15`.
+
+**100 × 1.75 × 2.5 × 3.15 = 1,378.125 coins/second** before display rounding and without a totem.
 
 At a whole-coin display boundary, flooring gives **962 coins/second**. The server's accrual and display rounding strategy must be applied consistently.
 
