@@ -95,7 +95,7 @@ Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
 Total = 80 + 20 × L_final
 Probability(size) = size weight / Total
 
-Use the highest applicable source only: L_final = max(1.00, L_branch, L_weather, L_pet), where L_branch is replaced by 2 × L_branch while paid Luck ×2 is active (D81). Weather and pet sources never multiply each other. Bloodmoon ×7 remains a possible event-owned size-luck source and can exceed Branch Luck when it is the higher valid source (D81).
+**D92 multiplicative stacking:** `L_final = L_branch × L_weather × L_pet × L_paid × L_event`. Inactive/unavailable sources contribute ×1.00; active paid Luck contributes ×2.00. All active sources affect the same Branch and multiply together. The server captures and locks the full-precision product when watering is accepted. D81's old single-source probability examples are historical and must be recalculated before they are shown as current odds.
 
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
@@ -146,7 +146,7 @@ The original approved branch-machine rule (D4) specifies:
 
 Conversion must preserve specimen provenance. The stump is not duplicated: the server moves the same specimen identity through the conversion and inventory states. Under D67, the specimen's qualifying-returner identity is preserved through conversion and is not changed by any earlier lobby floor-drop/claim. A player may still convert an exchanged specimen for normal gameplay, but only the qualifying returner can receive Tree Index credit by later planting it. Paid processing skips remain rejected unless an explicit new owner decision reverses that restriction.
 
-**D65 first-session use, updated by D77/C58:** the first delivered stump is guided to the player's assigned plot's Branch Converter, converted using this same 3-second rule and placed in the plot as a Pre-planted Branch. Species Tree Index discovery occurs at confirmed placement for the qualifying returner. The tutorial then introduces the permanent Watering Pot and completes only after the server confirms the water pour, silhouette reel stop and transition into Growing. Distinct mutation Index entries are recorded when each mutation is applied during Pre-planted Branch. D77/C58 do not approve a guaranteed first-tree size or boosted odds; C50 remains OPEN.
+**D65 first-session use, updated by D77/C58/D92:** the first delivered stump is guided to the player's assigned plot's Branch Converter, converted using this same 3-second rule and placed in the plot as a Pre-planted Branch. The qualifying returner's species enters the Tree Index only after watering completes and the specimen enters Growing/income. Mutation Index entries are not recorded. The tutorial introduces the permanent Watering Pot and completes only after the server confirms the transition into Growing. D77/C58 do not approve a guaranteed first-tree size or boosted odds; C50 remains OPEN.
 
 The exact conversion queue, batch-size behavior, and UI are not further specified here. Do not create extra queue behavior from assumptions.
 
@@ -166,7 +166,7 @@ The exact conversion queue, batch-size behavior, and UI are not further specifie
 
 - The shovel can remove an eligible **Pre-planted Branch** or **Growing** tree in the player's own plot.
 - Removal permanently destroys the specimen. It returns **nothing**: no branch, stump, coins, refund, rollback or restoration. Its mutations and remaining Branch Luck are lost with it.
-- The removed specimen frees plot capacity. Tree Index species/mutation discovery history remains permanently recorded.
+- The removed specimen frees plot capacity. Any previously recorded species Tree Index discovery remains permanently recorded. Mutations are not Tree Index discoveries.
 - A specimen in Watering is locked and cannot be shoveled. If shovel removal commits first, WaterSeed is rejected; if WaterSeed commits first, shovel removal is rejected. The first durable transition wins.
 - PC and mobile both require an explicit target-specific confirmation before removal. The first Shovel click/tap only opens the confirmation HUD; it never deletes the tree or Branch. The HUD identifies the exact target and offers Confirm and Cancel. Cancel or dismissal leaves the specimen untouched.
 
