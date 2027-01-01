@@ -22,8 +22,11 @@ class D90PetPassiveTests(unittest.TestCase):
     def test_pet_mutation_team_is_one_global_check_per_pet_and_distributes(self):
         small = model.pet_mutation_team_simulation(branch_count=1, runs=3000, seed=7)
         full = model.pet_mutation_team_simulation(branch_count=40, runs=3000, seed=7)
-        self.assertAlmostEqual(small["expected_applications_per_run"], 2.54, delta=0.10)
-        self.assertAlmostEqual(full["expected_applications_per_run"], 2.54, delta=0.10)
+        # One branch can receive each distinct pet mutation only once; a full plot
+        # can spread each successful pet check to a different eligible specimen.
+        self.assertGreater(small["expected_applications_per_run"], 1.80)
+        self.assertLess(small["expected_applications_per_run"], 2.30)
+        self.assertAlmostEqual(full["expected_applications_per_run"], 2.54, delta=0.06)
         self.assertGreater(full["share_branches_mutated"], 0.04)
         self.assertLess(full["share_branches_mutated"], small["share_branches_mutated"])
 
