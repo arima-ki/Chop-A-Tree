@@ -509,3 +509,11 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 - **Verified:** D64 numeric event contract and mechanics are retained unchanged in documentation; no visual assets or runtime code are part of the naming revision.
 - **Not verified:** modeler asset naming/import, game Config/catalog runtime references, spawn integration, map appearance or live gameplay.
 - **Repository status:** prepared on `chatgpt/phase1-services-2026-12-27`; PR/merge to `main` pending review.
+
+
+> [!important] 2027-01-01 — D92 owner gameplay rules and runtime readiness
+> **Documentation merged:** D92 is recorded in Master Guide v1.5, Decisions and Field 04/05/07/11. PR [#127](https://github.com/arima-ki/Chop-A-Tree/pull/127) merged at `94bca979ec02aae6f1271ad35ba41c7ce69a517a`.
+> **Approved rules:** permanent server-granted Watering Pot; PC click/mobile tap watering; explicit Shovel confirmation on all platforms; species-only Tree Index discovery at Growing/income start with base multiplier only; multiplicative stacking of all active size-luck sources; no Branch/tree theft or cross-plot state changes; biome-only bat stump theft; disconnect recovery to saved inventory.
+> **Archived-source finding:** Version 80/81 CarryService and Version 84 source batch still drop carried stumps on PlayerRemoving. This is P1-A12 and conflicts with D92. Archived BatService already has biome/safe-zone validation and invokes the carry drop path on successful hit; current live-place behavior is not verified.
+> **Not verified:** Rustudio current source (session disconnected), Watering Pot/remote/UI, Shovel confirmation, Tree Index writer, stacked luck providers, disconnect save arbitration, real persistence/rejoin/session contention/cross-server recovery, six-player integration and mobile performance. No code, Config, schema, DataStore, place, asset or live setting was changed.
+> **Next:** reconnect Rustudio; inspect current dependencies and profile writer, then patch disconnect recovery first with isolated-data tests.
