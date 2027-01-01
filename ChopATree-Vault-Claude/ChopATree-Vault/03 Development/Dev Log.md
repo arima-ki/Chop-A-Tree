@@ -23,7 +23,7 @@ Correct the documentation conflicts after securing the isolated Rustudio Version
 
 ## Current status
 
-Documentation corrections are committed on `docs/d80-economy-and-field-authority-sync-2026-12-31`. Pull request [#122](https://github.com/arima-ki/Chop-A-Tree/pull/122) is open, unmerged and reports a clean merge state. GitHub read-back and comparison verify 21 documentation files changed on the branch. `main` remains at `2761115c7c7bd879c92d9dcf76ff9ff18c41446c`; the immutable Version 80 baseline remains at `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db`.
+Documentation corrections are committed on `docs/d80-economy-and-field-authority-sync-2026-12-31`. PR #122 later merged into main at `ead25ac8887d3fe8cdc08a4fb166498347a8d614` on 2026-12-31. GitHub read-back and comparison verify 21 documentation files changed on the branch. `main` remains at `2761115c7c7bd879c92d9dcf76ff9ff18c41446c`; the immutable Version 80 baseline remains at `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db`.
 
 # D79 — Steal a Stump / Branch identity (2026-12-29)
 
@@ -40,7 +40,7 @@ Documentation corrections are committed on `docs/d80-economy-and-field-authority
 - **C59 permanent shovel removal:** Pre-planted Seed and Growing tree may be removed. No seed, stump, coins, refund, rollback or restoration. Capacity frees; Tree Index history persists. Watering is locked. If WaterSeed and Shovel race, the first durable transition wins.
 - **C60 profile accounting and recovery:** per specimen logical fields are OnlineSeconds, actual OfflineSecondsCredited capped at 28,800, LastCheckpointAtUnix; in Watering save AcceptedAtUnix, LockedLuckValue, LockedLuckSource and RolledSize; on Growing save the Growing timestamp. Ready/session-locked connected time accrues at 100%, idle counts; every seed accrues independently. Clean leave flushes online seconds. Rejoin credits elapsed time from the last successful checkpoint as offline at 30% formula rate, limited to the remaining eight-hour cap. Unknown crash gap is conservatively offline. Use the existing single session-locked writer; staggered dirty-gated autosave, existing save-soon on Watering/Growing/removal, leave release and parallel BindToClose. No per-second writes, new DataStore or client-provided time.
 - Watering lock/result must be durably saved before presentation begins or success is acknowledged. Recovery completes Growing from the stored result with no reroll/full reel replay. Shovel destruction is acknowledged only after durable save; ambiguous writes retry same idempotent transition and cannot resurrect destruction.
-- D77's Seed Luck formula, highest-source-only size luck and all six Colossal lifecycle remain unchanged. C61 remains OPEN for Colossal mutation-income mapping and payout simulation.
+- Historical 2026-12-29 state: D77's Branch Luck and Colossal lifecycle were active; C61 was OPEN at that date. D93 later superseded highest-source-only size-luck stacking, and D84 later resolved the C61 Colossal mutation product and ×80 ceiling.
 
 ## Research and engineering basis
 
@@ -1109,7 +1109,7 @@ No production place, production data, purchase, receipt, product ID, Robux opera
 
 ## 2026-12-27 — D68 tree and biome name synchronization
 
-Owner-approved labels were synchronized in the Master Guide, Field 02 (Biomes), Field 03 (Trees and Specimens), Content Registry, Systems, Decisions, Conflicts and Superseded, and Phase 1 implementation plan. Five ordinary Secret names are finalized; Autumn Grove's Secret remains OPEN. The six Colossal names are finalized. D64's 5% hourly schedule, variant shares, actual probabilities, multipliers, footprints, rewards and open event HP/timeout rules are unchanged. Biome names are labels only: no map/GLB, atmosphere/theme, totem position, tree marker, event anchor, gameplay mechanic, model, visual, animation, VFX, runtime Config or Roblox place was changed. Asset creation/integration remains owner/modeler work. Documentation sync is on the feature branch pending PR review and merge into main.
+Owner-approved labels were synchronized in the Master Guide, Field 02 (Biomes), Field 03 (Trees and Specimens), Content Registry, Systems, Decisions, Conflicts and Superseded, and Phase 1 implementation plan. Five ordinary Secret names are finalized; Autumn Grove's Secret remains OPEN. The six Colossal names are finalized. D64's 5% hourly schedule, variant shares, probabilities, base multipliers, footprints and rewards remain active. Its earlier open HP/timeout status was later resolved by D85/D86. Biome names are labels only: no map/GLB, atmosphere/theme, totem position, tree marker, event anchor, gameplay mechanic, model, visual, animation, VFX, runtime Config or Roblox place was changed. Asset creation/integration remains owner/modeler work. The documentation sync later merged into main through PR #94 at `4a4daa2a293050abe5b46837bbeb25d1d9b12bd3`.
 
 
 ## 2026-12-28 — D69-D71 and repository maintenance checkpoint
@@ -1204,7 +1204,7 @@ Resolve the mutation-income stacking method and record the owner clarifications 
 - Draft PR [#130](https://github.com/arima-ki/Chop-A-Tree/pull/130) is open. Economy non-combat workflow run #38 completed successfully: Python 3.12 compilation, model integrity checks (`--no-sim`) and focused non-combat unit tests all passed. Economy progression workflow run #47 has also completed compilation, integrity checks and focused unit tests successfully; its 200-seed progression candidate report was still in progress at this checkpoint. The branch compare reports 23 commits ahead, 0 behind and 15 changed files.
 - No Roblox Luau, Config, profile schema, DataStore, live player data, asset, Roblox place, live setting or published experience changed.
 - No Rustudio action was performed. Runtime provider integration, persistence, plot-ground validation, HUD mutation display, watering-time lock, tree-income replication, multi-player races and mobile performance remain UNVERIFIED.
-- Changes are on `docs/d94-additive-mutation-income-2027-01-01`; not merged to main.
+- PR #130 later merged the D94 documentation and calculator changes into main at `649096f4788ef15566215426db93117cffd0f0ab`.
 
 ## Next
 Review the draft PR and its automated Python checks. After the owner accepts the design/docs, handle Luau/Rustudio implementation as a separate approved task using isolated data.
@@ -1223,7 +1223,7 @@ Review the draft PR and its automated Python checks. After the owner accepts the
 
 - Added D95 decision/implementation requirements to Master Guide v1.5, Decisions, Field 03 and this Dev Log.
 - Added the detailed D95 implementation contract and acceptance matrix under Phase 1 Reports.
-- Changes are isolated on `docs/d95-mutation-guard-hud-implementation-2027-01-01`; PR review is required before merging.
+- PR #131 later merged the D95 implementation contract into main at `94045bb936b3d04cf8f7384b8bcdb546b7728c8b`.
 
 ## Verification and boundaries
 
