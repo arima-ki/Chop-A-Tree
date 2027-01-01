@@ -277,3 +277,6 @@ PR #88 was merged into `main` at `900f827631aca81148f53edce6f70fdd3729dc5e`. The
 - Corrected 200-seed candidate progression report: PASS.
 
 This is repository/model verification only. It does not prove Roblox Studio or LIVE gameplay, approve any candidate values, resolve owner decisions, or authorize Config/gameplay implementation. See [[Economy Owner Decision Review 2026-12-26]] for the remaining decision register.
+
+
+Detailed D97 derivation and the rejected 25%-per-two-minute comparison: [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D97 Weather Duration and Mutation Strike Probability 2027-01-01]].
