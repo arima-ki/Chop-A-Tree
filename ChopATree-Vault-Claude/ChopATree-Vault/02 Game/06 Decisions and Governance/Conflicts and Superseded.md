@@ -7,7 +7,7 @@ tags:
   - reconciliation
 created: 2026-12-12
 updated: 2026-12-29
-authority: Steal a Stump Master Guide v1.5 and Decisions D39-D79
+authority: Steal a Stump Master Guide v1.5 and Decisions D39-D97
 ---
 
 # Conflicts and Superseded
@@ -29,7 +29,7 @@ Do not silently fill missing prices, odds, thresholds, formulas or behavior. Pre
 ## 2. Retired guide versions
 
 - The separate **Historical Master Guide v1.0 Snapshot.md** is removed from the current repository workflow by owner decision D55.
-- The current Master Guide file is now v1.4 and replaces the previous working version.
+- The current Master Guide file is v1.5 and replaces the previous working version.
 - Older versions may remain visible in Git commit history for provenance. Repository history has not been rewritten.
 - The old v0.3 concept PDF and earlier source tabs are not current design authority.
 - Do not recreate or re-import old guide snapshots into the active vault.
@@ -100,3 +100,9 @@ The IDs below are retained for traceability. **RESOLVED** means the design rule 
 | C60 | Branch Luck connected-time accounting, profile saving and crash recovery | OWNER-APPROVED / READY TO IMPLEMENT under D77 (2026-12-29); code/schema unverified | Logical per-specimen saved state: Stage; OnlineSeconds; actual OfflineSecondsCredited capped at 28,800; LastCheckpointAtUnix; during Watering AcceptedAtUnix, LockedLuckValue, LockedLuckSource, RolledSize; GrowingStartedAtUnix. A Ready/session-locked profile accrues online time; idle counts and each PrePlanted Branch accrues independently. Clean leave flushes/checkpoints online time. Rejoin credits elapsed time since the last successful checkpoint as offline, at 30% formula rate and within remaining 8-hour allowance. Unknown uncheckpointed crash gap is conservatively offline. No client clock/time/luck. Use existing single session-locked profile writer only; staggered dirty-gated autosave, existing save-soon on Watering/result/Growing/shovel transitions, leave release and parallel BindToClose. No per-second writes/new DataStore. Watering mutation lock + one roll must be durably saved before presentation/ack; recovery goes straight to Growing from stored result, no reroll/reel replay. Shovel removal is acknowledged only after durable save; ambiguous writes retry same operation idempotently and cannot resurrect destruction. Inspect actual schema/inventory service before code, map logical fields to physical schema and add an additive versioned migration only if required. Isolated tests only; implementation/runtime remain unverified. |
 | C61 | Colossal income and mutation balance after watering-time size roll | RESOLVED by D84 (2026-12-30): mutation product and ×80 ceiling chosen; base multipliers unchanged | D77 removes locked Gigantic size and the old fixed final factors ×37.5/×40.625/×43.75/×46.875/×50/×53.125. Colossal base-income multipliers and Celestial ×2.50 remain; size uses the D77 size table and Branch Luck. The expected factor before additional mutations ranges from ×8.814 to ×15.047 for Tree of Life depending on Branch Luck. Ordinary Common-to-Secret mutation multipliers do not define Colossal mutation-income values. Build a separate simulation for all six Colossal variants, Branch Luck values, size results and each eligible Colossal mutation before any new Colossal mutation-income value or compensating base-rate change is approved. Do not reuse the old locked-Gigantic payout assumptions. |
 | C62 | Plantable-item identity and conversion model | RESOLVED by D79 | The current plantable item is Branch, a prepared viable branch cutting representing the same unique specimen carried home as a stump. The Branch Converter preserves the existing one-to-one, 3-second background conversion and all D77 behavior. Model/asset delivery is owner/modeler work. Current v80 implementation remains pre-D79 and requires exact-source inspection plus isolated, versioned profile migration before runtime adoption. |
+
+## 4. D96-D97 supersessions (2027-01-01)
+
+- **D96 disconnect handling:** D92's former disconnect clause is superseded. An undelivered Held stump must drop into the world at the validated last carrier position or approved fallback. It is never returned to inventory. If lobby delivery already durably committed, the stump remains Stored. Disconnect drops are not thefts. P1-A12 is retired; archived disconnect-drop code is consistent with the final owner rule.
+- **D97 weather timing:** the former five-minute ordinary-weather roll, five-minute struck area, three-minute sky effect and one-shot 25% player strike are superseded. Weather windows are 10 minutes; the hourly schedule begins with the 10-minute Bloodmoon window, followed by five ordinary 10-minute slots. Mutation attempts occur at minutes 0, 2, 4, 6 and 8, each at 12.945%, with at most one successful strike per player per event and retry after failed attempts. Candidate probabilities and calculation are recorded in Field 07 and Economy Values.
+- These decisions are design rules, not evidence that Rustudio code, persistence, multiplayer behavior or mobile UI has been implemented or tested.
