@@ -209,3 +209,5 @@ An earlier Master Guide version records a 28-day season and a generic minimum 48
 
 ## D97 status
 The 10-minute weather window, hourly block structure, ordinary candidate chances, five player-level pulses and 12.945% pulse chance are approved design values. They are not proof of runtime implementation. WeatherService selection, global synchronization, provider timing, mutation persistence, watering races, HUD updates and mobile/multiplayer behavior remain UNVERIFIED.
+
+See also [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D97 Weather Duration and Mutation Strike Probability 2027-01-01]] for the full calculation and comparison of the rejected 25% pulse proposal.
