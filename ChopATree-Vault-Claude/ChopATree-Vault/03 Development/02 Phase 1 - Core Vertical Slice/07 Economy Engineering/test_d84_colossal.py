@@ -12,9 +12,10 @@ class D84ColossalTests(unittest.TestCase):
     def test_all_six_colossal_variants_use_their_home_biome_base(self):
         expected = [3.00, 3.25, 3.50, 3.75, 4.00, 4.25]
         for tier, factor in enumerate(expected, start=1):
-            self.assertAlmostEqual(model.colossal_factor(tier, 1.10) / (
-                model.colossal_factor(tier, 1.10) / factor
-            ), factor)  # ratio sanity; size/celestial remain in each output
+            observed_base = model.colossal_factor(tier, 1.10) / (
+                model.CELESTIAL_MULT * model.size_factor(1.10)
+            )
+            self.assertAlmostEqual(observed_base, factor)
             self.assertAlmostEqual(model.colossal_income_per_second(tier, 1.10) /
                                    model.base_rate(tier), model.colossal_factor(tier, 1.10))
 

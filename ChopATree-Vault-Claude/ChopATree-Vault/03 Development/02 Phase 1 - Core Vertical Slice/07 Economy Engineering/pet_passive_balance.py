@@ -36,25 +36,23 @@ def uptime(p, interval, duration, days=20000, seed=7):
         t += interval
     return active / horizon
 
-def balanced(rarity, p, interval, duration, seed=7):
+def balanced(p, interval, duration, active_multiplier, seed=7):
     if duration <= 0:
         return None
     u = uptime(p, interval, duration, seed=seed)
-    target = {"Common": 0.02, "Rare": 0.03, "Legendary": 0.05,
-              "Mythical": 0.06, "Secret": 0.08}[rarity]
-    active_multiplier = min(3.0, 1.0 + target / u) if u > 0 else 3.0
-    return u, active_multiplier, u * (active_multiplier - 1.0)
+    actual_uplift = u * (active_multiplier - 1.0)
+    return u, actual_uplift
 
 def report():
     print("| Pet | Rarity | Category | Uptime | Active × | Expected uplift |")
     print("|---|---|---|---:|---:|---:|")
     for name, rarity, category, chance, interval, duration, multiplier in TIME_PASSIVES:
-        values = balanced(rarity, chance, interval, duration)
+        values = balanced(chance, interval, duration, multiplier)
         if values is None:
             print(f"| {name} | {rarity} | {category} | — | — | support effect |")
         else:
-            uptime_value, active, uplift = values
-            print(f"| {name} | {rarity} | {category} | {uptime_value*100:.1f}% | ×{multiplier:.2f} approved / ×{active:.2f} model | {uplift*100:.1f}%")
+            uptime_value, uplift = values
+            print(f"| {name} | {rarity} | {category} | {uptime_value*100:.1f}% | ×{multiplier:.2f} | {uplift*100:.1f}%")
     print("\n## D90 Branch-mutation passives (one global check per equipped pet)")
     print("| Pet rarity | Nine-hour expected applications | Intervals | Chance per check |")
     print("|---|---:|---:|---:|")
