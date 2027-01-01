@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Stump Extraction and Combat
 tags: [game, field, stump, chopping, combat, theft]
-updated: 2026-12-31
-authority: Master Guide v1.5; Decisions D41-D43, D57, D60-D65
+updated: 2027-01-01
+authority: Master Guide v1.5; Decisions D41-D43, D57, D60-D65, D92
 ---
 
 # Field 04 — Stump Extraction and Combat
