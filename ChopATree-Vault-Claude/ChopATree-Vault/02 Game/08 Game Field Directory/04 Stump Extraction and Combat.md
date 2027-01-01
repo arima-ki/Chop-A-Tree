@@ -75,7 +75,7 @@ Timer behavior:
 - Picking it up stops the timer.
 - Carried time does not count.
 - Every later drop starts a fresh full timer for that category.
-- Bat-hit drops, death, disconnect and out-of-bounds drops use the same timer-start behavior.
+- Bat-hit, death and out-of-bounds drops use the same timer-start behavior. Disconnect is different: a stump held by a disconnecting player is returned to that player's saved inventory, not dropped into the world.
 - On expiry, the stump specimen is destroyed. Its source tree does **not** return.
 - The independent tree-slot vacancy clock is not controlled by the stump and may already have produced a different tree in that same slot under D62.
 
