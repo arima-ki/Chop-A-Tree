@@ -1266,4 +1266,32 @@ Each active weather window has five player-level mutation pulses at elapsed minu
 - Bloodmoon remains a separate hourly event; Colossal's 30-minute battle window is unchanged.
 - These are deterministic model calculations, not playtest or telemetry evidence.
 - No Luau, Config, profile schema, DataStore, place, asset, live setting, player data, save or publication changed.
-- D95 documentation PR #131 was already merged externally to main at `94045bb936b3d04cf8f7384b8bcdb546b7728c8b`. The D96/D97 follow-on is isolated on `docs/d96-d97-final-disconnect-weather-2027-01-01`; draft PR [#132](https://github.com/arima-ki/Chop-A-Tree/pull/132) is open and unmerged.
+- D95 documentation PR #131 was already merged externally to main at `94045bb936b3d04cf8f7384b8bcdb546b7728c8b`. The D96/D97 follow-on is isolated on `docs/d96-d97-final-disconnect-weather-2027-01-01`; PR #132 merged into main at `8718a3737d3556e6c71fed55a64bd4fbec44007d` on 2027-01-01.
+
+# 2027-01-01 — C43/C47/C48/C61 Colossal and size-luck review
+
+## Owner-approved rules and independent balance check
+
+- C43: D93's additive external size-luck formula resolves size odds dynamically for Galewind, Midas Rain, Thunderstorm, Bloodmoon and combinations of active sources. No separate hand-authored odds table is needed; roll and display derive from the same normalized weights.
+- C47: D85/D86's HH:00–HH:30 UTC event window and unfinished-battle cleanup are confirmed owner-approved for implementation. Late joins during the window use the same global event ID/variant and the same cutoff; no instance starts after HH:30; unfinished progress is discarded and cleanup is idempotent.
+- C48: D86/D87's common HP formula is 600 × ordinaryTreeHP(t) = 30,000 × 3^(t−1), with no additional per-variant HP factor. At 50% uptime with matched-or-better axes, 4/3/2 players require 15/20/30 minutes. The 2-player case reaches cutoff without completion.
+- 800× was rejected. At 50% uptime, 4/3/2 players would require 20/26m40s/40m, missing the target for 3 players and the 30-minute deadline for 2 players.
+- C61: D84's Colossal mutation formula remains multiplicative and caps the complete Colossal modifier at ×80. It includes five weather/stump factors from the Secret column and nine D94 pet-sourced fixed factors; each acquired mutation type counts once. Ordinary-tree D94 additive stacking remains separate.
+
+## Corrected calculations
+
+- Tree of Life's expected baseline modifier at the nine-hour Branch Luck point is ×17.0587 (~1.71M Coins/s at the 100,000 base rate).
+- One Stormbark mutation gives ×68.235 (~6.82M Coins/s), below the cap. One Crimson mutation reaches ×80 (8M Coins/s). The raw 14-type mutation product is ×939.0332 before the complete-modifier cap.
+- Weather-only D93 probability examples are added to the Master Guide and Field 05. Each set sums to 100% before display rounding.
+
+## Repository changes and verification boundary
+
+- Updated Master Guide, Decisions D64/D84/D85/D86, Conflict Register C43/C47/C48/C61, Fields 03/05/07 and Economy.
+- Expanded test_d84_colossal.py to test Branch Luck, D93 weather odds, the 14-type D84 product, the ×80 cap, six-tier HP values, 600× vs 800× group times and D87 reward-threshold reach.
+- Updated both economy GitHub Actions workflows to compile and run the D84 test file.
+- Automated CI results must be read before merge. Deterministic formula checks are not a LIVE economy or acquisition-frequency simulation.
+- No Luau, Config, profile schema, DataStore, player data, assets, Roblox place, Rustudio save/publish, production setting, or LIVE test changed.
+
+## Remaining validation
+
+Current Rustudio source, server UTC synchronization, event teardown, mutation provider persistence, mutation acquisition frequency, event map/model integration, real player count/uptime patterns and low-end mobile performance remain UNVERIFIED. LIVE owner-run playtesting remains required for event feel and economy pacing.
