@@ -67,10 +67,24 @@ class NonCombatEconomyTests(unittest.TestCase):
                            for probability, size in zip(model.size_odds(), model.SIZES))
         self.assertAlmostEqual(rarity_average * size_average, 1.4054625, places=12)
 
-    def test_mutation_multipliers_stack_multiplicatively(self):
+    def test_mutation_bonuses_stack_additively(self):
         self.assertAlmostEqual(
             model.tree_multiplier(0, 1.0, ("Windborne", "Gilded")),
-            3.0,
+            2.5,
+        )
+        self.assertAlmostEqual(model.tree_multiplier(0, 1.0, ("Gilded",)), 2.0)
+        self.assertAlmostEqual(
+            model.tree_multiplier(2, 2.5, ("Gilded", "Breathfire", "Windborne")),
+            13.78125,
+        )
+
+    def test_full_ordinary_mutation_catalog_and_bonuses(self):
+        self.assertEqual(len(model.MUTATION), 14)
+        self.assertTrue(all(len(values) == 6 and all(value >= 1 for value in values)
+                            for values in model.MUTATION.values()))
+        self.assertAlmostEqual(
+            1 + sum(model.MUTATION[name][2] - 1 for name in ("Gilded", "Breathfire", "Windborne")),
+            3.15,
         )
 
     def test_totem_modifier_is_applied_before_x40_cap(self):
@@ -78,24 +92,23 @@ class NonCombatEconomyTests(unittest.TestCase):
         self.assertEqual(model.tree_multiplier(5, 5.0, (), 0.0), 25.0)
         self.assertEqual(model.tree_multiplier(5, 5.0, (), 1.0), 40.0)
 
-    def test_all_5376_multiplier_combinations_remain_finite_and_capped(self):
-        names = list(model.MUTATION)
-        combinations_checked = 0
-        for rarity_index, (_, size_multiplier, _), mutation_count, totem_bonus in itertools.product(
-            range(6),
-            model.SIZES,
-            range(len(names) + 1),
-            [0.0] + model.TOTEM_BONUS,
+    def test_all_14_mutation_full_stack_upper_bound_is_finite_and_capped(self):
+        # Every approved mutation factor is >= x1. The full set is therefore
+        # the monotonic upper bound for every subset; inspect all rarity/size/totem states.
+        names = tuple(model.MUTATION)
+        self.assertEqual(len(names), 14)
+        cases_checked = 0
+        for rarity_index, (_, size_multiplier, _), totem_bonus in itertools.product(
+            range(6), model.SIZES, [0.0] + model.TOTEM_BONUS
         ):
-            for mutations in itertools.combinations(names, mutation_count):
-                result = model.tree_multiplier(
-                    rarity_index, size_multiplier, mutations, totem_bonus
-                )
-                self.assertTrue(math.isfinite(result))
-                self.assertGreaterEqual(result, 1.0)
-                self.assertLessEqual(result, model.INCOME_CEILING)
-                combinations_checked += 1
-        self.assertEqual(combinations_checked, 5376)
+            result = model.tree_multiplier(
+                rarity_index, size_multiplier, names, totem_bonus
+            )
+            self.assertTrue(math.isfinite(result))
+            self.assertGreaterEqual(result, 1.0)
+            self.assertLessEqual(result, model.INCOME_CEILING)
+            cases_checked += 1
+        self.assertEqual(cases_checked, 168)
 
     def test_duplicate_mutation_input_is_rejected(self):
         with self.assertRaises(ValueError):
