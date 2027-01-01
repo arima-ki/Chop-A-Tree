@@ -6,10 +6,10 @@ tags:
   - design
 version: 1.5
 created: 2026-12-15
-updated: 2026-12-31
-revision: D80–D89 — 10× tier economy and current gameplay clarifications
+updated: 2027-01-01
+revision: D80–D92 — 10× tier economy and current gameplay clarifications
 supersedes: nugget_concept.pdf (master document v0.3)
-source: owner decisions D1-D55, D59-D79 and D89; owner-delegated decisions D56-D58, D63-D64 and D70-D88; D80 tier-economy and price recalculation
+source: owner decisions D1-D55, D59-D79 and D89-D92; owner-delegated decisions D56-D58, D63-D64 and D70-D88; D80 tier-economy and price recalculation
 ---
 
 # Steal a Stump: Master Guide v1.5
