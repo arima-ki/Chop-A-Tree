@@ -7,6 +7,7 @@ on:
     paths:
       - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/economy_model.py'
       - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/test_economy_noncombat.py'
+      - 'ChopATree-Vault-Claude/ChopATree-Vault/03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/test_d84_colossal.py'
       - '.github/workflows/economy-noncombat-tests.yml'
   pull_request:
     branches:
@@ -34,8 +35,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compile model and tests
-        run: python -m py_compile economy_model.py test_economy_noncombat.py
+        run: python -m py_compile economy_model.py test_economy_noncombat.py test_d84_colossal.py
       - name: Run model integrity checks and derived tables (skip progression simulation)
         run: python economy_model.py --no-sim
       - name: Run focused non-combat tests
-        run: python -m unittest -v test_economy_noncombat.py
+        run: python -m unittest -v test_economy_noncombat.py test_d84_colossal.py

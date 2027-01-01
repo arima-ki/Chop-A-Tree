@@ -23,7 +23,7 @@ Correct the documentation conflicts after securing the isolated Rustudio Version
 
 ## Current status
 
-Documentation corrections are committed on `docs/d80-economy-and-field-authority-sync-2026-12-31`. Pull request [#122](https://github.com/arima-ki/Chop-A-Tree/pull/122) is open, unmerged and reports a clean merge state. GitHub read-back and comparison verify 21 documentation files changed on the branch. `main` remains at `2761115c7c7bd879c92d9dcf76ff9ff18c41446c`; the immutable Version 80 baseline remains at `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db`.
+Documentation corrections are committed on `docs/d80-economy-and-field-authority-sync-2026-12-31`. PR #122 later merged into main at `ead25ac8887d3fe8cdc08a4fb166498347a8d614` on 2026-12-31. GitHub read-back and comparison verify 21 documentation files changed on the branch. `main` remains at `2761115c7c7bd879c92d9dcf76ff9ff18c41446c`; the immutable Version 80 baseline remains at `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db`.
 
 # D79 — Steal a Stump / Branch identity (2026-12-29)
 
@@ -40,7 +40,7 @@ Documentation corrections are committed on `docs/d80-economy-and-field-authority
 - **C59 permanent shovel removal:** Pre-planted Seed and Growing tree may be removed. No seed, stump, coins, refund, rollback or restoration. Capacity frees; Tree Index history persists. Watering is locked. If WaterSeed and Shovel race, the first durable transition wins.
 - **C60 profile accounting and recovery:** per specimen logical fields are OnlineSeconds, actual OfflineSecondsCredited capped at 28,800, LastCheckpointAtUnix; in Watering save AcceptedAtUnix, LockedLuckValue, LockedLuckSource and RolledSize; on Growing save the Growing timestamp. Ready/session-locked connected time accrues at 100%, idle counts; every seed accrues independently. Clean leave flushes online seconds. Rejoin credits elapsed time from the last successful checkpoint as offline at 30% formula rate, limited to the remaining eight-hour cap. Unknown crash gap is conservatively offline. Use the existing single session-locked writer; staggered dirty-gated autosave, existing save-soon on Watering/Growing/removal, leave release and parallel BindToClose. No per-second writes, new DataStore or client-provided time.
 - Watering lock/result must be durably saved before presentation begins or success is acknowledged. Recovery completes Growing from the stored result with no reroll/full reel replay. Shovel destruction is acknowledged only after durable save; ambiguous writes retry same idempotent transition and cannot resurrect destruction.
-- D77's Seed Luck formula, highest-source-only size luck and all six Colossal lifecycle remain unchanged. C61 remains OPEN for Colossal mutation-income mapping and payout simulation.
+- Historical 2026-12-29 state: D77's Branch Luck and Colossal lifecycle were active; C61 was OPEN at that date. D93 later superseded highest-source-only size-luck stacking, and D84 later resolved the C61 Colossal mutation product and ×80 ceiling.
 
 ## Research and engineering basis
 
@@ -1109,7 +1109,7 @@ No production place, production data, purchase, receipt, product ID, Robux opera
 
 ## 2026-12-27 — D68 tree and biome name synchronization
 
-Owner-approved labels were synchronized in the Master Guide, Field 02 (Biomes), Field 03 (Trees and Specimens), Content Registry, Systems, Decisions, Conflicts and Superseded, and Phase 1 implementation plan. Five ordinary Secret names are finalized; Autumn Grove's Secret remains OPEN. The six Colossal names are finalized. D64's 5% hourly schedule, variant shares, actual probabilities, multipliers, footprints, rewards and open event HP/timeout rules are unchanged. Biome names are labels only: no map/GLB, atmosphere/theme, totem position, tree marker, event anchor, gameplay mechanic, model, visual, animation, VFX, runtime Config or Roblox place was changed. Asset creation/integration remains owner/modeler work. Documentation sync is on the feature branch pending PR review and merge into main.
+Owner-approved labels were synchronized in the Master Guide, Field 02 (Biomes), Field 03 (Trees and Specimens), Content Registry, Systems, Decisions, Conflicts and Superseded, and Phase 1 implementation plan. Five ordinary Secret names are finalized; Autumn Grove's Secret remains OPEN. The six Colossal names are finalized. D64's 5% hourly schedule, variant shares, probabilities, base multipliers, footprints and rewards remain active. Its earlier open HP/timeout status was later resolved by D85/D86. Biome names are labels only: no map/GLB, atmosphere/theme, totem position, tree marker, event anchor, gameplay mechanic, model, visual, animation, VFX, runtime Config or Roblox place was changed. Asset creation/integration remains owner/modeler work. The documentation sync later merged into main through PR #94 at `4a4daa2a293050abe5b46837bbeb25d1d9b12bd3`.
 
 
 ## 2026-12-28 — D69-D71 and repository maintenance checkpoint
@@ -1204,7 +1204,7 @@ Resolve the mutation-income stacking method and record the owner clarifications 
 - Draft PR [#130](https://github.com/arima-ki/Chop-A-Tree/pull/130) is open. Economy non-combat workflow run #38 completed successfully: Python 3.12 compilation, model integrity checks (`--no-sim`) and focused non-combat unit tests all passed. Economy progression workflow run #47 has also completed compilation, integrity checks and focused unit tests successfully; its 200-seed progression candidate report was still in progress at this checkpoint. The branch compare reports 23 commits ahead, 0 behind and 15 changed files.
 - No Roblox Luau, Config, profile schema, DataStore, live player data, asset, Roblox place, live setting or published experience changed.
 - No Rustudio action was performed. Runtime provider integration, persistence, plot-ground validation, HUD mutation display, watering-time lock, tree-income replication, multi-player races and mobile performance remain UNVERIFIED.
-- Changes are on `docs/d94-additive-mutation-income-2027-01-01`; not merged to main.
+- PR #130 later merged the D94 documentation and calculator changes into main at `649096f4788ef15566215426db93117cffd0f0ab`.
 
 ## Next
 Review the draft PR and its automated Python checks. After the owner accepts the design/docs, handle Luau/Rustudio implementation as a separate approved task using isolated data.
@@ -1223,7 +1223,7 @@ Review the draft PR and its automated Python checks. After the owner accepts the
 
 - Added D95 decision/implementation requirements to Master Guide v1.5, Decisions, Field 03 and this Dev Log.
 - Added the detailed D95 implementation contract and acceptance matrix under Phase 1 Reports.
-- Changes are isolated on `docs/d95-mutation-guard-hud-implementation-2027-01-01`; PR review is required before merging.
+- PR #131 later merged the D95 implementation contract into main at `94045bb936b3d04cf8f7384b8bcdb546b7728c8b`.
 
 ## Verification and boundaries
 
@@ -1266,4 +1266,32 @@ Each active weather window has five player-level mutation pulses at elapsed minu
 - Bloodmoon remains a separate hourly event; Colossal's 30-minute battle window is unchanged.
 - These are deterministic model calculations, not playtest or telemetry evidence.
 - No Luau, Config, profile schema, DataStore, place, asset, live setting, player data, save or publication changed.
-- D95 documentation PR #131 was already merged externally to main at `94045bb936b3d04cf8f7384b8bcdb546b7728c8b`. The D96/D97 follow-on is isolated on `docs/d96-d97-final-disconnect-weather-2027-01-01`; draft PR [#132](https://github.com/arima-ki/Chop-A-Tree/pull/132) is open and unmerged.
+- D95 documentation PR #131 was already merged externally to main at `94045bb936b3d04cf8f7384b8bcdb546b7728c8b`. The D96/D97 follow-on is isolated on `docs/d96-d97-final-disconnect-weather-2027-01-01`; PR #132 merged into main at `8718a3737d3556e6c71fed55a64bd4fbec44007d` on 2027-01-01.
+
+# 2027-01-01 — C43/C47/C48/C61 Colossal and size-luck review
+
+## Owner-approved rules and independent balance check
+
+- C43: D93's additive external size-luck formula resolves size odds dynamically for Galewind, Midas Rain, Thunderstorm, Bloodmoon and combinations of active sources. No separate hand-authored odds table is needed; roll and display derive from the same normalized weights.
+- C47: D85/D86's HH:00–HH:30 UTC event window and unfinished-battle cleanup are confirmed owner-approved for implementation. Late joins during the window use the same global event ID/variant and the same cutoff; no instance starts after HH:30; unfinished progress is discarded and cleanup is idempotent.
+- C48: D86/D87's common HP formula is 600 × ordinaryTreeHP(t) = 30,000 × 3^(t−1), with no additional per-variant HP factor. At 50% uptime with matched-or-better axes, 4/3/2 players require 15/20/30 minutes. The 2-player case reaches cutoff without completion.
+- 800× was rejected. At 50% uptime, 4/3/2 players would require 20/26m40s/40m, missing the target for 3 players and the 30-minute deadline for 2 players.
+- C61: D84's Colossal mutation formula remains multiplicative and caps the complete Colossal modifier at ×80. It includes five weather/stump factors from the Secret column and nine D94 pet-sourced fixed factors; each acquired mutation type counts once. Ordinary-tree D94 additive stacking remains separate.
+
+## Corrected calculations
+
+- Tree of Life's expected baseline modifier at the nine-hour Branch Luck point is ×17.0587 (~1.71M Coins/s at the 100,000 base rate).
+- One Stormbark mutation gives ×68.235 (~6.82M Coins/s), below the cap. One Crimson mutation reaches ×80 (8M Coins/s). The raw 14-type mutation product is ×939.0332 before the complete-modifier cap.
+- Weather-only D93 probability examples are added to the Master Guide and Field 05. Each set sums to 100% before display rounding.
+
+## Repository changes and verification boundary
+
+- Updated Master Guide, Decisions D64/D84/D85/D86, Conflict Register C43/C47/C48/C61, Fields 03/05/07 and Economy.
+- Expanded test_d84_colossal.py to test Branch Luck, D93 weather odds, the 14-type D84 product, the ×80 cap, six-tier HP values, 600× vs 800× group times and D87 reward-threshold reach.
+- Updated both economy GitHub Actions workflows to compile and run the D84 test file.
+- Automated CI results must be read before merge. Deterministic formula checks are not a LIVE economy or acquisition-frequency simulation.
+- No Luau, Config, profile schema, DataStore, player data, assets, Roblox place, Rustudio save/publish, production setting, or LIVE test changed.
+
+## Remaining validation
+
+Current Rustudio source, server UTC synchronization, event teardown, mutation provider persistence, mutation acquisition frequency, event map/model integration, real player count/uptime patterns and low-end mobile performance remain UNVERIFIED. LIVE owner-run playtesting remains required for event feel and economy pacing.

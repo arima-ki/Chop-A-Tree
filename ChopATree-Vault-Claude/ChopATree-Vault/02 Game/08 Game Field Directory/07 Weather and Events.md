@@ -146,39 +146,40 @@ Footprint targets are projected horizontal ground area relative to the usable ar
 
 Under D77, a delivered Colossal specimen is converted and placed as a Pre-planted Branch just like any other specimen. It can receive eligible event/weather/pet mutations during that stage, accumulates Branch Luck under the D77 curve, and can be watered with the player's reusable Watering Pot. The watering request closes its mutation window and rolls size once from the same Small/Medium/Large/Gigantic probability function. All six Colossal variants use this lifecycle.
 
-Colossal income now uses its home-biome Common Small base-income rate, its variant's Colossal base multiplier, the actual rolled size multiplier, Celestial ×2.50 and a Colossal mutation-income product that is **not yet numerically defined**:
+Colossal income uses its home-biome Common Small base-income rate, its variant's Colossal base multiplier, the actual rolled size multiplier, Celestial ×2.50 and the D84 Colossal mutation product:
 
-ColossalIncomePerSecond = 10^(homeBiomeTier − 1) × ColossalBaseMultiplier × RolledSizeMultiplier × 2.50 × ColossalMutationProduct (D84; total ≤ ×80)
+`ColossalIncomePerSecond = 10^(homeBiomeTier − 1) × min(80, ColossalBaseMultiplier × RolledSizeMultiplier × 2.50 × ColossalMutationProduct)`
 
-The old fixed-Gigantic size and fixed event final factors ×37.5/×40.625/×43.75/×46.875/×50/×53.125 are superseded. The event base multipliers ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25 and Celestial ×2.50 remain. The ordinary Common-to-Secret mutation matrix does not define Colossal mutation income factors; D84 defines the Colossal mutation mapping (Secret-column product; total capped at ×80). Totem bonuses remain excluded under D64 unless separately changed. Colossal remains outside the ordinary-tree ×40 cap.
+D84 defines the product across distinct acquired Colossal-eligible mutations. The five weather/stump types use their Secret-column values (Windborne ×1.75, Gilded ×2.50, Stormbark ×4.00, Crimson ×5.50, Notorious ×1.50). The nine pet-sourced types use their D94 rarity-independent values (Mossbound ×1.10, Rootsong ×1.20, Aurora Veil ×1.15, Stoneheart ×1.25, Tempest Crown ×1.25, Phoenix Ash ×1.25, Starlit Bloom ×1.30, Eclipse Mark ×1.25, Breathfire ×1.35). Repeated types count once. D94's additive formula remains for ordinary Common-to-Secret trees only; it does not replace D84. Totem bonuses remain excluded under D64. Colossal remains outside the ordinary-tree ×40 cap.
 
-Before any extra Colossal mutations, expected size factors are ×1.1752 at Branch Luck ×1.10 and ×1.6055 at Branch Luck ×11.70 (9 hours). Tree of Life's expected factor before extra mutations is therefore ×12.487 at initial Branch Luck and ×17.059 at the 9-hour cap (Colossal base ×4.25 × Celestial ×2.50 × expected size factor). These multiply the Heaven's Garden Common Small base rate of 10^5 = 100,000 coins/second. These are cohort expected values, not fixed guarantees for one tree. This is materially lower than the old locked-Gigantic value; do not raise Colossal base multipliers to compensate without C61 simulation and separate owner approval.
+Before additional mutations, Tree of Life's expected modifier is ×12.487 at fresh Branch Luck ×1.10 and ×17.0587 at the nine-hour Branch Luck point ×11.7022. These multiply Heaven's Garden's Common Small base rate of 100,000 Coins/second. At nine-hour Branch Luck, one Stormbark produces expected modifier ×68.235 (about 6.82 million Coins/second); one Crimson exceeds the ×80 cap and is limited to 8.00 million Coins/second. The all-14-type raw mutation product is ×939.0332 before the cap. These are mathematical expected values and upper bounds, not frequency-weighted live-economy results.
 
-### Colossal event lifecycle (D85, proposed, delegated 2026-12-30)
+### Colossal event lifecycle (D85/D86 — OWNER-APPROVED FOR IMPLEMENTATION)
 
-- **Event window:** 30 minutes from the UTC hour (D86). The event instance ID is the UTC hour key. Every server derives the same variant and ID (D64).
-- **Expiry at 30 minutes (D86):** an unfinished battle despawns. It grants no specimen, no coins and no reward. Progress does not carry over and is not replayed.
-- **Empty servers:** no instance is kept for a server with no eligible players. When a player joins mid-hour, the server derives the current hour's variant and starts a fresh instance at zero progress. Nothing is saved between servers (D64).
-- **Despawn:** the local Colossal model is removed when its instance closes. Tree Index history is not affected.
-- **Shutdown:** a server shutdown closes its instances silently. Nothing is persisted.
-- **Scheduler:** the recurring scheduler stays off until this rule is implemented and verified in the test place.
+- **Global window:** fixed to `HH:00`–`HH:30` UTC; the UTC hour key is the global event ID and every server derives the same selected variant.
+- **Expiry:** at `HH:30`, every unfinished local battle closes with no specimen, coins or reward. Progress is not carried over or replayed; damage/reward requests after closure are rejected. A win/reward counts only when the server-authoritative completion transition is durably committed before the cutoff; the cutoff wins a same-time race.
+- **Late join:** while the window is active, a joining player may start a fresh local instance at zero progress, using the same global ID/variant and the same `HH:30` cutoff. No instance starts after the cutoff.
+- **Empty servers:** no instance is kept when there are no eligible players. Local instances do not share health or progress across servers.
+- **Cleanup:** close local event state, remove its event model and temporary effects, disconnect event-owned connections, cancel scheduled work and make closure idempotent. Tree Index history is unaffected.
+- **Shutdown:** a server shutdown closes its local instance silently; no battle progress is saved.
+- **Implementation gate:** C47 is approved. Keep the recurring scheduler fail-closed until isolated integration tests prove cutoff enforcement, duplicate cleanup safety and event-ID reward idempotency.
 
-### Colossal window, HP and damage eligibility (D86, delegated, owner-directed 2026-12-30)
+### Colossal window, HP and damage eligibility (D86/D87 — OWNER-APPROVED FOR IMPLEMENTATION)
 
 - **Window:** 30 minutes from the UTC hour. At 30 minutes an unfinished Colossal despawns with no specimen, no coins and no reward. The owner's 20–30 minute range is met at its upper bound.
 - **Event HP:** 600 × 50 × 3^(t−1) = **30,000 × 3^(t−1)** for home tier t. Tier 1–6: 30,000 / 90,000 / 270,000 / 810,000 / 2,430,000 / 7,290,000.
 - **Derivation:** ordinary HP(t) = 50 × 3^(t−1); axe damage(a) = 10 × 3^(a−1); swing cooldown 0.6 s. For N players with axes of tier t or higher and uptime u, fight time = 1,800 / (N × u) seconds.
-- **Group check (axes at the Colossal's tier or higher):** at 50% uptime, 4 players finish in 15 minutes (15-minute margin), 3 in 20, 2 in 30 (edge, fails). At 30% uptime, 4 players finish in 25 minutes; 3 do not finish.
+- **Group check (matched-or-better axes):** at 50% uptime, 4 players finish in 15 minutes, 3 in 20 minutes, and 2 reach the 30-minute cutoff without finishing. At 30% uptime, 4 players require 25 minutes and 3 do not finish within the event window.
 - **Damage (D87):** no axe tier is required. Every axe damages a Colossal with its normal damage, 10 × 3^(a−1). Against a matched hit, an axe one tier lower does one third and two tiers lower one ninth, so weak axes barely move the health bar.
 - **Strong-axe cap (D87):** one swing never does more than a tier-t axe (the Colossal's home tier). Without this, a tier 6 axe would fell a tier 1 Colossal in 13 swings, about 8 seconds.
 - **Reward reach:** at 50% uptime, reaching 10% takes 6 minutes with a matched or better axe, 18 minutes one tier below and 54 minutes two tiers below (outside the 30-minute window).
 - **Reward eligibility:** unchanged, 10% of maximum event HP (Field 07 §6).
 - **Supersedes:** the 10–20 minute target in Field 07, and D85's one-UTC-hour expiry.
-- **Design parameter:** 600 is a balance constant. Playtest in the test place (LIVE, owner-run) before adoption.
+- **Balance status:** 600× is owner-approved. LIVE owner-run playtesting remains required to validate encounter feel and observed completion rates; it is acceptance validation, not pending design approval.
 
-### Colossal health and fight duration — RESOLVED by D86 (history below)
+### Historical C48 wording — SUPERSEDED BY D86/D87
 
-The owner wants the Colossal battle to be a substantial 10–20-minute group encounter. Exact event health, combat contribution limits and completion-time calculations remain OPEN for a separate safe gameplay review. Do not derive the event's final health from ordinary tree HP or assume that the income multiplier is also an HP multiplier. Keep the event implementation gated until the event combat specification and owner/modeler assets are reviewed.
+The earlier OPEN statement that event health and completion-time values were not finalized predates D86/D87. The active specification is `ColossalHP(t) = 600 × ordinaryTreeHP(t)`, the fixed 30-minute UTC-hour window, D87's home-tier per-swing cap, and the existing 10% contribution threshold. Keep only the supplied map/model interfaces, global UTC synchronization, runtime cleanup and verified integration as implementation gates.
 
 ### Arrival, rewards and physical specimen
 
@@ -192,7 +193,7 @@ The existing D48 rewards remain unchanged:
 
 The single physical specimen for each local server event instance drops approximately **1–2 meters in front of the highest-damage eligible connected contributor**, using the D43 tie-break. The contributor determines the drop position, not guaranteed ownership. It remains contestable and follows normal carry/delivery; it is not automatically inserted into inventory and is not cloned within that local event instance. Its uncarried stump lifetime remains 20 seconds under D60.
 
-The event expiration/abandonment timeout and behavior if an unfinished local instance reaches the next UTC hour remain OPEN (C47). Do not enable the recurring scheduler until cleanup and overlap behavior are resolved.
+The D85/D86 event-expiry and next-hour cleanup contract is approved under C47. Each local battle closes at `HH:30` UTC; unfinished progress is discarded, and no battle overlaps or carries into the next hour.
 
 
 ## 7. Other event and schedule boundaries

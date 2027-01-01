@@ -2,7 +2,7 @@
 title: Field Specification - Plots, Branches and Growth
 tags: [game, field, plots, planting, growth, income, branches]
 updated: 2027-01-01
-authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79, D80 and D92-D94
+authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79-D80 and D92-D97
 ---
 
 # Field 05 — Plots and Growth
@@ -101,6 +101,19 @@ Probability(size) = size weight / Total
 **D93 additive external-bonus stacking (OWNER-APPROVED):** Additive external-bonus stacking (D93): Branch Luck is the base multiplier. Each external source contributes only its bonus above ×1.00, so `L_final = L_branch × [1 + (L_weather − 1) + (L_pet − 1) + (L_paid − 1) + (L_event − 1)]`. Inactive/unavailable sources contribute ×1.00 (zero added bonus); active paid Luck ×2.00 adds +1.00, so by itself it doubles Branch Luck. Do not multiply the external multipliers together. The server captures and locks the full-precision result at accepted watering and stores it with the single size result. This is a hybrid additive model, not a flat sum of the Branch base and external multipliers. Keep the existing normalized weights `[80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]` and denominator `80 + 20 × L_final`. The Large-or-Gigantic probability approaches 25%, Gigantic approaches 2.5%, and expected size factor approaches ×1.8125 as effective luck grows; these are mathematical bounds, not balance targets.
 
 **D93 worked example (illustrative):** Branch Luck ×7.99, Weather ×1.25, Pet ×1.50, paid Luck ×2.00 and Event ×1.30. External bonus sum = 0.25 + 0.50 + 1.00 + 0.30 = 2.05; the bracket is therefore 1 + 2.05 = 3.05. `L_final = 7.99 × 3.05 = ×24.3695`. Using the unchanged normalized weights gives Small **14.10%**, Medium **64.43%**, Large **19.33%** and Gigantic **2.15%** (rounding may make the displayed total differ slightly from 100%). Expected size factor is approximately **×1.698**. This is a worked formula example, not a target balance or a verified runtime output.
+
+**D93 weather-only size odds (examples).** Each row assumes the named weather is the only active external size-luck source; other pet, paid and event sources contribute ×1.00. If sources overlap, apply their bonuses together using the D93 formula above, then derive odds from the same normalized weights.
+
+| Weather | Multiplier | Branch stage | L_final | Small | Medium | Large | Gigantic |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Galewind | ×1.50 | Fresh | ×1.65 | 70.80% | 21.90% | 6.57% | 0.73% |
+| Galewind | ×1.50 | 9h online | ×17.5533 | 18.56% | 61.08% | 18.32% | 2.04% |
+| Midas Rain | ×2.00 | Fresh | ×2.20 | 64.52% | 26.61% | 7.98% | 0.89% |
+| Midas Rain | ×2.00 | 9h online | ×23.4043 | 14.60% | 64.05% | 19.22% | 2.14% |
+| Thunderstorm | ×4.00 | Fresh | ×4.40 | 47.62% | 39.29% | 11.79% | 1.31% |
+| Thunderstorm | ×4.00 | 9h online | ×46.8087 | 7.87% | 69.10% | 20.73% | 2.30% |
+| Bloodmoon | ×7.00 | Fresh | ×7.70 | 34.19% | 49.36% | 14.81% | 1.65% |
+| Bloodmoon | ×7.00 | 9h online | ×81.9152 | 4.66% | 71.51% | 21.45% | 2.38% |
 
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
