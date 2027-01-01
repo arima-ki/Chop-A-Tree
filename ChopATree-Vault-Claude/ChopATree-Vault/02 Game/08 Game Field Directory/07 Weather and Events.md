@@ -2,7 +2,7 @@
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
 updated: 2027-01-01
-authority: Master Guide v1.5; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74, D77, D80, D84, D92 and D93
+authority: Master Guide v1.5; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74, D77, D80, D84 and D92-D94
 ---
 
 # Field 07 — Weather and Events
@@ -53,7 +53,7 @@ The former Bloodmoon 1.84%-per-five-minute-roll / 20%-per-hour value is **HISTOR
 
 ## 4. Size luck is not mutation income
 
-Weather luck affects only the one-time size roll when a Pre-planted Branch is watered. Mutation identity and mutation income multipliers are separate fields. A weather mutation can be added only while the specimen remains Pre-planted; watering locks its mutation set.
+Weather size luck affects only the one-time size roll when a Pre-planted Branch is watered. A weather mutation is a separate permanent income modifier: once successfully applied, it contributes its bonus above ×1.00 to the additive mutation factor in Master Guide §5.7. Do not confuse the weather's size-luck value with its mutation-income multiplier. A weather mutation can be added only while the specimen remains Pre-planted; accepted watering locks the mutation set.
 
 Examples under D92:
 - Branch Luck ×4.69, Thunderstorm ×4 and paid Luck ×2 combine to ×23.45 before any pet/event factor: `4.69 × [1 + 3 + 1]`.
