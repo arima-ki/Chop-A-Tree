@@ -78,3 +78,17 @@ All tests use isolated test profiles/place data. No production DataStore key or 
 - Current place version/source: not inspected in this session.
 - Candidate branch `gameplay/version-84-backend-foundations-2026-12-31` is known from prior checkpoint but must be re-fetched and reviewed against current main and current Rustudio source before code is applied.
 - No Luau, Config, profile schema, DataStore, place, asset, live setting or player data is changed by this record.
+
+
+## Candidate source inspection — known Version 84 backend branch
+
+A read-only inspection of `gameplay/version-84-backend-foundations-2026-12-31` found these pre-D94/pre-D95 gaps:
+
+- `PlantingService.normalizeMutations` validates names and removes duplicate names while normalizing an incoming record. This is defensive normalization only; it is not a provider-level guard and does not stop a provider from rolling a chance for an already-owned mutation.
+- The candidate contains no mutation-provider/application service or provider entry points. Weather/pet mutation application is therefore not present in this candidate source tree.
+- `WateringService.water` sets a per-player/specimen busy flag during watering, then commits `Stage = "Watering"` and the watering result. No shared mutation-service lock or mutation commit API exists in this candidate.
+- `IncomeService.getMutationProduct` multiplies individual mutation factors. This is pre-D94 behavior and conflicts with the now-approved D94 additive formula. It must be corrected before this candidate can be treated as D94-aligned.
+- `ProfileSchema` already validates planted mutation data and existing stage/watering records. Do not assume a new schema field is needed; inspect actual specimen record shape and test the current save path before proposing migration.
+- The candidate's existing `Data.saveConfirmed` and ProfileStore path are the intended persistence boundary to reuse, subject to current-place inspection.
+
+These findings are limited to the Version 84 candidate branch. They do not prove what is currently present in the disconnected Rustudio place. No source was modified in this audit.
