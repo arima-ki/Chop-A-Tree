@@ -151,9 +151,9 @@ These are reference examples, not guaranteed player-specific grants. The server 
 Whole-coin grants round down. Minimum is 600 Coins per Robux. If a grant exceeds available room under the **9-quadrillion balance cap**, credit available room and durably record the remaining entitlement by Roblox PurchaseId. Process the remainder as spending creates capacity. A receipt is acknowledged only after the grant and any pending remainder are durably recorded. Receipt processing is idempotent.
 
 
-## 6C. Ordinary Egg stock and incubation — FREE personal rewards (D75, D90)
+## 6C. Ordinary Egg stock, Coin purchase and incubation (D75, D91)
 
-The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic and Eternal. Under D90, ordinary Eggs are free personal-stock rewards; there is no Coin or Robux price, paid restock, paid reroll, paid skip, paid extra incubator or paid probability modifier. The historical D75 Coin-price bands are retired and must not be configured.
+The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic and Eternal. Under D91, ordinary Eggs use personal stock followed by fixed Coin purchase. Prices: Wild 1,200; Enchanted 12,000; Ancient 120,000; Primal 1,200,000; Mystic 12,000,000; Eternal 120,000,000 Coins. No direct Robux Egg sale, paid restock, paid reroll, paid skip or paid pet-probability modifier is approved.
 
 | Egg | Egg tier | Per-player stock chance/hour | Mean wait | Hatch timer |
 |---|---|---:|---:|---:|
@@ -166,9 +166,9 @@ The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic
 
 Each tier has an independent server-UTC hourly check only while that player's saved stock for the tier is empty. A success grants one pending unit; at most one pending unit per tier per player. Stock is personal, saved and never expires. Another player's claim does not affect it. After a player claims a stocked Egg into an incubator, that tier becomes eligible at the next exact UTC-hour checkpoint. Persist the last evaluated checkpoint; missed offline checks use 1-(1-p)^n and can create at most one pending unit per tier. Multiple tiers may stock in the same checkpoint. Mean waits are statistical averages, not guarantees.
 
-A player claims a free stocked Egg only if one of three incubator positions and one reserved pet-inventory slot are available. The server rolls exactly one hatch result, consumes the stock unit, reserves pet capacity and durably saves the result plus server-UTC ReadyAtUnix in one idempotent transaction. The timer continues offline. The result stays hidden until timer completion and player claim; claim transfers the saved pet into inventory and frees the incubator. No reroll.
+A player purchases a stocked Egg only if one of three incubator positions, one reserved pet-inventory slot and sufficient Coins are available. The server validates personal stock, fixed price, balance, PolicyService eligibility and capacity, then deducts Coins, rolls exactly one hatch result, consumes the stock unit, reserves pet capacity and durably saves the result plus server-UTC ReadyAtUnix in one recoverable idempotent transaction. The timer continues offline. The result stays hidden until timer completion and player claim; claim transfers the saved pet into inventory and frees the incubator. No reroll.
 
-Display stock odds and all possible hatch/bonus-trait outcomes. The displayed probabilities and server roll must use the same server-owned data. The D90 path has no purchase for a random outcome. Coin Developer Products remain usable only for deterministic purchases and cannot fund Eggs or change any hatch probability. Pet inventory/equip detail is in Field 13. Bloodmoon Egg remains separate and OPEN under D74.
+Display stock odds and all possible hatch/bonus-trait outcomes. The displayed probabilities and server roll must use the same server-owned data. Because Coin Developer Products can supply Coins, Coin-purchased Eggs are Paid Random Items and must retain the D75 PolicyService gate and full numerical stock/hatch/bonus-trait disclosure. Pet inventory/equip detail is in Field 13. Bloodmoon Egg remains separate and OPEN under D74.
 
 
 ## 6A. Robux Speed products — APPROVED; paid Luck removed by D90
@@ -214,7 +214,7 @@ This answers where the current item and price information lives:
 | Axe Shop — six axes | This file §2; Master Guide v1.5 §5.8 | D80 prices final/approved; UI not approved |
 | Speed Multiplier Shop — integrated six-level speed progression | This file §3; Master Guide v1.5 §5.9 | Six-level table and formulas APPROVED; D80 does not rescale Speed Upgrade prices; shop interface/activation still gated |
 | Equipment Shop | Content Registry and Master Guide v1.5 §5.13 | Placement approved; contents and prices need owner review. Totems removed from this shop |
-| Egg stock and pets | Field 13; Master Guide v1.5 §8.7 | D75 stock, roster and hatch odds remain; D90 makes stock/hatching free and resolves capacity/equip/proc rules; UI/assets remain unapproved |
+| Egg stock and pets | Field 13; Master Guide v1.5 §8.7 | D75 stock, roster and hatch odds remain; D91 confirms fixed Coin prices and retains D75's stock/hatch odds; D90 resolves capacity/equip/proc rules; UI/assets remain unapproved |
 | Hidden biome totems | This file §5; Master Guide v1.5 §5.12 | D80 prices and D45 effects/cooldowns/ownership APPROVED; physical spatial validation UNVERIFIED |
 | Robux Coin packs | This file §6; Master Guide v1.5 §6.1/§6.4 | D52 formula, minimum and pending-remainder design APPROVED; D80 100,000 Coins/s worked reference synchronized; product integration remains gated |
 | Paid Speed products | Master Guide v1.5 §6.2 | D51 effect interaction APPROVED; product creation/activation remains gated |
@@ -229,7 +229,7 @@ Coins remain server-owned and subject to the existing balance cap unless a later
 
 Do not infer or invent these from older tables:
 1. Owner/modeler-authored ordinary spawn-candidate regions and marker density for each biome; actual tree model bounds, 5–20% Mythical footprint target validation, stump clearance and gate/safe-path exclusions.
-2. Pet capacity and acquisition design are resolved by D90: 60-copy inventory cap, 3→6 equipped slots, three incubators, duplicate retention, free stock and hatch-once durable claim. Runtime integration and real-device performance remain unverified.
+2. Pet capacity and acquisition design are resolved by D90: 60-copy inventory cap, 3→6 equipped slots, three incubators, duplicate retention, personal stock, fixed Coin purchase and hatch-once durable claim. Runtime integration and real-device performance remain unverified.
 3. Weather, Branch and pet size-luck share the single normalized size-probability function in Master Guide §5.6. D90 removes the paid Luck ×2 product and uses highest-source-only; no separate hard-coded odds table may drift from the server function.
 4. Totem world locations/radius dimensions and actual matching-tier coverage; logical values are approved, geometry is not verified.
 5. Bloodmoon detailed event rules: duration, exact UTC/global schedule synchronization, phases/objectives, how event weather applies Crimson/×7, rewards/claim/idempotency, Bloodmoon Egg acquisition/currency/price/hatch odds, pet roster/rarities/abilities/passives/equip capacity, and remote contract. The first-release event-only weather + Bloodmoon Egg + multiple hatchable pet types are approved by D74; these detailed values/rules remain OPEN.

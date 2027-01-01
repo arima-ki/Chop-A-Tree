@@ -10,9 +10,9 @@ authority: Master Guide v1.5; Decisions D39-D40, D74-D77 and D80-D82; owner-appr
 > [!important] Current status
 > The six ordinary Egg Shop categories, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. D80 supersedes D75's numerical egg price bands pending recalculation under the 10× tier-income model. D77 finalizes Branch Luck and confirms that size is rolled once when the Watering Pot action is accepted. Pet size-luck passives use the highest-source-only rule alongside Branch Luck; pet mutation passives may target only live-server Pre-planted Branches and cannot mutate Growing trees. Exact target-selection priority among multiple eligible branches remains OPEN. This is design approval only; it does not prove the shop UI, assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
 
-## 1. Free ordinary Egg stock and incubation (D75, D90)
+## 1. Ordinary Egg personal stock, Coin purchase and incubation (D75, D91)
 
-The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic and Eternal. **Every ordinary Egg is a free personal-stock reward.** No Coin price, Robux price, paid restock, paid reroll, paid slot, paid hatch skip or paid probability modifier exists. The same Coins wallet remains; no egg-only currency is added.
+The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic and Eternal. **An ordinary Egg must first enter personal stock, then is purchased with Coins.** Fixed prices: Wild 1,200; Enchanted 12,000; Ancient 120,000; Primal 1,200,000; Mystic 12,000,000; Eternal 120,000,000 Coins. No direct Robux Egg sale, paid restock, paid reroll, paid incubator slot, paid hatch skip or paid pet-probability modifier exists. The same Coins wallet remains; no egg-only currency is added.
 
 | Egg | Egg tier | Per-player stock chance per eligible UTC hour | Mean wait while eligible | Hatch timer |
 |---|---|---:|---:|---:|
@@ -34,7 +34,7 @@ The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic
 
 **Claim and incubation transaction**
 - Three incubator positions are available per player, separate from equipped-pet capacity and tree-plot capacity.
-- A free stocked Egg can be claimed only when an incubator position and one reserved pet-inventory slot are both available.
+- A stocked Egg can be purchased only when an incubator position, one reserved pet-inventory slot and sufficient Coins are available. The server validates the fixed price and PolicyService eligibility before charging.
 - On the first accepted claim, the server reserves one of the 60 pet-inventory slots, selects and durably saves exactly one hatch result, records a server-UTC ReadyAtUnix timestamp, consumes the pending stock unit and starts the hatch timer. This is one idempotent transaction. A retry reuses the same stored result.
 - The result is not exposed until the timer completes and the player claims it. The Egg does not expire, and the completed position remains occupied until claimed.
 - Offline time counts toward the hatch timer using server UTC. Client clocks never determine readiness.
@@ -117,7 +117,7 @@ There is no Uncommon pet outcome in the ordinary egg tables, so no Uncommon-pet 
 - After the rarity-specific bonus-trait check succeeds, choose uniformly from that pet's compatible pool. If the compatible pool is empty, the hatch receives no bonus trait.
 - Secret pets retain their two signature passives and never receive a bonus trait.
 
-For a non-Secret pet with k compatible traits and rarity chance q, the no-bonus outcome is 1-q, and each compatible trait is q/k. The hatch table, trait compatibility pool and final outcome probabilities must be generated from the same server-owned data. The complete disclosed outcomes for every Egg row must total 100%. Hatching is free under D90; odds remain visible for clarity and player trust.
+For a non-Secret pet with k compatible traits and rarity chance q, the no-bonus outcome is 1-q, and each compatible trait is q/k. The hatch table, trait compatibility pool and final outcome probabilities must be generated from the same server-owned data. The complete disclosed outcomes for every Egg row must total 100%. Eggs are purchased with Coins. Since Coin Developer Products can supply Coins, the D75 Paid Random Item disclosure and PolicyService eligibility gates remain mandatory.
 
 | Egg | Chance of exactly two passives per hatch | Mean hatches | Median hatches | 90th percentile |
 |---|---:|---:|---:|---:|
@@ -210,11 +210,11 @@ PerCheckChance = TargetApplications ÷ floor(540 ÷ IntervalMinutes)
 Displayed Small percentages may be adjusted by at most 0.01 percentage point as the remainder so the row totals exactly 100%; server calculations use full precision.
 
 
-## 6. Free-random-reward boundary (D90)
+## 6. Paid-random-item boundary for Coin-purchased Eggs (D75, D91)
 
-The ordinary Egg system is a **free personal-stock reward**. No Coin, Robux or Robux-funded purchase is required to obtain an ordinary Egg or roll its pet result. Coin Developer Products are limited to deterministic purchases; no Coin Developer Product can buy or influence a random hatch.
+The ordinary Egg system is a **personal-stock Coin purchase**. Coin Developer Products can supply the same Coins, so the random hatch is a Paid Random Item. Before purchase, disclose stock probability and every possible final pet/bonus-trait outcome numerically. The server checks PolicyService and blocks restricted users; a failed lookup fails closed.
 
-- No direct Robux Egg sale, Coin-priced Egg, paid stock/restock, paid incubator position, paid timer skip, paid hatch skip, paid reroll, paid pet-odds modifier or paid bonus-trait boost.
+- No direct Robux Egg sale, paid stock/restock, paid incubator position, paid timer skip, paid hatch skip, paid reroll, paid pet-odds modifier or paid bonus-trait boost.
 - The free stock chance and complete hatch/bonus-trait outcome odds remain visible to players for transparency. Display and server roll share the same server-owned tables.
 - The server saves exactly one hatch result when the free Egg is committed into an incubator. Timer completion only unlocks claiming; it never rerolls.
 - Pet trading is not approved. Any future trading or purchase-funded random reward requires a new owner decision and a fresh review of current Roblox policy before design or implementation.
@@ -235,13 +235,13 @@ The Bloodmoon Egg remains separate from the six ordinary eggs. Its own price/cur
 
 ## 9. Sources and approval trail
 
-- Master Guide v1.5 §§5.2–5.7, 6.1–6.5, 8.7 and 12; Decisions D80-D90.
-- Decisions D39–D40, D74, D75, D82 and D90.
+- Master Guide v1.5 §§5.2–5.7, 6.1–6.5, 8.7 and 12; Decisions D80-D91.
+- Decisions D39–D40, D74, D75, D82, D90 and D91.
 - D90 pet mutation distribution and size-luck interaction model; MOCK calculations, not Roblox runtime evidence.
 - Pet Passive Design Research Draft v0.1, approved by the owner after review.
 - Roblox Creator Hub paid random item guidelines: https://create.roblox.com/docs/production/monetization/paid-random-items.
 
-## 10. Pet inventory, equip upgrades and incubation — APPROVED by D90
+## 10. Pet inventory, equip upgrades and incubation — APPROVED by D90/D91
 
 ### 10.1 Inventory and duplicates
 - Pet inventory capacity is **60 owned pet copies per player**, including equipped pets and reserved pets inside incubators. Incubating Eggs reserve one future pet slot: ownedPetCopies + incubatingEggReservations ≤ 60.
@@ -291,4 +291,4 @@ Physical Eggs, incubator positions, pets, models, icons, rigs, animations and sh
 
 
 
-> **Status:** Proposal submitted 2026-12-28; not active design authority. Its numerical price calculations use the pre-D80 125× tier-income schedule and are historical only. D80 explicitly returns pet-value calculations for re-derivation; no current pet-equip prices are approved by this proposal. No Config, code, save schema, UI, assets or live settings are changed by this proposal.
+> **Status:** Historical proposal. Its numerical price calculations use the pre-D80 125× tier-income schedule and are superseded by D90's re-derived pet-equip prices. D91 confirms the 10× income curve. No Config, code, save schema, UI, assets or live settings are changed by this proposal.

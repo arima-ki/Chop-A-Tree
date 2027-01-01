@@ -14,7 +14,7 @@ source: owner decisions D1-D55, D59-D79 and D89; owner-delegated decisions D56-D
 
 # Steal a Stump: Master Guide v1.5
 
-Version 1.5 remains the sole active readable design authority for **Steal a Stump**. D79 (2026-12-29) establishes Branch as the sole player-facing plantable-item identity without changing D77/C58-C60 mechanics. D80 (2026-12-29) changes ordinary biome-tier base income from 125× to 10× per tier and rescales the dependent axe, plot-expansion and totem prices; it supersedes the prior 125× values and dependent price schedules. Egg price bands, Coin-pack worked examples and remaining pet-value calculations require recalculation under D80 and must not be treated as current approved prices. D81-D89 record later Branch Luck, pet-passive, Colossal and lobby floor-stump clarifications; their active rules are reflected in the relevant sections and Decisions log. The complete PlaceVersion 80 Luau source baseline was archived in GitHub on 2026-12-31 at commit `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db` on branch `baseline/rustudio-version-80-2026-12-31`. The Version 80 runtime still contains pre-D79 implementation identifiers. Runtime identity migration remains unimplemented and requires physical profile-shape inspection plus isolated versioned migration tests. No code, physical profile schema, DataStore migration, place, asset or live setting changed in this documentation revision. C61 remains OPEN. D78 tree species identities remain approved. D71 map-source reset and the approved clean Blender rebuild remain in force. No new map geometry, import or runtime validation is claimed by this decision.
+Version 1.5 remains the sole active readable design authority for **Steal a Stump**. D79 (2026-12-29) establishes Branch as the sole player-facing plantable-item identity without changing D77/C58-C60 mechanics. D80 (2026-12-29) changes ordinary biome-tier base income from 125× to 10× per tier and rescales the dependent axe, plot-expansion and totem prices; it supersedes the prior 125× values and dependent price schedules. D91 confirms the 10× tier curve and sets fixed ordinary Egg prices from 20 minutes of matching-tier Common Small base income. Coin-pack worked examples and remaining pet-value calculations still require recalculation. D81-D89 record later Branch Luck, pet-passive, Colossal and lobby floor-stump clarifications; their active rules are reflected in the relevant sections and Decisions log. The complete PlaceVersion 80 Luau source baseline was archived in GitHub on 2026-12-31 at commit `aa2e0020469e1782fb6c9c6aac19bdd66cc1b2db` on branch `baseline/rustudio-version-80-2026-12-31`. The Version 80 runtime still contains pre-D79 implementation identifiers. Runtime identity migration remains unimplemented and requires physical profile-shape inspection plus isolated versioned migration tests. No code, physical profile schema, DataStore migration, place, asset or live setting changed in this documentation revision. C61 remains OPEN. D78 tree species identities remain approved. D71 map-source reset and the approved clean Blender rebuild remain in force. No new map geometry, import or runtime validation is claimed by this decision.
 
 Only this guide is the current design authority. Do not use older Master Guide versions or the v0.3 PDF as active specifications. Supporting notes are secondary implementation references and must match this guide; where they differ, this guide and the latest owner-approved Decisions entries win. The Tree Index/Pet Index UI details remain in [[Tree Index, Pet Index and HUD Specification]].
 
@@ -770,11 +770,11 @@ Rarity label, then the name (mutation, size, species), then income per second, t
 
 **UI inventory:** HUD, toasts, specimen/tree cards, Tree Index, Pet Index presentation, equipped-pet display, leaderboards, goals and offline earnings display. Shop interfaces/windows and any Robux catalog screen require separate owner approval; the four shop building placements do not approve their UI.
 
-### 8.7 Ordinary Eggs and pets — D75 content retained; D90 acquisition and balance resolved
+### 8.7 Ordinary Eggs and pets — D75 content retained; D90/D91 acquisition and balance resolved
 
-D75's six ordinary Egg categories, personal hourly stock probabilities, all 30 ordinary pets, rarity assignments, hatch distributions and signature passives remain. D90 resolves acquisition and the previously open pet-progression inputs:
+D75's six ordinary Egg categories, personal hourly stock probabilities, all 30 ordinary pets, rarity assignments, hatch distributions and signature passives remain. D91 confirms the Coin purchase path and fixed prices. D90's free-Egg clause is superseded. The remaining D90 pet-progression inputs are:
 
-- Eggs come from **free personal stock**. No Coin or Robux price. Stock probability per eligible UTC-hour checkpoint: Wild 100%, Enchanted 60%, Ancient 30%, Primal 15%, Mystic 7.5%, Eternal 3%. At most one pending unit per tier; stock never expires; missed offline checks use cumulative probability and grant at most one unit per tier.
+- Eggs use **personal stock followed by Coin purchase**. Stock probability per eligible UTC-hour checkpoint: Wild 100%, Enchanted 60%, Ancient 30%, Primal 15%, Mystic 7.5%, Eternal 3%. At most one pending unit per tier; stock never expires; missed offline checks use cumulative probability and grant at most one unit per tier. D91 fixed prices are Wild 1,200; Enchanted 12,000; Ancient 120,000; Primal 1,200,000; Mystic 12,000,000; Eternal 120,000,000 Coins.
 - Free Egg stock is claimed into one of three incubator positions. The server rolls and saves one hatch result at that transaction; the timer then runs on server UTC. Hatch times: 10 / 20 / 40 / 60 / 180 / 360 minutes from Wild through Eternal. The completed Egg remains until the player claims it. No purchase, paid restock, paid speedup or reroll.
 - Pet inventory cap: 60 copies including equipped and incubating reservations. Duplicates remain unique copies; only one copy of a species may be equipped at a time.
 - Starting equip capacity is 3; permanent upgrades to 4 / 5 / 6 cost 19,200 / 288,000 / 2,880,000 Coins (D90, rederived under D80). Maximum six.
@@ -964,7 +964,7 @@ D34–D38 remain active only to the extent not superseded: six fixed plots, six-
 
 | Item | Current status | Boundary |
 |---|---|---|
-| Ordinary Eggs and pet system | APPROVED by D75 and D90 | Free personal stock only; D75 stock/hatch odds and roster remain. D90 fixes pet capacity, incubation, equip prices, trait selection, mutation scheduling and size-luck persistence. |
+| Ordinary Eggs and pet system | APPROVED by D75 and D90 | Personal stock followed by fixed Coin purchase; D75 stock/hatch odds and roster remain. D91 prices apply. D90 fixes pet capacity, incubation, equip prices, trait selection, mutation scheduling and size-luck persistence. |
 | Ordinary pet runtime integration | NOT VERIFIED | Needs supplied pet assets, client presentation and integration tests; this does not reopen the design rules. |
 | Egg Shop UI and pet/egg assets | NOT APPROVED / owner-modeler work | Building placement is approved; interface/layout and all visuals/models/animations remain owner/modeler-supplied. |
 | Bloodmoon Egg and event pets | APPROVED SCOPE / OPEN DETAIL | Event-only acquisition, timing, rewards, pet roster and odds remain open under D74. Never introduce paid random access without separate approval and current policy review. |
@@ -989,7 +989,7 @@ CR1–CR19 below record earlier reconciliations from v1.3 and remain historical.
 
 ### 12.4 Reconciliation register — 2026-12-28
 
-The detailed resolved/open register is maintained in [[02 Game/06 Decisions and Governance/Conflicts and Superseded]]. D75 resolves ordinary Egg Shop stock chances, pet roster, hatch odds and passive design; D80 supersedes its numerical egg price bands pending recalculation. Remaining implementation inputs and Bloodmoon open scope are summarized in §12.2.
+The detailed resolved/open register is maintained in [[02 Game/06 Decisions and Governance/Conflicts and Superseded]]. D75 resolves ordinary Egg Shop stock chances, pet roster, hatch odds and passive design; D91 replaces the historical Egg price bands with fixed 20-minute-income prices. Remaining implementation inputs and Bloodmoon open scope are summarized in §12.2.
 
 ## 13. Risks
 

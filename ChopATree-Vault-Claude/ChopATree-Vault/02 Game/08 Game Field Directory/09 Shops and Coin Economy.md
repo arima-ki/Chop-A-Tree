@@ -17,11 +17,11 @@ There is one ordinary in-game currency: **Coins**.
 Principles:
 - Planted trees are the main engine of income.
 - Trees pay Coins per second; there is no fruit economy.
-- Coins buy deterministic, approved progression and equipment. Ordinary Eggs are free personal-stock rewards; hatching is not a Coin sink.
+- Coins buy approved progression, equipment and stocked ordinary Eggs at fixed prices. Egg hatch outcomes remain random and require D75 disclosure/eligibility controls.
 - Passive income rewards specimen quality but is not the only way to progress.
 - Economy state, prices, rewards and grants are server-owned.
 - Visual rarity and economic value are related through explicit multipliers; do not assume a visual rarity automatically sets an arbitrary payout.
-- Random rewards must not be funded by Robux or Robux-purchasable Coins. Ordinary pet hatches remain free-stock only under D90.
+- No direct Robux Egg sale or paid hatch modifiers are approved. Since Coin Developer Products can supply Coins, Coin-purchased Eggs remain subject to paid-random-item disclosure and PolicyService gates.
 
 ### Coin sources
 
@@ -41,7 +41,7 @@ Approved deterministic sink categories:
 - pet-equip capacity upgrades from 3 to 6;
 - other deterministic shop items only when individually owner-approved.
 
-Ordinary Eggs, incubator claims and pet hatching are not Coin sinks under D90. There is no separate Run Multiplier purchase track.
+Ordinary Egg purchases are a Coin sink; incubator claims do not charge again. There is no separate Run Multiplier purchase track.
 
 A late-game sink gap is an accepted watch item (R3). A cosmetic Coin shop may be considered in Phase 6 only if measured playtests show excessive Coin accumulation. It is not approved launch stock and must not introduce random outcomes or gameplay advantages without approval.
 
@@ -129,9 +129,9 @@ Each plot starts with capacity for **8 trees**. Eight expansions add **4 trees e
 
 These D80 prices replace the pre-D80 D70 schedule that used 125× biome-tier income. D80's 10× tier ratio rescales income-linked prices while preserving the original time-to-afford targets. Expected axe stage is a reference only, not a purchase gate. The eight upgrades total **5,083,338,000 Coins**. Former D70 affordability/payback outputs are historical and are not current model evidence. Purchase handling, coin deduction and UI remain separate implementation work.
 
-## 6A. Ordinary Egg stock and incubation — FREE personal rewards (D75, D90)
+## 6A. Ordinary Egg Shop — personal stock and fixed Coin prices (D75, D91)
 
-The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic and Eternal. Under D90, ordinary Eggs are free personal-stock rewards; there is no Coin or Robux price, paid restock, paid reroll, paid skip, paid extra incubator or paid probability modifier. The historical D75 Coin-price bands are retired and must not be configured.
+The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic and Eternal. Under D91, an Egg must first become available in the player's personal stock, then can be purchased for its fixed Coin price. Prices use 20 minutes of matching-tier Common Small base income: Wild 1,200; Enchanted 12,000; Ancient 120,000; Primal 1,200,000; Mystic 12,000,000; Eternal 120,000,000 Coins. No direct Robux Egg sale, paid restock, paid reroll, paid skip or paid pet-probability modifier is approved.
 
 | Egg | Egg tier | Per-player stock chance/hour | Mean wait | Hatch timer |
 |---|---|---:|---:|---:|
@@ -144,9 +144,9 @@ The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic
 
 Each tier has an independent server-UTC hourly check only while that player's saved stock for the tier is empty. A success grants one pending unit; at most one pending unit per tier per player. Stock is personal, saved and never expires. Another player's claim does not affect it. After a player claims a stocked Egg into an incubator, that tier becomes eligible at the next exact UTC-hour checkpoint. Persist the last evaluated checkpoint; missed offline checks use 1-(1-p)^n and can create at most one pending unit per tier. Multiple tiers may stock in the same checkpoint. Mean waits are statistical averages, not guarantees.
 
-A player claims a free stocked Egg only if one of three incubator positions and one reserved pet-inventory slot are available. The server rolls exactly one hatch result, consumes the stock unit, reserves pet capacity and durably saves the result plus server-UTC ReadyAtUnix in one idempotent transaction. The timer continues offline. The result stays hidden until timer completion and player claim; claim transfers the saved pet into inventory and frees the incubator. No reroll.
+A player purchases a stocked Egg only if one of three incubator positions and one reserved pet-inventory slot are available. The server validates personal stock, fixed price, balance, PolicyService eligibility and capacity; then it deducts Coins, rolls exactly one hatch result, consumes the stock unit, reserves pet capacity and durably saves the result plus server-UTC ReadyAtUnix in one recoverable idempotent transaction. The timer continues offline. The result stays hidden until timer completion and player claim; claim transfers the saved pet into inventory and frees the incubator. No reroll.
 
-Display stock odds and all possible hatch/bonus-trait outcomes. The displayed probabilities and server roll must use the same server-owned data. The D90 path has no purchase for a random outcome. Coin Developer Products remain usable only for deterministic purchases and cannot fund Eggs or change any hatch probability. Pet inventory/equip detail is in Field 13. Bloodmoon Egg remains separate and OPEN under D74.
+Display stock odds and all possible hatch/bonus-trait outcomes. The displayed probabilities and server roll must use the same server-owned data. Because Coin Developer Products can supply the same Coins, this is a Paid Random Item. The server must apply the D75 PolicyService gate and full numerical odds disclosure before purchase. Coin Developer Products do not change hatch probability. Pet inventory/equip detail is in Field 13. Bloodmoon Egg remains separate and OPEN under D74.
 
 
 ## 7. Tree-income equation and examples
@@ -220,7 +220,7 @@ The free Egg claim is a separate server-authoritative transaction and **does not
 4. reveal/transfer the saved pet only after the hatch timer is complete and the player claims it;
 5. release the inventory reservation and incubator position in the same durable claim transaction.
 
-Never trust client-supplied stock, odds, rarity, pet key, timer, price or result. No Egg purchase, paid restock, paid timer skip, paid reroll or paid probability modifier exists under D90.
+Never trust client-supplied stock, odds, rarity, pet key, timer, price or result. Egg purchases use the D91 fixed price table. No paid restock, paid timer skip, paid reroll or paid probability modifier exists.
 
 
 ## 10. Progression pacing targets and economy simulation
