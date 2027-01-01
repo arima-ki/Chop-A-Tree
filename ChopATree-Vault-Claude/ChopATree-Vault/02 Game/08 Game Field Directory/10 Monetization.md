@@ -10,16 +10,18 @@ authority: Master Guide v1.5; Decisions D10, D19, D22, D28, D52, D75, D77 and D8
 > [!important] Purpose and restrictions
 > This page contains the approved paid-product categories, tiers, prices, duration rules, coin formula, Luck policy gate and receipt safeguards. It does not authorize Product IDs, purchase UI, live product activation, purchases, receipt tests or changes to production economy configuration.
 
-## 1. Approved monetization catalog
+## 1. Approved monetization catalog (D90)
 
-Exactly **three paid categories** are approved, all as Developer Products:
+Exactly **two paid categories** remain approved, both as Developer Products:
 1. Speed.
 2. Coin.
-3. Luck.
 
-**Gamepasses are rejected** under the current approved policy. Subscriptions and all other Developer Product categories are also not approved. Do not add more categories without an explicit owner decision.
+**Removed by D90:** the Luck ×2 product. There are no paid size-luck products, paid mutation/rarity chances, paid Egg access, paid pet hatch, paid restock, paid reroll, paid bonus-trait boost or other paid random-outcome modifiers.
 
-The in-world four-shop list is separate. A physical Robux product location is not automatically approved as a fifth shop, and purchase UI remains NOT APPROVED.
+**Gamepasses are rejected** under the current approved policy. Subscriptions and all other Developer Product categories are not approved. Do not add more categories without a new owner decision.
+
+The in-world four-shop list is separate. A physical Robux product location is not automatically approved as a fifth shop, and purchase UI remains NOT APPROVED. Product IDs, purchase UI/configuration, live grants and live purchase tests remain separately gated.
+
 
 ## 2. Speed Developer Products
 
@@ -51,85 +53,51 @@ It does **not** directly multiply:
 
 See [[06 Hauling and Speed]] for the integrated permanent six-level progression. The paid product is not a separate permanent upgrade track.
 
-## 3. Luck Developer Product
+## 3. Retired Luck Developer Product — removed by D90
 
-| Product key | Effect | Price | Active time |
-|---|---|---:|---:|
-| LUCK_2X | ×2 size luck for size rolls made when Pre-planted Branches are watered | 50 Robux | 30 active minutes |
+The former LUCK_2X product (×2 size luck for 30 active minutes at 50 Robux) is **retired and must not be configured, displayed, granted or retained as an active product**.
 
-Duration behavior:
-- The timer counts active time and pauses while the player is away.
-- Buying the same product extends its stored time.
-- Stored Luck time is capped at **4 hours**.
+Reason: size luck changes a random size outcome. Selling that probability modifier, including through Robux-purchased access, creates a paid-random-item pathway. D90 removes the paid probability product instead of preserving it behind a restricted-account gate.
 
-Effect:
-- Changes only the size roll when a Pre-planted Branch is watered while the boost is active.
-- Does not change tree spawn probability, mutation chance, movement, combat or damage.
-- Effective size luck is resolved when the server accepts the WaterBranch request using the highest applicable source only: max(1.00, Branch Luck, weather luck, pet size luck), where Branch Luck is doubled while paid Luck ×2 is active (D81). Weather and pet sources never multiply each other. D77 Branch Luck starts at ×1.10, grows with connected online profile-loaded time, credits offline time at 30% up to 8 cumulative hours per branch, and reaches about ×11.70 after 9 active-equivalent hours (ceiling ×12.00, D81). Paid Luck ×2 is therefore always worth about +5% to +10% over natural Branch Luck (D81), and it must still be active when WaterBranch is accepted.
-- It is the only currently approved paid probability modifier.
+D90 size-luck sources are Branch Luck, a weather candidate saved on a fresh Branch when planted on an active struck area, a pending one-use pet size-luck candidate, and Bloodmoon ×7 when valid. They compete by maximum; they never multiply. Effective size luck is resolved and saved on the server when WaterSeed is durably accepted. No paid luck source exists.
 
-### Required odds disclosure
+The previous LUCK_2X odds table, active HUD label, duration/stacking rules, PolicyService purchase gate and purchase activation logic are historical and superseded. Do not use them in Config, UI or server code.
 
-Before purchase, show the numeric size odds without and with the boost:
 
-| Size | Fresh Branch ×1.10 (no paid Luck) | Paid Luck ×2 on a fresh Branch (×2.20) |
-|---|---:|---:|
-| Small | 78.43% | 64.52% |
-| Medium | 16.18% | 26.61% |
-| Large | 4.85% | 7.98% |
-| Gigantic | 0.54% | 0.89% |
-
-While active:
-- HUD shows **Luck ×2 active**.
-- The Pre-planted Branch HUD shows the current luck multiplier. Any displayed size odds must use the server's effective luck value and approved probability calculation.
-- Odds must match the actual server size table.
-
-### Restricted-account policy gate
-
-The server checks **PolicyService:GetPolicyInfoForPlayerAsync()**. If **ArePaidRandomItemsRestricted** is true:
-- hide the Luck product from that player's shop view;
-- refuse any Luck purchase request;
-- return a clear restriction message.
-
-Speed and Coin products are unaffected by this Luck-specific restriction check.
-
-### Effect size
-
-The approved average size multiplier is approximately:
-- Fresh Branch without paid Luck (×1.10): **1.18**.
-- Paid Luck ×2 on a fresh Branch (×2.20): **1.29**.
-
-That is about **9.6% more average income** on a fresh Branch watered during the boost. After a 9-hour wait the boost still adds about 5.5% (D81), before other modifiers.
-
-## 4. Coin Developer Products (D52)
+## 4. Coin Developer Products (D52, D90)
 
 Five Robux price points are approved:
 **50, 100, 300, 500 and 1,000 Robux.**
 
-The **300 Robux pack = 9 hours** of current total passive income. Therefore every 100 Robux represents three income-hours.
+The **300 Robux pack = 9 hours** of eligible current passive income. Therefore every 100 Robux represents three income-hours.
 
 ### Authoritative grant formula
 
-**grantCoins = max(600 × packRobux, floor(currentTotalPassiveIncomePerSecond × 32,400 × packRobux / 300))**
+**grantCoins = max(600 × packRobux, floor(eligiblePassiveIncomePerSecond × 32,400 × packRobux / 300))**
 
 Where:
-- current income is sampled from server-owned planted-tree state when the receipt is processed;
+- eligible passive income is sampled from server-owned Growing-tree state when the receipt is processed;
+- include permanent rarity, rolled size, ordinary/pet mutation and applicable totem modifiers;
+- include only the strongest active pet income buff for the passive-income calculation;
+- exclude temporary timed pet-income buffs from the Coin-pack snapshot under D90;
 - 32,400 is the number of seconds in nine hours;
-- the result is rounded down to whole coins;
-- the minimum is 600 coins per Robux;
+- the result is rounded down to whole Coins;
+- the minimum is 600 Coins per Robux;
 - client-supplied income and grant amounts are never accepted.
 
-### Historical worked example — pre-D80 only
+### D80 worked example — current reference, not a guaranteed player grant
 
-The following pre-D80 example used a 322,000 coins/second income snapshot. It is retained only for audit history. D80 changes the biome-tier income ratio from 125× to 10× and explicitly requires Coin-pack worked examples to be re-derived. Do not use the old grants below as current prices or payout examples. The D52 grant formula, 300-Robux/9-hour anchor, 600-coins-per-Robux minimum and Robux price points remain unchanged.
+At the D80 Tier 6 Common Small reference of **100,000 Coins/second**:
 
-| Price | Historical income basis | Historical grant at 322,000 coins/s | Minimum grant |
+| Price | Income hours | Example grant | Minimum grant |
 |---:|---:|---:|---:|
-| 50 Robux | 1.5 hours | 1,738,800,000 | 30,000 |
-| 100 Robux | 3 hours | 3,477,600,000 | 60,000 |
-| 300 Robux | 9 hours | 10,432,800,000 | 180,000 |
-| 500 Robux | 15 hours | 17,388,000,000 | 300,000 |
-| 1,000 Robux | 30 hours | 34,776,000,000 | 600,000 |
+| 50 Robux | 1.5 hours | 540,000,000 | 30,000 |
+| 100 Robux | 3 hours | 1,080,000,000 | 60,000 |
+| 300 Robux | 9 hours | 3,240,000,000 | 180,000 |
+| 500 Robux | 15 hours | 5,400,000,000 | 300,000 |
+| 1,000 Robux | 30 hours | 10,800,000,000 | 600,000 |
+
+The 100,000 Coins/second example is a reference anchor only. The server samples each player's eligible passive income at receipt processing. The old 322,000 Coins/second examples are historical pre-D80 values and must not be presented as current grants.
 
 ### Balance cap and paid remainder
 
@@ -139,7 +107,8 @@ Coin balance is capped at **9 quadrillion**. When a paid grant is larger than th
 3. process the remainder as later spending creates balance capacity;
 4. acknowledge the receipt only after the granted amount and pending remainder are durably recorded.
 
-Never silently discard paid value. Never grant the same PurchaseId twice. Paid coin remainder handling differs from free goals/Index rewards, which are clipped and not queued.
+Never silently discard paid value. Never grant the same PurchaseId twice. Paid Coin remainder handling differs from free goals/Index rewards, which are clipped and not queued.
+
 
 ## 5. Purchase receipt security
 
@@ -152,43 +121,43 @@ Never silently discard paid value. Never grant the same PurchaseId twice. Paid c
 - Receipt processing must be idempotent.
 - A product already initiated must still be granted after a tier changes.
 
-## 6. Rejected, deferred and prohibited product categories
+## 6. Rejected, deferred and prohibited product categories (D90)
 
 Do not introduce without a new explicit owner decision:
 - Gamepasses.
 - Subscriptions.
-- paid combat or bat advantages;
-- paid mutation chance;
-- paid growth items;
-- paid branch-processing skips;
-- paid event beacons;
-- paid display capacity;
-- additional Developer Product categories;
-- paid-random egg outcomes or direct Robux egg purchases;
-- unapproved paid movement-speed direct multiplier.
+- Paid luck, size probability or mutation/rarity chance.
+- Paid Egg/pet access, paid random outcomes, paid restock, paid reroll or paid bonus traits.
+- Paid combat or bat advantages.
+- Paid growth items.
+- Paid Branch-processing skips.
+- Paid event beacons.
+- Paid display capacity.
+- Additional Developer Product categories.
+- Unapproved paid movement-speed direct multiplier.
 
 Also rejected/removed from earlier designs:
-- Robux plot-steal;
-- treadmills;
-- tree-heart reveal;
-- direct movement-speed boost model.
+- Robux plot-steal.
+- Treadmills.
+- Tree-heart reveal.
+- Direct movement-speed boost model.
 
 Deferred:
 - Axe cosmetics.
 - Purchasable Premium Hauler.
 
-The ordinary Egg Shop uses existing Coins under D75; its D75 numerical price bands are superseded by D80 and remain OPEN pending recalculation under the 10× tier economy. Because Coin Developer Products can supply the same Coins, hatching is a Paid Random Item and must comply with the odds-disclosure and PolicyService gates in §6.3 before implementation. Direct Robux egg sales and additional paid-random mechanics are not approved.
+Ordinary Eggs use free personal stock under D90. A Coin Developer Product cannot be used to buy an Egg or influence any random hatch outcome. The free Egg stock and hatch tables remain visible for clarity and player trust. Any future paid-random path or pet trading requires a new owner decision and a fresh review of current Roblox policy before design or implementation.
+
 
 ## 7. Ambiguous later “2× multiplier hour cap” wording
 
-On 2026-12-26 the owner mentioned a possible “2× speed, 2× coin, and 2× luck multiplier hour cap” change. Its intended meaning was ambiguous. Do not:
+On 2026-12-26 the owner mentioned a possible “2× speed, 2× coin, and 2× luck multiplier hour cap” change. Its intended meaning was ambiguous. D90 removes the paid Luck product entirely; this does not resolve the separate wording about Speed or Coin time caps. Do not:
 - change the current Speed 8-hour stored-time cap;
-- change the current Luck 4-hour stored-time cap;
 - invent a Coin time-multiplier product;
-- alter approved prices or durations;
+- alter approved Speed prices or durations;
 - treat this phrase as a completed new product approval.
 
-This stays OPEN for exact clarification.
+The Speed/Coin cap wording remains OPEN for exact owner clarification.
 
 ## 8. What this document does not authorize
 
