@@ -2,7 +2,7 @@
 title: Field Specification - Plots, Branches and Growth
 tags: [game, field, plots, planting, growth, income, branches]
 updated: 2027-01-01
-authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79, D80 and D92
+authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79, D80, D92 and D93
 ---
 
 # Field 05 — Plots and Growth
@@ -95,7 +95,9 @@ Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
 Total = 80 + 20 × L_final
 Probability(size) = size weight / Total
 
-**D92 multiplicative stacking:** `L_final = L_branch × L_weather × L_pet × L_paid × L_event`. Inactive/unavailable sources contribute ×1.00; active paid Luck contributes ×2.00. All active sources affect the same Branch and multiply together. The server captures and locks the full-precision product when watering is accepted. D81's old single-source probability examples are historical and must be recalculated before they are shown as current odds. With the existing normalized weights, the theoretical limits are 25% for Large-or-Gigantic combined and 2.5% for Gigantic, with expected size factor approaching ×1.8125; this is a mathematical bound, not a balance target.
+**D93 additive external-bonus stacking (OWNER-APPROVED):** Additive external-bonus stacking (D93): Branch Luck is the base multiplier. Each external source contributes only its bonus above ×1.00, so `L_final = L_branch × [1 + (L_weather − 1) + (L_pet − 1) + (L_paid − 1) + (L_event − 1)]`. Inactive/unavailable sources contribute ×1.00 (zero added bonus); active paid Luck ×2.00 adds +1.00, so by itself it doubles Branch Luck. Do not multiply the external multipliers together. The server captures and locks the full-precision result at accepted watering and stores it with the single size result. This is a hybrid additive model, not a flat sum of the Branch base and external multipliers. Keep the existing normalized weights `[80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]` and denominator `80 + 20 × L_final`. The Large-or-Gigantic probability approaches 25%, Gigantic approaches 2.5%, and expected size factor approaches ×1.8125 as effective luck grows; these are mathematical bounds, not balance targets.
+
+**D93 worked example (illustrative):** Branch Luck ×7.99, Weather ×1.25, Pet ×1.50, paid Luck ×2.00 and Event ×1.30. External bonus sum = 0.25 + 0.50 + 1.00 + 0.30 = 2.05; the bracket is therefore 1 + 2.05 = 3.05. `L_final = 7.99 × 3.05 = ×24.3695`. Using the unchanged normalized weights gives Small **14.10%**, Medium **64.43%**, Large **19.33%** and Gigantic **2.15%** (rounding may make the displayed total differ slightly from 100%). Expected size factor is approximately **×1.698**. This is a worked formula example, not a target balance or a verified runtime output.
 
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
@@ -122,7 +124,7 @@ On the first valid server-confirmed Watering Pot action:
 
 1. Validate the one-pot entitlement/tool, specimen identity, own-plot ownership, range, profile Ready/session lock and PrePlanted state.
 2. Atomically change the specimen to Watering. This immediately closes its mutation window.
-3. Capture every active eligible size-luck source for this Branch. Combine them multiplicatively: `L_final = L_branch × L_weather × L_pet × L_paid × L_event`; inactive or unavailable sources contribute ×1.00, and active paid Luck contributes ×2.00. Weather, pet and event luck stack with natural Branch Luck rather than competing by maximum. Lock the combined full-precision value at this watering transaction.
+3. Capture every active eligible size-luck source for this Branch. Add each external bonus above ×1.00 over the Branch Luck base: `L_final = L_branch × [1 + (L_weather − 1) + (L_pet − 1) + (L_paid − 1) + (L_event − 1)]`. Inactive or unavailable sources contribute ×1.00; active paid Luck ×2.00 adds +1.00 to the external bonus sum. Lock the combined full-precision value at this watering transaction.
 4. Make and store exactly one server-side size roll using the existing normalized probability function. Store the final luck source/value and size result with the Watering state.
 5. Durably save the Watering state, mutation lock and single size result through the existing session-locked profile writer **before** starting the presentation. A repeated, stale or concurrent request cannot reroll or reopen mutations.
 6. After the save is confirmed, play the **2.0-second water-pour presentation**.

@@ -2,7 +2,7 @@
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
 updated: 2027-01-01
-authority: Master Guide v1.5; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74, D77, D80, D84 and D92
+authority: Master Guide v1.5; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74, D77, D80, D84, D92 and D93
 ---
 
 # Field 07 — Weather and Events
@@ -28,7 +28,7 @@ The owner approved the existing mapping of weather to mutation identity and size
 | Midas Rain | Gilded | ×2 | APPROVED |
 | Thunderstorm | Stormbark | ×4 | APPROVED |
 
-Weather luck affects only the size roll made when a Pre-planted Branch is watered. It does not increase tree spawn rates, mutation chance, movement or combat. Branch Luck starts at ×1.10 and follows the D81 curve/cap; online/offline accrual remains unchanged. Under D92, all active eligible size-luck sources multiply together on the same Branch: `L_final = L_branch × L_weather × L_pet × L_paid × L_event`. Inactive/unavailable sources contribute ×1.00; paid Luck contributes ×2.00 while active. Weather, pet, purchased and event luck no longer compete by maximum. The server locks the combined value at accepted watering.
+Weather luck affects only the size roll made when a Pre-planted Branch is watered. It does not increase tree spawn rates, mutation chance, movement or combat. Branch Luck starts at ×1.10 and follows the D81 curve/cap; online/offline accrual remains unchanged. Under D93, Branch Luck is the base and external size-luck bonuses add above ×1.00: `L_final = L_branch × [1 + (L_weather − 1) + (L_pet − 1) + (L_paid − 1) + (L_event − 1)]`. Inactive/unavailable sources contribute ×1.00; paid Luck ×2.00 adds +1.00 to the external bonus sum. Weather, pet, purchased and event luck no longer compete by maximum or multiply one another. The server locks the combined value at accepted watering.
 
 **Bloodmoon is intentionally absent from this ordinary-weather table.** Its event-owned weather mapping is recorded separately in §5: Crimson identity and ×7 size-luck reference. This is not a normal weather candidate or random five-minute roll.
 
@@ -56,10 +56,10 @@ The former Bloodmoon 1.84%-per-five-minute-roll / 20%-per-hour value is **HISTOR
 Weather luck affects only the one-time size roll when a Pre-planted Branch is watered. Mutation identity and mutation income multipliers are separate fields. A weather mutation can be added only while the specimen remains Pre-planted; watering locks its mutation set.
 
 Examples under D92:
-- Branch Luck ×4.69, Thunderstorm ×4 and paid Luck ×2 combine to ×37.52 before any pet/event factor.
+- Branch Luck ×4.69, Thunderstorm ×4 and paid Luck ×2 combine to ×23.45 before any pet/event factor: `4.69 × [1 + 3 + 1]`.
 - A fresh Branch ×1.10 during an eligible Bloodmoon ×7 with no other active source uses ×7.70 before any paid/pet factor.
 - The final value is captured once at watering; later weather, pet, paid or event changes do not alter the stored roll.
-- Every source uses the same normalized size function defined in Master Guide §5.6 and Field 05: weights `[80, 15L, 4.5L, 0.5L]`, denominator `80 + 20L`, with L set to the D92 multiplicative product. The same server function powers the size roll and displayed odds. The former max-source examples and odds are historical and must be recalculated before display. A weather mutation modifies income only after it is successfully applied during Pre-planted Branch, using the approved rarity-specific matrix in [[03 Trees and Specimens]].
+- Every source uses the same normalized size function defined in Master Guide §5.6 and Field 05: weights `[80, 15L, 4.5L, 0.5L]`, denominator `80 + 20L`, with L set to the D93 additive external-bonus result. The same server function powers the size roll and displayed odds. The former max-source examples and odds are historical and must be recalculated before display. A weather mutation modifies income only after it is successfully applied during Pre-planted Branch, using the approved rarity-specific matrix in [[03 Trees and Specimens]].
 
 The probability function accepts any valid effective luck value; no separate hand-entered ×1.5/×4/×7 tables are needed. All displayed odds must be generated from the same normalized function used by the server roll.
 
@@ -80,7 +80,7 @@ The Bloodmoon event weather is not a random candidate in the five-minute ordinar
 Still OPEN and required before implementation/release:
 - exact event duration, phase sequence and player objective;
 - exact UTC start anchor, schedule source and global/cross-server synchronization, including join-mid-event and reconnect behavior;
-- how the event weather applies its Crimson mutation only to an eligible Pre-planted Branch during the live event, and stores/applies its ×7 size-luck candidate for the later watering-time size roll under the highest-source-only rule, plus start/end/cleanup behavior;
+- how the event weather applies its Crimson mutation only to an eligible Pre-planted Branch during the live event, and stores/applies its ×7 size-luck candidate for the later watering-time size roll under the D93 additive external-bonus rule, plus start/end/cleanup behavior;
 - event reward content, eligibility, calculation, claim and idempotency rules;
 - Bloodmoon Egg acquisition method, event currency or other cost, price, hatch odds and catalogue behavior;
 - the exact Bloodmoon pet roster/count/names/rarities, abilities, passive values, equip capacity and Pet Index handling;
