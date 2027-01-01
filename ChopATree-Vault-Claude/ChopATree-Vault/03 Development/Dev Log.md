@@ -1307,3 +1307,12 @@ At nine-hour Branch Luck, assuming no active external D93 size-luck source at ac
 - Woodland cross-biome expected capped factors: Stormbark ×46.8615 (> next-biome typical Mythical ×35); Gilded ×29.8474 (< ×35).
 
 Updated Master Guide, Decisions D84, Conflict C61, Fields 03/07, Economy, tests and balance report on follow-up branch `fix/d84-per-tree-cap-expectancy-2027-01-01`. New tests verify cap-before-averaging and the cross-biome examples. Non-combat Actions run #41 passed compilation, integrity checks and all 93 tests. Progression run #50 passed compile, integrity checks and focused tests; its 200-seed report remains in progress. PR #133's prior progression run #49 completed successfully. No approved mutation factors or cap values changed. No Luau, Config, profile schema, DataStore, place, asset, live setting or player data changed.
+# 2027-01-01 — C43/C47/C48/C61 and D84 payout correction merged
+
+- PR #133 merged into main at `05b4777ec991635066e7d828a2484c0f97d57d13`.
+- PR #134 merged into main at `ab0572c4b95d7998f0f446ab4f33a2b4c3d4226e`.
+- PR #133 closes C43/C47/C48/C61 against D93/D85/D86/D84 and adds deterministic Colossal/weather math tests.
+- PR #134 corrects expected Colossal payouts by applying D84's ×80 ceiling per rolled-size specimen before averaging. The D84 formula and ceiling are unchanged.
+- Non-combat CI: PR #133 run #40 passed with 92 tests; PR #134 run #41 passed with 93 tests. Progression CI: PR #133 run #49 completed successfully including 200-seed report. PR #134 run #50 passed compile, integrity and focused tests; 200-seed report remained in progress at this checkpoint.
+- Corrected nine-hour, Branch-Luck-only Tree of Life examples: baseline ×17.0587; one Stormbark expected capped ×61.3643 (~6.14M Coins/s, 18.63% cap chance); one Crimson ×74.5071 (~7.45M Coins/s, 74.53% cap chance). Full 14-type mutation product ×939.0332 reaches ×80 at every size.
+- Documentation, tests and CI trigger filters only. No Roblox runtime code, Config, profile schema, DataStore, assets, place, player data, Rustudio save/publish, live setting or LIVE test changed.
