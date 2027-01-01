@@ -54,7 +54,7 @@ These D80 prices replace the pre-D80 D70 schedule that used 125× biome-tier inc
 - The stage persists across sessions. Branch Luck starts at **×1.10** and rises with cumulative connected online time while the player's profile is loaded in a live server. Online idle time counts; no movement/input detector is required.
 - Offline time contributes at 30% of the online rate, capped at 8 cumulative offline hours per specimen. Active-equivalent time caps at 9 hours. Branch Luck never decays, resets or expires.
 - Mutations can be applied only while the specimen is Pre-planted. Multiple distinct mutation types may accumulate, but each type counts once.
-- Weather and pet mutation effects may target eligible Pre-planted Branches only while a live server is processing the event/check. Growing trees cannot be mutated. Missed offline weather/pet checks are not replayed on rejoin; only reduced-rate offline Branch Luck advances.
+- A weather mutation is applied only when a fresh Branch is planted on an active struck area. The mutation and eligible weather-luck candidate are saved on that specimen; the candidate remains eligible for its later Watering even if the temporary strike area ends. Pet mutation checks target eligible Pre-planted Branches only while the owner is online and the profile is Ready. Growing trees cannot be mutated. Offline pet mutation checks are not replayed on rejoin; only reduced-rate offline Branch Luck advances.
 - **Species Tree Index discovery** is recorded when the qualifying returner places the converted Branch into Pre-planted Branch. **Mutation Index discovery** is recorded when each distinct mutation is successfully applied during that stage. Watering ends mutation acquisition.
 - A claimant of an exchanged specimen may place and grow it for normal gameplay, but does not inherit the original qualifying-returner identity or Tree Index eligibility.
 - ~~Whether a Pre-planted Branch can be removed by the shovel remains OPEN under C59.~~ **SUPERSEDED 2026-12-29:** C59 is APPROVED; an eligible Pre-planted Branch or Growing tree may be permanently shovel-removed under §5 below.
@@ -95,18 +95,24 @@ Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
 Total = 80 + 20 × L_final
 Probability(size) = size weight / Total
 
-Use the highest applicable source only: L_final = max(1.00, L_branch, L_weather, L_pet), where L_branch is replaced by 2 × L_branch while paid Luck ×2 is active (D81). Weather and pet sources never multiply each other. Bloodmoon ×7 remains a possible event-owned size-luck source and can exceed Branch Luck when it is the higher valid source (D81).
+**D90 source hierarchy:** L_final = max(1.00, L_branch, L_weather, L_pet). There is no paid Luck ×2 product. Sources never multiply.
+- Branch Luck is this specimen's saved online/offline accrual.
+- Weather Luck is captured on a fresh Branch planted on an active struck area. Save the applicable event-luck candidate on that specimen at placement; retain it through the end of the weather event until watering.
+- Pet size luck is a pending one-use candidate saved for the next accepted Watering. If multiple pet size-luck sources trigger before watering, retain the highest candidate; stable pet ID breaks ties. A failed/rejected Watering does not consume the candidate.
+- Bloodmoon ×7 remains an event-owned size-luck candidate when valid and can exceed Branch Luck when higher.
+
+The first valid Watering transaction captures the winning source/value and one size result, then durably saves the Watering state. Consume the pending pet size-luck candidate only after that result is durably confirmed. If a Watering save fails or returns an ambiguous result, retry the same transition and re-use the same locked roll; do not consume the candidate or reroll early.
 
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
-| Branch just placed ×1.10 | 5.39% | ×1.18 |
-| 20 min online ×2.46 | 9.52% | ×1.31 |
-| 1 h online ×4.69 | 13.50% | ×1.44 |
-| 8 h offline ×7.83 | 16.54% | ×1.54 |
-| 9 h online ×11.70 | 18.63% | ×1.61 |
-| Paid Luck ×2 on a fresh Branch ×2.20 | 8.87% | ×1.29 |
+| Fresh Branch ×1.10 | 5.39% | ×1.1752 |
+| 20 min online ×2.46 | 9.52% | ×1.3095 |
+| 1 h online ×4.69 | 13.50% | ×1.4387 |
+| 8 h offline ×7.83 | 16.54% | ×1.5377 |
+| 9 h online ×11.70 | 18.63% | ×1.6055 |
+| Bloodmoon ×7.00 (when valid) | 15.91% | ×1.5682 |
 
-These are expected-value calculations, not guarantees for an individual specimen. Expected size factor rises about 36.6% from initial Branch Luck to 9 online hours. Eight offline hours alone raise it about 30.8% (D81).
+These are expected-value calculations, not guarantees for an individual specimen. The server uses full precision; displayed luck is rounded to two decimals and displayed odds must be generated from the same normalized function used by the server roll.
 
 ### Watering Pot — permanent reusable tool (D77 — APPROVED)
 
