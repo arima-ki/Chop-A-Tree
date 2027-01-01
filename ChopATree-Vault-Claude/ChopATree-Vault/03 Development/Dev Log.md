@@ -1253,7 +1253,7 @@ An undelivered carried stump drops into the world when its carrier disconnects. 
 - Archived Version 80/81 and Version 84 disconnect-drop behavior agrees with D96. Current Rustudio source remains unverified.
 
 ## Delegated D97 weather/mutation balance
-The proposed 25% chance every two minutes was not adopted. Five independent 25% checks would create a 76.2695% event-level strike chance. With the revised weather frequency and a one-success-per-player/event cap, that would increase ordinary mutation strikes about 52.5% over the previous model.
+The proposed 25% chance every two minutes was not adopted. Five independent 25% checks would create a 76.2695% event-level strike chance. With Bloodmoon included in the same hourly budget and one successful strike capped per player/window, the 25% proposal would produce about 2.4998 strikes/hour, 119.5% above the prior 1.1388 baseline. Without that cap, the upper-bound expectation is 4.097/hour (about 3.6 times baseline).
 
 D97 sets 10-minute weather windows. The hourly cycle starts with 10 minutes of Bloodmoon event weather, followed by five 10-minute ordinary-weather slots. Ordinary candidate chances are Galewind 31.3080339%, Midas Rain 14.5862069% and Thunderstorm 7.20%. A rarer-weather priority resolves multiple candidate successes.
 
