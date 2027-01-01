@@ -114,7 +114,7 @@ At a Common Small base rate of 100,000 Coins/second, this is approximately 1.706
 
 `E[modifier] = Σ P(size) × min(80, 4.25 × SizeMultiplier × 2.50 × MutationProduct)`
 
-Do not apply the cap to `expected size × mutation product` after averaging. That would overstate expected payouts whenever only some size outcomes hit the ceiling.
+Do not apply the cap to `expected size × mutation product` after averaging. That would overstate expected payouts whenever only some size outcomes hit the ceiling. The examples below assume nine-hour Branch Luck and no active D93 external size-luck source at accepted watering; a permanently attached mutation may remain after its source weather has ended.
 
 - **One Stormbark:** per-size modifiers are **×42.50 / ×63.75 / ×80 / ×80**. The cap is reached on 18.63% of nine-hour Branch Luck size outcomes. The expected *capped* modifier is **×61.3643**, or about **6.14 million Coins/second**.
 - **One Crimson:** per-size modifiers are **×58.4375 / ×80 / ×80 / ×80**. The cap is reached on 74.53% of size outcomes. The expected *capped* modifier is **×74.5071**, or about **7.45 million Coins/second**. It does not guarantee ×80 because a Small result remains below the cap.
