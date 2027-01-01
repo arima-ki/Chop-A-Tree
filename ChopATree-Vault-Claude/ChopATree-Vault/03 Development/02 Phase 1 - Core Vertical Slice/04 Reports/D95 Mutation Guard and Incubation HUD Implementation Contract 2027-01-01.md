@@ -92,3 +92,8 @@ A read-only inspection of `gameplay/version-84-backend-foundations-2026-12-31` f
 - The candidate's existing `Data.saveConfirmed` and ProfileStore path are the intended persistence boundary to reuse, subject to current-place inspection.
 
 These findings are limited to the Version 84 candidate branch. They do not prove what is currently present in the disconnected Rustudio place. No source was modified in this audit.
+
+
+## D97 weather pulse timing for D95 mutation protection
+
+Weather-provider attempts follow D97. For each active 10-minute weather window, the server checks at elapsed minutes 0, 2, 4, 6 and 8. A connected profile-Ready player with at least one eligible Pre-planted Branch receives an 8.183% attempt chance per pulse. A failed chance can retry on the next pulse. A successful strike sets a per-player/per-window success flag and selects one eligible Branch uniformly; later pulses for that player in that window are skipped. The eligible set is rebuilt before each pulse and excludes any Branch that already owns the active weather mutation. An empty eligible set causes no RNG roll, queue or offline replay. Duplicate checks and state commits remain server-authoritative and non-yielding. The unified hourly rate includes the scheduled Bloodmoon window: five 8.183% pulses produce a 34.7449% per-window success chance, and 3.2776 expected weather windows/hour preserve the 1.1388 player-strikes/hour baseline. The complete timing and balance derivation are recorded under D97 in Decisions, Field 07 and Economy Values and the D97 calculation report.
