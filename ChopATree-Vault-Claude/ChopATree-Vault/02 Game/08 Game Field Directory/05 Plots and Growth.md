@@ -2,7 +2,7 @@
 title: Field Specification - Plots, Branches and Growth
 tags: [game, field, plots, planting, growth, income, branches]
 updated: 2027-01-01
-authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79, D80 and D92
+authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79, D80, D92 and D93
 ---
 
 # Field 05 — Plots and Growth
@@ -122,7 +122,7 @@ On the first valid server-confirmed Watering Pot action:
 
 1. Validate the one-pot entitlement/tool, specimen identity, own-plot ownership, range, profile Ready/session lock and PrePlanted state.
 2. Atomically change the specimen to Watering. This immediately closes its mutation window.
-3. Capture every active eligible size-luck source for this Branch. Combine them multiplicatively: `L_final = L_branch × L_weather × L_pet × L_paid × L_event`; inactive or unavailable sources contribute ×1.00, and active paid Luck contributes ×2.00. Weather, pet and event luck stack with natural Branch Luck rather than competing by maximum. Lock the combined full-precision value at this watering transaction.
+3. Capture every active eligible size-luck source for this Branch. Add each external bonus above ×1.00 over the Branch Luck base: `L_final = L_branch × [1 + (L_weather − 1) + (L_pet − 1) + (L_paid − 1) + (L_event − 1)]`. Inactive or unavailable sources contribute ×1.00; active paid Luck ×2.00 adds +1.00 to the external bonus sum. Lock the combined full-precision value at this watering transaction.
 4. Make and store exactly one server-side size roll using the existing normalized probability function. Store the final luck source/value and size result with the Watering state.
 5. Durably save the Watering state, mutation lock and single size result through the existing session-locked profile writer **before** starting the presentation. A repeated, stale or concurrent request cannot reroll or reopen mutations.
 6. After the save is confirmed, play the **2.0-second water-pour presentation**.
