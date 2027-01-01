@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Trees and Specimens
 tags: [game, field, trees, specimens, rarity, mutations]
-updated: 2026-12-31
-authority: Master Guide v1.5; Decisions D39, D49, D56-D64, D68, D71, D78 and D80
+updated: 2027-01-01
+authority: Master Guide v1.5; Decisions D39, D49, D56-D64, D68, D71, D78, D80, D92-D94
 ---
 
 # Field 03 — Trees and Specimens
@@ -103,7 +103,7 @@ Size is rolled **exactly once when a Pre-planted Branch is watered** and is then
 
 ## 4. Mutation income matrix
 
-Distinct mutation types can coexist on one tree. Each distinct type multiplies the tree's income; duplicate copies of the same type count only once.
+Distinct mutation types can coexist on one ordinary tree. Their bonuses add above ×1.00; duplicate copies of the same type count only once and a repeat hit is ignored. Successful distinct applications remain permanently attached. Weather/pet mutations can be newly applied only while the specimen is Pre-planted; watering closes the mutation window.
 
 | Mutation | Common | Uncommon | Rare | Legendary | Mythical | Secret |
 |---|---:|---:|---:|---:|---:|---:|
@@ -113,22 +113,37 @@ Distinct mutation types can coexist on one tree. Each distinct type multiplies t
 | Crimson | ×4.00 | ×4.30 | ×4.60 | ×4.90 | ×5.20 | ×5.50 |
 | Notorious | ×1.25 | ×1.30 | ×1.35 | ×1.40 | ×1.45 | ×1.50 |
 
-The Common column preserves D24. The rarity-specific values were finalized under the 2026-12-26 delegated decisions (D49). The complete income-modifier product is capped **after multiplication**:
+The Common column preserves D24; the rarity-specific values were finalized under D49. D94 changes only stacking, not the individual values. Pet-sourced ordinary mutations use the following approved factor at every ordinary rarity:
 
-**EffectiveModifier = min(40, rarityMultiplier × sizeMultiplier × mutationProduct × (1 + applicableTotemBonus))**
+| Mutation | Multiplier |
+|---|---:|
+| Mossbound | ×1.10 |
+| Rootsong | ×1.20 |
+| Aurora Veil | ×1.15 |
+| Stoneheart | ×1.25 |
+| Tempest Crown | ×1.25 |
+| Phoenix Ash | ×1.25 |
+| Starlit Bloom | ×1.30 |
+| Eclipse Mark | ×1.25 |
+| Breathfire | ×1.35 |
 
-The ×40 limit applies to the **whole modifier product**, not just the mutation subtotal.
+For distinct mutations with multipliers `m_i`, calculate `MutationFactor = 1 + Σ(m_i − 1)`. The full ordinary-tree modifier is:
+
+**EffectiveModifier = min(40, rarityMultiplier × sizeMultiplier × MutationFactor × (1 + applicableTotemBonus))**
+
+The ×40 limit applies to the **whole modifier**, after rarity, size, mutation and totem factors are combined. Celestial is excluded from this ordinary-tree formula.
 
 ### Notorious
 
 Notorious is awarded after **two qualifying steals of one stump before its lobby delivery**, subject to D57 (D81):
 - a qualifying steal is a successful bat-hit transfer of that stump while it has not yet been delivered to the lobby; the stump may be dropped and carried again inside the biome between steals;
 - each unordered player pair contributes at most one counted theft in a rolling 30-minute window, in either direction;
-- physical theft remains possible during that window, but Notorious and stolen-board progression credit are suppressed for that pair during the window.
+- physical theft remains possible during that window, but Notorious and stolen-board progression credit are suppressed for that pair during the window;
+- the qualifying Notorious state remains attached to the specimen, but under D94 the Notorious mutation itself is attached when the converted Branch first enters Pre-planted state, not at lobby delivery.
 
 ### Celestial — Colossal-only
 
-Celestial is not an ordinary mutation-matrix row. It remains the event-exclusive Colossal signature mutation with factor ×2.50. Under D77, all Colossal variants use the same Pre-planted Branch → Watering → Growing lifecycle and receive the same watering-time size roll using Branch Luck and any higher eligible size-luck source. The former locked-Gigantic size and fixed final factors ×37.5/size roll (D77)/×43.75/size roll (D77)/×50/size roll (D77) are superseded. Colossal event base multipliers remain ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25. Additional Colossal mutation-income mappings are not represented by the ordinary Common-to-Secret mutation matrix and remain OPEN under C61. Colossal specimens remain outside the ordinary-tree ×40 cap. Weather/pet mutation identities may be applied only during the Pre-planted Branch stage; no new mutations apply after watering.
+Celestial is not an ordinary mutation-matrix row. It remains the event-exclusive Colossal signature mutation with factor ×2.50. Under D77, all Colossal variants use the same Pre-planted Branch → Watering → Growing lifecycle and receive the same watering-time size roll using Branch Luck and the D93 additive external size-luck formula. The former locked-Gigantic size and fixed final factors ×37.5/size roll (D77)/×43.75/size roll (D77)/×50/size roll (D77) are superseded. Colossal event base multipliers remain ×3.00/×3.25/×3.50/×3.75/×4.00/×4.25. Additional Colossal mutation-income mappings are not represented by the ordinary Common-to-Secret mutation matrix and remain OPEN under C61. Colossal specimens remain outside the ordinary-tree ×40 cap. Weather/pet mutation identities may be applied only during the Pre-planted Branch stage; no new mutations apply after watering.
 
 ## 5. Species roster
 
@@ -169,7 +184,7 @@ The owner/modelers create visuals, animations and VFX under D38. These descripti
 
 ## 8. What is a specimen?
 
-A **specimen** is the particular tree/stump/Branch identity that is carried through the game loop. It is not just a display card. The specimen carries its tree identity and provenance, including species, ordinary rarity or event classification, current Pre-planted Branch mutations, its elapsed-time luck state, eventual locked size, unique identity and qualifying biome-to-lobby returner. Under D67/D77, the returner identity stays attached through inventory movement, lobby floor-drop/claim, conversion, Pre-planted Branch, watering and growth; it is not transferred to a floor-drop claimant. The same specimen moves through stump → inventory → Branch conversion → Pre-planted Branch → Growing tree. The game must not duplicate it during transfer. Tree Index species credit is awarded when the qualifying returner places the branch into Pre-planted Branch; each distinct mutation credit is awarded when that mutation is applied during the same stage.
+A **specimen** is the particular tree/stump/Branch identity that is carried through the game loop. It is not just a display card. The specimen carries its tree identity and provenance, including species, ordinary rarity or event classification, current Pre-planted Branch mutations, its elapsed-time luck state, eventual locked size, unique identity and qualifying biome-to-lobby returner. Under D67/D77, the returner identity stays attached through inventory movement, lobby floor-drop/claim, conversion, Pre-planted Branch, watering and growth; it is not transferred to a floor-drop claimant. The same specimen moves through stump → inventory → Branch conversion → Pre-planted Branch → Growing tree. The game must not duplicate it during transfer. Tree Index species credit is awarded only when the qualifying returner's specimen enters Growing and begins passive income after watering. Mutation applications are not Tree Index discoveries and do not count toward the Index denominator. The specimen permanently retains every successfully applied distinct mutation until that specimen is removed.
 
 The exact profile serialization field layout must match the real Data schema. This page defines logical content, not permission to migrate live player data.
 
