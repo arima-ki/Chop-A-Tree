@@ -464,7 +464,7 @@ Ordinary mutations contribute additive bonuses above ×1.00. For each distinct m
 
 The Common column is owner-approved under D24; rarity-specific values were finalized under D49. Pet-sourced factors are the approved D75 values. D94 changes only how distinct mutations stack, not their individual values. Notorious eligibility still requires two qualifying steals of one stump before lobby delivery under D57; D94 moves attachment to the first Pre-planted Branch state.
 
-Celestial is the event-exclusive Colossal signature mutation with factor ×2.50. Under D77, Colossal size is rolled through the same Pre-planted Branch/watering lifecycle, with size luck resolved under D93. Additional weather/pet mutation identities may be applied to a Colossal Pre-planted Branch, but their Colossal income factors are not defined by the ordinary Common-to-Secret table and remain under C61 review. The ordinary additive formula and ordinary-tree ×40 cap do not define Colossal income.
+Celestial is the event-exclusive Colossal signature mutation with factor ×2.50. Under D77, Colossal size is rolled through the same Pre-planted Branch/watering lifecycle, with size luck resolved under D93. Additional weather/pet mutation identities may be applied to a Colossal Pre-planted Branch. Their Colossal income factors are explicitly defined by D84's Secret-column weather/stump values and D94's fixed pet-sourced values. D94 additive stacking and the ordinary-tree ×40 cap do not define Colossal income; D84's distinct-mutation product and ×80 complete-modifier cap apply.
 
 Colossal specimens remain outside the ordinary-tree ×40 cap. Weather size luck is a separate roll input, not a mutation income multiplier.
 
