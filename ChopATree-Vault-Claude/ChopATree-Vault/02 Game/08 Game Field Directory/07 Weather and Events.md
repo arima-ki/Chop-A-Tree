@@ -56,7 +56,7 @@ The rarer-weather priority is Thunderstorm, then Midas Rain, then Galewind. The 
 
 ### Mutation strike checks
 - Every active 10-minute weather window, including Bloodmoon, schedules five player-level mutation checks at elapsed minutes **0, 2, 4, 6 and 8**.
-- Each connected player with a Ready profile and at least one eligible Pre-planted Branch has an independent **12.945%** server-side chance per pulse.
+- Each connected player with a Ready profile and at least one eligible Pre-planted Branch has an independent **8.183%** server-side chance per pulse.
 - A player may receive at most **one successful mutation strike per weather window**. After success, that player's remaining checks for the same window are skipped.
 - A failed chance may retry at the next scheduled pulse while the same weather window remains active.
 - Before rolling, the server excludes all Branches already containing the current weather's mutation. If no eligible Branch remains, no chance roll occurs and no queued or offline replay is created.
@@ -66,10 +66,10 @@ The rarer-weather priority is Thunderstorm, then Midas Rain, then Galewind. The 
 - Missed pulses while offline or while a profile is not Ready are not replayed.
 
 ### Rate comparison — model calculation, not runtime measurement
-- Previous ordinary schedule: 12 five-minute selection rolls/hour; expected 4.5552 selected weather windows/hour. At one 25% player strike chance per event, expected strikes = **1.1388 per player-hour**.
-- D97 ordinary schedule: five 10-minute selection windows/hour; expected 2.2776 selected ordinary weather windows/hour. Five independent 12.945% pulses yield a 50% chance of at least one success per event. Expected strikes = **1.1388 per player-hour**.
-- Expected ordinary-weather active time remains **22.776 minutes/hour**: 4.5552 × 5 minutes previously, versus 2.2776 × 10 minutes under D97.
-- Bloodmoon remains a separate once-per-hour event and is not included in the ordinary-weather rate above.
+- Previous ordinary-weather baseline: 4.5552 selected windows/hour × 25% = **1.1388 expected player strikes/hour**. This is the baseline rate to preserve.
+- D97: 2.2776 expected ordinary windows plus one scheduled Bloodmoon window = **3.2776 active weather windows/hour**. The target chance of one strike per window is 1.1388 ÷ 3.2776 = **34.7449%**.
+- Five independent pulses must yield that event-level chance, so q = 1 − (1 − 0.3474493532)^(1/5) = **8.183% per pulse**. With one success maximum per player/window, expected total strikes = 3.2776 × 0.3474493532 = **1.1388 per player-hour**, assuming the player has eligible Branches at the pulses.
+- Expected ordinary-weather active time remains **22.776 minutes/hour**: 4.5552 × 5 minutes previously, versus 2.2776 × 10 minutes under D97. Bloodmoon adds its separate scheduled 10-minute event-weather window.
 
 The old five-minute roll, five-minute struck area, three-minute sky effect and one-shot 25% player strike are superseded. The former Bloodmoon ordinary-weather probability is already historical under D74.
 
@@ -102,7 +102,7 @@ The Bloodmoon event weather occupies its own 10-minute hourly event window and i
 Still OPEN and required before implementation/release:
 - phase sequence and player objective;
 - exact UTC start anchor, schedule source and global/cross-server synchronization, including join-mid-event and reconnect behavior;
-- detailed phase/objective, reward and UTC/cross-server synchronization implementation. D97 fixes the event-weather window at 10 minutes and Crimson mutation cadence at five two-minute pulses with 12.945% player-level checks; the ×7 size-luck source remains governed by D93 and is locked at watering;
+- detailed phase/objective, reward and UTC/cross-server synchronization implementation. D97 fixes the event-weather window at 10 minutes and Crimson mutation cadence at five two-minute pulses with 8.183% player-level checks; the ×7 size-luck source remains governed by D93 and is locked at watering;
 - event reward content, eligibility, calculation, claim and idempotency rules;
 - Bloodmoon Egg acquisition method, event currency or other cost, price, hatch odds and catalogue behavior;
 - the exact Bloodmoon pet roster/count/names/rarities, abilities, passive values, equip capacity and Pet Index handling;
