@@ -15,7 +15,7 @@ authority: Master Guide v1.5; Decisions D32-D33, D46-D47, D65-D67, D80; later ow
 | Term | What it is | What it is not |
 |---|---|---|
 | **Specimen card** | Compact UI card summarizing one current specimen | Not a physical stand, inventory slot or planted tree |
-| **Tree Index** | Persistent collection record of species and mutation discoveries | Not the current stump/Branch inventory |
+| **Tree Index** | Persistent collection record of successfully grown tree species | Not the current stump/Branch inventory or mutation collection |
 | **Pet Index** | Collection presentation for owner-supplied pet content | Not permission to invent pets |
 | **Leaderboard** | Global ranked display of approved player metrics | Not a seasonal/server challenge board |
 
@@ -38,7 +38,7 @@ Rules:
 - A specimen acquired through lobby floor-drop/claim does not qualify its claimant for Index progress. The original qualifying-returner identity remains attached to the specimen and is not transferred by a lobby handoff.
 - A delivered and exchanged specimen can still be converted and planted by its recipient for normal gameplay/income; the recipient receives no Tree Index credit from it.
 - A Pre-planted Branch does not unlock its species until it enters Growing and begins passive income.
-- Each species and each mutation type is counted once.
+- Each species is counted once; mutation types are excluded.
 - First-discovery timestamps are UTC and are written at the server-confirmed Growing/income transition. Later rediscovery never overwrites an earlier timestamp.
 - Destroying a planted tree does not erase Index history.
 - Discovery history persists independently of stump/Branch inventory and planted specimens.
