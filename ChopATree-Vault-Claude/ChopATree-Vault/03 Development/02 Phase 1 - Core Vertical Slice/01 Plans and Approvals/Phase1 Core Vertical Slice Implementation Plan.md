@@ -95,7 +95,7 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 1. Implement tree spawn/despawn and deterministic test fixtures.
 2. Implement swing request validation and damage contribution tracking.
 3. Implement fall, ownership selection, stump spawn and state transitions.
-4. Implement pickup, carry constraints, drop on hit/death/leave/out-of-bounds and recovery.
+4. Implement pickup and carry constraints; drop on hit, death, disconnect and out-of-bounds using the approved S4 lifecycle. **Disconnect specifically drops an undelivered carried stump into the world; it is never returned to saved inventory.** Preserve the first-durable-transition rule against lobby delivery.
 5. Implement bat targeting against any valid visible player in a biome, line-of-sight checks, cooldown, lobby/entrance safety, per-player immunity and theft counting only when a stump is later picked up by another player.
 6. Implement server-validated lobby delivery and conversion.
 
@@ -174,17 +174,17 @@ Use existing Loader, Config, Net, Data, Analytics and Trove conventions. Inspect
 > [!history] Historical snapshot, not the current numeric contract
 > The bullets below preserve the plan's status as it was recorded on 2026-12-21. Later owner decisions D43, D46-D52, D58 and D60-D63 finalized or superseded multiple OPEN/DRAFT items in this dated list. Current spawn timing and odds are D63; chopping contribution is D43; Index rewards are D46; Colossal rewards are D48; mutation stacking is D49; axe/hauling values are D50-D51; rarity HP/income and size values are D58; stump timers are D60. Read Master Guide v1.4 and Decisions for current values. This historical list must not be used as a current implementation checklist.
 
-The current design contract is Master Guide v1.4. These owner decisions affect Phase 1 planning but do not claim implementation:
+This is a historical pre-D60/D92 draft list, not a current implementation checklist. The current design authority is Master Guide v1.5 and the latest Decisions. These recorded owner decisions affect Phase 1 planning but do not claim implementation:
 - Six ordinary tree/pet rarities are approved; spawn odds and rarity-specific HP/income values remain OPEN.
 - S3 contribution threshold and disconnect eligibility are DRAFT/OPEN. Do not implement reward qualification until exact threshold and ownership rules are approved.
-- S4 timers: 60 seconds for Common/Uncommon/Rare; 20 seconds for valuable and Mythical/Secret; Legendary lifetime remains OPEN because the owner wording conflicts. Timer stops while carried and restarts in full on each drop. Expiry removes the stump and its source tree does not respawn.
+- S4 current timers are 60 seconds for Common/Uncommon/Rare, 30 seconds for Legendary at every biome tier, and 20 seconds for Mythical/Secret and Colossal/event stumps (D60/D62). Timer stops while carried and restarts in full on every drop. Disconnect is a world drop under D96. Expiry removes the stump; its source tree does not respawn. This replaces the historical 20-second Valuable grouping and OPEN Legendary wording.
 - S5 permits attacks against any visible valid player inside a biome, requires line of sight, and keeps lobby/entrance strip safe. Hit-victim and thief immunity rules follow v1.4.
 - S6 automatically stores a carried stump when the carrier enters the lobby.
 - Four shop building placements are approved; shop UI/interfaces are not. Totems are hidden biome purchases, not Equipment Shop stock.
-- Tree Index counting, frozen launch denominator and 25/50/75/100% reward milestones remain approved under D46. D67 changes the unlock trigger: only the same player who carried a specimen from a biome into the lobby, converted it to a seed and successfully planted it receives that specimen's species/mutation discovery. Floor-drop/claim transfers possession but not Index eligibility.
+- Tree Index counting and the frozen launch denominator/milestones remain approved under D46. D92 sets the current discovery trigger: the qualifying returner must convert, place and water the specimen until it enters Growing and begins income. The Index records species only; mutations are not Index discoveries. Floor-drop/claim does not transfer Index eligibility.
 - Global leaderboards replace the previous ranking/challenge package: speed, stumps carried, stumps stolen, passive income. No server challenges for now.
 - Colossal Tree Event design is final and separate from ordinary rarity; reward formula values still need rebalancing.
-- Mutation multipliers stack multiplicatively and vary by tree rarity; complete matrix must be supplied before coding.
+- Mutation income uses D94 additive stacking above ×1.00, preserving approved individual values and the ordinary ×40 cap. D95 requires server-side duplicate prevention, Pre-planted-only timing, durable persistence and the mutation HUD. D97 sets weather mutation pulse timing and chance.
 - Axe prices are final coin-only. Integrated hauling/speed progression has six maximum levels and a fixed one-second cycle. The final six-level price/output table must be entered before implementation.
 - Egg Shop and approved egg names are in scope for owner-led content production; egg contents and pet content remain OPEN. Do not invent entries.
 

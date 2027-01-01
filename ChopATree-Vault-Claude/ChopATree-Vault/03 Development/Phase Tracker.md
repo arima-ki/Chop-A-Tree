@@ -511,14 +511,13 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 - **Repository status:** prepared on `chatgpt/phase1-services-2026-12-27`; PR/merge to `main` pending review.
 
 
-> [!important] 2027-01-01 — D92 owner gameplay rules and runtime readiness
-> **Documentation merged:** D92 is recorded in Master Guide v1.5, Decisions and Field 04/05/07/11. PR [#127](https://github.com/arima-ki/Chop-A-Tree/pull/127) merged at `94bca979ec02aae6f1271ad35ba41c7ce69a517a`.
-> **Approved rules:** permanent server-granted Watering Pot; PC click/mobile tap watering; explicit Shovel confirmation on all platforms; species-only Tree Index discovery at Growing/income start with base multiplier only; multiplicative stacking of all active size-luck sources; no Branch/tree theft or cross-plot state changes; biome-only bat stump theft; disconnect recovery to saved inventory.
-> **Archived-source finding:** Version 80/81 CarryService and Version 84 source batch still drop carried stumps on PlayerRemoving. This is P1-A12 and conflicts with D92. Archived BatService already has biome/safe-zone validation and invokes the carry drop path on successful hit; current live-place behavior is not verified.
-> **Not verified:** Rustudio current source (session disconnected), Watering Pot/remote/UI, Shovel confirmation, Tree Index writer, stacked luck providers, disconnect save arbitration, real persistence/rejoin/session contention/cross-server recovery, six-player integration and mobile performance. No code, Config, schema, DataStore, place, asset or live setting was changed.
-> **Next:** reconnect Rustudio; inspect current dependencies and profile writer, then patch disconnect recovery first with isolated-data tests.
-
-
+> [!important] HISTORICAL / AMENDED CHECKPOINT — D92 owner gameplay rules and runtime readiness (2027-01-01)
+> **Documentation merged:** D92 was recorded in PR #127. Its Watering Pot, shovel, Tree Index, plot-protection, bat-theft and size-luck rules remain active to the extent not superseded by later decisions.
+> **Disconnect clause superseded:** D92's original disconnect-to-inventory wording is superseded by owner-final D96. The current rule is an undelivered Held stump drops into the world at the validated last carrier position/fallback. It is never returned to inventory. If lobby delivery durably committed first, it remains Stored. A disconnect drop itself is not theft.
+> **P1-A12 withdrawn:** it was raised under the superseded D92 assumption. Archived Version 80/81 CarryService and Version 84 source call the drop path on PlayerRemoving; this behavior agrees with D96 and is not a defect on that basis. P1-A12 has been removed from active technical debt.
+> **Not verified:** current Rustudio source and actual disconnect transaction timing, real persistence/rejoin, session contention/cross-server recovery, six-player integration and mobile performance.
+> **Next:** when Rustudio is reconnected, inspect current CarryService against D96 and test leave-while-carrying and leave-during-delivery using isolated data. Do not implement a different disconnect rule.
+>
 > [!important] 2027-01-01 — D93 additive size-luck stacking
 > **Owner-approved rule:** `L_final = L_branch × [1 + (L_weather − 1) + (L_pet − 1) + (L_paid − 1) + (L_event − 1)]`. Branch Luck is the base; external bonuses add above ×1.00. Paid Luck ×2 alone doubles Branch Luck. This supersedes D92's multiplicative stacking interpretation only.
 > **Documentation:** D93 synchronized across Master Guide v1.5, Decisions, Field 05 and Field 07 on branch `docs/d93-additive-size-luck-stacking-2027-01-01`. Worked example and normalized size distribution were checked. PR/merge pending.
@@ -549,3 +548,13 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 
 
 > **Candidate-source review:** read-only inspection of `gameplay/version-84-backend-foundations-2026-12-31` found no mutation provider/application service; PlantingService normalization only cleans existing mutation lists; WateringService has no shared mutation-commit lock; IncomeService still multiplies mutation factors (pre-D94); ProfileSchema already validates planted mutation records. These findings apply only to the candidate branch, not the current disconnected Rustudio place. No source was edited.
+
+
+> [!important] 2027-01-01 — D96 final disconnect rule and D97 weather/mutation balance
+> **D96:** owner-final. An undelivered carried stump drops into the world on disconnect; it is never returned to inventory. A prior durable lobby delivery remains Stored. Disconnect drops are not thefts. P1-A12 is retired.
+> **D97:** ten-minute hourly weather structure: first 10 minutes Bloodmoon, then five 10-minute ordinary-weather slots. Ordinary candidate chances are Galewind 31.3080339%, Midas Rain 14.5862069% and Thunderstorm 7.20%, with rare-weather priority. Five mutation checks occur at elapsed minutes 0, 2, 4, 6 and 8; each is 8.183%, with at most one success per player per weather window and retry after a failed check. The 3.2776 expected weather windows/hour produce the preserved 1.1388 expected player strikes/hour.
+> **Changed:** Master Guide, Decisions D96/D97, Fields 04/07, Systems S4/S15/S16, Economy Values, Technical Debt Register and D95 report. Added the D97 Weather Duration and Mutation Strike Probability calculation report under Phase 1 Reports.
+> **Not verified:** current Rustudio source, WeatherService, mutation providers, persistence, HUD, mobile behavior or multiplayer races.
+> **Boundary:** documentation only. No Luau, Config, DataStore, place, assets, live settings, player data, save, publish or LIVE test changed.
+> **Repository:** D95 PR #131 was already merged externally to main at `94045bb936b3d04cf8f7384b8bcdb546b7728c8b`. D96/D97 follow-on work is on `docs/d96-d97-final-disconnect-weather-2027-01-01`; draft PR [#132](https://github.com/arima-ki/Chop-A-Tree/pull/132) is open and unmerged, based on main.
+> **Next:** later inspect the current Rustudio place against D95-D97 and verify with isolated data and owner-operated Play.

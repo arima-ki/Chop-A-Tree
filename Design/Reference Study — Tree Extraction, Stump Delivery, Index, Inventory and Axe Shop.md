@@ -328,7 +328,7 @@ The carry visual should disappear at the same logical moment the server confirms
 - **Stump already Stored:** ignore repeated delivery attempts.
 - **Player is hit before lobby entry:** follow S4/S5; the stump drops at the validated hit location.
 - **Player dies before delivery:** drop the stump according to S4. Death is not theft.
-- **Player disconnects before delivery:** do not convert an un-delivered carry into a successful inventory grant. Apply the approved disconnect/drop lifecycle.
+- **Player disconnects before delivery:** drop the undelivered Held stump into the world at the validated last carrier position or approved fallback. Do not grant it to inventory. A previously durable lobby delivery remains Stored; disconnect is not theft.
 - **Player enters lobby while ragdolled:** the safe lobby prevents further bat hits, but delivery must still check that the actual held stump is in a valid Held state.
 - **Player attempts to spoof a lobby remote:** reject it; delivery is based on server-observed world position and state.
 - **Duplicate callbacks or rapid boundary re-entry:** one stump ID can be stored only once.
