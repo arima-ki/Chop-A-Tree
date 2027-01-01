@@ -157,7 +157,7 @@ Before additional mutations, Tree of Life's expected modifier is ×12.487 at fre
 ### Colossal event lifecycle (D85/D86 — OWNER-APPROVED FOR IMPLEMENTATION)
 
 - **Global window:** fixed to `HH:00`–`HH:30` UTC; the UTC hour key is the global event ID and every server derives the same selected variant.
-- **Expiry:** at `HH:30`, every unfinished local battle closes with no specimen, coins or reward. Progress is not carried over or replayed; damage/reward requests after closure are rejected.
+- **Expiry:** at `HH:30`, every unfinished local battle closes with no specimen, coins or reward. Progress is not carried over or replayed; damage/reward requests after closure are rejected. A win/reward counts only when the server-authoritative completion transition is durably committed before the cutoff; the cutoff wins a same-time race.
 - **Late join:** while the window is active, a joining player may start a fresh local instance at zero progress, using the same global ID/variant and the same `HH:30` cutoff. No instance starts after the cutoff.
 - **Empty servers:** no instance is kept when there are no eligible players. Local instances do not share health or progress across servers.
 - **Cleanup:** close local event state, remove its event model and temporary effects, disconnect event-owned connections, cancel scheduled work and make closure idempotent. Tree Index history is unaffected.
