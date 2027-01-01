@@ -2,7 +2,7 @@
 title: Field Specification - Plots, Branches and Growth
 tags: [game, field, plots, planting, growth, income, branches]
 updated: 2027-01-01
-authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79, D80, D92 and D93
+authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79, D80 and D92-D94
 ---
 
 # Field 05 — Plots and Growth
@@ -47,14 +47,17 @@ These D80 prices replace the pre-D80 D70 schedule that used 125× biome-tier inc
 
 ## 2. Branch placement and the Pre-planted Branch stage
 
-- Planting remains **free placement** on any clear valid ground within the player's own plot; there are no fixed planting pads.
-- The server validates plot ownership, branch ownership, reach, capacity, bounds and clear ground.
+- Planting remains **free placement**: the player may choose any valid point on the ground surface inside their own plot; there are no fixed planting pads.
+- The selected point must be on the plot's designated ground surface and inside its horizontal ground footprint. Plot walls, vertical faces, outside/adjacent areas, the lobby and all non-ground surfaces are invalid.
+- The server validates plot ownership, Branch ownership, reach, capacity, ground-surface contact, plot-ground bounds and clear space. The planted specimen's full footprint must remain on valid ground inside the same plot.
 - Successful placement creates a **Pre-planted Branch**. It does not start growth or passive income.
 - Its compact in-world HUD/card shows **tree name, rarity, acquired mutations and current Branch Luck multiplier**. The uploaded game screenshot is an information-hierarchy reference only; do not copy its egg odds, XP/level fields, art or layout.
 - The stage persists across sessions. Branch Luck starts at **×1.10** and rises with cumulative connected online time while the player's profile is loaded in a live server. Online idle time counts; no movement/input detector is required.
 - Offline time contributes at 30% of the online rate, capped at 8 cumulative offline hours per specimen. Active-equivalent time caps at 9 hours. Branch Luck never decays, resets or expires.
-- Mutations can be applied only while the specimen is Pre-planted. Multiple distinct mutation types may accumulate, but each type counts once.
-- Weather and pet mutation effects may target eligible Pre-planted Branches only while a live server is processing the event/check. Growing trees cannot be mutated. Missed offline weather/pet checks are not replayed on rejoin; only reduced-rate offline Branch Luck advances.
+- New weather/pet mutation applications can occur only while the specimen is Pre-planted. Multiple distinct types may accumulate; each type can be attached only once, and every successful distinct application remains permanently attached to the specimen.
+- If a Branch already carries a mutation, another strike/check for that same type is ignored; it cannot duplicate, replace or reroll the mutation. Successful applications of other distinct types are retained.
+- Accepted watering closes the mutation window permanently. A Watering or Growing specimen cannot be struck or receive any new mutation. Missed offline weather/pet checks are not replayed on rejoin; only reduced-rate offline Branch Luck advances.
+- Notorious eligibility remains based on the D57 stump-theft count; under D94, the mutation is attached when the qualifying Branch first enters Pre-planted, not at lobby delivery.
 - **Tree Index discovery** is recorded only when the qualifying returner's specimen enters Growing and begins passive income after watering. Mutation discoveries do not count toward the Tree Index. The Index records only the species and its base income multiplier; it excludes size, mutations, totems and temporary/player bonuses. Discovery remains permanent after later shovel removal.
 - A claimant of an exchanged specimen may place and grow it for normal gameplay, but does not inherit the original qualifying-returner identity or Tree Index eligibility.
 - ~~Whether a Pre-planted Branch can be removed by the shovel remains OPEN under C59.~~ **SUPERSEDED 2026-12-29:** C59 is APPROVED; an eligible Pre-planted Branch or Growing tree may be permanently shovel-removed under §5 below.
@@ -182,11 +185,13 @@ For a tree:
 - its biome tier determines the base income rate;
 - its ordinary rarity determines the rarity multiplier;
 - its locked size determines the size multiplier;
-- each distinct mutation applies its own rarity-specific multiplier;
+- each distinct mutation contributes its approved bonus above ×1.00 to the additive mutation factor;
 - applicable matching-tier totem income bonus is applied;
 - the combined modifier is capped at ×40.
 
-**TreeIncomePerSecond = TierBaseRate × min(40, Rarity × Size × MutationProduct × (1 + TotemBonus))**
+**MutationFactor = 1 + Σ(each distinct mutation multiplier − 1)**
+
+**TreeIncomePerSecond = TierBaseRate × min(40, Rarity × Size × MutationFactor × (1 + TotemBonus))**
 
 See [[03 Trees and Specimens]] for every rarity, size and mutation value, and [[08 Totems]] for the bonus by biome.
 
