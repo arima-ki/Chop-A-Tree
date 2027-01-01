@@ -70,11 +70,9 @@ The slowdown is 4% per stump tier (up to 24% at Tier 6). It does not alter the o
 
 The station model is owner/modeler work and remains deferred until the asset is supplied. The system values are approved; Config use and runtime behavior require separate implementation/test evidence.
 
-## 4. Mutation multipliers — FINAL / APPROVED (D49)
+## 4. Mutation multipliers — FINAL / APPROVED (D49, D82, D84, D90)
 
-Each distinct mutation type multiplies the tree's base income using the tree's ordinary rarity column. Distinct mutation types multiply each other. Duplicate copies of the same mutation type count once.
-
-FinalTreeIncome = BaseIncome × RarityMultiplier × SizeMultiplier × MutationProduct × (1 + applicableTotemBonus)
+Each distinct ordinary or pet-sourced mutation type multiplies a tree's income once. Distinct mutation types multiply one another; duplicate copies of the same mutation type count once.
 
 | Mutation | Common | Uncommon | Rare | Legendary | Mythical | Secret |
 |---|---:|---:|---:|---:|---:|---:|
@@ -84,15 +82,32 @@ FinalTreeIncome = BaseIncome × RarityMultiplier × SizeMultiplier × MutationPr
 | Crimson | ×4.00 | ×4.30 | ×4.60 | ×4.90 | ×5.20 | ×5.50 |
 | Notorious | ×1.25 | ×1.30 | ×1.35 | ×1.40 | ×1.45 | ×1.50 |
 
-The full combined modifier is capped after multiplication:
+Pet-sourced mutation factors (fixed, independent of ordinary rarity):
 
-EffectiveModifier = min(40, rarity × size × mutation product × (1 + applicable totem bonus))
+| Pet mutation | Factor |
+|---|---:|
+| Mossbound | ×1.10 |
+| Rootsong | ×1.20 |
+| Aurora Veil | ×1.15 |
+| Stoneheart | ×1.25 |
+| Tempest Crown | ×1.25 |
+| Phoenix Ash | ×1.25 |
+| Starlit Bloom | ×1.30 |
+| Eclipse Mark | ×1.25 |
+| Breathfire | ×1.35 |
 
-Celestial is not an ordinary mutation-matrix row. It is exclusive to Colossal event specimens. D64 defines six biome-native Colossal base-income multipliers: ×3.00, ×3.25, ×3.50, ×3.75, ×4.00 and ×4.25 from Mossroot through Seraph Haven. Under D77 and D84, a Colossal specimen rolls size once at watering (Small through Gigantic, the same table as ordinary trees) and uses Celestial ×2.50. Its mutation product uses the Secret column of the mutation matrix, and the complete Colossal modifier is capped at ×80 (D84). Totem bonuses stay excluded (D64).
+Ordinary Growing-tree income:
 
-Tree of Life uses Heaven's Garden's Common Small base rate (10^5 = 100,000 coins/second). Its expected value before extra mutations is ×17.06 at the 9-hour Branch Luck cap, about **1.71 million coins/second**. With one Secret-column Stormbark strike it reaches the ×80 Colossal ceiling, about **8.0 million coins/second**. These are endgame values and must be included in the coin-cap simulation before release.
+`EffectiveModifier = min(40, rarity × size × ordinaryMutationProduct × petMutationProduct × (1 + applicableTotemBonus) × strongestActivePetIncomeModifier)`
 
-Weather luck is a separate size-roll input and does not multiply mutation income.
+Same-category pet income buffs are strongest-source-only, not multiplied. Temporary timed pet income buffs affect Growing-tree passive income inside the per-tree ×40 cap but are excluded from Coin-pack receipt snapshots. Only Growing specimens earn.
+
+Celestial is not an ordinary mutation-matrix row. It is exclusive to Colossal event specimens and contributes ×2.50. Colossal specimens use their biome-native base multiplier, the D77 size roll, the Secret column for each distinct ordinary mutation, and the fixed pet mutation factors above. The complete Colossal modifier is separately capped at ×80. Totem bonuses do not apply to Colossal specimens.
+
+The six Colossal base multipliers are ×3.00, ×3.25, ×3.50, ×3.75, ×4.00 and ×4.25 from Woodland through Heaven's Garden. At the 9-hour Branch Luck point, expected size factor is ×1.6055. Tree of Life therefore has an expected base modifier about ×17.06 before extra mutations. Woodland Colossal with Gilded is about ×30.1; Woodland Colossal with Stormbark is about ×48.2 and may exceed a next-biome typical Mythical ×35 benchmark. The absolute ×80 cap contains extreme combinations. These are modeled design values, not live observed payouts.
+
+Weather luck changes the size probability distribution; it does not multiply mutation income. Mutations are applied during Pre-planted only and Watering locks the mutation set. D90 pet mutation applications target Pre-planted Branches only, using one global check per pet per interval and a bounded expected number of applications per nine eligible online hours; detailed schedule and targeting are in Field 13.
+
 
 ## 5. Hidden biome totems — FINAL / APPROVED (D45)
 
@@ -111,52 +126,52 @@ Each copy may affect up to six matching-tier planted trees in the owner's plot, 
 
 Exact world locations, radius dimensions and actual coverage remain **UNVERIFIED** until inspected against the repaired map in Rustudio. The six-tree cap is not proof that current geometry places six eligible trees within each radius.
 
-## 6. Coin packs — FINAL / APPROVED design formula (D52)
+## 6. Coin packs — FINAL / APPROVED design formula (D52, D80, D90)
 
-The five approved price points are **50, 100, 300, 500 and 1,000 Robux**. The 300 Robux pack is the 9-hour income anchor; each 100 Robux represents 3 income-hours.
+Five Robux price points remain approved: **50, 100, 300, 500 and 1,000 Robux**. The 300-Robux pack represents 9 hours of eligible current passive income; every 100 Robux represents 3 income-hours.
 
-grantCoins = max(600 × packRobux, floor(currentTotalPassiveIncomePerSecond × 32,400 × packRobux / 300))
+Authoritative formula:
 
-The server samples current total passive income when the receipt is processed. That snapshot includes the income of planted trees after approved rarity, size, mutation and applicable totem modifiers. The client never supplies the income or grant amount.
+`grantCoins = max(600 × packRobux, floor(eligiblePassiveIncomePerSecond × 32,400 × packRobux / 300))`
 
-**Historical pre-D80 worked example — not a current payout reference.** The former 322,000-coins/second snapshot was based on the 125× tier-income model. D80 leaves the D52 formula, Robux price points and minimum grants unchanged, but requires worked examples to be re-derived under the 10× tier economy.
+The server samples eligible passive income when the receipt is processed. The snapshot includes Growing-tree rarity, rolled size, ordinary/pet mutation and applicable totem modifiers, and the strongest applicable pet income effect. Temporary timed pet-income buffs are excluded under D90. The client supplies neither income nor grant amount.
 
-| Pack price | Historical income basis | Historical grant at 322,000 coins/s | Minimum grant |
+**Current D80 worked reference:** Tier 6 Common Small = 100,000 Coins/second.
+
+| Pack price | Income hours | Example grant at 100,000 Coins/s | Minimum grant |
 |---:|---:|---:|---:|
-| 50 Robux | 1.5 h | 1,738,800,000 | 30,000 |
-| 100 Robux | 3 h | 3,477,600,000 | 60,000 |
-| 300 Robux | 9 h | 10,432,800,000 | 180,000 |
-| 500 Robux | 15 h | 17,388,000,000 | 300,000 |
-| 1,000 Robux | 30 h | 34,776,000,000 | 600,000 |
+| 50 Robux | 1.5 | 540,000,000 | 30,000 |
+| 100 Robux | 3 | 1,080,000,000 | 60,000 |
+| 300 Robux | 9 | 3,240,000,000 | 180,000 |
+| 500 Robux | 15 | 5,400,000,000 | 300,000 |
+| 1,000 Robux | 30 | 10,800,000,000 | 600,000 |
 
-Whole-coin grants round down. The minimum is 600 coins per Robux. If a paid grant exceeds available room under the **9-quadrillion balance cap**, credit available room and durably record the remaining entitlement under the Roblox PurchaseId. Process the remainder when spending creates capacity. A receipt is acknowledged only after its entire entitlement or pending remainder has been durably recorded. Grant processing must be idempotent.
+These are reference examples, not guaranteed player-specific grants. The server uses each player's actual eligible passive income at receipt time.
 
-**Approval boundary:** D52 finalizes the design formula and remainder rule. It does not create Product IDs, approve purchase UI/configuration, activate live grants or authorize a live purchase test.
+Whole-coin grants round down. Minimum is 600 Coins per Robux. If a grant exceeds available room under the **9-quadrillion balance cap**, credit available room and durably record the remaining entitlement by Roblox PurchaseId. Process the remainder as spending creates capacity. A receipt is acknowledged only after the grant and any pending remainder are durably recorded. Receipt processing is idempotent.
 
-## 6C. Ordinary Egg Shop — APPROVED CONTENT; PRICE BANDS PENDING D80 RECALCULATION
 
-The ordinary Egg Shop uses the existing Coins wallet; no additional currency is created.
+## 6C. Ordinary Egg stock and incubation — FREE personal rewards (D75, D90)
 
-| Egg | Egg tier | Historical D75 price band (superseded by D80; Coins) | Per-player stock chance/hour | Mean wait |
+The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic and Eternal. Under D90, ordinary Eggs are free personal-stock rewards; there is no Coin or Robux price, paid restock, paid reroll, paid skip, paid extra incubator or paid probability modifier. The historical D75 Coin-price bands are retired and must not be configured.
+
+| Egg | Egg tier | Per-player stock chance/hour | Mean wait | Hatch timer |
 |---|---|---:|---:|---:|
-| Wild | Common | 600–1,800 | 100% | 1.00 h |
-| Enchanted | Uncommon | 75,000–225,000 | 60% | 1.67 h |
-| Ancient | Rare | 9,375,000–28,125,000 | 30% | 3.33 h |
-| Primal | Legendary | 1,171,875,000–3,515,625,000 | 15% | 6.67 h |
-| Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 h |
-| Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 h |
+| Wild | Common | 100% | 1.00 h | 10 min |
+| Enchanted | Uncommon | 60% | 1.67 h | 20 min |
+| Ancient | Rare | 30% | 3.33 h | 40 min |
+| Primal | Legendary | 15% | 6.67 h | 60 min |
+| Mystic | Mythical | 7.5% | 13.33 h | 180 min |
+| Eternal | Secret | 3% | 33.33 h | 360 min |
 
-D75's price-band method used 10–30 minutes of one matching-tier Common Small tree's passive income, using `R(t)=10^(t-1)` Coins/second. D80 supersedes the old numerical bands after changing the tier ratio to 10×; the recalculated bands and one exact fixed price per egg remain OPEN.
+Each tier has an independent server-UTC hourly check only while that player's saved stock for the tier is empty. A success grants one pending unit; at most one pending unit per tier per player. Stock is personal, saved and never expires. Another player's claim does not affect it. After a player claims a stocked Egg into an incubator, that tier becomes eligible at the next exact UTC-hour checkpoint. Persist the last evaluated checkpoint; missed offline checks use 1-(1-p)^n and can create at most one pending unit per tier. Multiple tiers may stock in the same checkpoint. Mean waits are statistical averages, not guarantees.
 
-Each tier has independent server-UTC hourly checks only while the player's own stock is empty. A successful check grants one unit; at most one pending unit per tier per player. Stock is saved and never expires or depends on another player's activity. After purchase, the tier is eligible again at the next UTC hour checkpoint. Missed offline checks use `1-(1-p)^n`, granting at most one pending unit for that tier. No paid restock, paid reroll, extra paid stock slot or countdown pressure is approved.
+A player claims a free stocked Egg only if one of three incubator positions and one reserved pet-inventory slot are available. The server rolls exactly one hatch result, consumes the stock unit, reserves pet capacity and durably saves the result plus server-UTC ReadyAtUnix in one idempotent transaction. The timer continues offline. The result stays hidden until timer completion and player claim; claim transfers the saved pet into inventory and frees the incubator. No reroll.
 
-The detailed ordinary pet roster, rarity assignments, hatch distributions, signature passives, bonus traits and two-passive calculations are in [[../08 Game Field Directory/13 Eggs and Pets]] and Master Guide §8.7.
+Display stock odds and all possible hatch/bonus-trait outcomes. The displayed probabilities and server roll must use the same server-owned data. The D90 path has no purchase for a random outcome. Coin Developer Products remain usable only for deterministic purchases and cannot fund Eggs or change any hatch probability. Pet inventory/equip detail is in Field 13. Bloodmoon Egg remains separate and OPEN under D74.
 
-Coins can be purchased through Coin Developer Products, so ordinary egg hatching is a Paid Random Item. Disclose stock and every possible pet outcome before spending Coins; display odds and server rolls must use the same server-owned data. Gate with `PolicyService:GetPolicyInfoForPlayerAsync()` and `ArePaidRandomItemsRestricted`; restricted users are blocked with a clear message and policy lookup failure fails closed. No direct Robux egg sale, second currency, paid pet luck, paid bonus trait, paid reroll or paid restock is approved.
 
-Maximum equipped pets, inventory capacity/overflow, duplicate handling, exact hatch presentation/duration, exact single price selection and mutation-passive target/Tree Index integration remain open. Bloodmoon Egg remains separate and open under D74.
-
-## 6A. Existing approved Robux Speed and Luck products
+## 6A. Robux Speed products — APPROVED; paid Luck removed by D90
 
 These Developer Products are separate from the permanent coin-purchased six-level hauling progression.
 
@@ -166,13 +181,19 @@ These Developer Products are separate from the permanent coin-purchased six-leve
 | Speed 4× | 50 Robux | 60 minutes |
 | Speed 6× | 100 Robux | 60 minutes |
 | Speed 8× | 200 Robux | 60 minutes |
-| Luck 2× | 50 Robux | 30 minutes |
 
-- Speed: same-tier purchases extend; a higher tier replaces the active tier while preserving remaining time; stored time is capped at 8 hours; death, server hop and rejoin do not erase it.
-- Luck: same product extends; stored time is capped at 4 hours; countdown pauses while the player is away.
-- Luck affects only fresh seed size rolls during active time and must follow Master Guide §6.3's truthful numeric odds disclosure and PolicyService restrictions.
-- **D51 paid Speed interaction is final:** the multiplier changes Speed Points earned per completed one-second haul only. Points earned are permanent. It does not directly multiply WalkSpeed, carrying speed, income, damage or combat.
-- Product IDs, UI, purchase activation and live grant testing remain gated by separate owner authorization.
+Duration rules:
+- Time is active server time; it pauses while the player is away.
+- Same-tier purchases extend stored time.
+- A higher tier replaces a lower active tier while retaining remaining time.
+- Stored Speed time is capped at 8 hours.
+- Death, server-hop and rejoin do not erase stored time.
+- A purchase already initiated must still be granted even if the effective tier changes before receipt completion.
+
+**LUCK_2X is retired.** D90 removes the 50-Robux ×2 size-luck product, its 30-minute duration, active HUD indicator, paid-odds disclosure and PolicyService purchase gate. No paid chance modifier or paid random reward path exists in the approved catalog.
+
+Paid Speed affects Speed Points earned per completed one-second haul only. It does not directly multiply WalkSpeed, carrying speed, income, damage or combat. D51 interaction remains unchanged.
+
 
 ## 6B. Lobby Stump Floor-Drop (Reciprocal Exchange, D66)
 
@@ -193,10 +214,10 @@ This answers where the current item and price information lives:
 | Axe Shop — six axes | This file §2; Master Guide v1.5 §5.8 | D80 prices final/approved; UI not approved |
 | Speed Multiplier Shop — integrated six-level speed progression | This file §3; Master Guide v1.5 §5.9 | Six-level table and formulas APPROVED; D80 does not rescale Speed Upgrade prices; shop interface/activation still gated |
 | Equipment Shop | Content Registry and Master Guide v1.5 §5.13 | Placement approved; contents and prices need owner review. Totems removed from this shop |
-| Egg Shop — six ordinary eggs and pets | Field 13; Master Guide v1.5 §8.7 | D75 stock, roster, hatch odds and passive rules remain approved; D80 supersedes numerical price bands pending recalculation; UI remains unapproved |
+| Egg stock and pets | Field 13; Master Guide v1.5 §8.7 | D75 stock, roster and hatch odds remain; D90 makes stock/hatching free and resolves capacity/equip/proc rules; UI/assets remain unapproved |
 | Hidden biome totems | This file §5; Master Guide v1.5 §5.12 | D80 prices and D45 effects/cooldowns/ownership APPROVED; physical spatial validation UNVERIFIED |
-| Robux coin packs | This file §6; Master Guide v1.5 §6.1/§6.4 | D52 formula, minimum and pending-remainder design APPROVED; D80 worked examples require recalculation; product integration remains gated |
-| Paid speed products | Master Guide v1.5 §6.2 | D51 effect interaction APPROVED; product creation/activation remains gated |
+| Robux Coin packs | This file §6; Master Guide v1.5 §6.1/§6.4 | D52 formula, minimum and pending-remainder design APPROVED; D80 100,000 Coins/s worked reference synchronized; product integration remains gated |
+| Paid Speed products | Master Guide v1.5 §6.2 | D51 effect interaction APPROVED; product creation/activation remains gated |
 
 The four shop building placements are approved. Their interfaces/windows are not approved. The server purchase-processing capability is approved, but only explicitly approved catalogs/prices may be implemented.
 
@@ -208,11 +229,11 @@ Coins remain server-owned and subject to the existing balance cap unless a later
 
 Do not infer or invent these from older tables:
 1. Owner/modeler-authored ordinary spawn-candidate regions and marker density for each biome; actual tree model bounds, 5–20% Mythical footprint target validation, stump clearance and gate/safe-path exclusions.
-2. Maximum equipped pets, inventory capacity/overflow, duplicate-pet handling and exact hatch presentation/duration remain OPEN. Ordinary pet species, hatch odds and passive design are approved by D75.
-3. Weather size probability tables for Luck ×1.5, ×4 and ×7; only base and Luck ×2 tables are currently in the Master Guide.
+2. Pet capacity and acquisition design are resolved by D90: 60-copy inventory cap, 3→6 equipped slots, three incubators, duplicate retention, free stock and hatch-once durable claim. Runtime integration and real-device performance remain unverified.
+3. Weather, Branch and pet size-luck share the single normalized size-probability function in Master Guide §5.6. D90 removes the paid Luck ×2 product and uses highest-source-only; no separate hard-coded odds table may drift from the server function.
 4. Totem world locations/radius dimensions and actual matching-tier coverage; logical values are approved, geometry is not verified.
 5. Bloodmoon detailed event rules: duration, exact UTC/global schedule synchronization, phases/objectives, how event weather applies Crimson/×7, rewards/claim/idempotency, Bloodmoon Egg acquisition/currency/price/hatch odds, pet roster/rarities/abilities/passives/equip capacity, and remote contract. The first-release event-only weather + Bloodmoon Egg + multiple hatchable pet types are approved by D74; these detailed values/rules remain OPEN.
-6. Ordinary mutation-passive target-state and later Tree Index event remain open pending separate seed-lifecycle integration. Bloodmoon Egg acquisition, price, hatch odds and event-pet content remain OPEN under D74.
+6. Pet mutation-passive target, interval chance, Branch selection and Tree Index transaction are defined by D90; implementation and integration remain unverified. Bloodmoon Egg acquisition, event timing, roster and odds remain OPEN under D74.
 7. Colossal event timeout/abandonment and next-UTC-hour cleanup behavior (C47); fixed event-anchor coordinates and 30–40% model-footprint fit remain UNVERIFIED until the repaired map and models are integrated. Colossal HP and fight duration remain OPEN for separate gameplay review.
 8. Runtime implementation and verification: design approval does not prove code, UI, model integration, persistence or live behavior.
 
