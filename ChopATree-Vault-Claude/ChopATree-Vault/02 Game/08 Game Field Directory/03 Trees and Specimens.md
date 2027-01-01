@@ -210,3 +210,17 @@ The Tree Index detail panel is a different UI surface: it shows species name, de
 - [[02 Game/06 Decisions and Governance/Decisions|Decisions]] D39, D49 and D56-D64.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — supporting calculation record; do not use its superseded Bloodmoon ordinary-weather status.
 - [[02 Biomes]], [[04 Stump Extraction and Combat]], [[05 Plots and Growth]], [[07 Weather and Events]], [[11 Index and Showcase]].
+
+
+## 11. D95 — Mutation duplicate guard and incubation HUD implementation requirements
+
+- Before any provider evaluates a mutation chance, the server checks whether that exact mutation type is already attached to the unique specimen. Existing type: reject before RNG; no reroll, duplicate, income change or HUD change.
+- Distinct mutation types may accumulate. A failed chance is not stored and may be tried again at a later valid opportunity while the Branch remains Pre-planted.
+- Same-specimen/same-type provider calls must be serialized or protected by an in-flight reservation. No yield may separate eligibility checks and state commit.
+- Mutation applications are valid only during Pre-planted incubation. Watering and mutation commits share one atomic server-side state boundary. Mutation first means watering captures it; watering first means all later mutation attempts are rejected.
+- Successful mutation sets persist on the unique specimen through the existing session-locked profile writer and dirty-save path, then restore exactly on rejoin. No second writer or per-second write.
+- The right-side incubation HUD/label shows the current server-approved mutation list for the relevant Pre-planted Branch. It updates on successful commit, target/selection change, restore and lifecycle change. It must remain readable on mobile, respect safe areas, avoid touch controls, and handle long lists without clipping.
+- D94 additive mutation income counts each committed distinct mutation once. D93 size luck and D92 species-only Tree Index remain separate.
+- Acceptance tests cover duplicate pre-roll rejection, simultaneous same-type providers, distinct types, failed chance retry, watering race, persistence/rejoin, income, ownership/state/range validation, long-list HUD, six-player isolation and save failure.
+- Detailed contract and evidence labels: [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D95 Mutation Guard and Incubation HUD Implementation Contract 2027-01-01]].
+- Status: owner-approved requirements; runtime implementation and verification remain UNVERIFIED. Do not infer completion from this specification.

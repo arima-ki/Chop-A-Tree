@@ -1208,3 +1208,36 @@ Resolve the mutation-income stacking method and record the owner clarifications 
 
 ## Next
 Review the draft PR and its automated Python checks. After the owner accepts the design/docs, handle Luau/Rustudio implementation as a separate approved task using isolated data.
+
+
+# 2027-01-01 — D95 mutation duplicate guard, watering arbitration and incubation HUD requirements
+
+## Owner direction recorded
+
+- Server checks the Branch's already-acquired mutation set before another chance roll. An existing mutation type is rejected before RNG; the same specimen cannot roll again for a mutation it already owns.
+- Distinct mutation types may continue to accumulate during Pre-planted incubation.
+- The Pre-planted Branch displays its current acquired mutation list in a right-side HUD/label, using the supplied Grow a Garden image as a reference for information purpose and placement direction only.
+- Owner directed that the previously identified mutation risks be implemented: server-authoritative provider checks, duplicate-race prevention, watering-time closure, durable mutation persistence, server-truth HUD, D94 income integration, ownership/state validation, and mobile/six-player verification.
+
+## Repository changes
+
+- Added D95 decision/implementation requirements to Master Guide v1.5, Decisions, Field 03 and this Dev Log.
+- Added the detailed D95 implementation contract and acceptance matrix under Phase 1 Reports.
+- Changes are isolated on `docs/d95-mutation-guard-hud-implementation-2027-01-01`; PR review is required before merging.
+
+## Verification and boundaries
+
+- Repository write receipts confirm the D95 report and synchronized documentation commits were created on the D95 branch.
+- AI knowledge retrieval completed for Vault operating guidance, Complete Agent Optimization, system-builder, secure-remotes, DataStore-safety, HUD and reviewer guidance.
+- Rustudio inspection was attempted but the browser tab was disconnected/backgrounded. Current place version, unsaved state, source and runtime were not inspected.
+- No Luau, Config, profile schema, DataStore, player data, assets, Roblox place, live settings, save, publish or LIVE test changed.
+- Runtime implementation, compile, MOCK, STUDIO, INTEGRATION and mobile acceptance remain NOT VERIFIED.
+
+## Next
+
+Reconnect Rustudio. Inspect the current place and the candidate backend branch together before any source write. Then map the D95 requirements onto existing mutation providers, profile writer, watering transition and HUD architecture. Implement the smallest compatible change and verify with isolated data.
+
+
+## Version 84 candidate source review
+
+Read-only review of the unmerged Version 84 backend candidate found that it is not D94/D95-complete: planting normalization deduplicates existing records but no mutation provider/application service is present; WateringService has no shared mutation commit boundary; and IncomeService still multiplies mutation factors instead of using D94 additive stacking. ProfileSchema already validates planted mutation records, so a schema migration must not be assumed. These are candidate-branch findings only, not current-place findings. No Luau source was changed.

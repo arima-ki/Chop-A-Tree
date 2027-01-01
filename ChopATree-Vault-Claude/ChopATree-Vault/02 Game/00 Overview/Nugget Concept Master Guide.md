@@ -1105,3 +1105,16 @@ The isolated test-place Batch B guarded Main and server-only probe now require `
 ## D59 — REJECTED / REMOVED (owner decision, 2026-12-26)
 
 The proposed base pedestal/showcase system is not part of Steal a Stump. Remove its gameplay rules, Index milestone unlocks, plot placement, saved state, remotes, models, UI and implementation requirements. Do not reintroduce it without a new explicit owner decision. The Tree Index, discovery history, Index milestone rewards and specimen information cards remain separate and are not rejected by D59.
+
+
+## D95 — Mutation duplicate guard, persistence, watering arbitration and incubation HUD (owner-approved implementation requirements, 2027-01-01)
+
+The server must check a specimen's authoritative mutation set **before evaluating another chance**. A mutation type already successfully attached to that Branch is ineligible for every later provider attempt on that specimen; reject it without another RNG roll, duplicate grant, income change or HUD change. Different mutation types remain eligible during Pre-planted incubation. A failed chance does not become ownership and may be attempted at a later valid opportunity. Concurrent attempts for the same specimen/type must serialize or use an in-flight reservation so only one chance is evaluated at a time.
+
+Successful distinct mutations are permanently retained through watering, growth and rejoin. Mutation application is server-authoritative, non-yielding across check-and-commit, persisted through the existing session-locked profile writer and dirty-save path, and reflected in D94 additive income exactly once per type. No parallel writer, DataStore path or unnecessary migration is permitted.
+
+Mutation application is allowed only while the specimen is Pre-planted. Mutation application and accepted watering share one server transition boundary: if mutation commits first, watering captures it; if watering commits first, later attempts fail. The accepted watering transition durably stores the locked mutation set through the existing writer before durable completion is acknowledged.
+
+The Pre-planted Branch has a right-side HUD/label that displays its current successfully acquired mutation list, following the information purpose and placement direction of the owner's Grow a Garden reference image. The HUD is driven by server state, updates after successful commits and profile restoration, and handles empty/long lists without clipping. Mobile layout must respect safe areas and avoid blocking touch controls. The reference does not authorize copying another game's exact styling. Physical assets and final visual art remain owner/modeler supplied.
+
+D95 does not alter D94 mutation values or additive stacking, D93 size-luck, D92 Tree Index species-only rules, Notorious qualification, or the separate C61 Colossal/Celestial rules. See the detailed **D95 Mutation Guard and Incubation HUD Implementation Contract** in Phase 1 Reports for the review sequence and acceptance tests. These are approved implementation requirements, not evidence of implemented or tested runtime behavior.
