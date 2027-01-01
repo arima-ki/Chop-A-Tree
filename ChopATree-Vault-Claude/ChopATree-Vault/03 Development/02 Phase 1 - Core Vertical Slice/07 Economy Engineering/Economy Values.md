@@ -97,22 +97,47 @@ The Common column is already owner-approved under D24. The remaining rarity-spec
 **D57 anti-farming:** a counted theft requires a successful bat-hit transfer and successful lobby delivery. Each unordered pair of players counts at most one theft in a rolling 30-minute window, in either direction. Physical theft still works during that window; only Notorious and stolen-board progression credit are suppressed.
 
 
-## 4. Weather strikes (multiplier strikes)
+## 4. Weather and mutation strikes — D97
 
-The game rolls for weather every 5 minutes. Only one starts per roll; the rarer one wins a tie.
+The recurring hourly weather structure is:
+- First 10 minutes: scheduled Bloodmoon event-weather window (once per hour under D74).
+- Remaining 50 minutes: five consecutive 10-minute ordinary-weather selection windows.
+- Each selected weather state lasts exactly 10 minutes. Clear slots have no active weather.
 
-| Ordinary weather | Mutation given | Chance per 5-minute roll | Times per hour (model) | Size luck |
+At the start of each ordinary window, the server makes one candidate-selection pass. If more than one candidate succeeds, rarer weather wins: Thunderstorm, then Midas Rain, then Galewind.
+
+| Ordinary weather | Mutation | Candidate chance per 10-minute slot | Effective selected chance | Expected windows/hour |
 |---|---|---:|---:|---:|
-| Galewind | Windborne | 25% | 2.4816 | ×1.5 |
-| Midas Rain | Gilded | 12% | 1.3536 | ×2 |
-| Thunderstorm | Stormbark | 6% | 0.72 | ×4 |
+| Galewind | Windborne | 31.3080339% | 24.816% | 1.2408 |
+| Midas Rain | Gilded | 14.5862069% | 13.536% | 0.6768 |
+| Thunderstorm | Stormbark | 7.20% | 7.20% | 0.3600 |
+| Clear | None | — | 54.448% | 2.7224 |
 
-Bloodmoon is **not** an ordinary-weather candidate and has no ordinary-weather roll probability. Under D74, it is a dedicated event-only weather experience included in the first public release. Its event-owned mapping retains the Crimson mutation identity and ×7 size-luck reference, while its scheduled start cadence remains exactly once per hour. The previous 1.84%-per-five-minute / 20%-per-hour value is historical and superseded. The ×7 size-odds distribution remains an open numerical dependency until finalized; do not infer hatch odds or event weather odds from that mapping.
+The candidate chances are calibrated from the previous effective selected probabilities (Galewind 20.68%, Midas Rain 11.28%, Thunderstorm 6.00% per five-minute roll) so the five ordinary selection windows/hour preserve the original hourly weather type mix. The old schedule selected about 4.5552 weather windows/hour, each lasting 5 minutes. D97 selects about 2.2776 windows/hour, each lasting 10 minutes. Both produce **22.776 expected ordinary-weather active minutes/hour**.
 
-- When weather starts, each online player has a **25%** chance to be struck (APPROVED).
-- The struck area lasts **5 minutes** (APPROVED) and takes **one** fresh seed (SET).
-- Based on the three ordinary candidates only, the model estimates about **1.1388 player strikes per hour** of play. The prior 1.17 estimate included the retired Bloodmoon ordinary-weather row and is historical. The ordinary-weather sky effect lasts 3 minutes (SET).
-- Luck changes only the size roll. Luck sources never multiply each other (APPROVED).
+### Player-level mutation checks
+Every active weather window, including Bloodmoon, has five checks at elapsed minutes 0, 2, 4, 6 and 8. Each connected player with a Ready profile and at least one eligible Pre-planted Branch has an **8.183%** chance per check. At most one successful weather-mutation strike is allowed per player per window. A failed check may retry at the next pulse.
+
+The pulse chance is calibrated against the complete hourly schedule, including Bloodmoon:
+- Expected ordinary weather windows/hour: 2.2776.
+- Scheduled Bloodmoon event-weather windows/hour: 1.
+- Total expected active weather windows/hour: 3.2776.
+- Target expected strike rate: the previous ordinary-weather baseline, 1.1388 player strikes/hour.
+- Required success chance per weather window: 1.1388 / 3.2776 = **34.7449%**.
+- Five independent checks: P(at least one) = 1 - (1 - q)^5.
+- Required pulse chance: q = 1 - (1 - 0.3474493532)^(1/5) = **0.0818305365**, or **8.183%**.
+- Expected strikes/hour: 3.2776 × 0.3474493532 = **1.1388**.
+
+A proposed 25% chance every two minutes is rejected:
+- 1 - 0.75^5 = **76.2695%** chance per 10-minute event.
+- With one successful strike maximum per player/event: 3.2776 × 0.7626953125 = **2.4998** expected strikes/hour, approximately **119.5% above** the baseline.
+- Without the one-success cap, the upper-bound expected number is 3.2776 × (5 × 0.25) = **4.097** strikes/hour, about **3.6 times** the baseline, assuming eligible Branches remain for each pulse.
+
+Before each roll, the server excludes Branches already holding the active weather's mutation. No eligible Branch means skip without RNG, queue or offline replay. On a successful roll, uniformly select one eligible Branch and apply that mutation once. The same mutation may exist on different Branches, but only once per Branch. The player-level success cap prevents one weather window from striking several of the player's Branches. D94 distinct-type stacking, D95 duplicate prevention and watering closure all remain active.
+
+Bloodmoon is included in the 3.2776 weather windows/hour and uses the same 8.183% pulse rule. Colossal's separate 30-minute battle duration remains unchanged.
+
+**Evidence boundary:** all values above are deterministic model calculations. They are not playtest data, live event telemetry or proof of WeatherService implementation.
 
 ## 5. Permanent speed: six levels (D51)
 
@@ -252,3 +277,6 @@ PR #88 was merged into `main` at `900f827631aca81148f53edce6f70fdd3729dc5e`. The
 - Corrected 200-seed candidate progression report: PASS.
 
 This is repository/model verification only. It does not prove Roblox Studio or LIVE gameplay, approve any candidate values, resolve owner decisions, or authorize Config/gameplay implementation. See [[Economy Owner Decision Review 2026-12-26]] for the remaining decision register.
+
+
+Detailed D97 derivation and the rejected 25%-per-two-minute comparison: [[03 Development/02 Phase 1 - Core Vertical Slice/04 Reports/D97 Weather Duration and Mutation Strike Probability 2027-01-01]].
