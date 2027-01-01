@@ -1169,3 +1169,42 @@ Docs only; no code, place or asset change. Added D72 (map brief v1.8) and D73 (r
 - **Not changed / not verified:** No Luau, Config, profile schema, DataStore, assets, live settings, Roblox place, save or publish operation. Current Rustudio source remains inaccessible because the Rustudio browser tab is disconnected. Runtime provider integration and watering-time lock behavior remain UNVERIFIED.
 - **Knowledge integration:** Reviewed relevant Complete Agent Optimization `AGENTS.md`/README/REVIEWERS guidance, AI Agent Vault index, AI Agent Knowledge `RNG Drops and Luck Systems`, `Probability and Statistics for Designers`, `Rarity Ladders and Drop Pacing Math`, and AI Agent Skills `Roblox System Builder`. The exact Complete Agent Optimization folder was found and its top-level operating documents were read; no claim that its full corpus was read.
 - **Next:** inspect current Rustudio source after reconnect, then update the existing authoritative size-luck calculation path only after confirming the live service/config structure.
+
+
+# 2027-01-01 — D94 additive mutation-income stacking and Branch lifecycle clarifications
+
+## Scope
+Resolve the mutation-income stacking method and record the owner clarifications for mutation eligibility, duplicate handling, permanence and plot-ground placement. Keep mutation income separate from D93 size luck. No Luau or Rustudio implementation was authorized in this task.
+
+## Design decision
+- Selected additive bonus stacking for ordinary Common-to-Secret trees: `MutationFactor = 1 + Σ(m_i − 1)`.
+- The full ordinary income modifier remains `min(40, Rarity × Size × MutationFactor × (1 + TotemBonus))`.
+- The 14 ordinary mutations retain their existing individual values. Repeated copies of the same mutation are ignored; distinct successful mutations remain attached to the specimen.
+- Weather/pet mutation applications are allowed only while Pre-planted. Accepted watering closes the mutation window permanently.
+- Notorious eligibility still requires the existing two qualifying stump steals before delivery; the mutation itself is attached when the qualifying Branch first enters Pre-planted.
+- Free placement means any valid ground point inside the owner's plot only; wall, outside-ground, lobby and other non-ground targets are rejected.
+- Tree Index remains species-only under D92. Colossal/Celestial mutation income remains separately gated by C61.
+
+## Calculation result
+- Catalogue: 14 distinct ordinary mutation types (five weather/stump, nine pet-sourced).
+- Full-stack additive mutation-only factors: Common ×9.85; Uncommon ×10.55; Rare ×11.25; Legendary ×11.95; Mythical ×12.65; Secret ×13.35.
+- Full-stack multiplicative factors before cap: approximately ×292.69 to ×939.03. This reaches the ordinary ×40 total cap in all 28 tested size/totem combinations at every rarity, including Common Small with no totem.
+- Under D94, cap incidence for full-stack additive set: Common 9/28, Uncommon 12/28, Rare 18/28, Legendary 25/28, Mythical 28/28, Secret 28/28.
+- Worked Tier 3 Rare Large example with Gilded, Breathfire and Windborne: additive mutation factor ×3.15; income 1,378.125 Coins/s before display rounding and without totem.
+
+## Files changed
+- Master Guide v1.5.
+- Decisions.md (D94; D49 stacking method marked superseded; historical D77 mutation Index trigger marked superseded by D92).
+- Field 03, 05, 07, 08, 09, 13 and 15.
+- `economy_model.py` and `test_economy_noncombat.py` (offline calculator only).
+- Added `D94 Additive Mutation Income Stacking 2027-01-01.md` in Economy Engineering.
+
+## Verification and limits
+- Deterministic arithmetic was independently checked for the 14-mutation additive and multiplicative bounds and the 168 full-stack rarity/size/totem states.
+- The GitHub Actions Python 3.12 compile/model/unit-test run is pending PR creation; do not call tests PASS until the workflow result is read.
+- No Roblox Luau, Config, profile schema, DataStore, live player data, asset, Roblox place, live setting or published experience changed.
+- No Rustudio action was performed. Runtime provider integration, persistence, plot-ground validation, HUD mutation display, watering-time lock, tree-income replication, multi-player races and mobile performance remain UNVERIFIED.
+- Changes are on `docs/d94-additive-mutation-income-2027-01-01`; not merged to main.
+
+## Next
+Review the draft PR and its automated Python checks. After the owner accepts the design/docs, handle Luau/Rustudio implementation as a separate approved task using isolated data.
