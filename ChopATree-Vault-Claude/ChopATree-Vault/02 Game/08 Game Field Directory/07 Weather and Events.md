@@ -2,7 +2,7 @@
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
 updated: 2027-01-01
-authority: Master Guide v1.5; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74, D77, D80, D84 and D92
+authority: Master Guide v1.5; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74, D77, D80, D84, D92 and D93
 ---
 
 # Field 07 — Weather and Events
