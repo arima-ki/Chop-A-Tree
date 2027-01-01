@@ -89,7 +89,7 @@ PACKS_ROBUX = [50, 100, 300, 500, 1000]
 
 # ------------------------------------------------------------------ delegated design/economy values [D43-D58]
 # D58 finalizes tree spawn weights, rarity HP/income multipliers and size odds.
-# D49 finalizes mutation values; D45/D51/D52 finalize totems, speed and coin packs.
+# D49 finalizes individual ordinary mutation values; D94 finalizes additive bonus stacking. D45/D51/D52 finalize totems, speed and coin packs.
 #            name        spawn%  income  hp
 RARITY = [("Common",     61.0,   1.00,   1.00),
           ("Uncommon",   25.0,   1.25,   1.25),
@@ -104,6 +104,16 @@ MUTATION = {
     "Stormbark": [3.00, 3.20, 3.40, 3.60, 3.80, 4.00],
     "Crimson":   [4.00, 4.30, 4.60, 4.90, 5.20, 5.50],
     "Notorious": [1.25, 1.30, 1.35, 1.40, 1.45, 1.50],
+    # Pet-sourced mutation factors are rarity-independent [D75/D94].
+    "Mossbound":  [1.10, 1.10, 1.10, 1.10, 1.10, 1.10],
+    "Rootsong":   [1.20, 1.20, 1.20, 1.20, 1.20, 1.20],
+    "Aurora Veil":[1.15, 1.15, 1.15, 1.15, 1.15, 1.15],
+    "Stoneheart": [1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+    "Tempest Crown":[1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+    "Phoenix Ash":[1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+    "Starlit Bloom":[1.30, 1.30, 1.30, 1.30, 1.30, 1.30],
+    "Eclipse Mark":[1.25, 1.25, 1.25, 1.25, 1.25, 1.25],
+    "Breathfire": [1.35, 1.35, 1.35, 1.35, 1.35, 1.35],
 }
 CELESTIAL_MULT, COLOSSAL_BASE, COLOSSAL_SIZE = 2.5, 3.0, 5.0    # 3 x 5 x 2.5 = 37.5 [MG anchor]
 # weather: chance that each one starts on a 5-minute roll; rarest wins a tie
@@ -205,10 +215,10 @@ def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
     if any(not isinstance(name, str) or name not in MUTATION for name in names):
         raise ValueError("unknown mutation name")
     if len(names) != len(set(names)):
-        raise ValueError("D49 allows each distinct mutation type only once per specimen")
-    m = RARITY[rarity_i][2] * size_m
-    for name in names:
-        m *= MUTATION[name][rarity_i]
+        raise ValueError("D94 allows each distinct mutation type only once per specimen")
+    mutation_bonus = math.fsum(MUTATION[name][rarity_i] - 1.0 for name in names)
+    mutation_factor = 1.0 + mutation_bonus
+    m = RARITY[rarity_i][2] * size_m * mutation_factor
     combined = m * (1 + totem_bonus)
     if not math.isfinite(combined):
         raise ValueError("combined multiplier must remain finite")
@@ -533,14 +543,23 @@ def run_checks():
         check(f"rarity ladder: {label}", ok)
     check("mutation matrix: Common column equals approved D24",
           [MUTATION[n][0] for n in ("Windborne", "Gilded", "Stormbark", "Crimson", "Notorious")] == [1.5, 2, 3, 4, 1.25])
-    check("mutation matrix never falls as rarity rises", all(list(v) == sorted(v) and len(v) == 6 for v in MUTATION.values()))
+    check("mutation catalog includes all 14 approved ordinary types",
+          len(MUTATION) == 14 and all(len(v) == 6 and all(math.isfinite(x) and x >= 1 for x in v)
+                                      for v in MUTATION.values()))
+    check("rarity-specific mutation values never fall as rarity rises",
+          all(list(MUTATION[n]) == sorted(MUTATION[n]) for n in
+              ("Windborne", "Gilded", "Stormbark", "Crimson", "Notorious")))
+    # All factors are >= x1, so the complete 14-mutation set is the monotonic
+    # upper bound for every subset. Check all 6 rarities x 4 sizes x 7 totem states.
     combos, worst = 0, 0.0
-    names = list(MUTATION)
-    for ri, (_, sm, _), k, tb in itertools.product(range(6), SIZES, range(len(names) + 1), [0] + TOTEM_BONUS):
-        for muts in itertools.combinations(names, k):
-            m = tree_multiplier(ri, sm, muts, tb); combos += 1; worst = max(worst, m)
-            if not (math.isfinite(m) and m >= 1): check(f"finite multiplier {ri} {muts}", False)
-    check(f"{combos:,} multiplier combinations never exceed x40", worst <= INCOME_CEILING)
+    names = tuple(MUTATION)
+    for ri, (_, sm, _), tb in itertools.product(range(6), SIZES, [0] + TOTEM_BONUS):
+        m = tree_multiplier(ri, sm, names, tb); combos += 1; worst = max(worst, m)
+        if not (math.isfinite(m) and m >= 1): check(f"finite full-stack multiplier {ri} {sm}", False)
+    check(f"{combos:,} full-stack upper-bound cases remain finite and capped",
+          combos == 168 and worst <= INCOME_CEILING)
+    check("D94 Common Windborne + Gilded is additive",
+          tree_multiplier(0, 1.0, ("Windborne", "Gilded")) == 2.5)
     check("x40 cap applies after the totem modifier",
           tree_multiplier(5, 5.0, (), 0.0) == 25.0 and tree_multiplier(5, 5.0, (), 1.0) == 40.0)
     check("D49 duplicate mutation type is rejected",
@@ -579,8 +598,8 @@ def run_checks():
     check("infinite offline income is rejected", rejects(offline_coins, math.inf, 3600))
     check("negative time away pays zero", offline_coins(100, -5) == 0)
     check("Colossal specimen equals the approved x37.5", COLOSSAL_BASE * COLOSSAL_SIZE * CELESTIAL_MULT == 37.5)
-    check("mutation multipliers stack multiplicatively",
-          tree_multiplier(0, 1.0, ("Windborne", "Gilded")) == 3.0)
+    check("D94 mutation bonuses stack additively",
+          tree_multiplier(0, 1.0, ("Windborne", "Gilded")) == 2.5)
     check("Bloodmoon is excluded from ordinary weather", all(name != "Crimson" for name, _ in WEATHER))
     check("Bloodmoon event start cadence is once per hour", BLOODMOON_EVENT_STARTS_PER_HOUR == 1)
     check("Bloodmoon event keeps the ×7 size-luck reference", WEATHER_LUCK["Crimson"] == 7.0)
