@@ -1236,3 +1236,8 @@ Review the draft PR and its automated Python checks. After the owner accepts the
 ## Next
 
 Reconnect Rustudio. Inspect the current place and the candidate backend branch together before any source write. Then map the D95 requirements onto existing mutation providers, profile writer, watering transition and HUD architecture. Implement the smallest compatible change and verify with isolated data.
+
+
+## Version 84 candidate source review
+
+Read-only review of the unmerged Version 84 backend candidate found that it is not D94/D95-complete: planting normalization deduplicates existing records but no mutation provider/application service is present; WateringService has no shared mutation commit boundary; and IncomeService still multiplies mutation factors instead of using D94 additive stacking. ProfileSchema already validates planted mutation records, so a schema migration must not be assumed. These are candidate-branch findings only, not current-place findings. No Luau source was changed.
