@@ -556,4 +556,5 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 > **Changed:** Master Guide, Decisions D96/D97, Fields 04/07, Systems S4/S15/S16, Economy Values, Technical Debt Register and D95 report. Added the D97 Weather Duration and Mutation Strike Probability calculation report under Phase 1 Reports.
 > **Not verified:** current Rustudio source, WeatherService, mutation providers, persistence, HUD, mobile behavior or multiplayer races.
 > **Boundary:** documentation only. No Luau, Config, DataStore, place, assets, live settings, player data, save, publish or LIVE test changed.
+> **Repository:** D95 PR #131 was already merged externally to main at `94045bb936b3d04cf8f7384b8bcdb546b7728c8b`. D96/D97 follow-on work is on `docs/d96-d97-final-disconnect-weather-2027-01-01`; draft PR [#132](https://github.com/arima-ki/Chop-A-Tree/pull/132) is open and unmerged, based on main.
 > **Next:** later inspect the current Rustudio place against D95-D97 and verify with isolated data and owner-operated Play.
