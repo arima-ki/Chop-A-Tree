@@ -760,7 +760,9 @@ def run_checks():
     check("negative time away pays zero", offline_coins(100, -5) == 0)
     check("D84 Tree of Life expected Colossal factor uses the D77 size roll", abs(colossal_factor(6, branch_luck(0)) - 12.487) < 0.002)
     check("D84 Tree of Life reaches its nine-hour expected factor", abs(colossal_factor(6, branch_luck(540)) - 17.059) < 0.002)
-    check("Colossal mutation product uses Secret-column values and pet mutation factors", abs(colossal_factor(1, 11.70, ("Stormbark", "Breathfire")) - 80.0) < 1e-9)
+    check("Colossal mutation product uses Secret-column values and pet mutation factors",
+          abs(colossal_factor(1, 11.70, ("Stormbark", "Breathfire"))
+              - min(80.0, 3.00 * CELESTIAL_MULT * size_factor(11.70) * 4.00 * 1.35)) < 1e-9)
     check("Colossal income is based on home-biome Common Small rate", colossal_income_per_second(6, 11.70) > colossal_income_per_second(5, 11.70))
     check("mutation multipliers stack multiplicatively",
           tree_multiplier(0, 1.0, ("Windborne", "Gilded")) == 3.0)
@@ -1031,7 +1033,7 @@ def tables():
     for i in range(6):
         pay = TOTEM_PRICE[i] / (TOTEM_TREES * base_rate(i + 1) * avg_r * avg_s * TOTEM_BONUS[i]) / 3600
         print(f"| {TOTEM_NAMES[i]} | {format_short(TOTEM_PRICE[i])} | +{TOTEM_BONUS[i]:.0%} | {TOTEM_COOLDOWN_H[i]} h | {pay:.1f} h |")
-    print("\n## Final D52 coin-pack formula at 322,000 coins/s")
+    print("\n## D52 coin-pack illustration at the D80 Tier 6 Common Small reference (100,000 coins/s)")
     print("| Price | Income hours | Minimum grant | Calculated grant |")
     print("|---:|---:|---:|---:|")
     for price in PACKS_ROBUX:
