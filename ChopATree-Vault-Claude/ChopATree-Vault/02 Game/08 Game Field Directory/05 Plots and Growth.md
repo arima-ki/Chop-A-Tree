@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Plots, Branches and Growth
 tags: [game, field, plots, planting, growth, income, branches]
-updated: 2026-12-31
-authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79 and D80; owner clarifications
+updated: 2027-01-01
+authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79, D80 and D92
 ---
 
 # Field 05 — Plots and Growth
