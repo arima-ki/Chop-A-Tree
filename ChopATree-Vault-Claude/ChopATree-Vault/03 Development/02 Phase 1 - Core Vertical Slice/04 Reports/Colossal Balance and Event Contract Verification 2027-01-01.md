@@ -110,11 +110,17 @@ Before additional mutations, Tree of Life's expected modifier is:
 
 At a Common Small base rate of 100,000 Coins/second, this is approximately 1.706 million Coins/second.
 
-- One Stormbark: `17.0587 × 4 = ×68.235`, about **6.82 million Coins/second**. It does **not** hit the ×80 cap.
-- One Crimson: `17.0587 × 5.5 = ×93.823` before the cap, so the complete modifier is **×80**, or **8.00 million Coins/second**.
-- All 14 distinct mutation types: raw mutation product ×939.0332, with the complete modifier still capped at **×80**.
+**Important calculation order:** the ×80 ceiling applies to each specimen after its actual size has been rolled. Expected income is therefore calculated as:
 
-The previous Economy note incorrectly said one Stormbark reached the ceiling. That claim is corrected. The ceiling itself is mathematically consistent: ×80 is twice the ordinary-tree ×40 complete-modifier ceiling, and it bounds the highest Colossal modifier even when the theoretical mutation product becomes very large.
+`E[modifier] = Σ P(size) × min(80, 4.25 × SizeMultiplier × 2.50 × MutationProduct)`
+
+Do not apply the cap to `expected size × mutation product` after averaging. That would overstate expected payouts whenever only some size outcomes hit the ceiling. The examples below assume nine-hour Branch Luck and no active D93 external size-luck source at accepted watering; a permanently attached mutation may remain after its source weather has ended.
+
+- **One Stormbark:** per-size modifiers are **×42.50 / ×63.75 / ×80 / ×80**. The cap is reached on 18.63% of nine-hour Branch Luck size outcomes. The expected *capped* modifier is **×61.3643**, or about **6.14 million Coins/second**.
+- **One Crimson:** per-size modifiers are **×58.4375 / ×80 / ×80 / ×80**. The cap is reached on 74.53% of size outcomes. The expected *capped* modifier is **×74.5071**, or about **7.45 million Coins/second**. It does not guarantee ×80 because a Small result remains below the cap.
+- **All 14 distinct mutation types:** raw mutation product ×939.0332; even the Small outcome exceeds the complete-modifier ceiling, so all four size outcomes are capped at **×80** (8.00 million Coins/second).
+
+The earlier ×68.235 Stormbark and ×80 Crimson expected-payout examples incorrectly capped after averaging. Those values are superseded here. The D84 formula and ×80 ceiling are unchanged. The ceiling remains mathematically consistent at twice the ordinary-tree ×40 complete-modifier ceiling.
 
 This does not prove average live income is balanced. The frequency and timing of acquiring distinct weather and pet mutations, player plot composition, and the number of concurrently producing Colossals require telemetry or an owner-run playtest. Those are acceptance risks, not reasons to change the approved formula without evidence.
 
