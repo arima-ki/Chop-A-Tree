@@ -1257,11 +1257,11 @@ The proposed 25% chance every two minutes was not adopted. Five independent 25% 
 
 D97 sets 10-minute weather windows. The hourly cycle starts with 10 minutes of Bloodmoon event weather, followed by five 10-minute ordinary-weather slots. Ordinary candidate chances are Galewind 31.3080339%, Midas Rain 14.5862069% and Thunderstorm 7.20%. A rarer-weather priority resolves multiple candidate successes.
 
-Each active weather window has five player-level mutation pulses at elapsed minutes 0, 2, 4, 6 and 8. Each pulse is 12.945%, chosen so five independent attempts create a 50% chance of at least one success. A player can receive at most one successful mutation strike per weather window. Failed checks can retry at the next pulse. The server excludes Branches already holding the weather mutation before rolling and uniformly selects one eligible Branch after success. No eligible Branch means no roll, queue or offline replay.
+Each active weather window has five player-level mutation pulses at elapsed minutes 0, 2, 4, 6 and 8. Each pulse is 8.183%, chosen so five independent attempts create a 34.7449% chance of at least one success. A player can receive at most one successful mutation strike per weather window. Failed checks can retry at the next pulse. The server excludes Branches already holding the weather mutation before rolling and uniformly selects one eligible Branch after success. No eligible Branch means no roll, queue or offline replay.
 
 ## Calculation and boundaries
-- Previous ordinary model: 4.5552 selected weather windows/hour × 25% = 1.1388 expected player strikes/hour.
-- D97 ordinary model: 2.2776 selected weather windows/hour × 50% event-level chance = 1.1388 expected player strikes/hour.
+- Previous ordinary baseline: 4.5552 selected weather windows/hour × 25% = 1.1388 expected player strikes/hour.
+- D97 complete schedule: 2.2776 expected ordinary windows + one Bloodmoon window = 3.2776 windows/hour. A 34.7449% event-level success chance gives 3.2776 × 0.3474493532 = 1.1388 expected player strikes/hour.
 - Expected ordinary-weather active time remains 22.776 minutes/hour.
 - Bloodmoon remains a separate hourly event; Colossal's 30-minute battle window is unchanged.
 - These are deterministic model calculations, not playtest or telemetry evidence.
