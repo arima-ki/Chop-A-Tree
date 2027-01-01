@@ -4,7 +4,7 @@ tags:
   - game
   - decisions
 created: 2026-12-12
-source: owner decisions D1-D55, D59-D79; delegated decisions D56-D58 and D63-D64; D70 calculated expansion-price candidate; D71 map-source reset; D74 Bloodmoon first-release event; D75 ordinary egg/pet approval; D77 Watering Pot and Pre-planted Branch lifecycle; D78 ordinary tree species naming and concept identities
+source: owner decisions D1-D55, D59-D79 and D89-D92; delegated decisions D56-D58 and D63-D64; D70 calculated expansion-price candidate; D71 map-source reset; D74 Bloodmoon first-release event; D75 ordinary egg/pet approval; D77 Watering Pot and Pre-planted Branch lifecycle; D78 ordinary tree species naming and concept identities
 ---
 
 # Decisions
