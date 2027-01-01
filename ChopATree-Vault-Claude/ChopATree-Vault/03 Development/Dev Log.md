@@ -1266,3 +1266,4 @@ Each active weather window has five player-level mutation pulses at elapsed minu
 - Bloodmoon remains a separate hourly event; Colossal's 30-minute battle window is unchanged.
 - These are deterministic model calculations, not playtest or telemetry evidence.
 - No Luau, Config, profile schema, DataStore, place, asset, live setting, player data, save or publication changed.
+- D95 documentation PR #131 was already merged externally to main at `94045bb936b3d04cf8f7384b8bcdb546b7728c8b`. The D96/D97 follow-on is isolated on `docs/d96-d97-final-disconnect-weather-2027-01-01`; draft PR [#132](https://github.com/arima-ki/Chop-A-Tree/pull/132) is open and unmerged.
