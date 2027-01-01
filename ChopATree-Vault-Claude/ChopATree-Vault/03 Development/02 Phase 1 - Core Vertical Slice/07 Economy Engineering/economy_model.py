@@ -562,7 +562,7 @@ def run_checks():
           tree_multiplier(0, 1.0, ("Windborne", "Gilded")) == 2.5)
     check("x40 cap applies after the totem modifier",
           tree_multiplier(5, 5.0, (), 0.0) == 25.0 and tree_multiplier(5, 5.0, (), 1.0) == 40.0)
-    check("D49 duplicate mutation type is rejected",
+    check("D94 duplicate mutation type is rejected",
           rejects(tree_multiplier, 0, 1.0, ("Gilded", "Gilded")))
     check("explicit ungated comparison uses actual tree biome tier",
           plot_income([(3, 0, 1.0, ())], 1, [0] * 7, gated=False) == base_rate(3))
