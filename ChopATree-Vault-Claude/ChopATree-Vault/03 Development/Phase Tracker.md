@@ -536,3 +536,13 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 > **Not verified:** mutation providers and strike timing, HUD, planting bounds, watering lock, income integration, persistence, cross-server/player races, six-player integration, mobile performance or LIVE behavior.
 > **Boundary:** no Luau, Config, profile schema, DataStore, live player data, assets, Roblox place, Rustudio save/publish or production setting changed. The branch is not merged.
 > **Next:** inspect D94 PR and CI result; owner review before merge. Runtime implementation remains a separate approved task.
+
+
+> [!important] 2027-01-01 — D95 mutation guard and incubation HUD implementation requirements
+> **Owner direction:** the server must check a Branch's acquired mutation set before another chance roll. A type already acquired is rejected before RNG and cannot be rolled again for that specimen. Different mutation types can accumulate. The incubation Branch must display its current mutation list in a right-side HUD/label, following the supplied Grow a Garden reference's information purpose and placement direction.
+> **Required implementation:** serialize same-specimen/same-type attempts; retain successful distinct mutations through growth and rejoin; make mutation application and watering share one non-yielding state boundary; persist through the existing session-locked writer; show server-truth HUD state; calculate D94 income from each committed type once; validate owner/state/range; keep the HUD readable and non-obstructive on mobile.
+> **Changed:** added D95 requirements to Master Guide v1.5, Decisions, Field 03 and Dev Log; added the detailed D95 implementation contract and acceptance matrix under Phase 1 Reports. Work is isolated on `docs/d95-mutation-guard-hud-implementation-2027-01-01`.
+> **Verified:** GitHub accepted the D95 documentation writes on the feature branch. Relevant AI operating and engineering guidance was retrieved.
+> **Not verified:** Rustudio is disconnected/backgrounded, so current place version/source/unsaved state are unknown. No runtime implementation, Luau compile, MOCK/STUDIO/INTEGRATION/LIVE test, profile persistence, mobile HUD or multiplayer race has been verified.
+> **Boundary:** documentation only. No Luau, Config, profile schema, DataStore, player data, assets, place, live setting, save, publish or production action changed.
+> **Next:** reconnect Rustudio and inspect current place plus the backend candidate source before implementing D95. Use isolated profiles and owner-operated Play for tests.
