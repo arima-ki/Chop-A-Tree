@@ -517,3 +517,10 @@ Static review found that B5/B10 checked `ProfileStore.IsClosing` before a yieldi
 > **Archived-source finding:** Version 80/81 CarryService and Version 84 source batch still drop carried stumps on PlayerRemoving. This is P1-A12 and conflicts with D92. Archived BatService already has biome/safe-zone validation and invokes the carry drop path on successful hit; current live-place behavior is not verified.
 > **Not verified:** Rustudio current source (session disconnected), Watering Pot/remote/UI, Shovel confirmation, Tree Index writer, stacked luck providers, disconnect save arbitration, real persistence/rejoin/session contention/cross-server recovery, six-player integration and mobile performance. No code, Config, schema, DataStore, place, asset or live setting was changed.
 > **Next:** reconnect Rustudio; inspect current dependencies and profile writer, then patch disconnect recovery first with isolated-data tests.
+
+
+> [!important] 2027-01-01 — D93 additive size-luck stacking
+> **Owner-approved rule:** `L_final = L_branch × [1 + (L_weather − 1) + (L_pet − 1) + (L_paid − 1) + (L_event − 1)]`. Branch Luck is the base; external bonuses add above ×1.00. Paid Luck ×2 alone doubles Branch Luck. This supersedes D92's multiplicative stacking interpretation only.
+> **Documentation:** D93 synchronized across Master Guide v1.5, Decisions, Field 05 and Field 07 on branch `docs/d93-additive-size-luck-stacking-2027-01-01`. Worked example and normalized size distribution were checked. PR/merge pending.
+> **Not verified:** runtime code/provider integration, watering-time snapshot, displayed odds, persistence and Studio/Play behavior. Rustudio is disconnected. No code, Config, schema, DataStore, place, asset or live setting changed.
+> **Next:** reconnect Rustudio and inspect current size-roll service and provider dependencies before any runtime patch.
