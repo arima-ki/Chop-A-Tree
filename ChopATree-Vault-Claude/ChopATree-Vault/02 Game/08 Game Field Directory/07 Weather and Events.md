@@ -2,7 +2,7 @@
 title: Field Specification - Weather and Events
 tags: [game, field, weather, events, bloodmoon, colossal]
 updated: 2027-01-01
-authority: Master Guide v1.5; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74, D77, D80, D84 and D92-D94
+authority: Master Guide v1.5; Economy Values; Decisions D15, D24-D26, D48-D49, D61-D64, D71, D74, D77, D80, D84 and D92-D97
 ---
 
 # Field 07 — Weather and Events
@@ -32,24 +32,46 @@ Weather luck affects only the size roll made when a Pre-planted Branch is watere
 
 **Bloodmoon is intentionally absent from this ordinary-weather table.** Its event-owned weather mapping is recorded separately in §5: Crimson identity and ×7 size-luck reference. This is not a normal weather candidate or random five-minute roll.
 
-## 3. Ordinary weather strike mechanics
+## 3. Ordinary weather and mutation strike mechanics
 
-The supporting Economy Values calculation record contains this ordinary-weather schedule. It is a design/model record, not proof of a running WeatherService:
+D97 is the active design schedule. It is a calculation and implementation contract, not evidence of a running WeatherService.
 
-- Weather roll is evaluated every **5 minutes**.
-- Only one weather starts per roll.
-- If multiple candidates would tie, the rarer weather wins.
-- When weather starts, each online player has a **25% chance** to be struck.
-- The affected/struck area lasts **5 minutes** and may apply its mutation only to an eligible Pre-planted Branch while a live server is processing the strike. Growing trees cannot be mutated. A strike is not applied to an offline specimen and missed weather mutation events are not replayed when the player rejoins. Whether a strike is queued or skipped when no eligible branch exists remains OPEN.
-- The sky effect lasts **3 minutes**.
-- With the three ordinary-weather candidates only, the current calculation model estimates approximately **1.1388 player strikes per hour of play**. This is a model result from the approved candidate probabilities, not a runtime measurement.
+### Hourly weather structure
+- The hourly cycle begins with the D74 Bloodmoon event-weather window lasting **10 minutes**.
+- The remaining **50 minutes** contain five consecutive **10-minute ordinary-weather selection windows**.
+- Weather windows do not overlap. Each active weather lasts the full 10-minute window.
+- At the start of each ordinary window, the server evaluates the three ordinary-weather candidates. If multiple candidates succeed, the rarer weather wins in this order: Thunderstorm, Midas Rain, Galewind. If none succeeds, that slot is clear.
+- Bloodmoon remains a separately scheduled event once per hour. Its exact UTC anchor and cross-server synchronization remain implementation dependencies under D74.
 
-Bloodmoon is excluded from the ordinary-weather schedule. Its separate event start is scheduled once per hour under §5. Exact ordinary-weather probability rows remain:
-- Galewind: 25% per five-minute roll; approximately 2.4 per hour.
-- Midas Rain: 12% per five-minute roll; approximately 1.3 per hour.
-- Thunderstorm: 6% per five-minute roll; approximately 0.7 per hour.
+### Ordinary weather selection chances
 
-The former Bloodmoon 1.84%-per-five-minute-roll / 20%-per-hour value is **HISTORICAL AND SUPERSEDED**; it must not be used as a current weather probability or event schedule.
+| Candidate | Mutation | Candidate chance per 10-minute ordinary window | Effective selected probability |
+|---|---|---:|---:|
+| Galewind | Windborne | 31.3080339% | 24.816% |
+| Midas Rain | Gilded | 14.5862069% | 13.536% |
+| Thunderstorm | Stormbark | 7.20% | 7.20% |
+| Clear | None | — | 54.448% |
+
+The rarer-weather priority is Thunderstorm, then Midas Rain, then Galewind. The five ordinary slots/hour produce model expectations of 1.2408 Galewind, 0.6768 Midas Rain and 0.36 Thunderstorm windows per hour.
+
+### Mutation strike checks
+- Every active 10-minute weather window, including Bloodmoon, schedules five player-level mutation checks at elapsed minutes **0, 2, 4, 6 and 8**.
+- Each connected player with a Ready profile and at least one eligible Pre-planted Branch has an independent **12.945%** server-side chance per pulse.
+- A player may receive at most **one successful mutation strike per weather window**. After success, that player's remaining checks for the same window are skipped.
+- A failed chance may retry at the next scheduled pulse while the same weather window remains active.
+- Before rolling, the server excludes all Branches already containing the current weather's mutation. If no eligible Branch remains, no chance roll occurs and no queued or offline replay is created.
+- If the chance succeeds, the server uniformly selects one remaining eligible Branch and applies the mutation once. The server never accepts a client-selected target.
+- The same weather mutation may exist on different Branches, but not more than once on one Branch. Other distinct mutations may accumulate under D94.
+- Growing, Watering, removed, unowned and invalid Branches are never eligible. Accepted watering closes mutation acquisition permanently.
+- Missed pulses while offline or while a profile is not Ready are not replayed.
+
+### Rate comparison — model calculation, not runtime measurement
+- Previous ordinary schedule: 12 five-minute selection rolls/hour; expected 4.5552 selected weather windows/hour. At one 25% player strike chance per event, expected strikes = **1.1388 per player-hour**.
+- D97 ordinary schedule: five 10-minute selection windows/hour; expected 2.2776 selected ordinary weather windows/hour. Five independent 12.945% pulses yield a 50% chance of at least one success per event. Expected strikes = **1.1388 per player-hour**.
+- Expected ordinary-weather active time remains **22.776 minutes/hour**: 4.5552 × 5 minutes previously, versus 2.2776 × 10 minutes under D97.
+- Bloodmoon remains a separate once-per-hour event and is not included in the ordinary-weather rate above.
+
+The old five-minute roll, five-minute struck area, three-minute sky effect and one-shot 25% player strike are superseded. The former Bloodmoon ordinary-weather probability is already historical under D74.
 
 ## 4. Size luck is not mutation income
 
@@ -75,12 +97,12 @@ Approved first-release scope:
 - player-facing event behavior and the required server-owned state/remotes;
 - the previously approved start cadence of **exactly once per hour**. This is a scheduled event start, not a 20% chance.
 
-The Bloodmoon event weather is not a random candidate in the five-minute ordinary-weather roll. Ordinary Galewind, Midas Rain and Thunderstorm remain the only current ordinary weather candidates.
+The Bloodmoon event weather occupies its own 10-minute hourly event window and is not an ordinary candidate. Ordinary Galewind, Midas Rain and Thunderstorm remain the only ordinary weather candidates; their five 10-minute selection windows follow the Bloodmoon window each hour.
 
 Still OPEN and required before implementation/release:
-- exact event duration, phase sequence and player objective;
+- phase sequence and player objective;
 - exact UTC start anchor, schedule source and global/cross-server synchronization, including join-mid-event and reconnect behavior;
-- how the event weather applies its Crimson mutation only to an eligible Pre-planted Branch during the live event, and stores/applies its ×7 size-luck candidate for the later watering-time size roll under the D93 additive external-bonus rule, plus start/end/cleanup behavior;
+- detailed phase/objective, reward and UTC/cross-server synchronization implementation. D97 fixes the event-weather window at 10 minutes and Crimson mutation cadence at five two-minute pulses with 12.945% player-level checks; the ×7 size-luck source remains governed by D93 and is locked at watering;
 - event reward content, eligibility, calculation, claim and idempotency rules;
 - Bloodmoon Egg acquisition method, event currency or other cost, price, hatch odds and catalogue behavior;
 - the exact Bloodmoon pet roster/count/names/rarities, abilities, passive values, equip capacity and Pet Index handling;
@@ -183,3 +205,7 @@ An earlier Master Guide version records a 28-day season and a generic minimum 48
 - Decisions D15, D24-D26, D29, D48, D49 and D61-D63.
 - [[03 Development/02 Phase 1 - Core Vertical Slice/07 Economy Engineering/Economy Values|Economy Values]] — source of the ordinary-weather strike model and existing weather-luck mapping.
 - [[02 Biomes]], [[03 Trees and Specimens]], [[04 Stump Extraction and Combat]], [[08 Totems]], [[13 Eggs and Pets]], [[14 Data, Remotes, Persistence and Security]].
+
+
+## D97 status
+The 10-minute weather window, hourly block structure, ordinary candidate chances, five player-level pulses and 12.945% pulse chance are approved design values. They are not proof of runtime implementation. WeatherService selection, global synchronization, provider timing, mutation persistence, watering races, HUD updates and mobile/multiplayer behavior remain UNVERIFIED.
