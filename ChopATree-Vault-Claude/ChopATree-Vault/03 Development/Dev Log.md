@@ -1201,7 +1201,7 @@ Resolve the mutation-income stacking method and record the owner clarifications 
 
 ## Verification and limits
 - Deterministic arithmetic was independently checked for the 14-mutation additive and multiplicative bounds and the 168 full-stack rarity/size/totem states.
-- The GitHub Actions Python 3.12 compile/model/unit-test run is pending PR creation; do not call tests PASS until the workflow result is read.
+- Draft PR [#130](https://github.com/arima-ki/Chop-A-Tree/pull/130) is open. Economy non-combat workflow run #38 completed successfully: Python 3.12 compilation, model integrity checks (`--no-sim`) and focused non-combat unit tests all passed. Economy progression workflow run #47 has also completed compilation, integrity checks and focused unit tests successfully; its 200-seed progression candidate report was still in progress at this checkpoint. The branch compare reports 23 commits ahead, 0 behind and 15 changed files.
 - No Roblox Luau, Config, profile schema, DataStore, live player data, asset, Roblox place, live setting or published experience changed.
 - No Rustudio action was performed. Runtime provider integration, persistence, plot-ground validation, HUD mutation display, watering-time lock, tree-income replication, multi-player races and mobile performance remain UNVERIFIED.
 - Changes are on `docs/d94-additive-mutation-income-2027-01-01`; not merged to main.
