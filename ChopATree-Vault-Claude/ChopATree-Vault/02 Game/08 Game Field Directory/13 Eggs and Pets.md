@@ -1,14 +1,14 @@
 ---
 title: Field Specification - Eggs and Pets
 tags: [game, field, eggs, pets, egg-shop, hatch, restock, bloodmoon]
-updated: 2026-12-31
-authority: Master Guide v1.5; Decisions D39-D40, D74-D77 and D80-D82; owner-approved Pet Passive Design Research Draft v0.1
+updated: 2027-01-01
+authority: Master Guide v1.5; Decisions D39-D40, D74-D77, D80-D82 and D92-D94; owner-approved Pet Passive Design Research Draft v0.1
 ---
 
 # Field 13 — Eggs and Pets
 
 > [!important] Current status
-> The six ordinary Egg Shop categories, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. D80 supersedes D75's numerical egg price bands pending recalculation under the 10× tier-income model. D77 finalizes Branch Luck and confirms that size is rolled once when the Watering Pot action is accepted. Pet size-luck passives use the highest-source-only rule alongside Branch Luck; pet mutation passives may target only live-server Pre-planted Branches and cannot mutate Growing trees. Exact target-selection priority among multiple eligible branches remains OPEN. This is design approval only; it does not prove the shop UI, assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
+> The six ordinary Egg Shop categories, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. D80 supersedes D75's numerical egg price bands pending recalculation under the 10× tier-income model. D77 finalizes Branch Luck and confirms that size is rolled once when the Watering Pot action is accepted. D93 supersedes highest-source-only size-luck selection: active pet size-luck contributes additively above ×1.00 with Branch Luck, weather, purchased Luck and event luck. Pet mutation passives may target only live-server Pre-planted Branches and cannot mutate Growing trees. Exact target-selection priority among multiple eligible branches remains OPEN. This is design approval only; it does not prove the shop UI, assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
 
 ## 1. Ordinary Egg Shop catalogue, prices and restock
 
@@ -131,7 +131,7 @@ Formula: `P(two passives) = P(Common)×0.002 + P(Rare)×0.005 + P(Legendary)×0.
 - Coin-income buffs affect the owner's planted-tree passive income only. They do not increase stump value, hauling rewards or Robux coin-pack grants. Pet coin effects count inside the existing per-tree ×40 modifier cap.
 - Speed buffs affect Speed Points earned from completed one-second haul intervals only. They do not directly change WalkSpeed, carrying speed or haul frequency.
 - Axe-damage buffs affect tree chopping only, not bat hits or player combat.
-- Size luck affects one eligible watering/size roll for a Pre-planted Branch. Base distribution: Small 80%, Medium 15%, Large 4.5%, Gigantic 0.5%. For effective luck `L`, use weights `[80, 15×L, 4.5×L, 0.5×L]`, then divide each weight by `(80 + 20×L)`. Only non-Small weights are multiplied. `L_branch_paid = 2 × Branch Luck` while paid Luck ×2 is active, otherwise `L_branch_paid = Branch Luck`. The effective size-luck value is `L = max(1, L_branch_paid, weather luck, pet size-luck)`. Paid Luck doubles natural Branch Luck; it is not a separate competing source. Weather and pet size-luck remain competing external sources and do not multiply each other or the paid product. Branch Luck starts at ×1.10, counts connected online profile-loaded time at 100%, credits disconnected time at 30% up to 8 cumulative offline hours per specimen, caps active-equivalent time at 9 hours and caps at ×12.00 (about ×11.70 at 9 hours). The full continuous curve and examples are defined in Master Guide §5.6 / Field 05. The size roll occurs exactly once when the WaterBranch request is accepted and then stays locked. Pet examples: Dreamroot ×1.25, Moonpetal ×1.40, Fossil Crown ×1.75, Worldroot Guardian ×2.00 and Celestial Kirin ×3.14. Bloodmoon ×7 remains a higher candidate source when valid.
+- Size luck affects one eligible watering/size roll for a Pre-planted Branch. Base distribution: Small 80%, Medium 15%, Large 4.5%, Gigantic 0.5%. For effective luck `L`, use weights `[80, 15×L, 4.5×L, 0.5×L]`, then divide each weight by `(80 + 20×L)`. Only non-Small weights are multiplied. Under D93, `L_final = L_branch × [1 + (L_weather − 1) + (L_pet − 1) + (L_paid − 1) + (L_event − 1)]`; inactive/unavailable sources contribute ×1.00. Paid Luck ×2 adds +1.00 to the external bonus sum and doubles Branch Luck when it is the only external source. The server captures and locks full-precision `L_final` when watering is accepted. Branch Luck starts at ×1.10, counts connected online profile-loaded time at 100%, credits disconnected time at 30% up to 8 cumulative offline hours per specimen, caps active-equivalent time at 9 hours and caps at ×12.00 (about ×11.70 at 9 hours). The full curve and examples are in Master Guide §5.6 / Field 05. Pet size-luck values remain source inputs, not mutation-income factors.
 
 ### 5A. Time-based pet passive balance (D82)
 
@@ -156,7 +156,7 @@ Each time-based multiplier passive is set so its expected average uplift follows
 
 Not yet rebalanced: Branch-applied one-shot passives (Rootsong, Stoneheart, Tempest Crown, Starlit Bloom, Aurora Veil, Phoenix Ash, Eclipse Mark, Mossbound, Breathfire), cooldown and percentage-point support effects, and size-luck pets. Their application timing needs an owner rule before they can be balanced.
 
-| Highest source used | Small | Medium | Large | Gigantic |
+| Historical D81 highest-source-only examples — superseded by D93; not current size-roll odds | Small | Medium | Large | Gigantic |
 |---|---:|---:|---:|---:|
 | Branch just placed ×1.10 | 78.43% | 16.18% | 4.85% | 0.54% |
 | Dreamroot Dryad ×1.25 | 76.18% | 17.86% | 5.36% | 0.60% |
@@ -171,7 +171,7 @@ Displayed Small values are adjusted by at most 0.01 percentage point as the rema
 
 The ×3.14 example raises Gigantic from 0.50% to about 1.10%, not to 3.14% or 1.57%. The formula normalizes all four outcomes to 100%.
 
-- Pet-sourced mutation factors are Mossbound ×1.10, Rootsong ×1.20, Aurora Veil ×1.15, Stoneheart ×1.25, Tempest Crown ×1.25, Phoenix Ash ×1.25, Starlit Bloom ×1.30, Eclipse Mark ×1.25 and Breathfire ×1.35. A mutation type may appear only once per specimen; distinct types multiply under the existing ordinary-tree ×40 cap. These effects target one eligible Pre-planted Branch and cannot be added after watering. D77 records a distinct mutation in Tree Index when successfully applied. Mutation checks run only while a live server can process them; offline missed pet mutation checks are not replayed. The oldest eligible Pre-planted Branch remains the selection priority where currently specified. Whether a pending effect may target a branch already in Pre-planted at the time the check first becomes due, and tie-breaking between equal-age branches, remain OPEN.
+- Pet-sourced mutation factors are Mossbound ×1.10, Rootsong ×1.20, Aurora Veil ×1.15, Stoneheart ×1.25, Tempest Crown ×1.25, Phoenix Ash ×1.25, Starlit Bloom ×1.30, Eclipse Mark ×1.25 and Breathfire ×1.35. These are fixed at every ordinary rarity. Under D94, distinct mutation bonuses add above ×1.00 using `MutationFactor = 1 + Σ(m_i − 1)`; they do not multiply one another. A mutation type may appear only once per specimen and successful applications remain permanently attached. A repeat check cannot select a Branch already carrying that type. These effects target one eligible Pre-planted Branch and cannot be added after watering. Mutation applications do not update the species-only Tree Index and do not count toward its denominator. Mutation checks run only while a live server can process them; offline missed pet mutation checks are not replayed. The oldest eligible Pre-planted Branch remains the selection priority where currently specified. Whether a pending effect may target a branch already in Pre-planted at the time the check first becomes due, and tie-breaking between equal-age branches, remain OPEN.
 - Cooldown reductions affect remaining cooldown only and never reduce a pet below 50% of its base cooldown. Support affects only the owner's other equipped pets; it cannot target itself, chain or force an immediate check. A pet can receive at most one cooldown reduction in any 10-minute window.
 - Chance support adds percentage points to the target's next scheduled check only; there is no immediate reroll and final chance is capped at 45%.
 - The server owns pet rolls, check cadence, cooldown timestamps, target selection, effect duration and passive results. The client displays state only. Stable unique pet IDs and recoverable save/load behavior are required.
@@ -205,7 +205,7 @@ The owner-approved active example remains ×3.30 total for 30 minutes unless a l
 - Chance in eight hours: `1-(1-0.023)^24 = 42.79%`.
 - Chance in twelve hours: `1-(1-0.023)^36 = 56.73%`.
 
-A mutation check does not consume its chance interval when no valid target exists; it waits until the oldest eligible Pre-planted Branch exists. A target already carrying that mutation is not selected. When an application succeeds, the same server-confirmed event updates the qualifying returner's Tree Index under D77.
+A mutation check does not consume its chance interval when no valid target exists; it waits until the oldest eligible Pre-planted Branch exists. A target already carrying that mutation is not selected. When an application succeeds, the server permanently adds that mutation to the specimen's mutation set. It does not create a Tree Index entry; the Tree Index records species only when the qualifying specimen enters Growing and begins passive income under D92.
 
 ### Bonus-trait selection distribution — OPEN
 
