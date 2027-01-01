@@ -1151,14 +1151,14 @@ Docs only; no code, place or asset change. Added D72 (map brief v1.8) and D73 (r
 
 ## 2027-01-01 — D92 gameplay clarification and integration checkpoint
 
-- **Owner decisions recorded:** Watering Pot is a permanent server-granted entitlement; PC click/mobile tap waters an eligible Pre-planted Branch; every Shovel removal requires explicit target-specific confirmation; Tree Index species discovery occurs only when the qualifying specimen enters Growing and begins passive income; mutation discoveries are excluded; the Index records base income multiplier only and remains permanent after removal; all active Branch/weather/pet/purchased/event size-luck sources stack multiplicatively at watering; Branches and planted/growing trees cannot be stolen; only stump bat-hit theft remains biome-only; disconnecting carriers recover held/uncommitted specimens to their saved inventory.
+- **Owner decisions recorded:** Watering Pot is a permanent server-granted entitlement; PC click/mobile tap waters an eligible Pre-planted Branch; every Shovel removal requires explicit target-specific confirmation; Tree Index species discovery occurs only when the qualifying specimen enters Growing and begins passive income; mutation discoveries are excluded; the Index records base income multiplier only and remains permanent after removal; all active Branch/weather/pet/purchased/event size-luck sources stack multiplicatively at watering; Branches and planted/growing trees cannot be stolen; only stump bat-hit theft remains biome-only; D92's original disconnect clause was superseded by owner-final D96: undelivered carried stumps drop into the world.
 - **Documentation:** D92 was synchronized across Master Guide v1.5, Decisions, Field 04, Field 05, Field 07 and Field 11. PR [#127](https://github.com/arima-ki/Chop-A-Tree/pull/127) merged to main at `94bca979ec02aae6f1271ad35ba41c7ce69a517a`. GitHub read-back confirmed all six files contain D92.
-- **Source review:** archived Version 80 and 81 CarryService and Version 84 Source-Batch-05 retain a `PlayerRemoving` path that calls `dropForPlayer(player, "Disconnect")`. That conflicts with D92 and is recorded as P1-A12. Archived BatService code validates biome combat zones, safe lobby/entrance areas, line of sight and target state; a valid hit calls the carry drop path, which drops only if the target carries a stump. This is archived-source evidence, not proof of the current Rustudio place.
+- **Source review:** archived Version 80 and 81 CarryService and Version 84 Source-Batch-05 retain a `PlayerRemoving` path that calls `dropForPlayer(player, "Disconnect")`. This was initially recorded as P1-A12 under the superseded D92 wording. D96 confirms the archived drop behavior and withdraws P1-A12. Archived BatService code validates biome combat zones, safe lobby/entrance areas, line of sight and target state; a valid hit calls the carry drop path, which drops only if the target carries a stump. This is archived-source evidence, not proof of the current Rustudio place.
 - **Luck math check:** the D92 product feeds the existing normalized weights `[80, 15L, 4.5L, 0.5L]`. The distribution stays valid for positive finite L; the asymptotic limits are 25% Large-or-Gigantic, 2.5% Gigantic and ×1.8125 expected size factor. This is a formula check only; full economy pacing has not been simulated.
 - **Not verified:** current Rustudio source, Watering Pot grant/interaction, Shovel confirmation HUD, Tree Index writer, all luck providers, disconnect transaction recovery, real persistence, rejoining, session contention, cross-server behavior, six-player integration, mobile performance and LIVE behavior.
 - **Environment:** Rustudio was disconnected/backgrounded during this review. No Luau, Config, profile schema, DataStore, asset, live setting, place save or publish operation was performed.
 - **Knowledge integration:** relevant AI Agent Vault and AI Agent Knowledge guidance was reviewed, including System Builder, Secure Remotes, Anti-Exploit Review, DataStore Safety, Server Authority, Tools and Inventory, Saved Inventory and Debugging. A usable Complete Agent Optimization source document was not returned by Dropbox search; that corpus was not claimed as fully reviewed.
-- **Next:** reconnect Rustudio and inspect the current place's Main, Data/ProfileStore, CarryService, BatService, Watering/Planting, Shovel and Tree Index dependencies before making the smallest safe runtime patch.
+- **Next:** when Rustudio is reconnected, inspect the current CarryService against D96 and test world-drop behavior with isolated data. Do not change the approved disconnect rule.
 
 
 ## 2027-01-01 — D93 additive size-luck stacking
@@ -1241,3 +1241,28 @@ Reconnect Rustudio. Inspect the current place and the candidate backend branch t
 ## Version 84 candidate source review
 
 Read-only review of the unmerged Version 84 backend candidate found that it is not D94/D95-complete: planting normalization deduplicates existing records but no mutation provider/application service is present; WateringService has no shared mutation commit boundary; and IncomeService still multiplies mutation factors instead of using D94 additive stacking. ProfileSchema already validates planted mutation records, so a schema migration must not be assumed. These are candidate-branch findings only, not current-place findings. No Luau source was changed.
+
+
+# 2027-01-01 — D96 final disconnect rule and D97 weather/mutation redesign
+
+## Owner-final D96
+An undelivered carried stump drops into the world when its carrier disconnects. It is never returned to saved inventory. The server uses the normal Dropped transition and validated last carrier position/fallback; the normal category timer begins. If lobby delivery durably committed first, the stump remains Stored. The first durable transition wins. Disconnect drops are not thefts; death and out-of-bounds behavior remain separate.
+
+- Synchronized the active rule in Master Guide v1.5, Field 04 and Decisions D96.
+- Marked the D92 disconnect clause superseded and withdrew P1-A12 from active technical debt.
+- Archived Version 80/81 and Version 84 disconnect-drop behavior agrees with D96. Current Rustudio source remains unverified.
+
+## Delegated D97 weather/mutation balance
+The proposed 25% chance every two minutes was not adopted. Five independent 25% checks would create a 76.2695% event-level strike chance. With the revised weather frequency and a one-success-per-player/event cap, that would increase ordinary mutation strikes about 52.5% over the previous model.
+
+D97 sets 10-minute weather windows. The hourly cycle starts with 10 minutes of Bloodmoon event weather, followed by five 10-minute ordinary-weather slots. Ordinary candidate chances are Galewind 31.3080339%, Midas Rain 14.5862069% and Thunderstorm 7.20%. A rarer-weather priority resolves multiple candidate successes.
+
+Each active weather window has five player-level mutation pulses at elapsed minutes 0, 2, 4, 6 and 8. Each pulse is 12.945%, chosen so five independent attempts create a 50% chance of at least one success. A player can receive at most one successful mutation strike per weather window. Failed checks can retry at the next pulse. The server excludes Branches already holding the weather mutation before rolling and uniformly selects one eligible Branch after success. No eligible Branch means no roll, queue or offline replay.
+
+## Calculation and boundaries
+- Previous ordinary model: 4.5552 selected weather windows/hour × 25% = 1.1388 expected player strikes/hour.
+- D97 ordinary model: 2.2776 selected weather windows/hour × 50% event-level chance = 1.1388 expected player strikes/hour.
+- Expected ordinary-weather active time remains 22.776 minutes/hour.
+- Bloodmoon remains a separate hourly event; Colossal's 30-minute battle window is unchanged.
+- These are deterministic model calculations, not playtest or telemetry evidence.
+- No Luau, Config, profile schema, DataStore, place, asset, live setting, player data, save or publication changed.
