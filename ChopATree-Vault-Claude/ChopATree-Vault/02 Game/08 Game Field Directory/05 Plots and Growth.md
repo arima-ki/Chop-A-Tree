@@ -95,7 +95,7 @@ Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
 Total = 80 + 20 × L_final
 Probability(size) = size weight / Total
 
-**D92 multiplicative stacking:** `L_final = L_branch × L_weather × L_pet × L_paid × L_event`. Inactive/unavailable sources contribute ×1.00; active paid Luck contributes ×2.00. All active sources affect the same Branch and multiply together. The server captures and locks the full-precision product when watering is accepted. D81's old single-source probability examples are historical and must be recalculated before they are shown as current odds.
+**D92 multiplicative stacking:** `L_final = L_branch × L_weather × L_pet × L_paid × L_event`. Inactive/unavailable sources contribute ×1.00; active paid Luck contributes ×2.00. All active sources affect the same Branch and multiply together. The server captures and locks the full-precision product when watering is accepted. D81's old single-source probability examples are historical and must be recalculated before they are shown as current odds. With the existing normalized weights, the theoretical limits are 25% for Large-or-Gigantic combined and 2.5% for Gigantic, with expected size factor approaching ×1.8125; this is a mathematical bound, not a balance target.
 
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
