@@ -209,11 +209,11 @@ Coins remain server-owned and subject to the existing balance cap unless a later
 Do not infer or invent these from older tables:
 1. Owner/modeler-authored ordinary spawn-candidate regions and marker density for each biome; actual tree model bounds, 5–20% Mythical footprint target validation, stump clearance and gate/safe-path exclusions.
 2. Maximum equipped pets, inventory capacity/overflow, duplicate-pet handling and exact hatch presentation/duration remain OPEN. Ordinary pet species, hatch odds and passive design are approved by D75.
-3. Weather size probability tables for Luck ×1.5, ×4 and ×7; only base and Luck ×2 tables are currently in the Master Guide.
+3. Runtime integration of D93's dynamic weather size odds (Galewind ×1.5, Midas Rain ×2, Thunderstorm ×4, Bloodmoon ×7) and proof that the displayed odds use the exact same server function as the watering roll. The governing formula and representative probabilities are documented in the Master Guide and Field 05; no separate fixed per-weather probability table is required.
 4. Totem world locations/radius dimensions and actual matching-tier coverage; logical values are approved, geometry is not verified.
 5. Bloodmoon detailed event rules: duration, exact UTC/global schedule synchronization, phases/objectives, how event weather applies Crimson/×7, rewards/claim/idempotency, Bloodmoon Egg acquisition/currency/price/hatch odds, pet roster/rarities/abilities/passives/equip capacity, and remote contract. The first-release event-only weather + Bloodmoon Egg + multiple hatchable pet types are approved by D74; these detailed values/rules remain OPEN.
 6. Ordinary mutation-passive target-state and later Tree Index event remain open pending separate seed-lifecycle integration. Bloodmoon Egg acquisition, price, hatch odds and event-pet content remain OPEN under D74.
-7. Colossal event timeout/abandonment and next-UTC-hour cleanup behavior (C47); fixed event-anchor coordinates and 30–40% model-footprint fit remain UNVERIFIED until the repaired map and models are integrated. Colossal HP and fight duration remain OPEN for separate gameplay review.
+7. C47's 30-minute event timeout and unfinished-event cleanup are owner-approved under D85/D86; runtime cutoff enforcement, cleanup/idempotency tests and fixed event-anchor coordinates/model-footprint fit remain UNVERIFIED until map/model integration. C48's 600× HP and D87 fight/damage rules are owner-approved; LIVE pacing/feel validation remains required.
 8. Runtime implementation and verification: design approval does not prove code, UI, model integration, persistence or live behavior.
 
 ## 10. Economy Engineering work order — PAUSED behind specification synchronization (owner priority 2026-12-27)
