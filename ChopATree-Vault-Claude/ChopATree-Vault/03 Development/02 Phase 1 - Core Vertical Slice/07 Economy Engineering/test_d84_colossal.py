@@ -71,9 +71,33 @@ def mutation_product(mutations):
     return product
 
 
+SIZE_MULTIPLIERS = (1.0, 1.5, 2.5, 5.0)
+
+
 def colossal_modifier(home_tier_base, size_multiplier, mutations):
+    """D84 modifier for one specimen after its actual size is known."""
     raw = home_tier_base * size_multiplier * CELESTIAL * mutation_product(mutations)
     return min(COLOSSAL_CAP, raw)
+
+
+def expected_colossal_modifier(home_tier_base, luck, mutations):
+    """Probability-weighted expectation with the D84 cap applied per specimen."""
+    probabilities = size_distribution(luck)
+    return sum(
+        probability * colossal_modifier(home_tier_base, size, mutations)
+        for probability, size in zip(probabilities, SIZE_MULTIPLIERS)
+    )
+
+
+def colossal_cap_probability(home_tier_base, luck, mutations):
+    """Probability that a specimen's actual size result reaches the D84 cap."""
+    product = mutation_product(mutations)
+    probabilities = size_distribution(luck)
+    return sum(
+        probability
+        for probability, size in zip(probabilities, SIZE_MULTIPLIERS)
+        if home_tier_base * size * CELESTIAL * product >= COLOSSAL_CAP
+    )
 
 
 def ordinary_tree_hp(home_tier):
@@ -157,24 +181,42 @@ class D84ColossalIncomeTests(unittest.TestCase):
         self.assertAlmostEqual(base_factor, 17.0587, places=4)
         self.assertAlmostEqual(base_factor * 100_000, 1_705_870, delta=100)
 
-    def test_one_stormbark_does_not_reach_cap(self):
-        factor = colossal_modifier(4.25, expected_size_factor(branch_luck(540)), ["Stormbark"])
-        self.assertAlmostEqual(factor, 68.2347, places=3)
-        self.assertLess(factor, COLOSSAL_CAP)
-        self.assertAlmostEqual(factor * 100_000, 6_823_470, delta=100)
+    def test_one_stormbark_expected_payout_caps_each_size_before_averaging(self):
+        luck = branch_luck(540)
+        factors = [
+            colossal_modifier(4.25, size, ["Stormbark"])
+            for size in SIZE_MULTIPLIERS
+        ]
+        self.assertEqual(factors, [42.5, 63.75, 80.0, 80.0])
+        self.assertAlmostEqual(colossal_cap_probability(4.25, luck, ["Stormbark"]), 0.18631454065, places=9)
+        expected = expected_colossal_modifier(4.25, luck, ["Stormbark"])
+        self.assertAlmostEqual(expected, 61.3643472409, places=8)
+        self.assertAlmostEqual(expected * 100_000, 6_136_434.7241, places=3)
 
-    def test_one_crimson_reaches_cap(self):
-        factor = colossal_modifier(4.25, expected_size_factor(branch_luck(540)), ["Crimson"])
-        self.assertEqual(factor, COLOSSAL_CAP)
-        self.assertEqual(factor * 100_000, 8_000_000)
+    def test_one_crimson_expected_payout_caps_each_size_before_averaging(self):
+        luck = branch_luck(540)
+        factors = [
+            colossal_modifier(4.25, size, ["Crimson"])
+            for size in SIZE_MULTIPLIERS
+        ]
+        self.assertEqual(factors, [58.4375, 80.0, 80.0, 80.0])
+        self.assertAlmostEqual(colossal_cap_probability(4.25, luck, ["Crimson"]), 0.74525816260, places=9)
+        expected = expected_colossal_modifier(4.25, luck, ["Crimson"])
+        self.assertAlmostEqual(expected, 74.5071291311, places=8)
+        self.assertAlmostEqual(expected * 100_000, 7_450_712.9131, places=3)
 
     def test_full_fourteen_mutation_product_and_ceiling(self):
         all_names = list(COLOSSAL_MUTATIONS)
         self.assertEqual(len(all_names), 14)
         self.assertAlmostEqual(mutation_product(all_names), 939.0331878662109, places=8)
         self.assertEqual(
-            colossal_modifier(4.25, expected_size_factor(branch_luck(540)), all_names),
+            [colossal_modifier(4.25, size, all_names) for size in SIZE_MULTIPLIERS],
+            [COLOSSAL_CAP] * 4,
+        )
+        self.assertAlmostEqual(
+            expected_colossal_modifier(4.25, branch_luck(540), all_names),
             COLOSSAL_CAP,
+            places=10,
         )
 
     def test_mutation_duplicates_count_once(self):
