@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Plots, Branches and Growth
 tags: [game, field, plots, planting, growth, income, branches]
-updated: 2026-12-31
-authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79 and D80; owner clarifications
+updated: 2027-01-01
+authority: Master Guide v1.5; Decisions D28, D36, D56, D58, D65, D69, D77, D79, D80 and D92
 ---
 
 # Field 05 — Plots and Growth
@@ -55,7 +55,7 @@ These D80 prices replace the pre-D80 D70 schedule that used 125× biome-tier inc
 - Offline time contributes at 30% of the online rate, capped at 8 cumulative offline hours per specimen. Active-equivalent time caps at 9 hours. Branch Luck never decays, resets or expires.
 - Mutations can be applied only while the specimen is Pre-planted. Multiple distinct mutation types may accumulate, but each type counts once.
 - Weather and pet mutation effects may target eligible Pre-planted Branches only while a live server is processing the event/check. Growing trees cannot be mutated. Missed offline weather/pet checks are not replayed on rejoin; only reduced-rate offline Branch Luck advances.
-- **Species Tree Index discovery** is recorded when the qualifying returner places the converted Branch into Pre-planted Branch. **Mutation Index discovery** is recorded when each distinct mutation is successfully applied during that stage. Watering ends mutation acquisition.
+- **Tree Index discovery** is recorded only when the qualifying returner's specimen enters Growing and begins passive income after watering. Mutation discoveries do not count toward the Tree Index. The Index records only the species and its base income multiplier; it excludes size, mutations, totems and temporary/player bonuses. Discovery remains permanent after later shovel removal.
 - A claimant of an exchanged specimen may place and grow it for normal gameplay, but does not inherit the original qualifying-returner identity or Tree Index eligibility.
 - ~~Whether a Pre-planted Branch can be removed by the shovel remains OPEN under C59.~~ **SUPERSEDED 2026-12-29:** C59 is APPROVED; an eligible Pre-planted Branch or Growing tree may be permanently shovel-removed under §5 below.
 
@@ -95,7 +95,7 @@ Weights = [80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]
 Total = 80 + 20 × L_final
 Probability(size) = size weight / Total
 
-Use the highest applicable source only: L_final = max(1.00, L_branch, L_weather, L_pet), where L_branch is replaced by 2 × L_branch while paid Luck ×2 is active (D81). Weather and pet sources never multiply each other. Bloodmoon ×7 remains a possible event-owned size-luck source and can exceed Branch Luck when it is the higher valid source (D81).
+**D92 multiplicative stacking:** `L_final = L_branch × L_weather × L_pet × L_paid × L_event`. Inactive/unavailable sources contribute ×1.00; active paid Luck contributes ×2.00. All active sources affect the same Branch and multiply together. The server captures and locks the full-precision product when watering is accepted. D81's old single-source probability examples are historical and must be recalculated before they are shown as current odds. With the existing normalized weights, the theoretical limits are 25% for Large-or-Gigantic combined and 2.5% for Gigantic, with expected size factor approaching ×1.8125; this is a mathematical bound, not a balance target.
 
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
@@ -110,10 +110,10 @@ These are expected-value calculations, not guarantees for an individual specimen
 
 ### Watering Pot — permanent reusable tool (D77 — APPROVED)
 
-- Every player receives exactly **one Watering Pot** in their inventory immediately upon joining.
-- It is permanent and reusable. It is not purchasable, upgradeable, consumable, refillable, charge-limited or subject to a gameplay cooldown. It has no water capacity.
-- The player equips the pot and taps/clicks any eligible Pre-planted Branch inside their own plot. The same pot can water any number of their branches, one at a time.
-- It cannot be dropped, traded or duplicated. Join-time reconciliation ensures one copy without creating extras.
+- The server automatically grants exactly **one Watering Pot entitlement** when the player's profile successfully loads on first join; it is reconciled after respawn without duplication.
+- The entitlement is permanent, irremovable and indestructible. The Pot cannot be dropped, traded, sold, consumed, destroyed, replaced by another item or duplicated. It has no charges, capacity, refill, purchase, upgrade or gameplay cooldown.
+- Watering input is a PC click or mobile tap on an eligible Pre-planted Branch inside the player's own plot. The server verifies the permanent Pot entitlement, profile readiness, target ownership, range and PrePlanted state. The same Pot can water any number of eligible Branches, one at a time.
+- The physical Pot model remains owner/modeler-supplied. The entitlement and click/tap request are server-authoritative.
 - The Branch model, Branch Converter model, Watering Pot model and water-pour VFX are supplied by the owner/modelers; no asset is created here.
 
 ### Watering transition and timing (D77 C58-C60 — APPROVED)
@@ -122,7 +122,7 @@ On the first valid server-confirmed Watering Pot action:
 
 1. Validate the one-pot entitlement/tool, specimen identity, own-plot ownership, range, profile Ready/session lock and PrePlanted state.
 2. Atomically change the specimen to Watering. This immediately closes its mutation window.
-3. Capture full-precision Branch Luck and eligible external size-luck sources. Use the highest applicable source only: L_final = max(1.00, L_branch, L_weather, L_pet), with L_branch doubled while paid Luck ×2 is active (D81). Luck sources do not multiply. Bloodmoon ×7 remains a higher source when valid.
+3. Capture every active eligible size-luck source for this Branch. Combine them multiplicatively: `L_final = L_branch × L_weather × L_pet × L_paid × L_event`; inactive or unavailable sources contribute ×1.00, and active paid Luck contributes ×2.00. Weather, pet and event luck stack with natural Branch Luck rather than competing by maximum. Lock the combined full-precision value at this watering transaction.
 4. Make and store exactly one server-side size roll using the existing normalized probability function. Store the final luck source/value and size result with the Watering state.
 5. Durably save the Watering state, mutation lock and single size result through the existing session-locked profile writer **before** starting the presentation. A repeated, stale or concurrent request cannot reroll or reopen mutations.
 6. After the save is confirmed, play the **2.0-second water-pour presentation**.
@@ -146,7 +146,7 @@ The original approved branch-machine rule (D4) specifies:
 
 Conversion must preserve specimen provenance. The stump is not duplicated: the server moves the same specimen identity through the conversion and inventory states. Under D67, the specimen's qualifying-returner identity is preserved through conversion and is not changed by any earlier lobby floor-drop/claim. A player may still convert an exchanged specimen for normal gameplay, but only the qualifying returner can receive Tree Index credit by later planting it. Paid processing skips remain rejected unless an explicit new owner decision reverses that restriction.
 
-**D65 first-session use, updated by D77/C58:** the first delivered stump is guided to the player's assigned plot's Branch Converter, converted using this same 3-second rule and placed in the plot as a Pre-planted Branch. Species Tree Index discovery occurs at confirmed placement for the qualifying returner. The tutorial then introduces the permanent Watering Pot and completes only after the server confirms the water pour, silhouette reel stop and transition into Growing. Distinct mutation Index entries are recorded when each mutation is applied during Pre-planted Branch. D77/C58 do not approve a guaranteed first-tree size or boosted odds; C50 remains OPEN.
+**D65 first-session use, updated by D77/C58/D92:** the first delivered stump is guided to the player's assigned plot's Branch Converter, converted using this same 3-second rule and placed in the plot as a Pre-planted Branch. The qualifying returner's species enters the Tree Index only after watering completes and the specimen enters Growing/income. Mutation Index entries are not recorded. The tutorial introduces the permanent Watering Pot and completes only after the server confirms the transition into Growing. D77/C58 do not approve a guaranteed first-tree size or boosted odds; C50 remains OPEN.
 
 The exact conversion queue, batch-size behavior, and UI are not further specified here. Do not create extra queue behavior from assumptions.
 
@@ -166,11 +166,11 @@ The exact conversion queue, batch-size behavior, and UI are not further specifie
 
 - The shovel can remove an eligible **Pre-planted Branch** or **Growing** tree in the player's own plot.
 - Removal permanently destroys the specimen. It returns **nothing**: no branch, stump, coins, refund, rollback or restoration. Its mutations and remaining Branch Luck are lost with it.
-- The removed specimen frees plot capacity. Tree Index species/mutation discovery history remains permanently recorded.
+- The removed specimen frees plot capacity. Any previously recorded species Tree Index discovery remains permanently recorded. Mutations are not Tree Index discoveries.
 - A specimen in Watering is locked and cannot be shoveled. If shovel removal commits first, WaterSeed is rejected; if WaterSeed commits first, shovel removal is rejected. The first durable transition wins.
-- Mobile UX requires one confirmation before removal.
+- PC and mobile both require an explicit target-specific confirmation before removal. The first Shovel click/tap only opens the confirmation HUD; it never deletes the tree or Branch. The HUD identifies the exact target and offers Confirm and Cancel. Cancel or dismissal leaves the specimen untouched.
 
-The server validates player/profile readiness, specimen ownership, own-plot membership, range, shovel eligibility and confirmation. It durably saves removal through the existing profile writer before confirming success to the client. A failed or ambiguous save does not acknowledge destruction; the same removal is retried idempotently. A removed specimen ID is never reused. The client cannot remove another player's specimen.
+The server validates player/profile readiness, specimen ownership, own-plot membership, range, shovel eligibility and a one-use, short-lived server confirmation authorization bound to that exact specimen. It revalidates state at commit and durably saves removal through the existing profile writer before confirming success to the client. A stale, replayed or mismatched confirmation is rejected. A failed or ambiguous save does not acknowledge destruction; retry is idempotent. A removed specimen ID is never reused. The client cannot remove another player's specimen.
 
 ## 6. Passive income and effective income tier
 

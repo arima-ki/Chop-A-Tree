@@ -1,8 +1,8 @@
 ---
 title: Field Specification - Stump Extraction and Combat
 tags: [game, field, stump, chopping, combat, theft]
-updated: 2026-12-31
-authority: Master Guide v1.5; Decisions D41-D43, D57, D60-D65
+updated: 2027-01-01
+authority: Master Guide v1.5; Decisions D41-D43, D57, D60-D65, D92
 ---
 
 # Field 04 — Stump Extraction and Combat
@@ -51,7 +51,7 @@ The stump has four server-owned states:
 **Standing → Dropped → Held → Stored**
 
 - One stump may be carried per player.
-- All stump rarities remain stealable.
+- All stump rarities remain stealable. The stump is the only stealable specimen: Branches and planted/growing trees are never stealable, and no combat or plot interaction may transfer them. Other players' plots are state-change protected; any approved visitor inspection is read-only.
 - A stump can have only one valid holder at a time.
 - The server owns holder identity, state transitions, valid drop placement, pickup distance, inventory transfer and expiry.
 - A specimen must move atomically; do not clone it into two inventories.
@@ -75,7 +75,7 @@ Timer behavior:
 - Picking it up stops the timer.
 - Carried time does not count.
 - Every later drop starts a fresh full timer for that category.
-- Bat-hit drops, death, disconnect and out-of-bounds drops use the same timer-start behavior.
+- Bat-hit, death and out-of-bounds drops use the same timer-start behavior. Disconnect is different: a stump held by a disconnecting player is returned to that player's saved inventory, not dropped into the world.
 - On expiry, the stump specimen is destroyed. Its source tree does **not** return.
 - The independent tree-slot vacancy clock is not controlled by the stump and may already have produced a different tree in that same slot under D62.
 
@@ -120,7 +120,7 @@ Historical approved baseline D5 lists a **3-second bat cooldown** and **10 m fli
 
 A counted steal requires a successful bat-hit transfer of a stump that has not yet been delivered to the lobby (D81). Lobby delivery itself is not a steal.
 
-A pickup by itself is not a completed counted theft. Death/disconnect drops are not thefts.
+A pickup by itself is not a completed counted theft. Death drops are not thefts. A disconnect while carrying returns the exact stump to the disconnecting carrier's saved inventory; disconnect is not a world-drop or theft event.
 
 Anti-farming:
 - Each unordered player pair can contribute at most **one counted theft in a rolling 30-minute window**, in either direction.
@@ -139,7 +139,7 @@ When a carrier enters the lobby:
 - the carried stump is removed from the character's carry state;
 - the player does not need another delivery button or prompt.
 
-Delivery does **not** directly award coins. It records the specimen's qualifying-returner provenance, but does not itself unlock the Tree Index; D67/D77 require that same returner to convert the specimen and place its branch in their own plot as a Pre-planted Branch. Species discovery is recorded at that transition, while each distinct mutation discovery is recorded when the mutation is applied during the Pre-planted Branch stage. Watering later closes the mutation window. A player who delivers a stolen specimen may qualify as its returner. First-discovery timestamps are recorded at the relevant server-confirmed event and do not erase when the specimen is later consumed or destroyed.
+Delivery does **not** directly award coins. It records the specimen's qualifying-returner provenance, but does not itself unlock the Tree Index; under D92, the same qualifying returner must convert the specimen, place its Branch in their own plot and water it until it enters Growing and begins passive income. Species discovery is recorded only when the qualifying specimen enters Growing and begins passive income after watering. Mutation discoveries do not count toward the Tree Index. The Index records only the tree's base income multiplier; it excludes size, mutation, totem, paid and temporary/player bonuses. Discovery remains permanent after later shovel removal. A player who delivers a stolen specimen may qualify as its returner. First-discovery timestamps are recorded at the relevant server-confirmed event and do not erase when the specimen is later consumed or destroyed.
 
 ### Lobby Stump Floor-Drop (Reciprocal Exchange) — APPROVED concept (D66); details set by D88 and D89
 
