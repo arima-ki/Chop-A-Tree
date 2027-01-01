@@ -129,9 +129,9 @@ Each plot starts with capacity for **8 trees**. Eight expansions add **4 trees e
 
 These D80 prices replace the pre-D80 D70 schedule that used 125× biome-tier income. D80's 10× tier ratio rescales income-linked prices while preserving the original time-to-afford targets. Expected axe stage is a reference only, not a purchase gate. The eight upgrades total **5,083,338,000 Coins**. Former D70 affordability/payback outputs are historical and are not current model evidence. Purchase handling, coin deduction and UI remain separate implementation work.
 
-## 6A. Ordinary Egg stock and incubation — free personal rewards (D75, D90)
+## 6A. Ordinary Egg stock and incubation — FREE personal rewards (D75, D90)
 
-The six ordinary Egg categories use the existing personal-stock chance system. Under D90, **ordinary Eggs are free**: no Coin price, Robux price, paid restock, paid reroll, paid hatch skip, paid incubator position or paid probability modifier exists. The historical D75 price bands below are retired and must not be configured.
+The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic and Eternal. Under D90, ordinary Eggs are free personal-stock rewards; there is no Coin or Robux price, paid restock, paid reroll, paid skip, paid extra incubator or paid probability modifier. The historical D75 Coin-price bands are retired and must not be configured.
 
 | Egg | Egg tier | Per-player stock chance/hour | Mean wait | Hatch timer |
 |---|---|---:|---:|---:|
@@ -142,24 +142,11 @@ The six ordinary Egg categories use the existing personal-stock chance system. U
 | Mystic | Mythical | 7.5% | 13.33 h | 180 min |
 | Eternal | Secret | 3% | 33.33 h | 360 min |
 
-**Stock contract**
-- Each tier has an independent server-UTC hourly check while the player's saved pending stock for that tier is empty. A success creates exactly one pending unit; at most one pending unit per tier per player.
-- Stock is personal, saved and never expires. Another player's claim does not affect it.
-- After a player claims a stocked Egg into an incubator, that tier becomes eligible again at the next exact UTC-hour checkpoint.
-- First evaluation occurs when personal shop data is initialized. Persist the last evaluated UTC checkpoint. Missed offline checks use 1-(1-p)^n and can create at most one pending unit per tier.
-- Multiple tiers may stock in the same hourly checkpoint. Mean waits are statistical averages, not promises or countdowns.
+Each tier has an independent server-UTC hourly check only while that player's saved stock for the tier is empty. A success grants one pending unit; at most one pending unit per tier per player. Stock is personal, saved and never expires. Another player's claim does not affect it. After a player claims a stocked Egg into an incubator, that tier becomes eligible at the next exact UTC-hour checkpoint. Persist the last evaluated checkpoint; missed offline checks use 1-(1-p)^n and can create at most one pending unit per tier. Multiple tiers may stock in the same checkpoint. Mean waits are statistical averages, not guarantees.
 
-**Free claim and hatch transaction**
-- Each player has three incubator positions, separate from equipped-pet capacity and plot tree capacity.
-- Claim is allowed only when the player has a pending free stock unit, an empty incubator and one reserved pet-inventory slot.
-- The server rolls and durably saves exactly one hatch result when it accepts the incubator claim, consumes the pending stock unit, reserves pet inventory capacity and records server-UTC ReadyAtUnix. This is one idempotent transaction; retries reuse the same saved result.
-- The hatch timer continues offline using server UTC. The result is hidden until the timer completes and the player claims it. A completed Egg never expires and remains in its incubator until claimed.
-- Claim transfers the already-saved pet copy into inventory and frees the incubator position. It never rerolls.
-- No paid timer skip, acceleration, reroll, restock or extra incubator position is permitted.
+A player claims a free stocked Egg only if one of three incubator positions and one reserved pet-inventory slot are available. The server rolls exactly one hatch result, consumes the stock unit, reserves pet capacity and durably saves the result plus server-UTC ReadyAtUnix in one idempotent transaction. The timer continues offline. The result stays hidden until timer completion and player claim; claim transfers the saved pet into inventory and frees the incubator. No reroll.
 
-Display the stock odds and every possible pet/bonus-trait outcome clearly. The displayed odds and server roll must use the same server-owned hatch table. Because the D90 acquisition path contains no Coin or Robux payment for the random outcome, it is a free reward path, not a paid purchase. Any future paid random access, purchase-funded restock/skip/reroll or pet trading proposal requires a new owner decision and a fresh review of current Roblox policy.
-
-D90 also resolves pet inventory/equip progression: 60 owned pet copies including equipped and incubating reservations; duplicate copies remain unique, but only one copy of a species may be equipped at once. Start with 3 equip slots; deterministic Coin upgrades to 4/5/6 cost 19,200 / 288,000 / 2,880,000. Field 13 is the detailed source. Pet assets and Egg Shop interface remain owner/modeler production.
+Display stock odds and all possible hatch/bonus-trait outcomes. The displayed probabilities and server roll must use the same server-owned data. The D90 path has no purchase for a random outcome. Coin Developer Products remain usable only for deterministic purchases and cannot fund Eggs or change any hatch probability. Pet inventory/equip detail is in Field 13. Bloodmoon Egg remains separate and OPEN under D74.
 
 
 ## 7. Tree-income equation and examples
@@ -213,7 +200,7 @@ All time is server UTC. Offline credit is clipped to the 9-quadrillion balance c
 - Avoid trusting any client-supplied balance, amount, price or income number.
 - Paid coin products are treated differently from free rewards: unpaid paid value must be durably preserved by PurchaseId, not discarded. See [[10 Monetization]].
 
-## 10. Deterministic coin-purchase and free Egg-claim request contracts
+## 10. Deterministic Coin-purchase and free Egg-claim request contracts
 
 When a player requests a deterministic Coin purchase, the server:
 1. identifies the requested item in the approved server-owned catalog;
