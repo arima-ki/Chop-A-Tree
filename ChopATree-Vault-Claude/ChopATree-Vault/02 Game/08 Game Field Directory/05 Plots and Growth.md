@@ -97,6 +97,8 @@ Probability(size) = size weight / Total
 
 **D93 additive external-bonus stacking (OWNER-APPROVED):** Additive external-bonus stacking (D93): Branch Luck is the base multiplier. Each external source contributes only its bonus above ×1.00, so `L_final = L_branch × [1 + (L_weather − 1) + (L_pet − 1) + (L_paid − 1) + (L_event − 1)]`. Inactive/unavailable sources contribute ×1.00 (zero added bonus); active paid Luck ×2.00 adds +1.00, so by itself it doubles Branch Luck. Do not multiply the external multipliers together. The server captures and locks the full-precision result at accepted watering and stores it with the single size result. This is a hybrid additive model, not a flat sum of the Branch base and external multipliers. Keep the existing normalized weights `[80, 15 × L_final, 4.5 × L_final, 0.5 × L_final]` and denominator `80 + 20 × L_final`. The Large-or-Gigantic probability approaches 25%, Gigantic approaches 2.5%, and expected size factor approaches ×1.8125 as effective luck grows; these are mathematical bounds, not balance targets.
 
+**D93 worked example (illustrative):** Branch Luck ×7.99, Weather ×1.25, Pet ×1.50, paid Luck ×2.00 and Event ×1.30. External bonus sum = 0.25 + 0.50 + 1.00 + 0.30 = 2.05; the bracket is therefore 1 + 2.05 = 3.05. `L_final = 7.99 × 3.05 = ×24.3695`. Using the unchanged normalized weights gives Small **14.10%**, Medium **64.43%**, Large **19.33%** and Gigantic **2.15%** (rounding may make the displayed total differ slightly from 100%). Expected size factor is approximately **×1.698**. This is a worked formula example, not a target balance or a verified runtime output.
+
 | Luck source at size roll | Chance Large or Gigantic | Expected size factor |
 |---|---:|---:|
 | Branch just placed ×1.10 | 5.39% | ×1.18 |
