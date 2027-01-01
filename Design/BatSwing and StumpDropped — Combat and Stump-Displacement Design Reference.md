@@ -267,7 +267,7 @@ The system must distinguish the drop reason for bookkeeping:
 |---|---|---|
 | Bat hit | Carrier's hit-resolution location, corrected to valid ground | No. Theft increments only when a different player picks it up. |
 | Death | Carrier's location, corrected to valid ground | No |
-| Player disconnect | Last valid carrier position / approved lifecycle fallback | No |
+| Player disconnect | Drop the undelivered Held stump into the world at the last valid carrier position / approved fallback | No |
 | Leaves map / out of bounds | Existing S4 out-of-bounds recovery rule | No |
 
 For a bat-hit drop, if a **different player later picks up** that stump, the stolen counter increases, capped at 3, according to S4. The hit itself does not increment the counter. A pickup by the same former carrier is not a theft. The existing S4 rule also grants a new thief 2 seconds of bat immunity after pickup.
@@ -391,7 +391,8 @@ Tests must be labelled MOCK, STUDIO, or LIVE. A mock pass does not prove real ne
 | Ground placement blocked/invalid | Stump is moved to a valid nearby ground position using S4 fallback |
 | Bat-hit drop then another player picks up | Stolen counter increments once, capped at 3; new thief receives 2 s immunity |
 | Bat-hit drop then same former carrier picks up | Not counted as theft |
-| Death/disconnect drop | Stump drops under S4 lifecycle; not counted as theft |
+| Death drop | Stump drops under S4 lifecycle; not counted as theft |
+| Disconnect drop | Undelivered Held stump drops into the world under D96; not counted as theft |
 | Two attackers target one carrier simultaneously | At most one successful Held → Dropped transition |
 | Repeated/fabricated client drop request | Cannot force a stump state change |
 | Character respawns during ragdoll | Old cleanup does not affect new character |
@@ -454,6 +455,6 @@ The feature may be considered design-complete only when open decisions are resol
 
 ## Change-control note
 
-This is a design and engineering reference, not proof of implementation. The Master Guide v1.4 remains authoritative for the approved 3-second attacker cooldown, 10 m (~35 stud) knockback, minimum 1-second ragdoll, 3-second victim immunity, 2-second thief immunity, any-visible-player targeting inside biomes, line-of-sight validation and the lobby safe zone. Exact attack radius/cone values and the red ring's precise meaning remain open unless confirmed in current Config or by the owner.
+This is a design and engineering reference, not proof of implementation. The Master Guide v1.5 remains authoritative for the approved 3-second attacker cooldown, 10 m (~35 stud) knockback, minimum 1-second ragdoll, 3-second victim immunity, 2-second thief immunity, any-visible-player targeting inside biomes, line-of-sight validation and the lobby safe zone. Exact attack radius/cone values and the red ring's precise meaning remain open unless confirmed in current Config or by the owner.
 
 No Roblox scripts, visual assets, live settings, production data, or published place are changed by adding this document.
