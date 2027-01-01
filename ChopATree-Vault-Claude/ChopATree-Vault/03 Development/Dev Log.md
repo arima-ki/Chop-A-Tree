@@ -1281,7 +1281,7 @@ Each active weather window has five player-level mutation pulses at elapsed minu
 ## Corrected calculations
 
 - Tree of Life's expected baseline modifier at the nine-hour Branch Luck point is ×17.0587 (~1.71M Coins/s at the 100,000 base rate).
-- One Stormbark mutation gives ×68.235 (~6.82M Coins/s), below the cap. One Crimson mutation reaches ×80 (8M Coins/s). The raw 14-type mutation product is ×939.0332 before the complete-modifier cap.
+- Correct per-size capped expectations at nine-hour Branch Luck and no active external D93 size-luck source: Stormbark ×61.3643 (~6.14M Coins/s; 18.63% of rolls cap); Crimson ×74.5071 (~7.45M Coins/s; 74.53% of rolls cap). The raw 14-type mutation product is ×939.0332; it caps at every size.
 - Weather-only D93 probability examples are added to the Master Guide and Field 05. Each set sums to 100% before display rounding.
 
 ## Repository changes and verification boundary
@@ -1295,3 +1295,15 @@ Each active weather window has five player-level mutation pulses at elapsed minu
 ## Remaining validation
 
 Current Rustudio source, server UTC synchronization, event teardown, mutation provider persistence, mutation acquisition frequency, event map/model integration, real player count/uptime patterns and low-end mobile performance remain UNVERIFIED. LIVE owner-run playtesting remains required for event feel and economy pacing.
+# 2027-01-01 — D84 per-size cap expected-payout correction
+
+The D84 formula and ×80 complete-modifier ceiling are correct. A correction was required in the first expected-payout examples in PR #133: the cap must be applied to each specimen's actual rolled-size result before averaging across specimens. Applying the cap after averaging the size multiplier overstates payout whenever only some sizes hit the cap.
+
+At nine-hour Branch Luck, assuming no active external D93 size-luck source at accepted watering:
+- Tree of Life baseline expected modifier: ×17.0587 (~1.71M Coins/s).
+- One Stormbark: per-size factors ×42.50/×63.75/×80/×80; cap probability 18.63%; expected capped modifier ×61.3643 (~6.14M Coins/s).
+- One Crimson: per-size factors ×58.4375/×80/×80/×80; cap probability 74.53%; expected capped modifier ×74.5071 (~7.45M Coins/s).
+- Full 14 mutation types: raw mutation product ×939.0332; all four sizes reach ×80.
+- Woodland cross-biome expected capped factors: Stormbark ×46.8615 (> next-biome typical Mythical ×35); Gilded ×29.8474 (< ×35).
+
+Updated Master Guide, Decisions D84, Conflict C61, Fields 03/07, Economy, tests and balance report on follow-up branch `fix/d84-per-tree-cap-expectancy-2027-01-01`. New tests verify cap-before-averaging and the cross-biome examples. No approved mutation factors or cap values changed. No Luau, Config, profile schema, DataStore, place, asset, live setting or player data changed.
