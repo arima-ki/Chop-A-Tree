@@ -97,9 +97,11 @@ class NonCombatEconomyTests(unittest.TestCase):
                 combinations_checked += 1
         self.assertEqual(combinations_checked, 5376)
 
-    def test_duplicate_mutation_input_is_rejected(self):
-        with self.assertRaises(ValueError):
-            model.tree_multiplier(0, 1.0, ("Gilded", "Gilded"))
+    def test_duplicate_mutation_input_counts_once(self):
+        self.assertEqual(model.tree_multiplier(0, 1.0, ("Gilded", "Gilded")),
+                         model.tree_multiplier(0, 1.0, ("Gilded",)))
+    def test_pet_mutation_product_counts_with_ordinary_mutations(self):
+        self.assertAlmostEqual(model.tree_multiplier(0, 1.0, ("Mossbound",)), 1.10)
 
     def test_unknown_mutation_input_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -140,12 +142,12 @@ class NonCombatEconomyTests(unittest.TestCase):
     def test_paid_coin_pack_that_fits_has_no_remainder(self):
         self.assertEqual(model.split_paid_grant(1_000, 250), (250, 0))
 
-    def test_coin_pack_300_robux_is_the_nine_hour_anchor(self):
-        self.assertEqual(model.coin_pack_grant(322_000, 300), 10_432_800_000)
+    def test_coin_pack_300_robux_is_nine_hours_of_d80_example_income(self):
+        self.assertEqual(model.coin_pack_grant(100_000, 300), 3_240_000_000)
 
     def test_coin_pack_payouts_follow_approved_robux_scaling(self):
-        grants = [model.coin_pack_grant(322_000, price) for price in model.PACKS_ROBUX]
-        self.assertEqual(grants, [1_738_800_000, 3_477_600_000, 10_432_800_000, 17_388_000_000, 34_776_000_000])
+        grants = [model.coin_pack_grant(100_000, price) for price in model.PACKS_ROBUX]
+        self.assertEqual(grants, [540_000_000, 1_080_000_000, 3_240_000_000, 5_400_000_000, 10_800_000_000])
 
     def test_coin_pack_minimum_is_600_coins_per_robux(self):
         grants = [model.coin_pack_grant(0, price) for price in model.PACKS_ROBUX]
@@ -376,10 +378,6 @@ class NonCombatEconomyTests(unittest.TestCase):
         self.assertIn("57 (53–>60)", rendered)
         self.assertNotIn("999", rendered)
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class D81D82RebalanceTests(unittest.TestCase):
     """[D81] Branch Luck curve, paid Luck doubling and [D82] pet balance guards. MOCK (Python model only)."""
 
@@ -406,16 +404,18 @@ class D81D82RebalanceTests(unittest.TestCase):
         self.assertAlmostEqual(gain_1h, 0.224, delta=0.003)
         self.assertAlmostEqual(gain_9h, 0.366, delta=0.003)
 
-    def test_paid_luck_doubles_natural_luck_and_never_drops_below_it(self):
-        for t in (0, 20, 60, 240, 540):
-            natural = model.branch_luck(t)
-            paid = model.paid_luck_effective(natural)
-            self.assertAlmostEqual(paid, natural * 2)
-            self.assertGreater(model.size_factor(paid), model.size_factor(natural))
+    def test_branch_weather_and_pet_size_luck_compete_by_max(self):
+        self.assertEqual(model.effective_size_luck(4.69, 7.0, 3.14), 7.0)
+        self.assertEqual(model.effective_size_luck(11.70, 4.0, 3.14), 11.70)
 
-    def test_paid_luck_rejects_below_one(self):
-        with self.assertRaises(ValueError):
-            model.paid_luck_effective(0.5)
+    def test_pet_size_luck_sources_normalize_size_odds(self):
+        for value in (1.25, 1.40, 1.75, 2.00, 3.14, 7.00, 11.70):
+            self.assertAlmostEqual(sum(model.size_odds(value)), 1.0, places=12)
+
+    def test_branch_wait_value_is_finite_and_never_rewards_waiting_past_horizon(self):
+        self.assertEqual(model.branch_wait_value(60, 60), 0)
+        self.assertGreater(model.branch_wait_value(480, 39), model.branch_wait_value(480, 0))
+        self.assertEqual(model.best_branch_wait_minutes(60), 0)
 
 
 if __name__ == "__main__":

@@ -1,22 +1,31 @@
 #!/usr/bin/env python3
-"""D82 pet passive balance: expected uplift of time-based multiplier passives.
-
-Calculation only (MOCK). Uptime is simulated: each check fires at its interval with
-probability p; a fired buff lasts D minutes and a re-fire refreshes (does not stack).
-Expected uplift = uptime x (multiplier - 1). Active multiplier is capped at 3.00 (D82).
-Same-category pet buffs never multiply (D-Field 13 section 5), so the strongest pet per category sets the effect.
-"""
+"""D90 pet passives balance model. MOCK calculations only; no live Roblox evidence."""
 import random
+import economy_model as model
 
-ACTIVE_CAP = 3.00
-# Target expected uplift per passive by rarity (D82). Secret = each of its two passives.
-TARGET = {"Common": 0.02, "Rare": 0.03, "Legendary": 0.05, "Mythical": 0.06, "Secret": 0.08}
+TIME_PASSIVES = [
+    # (pet, rarity, category, probability, interval_min, duration_min, active multiplier)
+    ("Acorn Mouse", "Common", "income", 0.30, 8, 3, 1.18),
+    ("Rootback Turtle", "Common", "axe", 0.25, 10, 3, 1.27),
+    ("Everbound Guardian", "Common", "axe", 0.20, 14, 3, 1.47),
+    ("Dewdrop Fawn", "Common", "speed", 0.25, 10, 3, 1.27),
+    ("Emberpaw Wolf", "Common", "speed", 0.25, 10, 4, 1.20),
+    ("Verdant Stag", "Legendary", "income", 0.20, 14, 3, 2.16),
+    ("Thunderhorn Elk", "Rare", "speed", 0.20, 12, 4, 1.45),
+    ("Runestone Ram", "Legendary", "axe", 0.20, 14, 4, 1.87),
+    ("Sunscale Drake", "Mythical", "income", 0.15, 20, 4, 3.00),
+    ("Starveil Kitsune", "Legendary", "income", 0.20, 15, 4, 1.94),
+    ("Astral Behemoth", "Legendary", "speed", 0.15, 18, 5, 2.20),
+    ("Elderstone Behemoth", "Secret", "axe", 0.20, 24, 4, 3.00),
+    ("Stormcrest Eagle", "Secret", "speed", 0.20, 24, 6, 2.60),
+    ("Voidbloom Dragon", "Secret", "income", 0.30, 20, 30, 1.20),
+]
 
 def uptime(p, interval, duration, days=20000, seed=7):
-    """Fraction of time a refresh-not-stack buff is active. Minutes as time unit."""
     rng = random.Random(seed)
     horizon = days * 24 * 60
-    end = 0.0; active = 0.0; t = 0.0
+    end = active = 0.0
+    t = 0.0
     while t < horizon:
         if rng.random() < p:
             start = max(t, end)
@@ -27,41 +36,37 @@ def uptime(p, interval, duration, days=20000, seed=7):
         t += interval
     return active / horizon
 
-# (pet, rarity, category, p, interval_min, duration_min, current_multiplier)
-TIME_PASSIVES = [
-    ("Acorn Mouse", "Common", "income", 0.30, 8, 3, 1.15),
-    ("Rootback Turtle", "Common", "axe", 0.25, 10, 3, 1.15),
-    ("Everbound Guardian", "Common", "axe", 0.20, 14, 3, 1.20),
-    ("Dewdrop Fawn", "Common", "speed", 0.25, 10, 3, 1.15),
-    ("Emberpaw Wolf", "Common", "speed", 0.25, 10, 4, 1.15),
-    ("Verdant Stag", "Legendary", "income", 0.20, 14, 3, 1.35),
-    ("Thunderhorn Elk", "Rare", "speed", 0.20, 12, 4, 1.30),
-    ("Runestone Ram", "Legendary", "axe", 0.20, 14, 4, 1.30),
-    ("Ironbark Bear", "Legendary", "cooldown", 0.18, 15, 0, 0.0),  # not multiplicative: skipped
-    ("Sunscale Drake", "Mythical", "income", 0.15, 20, 4, 1.50),
-    ("Starveil Kitsune", "Legendary", "income", 0.20, 15, 4, 1.30),
-    ("Astral Behemoth", "Legendary", "speed", 0.15, 18, 5, 1.35),
-    ("Elderstone Behemoth", "Secret", "axe", 0.20, 24, 4, 1.60),
-    ("Stormcrest Eagle", "Secret", "speed", 0.20, 24, 6, 1.80),
-    ("Voidbloom Dragon", "Secret", "income", 0.30, 20, 30, 3.30),
-]
-
-def balanced(rarity, p, interval, duration):
-    if duration == 0:
+def balanced(rarity, p, interval, duration, seed=7):
+    if duration <= 0:
         return None
-    u = uptime(p, interval, duration)
-    target = TARGET[rarity]
-    m = min(ACTIVE_CAP, 1 + target / u) if u > 0 else ACTIVE_CAP
-    achieved = u * (m - 1)
-    return u, m, achieved
+    u = uptime(p, interval, duration, seed=seed)
+    target = {"Common": 0.02, "Rare": 0.03, "Legendary": 0.05,
+              "Mythical": 0.06, "Secret": 0.08}[rarity]
+    active_multiplier = min(3.0, 1.0 + target / u) if u > 0 else 3.0
+    return u, active_multiplier, u * (active_multiplier - 1.0)
+
+def report():
+    print("| Pet | Rarity | Category | Uptime | Active × | Expected uplift |")
+    print("|---|---|---|---:|---:|---:|")
+    for name, rarity, category, chance, interval, duration, multiplier in TIME_PASSIVES:
+        values = balanced(rarity, chance, interval, duration)
+        if values is None:
+            print(f"| {name} | {rarity} | {category} | — | — | support effect |")
+        else:
+            uptime_value, active, uplift = values
+            print(f"| {name} | {rarity} | {category} | {uptime_value*100:.1f}% | ×{multiplier:.2f} approved / ×{active:.2f} model | {uplift*100:.1f}%")
+    print("\n## D90 Branch-mutation passives (one global check per equipped pet)")
+    print("| Pet rarity | Nine-hour expected applications | Intervals | Chance per check |")
+    print("|---|---:|---:|---:|")
+    for rarity, interval in (("Rare", 15), ("Rare", 18), ("Mythical", 20), ("Mythical", 22),
+                             ("Secret", 30), ("Secret", 20)):
+        print(f"| {rarity} | {model.PET_MUTATION_TARGETS[rarity]:.2f} | {interval} min | {model.pet_mutation_check_probability(rarity, interval)*100:.4f}% |")
+    print("\n## Six-pet mutation team distribution (20,000 seeded MOCK runs, 9 eligible online hours)")
+    print("| Eligible Branches | Expected applications/run | Branches with any pet mutation | Mean pet mutation factor/Branch |")
+    print("|---:|---:|---:|---:|")
+    for count in (1, 8, 40):
+        result = model.pet_mutation_team_simulation(count, runs=20000, seed=7)
+        print(f"| {count} | {result['expected_applications_per_run']:.3f} | {result['share_branches_mutated']*100:.1f}% | ×{result['mean_pet_mutation_factor_per_branch']:.4f} |")
 
 if __name__ == "__main__":
-    print("| Pet | Rarity | Category | Uptime | Current x | Current uplift | New active x | New uplift |")
-    print("|---|---|---|---:|---:|---:|---:|---:|")
-    for name, rarity, cat, p, iv, dur, cur in TIME_PASSIVES:
-        r = balanced(rarity, p, iv, dur)
-        if r is None:
-            print(f"| {name} | {rarity} | {cat} | - | - | - | - | not multiplicative |")
-            continue
-        u, m, a = r
-        print(f"| {name} | {rarity} | {cat} | {u*100:.1f}% | x{cur:.2f} | {u*(cur-1)*100:.1f}% | x{m:.2f} | {a*100:.1f}% |")
+    report()

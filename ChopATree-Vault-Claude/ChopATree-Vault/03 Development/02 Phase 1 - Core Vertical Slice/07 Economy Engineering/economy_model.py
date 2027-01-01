@@ -11,6 +11,7 @@ Source tags used in comments:
   [DELEGATED] finalized design/economy value recorded in Master Guide v1.4 / Decisions;
               this calculation model is not Roblox runtime implementation
   [ASM]       assumption used only by the simulation, never a game value
+  [D90]       delegated pet acquisition/passive rules and their explicit model assumptions
 """
 import itertools, math, random, statistics, sys
 
@@ -79,6 +80,29 @@ OFFLINE_BASE_H = 8
 COIN_CAP = 9_000_000_000_000_000
 PRICE_CAP = 5_000_000_000_000_000
 INCOME_CEILING = 40.0
+COLOSSAL_INCOME_CEILING = 80.0
+COLOSSAL_BASE_MULTIPLIERS = (3.00, 3.25, 3.50, 3.75, 4.00, 4.25)
+CELESTIAL_MULT = 2.50
+PET_MUTATION = {
+    "Mossbound": 1.10, "Rootsong": 1.20, "Aurora Veil": 1.15,
+    "Stoneheart": 1.25, "Tempest Crown": 1.25, "Phoenix Ash": 1.25,
+    "Starlit Bloom": 1.30, "Eclipse Mark": 1.25, "Breathfire": 1.35,
+}
+PET_MUTATION_TARGETS = {"Rare": 0.35, "Mythical": 0.42, "Secret": 0.50}
+PET_MUTATION_TEAM = (
+    ("Mossback Toad", "Rare", "Mossbound", 15),
+    ("Aurora Serpent", "Rare", "Aurora Veil", 18),
+    ("Moonfire Phoenix", "Mythical", "Phoenix Ash", 20),
+    ("Eclipse Sovereign", "Mythical", "Eclipse Mark", 22),
+    ("Worldroot Guardian", "Secret", "Rootsong", 30),
+    ("Voidbloom Dragon", "Secret", "Breathfire", 20),
+)
+PET_INVENTORY_CAP, PET_START_EQUIP, PET_MAX_EQUIP = 60, 3, 6
+PET_EGG_INCUBATOR_SLOTS = 3
+PET_EGG_HATCH_MINUTES = (10, 20, 40, 60, 180, 360)
+PET_EGG_STOCK_CHANCES = (1.00, 0.60, 0.30, 0.15, 0.075, 0.03)
+PET_EQUIP_UPGRADE_PRICES = (19_200, 288_000, 2_880_000)  # D90, 8 starting slots x Common Small income x target time
+PET_TRAIT_CHANCE = {"Common": 0.002, "Rare": 0.005, "Legendary": 0.010, "Mythical": 0.020}
 WEATHER_LUCK = {"Windborne": 1.5, "Gilded": 2.0, "Stormbark": 4.0, "Crimson": 7.0}  # Crimson ×7 is event-owned Bloodmoon weather, not ordinary weather
 SIZES = [("Small", 1.0, 80.0), ("Medium", 1.5, 15.0), ("Large", 2.5, 4.5), ("Gigantic", 5.0, 0.5)]
 TOTEM_BONUS = [0.20, 0.30, 0.45, 0.60, 0.80, 1.00]
@@ -105,7 +129,10 @@ MUTATION = {
     "Crimson":   [4.00, 4.30, 4.60, 4.90, 5.20, 5.50],
     "Notorious": [1.25, 1.30, 1.35, 1.40, 1.45, 1.50],
 }
-CELESTIAL_MULT, COLOSSAL_BASE, COLOSSAL_SIZE = 2.5, 3.0, 5.0    # 3 x 5 x 2.5 = 37.5 [MG anchor]
+# D84/D90: Colossal size is a D77 Branch Luck roll; mutation product uses Secret ordinary
+# mutation values plus fixed pet-mutation values, then the full factor caps at x80.
+# There is no fixed-Gigantic COLOSSAL_SIZE term.
+
 # weather: chance that each one starts on a 5-minute roll; rarest wins a tie
 WEATHER_ROLL_MIN = 5
 BLOODMOON_EVENT_STARTS_PER_HOUR = 1  # [Owner D74] scheduled event starts, not a probability
@@ -122,7 +149,7 @@ TOTEM_MAX_COPIES = 2          # [MG D45] maximum permanent copies per biome tote
 TOTEM_TREES = 6               # [MG D45] maximum matching-tier trees per copy; radius remains unverified
 OFFLINE_EXT_H = {5: 1, 6: 2}  # [MG] greatest owned extension applies; extensions do not add
 PACK_MIN_PER_ROBUX = 600     # [MG D52] minimum coin grant per Robux
-PACK_EXAMPLE_INCOME_PER_S = 322_000
+PACK_EXAMPLE_INCOME_PER_S = 100_000  # Tier 6 Common Small reference after D80; illustration only
 GOAL_DAILY_MIN, GOAL_DAILY_COUNT, GOAL_WEEKLY_MIN = 10, 3, 60
 INDEX_MILESTONES = (25, 50, 75, 100)
 INDEX_REWARD_MIN = {25: 30, 50: 60, 75: 120, 100: 240}  # [MG D46]
@@ -192,31 +219,56 @@ def rarity_chop_extra_seconds(tree_tier, axe_tier, rarity_index):
         raise ValueError("extra chop time must remain finite")
     return extra
 
-def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0):
+def mutation_product(mutations, rarity_i):
+    """Distinct ordinary and pet mutation types multiply once; duplicate types count once."""
+    if isinstance(rarity_i, bool) or not isinstance(rarity_i, int) or not 0 <= rarity_i < len(RARITY):
+        raise ValueError("rarity index must be an integer from 0 to 5")
+    if not isinstance(mutations, (tuple, list)):
+        raise ValueError("mutations must be a tuple or list of names")
+    names = tuple(mutations)
+    if any(not isinstance(name, str) or (name not in MUTATION and name not in PET_MUTATION) for name in names):
+        raise ValueError("unknown mutation name")
+    product = 1.0
+    for name in set(names):
+        product *= MUTATION[name][rarity_i] if name in MUTATION else PET_MUTATION[name]
+    if not math.isfinite(product):
+        raise ValueError("mutation product must remain finite")
+    return product
+
+def strongest_pet_modifier(values):
+    """Pet buffs in the same stat category use the strongest active source, never multiply."""
+    if not isinstance(values, (tuple, list)):
+        raise ValueError("pet modifiers must be a tuple or list")
+    checked = [1.0]
+    for value in values:
+        value = _finite_nonnegative(value, "pet modifier")
+        if value < 1.0:
+            raise ValueError("pet modifier must be at least 1")
+        checked.append(value)
+    return max(checked)
+
+def tree_multiplier(rarity_i, size_m, mutations=(), totem_bonus=0.0, pet_income_multiplier=1.0):
     if isinstance(rarity_i, bool) or not isinstance(rarity_i, int) or not 0 <= rarity_i < len(RARITY):
         raise ValueError("rarity index must be an integer from 0 to 5")
     size_m = _finite_nonnegative(size_m, "size multiplier")
     if size_m <= 0:
         raise ValueError("size multiplier must be positive")
     totem_bonus = _finite_nonnegative(totem_bonus, "totem bonus")
-    if not isinstance(mutations, (tuple, list)):
-        raise ValueError("mutations must be a tuple or list of names")
-    names = tuple(mutations)
-    if any(not isinstance(name, str) or name not in MUTATION for name in names):
-        raise ValueError("unknown mutation name")
-    if len(names) != len(set(names)):
-        raise ValueError("D49 allows each distinct mutation type only once per specimen")
-    m = RARITY[rarity_i][2] * size_m
-    for name in names:
-        m *= MUTATION[name][rarity_i]
-    combined = m * (1 + totem_bonus)
+    pet_income_multiplier = _finite_nonnegative(pet_income_multiplier, "pet income multiplier")
+    if pet_income_multiplier <= 0:
+        raise ValueError("pet income multiplier must be positive")
+    combined = RARITY[rarity_i][2] * size_m * mutation_product(mutations, rarity_i)
+    combined *= (1 + totem_bonus) * pet_income_multiplier
     if not math.isfinite(combined):
         raise ValueError("combined multiplier must remain finite")
     return min(INCOME_CEILING, combined)
 
-def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0, *, gated=True):
+def tree_income(tree_t, owner_axe, rarity_i, size_m, mutations=(), totem_bonus=0.0,
+                *, gated=True, pet_income_multiplier=1.0):
     income_tier = paying_tier(tree_t, owner_axe) if gated else _tier(tree_t, "tree tier")
-    return base_rate(income_tier) * tree_multiplier(rarity_i, size_m, mutations, totem_bonus)
+    return base_rate(income_tier) * tree_multiplier(
+        rarity_i, size_m, mutations, totem_bonus, pet_income_multiplier
+    )
 
 # [D81] Branch Luck curve: a smooth, diminishing climb from x1.10 toward a ceiling of x12.00.
 # T = active-equivalent minutes (A + 0.30 x min(O, 480), capped at 540, see Field 05).
@@ -233,11 +285,112 @@ def branch_luck(active_minutes):
     value = BRANCH_LUCK_START + BRANCH_LUCK_RANGE * (1 - math.exp(-t / BRANCH_LUCK_TIME_CONSTANT_MIN))
     return min(value, BRANCH_LUCK_CAP)
 
-def paid_luck_effective(branch_luck_value, paid_multiplier=2.0):
-    """[D81] Paid Luck x2 doubles the natural Branch Luck while active; it does not replace it."""
-    if isinstance(branch_luck_value, bool) or not isinstance(branch_luck_value, (int, float)) or not math.isfinite(branch_luck_value) or branch_luck_value < 1:
-        raise ValueError("branch_luck_value must be finite and at least 1")
-    return min(branch_luck_value * paid_multiplier, BRANCH_LUCK_CAP * paid_multiplier)
+def effective_size_luck(branch_luck_value, weather_luck=1.0, pet_luck=1.0):
+    """D90: Branch, weather and pet size-luck compete by maximum; no paid luck source."""
+    values = []
+    for value, label in ((branch_luck_value, "Branch Luck"),
+                         (weather_luck, "weather luck"),
+                         (pet_luck, "pet size luck")):
+        value = _finite_nonnegative(value, label)
+        if value < 1.0:
+            raise ValueError(f"{label} must be at least 1")
+        values.append(value)
+    return max(values)
+
+def pet_mutation_check_probability(rarity, interval_minutes):
+    """D90: one global pet check; target expected successful applications per 9 eligible online hours."""
+    if rarity not in PET_MUTATION_TARGETS:
+        raise ValueError("pet mutation rarity must be Rare, Mythical or Secret")
+    if isinstance(interval_minutes, bool) or not isinstance(interval_minutes, int) or interval_minutes <= 0 or interval_minutes > 540:
+        raise ValueError("pet mutation interval must be a positive whole number of minutes up to 540")
+    checks = 540 // interval_minutes
+    if checks <= 0:
+        raise ValueError("interval must permit at least one check in nine eligible hours")
+    return PET_MUTATION_TARGETS[rarity] / checks
+
+def pet_mutation_team_simulation(branch_count=8, runs=20000, hours=9, seed=7, team=PET_MUTATION_TEAM):
+    """MOCK D90 model: one global check per pet per interval; distribute proc to least-mutated eligible Branch."""
+    if isinstance(branch_count, bool) or not isinstance(branch_count, int) or branch_count < 1 or branch_count > 40:
+        raise ValueError("branch_count must be an integer from 1 to 40")
+    if isinstance(runs, bool) or not isinstance(runs, int) or runs < 1:
+        raise ValueError("runs must be a positive integer")
+    hours = _finite_nonnegative(hours, "eligible online hours")
+    if hours > 9:
+        raise ValueError("simulation window cannot exceed nine eligible online hours")
+    rng = random.Random(seed)
+    branch_factors, total_apps, mutated_branches = [], 0, 0
+    for _ in range(runs):
+        applied = [set() for _ in range(branch_count)]
+        horizon = int(hours * 60)
+        for _, rarity, mutation, interval in team:
+            chance = pet_mutation_check_probability(rarity, interval)
+            for minute in range(interval, horizon + 1, interval):
+                eligible = [i for i, kinds in enumerate(applied) if mutation not in kinds]
+                if not eligible:
+                    continue
+                if rng.random() >= chance:
+                    continue
+                target = min(eligible, key=lambda i: (len(kinds_pet(kinds, PET_MUTATION)), i))
+                applied[target].add(mutation)
+                total_apps += 1
+        for kinds in applied:
+            factor = 1.0
+            for name in kinds:
+                factor *= PET_MUTATION[name]
+            branch_factors.append(factor)
+            if kinds:
+                mutated_branches += 1
+    total_branches = runs * branch_count
+    return {
+        "branch_count": branch_count, "runs": runs, "hours": hours,
+        "expected_applications_per_run": total_apps / runs,
+        "share_branches_mutated": mutated_branches / total_branches,
+        "mean_pet_mutation_factor_per_branch": sum(branch_factors) / total_branches,
+        "mean_total_branch_factor_sum": sum(branch_factors) / runs,
+    }
+
+def kinds_pet(kinds, factors):
+    return tuple(name for name in kinds if name in factors)
+
+def branch_wait_value(horizon_minutes, wait_minutes):
+    """Single-Branch illustration: future income time multiplied by expected size factor."""
+    horizon_minutes = _finite_nonnegative(horizon_minutes, "income horizon")
+    wait_minutes = _finite_nonnegative(wait_minutes, "wait time")
+    if wait_minutes > horizon_minutes:
+        return 0.0
+    return (horizon_minutes - wait_minutes) * size_factor(branch_luck(wait_minutes))
+
+def best_branch_wait_minutes(horizon_minutes):
+    """Illustrative discrete search; excludes concurrent activities and income beyond the horizon."""
+    horizon_minutes = _finite_nonnegative(horizon_minutes, "income horizon")
+    limit = int(min(540, horizon_minutes))
+    values = [(branch_wait_value(horizon_minutes, minute), minute) for minute in range(limit + 1)]
+    best_value = max(row[0] for row in values)
+    return min(minute for value, minute in values if abs(value - best_value) < 1e-9)
+
+def colossal_mutation_product(mutations):
+    """D84/D90: ordinary mutations use their Secret column; pet mutations use fixed factors."""
+    return mutation_product(mutations, 5)
+
+def colossal_factor(home_tier, size_luck, mutations=(), pet_income_multiplier=1.0):
+    """Total Colossal modifier before the home-biome Common Small base rate; capped at x80."""
+    home_tier = _tier(home_tier, "Colossal home tier")
+    size_luck = _finite_nonnegative(size_luck, "Colossal Branch Luck")
+    if size_luck < 1.0:
+        raise ValueError("Colossal Branch Luck must be at least 1")
+    pet_income_multiplier = _finite_nonnegative(pet_income_multiplier, "Colossal pet income multiplier")
+    if pet_income_multiplier <= 0:
+        raise ValueError("Colossal pet income multiplier must be positive")
+    value = (COLOSSAL_BASE_MULTIPLIERS[home_tier - 1] * CELESTIAL_MULT
+             * size_factor(size_luck) * colossal_mutation_product(mutations)
+             * pet_income_multiplier)
+    if not math.isfinite(value):
+        raise ValueError("Colossal modifier must remain finite")
+    return min(COLOSSAL_INCOME_CEILING, value)
+
+def colossal_income_per_second(home_tier, size_luck, mutations=(), pet_income_multiplier=1.0):
+    home_tier = _tier(home_tier, "Colossal home tier")
+    return base_rate(home_tier) * colossal_factor(home_tier, size_luck, mutations, pet_income_multiplier)
 
 def size_odds(luck=1.0):
     luck = _finite_nonnegative(luck, "size luck")
@@ -269,13 +422,17 @@ def carry_speed(level, sp, stump_tier):
     _tier(stump_tier, "stump tier")
     return walk_speed(level, sp) * (1 - CARRY_SLOW_PER_TIER * stump_tier)
 
-def haul_points(level, paid_mult=1):
+def haul_points(level, paid_mult=1, pet_mult=1.0):
     if isinstance(level, bool) or not isinstance(level, int) or not 0 <= level < len(SPEED):
         raise ValueError("speed level must be an integer from 0 to 6")
     paid_mult = _finite_nonnegative(paid_mult, "paid speed multiplier")
+    pet_mult = _finite_nonnegative(pet_mult, "pet speed multiplier")
     if paid_mult not in (1, 2, 4, 6, 8):
         raise ValueError("paid speed multiplier must be 1, 2, 4, 6 or 8")
-    points = SPEED[level][1] * paid_mult
+    if pet_mult < 1:
+        raise ValueError("pet speed multiplier must be at least 1")
+    # D90: paid Speed and pet Speed are competing sources; strongest wins, they do not multiply.
+    points = SPEED[level][1] * max(paid_mult, pet_mult)
     if not math.isfinite(points):
         raise ValueError("haul points must remain finite")
     return points
@@ -543,8 +700,8 @@ def run_checks():
     check(f"{combos:,} multiplier combinations never exceed x40", worst <= INCOME_CEILING)
     check("x40 cap applies after the totem modifier",
           tree_multiplier(5, 5.0, (), 0.0) == 25.0 and tree_multiplier(5, 5.0, (), 1.0) == 40.0)
-    check("D49 duplicate mutation type is rejected",
-          rejects(tree_multiplier, 0, 1.0, ("Gilded", "Gilded")))
+    check("D49 duplicate mutation type counts once",
+          tree_multiplier(0, 1.0, ("Gilded", "Gilded")) == tree_multiplier(0, 1.0, ("Gilded",)))
     check("explicit ungated comparison uses actual tree biome tier",
           plot_income([(3, 0, 1.0, ())], 1, [0] * 7, gated=False) == base_rate(3))
     check("D58 rarity HP increases chop time before specimen delivery",
@@ -578,7 +735,10 @@ def run_checks():
     check("NaN coin amount is rejected", rejects(add_coins, 100, math.nan))
     check("infinite offline income is rejected", rejects(offline_coins, math.inf, 3600))
     check("negative time away pays zero", offline_coins(100, -5) == 0)
-    check("Colossal specimen equals the approved x37.5", COLOSSAL_BASE * COLOSSAL_SIZE * CELESTIAL_MULT == 37.5)
+    check("D84 Tree of Life expected Colossal factor uses the D77 size roll", abs(colossal_factor(6, branch_luck(0)) - 12.487) < 0.002)
+    check("D84 Tree of Life reaches its nine-hour expected factor", abs(colossal_factor(6, branch_luck(540)) - 17.059) < 0.002)
+    check("Colossal mutation product uses Secret-column values and pet mutation factors", abs(colossal_factor(1, 11.70, ("Stormbark", "Breathfire")) - 80.0) < 1e-9)
+    check("Colossal income is based on home-biome Common Small rate", colossal_income_per_second(6, 11.70) > colossal_income_per_second(5, 11.70))
     check("mutation multipliers stack multiplicatively",
           tree_multiplier(0, 1.0, ("Windborne", "Gilded")) == 3.0)
     check("Bloodmoon is excluded from ordinary weather", all(name != "Crimson" for name, _ in WEATHER))
@@ -604,10 +764,15 @@ def run_checks():
     check("Colossal eligibility uses the finalized 10% threshold",
           colossal_coins(100, 3, 9, 50, 100) == 0 and colossal_coins(100, 3, 10, 50, 100) > 0)
     check("paid Speed multiplies points per haul only", haul_points(3, 8) == 96 and haul_points(3, 1) == 12)
+    check("pet and paid Speed use strongest source only", haul_points(3, 2, 2.6) == haul_points(3, 1, 2.6))
     check("unsupported paid Speed multipliers are rejected", rejects(haul_points, 3, 3))
-    check("D52 300 Robux equals 9 income-hours", coin_pack_grant(322_000, 300) == 10_432_800_000)
+    check("D90 size-luck sources use max only", effective_size_luck(4.69, 7.0, 3.14) == 7.0)
+    check("D90 pet mutation proc rate matches nine-hour target", abs(pet_mutation_check_probability("Rare", 15) * 36 - 0.35) < 1e-12)
+    check("D90 pet equip upgrade total is D80-recalculated", sum(PET_EQUIP_UPGRADE_PRICES) == 3_187_200)
+    check("D90 pet capacity and incubator limits are bounded", PET_MAX_EQUIP == 6 and PET_INVENTORY_CAP == 60 and PET_EGG_INCUBATOR_SLOTS == 3)
+    check("D52 300 Robux equals 9 income-hours at the D80 Tier 6 Common Small example", coin_pack_grant(100_000, 300) == 3_240_000_000)
     check("D52 payout minimum is 600 coins per Robux", coin_pack_grant(0, 100) == 60_000)
-    check("D52 pack payouts scale by price at 322,000 coins/s", [coin_pack_grant(322_000, r) for r in PACKS_ROBUX] == [1_738_800_000, 3_477_600_000, 10_432_800_000, 17_388_000_000, 34_776_000_000])
+    check("D52 pack payouts use the D80 100,000 coins/s illustration", [coin_pack_grant(100_000, r) for r in PACKS_ROBUX] == [540_000_000, 1_080_000_000, 3_240_000_000, 5_400_000_000, 10_800_000_000])
     check("D43 contributor threshold rounds upward", tree_contribution_threshold(101) == 11)
     check("D43 connected highest-damage contributor wins, then earliest threshold sequence", stump_award_winner([("A", 60, 2, True), ("B", 60, 1, True), ("C", 100, 0, False)], 100) == "B")
     check("D46 Index milestone helper uses 30/60/120/240 reward minutes", index_reward_coins(25, 0, 3) == reward_coins(30, 0, 3))
