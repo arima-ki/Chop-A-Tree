@@ -1195,7 +1195,7 @@ Resolve the mutation-income stacking method and record the owner clarifications 
 ## Files changed
 - Master Guide v1.5.
 - Decisions.md (D94; D49 stacking method marked superseded; historical D77 mutation Index trigger marked superseded by D92).
-- Field 03, 05, 07, 08, 09, 13 and 15.
+- Field 03, 04, 05, 07, 08, 09, 13 and 15.
 - `economy_model.py` and `test_economy_noncombat.py` (offline calculator only).
 - Added `D94 Additive Mutation Income Stacking 2027-01-01.md` in Economy Engineering.
 
