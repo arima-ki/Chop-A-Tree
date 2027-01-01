@@ -297,6 +297,29 @@ def effective_size_luck(branch_luck_value, weather_luck=1.0, pet_luck=1.0):
         values.append(value)
     return max(values)
 
+def bonus_trait_outcomes(rarity, eligible_traits):
+    """D90: one compatible bonus trait is chosen uniformly after the rarity's hatch check."""
+    if rarity not in ("Common", "Rare", "Legendary", "Mythical", "Secret"):
+        raise ValueError("unknown pet rarity")
+    if rarity == "Secret":
+        return {None: 1.0}
+    if not isinstance(eligible_traits, (tuple, list)) or any(
+        trait not in ("Quickened", "Focused", "Resonant", "Lasting") for trait in eligible_traits
+    ):
+        raise ValueError("eligible_traits must contain compatible trait names")
+    traits = tuple(dict.fromkeys(eligible_traits))
+    if not traits:
+        return {None: 1.0}
+    chance = PET_TRAIT_CHANCE[rarity]
+    result = {None: 1.0 - chance}
+    each = chance / len(traits)
+    for trait in traits:
+        result[trait] = each
+    return result
+
+def pet_equip_upgrade_total():
+    return sum(PET_EQUIP_UPGRADE_PRICES)
+
 def pet_mutation_check_probability(rarity, interval_minutes):
     """D90: one global pet check; target expected successful applications per 9 eligible online hours."""
     if rarity not in PET_MUTATION_TARGETS:
@@ -358,7 +381,7 @@ def branch_wait_value(horizon_minutes, wait_minutes):
     wait_minutes = _finite_nonnegative(wait_minutes, "wait time")
     if wait_minutes > horizon_minutes:
         return 0.0
-    return (horizon_minutes - wait_minutes) * size_factor(branch_luck(wait_minutes))
+    return (horizon_minutes - wait_minutes) * size_factor(branch_luck(min(540.0, wait_minutes)))
 
 def best_branch_wait_minutes(horizon_minutes):
     """Illustrative discrete search; excludes concurrent activities and income beyond the horizon."""
