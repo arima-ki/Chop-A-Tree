@@ -10,37 +10,36 @@ authority: Master Guide v1.5; Decisions D39-D40, D74-D77 and D80-D82; owner-appr
 > [!important] Current status
 > The six ordinary Egg Shop categories, personal hourly stock chances, all 30 ordinary pets, hatch distributions, signature passives and bonus-trait design are **APPROVED by D75**. D80 supersedes D75's numerical egg price bands pending recalculation under the 10× tier-income model. D77 finalizes Branch Luck and confirms that size is rolled once when the Watering Pot action is accepted. Pet size-luck passives use the highest-source-only rule alongside Branch Luck; pet mutation passives may target only live-server Pre-planted Branches and cannot mutate Growing trees. Exact target-selection priority among multiple eligible branches remains OPEN. This is design approval only; it does not prove the shop UI, assets, pet models, passive service, save schema, Config or runtime behavior are implemented or verified. The Bloodmoon Egg remains separate under D74.
 
-## 1. Ordinary Egg Shop catalogue, prices and restock
+## 1. Free ordinary Egg stock and incubation (D75, D90)
 
-The Egg Shop uses the existing **Coins** balance. No second currency, token, gem balance or egg-only wallet is created.
+The six ordinary Egg categories remain: Wild, Enchanted, Ancient, Primal, Mystic and Eternal. **Every ordinary Egg is a free personal-stock reward.** No Coin price, Robux price, paid restock, paid reroll, paid slot, paid hatch skip or paid probability modifier exists. The same Coins wallet remains; no egg-only currency is added.
 
-| Egg | Egg tier | Historical D75 price band (superseded by D80; Coins) | Per-player stock chance per eligible hour | Mean wait while eligible |
+| Egg | Egg tier | Per-player stock chance per eligible UTC hour | Mean wait while eligible | Hatch timer |
 |---|---|---:|---:|---:|
-| Wild | Common | 600–1,800 | 100% | 1 hour |
-| Enchanted | Uncommon | 75,000–225,000 | 60% | 1.67 hours |
-| Ancient | Rare | 9,375,000–28,125,000 | 30% | 3.33 hours |
-| Primal | Legendary | 1,171,875,000–3,515,625,000 | 15% | 6.67 hours |
-| Mystic | Mythical | 146,484,375,000–439,453,125,000 | 7.5% | 13.33 hours |
-| Eternal | Secret | 18,310,546,875,000–54,931,640,625,000 | 3% | 33.33 hours |
+| Wild | Common | 100% | 1.00 h | 10 min |
+| Enchanted | Uncommon | 60% | 1.67 h | 20 min |
+| Ancient | Rare | 30% | 3.33 h | 40 min |
+| Primal | Legendary | 15% | 6.67 h | 60 min |
+| Mystic | Mythical | 7.5% | 13.33 h | 180 min |
+| Eternal | Secret | 3% | 33.33 h | 360 min |
 
-**Historical D75 price calculation — superseded by D80.** The egg tier maps to its corresponding biome/tree tier (t=1..6). Common Small reference income remains `R(t)=10^(t-1)` Coins per second under D80. D75's 10–30-minute method is retained as the pricing basis, but the old numeric bands below are not current approved prices and must be recalculated:
-- Minimum = `R(t) × 60 × 10`.
-- Maximum = `R(t) × 60 × 30`.
+**Personal stock rules**
+- Each egg tier has an independent per-player chance at each eligible server-UTC hourly checkpoint. Chances do not sum to 100%; multiple tiers may stock in the same checkpoint.
+- A check runs only while that player's saved pending stock for the tier is empty. A success creates exactly one stock unit; at most one pending unit per tier.
+- Stock is personal and saved; another player's claim does not affect it. Stock never expires.
+- After a player claims a stock unit into an incubator, that tier next becomes eligible at the next exact UTC-hour checkpoint.
+- The first evaluation occurs when the player's personal shop state is initialized. Persist the last evaluated UTC checkpoint.
+- For n missed eligible hourly checkpoints while offline and with no pending stock, chance is 1-(1-p)^n; a successful catch-up creates at most one pending unit for that tier.
+- Mean waits are statistical averages, not promises or countdowns.
 
-The former D75 numerical price bands are superseded by D80. Recalculate the six bands under the post-D80 economy and select one fixed purchase price per band before enabling purchases. A player's price must not randomly change between visits.
+**Claim and incubation transaction**
+- Three incubator positions are available per player, separate from equipped-pet capacity and tree-plot capacity.
+- A free stocked Egg can be claimed only when an incubator position and one reserved pet-inventory slot are both available.
+- On the first accepted claim, the server reserves one of the 60 pet-inventory slots, selects and durably saves exactly one hatch result, records a server-UTC ReadyAtUnix timestamp, consumes the pending stock unit and starts the hatch timer. This is one idempotent transaction. A retry reuses the same stored result.
+- The result is not exposed until the timer completes and the player claims it. The Egg does not expire, and the completed position remains occupied until claimed.
+- Offline time counts toward the hatch timer using server UTC. Client clocks never determine readiness.
+- No paid timer skip, acceleration, reroll or restock is permitted.
 
-**Restock contract.**
-- Each egg tier has an independent per-player probability roll at each eligible hourly check. The chances do not sum to 100%; multiple tiers may stock in the same check.
-- A check runs only while that player's saved stock for the tier is empty. A successful check grants exactly one stock unit. Each player can hold at most one pending stock unit per egg tier.
-- Stock is personal and saved, not shared across a server. Another player's purchase does not affect it.
-- Stock never expires or disappears at a later hourly check. It remains until that player buys it.
-- After purchase, that tier next becomes eligible at the next exact UTC-hour checkpoint, not again in the same check.
-- The first evaluation occurs when the player's personal shop data is initialized. Later checks use server UTC checkpoints. Client clocks and server hopping cannot create extra rolls.
-- For (n) missed eligible hourly checks while a player is offline and that tier has no pending stock, the equivalent cumulative chance is `1-(1-p)^n`. A successful catch-up creates at most one unit for that tier, not one unit per missed hour. Persist the last evaluated UTC hour.
-- Stock odds and pet hatch odds are separate. Both must be disclosed before Coins are spent.
-- No paid restock, paid reroll, paid extra stock slot or Robux-based stock boost is approved.
-
-Mean waits are statistical averages, not deadlines or guarantees. This model avoids disappearing stock, countdown pressure and first-come-first-served competition.
 
 ## 2. Pet rarity and hatch odds
 
@@ -62,10 +61,10 @@ Each rarity maps to the single pet of that rarity for the same egg in §3. These
 | Egg | Pet | Rarity | Signature passive(s) | Success chance / check interval | Approved effect |
 |---|---|---|---|---|---|
 | Wild | Acorn Mouse | Common | Pocket Harvest | 30% / 8 min | Tree passive coin income ×1.18 for 3 min. |
-| Wild | Mossback Toad | Rare | Mossbound Mark | 8% / 15 min | Applies Mossbound ×1.10 to one eligible Pre-planted Branch. |
+| Wild | Mossback Toad | Rare | Mossbound Mark | 0.9722% / 15 min | Applies Mossbound ×1.10 to one eligible Pre-planted Branch. |
 | Wild | Verdant Stag | Legendary | Canopy Dividend | 20% / 14 min | Tree passive coin income ×2.16 for 3 min. |
 | Wild | Elderbloom Owl | Mythical | Oracle's Nudge | 20% / 18 min | Adds +8 percentage points to one other equipped pet's next passive check. |
-| Wild | Worldroot Guardian | Secret | Worldroot's Favor; Rootsong | 25% / 24 min; 4% / 30 min | First: ×2.00 size luck on next eligible watering/size roll. Second: applies Rootsong ×1.20 to one eligible Pre-planted Branch. |
+| Wild | Worldroot Guardian | Secret | Worldroot's Favor; Rootsong | 25% / 24 min; 2.7778% / 30 min | First: ×2.00 size luck on next eligible watering/size roll. Second: applies Rootsong ×1.20 to one eligible Pre-planted Branch. |
 | Enchanted | Dewdrop Fawn | Common | Dewdash | 25% / 10 min | Speed Points per completed 1-second haul ×1.27 for 3 min; no direct WalkSpeed change. |
 | Enchanted | Moonpetal Moth | Rare | Moonlit Seed | 18% / 12 min | ×1.40 size luck on next eligible watering/size roll. |
 | Enchanted | Glowcap Fox | Legendary | Glowlink | 25% / 14 min | Adds +6 percentage points to one other equipped pet's next passive check. |
@@ -75,24 +74,24 @@ Each rarity maps to the single pet of that rarity for the same egg in §3. These
 | Ancient | Amber Lynx | Rare | Keen Instinct | 20% / 12 min | Adds +8 percentage points to one other equipped pet's next passive check. |
 | Ancient | Runestone Ram | Legendary | Runic Force | 20% / 14 min | Axe damage against trees ×1.87 for 4 min; no bat/player-combat effect. |
 | Ancient | Fossil Crown Stag | Mythical | Primordial Measure | 15% / 20 min | ×1.75 size luck on next eligible watering/size roll. |
-| Ancient | Elderstone Behemoth | Secret | Bedrock Breaker; Stoneheart | 20% / 24 min; 4% / 30 min | First: axe tree-damage ×3.00 for 4 min. Second: applies Stoneheart ×1.25 to one eligible Pre-planted Branch. |
+| Ancient | Elderstone Behemoth | Secret | Bedrock Breaker; Stoneheart | 20% / 24 min; 2.7778% / 30 min | First: axe tree-damage ×3.00 for 4 min. Second: applies Stoneheart ×1.25 to one eligible Pre-planted Branch. |
 | Primal | Emberpaw Wolf | Common | Pack Momentum | 25% / 10 min | Speed Points per completed 1-second haul ×1.20 for 4 min. |
 | Primal | Thunderhorn Elk | Rare | Thunderstride | 20% / 12 min | Speed Points per completed 1-second haul ×1.45 for 4 min. |
 | Primal | Ironbark Bear | Legendary | Ironbound | 18% / 15 min | Reduces one other equipped pet's remaining cooldown by 25%, respecting the 50% floor. |
 | Primal | Sunscale Drake | Mythical | Solar Pulse | 15% / 20 min | Tree passive coin income ×3.00 for 4 min. |
-| Primal | Stormcrest Eagle | Secret | Tempest Flight; Tempest Crown | 20% / 24 min; 4% / 30 min | First: Speed Points per completed 1-second haul ×2.60 for 6 min. Second: applies Tempest Crown ×1.25 to one eligible Pre-planted Branch. |
+| Primal | Stormcrest Eagle | Secret | Tempest Flight; Tempest Crown | 20% / 24 min; 2.7778% / 30 min | First: Speed Points per completed 1-second haul ×2.60 for 6 min. Second: applies Tempest Crown ×1.25 to one eligible Pre-planted Branch. |
 | Mystic | Dreamroot Dryad | Common | Dreamseed | 20% / 12 min | ×1.25 size luck on next eligible watering/size roll. |
-| Mystic | Aurora Serpent | Rare | Aurora Veil | 10% / 18 min | Applies Aurora Veil ×1.15 to one eligible Pre-planted Branch. |
+| Mystic | Aurora Serpent | Rare | Aurora Veil | 1.1667% / 18 min | Applies Aurora Veil ×1.15 to one eligible Pre-planted Branch. |
 | Mystic | Starveil Kitsune | Legendary | Foxfire Fortune | 20% / 15 min | Tree passive coin income ×1.94 for 4 min. |
-| Mystic | Moonfire Phoenix | Mythical | Phoenix Ash | 7% / 20 min | Applies Phoenix Ash ×1.25 to one eligible Pre-planted Branch. |
-| Mystic | Celestial Kirin | Secret | Celestial Measure; Starlit Bloom | 20% / 25 min; 4% / 30 min | First: ×3.14 size luck on next eligible watering/size roll. Second: applies Starlit Bloom ×1.30 to one eligible Pre-planted Branch. |
+| Mystic | Moonfire Phoenix | Mythical | Phoenix Ash | 1.5556% / 20 min | Applies Phoenix Ash ×1.25 to one eligible Pre-planted Branch. |
+| Mystic | Celestial Kirin | Mythical | Celestial Measure; Starlit Bloom | 20% / 25 min; 2.3333% / 30 min | First: ×3.14 size luck on next eligible watering/size roll. Second: applies Starlit Bloom ×1.30 to one eligible Pre-planted Branch. |
 | Eternal | Everbound Guardian | Common | Steadfast Guard | 20% / 14 min | Axe tree-damage ×1.47 for 3 min; no bat/player-combat effect. |
 | Eternal | Chrono Wyrm | Rare | Chrono Thread | 20% / 14 min | Reduces one other equipped pet's remaining cooldown by 20%, respecting the 50% floor. |
 | Eternal | Astral Behemoth | Legendary | Astral Momentum | 15% / 18 min | Speed Points per completed 1-second haul ×2.20 for 5 min. |
-| Eternal | Eclipse Sovereign | Mythical | Eclipse Mark | 8% / 22 min | Applies Eclipse Mark ×1.25 to one eligible Pre-planted Branch. |
-| Eternal | Voidbloom Dragon | Secret | Breath of Fortune; Breathfire | 30% / 20 min; 2.3% / 20 min | First: tree passive coin income ×1.20 total for 30 min (D82). Second: applies Breathfire ×1.35 to one eligible Pre-planted Branch. |
+| Eternal | Eclipse Sovereign | Mythical | Eclipse Mark | 1.7500% / 22 min | Applies Eclipse Mark ×1.25 to one eligible Pre-planted Branch. |
+| Eternal | Voidbloom Dragon | Secret | Breath of Fortune; Breathfire | 30% / 20 min; 1.8519% / 20 min | First: tree passive coin income ×1.20 total for 30 min (D82). Second: applies Breathfire ×1.35 to one eligible Pre-planted Branch. |
 
-## 4. Bonus traits and two-passive outcomes
+## 4. Bonus traits and two-passive outcomes (D75, finalized D90)
 
 Secret pets are guaranteed exactly their two named signature passives. They do not roll a bonus trait and cannot receive a third passive. Each non-Secret pet makes one separate bonus-trait check at hatch; a success grants exactly one compatible support trait.
 
@@ -106,12 +105,19 @@ Secret pets are guaranteed exactly their two named signature passives. They do n
 
 There is no Uncommon pet outcome in the ordinary egg tables, so no Uncommon-pet bonus rate is defined.
 
-- **Quickened:** reduces this pet's own passive cooldown by 10%; never below 50% of its original cooldown.
-- **Focused:** adds +3 percentage points to this pet's passive activation chance; final chance capped at 45%.
-- **Resonant:** on this pet's signature-passive success, reduces one other equipped pet's remaining cooldown by 8%; no chain; respects the 50% floor.
-- **Lasting:** increases this pet's timed-buff duration by 12%; does not increase mutation multipliers or target count.
+- **Quickened:** reduces this pet's own passive cooldown by 10%; never below 50% of its original cooldown. It is not compatible with a pet whose signature passive is already a cooldown-reduction effect.
+- **Focused:** adds +3 percentage points to this pet's own next eligible passive check; final chance is capped at 45%. It is not compatible with a pet whose signature passive is already a chance-support effect.
+- **Resonant:** when this pet's signature passive succeeds, reduces one other equipped pet's remaining cooldown by 8%; no chain; respects the 50% floor. It is not compatible with a pet whose signature passive already supports cooldowns.
+- **Lasting:** increases this pet's timed-buff duration by 12%; it does not increase mutation multipliers, mutation proc count, chance or target count. It is compatible only with a non-Secret pet whose signature creates a timed income, axe or Speed buff.
 
-Exactly one bonus trait can be granted. A bonus trait cannot duplicate the pet's existing effect category. No third passive, bonus rerolls or Robux/paid-currency bonus-trait boosts are approved.
+**Compatible trait pool**
+- Quickened and Focused may be rolled only when their effect category does not duplicate the pet's signature passive category.
+- Resonant is excluded from signature cooldown-support pets: Willowlight Sprite, Enchanted Warden, Ironbark Bear and Chrono Wyrm.
+- Lasting is limited to non-Secret timed income/axe/Speed buff signatures. It is not compatible with mutation, size-luck, chance-support or cooldown-support signatures.
+- After the rarity-specific bonus-trait check succeeds, choose uniformly from that pet's compatible pool. If the compatible pool is empty, the hatch receives no bonus trait.
+- Secret pets retain their two signature passives and never receive a bonus trait.
+
+For a non-Secret pet with k compatible traits and rarity chance q, the no-bonus outcome is 1-q, and each compatible trait is q/k. The hatch table, trait compatibility pool and final outcome probabilities must be generated from the same server-owned data. The complete disclosed outcomes for every Egg row must total 100%. Hatching is free under D90; odds remain visible for clarity and player trust.
 
 | Egg | Chance of exactly two passives per hatch | Mean hatches | Median hatches | 90th percentile |
 |---|---:|---:|---:|---:|
@@ -122,39 +128,73 @@ Exactly one bonus trait can be granted. A bonus trait cannot duplicate the pet's
 | Mystic | 3.714% | 26.9 | 19 | 61 |
 | Eternal | 4.879% | 20.5 | 14 | 47 |
 
-Formula: `P(two passives) = P(Common)×0.002 + P(Rare)×0.005 + P(Legendary)×0.010 + P(Mythical)×0.020 + P(Secret)×1.000`. The 1-in-N values are averages, not guarantees or pity thresholds. No pity system is approved.
+Formula: P(two passives) = P(Common)×0.002 + P(Rare)×0.005 + P(Legendary)×0.010 + P(Mythical)×0.020 + P(Secret)×1.000. The 1-in-N values are averages, not guarantees or pity thresholds. No pity system is approved.
 
-## 5. Shared passive behavior and limits
 
-- Each passive has its own success chance and check interval. For example, 25% every 10 minutes means one independent 25% check every 10 minutes; a failed check still consumes that interval.
-- Reapplying the same timed buff refreshes its duration; it does not add a second copy. Within the same stat category, only the strongest active multiplier applies; same-category pet buffs do not multiply together.
-- Coin-income buffs affect the owner's planted-tree passive income only. They do not increase stump value, hauling rewards or Robux coin-pack grants. Pet coin effects count inside the existing per-tree ×40 modifier cap.
+## 5. Shared passive behavior and limits (D82, D90)
+
+- Each passive has its own server-owned success chance, interval and remaining cooldown. A failed check consumes the interval. Checks run only while the pet is equipped and the owner's profile is loaded in a live server. No offline pet-passive checks are replayed.
+- Reapplying the same timed buff refreshes its duration; it does not add a second copy. Within the same stat category, only the strongest active multiplier applies; same-category pet buffs never multiply. Paid Speed and pet Speed are also strongest-source-only for Speed Points per completed one-second haul.
+- Coin-income buffs affect the owner's Growing-tree passive income only. They do not increase stump value, hauling rewards or Robux Coin-pack grants. The timed pet income modifier is included inside the per-tree ×40 cap; the Coin-pack receipt snapshot excludes temporary timed pet-income buffs.
 - Speed buffs affect Speed Points earned from completed one-second haul intervals only. They do not directly change WalkSpeed, carrying speed or haul frequency.
 - Axe-damage buffs affect tree chopping only, not bat hits or player combat.
-- Size luck affects one eligible watering/size roll for a Pre-planted Branch. Base distribution: Small 80%, Medium 15%, Large 4.5%, Gigantic 0.5%. For effective luck `L`, use weights `[80, 15×L, 4.5×L, 0.5×L]`, then divide each weight by `(80 + 20×L)`. Only non-Small weights are multiplied. `L_branch_paid = 2 × Branch Luck` while paid Luck ×2 is active, otherwise `L_branch_paid = Branch Luck`. The effective size-luck value is `L = max(1, L_branch_paid, weather luck, pet size-luck)`. Paid Luck doubles natural Branch Luck; it is not a separate competing source. Weather and pet size-luck remain competing external sources and do not multiply each other or the paid product. Branch Luck starts at ×1.10, counts connected online profile-loaded time at 100%, credits disconnected time at 30% up to 8 cumulative offline hours per specimen, caps active-equivalent time at 9 hours and caps at ×12.00 (about ×11.70 at 9 hours). The full continuous curve and examples are defined in Master Guide §5.6 / Field 05. The size roll occurs exactly once when the WaterBranch request is accepted and then stays locked. Pet examples: Dreamroot ×1.25, Moonpetal ×1.40, Fossil Crown ×1.75, Worldroot Guardian ×2.00 and Celestial Kirin ×3.14. Bloodmoon ×7 remains a higher candidate source when valid.
+- **Size-luck pets:** a successful size-luck passive stores a one-use pending candidate for the next valid Watering. Pending candidates persist until consumed; only the highest pet size-luck value is retained, with stable pet ID breaking ties. A rejected or failed Watering does not consume it. The candidate is consumed only after the Watering state/result is durably committed. Effective size luck is the maximum of Branch Luck, the Branch's saved eligible weather-luck candidate and the pending pet size-luck candidate; sources do not multiply. There is no paid Luck source under D90.
+- Mutation passives can target **Pre-planted Branches only**. Watering locks the mutation set. A pet-sourced mutation can occur only once per type per specimen; distinct mutation types multiply. No mutation is applied to a Watering or Growing specimen.
 
 ### 5A. Time-based pet passive balance (D82)
 
-Each time-based multiplier passive is set so its expected average uplift follows the rarity targets: Common 2%, Rare 3%, Legendary 5%, Mythical 6%, Secret 8% (each Secret passive). The active multiplier is capped at ×3.00 so buffs stay noticeable. Where the cap binds, the average uplift is lower than the target. Uptime is simulated from each approved chance, check interval and duration (refresh, not stack). Same-category rules in §5 still apply.
+Each time-based multiplier passive follows the rarity average-uplift targets: Common 2%, Rare 3%, Legendary 5%, Mythical 6%, Secret 8% (per passive), subject to an active multiplier cap of ×3.00. Uptime is simulated from the approved check chance, interval and duration; reapplication refreshes rather than stacks. The active multipliers below are the D82 approved values.
 
-| Pet | Rarity | Category | Uptime (simulated) | Previous active × | Previous average uplift | New active × | New average uplift |
-|---|---|---|---:|---:|---:|---:|---:|
-| Acorn Mouse | Common | income | 11.3% | ×1.15 | 1.7% | ×1.18 | 2.0% |
-| Rootback Turtle | Common | axe | 7.5% | ×1.15 | 1.1% | ×1.27 | 2.0% |
-| Everbound Guardian | Common | axe | 4.3% | ×1.20 | 0.9% | ×1.47 | 2.0% |
-| Dewdrop Fawn | Common | speed | 7.5% | ×1.15 | 1.1% | ×1.27 | 2.0% |
-| Emberpaw Wolf | Common | speed | 10.0% | ×1.15 | 1.5% | ×1.20 | 2.0% |
-| Verdant Stag | Legendary | income | 4.3% | ×1.35 | 1.5% | ×2.16 | 5.0% |
-| Thunderhorn Elk | Rare | speed | 6.7% | ×1.30 | 2.0% | ×1.45 | 3.0% |
-| Runestone Ram | Legendary | axe | 5.7% | ×1.30 | 1.7% | ×1.87 | 5.0% |
-| Sunscale Drake | Mythical | income | 3.0% | ×1.50 | 1.5% | ×3.00 | 6.0% |
-| Starveil Kitsune | Legendary | income | 5.3% | ×1.30 | 1.6% | ×1.94 | 5.0% |
-| Astral Behemoth | Legendary | speed | 4.2% | ×1.35 | 1.5% | ×2.20 | 5.0% |
-| Elderstone Behemoth | Secret | axe | 3.3% | ×1.60 | 2.0% | ×3.00 | 6.7% |
-| Stormcrest Eagle | Secret | speed | 5.0% | ×1.80 | 4.0% | ×2.60 | 8.0% |
-| Voidbloom Dragon | Secret | income | 40.5% | ×3.30 | 93.2% | ×1.20 | 8.0% |
+| Pet | Rarity | Category | Active multiplier | Intended average uplift |
+|---|---|---|---:|---:|
+| Acorn Mouse | Common | income | ×1.18 | 2% |
+| Rootback Turtle | Common | axe | ×1.27 | 2% |
+| Everbound Guardian | Common | axe | ×1.47 | 2% |
+| Dewdrop Fawn | Common | speed | ×1.27 | 2% |
+| Emberpaw Wolf | Common | speed | ×1.20 | 2% |
+| Verdant Stag | Legendary | income | ×2.16 | 5% |
+| Thunderhorn Elk | Rare | speed | ×1.45 | 3% |
+| Runestone Ram | Legendary | axe | ×1.87 | 5% |
+| Sunscale Drake | Mythical | income | ×3.00 | 6% target, capped |
+| Starveil Kitsune | Legendary | income | ×1.94 | 5% |
+| Astral Behemoth | Legendary | speed | ×2.20 | 5% |
+| Elderstone Behemoth | Secret | axe | ×3.00 | 6.7% at cap |
+| Stormcrest Eagle | Secret | speed | ×2.60 | 8% |
+| Voidbloom Dragon | Secret | income | ×1.20 | 8% |
 
-Not yet rebalanced: Branch-applied one-shot passives (Rootsong, Stoneheart, Tempest Crown, Starlit Bloom, Aurora Veil, Phoenix Ash, Eclipse Mark, Mossbound, Breathfire), cooldown and percentage-point support effects, and size-luck pets. Their application timing needs an owner rule before they can be balanced.
+### 5B. Branch mutation passives (D90)
+
+Each equipped mutation pet runs **one global check per pet per interval**, not an independent chance per Branch. The interval chance is derived from its expected successful applications over nine eligible online hours:
+
+PerCheckChance = TargetApplications ÷ floor(540 ÷ IntervalMinutes)
+
+| Pet | Rarity | Mutation | Factor | Interval | Expected applications per 9 eligible online hours | Chance per check |
+|---|---|---|---:|---:|---:|---:|
+| Mossback Toad | Rare | Mossbound | ×1.10 | 15 min | 0.35 | 0.9722% |
+| Aurora Serpent | Rare | Aurora Veil | ×1.15 | 18 min | 0.35 | 1.1667% |
+| Moonfire Phoenix | Mythical | Phoenix Ash | ×1.25 | 20 min | 0.42 | 1.5556% |
+| Eclipse Sovereign | Mythical | Eclipse Mark | ×1.25 | 22 min | 0.42 | 1.7500% |
+| Celestial Kirin | Mythical | Starlit Bloom | ×1.30 | 30 min | 0.42 | 2.3333% |
+| Worldroot Guardian | Secret | Rootsong | ×1.20 | 30 min | 0.50 | 2.7778% |
+| Elderstone Behemoth | Secret | Stoneheart | ×1.25 | 30 min | 0.50 | 2.7778% |
+| Stormcrest Eagle | Secret | Tempest Crown | ×1.25 | 30 min | 0.50 | 2.7778% |
+| Voidbloom Dragon | Secret | Breathfire | ×1.35 | 20 min | 0.50 | 1.8519% |
+
+**Target and transaction rules**
+- A successful check applies exactly one mutation to one eligible Pre-planted Branch. If no eligible target exists, the check remains due and no chance interval is consumed. If a valid target exists and the roll fails, the interval is consumed.
+- Target the eligible Branch with the fewest pet-sourced mutation types; tie-break by oldest PrePlantedAt, then stable specimen ID. This distributes successful procs across waiting Branches.
+- A Branch already carrying that mutation type is not eligible for that pet's check. Duplicate mutation types count once. No mutation is added after Watering.
+- Pet checks run only while the owner is online, the profile is Ready and the pet is equipped. Offline checks are not replayed. The nine-hour target is **eligible online time with an eligible Branch present**, not offline Branch Luck time.
+- One pet can apply its mutation to more than one Branch over time, but never more than once on the same Branch. The target check chance is per pet interval, not per Branch.
+- Tree Index records the mutation on the same server-confirmed application transaction.
+
+### 5C. Support passives and targeting (D90)
+
+- Chance-support passives add their approved percentage points to **one other equipped pet's next scheduled check only**. Target the pet with the nearest next check time; ties use stable pet ID. No self-support, no chained support and no immediate reroll. Final check probability is capped at 45%.
+- Cooldown-support passives reduce one other equipped pet's remaining cooldown; target the pet with the greatest remaining cooldown, ties by stable pet ID. No self-support, no chain. The reduced cooldown cannot fall below 50% of the target's base interval. A target receives at most one support cooldown reduction in any 10-minute window.
+- Quickened modifies only its own pet's cooldown, with the same 50% floor. Focused adds +3 percentage points to its own next eligible check; the final chance remains capped at 45%. Resonant applies its 8% cooldown reduction only when its own signature passive succeeds. Lasting extends only its own timed income/axe/speed buff by 12%, not a mutation, size-luck, chance-support or cooldown-support effect.
+
+### 5D. Size-luck source examples
 
 | Highest source used | Small | Medium | Large | Gigantic |
 |---|---:|---:|---:|---:|
@@ -162,69 +202,24 @@ Not yet rebalanced: Branch-applied one-shot passives (Rootsong, Stoneheart, Temp
 | Dreamroot Dryad ×1.25 | 76.18% | 17.86% | 5.36% | 0.60% |
 | Moonpetal Moth ×1.40 | 74.08% | 19.44% | 5.83% | 0.65% |
 | Fossil Crown Stag ×1.75 | 69.56% | 22.83% | 6.85% | 0.76% |
-| Worldroot Guardian ×2.00 (reference value) | 66.67% | 25.00% | 7.50% | 0.83% |
+| Worldroot Guardian ×2.00 | 66.67% | 25.00% | 7.50% | 0.83% |
 | Celestial Kirin ×3.14 | 56.03% | 32.98% | 9.89% | 1.10% |
 | Branch Luck 9 h ×11.70 | 25.47% | 55.89% | 16.77% | 1.86% |
-| Bloodmoon ×7.00 (when eligible) | 36.36% | 47.73% | 14.32% | 1.59% |
+| Bloodmoon ×7.00 (when valid) | 36.36% | 47.73% | 14.32% | 1.59% |
 
-Displayed Small values are adjusted by at most 0.01 percentage point as the remainder so each displayed row totals exactly 100.00%; server rolls use full-precision values.
+Displayed Small percentages may be adjusted by at most 0.01 percentage point as the remainder so the row totals exactly 100%; server calculations use full precision.
 
-The ×3.14 example raises Gigantic from 0.50% to about 1.10%, not to 3.14% or 1.57%. The formula normalizes all four outcomes to 100%.
 
-- Pet-sourced mutation factors are Mossbound ×1.10, Rootsong ×1.20, Aurora Veil ×1.15, Stoneheart ×1.25, Tempest Crown ×1.25, Phoenix Ash ×1.25, Starlit Bloom ×1.30, Eclipse Mark ×1.25 and Breathfire ×1.35. A mutation type may appear only once per specimen; distinct types multiply under the existing ordinary-tree ×40 cap. These effects target one eligible Pre-planted Branch and cannot be added after watering. D77 records a distinct mutation in Tree Index when successfully applied. Mutation checks run only while a live server can process them; offline missed pet mutation checks are not replayed. The oldest eligible Pre-planted Branch remains the selection priority where currently specified. Whether a pending effect may target a branch already in Pre-planted at the time the check first becomes due, and tie-breaking between equal-age branches, remain OPEN.
-- Cooldown reductions affect remaining cooldown only and never reduce a pet below 50% of its base cooldown. Support affects only the owner's other equipped pets; it cannot target itself, chain or force an immediate check. A pet can receive at most one cooldown reduction in any 10-minute window.
-- Chance support adds percentage points to the target's next scheduled check only; there is no immediate reroll and final chance is capped at 45%.
-- The server owns pet rolls, check cadence, cooldown timestamps, target selection, effect duration and passive results. The client displays state only. Stable unique pet IDs and recoverable save/load behavior are required.
+## 6. Free-random-reward boundary (D90)
 
-### Voidbloom Dragon calculation details
+The ordinary Egg system is a **free personal-stock reward**. No Coin, Robux or Robux-funded purchase is required to obtain an ordinary Egg or roll its pet result. Coin Developer Products are limited to deterministic purchases; no Coin Developer Product can buy or influence a random hatch.
 
-The active approved example remains **Breath of Fortune: 30% every 20 minutes to grant ×3.30 total tree passive income for 30 minutes**, plus **Breathfire: 2.3% every 20 minutes** to apply Breathfire ×1.35 to the oldest eligible Pre-planted Branch. Watering closes that branch's mutation window. Both passives have independent checks on the same 20-minute cadence.
+- No direct Robux Egg sale, Coin-priced Egg, paid stock/restock, paid incubator position, paid timer skip, paid hatch skip, paid reroll, paid pet-odds modifier or paid bonus-trait boost.
+- The free stock chance and complete hatch/bonus-trait outcome odds remain visible to players for transparency. Display and server roll share the same server-owned tables.
+- The server saves exactly one hatch result when the free Egg is committed into an incubator. Timer completion only unlocks claiming; it never rerolls.
+- Pet trading is not approved. Any future trading or purchase-funded random reward requires a new owner decision and a fresh review of current Roblox policy before design or implementation.
+- Because this path contains no Robux or Robux-purchasable currency payment for an Egg or its probability, the paid-random-item PolicyService purchase gate is not used for this free reward path. Re-open that gate if the acquisition path changes.
 
-**Breath of Fortune calculations:**
-- Checks per hour: `60 ÷ 20 = 3`.
-- Expected activations per hour: `3 × 30% = 0.9`.
-- Chance of at least one activation in one hour: `1-(1-0.30)^3 = 65.70%`.
-- Mean wait to first activation: `20 ÷ 0.30 = 66.7 minutes`.
-- Approximate steady-state active-time fraction: **40.5%**.
-- Approximate average multiplier before the existing cap: `1+(3.30-1)×0.405 = ×1.93`.
-- Uptime calculation: `0.5×[1-(0.70²)] + 0.5×0.30 = 0.405`.
-
-A successful repeat refreshes the same 30-minute buff; it does not stack another ×3.30 multiplier.
-
-**Balancing alternatives from the approved review, not selected as the active default:**
-1. Keep ×3.30 but reduce duration to 10 minutes: approximately 15% expected uptime and ×1.35 average multiplier before caps.
-2. Keep the 30-minute duration but restrict the effect to one selected planted tree instead of the whole plot.
-
-The owner-approved active example remains ×3.30 total for 30 minutes unless a later owner decision selects one of these alternatives. The full-plot version is a high-balance-risk effect and needs economy simulation before launch.
-
-**Breathfire calculations:**
-- Checks per hour: `60 ÷ 20 = 3`.
-- Expected applications per hour: `3 × 2.3% = 0.069`.
-- Mean time to first success: `20 ÷ 0.023 = 869.6 minutes`, approximately **14 hours 29 minutes**.
-- Chance of at least one application in one hour: `1-(1-0.023)^3 = 6.74%`.
-- Chance in eight hours: `1-(1-0.023)^24 = 42.79%`.
-- Chance in twelve hours: `1-(1-0.023)^36 = 56.73%`.
-
-A mutation check does not consume its chance interval when no valid target exists; it waits until the oldest eligible Pre-planted Branch exists. A target already carrying that mutation is not selected. When an application succeeds, the same server-confirmed event updates the qualifying returner's Tree Index under D77.
-
-### Bonus-trait selection distribution — OPEN
-
-The approved PDF defines four bonus traits and the rarity-specific chance of receiving one bonus trait, but it does not specify the selection probabilities among Quickened, Focused, Resonant and Lasting after that roll succeeds. Do not assume equal weights or invent a distribution. Before implementation, define the compatible trait pool and each trait's selection probability, then calculate and disclose complete final outcome odds. The passive concepts and rarity-specific chance of any extra trait are approved; the final trait-selection distribution remains an open dependency for compliant implementation.
-
-## 6. Paid-random-item eligibility and disclosure
-
-Because existing Coin Developer Products can supply Coins, and the same Coins buy eggs that hatch into random pets, ordinary egg hatching is a **Paid Random Item** under Roblox policy even though the Egg Shop itself charges Coins. The existing Coins wallet is retained; no additional currency is introduced.
-
-Before a player spends Coins:
-1. Disclose the stocked egg's exact stock probability and every possible final pet outcome with its numerical percentage. The final outcomes must include no-bonus and each possible bonus-trait variant once the bonus-trait selection weights are defined. Each complete hatch-outcome table must total 100%.
-2. Provide a clearly labelled **Odds** or **Details** control on each applicable purchase/hatch surface; do not rely on a standalone information symbol.
-3. Generate displayed odds and server rolls from the same server-owned tables.
-4. Query `PolicyService:GetPolicyInfoForPlayerAsync(player)` on the server, wrap the yielding call in `pcall`, and honor `ArePaidRandomItemsRestricted`. Cache the result for that player/session so the service is not repeatedly queried. If true, hide/disable the egg interaction and reject hatch requests with a clear unavailable message. If policy retrieval fails, fail closed and do not allow the paid-random interaction until a valid policy result is available.
-5. Do not add pet trading. Any future pet-trading feature requires separate owner approval and must respect `IsPaidItemTradingAllowed`.
-6. Every hatch grants one defined pet outcome; no empty/no-reward outcome is approved.
-7. If duplicate pets or owned-outcome exclusions mean a player cannot obtain a second copy of an outcome, the displayed odds must be recalculated for that player's remaining obtainable outcomes before each purchase. The duplicate-pet rule is still OPEN, so the final player-specific odds behavior cannot be implemented until it is decided.
-
-No direct Robux egg sale, paid pet-rarity luck, paid bonus-trait boost, paid reroll, paid hatch skip or paid restock is approved. Existing Luck ×2 affects Branch size only, not pet rarity, stock chances or bonus-trait odds.
 
 ## 7. Pet Index, assets and shop presentation
 
@@ -240,12 +235,61 @@ The Bloodmoon Egg remains separate from the six ordinary eggs. Its own price/cur
 
 ## 9. Sources and approval trail
 
-- Master Guide v1.5 §§5.2–5.5, 6.3–6.5, 8.7 and 12; Decisions D80-D82.
-- Decisions D39–D40, D74 and D75.
+- Master Guide v1.5 §§5.2–5.7, 6.1–6.5, 8.7 and 12; Decisions D80-D90.
+- Decisions D39–D40, D74, D75, D82 and D90.
+- D90 pet mutation distribution and size-luck interaction model; MOCK calculations, not Roblox runtime evidence.
 - Pet Passive Design Research Draft v0.1, approved by the owner after review.
 - Roblox Creator Hub paid random item guidelines: https://create.roblox.com/docs/production/monetization/paid-random-items.
 
-## 10. D77 proposal — pet slots and egg incubation (PENDING OWNER APPROVAL)
+## 10. Pet inventory, equip upgrades and incubation — APPROVED by D90
+
+### 10.1 Inventory and duplicates
+- Pet inventory capacity is **60 owned pet copies per player**, including equipped pets and reserved pets inside incubators. Incubating Eggs reserve one future pet slot: ownedPetCopies + incubatingEggReservations ≤ 60.
+- Duplicate hatches are allowed. Each copy has a stable server-generated unique ID. Duplicates are never automatically deleted, merged or converted.
+- Only **one copy of a species may be equipped at a time**. Additional copies remain in inventory. Pet Index discovery is per species and does not create duplicate Index entries.
+- Start with **3 equipped-pet slots**; permanent upgrades reach 4, 5 and 6. Maximum 6.
+- Each player has **three separate Egg incubator positions**, independent of equipped-pet capacity and plot tree slots.
+
+### 10.2 Pet Equip Upgrade — final D80-recalculated Coin prices
+
+These upgrades live within the existing Equipment Shop category; they do not create a new physical shop building.
+
+| Purchase | Equip capacity | Coin price |
+|---|---:|---:|
+| Starting capacity | 3 | Free |
+| Upgrade 1 | 3 → 4 | 19,200 |
+| Upgrade 2 | 4 → 5 | 288,000 |
+| Upgrade 3 | 5 → 6 | 2,880,000 |
+
+**Total cost to reach six equipped pets: 3,187,200 Coins.**
+
+Calculation basis: eight starting tree slots and the approved Common Small reference rate. Price = 8 × R(t) × 60 × targetMinutes; slot 4 uses Tier 2 ×4 minutes, slot 5 Tier 3 ×6 minutes, slot 6 Tier 4 ×6 minutes. D80 sets R(t)=10^(t−1) Coins/second: 8×10×240=19,200; 8×100×360=288,000; 8×1,000×360=2,880,000. These are deterministic Coin sinks and cannot grant a random outcome.
+
+**Server capacity note:** six players × six equipped pets permits up to **36 active pet representations** in one server. This is a maximum design count, not proof of mobile performance. Actual modeler-supplied pets must be inspected, distance-culled and profiled on a real Android device.
+
+### 10.3 Free Egg claim and incubation flow
+
+The stock chances and hatch times are defined in §1. A player may claim a pending free Egg only when an incubator position and pet-inventory reservation are available.
+
+1. The server validates that the player has pending stock, an empty incubator position and available inventory capacity.
+2. In one idempotent transaction, the server consumes the pending stock unit, reserves one pet slot, rolls one hatch outcome from the server-owned table, saves the outcome and saves a server-UTC ReadyAtUnix timestamp.
+3. The timer continues while offline using server UTC. Client clocks cannot accelerate or delay it.
+4. The result remains hidden until the timer is complete and the player claims it. The result is already saved; completion and claim never reroll.
+5. The completed Egg never expires. It remains in its incubator position until claimed.
+6. Claim transfers the reserved pet copy into inventory and frees the incubator position. A retry is idempotent.
+
+No Robux/Coin purchase, paid timer reduction, paid hatch skip, paid reroll or paid incubator capacity exists.
+
+### 10.4 Bloodmoon Egg boundary
+
+Bloodmoon Egg remains a separate D74 event-earned category. Its acquisition path, event stock/cadence, roster and odds remain OPEN. It must not become a paid random purchase or be funded by Robux-purchased Coins without a fresh design and current Roblox policy review.
+
+### 10.5 Presentation boundary
+
+Physical Eggs, incubator positions, pets, models, icons, rigs, animations and shop interface are owner/modeler supplied. This decision defines server-side identity, inventory, timing, odds and transaction rules only. No assets or visual UI are created or approved here.
+
+
+
 
 > **Status:** Proposal submitted 2026-12-28; not active design authority. Its numerical price calculations use the pre-D80 125× tier-income schedule and are historical only. D80 explicitly returns pet-value calculations for re-derivation; no current pet-equip prices are approved by this proposal. No Config, code, save schema, UI, assets or live settings are changed by this proposal.
 
