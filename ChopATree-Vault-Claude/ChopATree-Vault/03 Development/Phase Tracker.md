@@ -1,3 +1,20 @@
+> [!important] 2027-01-02 — Rustudio Version 90 Watering timestamp hardening
+> **Saved place:** `ChopATree_Phase0_Test`, PlaceId `122381743902063`, UniverseId `10787052135`, PlaceVersion **90**, Edit mode, `unsaved_changes=false`. This is the isolated development place; it is not published.
+>
+> **Changed:** `ServerScriptService.Server.WateringService` and `ServerScriptService.Server.Tests.WateringServiceTests`. The Growing transition now obtains the server timestamp under `pcall`, validates a finite non-negative whole Unix timestamp before mutating the specimen or crediting income, releases the per-specimen busy lock on invalid clock results, and validates an already-pending Growing timestamp before retrying its save. Added regression checks for a throwing clock, infinity, fractional Unix time and successful recovery on the next valid timestamp.
+>
+> **Verified:** both changed modules compile through Rustudio's Luau bytecode compiler. Targeted Version 90 Edit-mode harness: **58 MOCK PASS / 0 FAIL / 5 SKIP** across BranchLuck, Income, Mutation, Planting, PlantingRecovery, BranchConverter and Watering. The 5 skips are service/Remote boot checks (2) and geometry-backed Planting checks (3). Watering's newly added timestamp regressions all pass. Module clone-require checks pass. The warning that Planting remains fail-closed because `Planting.PlantReachStuds` is intentionally absent is expected, not a test failure.
+>
+> **Not verified:** no Play session, client/server transport, physical plot geometry, real DataStore persistence, real rejoin/session contention, cross-server recovery, six-player integration, mobile performance or LIVE test was run. Rustudio File Sync is OFF and no canonical source project is attached. The GitHub follow-up is an incremental snapshot of the two changed modules only; use the Version 89 snapshot for unchanged prior files. This is not a full place export or bidirectional source sync.
+>
+> **Still blocked by project inputs:** no supplied Watering Pot Tool/asset or Tool adapter; no Shovel service/confirmation controller; no Weather/Pet/Event provider services; no mutation HUD/client controller; no client scripts or StarterGui; no approved physical plots, tree/stump/Branch/Converter assets, map or spawn markers in this place. The existing Phase 1 world foundation and owner-run integration acceptance gates remain open. Do not mark these tasks complete based on the Version 90 mock suite.
+>
+> **Safety boundary:** no production profile, DataStore key, player data, live place, purchase, product, Robux, visual asset, publication or live setting was touched.
+>
+> **GitHub:** Version 90 incremental snapshot and this checkpoint are on `runtime/version-90-watering-timestamp-hardening-2027-01-02`; PR number is assigned after creation.
+
+---
+
 > [!important] 2026-12-31 — D80 economy / Field Directory synchronization (documentation only)
 > **Changed:** Master Guide v1.5 and the detailed Field Directory pages were synchronized to D80's 10× tier-income ladder, cross-biome top-of-range rule, D80 axe/plot-expansion/totem prices, and unchanged Speed Upgrade prices. The Field 05 C59 OPEN sentence was marked superseded because C59 is approved. The 00 Field Directory authority/index was updated. Economy.md was aligned; Economy Values was clearly marked as a pre-D80 historical calculation record.
 > **Price boundary:** D75 egg bands, D52 coin-pack examples and the D77 pet-equip proposal prices are retained as historical values only. Their post-D80 recalculations are still OPEN. No replacement values were invented.
