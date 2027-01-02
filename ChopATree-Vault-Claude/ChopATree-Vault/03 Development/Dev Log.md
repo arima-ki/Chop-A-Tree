@@ -1316,3 +1316,38 @@ Updated Master Guide, Decisions D84, Conflict C61, Fields 03/07, Economy, tests 
 - Non-combat CI: PR #133 run #40 passed with 92 tests; PR #134 run #41 passed with 93 tests. Progression CI: PR #133 run #49 completed successfully including 200-seed report. PR #134 run #50 passed compile, integrity and focused tests; 200-seed report remained in progress at this checkpoint.
 - Corrected nine-hour, Branch-Luck-only Tree of Life examples: baseline ×17.0587; one Stormbark expected capped ×61.3643 (~6.14M Coins/s, 18.63% cap chance); one Crimson ×74.5071 (~7.45M Coins/s, 74.53% cap chance). Full 14-type mutation product ×939.0332 reaches ×80 at every size.
 - Documentation, tests and CI trigger filters only. No Roblox runtime code, Config, profile schema, DataStore, assets, place, player data, Rustudio save/publish, live setting or LIVE test changed.
+
+# 2027-01-02 — Version 90 Growing timestamp validation hardening
+
+## Cause and change
+
+`WateringService.completeGrowing()` previously changed the specimen to `Growing` before calling the injected time provider directly. A throwing clock could interrupt the transition after the in-memory stage change, leaving the per-specimen busy lock set. A non-finite or fractional value could also produce an invalid persisted timestamp.
+
+The transition now resolves the time provider under `pcall` and validates a finite, non-negative whole Unix timestamp before applying the Growing state or crediting income. Invalid time releases the busy lock and returns without changing the specimen. The retry path validates an already-pending timestamp before confirming the saved Growing record. Four regression cases cover thrown, infinite and fractional values, then a valid retry.
+
+## Files changed
+
+- `ServerScriptService.Server.WateringService`
+- `ServerScriptService.Server.Tests.WateringServiceTests`
+- `runtime-snapshots/version-90-2027-01-02/Runtime-Source.md`
+- `runtime-snapshots/version-90-2027-01-02/Test-Source.md`
+- `runtime-snapshots/version-90-2027-01-02/QA-Report.md`
+- `runtime-snapshots/version-90-2027-01-02/MANIFEST.json`
+- Phase Tracker current checkpoint
+
+## Verification
+
+- Rustudio Luau bytecode compiler: WateringService PASS; WateringServiceTests PASS.
+- Edit-mode MOCK harness: 58 PASS, 0 FAIL; 5 SKIP (two service/Remote boot checks and three physical-geometry Planting checks).
+- All four timestamp regression cases PASS.
+- Rustudio saved isolated PlaceVersion 90, Edit mode, `unsaved_changes=false`.
+- No Play, real DataStore, cross-server, multi-client, mobile or LIVE test was run.
+
+## Remaining blockers
+
+The current place has no client scripts or StarterGui, no supplied Watering Pot Tool, no Shovel/Weather/Pet/Event services, no mutation HUD controller, and no physical map/plot/tree/stump/Branch/Converter assets. Planting reach and owned-converter validation remain intentionally fail-closed pending approved inputs. D97 global weather scheduling/provider integration, D95 mutation provider/HUD integration, Shovel durable removal, Watering Pot entitlement delivery and end-to-end persistence/recovery still require separate implementation and verification. The Phase Tracker retains the clean-map/modeler prerequisite and six-player/mobile gates.
+
+## Repository boundary
+
+The Version 90 source archive is incremental relative to the already-merged Version 89 snapshot in PR #135. It is not a complete place export and does not establish File Sync or canonical source integration. No production data, place, live setting, asset or publication was changed.
+
