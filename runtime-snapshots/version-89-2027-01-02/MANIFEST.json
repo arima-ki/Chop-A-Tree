@@ -1,0 +1,86 @@
+{
+  "snapshot": "Version 89 Rustudio implementation delta",
+  "capturedAt": "2027-01-02",
+  "place": {
+    "name": "ChopATree_Phase0_Test",
+    "placeId": 122381743902063,
+    "version": 89,
+    "mode": "Edit",
+    "saved": true
+  },
+  "githubBase": "a93570b39bae96f1ae3967ed9ffc7c0643dbc764",
+  "fileCount": 14,
+  "files": [
+    {
+      "rustudioPath": "ReplicatedStorage.Shared.Config",
+      "characters": 14371,
+      "lines": 323
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.Main",
+      "characters": 525,
+      "lines": 21
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.Phase0Tests",
+      "characters": 4018,
+      "lines": 90
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.BranchLuckService",
+      "characters": 9242,
+      "lines": 231
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.IncomeService",
+      "characters": 12236,
+      "lines": 435
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.WateringService",
+      "characters": 21898,
+      "lines": 503
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.MutationService",
+      "characters": 8178,
+      "lines": 205
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.SpecimenTransitionService",
+      "characters": 1358,
+      "lines": 47
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.BranchConverterService",
+      "characters": 9165,
+      "lines": 270
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.PlantingService",
+      "characters": 28657,
+      "lines": 838
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.Tests.IncomeServiceTests",
+      "characters": 6855,
+      "lines": 206
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.Tests.WateringServiceTests",
+      "characters": 8620,
+      "lines": 236
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.Tests.MutationServiceTests",
+      "characters": 4958,
+      "lines": 120
+    },
+    {
+      "rustudioPath": "ServerScriptService.Server.Tests.BranchLuckServiceTests",
+      "characters": 4412,
+      "lines": 67
+    }
+  ],
+  "note": "Only the listed changed/new runtime and test sources are captured. This is not a complete place export."
+}
