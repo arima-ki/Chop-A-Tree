@@ -1,0 +1,86 @@
+{
+  "snapshot": "Rustudio Version 90 incremental source delta",
+  "date": "2027-01-02",
+  "place": {
+    "name": "ChopATree_Phase0_Test",
+    "placeId": 122381743902063,
+    "universeId": 10787052135,
+    "version": 90,
+    "mode": "Edit",
+    "saved": true,
+    "published": false
+  },
+  "repository": {
+    "name": "arima-ki/Chop-A-Tree",
+    "baseCommit": "7d8638d22a534433ba123d723bf12625d51539b1",
+    "branch": "runtime/version-90-watering-timestamp-hardening-2027-01-02",
+    "previousSnapshot": "runtime-snapshots/version-89-2027-01-02/",
+    "previousSnapshotMergeCommit": "7d8638d22a534433ba123d723bf12625d51539b1"
+  },
+  "scope": "Incremental only. Contains the two ModuleScripts changed after Version 89. Not a complete place export or canonical project source tree.",
+  "fileSync": {
+    "status": "off",
+    "attached": false
+  },
+  "changedSources": [
+    {
+      "path": "ServerScriptService.Server.WateringService",
+      "file": "Runtime-Source.md",
+      "lineCount": 514,
+      "characterCount": 22321
+    },
+    {
+      "path": "ServerScriptService.Server.Tests.WateringServiceTests",
+      "file": "Test-Source.md",
+      "lineCount": 277,
+      "characterCount": 10203
+    }
+  ],
+  "compiler": {
+    "tool": "Rustudio get_bytecode",
+    "optimizationLevel": 1,
+    "results": [
+      {
+        "path": "ServerScriptService.Server.WateringService",
+        "ok": true,
+        "functions": 62,
+        "instructions": 2414,
+        "bytecodeBytes": 18201
+      },
+      {
+        "path": "ServerScriptService.Server.Tests.WateringServiceTests",
+        "ok": true,
+        "functions": 22,
+        "instructions": 1095,
+        "bytecodeBytes": 9496
+      }
+    ]
+  },
+  "tests": {
+    "classification": "Edit-mode MOCK; not a Play/INTEGRATION/LIVE test",
+    "pass": 58,
+    "fail": 0,
+    "skip": 5,
+    "suites": [
+      "BranchLuck",
+      "Income",
+      "Mutation",
+      "Planting",
+      "PlantingRecovery",
+      "BranchConverter",
+      "Watering"
+    ],
+    "newTimestampRegressionsPass": 4
+  },
+  "changedBehavior": "Validate a finite, non-negative whole Unix timestamp using a protected time-provider call before the Watering-to-Growing in-memory transition; release the specimen busy lock on invalid clock values; validate pending Growing timestamps before durable retry.",
+  "notVerified": [
+    "Play-mode service boot and remote registration",
+    "physical plot geometry and model integration",
+    "real DataStore persistence",
+    "rejoin and shutdown recovery",
+    "session contention and cross-server recovery",
+    "six-player integration",
+    "mobile performance",
+    "LIVE behavior"
+  ]
+}
